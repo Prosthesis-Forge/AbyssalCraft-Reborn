@@ -182,7 +182,7 @@ AbyssalCraft 的世界生成：4 个自定义维度（Abyssal Wasteland / Dreadl
 
 - **四维地形**：AW 使用真实 Liquid Coralium 海并建立 `plateau > base > coralium_lake`；Dreadlands 建立 `mountains > base > ocean`、无露天 lava 海且低层洞腔可灌 lava；Omothol 使用 End 噪声形成悬空岛体；Dark Realm 由 `DarkRealmCavityMask` 以固定 seed `1251393890L` 提供 world-seed 无关洞腔。
 - **材料与装饰**：Liquid Antimatter 完整 source/flowing/block/bucket 双加载器注册并恢复接触语义；两湖改真实流体；dead tree 改专属 `dead_tree_log` 和旧式枝根轮廓；三 configured carver 已按目标群系挂接。
-- **第六群系**：`coralium_infested_swamp` 经 TerraBlender 注入主世界，含 antimatter 湖、两类 Coralium ore 与旧式植被；不加入 `is_darklands` tag，避免共享逻辑泄漏。
+- **第六群系**：`coralium_infested_swamp` 经 TerraBlender 注入主世界，含 antimatter 湖、两类 Coralium ore 与旧式植被；不加入 `is_darklands` tag，避免共享逻辑泄漏。两类矿物 pass 由 `coralium_swamp_ores` 自定义 Feature 保留运行时三元配置，但注册、configured/placed feature 与双 loader biome modifier 均走现代数据包系统。
 - **模板转换**：36 个 DataVersion 1343 模板无需人工结构方块重存。`scripts/convert_legacy_structures.js` 以 manifest + 54 个旧 AC palette ID 显式映射确定性转换，未知 ID 硬失败；另将 Ethaxium House 编译为第 37 模板。Forge 打包 `structures/legacy/*.nbt`，Neo 打包 `structure/legacy/*.nbt`。
 - **结构运行时**：`LegacyTemplatePiece`/`LegacyStructureLayout` 放置 Graveyard、Shoggoth Pit、Omothol、Chagaroth、Jzahar 等模板布局并处理 DATA marker；满 PE Idol、Graveyard 固定三树种、Omothol 四级 pedestal/职业 Remnant/crate、statue 朝向、crystal 概率、biomass cooldown、ooze 与 lock 均恢复专用语义。House 与 Chains 已实现。Dreadlands Mineshaft/Abyssal Stronghold 采用现代 vanilla 拓扑基线，并通过只在对应 AC structure ID 活跃时生效的 Mixin 映射 Dreadwood/Abyssal palette 与 `chests/{mineshaft,stronghold_corridor,stronghold_crossing}`；原版结构不受影响。
 
@@ -197,7 +197,7 @@ AbyssalCraft 的世界生成：4 个自定义维度（Abyssal Wasteland / Dreadl
 
 ### 14.3 自动闭包后的人工边界
 
-- **T5.4c/T5.6c/T5.8d/T5.9b 自动部分已闭合**：旧噪声 oracle、结构 host/marker、官方刷怪候选与固定性能路线已进入双端永久 Gate；2026-07-31 资源审计为 `features=14 blocks=12 loaders=2 biomeSpawns=5x10 legacyEcology=3`，结构自测为 `markerHosts=5 treeSpecies=3`。
+- **T5.4c/T5.6c/T5.8d/T5.9b 自动部分已闭合**：旧噪声 oracle、结构 host/marker、官方刷怪候选与固定性能路线已进入双端永久 Gate；资源审计覆盖 26 个自然 placed feature、12 个 vanilla ore feature + 1 个 Coralium 双 pass 自定义 feature、16 组双 loader biome modifier、5 个 configured carver、19 个 biome、5 个数据维度与 13 个自然 structure set，结构自测为 `markerHosts=5 treeSpecies=3`。
 - **仍需真人证据**：四维地形和结构的双端 spectator 观感、模板旋转/拼缝、植物/矿脉/被动动物的实际长时密度，以及玩家正常 portal 链分别归 `U-WORLD/U-R4`。自动服务器证据不能替代这些验收。
 
 ### 14.4 Shoggoth Lair 定位闭环（2026-07-29）

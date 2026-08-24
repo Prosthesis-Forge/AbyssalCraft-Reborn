@@ -4,8 +4,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.google.gson.JsonArray;
@@ -21,19 +23,82 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 /** Fail-closed resource, registry and placement fixture for config-owned world generation. */
 public final class WorldgenResourceAudit {
 
-    private static final List<String> FEATURE_IDS = List.of(
-        "abyssal_wasteland_pillars", "ore_nitre", "ore_abyssalnite", "ore_abyssal_coralium",
-        "ore_dreadlands_abyssalnite", "ore_dreaded_abyssalnite", "ore_abyssal_iron",
-        "ore_abyssal_gold", "ore_abyssal_diamond", "ore_abyssal_nitre",
-        "ore_pearlescent_coralium", "ore_liquified_coralium", "ore_elysian_stone",
-        "abyssal_wasteland_plants");
-    private static final List<String> ORE_BLOCKS = List.of(
-        "nitre_ore", "abyssalnite_ore", "abyssal_coralium_ore", "dreadlands_abyssalnite_ore",
-        "dreaded_abyssalnite_ore", "abyssal_iron_ore", "abyssal_gold_ore", "abyssal_diamond_ore",
-        "abyssal_nitre_ore", "pearlescent_coralium_ore", "liquified_coralium_ore", "elysian_stone");
+    private static final Map<String, String> NATURAL_FEATURES = Map.ofEntries(
+        Map.entry("abyssal_stalagmite", "abyssal_stalagmite"),
+        Map.entry("abyssal_wasteland_pillars", "abyssal_wasteland_pillars"),
+        Map.entry("abyssal_wasteland_plants", "abyssal_wasteland_plants"),
+        Map.entry("coralium_swamp_ores", "coralium_swamp_ores"),
+        Map.entry("darklands_tree_base", "darklands_tree"),
+        Map.entry("darklands_tree_forest", "darklands_tree"),
+        Map.entry("darklands_tree_sparse", "darklands_tree"),
+        Map.entry("dead_tree", "dead_tree"),
+        Map.entry("dreadlands_stalagmite", "dreadlands_stalagmite"),
+        Map.entry("dreadlands_tree", "dreadlands_tree"),
+        Map.entry("lake_liquid_antimatter", "lake_liquid_antimatter"),
+        Map.entry("lake_liquid_coralium", "lake_liquid_coralium"),
+        Map.entry("mini_pillar", "mini_pillar"),
+        Map.entry("ore_abyssal_coralium", "ore_abyssal_coralium"),
+        Map.entry("ore_abyssal_diamond", "ore_abyssal_diamond"),
+        Map.entry("ore_abyssal_gold", "ore_abyssal_gold"),
+        Map.entry("ore_abyssal_iron", "ore_abyssal_iron"),
+        Map.entry("ore_abyssal_nitre", "ore_abyssal_nitre"),
+        Map.entry("ore_abyssalnite", "ore_abyssalnite"),
+        Map.entry("ore_dreaded_abyssalnite", "ore_dreaded_abyssalnite"),
+        Map.entry("ore_dreadlands_abyssalnite", "ore_dreadlands_abyssalnite"),
+        Map.entry("ore_elysian_stone", "ore_elysian_stone"),
+        Map.entry("ore_liquified_coralium", "ore_liquified_coralium"),
+        Map.entry("ore_nitre", "ore_nitre"),
+        Map.entry("ore_pearlescent_coralium", "ore_pearlescent_coralium"),
+        Map.entry("shoggoth_monolith", "shoggoth_monolith"));
+    private static final Map<String, String> ORES = Map.ofEntries(
+        Map.entry("ore_nitre", "nitre_ore"),
+        Map.entry("ore_abyssalnite", "abyssalnite_ore"),
+        Map.entry("ore_abyssal_coralium", "abyssal_coralium_ore"),
+        Map.entry("ore_dreadlands_abyssalnite", "dreadlands_abyssalnite_ore"),
+        Map.entry("ore_dreaded_abyssalnite", "dreaded_abyssalnite_ore"),
+        Map.entry("ore_abyssal_iron", "abyssal_iron_ore"),
+        Map.entry("ore_abyssal_gold", "abyssal_gold_ore"),
+        Map.entry("ore_abyssal_diamond", "abyssal_diamond_ore"),
+        Map.entry("ore_abyssal_nitre", "abyssal_nitre_ore"),
+        Map.entry("ore_pearlescent_coralium", "pearlescent_coralium_ore"),
+        Map.entry("ore_liquified_coralium", "liquified_coralium_ore"),
+        Map.entry("ore_elysian_stone", "elysian_stone"));
     private static final List<String> MODIFIERS = List.of(
-        "feature_world_ores", "feature_abyssal_ores", "feature_dreadlands_ores",
-        "feature_abyssal_wasteland_pillars", "feature_abyssal_wasteland_plants");
+        "feature_abyssal_ores", "feature_abyssal_stalagmite", "feature_abyssal_wasteland_pillars",
+        "feature_abyssal_wasteland_plants", "feature_coralium_infested_swamp_antimatter",
+        "feature_coralium_infested_swamp_ores", "feature_darklands_tree_base",
+        "feature_darklands_tree_forest", "feature_darklands_tree_sparse", "feature_dead_tree",
+        "feature_dreadlands_ores", "feature_dreadlands_stalagmite", "feature_dreadlands_tree",
+        "feature_lake_liquid_coralium", "feature_shoggoth_monolith", "feature_world_ores");
+    private static final Set<String> BIOME_OWNED_FEATURES = Set.of("mini_pillar");
+    private static final Map<String, String> CARVERS = Map.of(
+        "abyssal_cave", "minecraft:cave",
+        "abyssal_ravine", "minecraft:canyon",
+        "dreadlands_cave", "minecraft:nether_cave",
+        "dreadlands_overworld_cave", "minecraft:cave",
+        "dreadlands_ravine", "minecraft:canyon");
+    private static final List<String> BIOMES = List.of(
+        "abyssal_desert", "abyssal_plateau", "abyssal_swamp", "abyssal_wastelands",
+        "coralium_infested_swamp", "coralium_lake", "dark_realm", "darklands",
+        "darklands_forest", "darklands_hills", "darklands_mountains", "darklands_plains",
+        "dreadlands", "dreadlands_forest", "dreadlands_mountains", "dreadlands_ocean",
+        "mini", "omothol", "purged");
+    private static final List<String> DIMENSIONS = List.of(
+        "abyssal_wasteland", "dark_realm", "dreadlands", "mini", "omothol");
+    private static final Map<String, String> NATURAL_STRUCTURES = Map.ofEntries(
+        Map.entry("abyruin", "abyruin"),
+        Map.entry("abyssal_stronghold", "abyssal_stronghold"),
+        Map.entry("chagaroth_lair", "chagaroth_lair"),
+        Map.entry("dark_ritual_grounds", "dark_ritual_grounds"),
+        Map.entry("dark_shrine", "dark_shrine"),
+        Map.entry("dreadlands_mineshaft", "dreadlands_mineshaft"),
+        Map.entry("graveyard", "graveyard"),
+        Map.entry("omothol_city", "omothol"),
+        Map.entry("omothol_storage", "omothol"),
+        Map.entry("omothol_temple", "omothol"),
+        Map.entry("omothol_tower", "omothol"),
+        Map.entry("shoggoth_pit", "shoggoth_pit"),
+        Map.entry("shoggoth_pit_river", "shoggoth_pit_river"));
     private static final List<String> ABYSSAL_WASTELAND_BIOMES = List.of(
         "abyssal_wastelands", "abyssal_swamp", "abyssal_desert", "abyssal_plateau", "coralium_lake");
     private static final List<String> ABYSSAL_WASTELAND_MONSTERS = List.of(
@@ -51,48 +116,162 @@ public final class WorldgenResourceAudit {
     private WorldgenResourceAudit() {}
 
     public static void validate() {
-        for (String id : FEATURE_IDS) {
-            readJson("worldgen/configured_feature/" + id + ".json");
-            JsonObject placed = readJson("worldgen/placed_feature/" + id + ".json");
-            require(ACRef.id(id).toString().equals(placed.get("feature").getAsString()),
-                "placed feature does not reference its configured feature: " + id);
+        for (Map.Entry<String, String> feature : NATURAL_FEATURES.entrySet()) {
+            readJson("worldgen/configured_feature/" + feature.getValue() + ".json");
+            JsonObject placed = readJson("worldgen/placed_feature/" + feature.getKey() + ".json");
+            require(ACRef.id(feature.getValue()).toString().equals(placed.get("feature").getAsString()),
+                "placed feature does not reference its configured feature: " + feature.getKey());
         }
-        for (String block : ORE_BLOCKS) {
+        for (String block : ORES.values()) {
             ResourceLocation id = ACRef.id(block);
             require(BuiltInRegistries.BLOCK.containsKey(id), "worldgen references unregistered block " + id);
         }
+        validateOres();
+        validateBiomeOwnedFeaturesAndCarvers();
+        validateDimensions();
         validateLoaderPlacement("forge");
         validateLoaderPlacement("neoforge");
+        validateLoaderParity();
         validateAbyssalWastelandSpawns();
         validateLegacyEcology();
         validateTerrainDensityGuards();
-        validateStructure("dark_shrine");
-        validateStructure("dark_ritual_grounds");
-        validateStructure("shoggoth_pit");
-        validateStructure("shoggoth_pit_river");
+        for (Map.Entry<String, String> structure : NATURAL_STRUCTURES.entrySet()) {
+            validateStructure(structure.getKey(), structure.getValue());
+        }
+        readJson("worldgen/structure/ethaxium_house.json");
+        readJson("worldgen/structure/jzahar_temple.json");
+        requireMissingResource("worldgen/structure_set/ethaxium_house.json");
+        requireMissingResource("worldgen/structure_set/jzahar_temple.json");
         validateDarkShrinePlacement();
         validateDarklandsCompanionPlacement();
         validateShoggothPlacement("shoggoth_pit");
         validateShoggothPlacement("shoggoth_pit_river");
-        System.out.printf("RR_WORLD_RESOURCE_AUDIT_OK features=%d blocks=%d loaders=2 structures=4 biomeSpawns=5x10 legacyEcology=3 terrainBounds=2%n",
-            FEATURE_IDS.size(), ORE_BLOCKS.size());
+        System.out.printf("RR_WORLD_RESOURCE_AUDIT_OK naturalFeatures=%d ores=%d modifiers=%d loaders=2 carvers=%d biomes=%d dimensions=%d naturalStructures=%d biomeSpawns=5x10 legacyEcology=3 terrainBounds=2%n",
+            NATURAL_FEATURES.size(), ORES.size(), MODIFIERS.size(), CARVERS.size(), BIOMES.size(),
+            DIMENSIONS.size(), NATURAL_STRUCTURES.size());
     }
 
     private static void validateLoaderPlacement(String loader) {
-        StringBuilder placement = new StringBuilder();
+        Map<String, Integer> placements = new HashMap<>();
         for (String modifier : MODIFIERS) {
-            placement.append(readResource(loader + "/biome_modifier/" + modifier + ".json"));
+            JsonObject json = readJson(loader + "/biome_modifier/" + modifier + ".json");
+            require((loader + ":add_features").equals(json.get("type").getAsString()),
+                loader + " biome modifier has a non-data feature type: " + modifier);
+            require(json.has("biomes") && json.has("step"),
+                loader + " biome modifier is missing its biome or generation step: " + modifier);
+            JsonElement features = json.get("features");
+            require(features != null, loader + " biome modifier has no placed features: " + modifier);
+            if (features.isJsonArray()) {
+                for (JsonElement feature : features.getAsJsonArray()) {
+                    placements.merge(feature.getAsString(), 1, Integer::sum);
+                }
+            } else {
+                placements.merge(features.getAsString(), 1, Integer::sum);
+            }
         }
-        for (String id : FEATURE_IDS) {
-            require(placement.indexOf(ACRef.id(id).toString()) >= 0,
-                loader + " placement is missing " + ACRef.id(id));
+        Set<String> expected = new HashSet<>();
+        for (String id : NATURAL_FEATURES.keySet()) {
+            if (!BIOME_OWNED_FEATURES.contains(id)) expected.add(ACRef.id(id).toString());
+        }
+        require(placements.keySet().equals(expected),
+            loader + " natural feature closure changed: " + placements.keySet());
+        for (Map.Entry<String, Integer> placement : placements.entrySet()) {
+            require(placement.getValue() == 1,
+                loader + " placed feature is injected more than once: " + placement.getKey());
         }
     }
 
-    private static void validateStructure(String id) {
-        readJson("worldgen/structure/" + id + ".json");
-        readJson("worldgen/structure_set/" + id + ".json");
-        readJson("tags/worldgen/biome/has_structure/" + id + ".json");
+    private static void validateLoaderParity() {
+        for (String modifier : MODIFIERS) {
+            JsonObject forge = readJson("forge/biome_modifier/" + modifier + ".json");
+            JsonObject neoforge = readJson("neoforge/biome_modifier/" + modifier + ".json");
+            for (String field : List.of("biomes", "features", "step")) {
+                require(forge.get(field).equals(neoforge.get(field)),
+                    "loader biome modifier mismatch for " + modifier + " field " + field);
+            }
+        }
+    }
+
+    private static void validateOres() {
+        for (Map.Entry<String, String> ore : ORES.entrySet()) {
+            JsonObject configured = readJson("worldgen/configured_feature/" + ore.getKey() + ".json");
+            require("minecraft:ore".equals(configured.get("type").getAsString()),
+                ore.getKey() + " must use the vanilla data-driven ore feature");
+            JsonArray targets = configured.getAsJsonObject("config").getAsJsonArray("targets");
+            require(targets != null && !targets.isEmpty(), ore.getKey() + " has no replacement target");
+            boolean producesExpectedBlock = false;
+            for (JsonElement target : targets) {
+                JsonObject state = target.getAsJsonObject().getAsJsonObject("state");
+                producesExpectedBlock |= state != null
+                    && ACRef.id(ore.getValue()).toString().equals(state.get("Name").getAsString());
+            }
+            require(producesExpectedBlock,
+                ore.getKey() + " does not produce " + ACRef.id(ore.getValue()));
+
+            JsonArray placement = readJson("worldgen/placed_feature/" + ore.getKey() + ".json")
+                .getAsJsonArray("placement");
+            Set<String> placementTypes = new HashSet<>();
+            for (JsonElement element : placement) {
+                placementTypes.add(element.getAsJsonObject().get("type").getAsString());
+            }
+            require(placementTypes.containsAll(Set.of("minecraft:count", "minecraft:in_square",
+                    "minecraft:height_range", "minecraft:biome")),
+                ore.getKey() + " is missing a modern placed-feature modifier: " + placementTypes);
+        }
+        JsonObject swampConfigured = readJson("worldgen/configured_feature/coralium_swamp_ores.json");
+        require("abyssalcraft:coralium_swamp_ores".equals(swampConfigured.get("type").getAsString()),
+            "Coralium swamp ore passes must remain data-configured");
+        JsonArray swampPlacement = readJson("worldgen/placed_feature/coralium_swamp_ores.json")
+            .getAsJsonArray("placement");
+        require(swampPlacement.size() == 1
+                && "minecraft:biome".equals(swampPlacement.get(0).getAsJsonObject().get("type").getAsString()),
+            "Coralium swamp ore passes must remain biome-checked placed-feature data");
+    }
+
+    private static void validateBiomeOwnedFeaturesAndCarvers() {
+        StringBuilder biomeData = new StringBuilder();
+        for (String biome : BIOMES) {
+            JsonObject json = readJson("worldgen/biome/" + biome + ".json");
+            require(json.has("carvers") && json.has("features"),
+                "worldgen biome is missing carvers or features: " + biome);
+            biomeData.append(json);
+        }
+        for (String feature : BIOME_OWNED_FEATURES) {
+            require(biomeData.indexOf(ACRef.id(feature).toString()) >= 0,
+                "biome-owned placed feature is not referenced: " + feature);
+        }
+        for (Map.Entry<String, String> carver : CARVERS.entrySet()) {
+            JsonObject configured = readJson("worldgen/configured_carver/" + carver.getKey() + ".json");
+            require(carver.getValue().equals(configured.get("type").getAsString()),
+                "configured carver type changed: " + carver.getKey());
+            require(biomeData.indexOf(ACRef.id(carver.getKey()).toString()) >= 0,
+                "configured carver is not referenced by a biome: " + carver.getKey());
+        }
+    }
+
+    private static void validateDimensions() {
+        for (String dimension : DIMENSIONS) {
+            readJson("dimension_type/" + dimension + ".json");
+            readJson("worldgen/noise_settings/" + dimension + ".json");
+            JsonObject generator = readJson("dimension/" + dimension + ".json").getAsJsonObject("generator");
+            require("minecraft:noise".equals(generator.get("type").getAsString()),
+                "dimension does not use the data-driven noise generator: " + dimension);
+            require(ACRef.id(dimension).toString().equals(generator.get("settings").getAsString()),
+                "dimension does not reference its noise settings: " + dimension);
+        }
+    }
+
+    private static void validateStructure(String id, String biomeTag) {
+        JsonObject structure = readJson("worldgen/structure/" + id + ".json");
+        require(("#" + ACRef.id("has_structure/" + biomeTag)).equals(structure.get("biomes").getAsString()),
+            "structure does not reference its biome tag: " + id);
+        JsonArray structures = readJson("worldgen/structure_set/" + id + ".json")
+            .getAsJsonArray("structures");
+        require(structures.size() == 1
+                && ACRef.id(id).toString().equals(structures.get(0).getAsJsonObject()
+                    .get("structure").getAsString()),
+            "structure set does not reference exactly its structure: " + id);
+        readJson("tags/worldgen/biome/has_structure/" + biomeTag + ".json");
     }
 
     private static void validateDarkShrinePlacement() {
