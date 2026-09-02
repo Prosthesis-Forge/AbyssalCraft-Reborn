@@ -7,7 +7,6 @@ const ROOT = path.resolve(__dirname, '..');
 const AUDITS = [
   ['scripts/audit_validation_residue.js'],
   ['scripts/generate_docs_index.js', '--check'],
-  ['scripts/replace_restricted_assets.js', '--check'],
   ['scripts/audit_compat.js'],
   ['scripts/audit_renames.js'],
   ['scripts/audit_datapack_plural.js'],

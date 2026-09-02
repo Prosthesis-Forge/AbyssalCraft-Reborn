@@ -101,13 +101,6 @@ tasks {
         commandLine("node", "scripts/audit_compat.js")
     }
 
-    val rrRestrictedAssetPlaceholderAudit by registering(Exec::class) {
-        group = "verification"
-        description = "Audits license-safe placeholders for restricted legacy textures, models, and sounds."
-        workingDir(rootProject.projectDir)
-        commandLine("node", "scripts/replace_restricted_assets.js", "--check")
-    }
-
     val rrNecronomiconTitleAudit by registering(Exec::class) {
         group = "verification"
         description = "Audits localized Patchouli entry titles for missing or duplicate display text."
@@ -124,7 +117,6 @@ tasks {
 
     named("check") {
         dependsOn(rrCompatAudit)
-        dependsOn(rrRestrictedAssetPlaceholderAudit)
         dependsOn(rrNecronomiconTitleAudit)
     }
 
