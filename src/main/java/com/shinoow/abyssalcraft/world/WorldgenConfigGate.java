@@ -76,6 +76,8 @@ public final class WorldgenConfigGate {
         }
         if (!AbyssalCraft.MODID.equals(id.getNamespace())) return true;
         return switch (id.getPath()) {
+            case "coralium_swamp_ores", "ore_coralium_swamp", "ore_coralium_ocean",
+                 "ore_coralium_deep_ocean" -> ACConfig.generateCoraliumOre.get();
             case "ore_nitre" -> ACConfig.generateNitreOre.get();
             case "ore_abyssalnite" -> ACConfig.generateAbyssalniteOre.get();
             case "ore_abyssal_coralium" -> ACConfig.generateAbyssalCoraliumOre.get();

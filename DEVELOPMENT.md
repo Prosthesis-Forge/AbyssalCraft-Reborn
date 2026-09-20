@@ -4,7 +4,7 @@
 > 每完成一项开发或验证后，请更新第 7/8/9 节（当前状态 / TODO / 变更日志）。
 > AI 助手（GitHub Copilot）会在每次会话开始时读取本文件，并在推进后回写更新。
 >
-> 最后更新：2026-07-27
+> 最后更新：2026-09-20
 
 ---
 
@@ -102,6 +102,8 @@ src/main/resources/
 > Agent 自动实现与 Gate 已完成至 `M10`：R4/R5 代码 Gate、世界保真矩阵、27/27 disruption、NET/GUI/FX/JEI/SYSTEM/ADV-API、全资产/datagen、compat/rename、双节点 build/server/restart 与隔离客户端 TitleScreen smoke 均☑。标题屏 smoke 只证明客户端初始化和资源烘焙，不替代真人视觉、音频、交互或玩法验收。
 >
 > 2026-07-31 原版行为复审发现并补齐特殊武器、Remnant/Hardcore/Boss 死亡、世界生态、结构 marker 与 Shadow Shoggoth 渲染等隐藏生产差异；这些差异未被旧资源计数 Gate 捕获。当前生产实现重新闭合后，剩余车道为独立真人 `U-*`/`U-GATE`，以及明确依赖 `U-GATE` 的 T11.3/T11.4/R8-Gate/M11。自动报告、构建产物和发布预检不能代替这些真人证据，也不得提前关闭最终发布 Gate。
+
+- [x] 2026-09-20 **主世界 Coralium Ore 分布恢复**：在保留 `coralium_ore_generation=[12,8,40]` 动态配置和专属 Coralium Infested Swamp 双 pass 的基础上，恢复 1.12.2 普通 swamp（6 次、Y0..39）、ocean（12 次、Y0..39）与 deep ocean（12 次、Y-20..19）规则。四条 pass 使用配置化 Feature Codec，群系归属由 biome tag、configured/placed feature 和 Forge/NeoForge modifier 表达；资源审计更新为 `naturalFeatures=29 modifiers=19 loaders=2`。双端完整 build 通过；Neo 1.21.1 新区块实测分别为 38/57/24 块，客户端通过 quick play 实际进入 `ss` 世界。完整 `runData` 在 worldgen 审计通过后被既有 `dreadguard.death` 无 sound variant 门禁中止，该无关缺陷未在本任务中修改。
 
 - [x] **死灵之书 Patchouli 功能迁移**：Forge/NeoForge 均将 Patchouli 设为 required dependency；保留五个 AbyssalCraft 书 Item、PE 与潜行动作，普通右键分别打开五本独立且严格累积的数据书。`PatchouliBookData` 生成 401 条 manifest、42 项五分类 research quest/公开 goal advancement、旧页门禁、双版本 advancement schema、动作模板和 crafting 快速查找；`PatchouliActionComponent` 承担页面研读/法术书入口，`PatchouliManifestComponent` 从权威目录展示 62 ritual、14 spell、3 Place of Power 和研究条件。`ResearchAdvancementCompat` 双向合并旧 NecroData 与 advancement，并同步全知识 toggle；旧 `NecronomiconScreen`/`NecronomiconEntry`/`ACNecronomicon` 已删除。自动客户端操作已取消，双端五本书、锁定/回填、动作和跳转在全部实现收口后按统一人工清单测试。当前 Forge/Neo `compileJava --rerun-tasks` 均通过。
 - [x] **Patchouli 条目标题人工优化**：322 个旧页改用独立的玩家向双语标题，按正文主题区分概览/起源/用途/合成/运作；18 个无产物仪式和 3 个力量之地使用专用短标题。最高阶书从 26 组重复、319 个受影响条目降为 0；`scripts/audit_necronomicon_titles.js` 已接入 `check`，覆盖五本书 x 八语言共 14,056 个显示视图，要求 missing=0、duplicateValues=0。
@@ -278,6 +280,7 @@ src/main/resources/
 
 ## 9. 变更日志 (Changelog)
 
+- **2026-09-20**：恢复主世界普通 swamp/ocean/deep ocean 的 Coralium Ore 自然生成，并保留动态配置与专属珊瑚沼泽规则。新增配置化 Feature Codec、三组 placed feature、可扩展 biome tag 与双 loader modifier；Neo 新区块统计为 38/57/24，双端 build 与客户端实际进世界通过。
 - **当前**：人工优化 Patchouli 条目标题。旧页不再继承“实体/材料/特殊合成”等章节泛称；仪式标题补齐“启门仪式、沉睡者仪式、唤醒扎哈尔”等具体名称。五本书在八语言下的最终显示标题均无重复，并新增永久 Gradle check 审计。
 - **当前**：死灵之书 UI 迁移到 Patchouli。新增五本累积数据书、401 manifest、42 research advancement/quest、NecroData 双向 backfill、页面动作、法术书入口、权威 ritual/spell/PoP 结构化页和 recipe 快速查找；删除旧自定义 Screen。视觉占位暂不处理，所有客户端交互在最终统一人工矩阵中验收。
 

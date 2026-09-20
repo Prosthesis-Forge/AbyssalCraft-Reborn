@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#abyssalcraft:has_coralium_ore_swamp",
+  "features": ["abyssalcraft:ore_coralium_swamp"],
+  "step": "underground_ores"
+}

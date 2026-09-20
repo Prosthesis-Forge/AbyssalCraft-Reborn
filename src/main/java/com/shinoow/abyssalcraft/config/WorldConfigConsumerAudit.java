@@ -34,7 +34,7 @@ public final class WorldConfigConsumerAudit {
         active(entries, "generateGraveyards", "structure abyssalcraft:graveyard via ACStructure");
         active(entries, "generateOmotholStructures", "structures abyssalcraft:omothol_city/temple/tower/storage and ethaxium_house");
         active(entries, "useAmplifiedWorldType", "ConfigurableAmplifiedOffset in all four dimension noise settings");
-        active(entries, "generateCoraliumOre", "placed feature abyssalcraft:coralium_swamp_ores via CoraliumSwampOreFeature");
+        active(entries, "generateCoraliumOre", "configured/placed features abyssalcraft:coralium_swamp_ores and ore_coralium_* via CoraliumSwampOreFeature");
         activeOre(entries, "generateNitreOre", "ore_nitre");
         activeOre(entries, "generateAbyssalniteOre", "ore_abyssalnite");
         activeOre(entries, "generateAbyssalCoraliumOre", "ore_abyssal_coralium");

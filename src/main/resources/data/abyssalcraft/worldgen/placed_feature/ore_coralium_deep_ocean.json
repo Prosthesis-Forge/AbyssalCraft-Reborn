@@ -1,0 +1,6 @@
+{
+  "feature": "abyssalcraft:ore_coralium_deep_ocean",
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
+}

@@ -37,6 +37,9 @@ public final class WorldgenResourceAudit {
         Map.entry("lake_liquid_antimatter", "lake_liquid_antimatter"),
         Map.entry("lake_liquid_coralium", "lake_liquid_coralium"),
         Map.entry("mini_pillar", "mini_pillar"),
+        Map.entry("ore_coralium_deep_ocean", "ore_coralium_deep_ocean"),
+        Map.entry("ore_coralium_ocean", "ore_coralium_ocean"),
+        Map.entry("ore_coralium_swamp", "ore_coralium_swamp"),
         Map.entry("ore_abyssal_coralium", "ore_abyssal_coralium"),
         Map.entry("ore_abyssal_diamond", "ore_abyssal_diamond"),
         Map.entry("ore_abyssal_gold", "ore_abyssal_gold"),
@@ -69,7 +72,9 @@ public final class WorldgenResourceAudit {
         "feature_coralium_infested_swamp_ores", "feature_darklands_tree_base",
         "feature_darklands_tree_forest", "feature_darklands_tree_sparse", "feature_dead_tree",
         "feature_dreadlands_ores", "feature_dreadlands_stalagmite", "feature_dreadlands_tree",
-        "feature_lake_liquid_coralium", "feature_shoggoth_monolith", "feature_world_ores");
+        "feature_lake_liquid_coralium", "feature_overworld_coralium_deep_ocean",
+        "feature_overworld_coralium_ocean", "feature_overworld_coralium_swamp",
+        "feature_shoggoth_monolith", "feature_world_ores");
     private static final Set<String> BIOME_OWNED_FEATURES = Set.of("mini_pillar");
     private static final Map<String, String> CARVERS = Map.of(
         "abyssal_cave", "minecraft:cave",
@@ -218,14 +223,27 @@ public final class WorldgenResourceAudit {
                     "minecraft:height_range", "minecraft:biome")),
                 ore.getKey() + " is missing a modern placed-feature modifier: " + placementTypes);
         }
-        JsonObject swampConfigured = readJson("worldgen/configured_feature/coralium_swamp_ores.json");
-        require("abyssalcraft:coralium_swamp_ores".equals(swampConfigured.get("type").getAsString()),
-            "Coralium swamp ore passes must remain data-configured");
-        JsonArray swampPlacement = readJson("worldgen/placed_feature/coralium_swamp_ores.json")
+        validateConfiguredCoraliumPass("coralium_swamp_ores", 1, 0, true);
+        validateConfiguredCoraliumPass("ore_coralium_swamp", 2, 0, false);
+        validateConfiguredCoraliumPass("ore_coralium_ocean", 1, 0, false);
+        validateConfiguredCoraliumPass("ore_coralium_deep_ocean", 1, -20, false);
+    }
+
+    private static void validateConfiguredCoraliumPass(String id, int attemptDivisor,
+                                                         int yOffset, boolean replaceExistingOres) {
+        JsonObject configured = readJson("worldgen/configured_feature/" + id + ".json");
+        require("abyssalcraft:coralium_swamp_ores".equals(configured.get("type").getAsString()),
+            id + " must use the configurable Coralium ore feature");
+        JsonObject config = configured.getAsJsonObject("config");
+        require(config.get("attempt_divisor").getAsInt() == attemptDivisor
+                && config.get("y_offset").getAsInt() == yOffset
+                && config.get("replace_existing_ores").getAsBoolean() == replaceExistingOres,
+            id + " Coralium ore parameters changed");
+        JsonArray placement = readJson("worldgen/placed_feature/" + id + ".json")
             .getAsJsonArray("placement");
-        require(swampPlacement.size() == 1
-                && "minecraft:biome".equals(swampPlacement.get(0).getAsJsonObject().get("type").getAsString()),
-            "Coralium swamp ore passes must remain biome-checked placed-feature data");
+        require(placement.size() == 1
+                && "minecraft:biome".equals(placement.get(0).getAsJsonObject().get("type").getAsString()),
+            id + " must remain a biome-checked placed feature");
     }
 
     private static void validateBiomeOwnedFeaturesAndCarvers() {

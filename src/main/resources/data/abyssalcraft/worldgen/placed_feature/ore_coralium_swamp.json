@@ -1,0 +1,6 @@
+{
+  "feature": "abyssalcraft:ore_coralium_swamp",
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
+}

@@ -182,7 +182,7 @@ AbyssalCraft 的世界生成：4 个自定义维度（Abyssal Wasteland / Dreadl
 
 - **四维地形**：AW 使用真实 Liquid Coralium 海并建立 `plateau > base > coralium_lake`；Dreadlands 建立 `mountains > base > ocean`、无露天 lava 海且低层洞腔可灌 lava；Omothol 使用 End 噪声形成悬空岛体；Dark Realm 由 `DarkRealmCavityMask` 以固定 seed `1251393890L` 提供 world-seed 无关洞腔。
 - **材料与装饰**：Liquid Antimatter 完整 source/flowing/block/bucket 双加载器注册并恢复接触语义；两湖改真实流体；dead tree 改专属 `dead_tree_log` 和旧式枝根轮廓；三 configured carver 已按目标群系挂接。
-- **第六群系**：`coralium_infested_swamp` 经 TerraBlender 注入主世界，含 antimatter 湖、两类 Coralium ore 与旧式植被；不加入 `is_darklands` tag，避免共享逻辑泄漏。两类矿物 pass 由 `coralium_swamp_ores` 自定义 Feature 保留运行时三元配置，但注册、configured/placed feature 与双 loader biome modifier 均走现代数据包系统。
+- **主世界 Coralium Ore**：`coralium_infested_swamp` 经 TerraBlender 注入主世界，含 antimatter 湖、两类 Coralium ore 与旧式植被；不加入 `is_darklands` tag，避免共享逻辑泄漏。`CoraliumSwampOreFeature` 通过数据 Codec 同时承载专属群系、普通沼泽、普通海洋和深海四条 pass，继续读取运行时三元配置 `[attempts, veinSize, maximumY]`。普通沼泽使用半数 attempts、Y `0..maximumY-1`；普通海洋使用全部 attempts、同一高度；深海使用全部 attempts、Y 偏移 `-20`。群系选择由可扩展 biome tag、configured/placed feature 与双 loader biome modifier 完成。
 - **模板转换**：36 个 DataVersion 1343 模板无需人工结构方块重存。`scripts/convert_legacy_structures.js` 以 manifest + 54 个旧 AC palette ID 显式映射确定性转换，未知 ID 硬失败；另将 Ethaxium House 编译为第 37 模板。Forge 打包 `structures/legacy/*.nbt`，Neo 打包 `structure/legacy/*.nbt`。
 - **结构运行时**：`LegacyTemplatePiece`/`LegacyStructureLayout` 放置 Graveyard、Shoggoth Pit、Omothol、Chagaroth、Jzahar 等模板布局并处理 DATA marker；满 PE Idol、Graveyard 固定三树种、Omothol 四级 pedestal/职业 Remnant/crate、statue 朝向、crystal 概率、biomass cooldown、ooze 与 lock 均恢复专用语义。House 与 Chains 已实现。Dreadlands Mineshaft/Abyssal Stronghold 采用现代 vanilla 拓扑基线，并通过只在对应 AC structure ID 活跃时生效的 Mixin 映射 Dreadwood/Abyssal palette 与 `chests/{mineshaft,stronghold_corridor,stronghold_crossing}`；原版结构不受影响。
 
@@ -193,11 +193,12 @@ AbyssalCraft 的世界生成：4 个自定义维度（Abyssal Wasteland / Dreadl
 - Neo 全新专服：第六群系定位 `[-240,93,-608]`；AW plateau `Y68`、lake `Y55`、16x16x6 区域含 912 Liquid Coralium；Dread mountains `Y79`、ocean `Y64`、海平面 lava=0；Omothol `Y10` 空气且同列岛面 `Y185`/`Y184` Omothol Stone；Dark Realm 固定层洞腔成立。
 - Neo 结构：Chains、Ethaxium House、Omothol City、Chagaroth Lair、Mineshaft、Stronghold 均生成；Mineshaft/Stronghold 可自然 locate。Mineshaft 实测 **109 Dreadwood** 且最近矿车箱为 `abyssalcraft:chests/mineshaft`；Stronghold 实测 **1201 Abyssal Stone Brick**；AC corridor loot 可加载。停服后同世界重启 `Done (2.081s)`，House 区仍有 **423 Ethaxium Brick**。
 - Forge 新 Mixin 抽查：Mineshaft 实测 **46 Dreadwood** 且最近矿车箱为 AC mineshaft loot；Stronghold 实测 **1958 Abyssal Stone Brick**。两服均干净 stop 并保存所有维度。
+- Neo 1.21.1 主世界 Coralium Ore 新区块抽查：普通 swamp Y0..39 **38 块**、ocean Y0..39 **57 块**、deep_ocean Y-20..19 **24 块**；客户端随后通过 `--quickPlaySingleplayer ss` 启动集成服务器，玩家实际进入世界。
 - `/place` vanilla Mineshaft/Stronghold 会输出 `Unprimed heightmap`/`mark a block for PostProcessing` 诊断，但命令最终成功；自然 `/locate` 与新区块生成路径不依赖该调试命令的未完成 chunk 状态。
 
 ### 14.3 自动闭包后的人工边界
 
-- **T5.4c/T5.6c/T5.8d/T5.9b 自动部分已闭合**：旧噪声 oracle、结构 host/marker、官方刷怪候选与固定性能路线已进入双端永久 Gate；资源审计覆盖 26 个自然 placed feature、12 个 vanilla ore feature + 1 个 Coralium 双 pass 自定义 feature、16 组双 loader biome modifier、5 个 configured carver、19 个 biome、5 个数据维度与 13 个自然 structure set，结构自测为 `markerHosts=5 treeSpecies=3`。
+- **T5.4c/T5.6c/T5.8d/T5.9b 自动部分已闭合**：旧噪声 oracle、结构 host/marker、官方刷怪候选与固定性能路线已进入双端永久 Gate；资源审计覆盖 29 个自然 placed feature、12 个 vanilla ore feature + 4 个配置化 Coralium pass、19 组双 loader biome modifier、5 个 configured carver、19 个 biome、5 个数据维度与 13 个自然 structure set，结构自测为 `markerHosts=5 treeSpecies=3`。
 - **仍需真人证据**：四维地形和结构的双端 spectator 观感、模板旋转/拼缝、植物/矿脉/被动动物的实际长时密度，以及玩家正常 portal 链分别归 `U-WORLD/U-R4`。自动服务器证据不能替代这些验收。
 
 ### 14.4 Shoggoth Lair 定位闭环（2026-07-29）
@@ -259,6 +260,7 @@ RR_WORLD_FIXTURE_OK templates=37 procedural=2 paletteEntries=<n> blocks=<n> mark
 
 ## 修订日志
 
+- 2026-09-20：恢复 1.12.2 主世界普通沼泽、普通海洋和深海 Coralium Ore 分布；四条 pass 共用动态三元配置和数据 Codec，通过 biome tag + configured/placed feature + Forge/NeoForge modifier 挂载。双端 build、worldgen 资源审计与 Neo 新区块三群系统计通过，客户端实际进入世界。
 - 2026-07-31：原版复审补回五 Darklands 的 sheep/pig/chicken/cow、AW thistle/thorn、Dreadlands `7 × size 24` Elysian Stone；动态 marker 恢复 Idol、三树种固定 Graveyard tree、pedestal、Remnant profession、crate/crystal/statue/biomass 等专用语义。双端 `runData` 与正式 build 通过。
 - 2026-07-25：RR-WORLD 自动切片收口（§14）：真实世界材料/carver、四维现代混合地形、第六群系、36+House 模板转换与布局、Chains、Mineshaft/Stronghold AC palette+loot 通过双端 compile/runData/production JAR/runServer 与 Neo 重启矩阵。将旧噪声 oracle、动态 marker 真实玩法和人工视觉拆为独立未完成任务。
 - 2026-07-24：Agent C 补齐五 Darklands（§13）：required TerraBlender 双版本依赖、Overworld Region、surface rules、五 biome、三档树特征与 Dreadlands 基础 Darklands；双端五 `/locate`、AW 负测、Dreadlands 正测和完整 build 通过。`coralium_infested_swamp`、自然刷怪统计与地形观感仍显式待办。

@@ -18,6 +18,7 @@ import com.shinoow.abyssalcraft.world.density.DarkRealmCavityMask;
 import com.shinoow.abyssalcraft.world.density.ConfigurableAmplifiedOffset;
 import com.shinoow.abyssalcraft.world.feature.AbyssalWastelandPlantsFeature;
 import com.shinoow.abyssalcraft.world.feature.DeadTreeFeature;
+import com.shinoow.abyssalcraft.world.feature.CoraliumOreConfiguration;
 import com.shinoow.abyssalcraft.world.feature.CoraliumSwampOreFeature;
 import com.shinoow.abyssalcraft.world.feature.ChainsFeature;
 import com.shinoow.abyssalcraft.world.feature.MiniPillarFeature;
@@ -77,7 +78,7 @@ public final class ModWorldgen {
         FEATURES.register("dead_tree", () -> new DeadTreeFeature(BlockStateConfiguration.CODEC));
     /** Coralium Infested Swamp's two legacy ore passes, executed once per generated chunk. */
     public static final Supplier<CoraliumSwampOreFeature> CORALIUM_SWAMP_ORES =
-        FEATURES.register("coralium_swamp_ores", () -> new CoraliumSwampOreFeature(NoneFeatureConfiguration.CODEC));
+        FEATURES.register("coralium_swamp_ores", () -> new CoraliumSwampOreFeature(CoraliumOreConfiguration.CODEC));
     public static final Supplier<AbyssalWastelandPlantsFeature> ABYSSAL_WASTELAND_PLANTS =
         FEATURES.register("abyssal_wasteland_plants", () -> new AbyssalWastelandPlantsFeature(NoneFeatureConfiguration.CODEC));
     public static final Supplier<ChainsFeature> CHAINS =

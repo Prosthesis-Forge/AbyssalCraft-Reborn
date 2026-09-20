@@ -10,21 +10,20 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import com.shinoow.abyssalcraft.config.ACConfig;
 import com.shinoow.abyssalcraft.config.ComplexConfig;
 import com.shinoow.abyssalcraft.content.block.ore.OreBlocks;
 
-/** The two Coralium ore passes from the legacy Coralium Infested Swamp decorator. */
-public final class CoraliumSwampOreFeature extends Feature<NoneFeatureConfiguration> {
+/** Config-driven Coralium ore passes for Overworld swamps and oceans. */
+public final class CoraliumSwampOreFeature extends Feature<CoraliumOreConfiguration> {
 
-    public CoraliumSwampOreFeature(Codec<NoneFeatureConfiguration> codec) {
+    public CoraliumSwampOreFeature(Codec<CoraliumOreConfiguration> codec) {
         super(codec);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+    public boolean place(FeaturePlaceContext<CoraliumOreConfiguration> context) {
         if (!ACConfig.generateCoraliumOre.get()) {
             return false;
         }
@@ -32,8 +31,11 @@ public final class CoraliumSwampOreFeature extends Feature<NoneFeatureConfigurat
         RandomSource random = context.random();
         BlockPos origin = context.origin();
         int[] settings = ComplexConfig.coraliumOre();
-        int changed = replaceExposedOres(level, random, origin, settings[0], settings[2]);
-        changed += generateStoneVeins(level, random, origin, settings[0], settings[1], settings[2]);
+        CoraliumOreConfiguration config = context.config();
+        int attempts = settings[0] / config.attemptDivisor();
+        int changed = config.replaceExistingOres()
+            ? replaceExposedOres(level, random, origin, attempts, settings[2]) : 0;
+        changed += generateStoneVeins(level, random, origin, attempts, settings[1], settings[2], config.yOffset());
         return changed > 0;
     }
 
@@ -52,12 +54,12 @@ public final class CoraliumSwampOreFeature extends Feature<NoneFeatureConfigurat
     }
 
     private static int generateStoneVeins(WorldGenLevel level, RandomSource random, BlockPos origin,
-                                           int attempts, int veinSize, int maximumY) {
+                                           int attempts, int veinSize, int maximumY, int yOffset) {
         int changed = 0;
         Direction[] directions = Direction.values();
         for (int vein = 0; vein < attempts; vein++) {
             BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(
-                origin.getX() + random.nextInt(16), random.nextInt(Math.max(1, maximumY + 1)),
+                origin.getX() + random.nextInt(16), random.nextInt(Math.max(1, maximumY)) + yOffset,
                 origin.getZ() + random.nextInt(16));
             for (int block = 0; block < veinSize; block++) {
                 if (level.getBlockState(cursor).is(BlockTags.STONE_ORE_REPLACEABLES)) {

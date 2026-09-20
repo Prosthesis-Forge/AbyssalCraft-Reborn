@@ -1,7 +1,6 @@
 {
-  "parent": "abyssalcraft:block/layered_ore",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/stone",
-    "overlay": "abyssalcraft:block/ore_overlay/coralium"
+    "all": "abyssalcraft:block/ore_overlay/coralium"
   }
 }
