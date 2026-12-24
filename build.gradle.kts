@@ -42,12 +42,8 @@ loom {
         useLegacyMixinAp = true
         defaultRefmapName = "$modId.refmap.json"
     }
-    mods {
-        create(modId) {
-            sourceSet(sourceSets.main.get())
-            sourceSet(generated)
-        }
-    }
+    // Loom has a mod for the main source set already; a second one with the same classes would hide this data.
+    mods.named("main") { sourceSet(generated) }
     // Loom's Forge runs do not read [[mixins]] from mods.toml: register the config here.
     forge { mixinConfig("$modId.mixins.json") }
 
