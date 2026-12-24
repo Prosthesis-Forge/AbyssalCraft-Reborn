@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.energy.disruption;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.TamableCompat;

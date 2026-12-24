@@ -7,9 +7,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
@@ -46,7 +47,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
-import com.shinoow.abyssalcraft.content.world.darklands.DarklandsBiomes;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 /** Server-side PE routing core for the Energy Depositioner. */
 public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
@@ -67,8 +68,8 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
     private static final int[] INPUT_SLOT = {0};
     private static final int[] OUTPUT_SLOT = {1};
     private static final Set<ResourceKey<Biome>> DARKLANDS = Set.of(
-        DarklandsBiomes.DARKLANDS, DarklandsBiomes.FOREST, DarklandsBiomes.PLAINS,
-        DarklandsBiomes.HILLS, DarklandsBiomes.MOUNTAINS);
+        ACBiomes.DARKLANDS, ACBiomes.FOREST, ACBiomes.PLAINS,
+        ACBiomes.HILLS, ACBiomes.MOUNTAINS);
 
     private final ManipulatorState manipulatorState = new ManipulatorState();
     private int processingTime;
@@ -179,7 +180,7 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
         }
         for (Map.Entry<ChunkPos, Set<Long>> entry : changedQuartColumns.entrySet()) {
             LevelChunk chunk = server.getChunk(entry.getKey().x, entry.getKey().z);
-            BiomeMutationCompat.rewriteQuartColumns(server, chunk, entry.getValue(), DarklandsBiomes.DARKLANDS);
+            BiomeMutationCompat.rewriteQuartColumns(server, chunk, entry.getValue(), ACBiomes.DARKLANDS);
         }
         return affected;
     }

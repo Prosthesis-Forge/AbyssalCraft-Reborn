@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
@@ -60,13 +60,13 @@ public final class LangValidationData implements DataProvider {
         int blocks = 0;
         int items = 0;
         for (ResourceLocation id : BuiltInRegistries.BLOCK.keySet()) {
-            if (!id.getNamespace().equals(AbyssalCraft.MODID)) continue;
+            if (!id.getNamespace().equals(ModInfo.MOD_ID)) continue;
             blocks++;
             String key = BuiltInRegistries.BLOCK.get(id).getDescriptionId();
             if (!reference.containsKey(key)) missing.add(key + " <- block " + id);
         }
         for (ResourceLocation id : BuiltInRegistries.ITEM.keySet()) {
-            if (!id.getNamespace().equals(AbyssalCraft.MODID)) continue;
+            if (!id.getNamespace().equals(ModInfo.MOD_ID)) continue;
             items++;
             String key = BuiltInRegistries.ITEM.get(id).getDescriptionId();
             if (!reference.containsKey(key)) missing.add(key + " <- item " + id);

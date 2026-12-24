@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 
+import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;

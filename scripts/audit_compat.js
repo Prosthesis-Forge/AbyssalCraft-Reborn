@@ -4,7 +4,7 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const javaRoot = path.join(root, 'src', 'main', 'java');
 const platformRoot = path.join(javaRoot, 'com', 'shinoow', 'abyssalcraft', 'platform');
-const allowedConditions = new Set(['forge', '<1.21', '>=1.21']);
+const allowedConditions = new Set(['forge', 'neoforge', '<1.21', '>=1.21']);
 const loaderReference = /\bnet\.(?:minecraftforge|neoforged)\./;
 const directive = /^\s*(?:\*\/)?\/\/\?\s*(if\s+([^\s{]+)\s*\{|\}\s*else\s*\{|\})/;
 const errors = [];
@@ -43,7 +43,7 @@ for (const file of javaFiles) {
             stack.push({ condition, hasElse: false, line: index + 1 });
             conditions.add(condition);
             if (!file.startsWith(platformRoot + path.sep)) {
-                if (condition === 'forge') {
+                if (condition === 'forge' || condition === 'neoforge') {
                     errors.push(`${path.relative(root, file)}:${index + 1} uses a loader fork outside platform/**`);
                 } else {
                     businessVersionForks++;
@@ -73,7 +73,7 @@ const platformSources = new Map(javaFiles
     .filter(file => file.startsWith(platformRoot + path.sep))
     .map(file => [path.basename(file, '.java'), fs.readFileSync(file, 'utf8')]));
 const forkSymbols = new Set(platformForks.map(fork => fork.symbol));
-const reachable = new Set(['ModBootstrapCompat']);
+const reachable = new Set(['ModEntrypoint']);
 const mixinConfig = JSON.parse(fs.readFileSync(path.join(root, 'src', 'main', 'resources', 'abyssalcraft.mixins.json'), 'utf8'));
 for (const entry of [...(mixinConfig.mixins || []), ...(mixinConfig.client || []), ...(mixinConfig.server || [])]) {
     reachable.add(entry.substring(entry.lastIndexOf('.') + 1));

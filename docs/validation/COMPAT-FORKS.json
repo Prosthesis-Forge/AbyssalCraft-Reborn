@@ -31,7 +31,7 @@
         "L-BUS",
         "L-REG"
       ],
-      "consumer": "ModBootstrapCompat"
+      "consumer": "ModEntrypoint"
     },
     "ArmorCompat": {
       "families": [
@@ -88,7 +88,7 @@
         "L-BUS",
         "L-REG"
       ],
-      "consumer": "ModBootstrapCompat"
+      "consumer": "ModEntrypoint"
     },
     "ClientHooksCompat": {
       "families": [
@@ -101,7 +101,7 @@
       "families": [
         "L-BUS"
       ],
-      "consumer": "ModBootstrapCompat -> ClientItemProperties"
+      "consumer": "ModEntrypoint -> ClientItemProperties"
     },
     "ClientScreenCompat": {
       "families": [
@@ -126,7 +126,7 @@
       "families": [
         "L-REG"
       ],
-      "consumer": "ModBootstrapCompat"
+      "consumer": "ModEntrypoint"
     },
     "ContainerCompat": {
       "families": [
@@ -264,18 +264,18 @@
       ],
       "consumer": "knowledge/gameplay hooks"
     },
+    "IgniteCompat": {
+      "families": [
+        "V-WORLD"
+      ],
+      "consumer": "ignition consumers"
+    },
     "IMCCompat": {
       "families": [
         "L-BUS",
         "L-REG"
       ],
       "consumer": "integration bootstrap"
-    },
-    "IgniteCompat": {
-      "families": [
-        "V-WORLD"
-      ],
-      "consumer": "ignition consumers"
     },
     "InteractiveBlockCompat": {
       "families": [
@@ -308,11 +308,11 @@
       ],
       "consumer": "spirit transfer storage"
     },
-    "KnowledgeSetupCompat": {
+    "LifecycleCompat": {
       "families": [
         "L-BUS"
       ],
-      "consumer": "ModBootstrapCompat"
+      "consumer": "ModEntrypoint"
     },
     "LineRenderCompat": {
       "families": [
@@ -320,27 +320,7 @@
         "L-HOOK",
         "V-RENDER"
       ],
-      "consumer": "LineEffectRenderer / ModBootstrapCompat"
-    },
-    "LiquidAntimatterCompat": {
-      "families": [
-        "L-BUS",
-        "L-REG"
-      ],
-      "consumer": "antimatter fluid/block"
-    },
-    "LiquidCoraliumCompat": {
-      "families": [
-        "L-BUS",
-        "L-REG"
-      ],
-      "consumer": "coralium fluid/block"
-    },
-    "LoaderCompat": {
-      "families": [
-        "L-REG"
-      ],
-      "consumer": "client optional-mod detection"
+      "consumer": "LineEffectRenderer / ModEntrypoint"
     },
     "MachineCapabilityCompat": {
       "families": [
@@ -401,12 +381,25 @@
       ],
       "consumer": "entity spawn helpers"
     },
-    "ModBootstrapCompat": {
+    "ModelPartRenderCompat": {
+      "families": [
+        "V-RENDER"
+      ],
+      "consumer": "entity models"
+    },
+    "ModEntrypoint": {
       "families": [
         "L-ENTRY",
         "L-BUS"
       ],
       "consumer": "loader mod discovery"
+    },
+    "ModFluid": {
+      "families": [
+        "L-BUS",
+        "L-REG"
+      ],
+      "consumer": "ModFluids"
     },
     "ModRegistrar": {
       "families": [
@@ -414,12 +407,6 @@
         "L-REG"
       ],
       "consumer": "all content registrars"
-    },
-    "ModelPartRenderCompat": {
-      "families": [
-        "V-RENDER"
-      ],
-      "consumer": "entity models"
     },
     "NetworkChannel": {
       "families": [
@@ -434,6 +421,12 @@
         "L-REG"
       ],
       "consumer": "particle bootstrap"
+    },
+    "Platform": {
+      "families": [
+        "L-REG"
+      ],
+      "consumer": "client-only code and optional mods"
     },
     "PlayerDataCompat": {
       "families": [
@@ -512,12 +505,6 @@
         "L-REG"
       ],
       "consumer": "RemnantMob, EvilAnimal"
-    },
-    "SideExecutor": {
-      "families": [
-        "L-REG"
-      ],
-      "consumer": "client-only bootstrap"
     },
     "SpawnCandidateCompat": {
       "families": [
@@ -606,7 +593,7 @@
       "families": [
         "L-HOOK"
       ],
-      "consumer": "ModBootstrapCompat"
+      "consumer": "ModEntrypoint"
     }
   }
 }

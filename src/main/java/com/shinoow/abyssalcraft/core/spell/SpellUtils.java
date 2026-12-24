@@ -120,7 +120,7 @@ public final class SpellUtils {
             return true;
         } catch (RuntimeException exception) {
             refund(debits);
-            com.shinoow.abyssalcraft.core.AbyssalCraft.LOGGER.error(
+            com.shinoow.abyssalcraft.core.ModInfo.LOGGER.error(
                 "Spell {} failed for {}", spell.id(), caster.getGameProfile().getName(), exception);
             return false;
         }

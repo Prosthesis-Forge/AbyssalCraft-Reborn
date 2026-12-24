@@ -3,21 +3,20 @@ package com.shinoow.abyssalcraft.content.spell;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.spell.ManifestSpell;
 import com.shinoow.abyssalcraft.core.spell.ScrollType;
 import com.shinoow.abyssalcraft.core.spell.SpellBehavior;
 import com.shinoow.abyssalcraft.core.spell.SpellBehaviorRegistry;
 import com.shinoow.abyssalcraft.core.spell.SpellCastContext;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.platform.world.LiquidCoraliumCompat;
+import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.player.PlayerRespawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.TamableCompat;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.misc.CompassTentacle;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.content.creature.boss.ACBossMob;
-import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
@@ -141,7 +140,7 @@ public final class SpellBehaviors {
             //?} else {
             /*target.getType().is(EntityTypeTags.UNDEAD)
             *///?}
-            && !isBoss(target);
+            && !CreatureKinds.isBoss(target);
     }
 
     private static boolean teleportHostiles(ManifestSpell spell, SpellCastContext context, LivingEntity target) {
@@ -242,7 +241,7 @@ public final class SpellBehaviors {
             return Blocks.MAGMA_BLOCK.defaultBlockState();
         }
         if (!state.getFluidState().isEmpty()) return Blocks.AIR.defaultBlockState();
-        if (state.is(BaseBlocks.CORALIUM_STONE.get())) return LiquidCoraliumCompat.BLOCK.get().defaultBlockState();
+        if (state.is(BaseBlocks.CORALIUM_STONE.get())) return ModFluids.CORALIUM.block().defaultBlockState();
         return miningOuter(state);
     }
 
@@ -405,9 +404,4 @@ public final class SpellBehaviors {
         }
     }
 
-    private static boolean isBoss(LivingEntity target) {
-        return target instanceof ACBossMob || target instanceof EliteMob
-            || target instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon
-            || target instanceof net.minecraft.world.entity.boss.wither.WitherBoss;
-    }
 }

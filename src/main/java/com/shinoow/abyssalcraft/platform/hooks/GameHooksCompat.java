@@ -1,11 +1,24 @@
 package com.shinoow.abyssalcraft.platform.hooks;
 
+import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
+import com.shinoow.abyssalcraft.content.creature.ShadowConversion;
+import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
+import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
+import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyHostileMob;
+import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.core.knowledge.AdvancementKnowledge;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
+import com.shinoow.abyssalcraft.platform.EventBuses;
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 //? if forge {
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.TickEvent;
@@ -42,23 +55,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 *///?}
 
-import com.shinoow.abyssalcraft.platform.EventBuses;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.LivingEntity;
-
-/**
- * Compat: game/runtime event-bus subscription for the knowledge hooks (loader axis).
- *
- * <p>The event classes ({@code LivingDeathEvent}, {@code PlayerEvent.PlayerChangedDimensionEvent}) live in
- * different packages on Forge and NeoForge; this class holds the forked imports + subscription and delegates
- * to the fork-free {@link KnowledgeHooks} (PS-11). Wired once from the main class {@code init}.
- */
+/** Listens to the events of the game and passes them to the modules that act on them. */
 public final class GameHooksCompat {
 
     private GameHooksCompat() {}
@@ -70,19 +67,19 @@ public final class GameHooksCompat {
         EventBuses.game().addListener((AnvilUpdateEvent event) -> onAnvilUpdate(event));
         //? if forge {
         EventBuses.game().addListener((LivingHurtEvent event) -> {
-            com.shinoow.abyssalcraft.content.plague.EffectHooks.onLivingHurt(event.getEntity(), event.getSource());
-            event.setAmount(com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects
+            EffectHooks.onLivingHurt(event.getEntity(), event.getSource());
+            event.setAmount(EnchantmentEffects
                 .modifyDamage(event.getEntity(), event.getSource(), event.getAmount()));
         });
         //?} else {
         /*EventBuses.game().addListener((LivingDamageEvent.Pre event) -> {
-            com.shinoow.abyssalcraft.content.plague.EffectHooks.onLivingHurt(event.getEntity(), event.getSource());
-            event.setNewDamage(com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects
+            EffectHooks.onLivingHurt(event.getEntity(), event.getSource());
+            event.setNewDamage(EnchantmentEffects
                 .modifyDamage(event.getEntity(), event.getSource(), event.getNewDamage()));
         });
         *///?}
         EventBuses.game().addListener((LivingKnockBackEvent event) -> {
-            if (com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects.preventsKnockback(event.getEntity())) {
+            if (EnchantmentEffects.preventsKnockback(event.getEntity())) {
                 event.setCanceled(true);
                 event.getEntity().setDeltaMovement(0.0D, 0.0D, 0.0D);
             }
@@ -101,16 +98,16 @@ public final class GameHooksCompat {
         EventBuses.game().addListener(GameHooksCompat::onSleep);
         //? if forge {
         EventBuses.game().addListener((TickEvent.PlayerTickEvent event) -> {
-            if (event.phase == TickEvent.Phase.END && event.player instanceof net.minecraft.server.level.ServerPlayer player) {
+            if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player) {
                 KnowledgeHooks.onPlayerTick(player);
-                com.shinoow.abyssalcraft.content.equipment.ArmorEffects.tick(player);
+                ArmorEffects.tick(player);
             }
         });
         //?} else {
         /*EventBuses.game().addListener((PlayerTickEvent.Post event) -> {
-            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+            if (event.getEntity() instanceof ServerPlayer player) {
                 KnowledgeHooks.onPlayerTick(player);
-                com.shinoow.abyssalcraft.content.equipment.ArmorEffects.tick(player);
+                ArmorEffects.tick(player);
             }
         });
         *///?}
@@ -128,7 +125,7 @@ public final class GameHooksCompat {
     }
 
     private static void onAnvilUpdate(AnvilUpdateEvent event) {
-        com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe
+        AnvilForgingRecipe
             .find(event.getPlayer().level(), event.getLeft(), event.getRight())
             .ifPresent(recipe -> {
                 event.setOutput(recipe.result().copy());
@@ -143,24 +140,24 @@ public final class GameHooksCompat {
             KnowledgeHooks.onEntityKilled(player, event.getEntity());
         }
         if (victim.level() instanceof ServerLevel level) {
-            storeNecromancySnapshot(level, victim);
-            boolean spawned = com.shinoow.abyssalcraft.content.plague.EffectHooks.onLivingDeath(level, victim);
+            NecromancyData.remember(level, victim);
+            boolean spawned = EffectHooks.onLivingDeath(level, victim);
             if (!spawned) {
-                spawned = com.shinoow.abyssalcraft.content.plague.EffectHooks
+                spawned = EffectHooks
                     .applyConfiguredDemonTransformation(level, victim);
             }
-            if (!spawned) convertToShadow(level, victim, event.getSource().getEntity());
+            if (!spawned) ShadowConversion.onDeath(level, victim, event.getSource().getEntity());
         }
     }
 
     private static void onBabySpawn(BabyEntitySpawnEvent event) {
-        if (com.shinoow.abyssalcraft.content.creature.PurgeHooks.isPurged(event.getParentA())) {
+        if (PurgeHooks.isPurged(event.getParentA())) {
             event.setCanceled(true);
         }
     }
 
     private static void onEntitySize(EntityEvent.Size event) {
-        if (event.getEntity() instanceof com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul ghoul
+        if (event.getEntity() instanceof DepthsGhoul ghoul
                 && ghoul.isBaby()) {
             event.setNewSize(event.getNewSize().scale(0.5F));
             //? if forge {
@@ -170,13 +167,13 @@ public final class GameHooksCompat {
     }
 
     private static void onAnimalTame(AnimalTameEvent event) {
-        if (com.shinoow.abyssalcraft.content.creature.PurgeHooks.isPurged(event.getTamer())) {
+        if (PurgeHooks.isPurged(event.getTamer())) {
             event.setCanceled(true);
         }
     }
 
     private static void onBonemeal(BonemealEvent event) {
-        if (!com.shinoow.abyssalcraft.content.creature.PurgeHooks.isPurged(event.getLevel(), event.getPos())) return;
+        if (!PurgeHooks.isPurged(event.getLevel(), event.getPos())) return;
         if (!event.getLevel().isClientSide) {
             //? if forge {
             if (event.getBlock().getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock) {
@@ -203,7 +200,7 @@ public final class GameHooksCompat {
         //?} else {
         /*if (event.getItemAbility() != ItemAbilities.HOE_TILL) return;
         *///?}
-        if (!com.shinoow.abyssalcraft.content.creature.PurgeHooks.isPurged(event.getLevel(), event.getPos())) return;
+        if (!PurgeHooks.isPurged(event.getLevel(), event.getPos())) return;
         if (!event.isSimulated() && !event.getContext().getLevel().isClientSide && event.getPlayer() != null) {
             //? if <1.21 {
             event.getHeldItemStack().hurtAndBreak(1, event.getPlayer(),
@@ -218,11 +215,11 @@ public final class GameHooksCompat {
     }
 
     private static void onSetSpawn(PlayerSetSpawnEvent event) {
-        if (event.getNewSpawn() == null || !(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player)) {
+        if (event.getNewSpawn() == null || !(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
         ServerLevel level = player.getServer().getLevel(event.getSpawnLevel());
-        if (level != null && com.shinoow.abyssalcraft.content.creature.PurgeHooks
+        if (level != null && PurgeHooks
                 .isPurged(level, event.getNewSpawn())) {
             event.setCanceled(true);
         }
@@ -230,36 +227,17 @@ public final class GameHooksCompat {
 
     //? if forge {
     private static void onSleep(PlayerSleepInBedEvent event) {
-        event.getOptionalPos().filter(pos -> com.shinoow.abyssalcraft.content.creature.PurgeHooks
+        event.getOptionalPos().filter(pos -> PurgeHooks
             .isPurged(event.getEntity().level(), pos)).ifPresent(pos ->
                 event.setResult(Player.BedSleepingProblem.NOT_POSSIBLE_HERE));
     }
     //?} else {
     /*private static void onSleep(CanPlayerSleepEvent event) {
-        if (com.shinoow.abyssalcraft.content.creature.PurgeHooks.isPurged(event.getLevel(), event.getPos())) {
+        if (PurgeHooks.isPurged(event.getLevel(), event.getPos())) {
             event.setProblem(Player.BedSleepingProblem.NOT_POSSIBLE_HERE);
         }
     }
     *///?}
-
-    private static void storeNecromancySnapshot(ServerLevel level, LivingEntity victim) {
-        if (!(victim instanceof Mob) || isBoss(victim) || !victim.hasCustomName()) {
-            return;
-        }
-        net.minecraft.nbt.CompoundTag tag = victim.saveWithoutId(new net.minecraft.nbt.CompoundTag());
-        tag.putString("id", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
-            .getKey(victim.getType()).toString());
-        com.shinoow.abyssalcraft.content.ritual.NecromancyData.get(level).storeData(
-            victim.getName().getString(), tag,
-            com.shinoow.abyssalcraft.content.ritual.NecromancyData.crystalSize(victim.getBbHeight()));
-    }
-
-    private static boolean isBoss(LivingEntity entity) {
-        return entity instanceof com.shinoow.abyssalcraft.content.creature.boss.ACBossMob
-            || entity instanceof com.shinoow.abyssalcraft.content.creature.boss.EliteMob
-            || entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon
-            || entity instanceof net.minecraft.world.entity.boss.wither.WitherBoss;
-    }
 
     private static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         // PlayerEvent.getEntity() already returns Player on both loaders.
@@ -267,7 +245,7 @@ public final class GameHooksCompat {
     }
 
     private static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+        if (event.getEntity() instanceof ServerPlayer player) {
             backfillAdvancementKnowledge(player);
             ResearchAdvancementCompat.backfill(player);
             KnowledgeHooks.scheduleSync(player);
@@ -292,44 +270,15 @@ public final class GameHooksCompat {
     }
 
     private static void onLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+        if (event.getEntity() instanceof ServerPlayer player) {
             KnowledgeHooks.onPlayerLoggedOut(player);
         }
     }
 
     private static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+        if (event.getEntity() instanceof ServerPlayer player) {
             KnowledgeHooks.scheduleSync(player);
         }
     }
 
-    private static void convertToShadow(ServerLevel level, LivingEntity victim, net.minecraft.world.entity.Entity attacker) {
-        if (isShadow(victim)) return;
-        boolean shadowContext = level.dimension() == ACDimensions.DARK_REALM
-            || attacker instanceof LivingEntity living && isShadow(living);
-        if (!shadowContext || (!(victim instanceof Player) && !level.random.nextBoolean())) return;
-
-        net.minecraft.world.entity.EntityType<? extends LegacyHostileMob> type;
-        if (victim instanceof Player || victim.getBbHeight() >= 1.2F && victim.getBbHeight() < 2.2F) {
-            type = LegacyEntities.SHADOW_MONSTER.get();
-        } else if (victim.getBbHeight() >= 2.2F) {
-            type = LegacyEntities.SHADOW_BEAST.get();
-        } else {
-            type = LegacyEntities.SHADOW_CREATURE.get();
-        }
-        LegacyHostileMob shadow = type.create(level);
-        if (shadow == null) return;
-        shadow.moveTo(victim.getX(), victim.getY(), victim.getZ(), victim.getYRot(), victim.getXRot());
-        if (victim.hasCustomName()) shadow.setCustomName(victim.getCustomName());
-        shadow.setPersistenceRequired();
-        level.addFreshEntity(shadow);
-    }
-
-    private static boolean isShadow(LivingEntity entity) {
-        net.minecraft.world.entity.EntityType<?> type = entity.getType();
-        return type == LegacyEntities.SHADOW_CREATURE.get() || type == LegacyEntities.SHADOW_MONSTER.get()
-            || type == LegacyEntities.SHADOW_BEAST.get()
-            || type == com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities.SHADOW_GHOUL.get()
-            || type == com.shinoow.abyssalcraft.content.creature.boss.BossEntities.SACTHOTH.get();
-    }
 }

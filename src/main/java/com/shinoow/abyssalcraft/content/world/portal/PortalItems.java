@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
 /** The four legacy Gateway Key tiers. */
@@ -14,7 +14,7 @@ public final class PortalItems {
 
     private PortalItems() {}
 
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     public static final Supplier<GatewayKeyItem> GATEWAY_KEY = key("gatewaykey", 0);
     public static final Supplier<GatewayKeyItem> DREADLANDS_GATEWAY_KEY = key("gatewaykeydl", 1);

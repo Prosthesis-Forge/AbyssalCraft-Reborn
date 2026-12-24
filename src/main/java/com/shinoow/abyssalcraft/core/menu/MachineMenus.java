@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
@@ -18,7 +18,7 @@ public final class MachineMenus {
     private MachineMenus() {}
 
     /** {@code minecraft:menu} registrar in the AbyssalCraft namespace. */
-    public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, AbyssalCraft.MODID);
+    public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     /** Example machine menu type (client factory backed by a dummy container until opened for real). */
     public static final Supplier<MenuType<MachineMenu>> MACHINE = MENUS.register("machine", () ->

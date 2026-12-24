@@ -4,6 +4,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
@@ -27,8 +28,7 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 *///?}
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
-import com.shinoow.abyssalcraft.content.energy.EnergyPedestalBlock;
+import com.shinoow.abyssalcraft.core.ModInfo;
 
 /**
  * Compat: block state + block-model + item-model datagen facade (loader axis).
@@ -42,7 +42,7 @@ import com.shinoow.abyssalcraft.content.energy.EnergyPedestalBlock;
 public abstract class BlockModelGen extends BlockStateProvider {
 
     protected BlockModelGen(DataGenCompat.Gen gen) {
-        super(gen.packOutput, AbyssalCraft.MODID, gen.existingFiles);
+        super(gen.packOutput, ModInfo.MOD_ID, gen.existingFiles);
     }
 
     @Override
@@ -102,7 +102,7 @@ public abstract class BlockModelGen extends BlockStateProvider {
     }
 
     /** Legacy Energy Pedestal geometry, including placement-driven tilt and tier host-stone bands. */
-    protected void energyPedestal(Block block, ResourceLocation hostStone) {
+    protected void energyPedestal(Block block, ResourceLocation hostStone, BooleanProperty tiltedState) {
         boolean tiered = hostStone != null;
         ModelFile upright = tiered
             ? models().withExistingParent(path(block), modLoc("block/tiered_energy_pedestal"))
@@ -113,9 +113,9 @@ public abstract class BlockModelGen extends BlockStateProvider {
                 modLoc("block/tiered_energy_pedestal_tilted")).texture("2", hostStone)
             : new ModelFile.UncheckedModelFile(modLoc("block/energy_pedestal_tilted"));
         var states = getVariantBuilder(block);
-        states.partialState().with(EnergyPedestalBlock.TILTED, false)
+        states.partialState().with(tiltedState, false)
             .modelForState().modelFile(upright).addModel();
-        states.partialState().with(EnergyPedestalBlock.TILTED, true)
+        states.partialState().with(tiltedState, true)
             .modelForState().modelFile(tilted).addModel();
         simpleBlockItem(block, upright);
     }

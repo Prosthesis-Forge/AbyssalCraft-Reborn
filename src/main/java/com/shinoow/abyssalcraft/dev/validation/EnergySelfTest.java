@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.DeityStatueBlock;
 import com.shinoow.abyssalcraft.content.energy.IdolOfFadingBlockEntity;
-import com.shinoow.abyssalcraft.content.energy.EnergyDropBlock;
+import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlockItem;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.energy.AmplifierCharmItem;
@@ -23,7 +23,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
 import com.shinoow.abyssalcraft.core.energy.place.StructureHandler;
-import com.shinoow.abyssalcraft.content.energy.disruption.CorruptionRegistry;
+import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
 import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
 import com.shinoow.abyssalcraft.content.energy.disruption.FireRainDisruption;
 import com.shinoow.abyssalcraft.content.energy.disruption.InvisibleSwarmDisruption;
@@ -179,7 +179,7 @@ public final class EnergySelfTest {
             EnergyBlocks.ENERGY_COLLECTORS.get(0).get().defaultBlockState(), 321.5F);
         require(storedBlock.getItem() instanceof EnergyBlockItem
             && com.shinoow.abyssalcraft.platform.item.ItemDataCompat.getFloat(
-                storedBlock, EnergyBlockItem.ENERGY_KEY) == 321.5F,
+                storedBlock, EnergyDropBlock.ENERGY_KEY) == 321.5F,
             "energy block drop did not retain PotEnergy");
 
         ManipulatorState state = new ManipulatorState();

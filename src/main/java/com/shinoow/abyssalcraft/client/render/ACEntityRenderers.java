@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.client.render;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.content.ritual.client.RitualRenderers;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.content.creature.client.model.DragonModel;
 import net.minecraft.client.model.SheepModel;
 import net.minecraft.client.model.SheepFurModel;
@@ -77,20 +78,21 @@ public final class ACEntityRenderers {
         GhoulShoggothRenderers.register(audited, handled);
         BossRenderers.register(audited, handled);
         MiscRenderers.register(audited, handled);
+        RitualRenderers.register(audited, handled);
         ProjectileRenderers.register(audited, handled);
         LegacyRenderers.register(audited, handled);
         // BlockEntity renderers ride the same RegisterRenderers event. The six modern hosts that
         // need dynamic world rendering are kept exact by the gate below.
         ACBlockEntityRenderers.register(audited);
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
-            if (AbyssalCraft.MODID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace())
+            if (ModInfo.MOD_ID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace())
                 && !handled.contains(type)) {
                 throw new IllegalStateException("Missing faithful entity renderer: "
                     + BuiltInRegistries.ENTITY_TYPE.getKey(type));
             }
         }
         long expectedEntities = BuiltInRegistries.ENTITY_TYPE.stream()
-            .filter(type -> AbyssalCraft.MODID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace()))
+            .filter(type -> ModInfo.MOD_ID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace()))
             .count();
         Set<BlockEntityType<?>> expectedBlockEntities = Set.of(
             ResearchTables.RESEARCH_TABLE_BE.get(),
@@ -105,7 +107,7 @@ public final class ACEntityRenderers {
                 + registeredEntities.size() + "/" + expectedEntities + ", blockEntities="
                 + registeredBlockEntities.size() + "/" + expectedBlockEntities.size());
         }
-        AbyssalCraft.LOGGER.info(
+        ModInfo.LOGGER.info(
             "RR_BER_HOST_CLOSURE_OK registered={} research={} ritualAltar={} ritualPedestal={} rending={} energy={} sacrificialAltar={}",
             registeredBlockEntities.size(),
             registeredBlockEntities.contains(ResearchTables.RESEARCH_TABLE_BE.get()) ? 1 : 0,
@@ -144,7 +146,7 @@ public final class ACEntityRenderers {
             || !registered.contains(ModModelLayers.ABYSSAL_ZOMBIE)) {
             throw new IllegalStateException("R2 model layer relay is incomplete");
         }
-        AbyssalCraft.LOGGER.info("R2_GATE_CLIENT_LAYERS_OK layers={}", registered.size());
+        ModInfo.LOGGER.info("R2_GATE_CLIENT_LAYERS_OK layers={}", registered.size());
     }
 
     /** Dynamic layers attached after vanilla player renderers exist. */

@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
 /**
@@ -21,14 +21,14 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
  *
  * <p>The crystals are grayscale textures tinted per element at render time -- the colour table
  * {@link #CRYSTAL_COLORS} is applied through {@code platform/ClientColorCompat} (client-only, queued by
- * {@code client/ACClientSetup}). {@link #ALL} is the flat list the creative tab pulls from.
+ * {@code client/AbyssalCraftClient}). {@link #ALL} is the flat list the creative tab pulls from.
  */
 public final class MaterialItems {
 
     private MaterialItems() {}
 
     /** {@code minecraft:item} registrar in the AbyssalCraft namespace for the material tier. */
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     /** Every registered material/crystal item, in registration order (creative tab pulls from this). */
     public static final List<Supplier<Item>> ALL = new ArrayList<>();

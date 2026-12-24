@@ -5,8 +5,8 @@ import java.util.Arrays;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformerBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
-import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
-import com.shinoow.abyssalcraft.content.ritual.item.TabletItems;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
+import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

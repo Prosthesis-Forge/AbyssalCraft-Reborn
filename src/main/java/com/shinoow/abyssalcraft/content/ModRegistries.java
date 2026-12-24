@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.DemonBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.GhoulHeadBlocks;
@@ -33,7 +34,7 @@ import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.content.world.portal.PortalItems;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
-import com.shinoow.abyssalcraft.content.ritual.item.TabletItems;
+import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.content.equipment.ToolItems;
 import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
@@ -46,15 +47,14 @@ import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransforme
 import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
 import com.shinoow.abyssalcraft.core.machine.ModBlockEntities;
 import com.shinoow.abyssalcraft.core.menu.MachineMenus;
-import com.shinoow.abyssalcraft.core.menu.ModMenus;
+import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.core.recipe.ProcessingRecipes;
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.platform.world.LiquidAntimatterCompat;
+import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.world.LiquidCoraliumCompat;
-import com.shinoow.abyssalcraft.platform.world.ContentLootCompat;
+import com.shinoow.abyssalcraft.platform.world.content.ContentLootCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 
 /**
@@ -97,14 +97,10 @@ public final class ModRegistries {
         Transmutators.ITEMS,
         Transmutators.BLOCK_ENTITIES,
         Transmutators.MENUS,
-        LiquidCoraliumCompat.FLUID_TYPES,
-        LiquidCoraliumCompat.FLUIDS,
-        LiquidCoraliumCompat.BLOCKS,
-        LiquidCoraliumCompat.ITEMS,
-        LiquidAntimatterCompat.FLUID_TYPES,
-        LiquidAntimatterCompat.FLUIDS,
-        LiquidAntimatterCompat.BLOCKS,
-        LiquidAntimatterCompat.ITEMS,
+        ModFluid.TYPES,
+        ModFluid.FLUIDS,
+        ModFluid.BLOCKS,
+        ModFluid.ITEMS,
         // Stage B1 content: food & miscellaneous items (PB-2).
         MiscItems.ITEMS,
         // Stage B1 building materials (PB-3): base stone/wood block family + their BlockItems.
@@ -120,7 +116,9 @@ public final class ModRegistries {
         // Stage B1 decorative/plain-function blocks (PB-5): statues/mural/tombstones/ingot blocks/ground/sand/glass/plants + BlockItems.
         DecoBlocks.BLOCKS,
         DecoBlocks.ITEMS,
-        DecoBlocks.BLOCK_ENTITIES,
+        TombstoneBlocks.BLOCKS,
+        TombstoneBlocks.ITEMS,
+        TombstoneBlocks.BLOCK_ENTITIES,
         DemonBlocks.BLOCKS,
         // Stage B2 tools (PB-6): 4 material tiers x {pickaxe, axe, shovel, hoe, sword}.
         ToolItems.ITEMS,
@@ -130,8 +128,9 @@ public final class ModRegistries {
         OreBlocks.ITEMS,
         // Stage B2 armor (PB-7): 7 armor materials x {helmet, chestplate, leggings, boots}.
         ArmorItems.ITEMS,
-        // Stage C1 menu framework (PC-3): canonical MenuType registry + example item-container menu.
-        ModMenus.MENUS,
+        CrystalBagItems.MENUS,
+        Spells.MENUS,
+        RitualItems.MENUS,
         // Stage C1 general block-entity framework (PC-1): reusable directional / inventory BE bases.
         ModBlockEntities.BLOCK_ENTITIES,
         // Stage C1 custom recipe framework (PC-2): anvil_forging + rending recipe types + serializers

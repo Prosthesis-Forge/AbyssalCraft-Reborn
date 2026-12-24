@@ -40,7 +40,7 @@ import com.shinoow.abyssalcraft.core.recipe.TransmutationRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.world.LiquidCoraliumCompat;
+import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 
 public final class MachineSelfTest {
@@ -86,7 +86,7 @@ public final class MachineSelfTest {
         require(CrystallizerBlockEntity.fuelBurnTime(new ItemStack(
             com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks.CLUSTERS.get(3).get())) == 1800,
             "carbon crystal cluster fuel mismatch");
-        ItemStack liquidCoraliumBucket = new ItemStack(LiquidCoraliumCompat.BUCKET.get());
+        ItemStack liquidCoraliumBucket = new ItemStack(ModFluids.CORALIUM.bucket());
         require(MachineItemCompat.fluidAmount(liquidCoraliumBucket, ACRef.id("liquid_coralium")) == 1000,
             "liquid coralium bucket capability did not expose 1000 mB");
         require(TransmutatorBlockEntity.fuelBurnTime(liquidCoraliumBucket) == 20000,

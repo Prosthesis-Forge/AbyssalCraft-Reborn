@@ -17,7 +17,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.shinoow.abyssalcraft.content.data.LegacyMachineRecipeCatalog;
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
@@ -212,7 +212,7 @@ public final class DatagenClosureValidationData implements DataProvider {
         String item = firstString(object, "item", "id");
         if (item != null && !registered(BuiltInRegistries.ITEM.keySet(), item)) failures.add("recipe input " + owner + " -> " + item);
         String tag = string(object, "tag");
-        if (tag != null && tag.startsWith(AbyssalCraft.MODID + ":")) {
+        if (tag != null && tag.startsWith(ModInfo.MOD_ID + ":")) {
             String path = ACRef.parse(tag).getPath() + ".json";
             if (!hasTag(resources, "item", path)) failures.add("recipe input tag " + owner + " -> " + tag);
         }
@@ -230,7 +230,7 @@ public final class DatagenClosureValidationData implements DataProvider {
             String name = string(object, "name");
             if ("minecraft:item".equals(type) && (name == null || !registered(BuiltInRegistries.ITEM.keySet(), name))) {
                 failures.add("loot item " + resource.id() + " -> " + name);
-            } else if ("minecraft:loot_table".equals(type) && name != null && name.startsWith(AbyssalCraft.MODID + ":")) {
+            } else if ("minecraft:loot_table".equals(type) && name != null && name.startsWith(ModInfo.MOD_ID + ":")) {
                 String target = ACRef.parse(name).getPath();
                 String directory = resource.directory().equals("loot_table") ? "loot_table" : "loot_tables";
                 if (!resources.contains("abyssalcraft/" + directory + "/" + target + ".json")) {
@@ -242,7 +242,7 @@ public final class DatagenClosureValidationData implements DataProvider {
 
     private static void validateAdvancement(Resource resource, JsonObject json, Set<String> resources, List<String> failures) {
         String parent = string(json, "parent");
-        if (parent != null && parent.startsWith(AbyssalCraft.MODID + ":")) {
+        if (parent != null && parent.startsWith(ModInfo.MOD_ID + ":")) {
             String directory = resource.directory().equals("advancement") ? "advancement" : "advancements";
             String target = "abyssalcraft/" + directory + "/" + ACRef.parse(parent).getPath() + ".json";
             if (!resources.contains(target)) failures.add("advancement parent " + resource.id() + " -> " + parent);
@@ -275,9 +275,9 @@ public final class DatagenClosureValidationData implements DataProvider {
             : resource.path().startsWith("block/") || resource.path().startsWith("blocks/") ? "block" : null;
         for (JsonElement value : values) {
             String id = value.isJsonPrimitive() ? value.getAsString() : string(value.getAsJsonObject(), "id");
-            if (id == null || !id.startsWith(AbyssalCraft.MODID + ":") && !id.startsWith("#" + AbyssalCraft.MODID + ":")) continue;
+            if (id == null || !id.startsWith(ModInfo.MOD_ID + ":") && !id.startsWith("#" + ModInfo.MOD_ID + ":")) continue;
             if (id.startsWith("#")) {
-                String target = id.substring(1 + AbyssalCraft.MODID.length() + 1);
+                String target = id.substring(1 + ModInfo.MOD_ID.length() + 1);
                 if (registry != null && !hasTag(resources, registry, target + ".json")) {
                     failures.add("tag reference " + resource.id() + " -> " + id);
                 }
@@ -298,7 +298,7 @@ public final class DatagenClosureValidationData implements DataProvider {
     private static void validateAdvancementItems(Resource resource, JsonObject criterion, List<String> failures) {
         visitObjects(criterion, object -> {
             String item = firstString(object, "item", "id");
-            if (item != null && item.startsWith(AbyssalCraft.MODID + ":")
+            if (item != null && item.startsWith(ModInfo.MOD_ID + ":")
                     && !registered(BuiltInRegistries.ITEM.keySet(), item)) {
                 failures.add("advancement predicate item " + resource.id() + " -> " + item);
             }
@@ -306,7 +306,7 @@ public final class DatagenClosureValidationData implements DataProvider {
             if (items != null) items.forEach(value -> {
                 if (value.isJsonPrimitive()) {
                     String id = value.getAsString();
-                    if (id.startsWith(AbyssalCraft.MODID + ":") && !registered(BuiltInRegistries.ITEM.keySet(), id)) {
+                    if (id.startsWith(ModInfo.MOD_ID + ":") && !registered(BuiltInRegistries.ITEM.keySet(), id)) {
                         failures.add("advancement predicate item " + resource.id() + " -> " + id);
                     }
                 }
@@ -319,7 +319,7 @@ public final class DatagenClosureValidationData implements DataProvider {
         visitObjects(json, object -> {
             String type = string(object, "type");
             if (type != null && WORLDGEN_TYPES.contains(type)) typeConsumers.merge(type, 1, Integer::sum);
-            if (type != null && type.startsWith(AbyssalCraft.MODID + ":")
+            if (type != null && type.startsWith(ModInfo.MOD_ID + ":")
                     && isWorldgenTypePosition(resource, object) && !WORLDGEN_TYPES.contains(type)
                     && !registered(BuiltInRegistries.ENTITY_TYPE.keySet(), type)) {
                 failures.add("worldgen type " + resource.id() + " -> " + type);
@@ -340,7 +340,7 @@ public final class DatagenClosureValidationData implements DataProvider {
     private static void validateWorldgenReference(Resource owner, JsonObject object, String key, String directory,
                                                   Set<String> resources, List<String> failures) {
         String value = string(object, key);
-        if (value == null || !value.startsWith(AbyssalCraft.MODID + ":")) return;
+        if (value == null || !value.startsWith(ModInfo.MOD_ID + ":")) return;
         String target = "abyssalcraft/" + directory + "/" + ACRef.parse(value).getPath() + ".json";
         if (!resources.contains(target)) failures.add("worldgen " + key + " " + owner.id() + " -> " + value);
     }
@@ -348,7 +348,7 @@ public final class DatagenClosureValidationData implements DataProvider {
     private static void validateBlockLootCatalog(Set<String> resources, List<String> failures) {
         for (Block block : BuiltInRegistries.BLOCK) {
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
-            if (!AbyssalCraft.MODID.equals(id.getNamespace())) continue;
+            if (!ModInfo.MOD_ID.equals(id.getNamespace())) continue;
             if (block.asItem() == Items.AIR && !id.getPath().equals("shoggoth_biomass")) continue;
             String path = "blocks/" + id.getPath() + ".json";
             if (!resources.contains("abyssalcraft/loot_table/" + path)

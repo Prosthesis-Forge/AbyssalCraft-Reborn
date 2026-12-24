@@ -10,7 +10,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -35,7 +35,7 @@ public final class ArmorItems {
     private ArmorItems() {}
 
     /** {@code minecraft:item} registrar in the AbyssalCraft namespace for armor. */
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     /** Every registered armor piece, in registration order (for datagen / creative fill). */
     public static final List<Supplier<Item>> ALL = new ArrayList<>();

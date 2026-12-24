@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
@@ -30,12 +30,12 @@ public final class EnergyBlocks {
 
     private EnergyBlocks() {}
 
-    public static final ModRegistrar<Block> BLOCKS = ModRegistrar.of(Registries.BLOCK, AbyssalCraft.MODID);
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Block> BLOCKS = ModRegistrar.of(Registries.BLOCK, ModInfo.MOD_ID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
     public static final ModRegistrar<BlockEntityType<?>> BLOCK_ENTITIES =
-        ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, ModInfo.MOD_ID);
     public static final ModRegistrar<MenuType<?>> MENUS =
-        ModRegistrar.of(Registries.MENU, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     /** Pilot deity statue -- the PE source. Stores its deity for the deferred deity-filtered network. */
     public static final Supplier<Block> DEITY_STATUE = BLOCKS.register("deity_statue", () ->

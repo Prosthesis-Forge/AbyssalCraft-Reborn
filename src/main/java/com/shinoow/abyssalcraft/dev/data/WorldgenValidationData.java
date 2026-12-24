@@ -5,7 +5,7 @@ import net.minecraft.data.PackOutput;
 
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenFinalMatrix;
 import com.shinoow.abyssalcraft.dev.validation.world.StructureContentSelfTest;
-import com.shinoow.abyssalcraft.content.world.WorldgenInvariant;
+import com.shinoow.abyssalcraft.dev.validation.world.WorldgenInvariant;
 
 import java.util.concurrent.CompletableFuture;
 

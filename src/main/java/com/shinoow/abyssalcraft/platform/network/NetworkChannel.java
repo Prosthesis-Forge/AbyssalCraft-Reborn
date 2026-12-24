@@ -1,8 +1,9 @@
 package com.shinoow.abyssalcraft.platform.network;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Function;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -28,15 +29,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 *///?}
 
 /**
- * Compat: networking (loader axis - the deepest divergence).
- *
- * <p>Forge uses a classic {@code SimpleChannel}; NeoForge uses the 1.20.5+ payload system. Both are
- * hidden behind one multiplexed envelope, so mod messages only implement the shared {@link ACPacket}
- * and never touch loader network APIs. Call {@link #bootstrap(Object)} once from the mod constructor,
- * passing the MOD event bus.
- *
- * <p>Compile-verified on both nodes; the runtime message flow is exercised when the first real
- * messages land in Stage S-A ({@code net/**}).
+ * The mod's network channel. All messages travel in one envelope, so that a message is the same class on every
+ * version and never touches the network API of a loader. {@link #bootstrap} binds the channel to the mod bus.
  */
 public final class NetworkChannel {
 
@@ -55,11 +49,11 @@ public final class NetworkChannel {
         void enqueue(Runnable task);
     }
 
-    private static final int PROTOCOL = 3;
+    private static final int PROTOCOL = 4;
     private static final int MAX_BODY_BYTES = 1 << 20;
 
     private final ResourceLocation channelId;
-    private final Map<Integer, Registration<? extends ACPacket>> registrations = new HashMap<>();
+    private final List<Registration<? extends ACPacket>> registrations = new ArrayList<>();
     private final Map<Class<?>, Integer> idByType = new HashMap<>();
 
     //? if forge {
@@ -74,39 +68,20 @@ public final class NetworkChannel {
         return new NetworkChannel(ACRef.id(name));
     }
 
-    /** Register a message type with a numeric id, direction and decoder. */
-    public <M extends ACPacket> void register(int id, Class<M> type, Direction direction,
+    /** Registers a message; its id on the wire is its place in the order of registration. */
+    public <M extends ACPacket> void register(Class<M> type, Direction direction,
                                               Function<FriendlyByteBuf, M> decoder) {
-        if (id < 0 || registrations.containsKey(id)) {
-            throw new IllegalArgumentException("Duplicate or invalid packet id: " + id);
-        }
-        if (idByType.containsKey(type)) {
+        if (idByType.putIfAbsent(type, registrations.size()) != null) {
             throw new IllegalArgumentException("Duplicate packet type: " + type.getName());
         }
-        registrations.put(id, new Registration<>(direction, decoder));
-        idByType.put(type, id);
+        registrations.add(new Registration<>(direction, decoder));
     }
 
-    /** Stable wire ids currently registered on this channel. */
-    public Set<Integer> registeredIds() {
-        return Set.copyOf(registrations.keySet());
-    }
-
-    /** Number of registered packet types. */
-    public int registeredCount() {
-        return registrations.size();
-    }
-
-    /** Stable wire id assigned to {@code type}, or {@code -1} when it is not registered. */
-    public int registeredId(Class<? extends ACPacket> type) {
-        return idByType.getOrDefault(type, -1);
-    }
-
-    /** Registered reception direction for {@code type}, or {@code null} when it is not registered. */
-    public Direction registeredDirection(Class<? extends ACPacket> type) {
-        int id = registeredId(type);
-        Registration<? extends ACPacket> registration = registrations.get(id);
-        return registration == null ? null : registration.direction();
+    /** The registered messages and the side that receives them. */
+    public Map<Class<?>, Direction> registered() {
+        Map<Class<?>, Direction> result = new HashMap<>();
+        idByType.forEach((type, id) -> result.put(type, registrations.get(id).direction()));
+        return result;
     }
 
     /** Encode, decode and encode a packet again for permanent wire-format validation. */
@@ -141,11 +116,9 @@ public final class NetworkChannel {
     }
 
     private boolean dispatch(int id, byte[] body, Direction receptionDirection, Context ctx) {
+        if (id < 0 || id >= registrations.size() || body == null || body.length > MAX_BODY_BYTES) return false;
         Registration<? extends ACPacket> registration = registrations.get(id);
-        if (registration == null || registration.direction() != receptionDirection
-                || body == null || body.length > MAX_BODY_BYTES) {
-            return false;
-        }
+        if (registration.direction() != receptionDirection) return false;
         FriendlyByteBuf input = new FriendlyByteBuf(Unpooled.wrappedBuffer(body));
         ACPacket msg = registration.decoder().apply(input);
         if (input.isReadable()) {

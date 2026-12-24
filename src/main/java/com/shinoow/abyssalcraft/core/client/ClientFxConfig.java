@@ -4,7 +4,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.LoaderCompat;
+import com.shinoow.abyssalcraft.platform.Platform;
 
 /** Live, headless-testable mapping for the RR-CLIENT-FX configuration contract. */
 public final class ClientFxConfig {
@@ -64,6 +64,6 @@ public final class ClientFxConfig {
     }
 
     private static boolean hardcoreDarknessLoaded() {
-        return LoaderCompat.isModLoaded("hardcoredarkness");
+        return Platform.isModLoaded("hardcoredarkness");
     }
 }

@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.core.ritual.RendingEnergyType;
+import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;

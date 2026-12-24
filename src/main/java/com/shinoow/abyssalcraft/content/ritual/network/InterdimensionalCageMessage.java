@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.content.ritual.network;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.content.creature.boss.ACBossMob;
-import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
@@ -13,8 +12,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
-import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -52,9 +49,7 @@ public class InterdimensionalCageMessage implements NetworkChannel.ACPacket {
             || ItemDataCompat.copyData(stack).contains(InterdimensionalCageItem.ENTITY_KEY)
             || !(player.level().getEntity(id) instanceof LivingEntity target)
             || target instanceof Player || !target.isAlive() || target.level() != player.level()
-            || target instanceof ACBossMob || target instanceof EliteMob
-            || target instanceof EnderDragon || target instanceof WitherBoss
-            || target.isPassenger() || target.isVehicle()
+            || CreatureKinds.isBoss(target) || target.isPassenger() || target.isVehicle()
             || player.distanceToSqr(target) > 16.0D || !player.hasLineOfSight(target)
             || ComplexConfig.interdimensionalCageBlacklist().contains(
                 BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()))) return;

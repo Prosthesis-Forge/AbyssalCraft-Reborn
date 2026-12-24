@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
 
@@ -11,10 +12,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Block item that restores the legacy {@code PotEnergy} value after placement. */
+/** Gives the placed block the Potential Energy that its item stored. */
 public final class EnergyBlockItem extends BlockItem {
-
-    public static final String ENERGY_KEY = "PotEnergy";
 
     public EnergyBlockItem(Block block, Properties properties) {
         super(block, properties);
@@ -25,7 +24,7 @@ public final class EnergyBlockItem extends BlockItem {
                                                    ItemStack stack, BlockState state) {
         boolean updated = super.updateCustomBlockEntityTag(pos, level, player, stack, state);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof IEnergyContainer container) {
-            container.setEnergy(ItemDataCompat.getFloat(stack, ENERGY_KEY));
+            container.setEnergy(ItemDataCompat.getFloat(stack, EnergyDropBlock.ENERGY_KEY));
             return true;
         }
         return updated;

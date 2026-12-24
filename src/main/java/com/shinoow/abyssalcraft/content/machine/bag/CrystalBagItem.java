@@ -10,9 +10,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
-public final class CrystalBagItem extends Item {
+public final class CrystalBagItem extends Item implements PortableContainerItem {
 
     private final int capacity;
 

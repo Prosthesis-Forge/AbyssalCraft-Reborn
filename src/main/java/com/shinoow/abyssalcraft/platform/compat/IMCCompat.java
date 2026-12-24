@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.platform.compat;
 
 import java.util.Set;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.api.ACPluginRegistry;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -59,19 +59,19 @@ public final class IMCCompat {
     private static void accept(InterModComms.IMCMessage message) {
         String key = message.method();
         if (RETIRED_KEYS.contains(key)) {
-            AbyssalCraft.LOGGER.warn("Ignoring retired AbyssalCraft IMC key '{}' from {}: use datapacks or resource packs",
+            ModInfo.LOGGER.warn("Ignoring retired AbyssalCraft IMC key '{}' from {}: use datapacks or resource packs",
                 key, message.senderModId());
             return;
         }
         if (!RETAINED_KEYS.contains(key)) {
-            AbyssalCraft.LOGGER.warn("Ignoring unknown AbyssalCraft IMC key '{}' from {}", key, message.senderModId());
+            ModInfo.LOGGER.warn("Ignoring unknown AbyssalCraft IMC key '{}' from {}", key, message.senderModId());
             return;
         }
         try {
             ResourceLocation id = entityId(message.messageSupplier().get());
             ACPluginRegistry.registerLegacy(key, id);
         } catch (RuntimeException error) {
-            AbyssalCraft.LOGGER.error("Invalid AbyssalCraft IMC '{}' from {}", key, message.senderModId(), error);
+            ModInfo.LOGGER.error("Invalid AbyssalCraft IMC '{}' from {}", key, message.senderModId(), error);
         }
     }
     //?}

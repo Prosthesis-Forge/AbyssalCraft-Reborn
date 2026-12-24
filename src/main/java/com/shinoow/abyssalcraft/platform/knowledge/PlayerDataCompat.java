@@ -93,7 +93,7 @@ public final class PlayerDataCompat {
     }
     //?} else {
     /*private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, com.shinoow.abyssalcraft.core.AbyssalCraft.MODID);
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, com.shinoow.abyssalcraft.core.ModInfo.MOD_ID);
 
     private static final Supplier<AttachmentType<CompoundTag>> NECRO_DATA = ATTACHMENTS.register(
             "necrodata", () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());

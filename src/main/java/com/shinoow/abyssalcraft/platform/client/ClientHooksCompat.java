@@ -25,13 +25,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 
 /**
- * Compat: client HUD overlay + resource-reload-listener registration (loader axis). <b>Client-only</b>
- * (attached through {@link SideExecutor#runWhenClient}).
- *
- * <p>Forge registers HUD overlays via {@code RegisterGuiOverlaysEvent} + {@code IGuiOverlay}; NeoForge 1.21
- * replaced them with {@code RegisterGuiLayersEvent} + {@code LayeredDraw.Layer} (different render signature).
- * Business HUD code supplies a version-neutral {@link HudRenderer}; both reload events share
- * {@code registerReloadListener(PreparableReloadListener)} so only the event import differs there.
+ * Registers HUD overlays, resource reload listeners, key mappings and client ticks. Forge and NeoForge differ in
+ * how an overlay is registered and drawn; {@link HudRenderer} hides that.
  */
 public final class ClientHooksCompat {
 

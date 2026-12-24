@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.content.knowledge;
 import java.util.List;
 
 import com.shinoow.abyssalcraft.content.knowledge.client.PatchouliNecronomicon;
-import com.shinoow.abyssalcraft.platform.SideExecutor;
+import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
 import com.shinoow.abyssalcraft.core.energy.IEnergyTransporterItem;
 import com.shinoow.abyssalcraft.core.energy.EnergyItemInteractions;
@@ -22,18 +22,9 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 /**
- * The Necronomicon book item (upstream content that unblocks PH-5, so the death-book GUI is reachable
- * in-game). Faithful to the 1.12.2 {@code ItemNecronomicon}: a stack-of-one book of a given
- * {@code bookType} (0-4) that opens the Necronomicon GUI on a non-sneak right-click.
- *
- * <p>The normal-use presentation is owned by Patchouli, dispatched
- * client-side through {@link SideExecutor} so the client-only screen never class-loads on a dedicated
- * server -- the same deferred-classload idiom the main class uses for client setup). Deferred with
- * their unported systems: the sneak-use {@code NecronomiconActionRegistry} actions and per-book entry
- * gating by {@code bookType} (PS-8b). As the faithful 1.12.2 {@code IEnergyTransporterItem}, the book
- * holds Potential Energy sized by its tier ({@link #getMaxEnergy}); the PE is stored in the stack's mod
- * data (PS-5 {@link IEnergyTransporterItem}) and shown in its tooltip. The deity-worship source that
- * fills it and the ritual / spell consumers that drain it land with the energy blocks / spell system.
+ * A Necronomicon of one of the five tiers. Used, it opens the guide book of its tier; used on a block while
+ * sneaking, it runs a {@link NecronomiconActions Necronomicon action}. It stores Potential Energy, more the higher
+ * its tier.
  */
 public class NecronomiconItem extends TooltipCompat implements IEnergyTransporterItem {
 
@@ -64,7 +55,9 @@ public class NecronomiconItem extends TooltipCompat implements IEnergyTransporte
             return InteractionResultHolder.pass(stack);
         }
         if (level.isClientSide) {
-            SideExecutor.runWhenClient(() -> () -> PatchouliNecronomicon.open(bookType));
+            if (Platform.isPhysicalClient()) {
+                PatchouliNecronomicon.open(bookType);
+            }
         } else if (player instanceof ServerPlayer serverPlayer) {
             com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks.onBookOpened(serverPlayer, bookType);
         }

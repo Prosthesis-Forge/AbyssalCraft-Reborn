@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.data;
 
+import com.shinoow.abyssalcraft.content.energy.EnergyPedestalBlock;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.platform.datagen.BlockModelGen;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
@@ -28,11 +29,11 @@ public final class EnergyBlockData extends BlockModelGen {
         energyContainer(EnergyBlocks.ENERGY_CONTAINERS.get(2).get(), modLoc("block/abyssal_stone"));
         energyContainer(EnergyBlocks.ENERGY_CONTAINERS.get(3).get(), modLoc("block/dreadstone"));
         energyContainer(EnergyBlocks.ENERGY_CONTAINERS.get(4).get(), modLoc("block/omothol_stone"));
-        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(0).get(), null);
-        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(1).get(), mcLoc("block/stone"));
-        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(2).get(), modLoc("block/abyssal_stone"));
-        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(3).get(), modLoc("block/dreadstone"));
-        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(4).get(), modLoc("block/omothol_stone"));
+        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(0).get(), null, EnergyPedestalBlock.TILTED);
+        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(1).get(), mcLoc("block/stone"), EnergyPedestalBlock.TILTED);
+        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(2).get(), modLoc("block/abyssal_stone"), EnergyPedestalBlock.TILTED);
+        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(3).get(), modLoc("block/dreadstone"), EnergyPedestalBlock.TILTED);
+        energyPedestal(EnergyBlocks.ENERGY_PEDESTALS.get(4).get(), modLoc("block/omothol_stone"), EnergyPedestalBlock.TILTED);
         energyRelay(EnergyBlocks.ENERGY_RELAYS.get(0).get(), null);
         energyRelay(EnergyBlocks.ENERGY_RELAYS.get(1).get(), mcLoc("block/stone"));
         energyRelay(EnergyBlocks.ENERGY_RELAYS.get(2).get(), modLoc("block/abyssal_stone"));

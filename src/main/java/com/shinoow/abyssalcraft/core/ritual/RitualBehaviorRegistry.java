@@ -1,21 +1,17 @@
 package com.shinoow.abyssalcraft.core.ritual;
 
-import com.shinoow.abyssalcraft.content.ritual.behavior.RitualBehaviors;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-/** Ordered specialized-behavior registry. */
+/** What rituals do beyond consuming their offerings, by ritual id. Modules register theirs at start-up. */
 public final class RitualBehaviorRegistry {
 
     private static final RitualBehaviorRegistry INSTANCE = new RitualBehaviorRegistry();
 
     private final Map<String, RitualBehavior> behaviors = new LinkedHashMap<>();
 
-    private RitualBehaviorRegistry() {
-        RitualBehaviors.bootstrap(this);
-    }
+    private RitualBehaviorRegistry() {}
 
     public static RitualBehaviorRegistry instance() {
         return INSTANCE;

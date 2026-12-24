@@ -14,14 +14,14 @@ layer 0 open foundation
   platform.network      platform.network
   platform.datagen      platform.datagen
   platform.client       platform.client..
-  platform.mixin        platform.mixin..
+  platform.mixin        platform.mixin platform.mixin.client
   core                  core
   core.block            core.block
   core.item             core.item
   core.config           core.config..
   core.registry         core.registry
   core.network          core.network
-  core.world            core.world
+  core.world            core.world platform.world
   core.client           core.client..
 
 layer 1 open mechanics
@@ -42,33 +42,38 @@ layer 5a open building blocks
   content.material      content.material..
   content.building      content.building..
 
-layer 5b open living world
+layer 5b open living world and hand-held content
   content.equipment     content.equipment.. platform.equipment..
   content.creature      content.creature.. platform.creature
   content.plague        content.plague.. platform.plague
+  content.food          content.food..
+  content.fluid         content.fluid.. platform.fluid
+  content.tablet        content.tablet..
+  content.knowledge     content.knowledge..
 
 layer 5c closed content modules
-  content.food          content.food..
   content.machine       content.machine.. platform.machine.content
   content.transfer      content.transfer.. platform.transfer
   content.energy        content.energy..
   content.ritual        content.ritual.. platform.ritual
   content.spell         content.spell..
-  content.knowledge     content.knowledge..
-  content.world         content.world.. platform.world..
 
-layer 5d open content catalogue
+layer 5d closed worlds and guide book
+  content.world         content.world.. platform.world.content.. platform.mixin.world
+  content.guide         content.guide..
+
+layer 5e open content catalogue
   content.catalogue     content content.data content.network platform.hooks
 
 layer 6 open outer
   client                client..
   compat                compat.. platform.compat..
   dev                   dev.. platform.dev..
-  entry                 <root> platform.ModBootstrapCompat
+  entry                 <root> platform.ModEntrypoint
 
 not-data platform.data
 client-only compat.jei..
 
 # The entry hands the data generation event to the generators; the runtime fixture compares loaded recipes with them.
-data-wiring platform.ModBootstrapCompat
+data-wiring platform.ModEntrypoint
 data-wiring dev.validation.server.ServerRuntimeDataFixture

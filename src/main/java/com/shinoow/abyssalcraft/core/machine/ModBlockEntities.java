@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
 /**
@@ -27,7 +27,7 @@ public final class ModBlockEntities {
 
     /** {@code minecraft:block_entity_type} registrar in the AbyssalCraft namespace. */
     public static final ModRegistrar<BlockEntityType<?>> BLOCK_ENTITIES =
-        ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, ModInfo.MOD_ID);
 
     /** Example directional BE type over {@link DirectionalBlockEntity}. */
     public static final Supplier<BlockEntityType<DirectionalBlockEntity>> DIRECTIONAL = BLOCK_ENTITIES.register("directional", () ->

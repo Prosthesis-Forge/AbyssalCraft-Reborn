@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.content.machine.client;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
-import com.shinoow.abyssalcraft.core.ritual.RendingEnergyType;
+import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

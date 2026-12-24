@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.recipe.AnvilForgingRecipeSerializer;
 import com.shinoow.abyssalcraft.platform.recipe.CrystallizationRecipeSerializer;
@@ -36,11 +36,11 @@ public final class ModRecipes {
 
     /** {@code minecraft:recipe_type} registrar in the AbyssalCraft namespace. */
     public static final ModRegistrar<RecipeType<?>> RECIPE_TYPES =
-        ModRegistrar.of(Registries.RECIPE_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.RECIPE_TYPE, ModInfo.MOD_ID);
 
     /** {@code minecraft:recipe_serializer} registrar in the AbyssalCraft namespace. */
     public static final ModRegistrar<RecipeSerializer<?>> RECIPE_SERIALIZERS =
-        ModRegistrar.of(Registries.RECIPE_SERIALIZER, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.RECIPE_SERIALIZER, ModInfo.MOD_ID);
 
     public static final Supplier<RecipeType<CrystallizationRecipe>> CRYSTALLIZATION = RECIPE_TYPES.register("crystallization", () ->
         RecipeType.<CrystallizationRecipe>simple(ACRef.id("crystallization")));

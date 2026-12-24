@@ -13,7 +13,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
 /** Faithful 13-ore loot tables with Silk Touch and Fortune where the legacy ore yielded materials. */
@@ -53,7 +53,7 @@ public final class OreLootData implements DataProvider {
         require(ORES.size() == 13, "ore loot definition count changed");
         require(ORES.stream().map(Ore::id).collect(java.util.stream.Collectors.toSet()).equals(ORE_IDS),
             "ore loot definitions do not match the registered catalog");
-        Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(AbyssalCraft.MODID);
+        Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(ModInfo.MOD_ID);
         List<CompletableFuture<?>> futures = new ArrayList<>();
         int materialDrops = 0;
         for (Ore ore : ORES) {

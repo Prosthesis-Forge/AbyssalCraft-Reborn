@@ -7,7 +7,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
@@ -31,9 +31,9 @@ public final class AntiEntities {
 
     /** {@code minecraft:entity_type} registrar in the AbyssalCraft namespace for the anti family. */
     public static final ModRegistrar<EntityType<?>> ENTITIES =
-        ModRegistrar.of(Registries.ENTITY_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.ENTITY_TYPE, ModInfo.MOD_ID);
     /** {@code minecraft:item} registrar for the anti spawn eggs. */
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     // --- Entity types (faithful 1.12.2 ids + sizes; hostiles MONSTER, farm animals CREATURE, bat AMBIENT) ---
     public static final Supplier<EntityType<AntiZombie>> ANTI_ZOMBIE = ENTITIES.register("antizombie", () ->

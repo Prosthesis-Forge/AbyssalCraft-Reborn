@@ -1,8 +1,8 @@
 package com.shinoow.abyssalcraft.core.knowledge.network;
 
-import com.shinoow.abyssalcraft.content.knowledge.client.ClientNecroSync;
+import com.shinoow.abyssalcraft.core.knowledge.client.ClientKnowledge;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-import com.shinoow.abyssalcraft.platform.SideExecutor;
+import com.shinoow.abyssalcraft.platform.Platform;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -31,6 +31,8 @@ public class NecroDataCapMessage implements NetworkChannel.ACPacket {
 
     @Override
     public void handle(NetworkChannel.Context ctx) {
-        SideExecutor.runWhenClient(() -> () -> ClientNecroSync.apply(properties));
+        if (Platform.isPhysicalClient()) {
+            ClientKnowledge.apply(properties);
+        }
     }
 }

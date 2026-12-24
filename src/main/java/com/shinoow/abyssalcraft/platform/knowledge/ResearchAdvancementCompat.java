@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.core.knowledge.NecroDataCapability;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeSync;
 import com.shinoow.abyssalcraft.core.knowledge.condition.IUnlockCondition;
 import com.shinoow.abyssalcraft.core.knowledge.condition.KnowledgePredicate;
@@ -37,7 +37,7 @@ public final class ResearchAdvancementCompat {
     public static void backfill(ServerPlayer player) {
         NecroData data = NecroDataCapability.get(player);
         boolean changed = false;
-        for (IResearchItem research : KnowledgeContent.researches()) {
+        for (IResearchItem research : ResearchRegistry.instance().getResearchItems()) {
             if (isDone(player, advancementId(research))) {
                 changed |= data.completeResearch(research.getID().toString());
             }
@@ -54,7 +54,7 @@ public final class ResearchAdvancementCompat {
         Set<String> completed = Set.copyOf(data.getCompletedResearches());
         Set<String> unlockedCategories = new java.util.HashSet<>();
         internal(player, () -> {
-            for (IResearchItem research : KnowledgeContent.researches()) {
+            for (IResearchItem research : ResearchRegistry.instance().getResearchItems()) {
                 boolean unlocked = allKnowledge || completed.contains(research.getID().toString());
                 if (unlocked) {
                     awardId(player, advancementId(research));
@@ -85,7 +85,7 @@ public final class ResearchAdvancementCompat {
             return true;
         }
         String researchPath = advancementId.getPath().substring(PREFIX.length());
-        for (IResearchItem research : KnowledgeContent.researches()) {
+        for (IResearchItem research : ResearchRegistry.instance().getResearchItems()) {
             if (!research.getID().getPath().equals(researchPath)) continue;
             if (NecroDataCapability.get(player).completeResearch(research.getID().toString())) {
                 award(player, research);

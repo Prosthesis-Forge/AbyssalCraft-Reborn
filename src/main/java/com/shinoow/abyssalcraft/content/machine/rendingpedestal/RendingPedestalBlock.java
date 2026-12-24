@@ -2,10 +2,10 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.content.energy.EnergyDropBlock;
+import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.core.ritual.RendingEnergyType;
+import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;

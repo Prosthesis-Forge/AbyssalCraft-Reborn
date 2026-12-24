@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -214,7 +214,7 @@ public final class ComplexConfig {
     }
 
     private static void warn(String message, String value) {
-        AbyssalCraft.LOGGER.warn("[RR-KNOWLEDGE] {}: {}", message, value);
+        ModInfo.LOGGER.warn("[RR-KNOWLEDGE] {}: {}", message, value);
     }
 
     private record Snapshot(

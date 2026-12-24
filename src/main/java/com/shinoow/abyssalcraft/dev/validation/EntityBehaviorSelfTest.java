@@ -1,15 +1,16 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import com.shinoow.abyssalcraft.content.creature.EntityLootCatalog;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
 import com.shinoow.abyssalcraft.content.creature.boss.JzaharBoss;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.content.world.darklands.DarklandsBiomes;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 /** Permanent registry and audit invariants for RR-ENTITY-BEHAVIOR. */
 public final class EntityBehaviorSelfTest {
@@ -18,13 +19,13 @@ public final class EntityBehaviorSelfTest {
 
     public static void run() {
         long content = BuiltInRegistries.ENTITY_TYPE.keySet().stream()
-            .filter(id -> AbyssalCraft.MODID.equals(id.getNamespace()))
+            .filter(id -> ModInfo.MOD_ID.equals(id.getNamespace()))
             .count();
         if (content != 63) throw new IllegalStateException("entity content count mismatch: " + content);
 
-        EntityLootAudit.Summary summary = EntityLootAudit.validate();
+        EntityLootCatalog.Summary summary = EntityLootCatalog.validate();
         var shadow = SpawnCandidateCompat.candidateSnapshot(
-            ACDimensions.ABYSSAL_WASTELAND, DarklandsBiomes.FOREST, 5);
+            ACDimensions.ABYSSAL_WASTELAND, ACBiomes.FOREST, 5);
         require(shadow.equals(java.util.List.of(
             new SpawnCandidateCompat.Candidate("shadowcreature", 60, 1, 5),
             new SpawnCandidateCompat.Candidate("shadowmonster", 40, 1, 3),
@@ -32,13 +33,13 @@ public final class EntityBehaviorSelfTest {
             new SpawnCandidateCompat.Candidate("shadow_ghoul", 1, 1, 1))),
             "low-level Shadow Realm candidate snapshot changed");
         var dread = SpawnCandidateCompat.candidateSnapshot(
-            ACDimensions.DREADLANDS, DarklandsBiomes.DARKLANDS, 64);
+            ACDimensions.DREADLANDS, ACBiomes.DARKLANDS, 64);
         require(dread.size() == 14, "Dreadlands override candidate count changed");
         require(dread.get(0).equals(new SpawnCandidateCompat.Candidate("dreadspawn", 30, 1, 2))
             && dread.get(13).equals(new SpawnCandidateCompat.Candidate("shadowbeast", 20, 1, 1)),
             "Dreadlands override candidate boundary changed");
         require(SpawnCandidateCompat.candidateSnapshot(
-            ACDimensions.DARK_REALM, DarklandsBiomes.DARKLANDS, 5).isEmpty(),
+            ACDimensions.DARK_REALM, ACBiomes.DARKLANDS, 5).isEmpty(),
             "candidate override leaked outside AW/Dreadlands");
         require(HardcoreMeleeDamage.scaledDamage(1.5F, 0.5D) == 1.5F
                 && HardcoreMeleeDamage.scaledDamage(3.0F, 2.0D) == 6.0F

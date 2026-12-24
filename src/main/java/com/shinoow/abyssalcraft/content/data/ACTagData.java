@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoPlantBlock;
 import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
@@ -92,7 +93,9 @@ public final class ACTagData implements DataProvider {
             m1Blocks.add(blockId);
             classifyBase(tags, value, blockId, mineable);
         }
-        for (Supplier<? extends Block> supplier : DecoBlocks.BLOCKS.entries()) {
+        List<Supplier<? extends Block>> decorations = new ArrayList<>(DecoBlocks.BLOCKS.entries());
+        decorations.addAll(TombstoneBlocks.BLOCKS.entries());
+        for (Supplier<? extends Block> supplier : decorations) {
             Block value = supplier.get();
             String blockId = blockId(value);
             m1Blocks.add(blockId);

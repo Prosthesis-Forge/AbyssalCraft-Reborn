@@ -14,6 +14,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.GhoulHeadBlocks;
 import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
@@ -72,7 +73,7 @@ public final class ContentSelfTest {
         requireShape(BaseBlocks.DARKSTONE.get(), 1.0D, 1.0D, 1.0D, "full block control");
         requireShape(DecoBlocks.DECORATIVE_CTHULHU_STATUE.get(), 0.5D, 1.0D, 0.5D, "statue");
         requireShape(DecoBlocks.MURAL.get(), 1.0D, 1.0D, 0.2D, "mural");
-        requireShape(DecoBlocks.TOMBSTONE_STONE.get(), 0.8D, 1.0D, 0.4D, "tombstone");
+        requireShape(TombstoneBlocks.STONE.get(), 0.8D, 1.0D, 0.4D, "tombstone");
         EnergyBlocks.ENERGY_COLLECTORS.forEach(block -> requireNonOccluding(block.get()));
         EnergyBlocks.ENERGY_CONTAINERS.forEach(block -> requireNonOccluding(block.get()));
         EnergyBlocks.ENERGY_PEDESTALS.forEach(block -> requireNonOccluding(block.get()));
@@ -88,7 +89,7 @@ public final class ContentSelfTest {
         requireNonOccluding(DecoBlocks.DECORATIVE_CTHULHU_STATUE.get());
         requireNonOccluding(DecoBlocks.ABYSSAL_SAND_GLASS.get());
         requireNonOccluding(DecoBlocks.MURAL.get());
-        requireNonOccluding(DecoBlocks.TOMBSTONE_STONE.get());
+        requireNonOccluding(TombstoneBlocks.STONE.get());
         requireNonOccluding(RitualBlocks.DREADLANDS_INFUSED_POWERSTONE.get());
         requireNonOccluding(RitualBlocks.ODB_CORE.get());
         requireNonOccluding(PortalBlocks.PORTAL_ANCHOR.get());

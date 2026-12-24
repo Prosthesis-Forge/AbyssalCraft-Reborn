@@ -13,7 +13,7 @@ import javax.imageio.ImageIO;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Block;
 /** Permanent complete R6 RR-ASSET registry-to-resource closure audit. */
 public final class AssetCatalogSelfTest {
 
-    private static final String ROOT = "assets/" + AbyssalCraft.MODID + "/";
+    private static final String ROOT = "assets/" + ModInfo.MOD_ID + "/";
 
     private AssetCatalogSelfTest() {}
 
@@ -45,7 +45,7 @@ public final class AssetCatalogSelfTest {
         int count = 0;
         for (Block block : BuiltInRegistries.BLOCK) {
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
-            if (!AbyssalCraft.MODID.equals(id.getNamespace())) continue;
+            if (!ModInfo.MOD_ID.equals(id.getNamespace())) continue;
             count++;
             collectModels(requireJson(ROOT + "blockstates/" + id.getPath() + ".json"), models, textures);
         }
@@ -57,11 +57,11 @@ public final class AssetCatalogSelfTest {
         int count = 0;
         for (Item item : BuiltInRegistries.ITEM) {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-            if (!AbyssalCraft.MODID.equals(id.getNamespace())) continue;
+            if (!ModInfo.MOD_ID.equals(id.getNamespace())) continue;
             count++;
             String model = "item/" + id.getPath();
             if (resource(ROOT + "models/" + model + ".json") != null) {
-                validateModel(AbyssalCraft.MODID + ":" + model, models, textures);
+                validateModel(ModInfo.MOD_ID + ":" + model, models, textures);
             } else if (item instanceof BlockItem) {
                 require(BuiltInRegistries.BLOCK.containsKey(id), "block item without block " + id);
             } else {
@@ -76,14 +76,14 @@ public final class AssetCatalogSelfTest {
         int count = 0;
         for (var particle : BuiltInRegistries.PARTICLE_TYPE) {
             ResourceLocation id = BuiltInRegistries.PARTICLE_TYPE.getKey(particle);
-            if (!AbyssalCraft.MODID.equals(id.getNamespace())) continue;
+            if (!ModInfo.MOD_ID.equals(id.getNamespace())) continue;
             count++;
             JsonObject definition = requireJson(ROOT + "particles/" + id.getPath() + ".json");
             for (JsonElement texture : definition.getAsJsonArray("textures")) {
                 String[] textureId = split(texture.getAsString(), "minecraft");
-                if (AbyssalCraft.MODID.equals(textureId[0])) {
+                if (ModInfo.MOD_ID.equals(textureId[0])) {
                     String reference = "particle/" + textureId[1];
-                    validateTexture(AbyssalCraft.MODID + ":" + reference, textures);
+                    validateTexture(ModInfo.MOD_ID + ":" + reference, textures);
                 }
             }
         }
@@ -95,7 +95,7 @@ public final class AssetCatalogSelfTest {
         int count = 0;
         for (var sound : BuiltInRegistries.SOUND_EVENT) {
             ResourceLocation id = BuiltInRegistries.SOUND_EVENT.getKey(sound);
-            if (!AbyssalCraft.MODID.equals(id.getNamespace())) continue;
+            if (!ModInfo.MOD_ID.equals(id.getNamespace())) continue;
             count++;
             require(definitions.has(id.getPath()), "sound without definition " + id);
             collectSoundFiles(definitions.get(id.getPath()));
@@ -118,7 +118,7 @@ public final class AssetCatalogSelfTest {
 
     private static void validateSound(String reference) {
         String[] id = split(reference, "minecraft");
-        if (AbyssalCraft.MODID.equals(id[0])) requireResource(ROOT + "sounds/" + id[1] + ".ogg");
+        if (ModInfo.MOD_ID.equals(id[0])) requireResource(ROOT + "sounds/" + id[1] + ".ogg");
     }
 
     private static void auditFont(Set<String> textures) {
@@ -142,8 +142,8 @@ public final class AssetCatalogSelfTest {
     }
 
     private static void validateModel(String reference, Set<String> models, Set<String> textures) {
-        String[] id = split(reference, AbyssalCraft.MODID);
-        if (!AbyssalCraft.MODID.equals(id[0]) || !models.add(reference)) return;
+        String[] id = split(reference, ModInfo.MOD_ID);
+        if (!ModInfo.MOD_ID.equals(id[0]) || !models.add(reference)) return;
         JsonObject model = requireJson(ROOT + "models/" + id[1] + ".json");
         if (model.has("parent")) {
             String parent = model.get("parent").getAsString();
@@ -158,7 +158,7 @@ public final class AssetCatalogSelfTest {
 
     private static void validateTexture(String reference, Set<String> textures) {
         String[] id = split(reference, "minecraft");
-        if (!AbyssalCraft.MODID.equals(id[0]) || !textures.add(reference)) return;
+        if (!ModInfo.MOD_ID.equals(id[0]) || !textures.add(reference)) return;
         String path = ROOT + "textures/" + id[1] + (id[1].endsWith(".png") ? "" : ".png");
         try (InputStream stream = requireResource(path)) {
             BufferedImage image = ImageIO.read(stream);

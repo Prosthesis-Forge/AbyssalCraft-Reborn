@@ -5,19 +5,18 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 
-/**
- * Per-world necromancy saved data (owned by PS-11), faithful to the 1.12.2
- * {@code common.world.data.NecromancyWorldSavedData}. Stores up to 20 snapshots of dead entities (keyed by
- * entity name) captured on death, consumed later by the Necronomicon resurrection ritual (deferred content,
- * PS-6). Fork-free NBT; persistence / access forks live in {@code platform/SavedDataCompat}.
- */
+/** The last twenty named creatures that died in a world, kept until a ritual brings one of them back. */
 public final class NecromancyData extends SavedDataCompat {
 
     private static final String DATA_NAME = "abyssalcraft_necromancy";
@@ -33,6 +32,14 @@ public final class NecromancyData extends SavedDataCompat {
     /** The necromancy data for {@code level} (created if absent). */
     public static NecromancyData get(ServerLevel level) {
         return SavedDataCompat.getOrCreate(level, DATA_NAME, NecromancyData::new, NecromancyData::load);
+    }
+
+    /** Remembers {@code victim}, who has just died, if it had a name and was not a boss. */
+    public static void remember(ServerLevel level, LivingEntity victim) {
+        if (!(victim instanceof Mob) || !victim.hasCustomName() || CreatureKinds.isBoss(victim)) return;
+        CompoundTag tag = victim.saveWithoutId(new CompoundTag());
+        tag.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString());
+        get(level).storeData(victim.getName().getString(), tag, crystalSize(victim.getBbHeight()));
     }
 
     /** Capture a dead entity's NBT (with the resurrection crystal size), capped at 20 (oldest dropped). */

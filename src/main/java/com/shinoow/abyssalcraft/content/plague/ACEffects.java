@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.plague;
 
 import java.util.function.Supplier;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat.ACMobEffect;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -27,8 +27,8 @@ public final class ACEffects {
 
     private ACEffects() {}
 
-    public static final ModRegistrar<MobEffect> EFFECTS = ModRegistrar.of(Registries.MOB_EFFECT, AbyssalCraft.MODID);
-    public static final ModRegistrar<Potion> POTIONS = ModRegistrar.of(Registries.POTION, AbyssalCraft.MODID);
+    public static final ModRegistrar<MobEffect> EFFECTS = ModRegistrar.of(Registries.MOB_EFFECT, ModInfo.MOD_ID);
+    public static final ModRegistrar<Potion> POTIONS = ModRegistrar.of(Registries.POTION, ModInfo.MOD_ID);
 
     // --- mob effects (colours faithful to 1.12.2 ACClientVars) ---
 

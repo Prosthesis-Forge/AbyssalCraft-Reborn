@@ -13,7 +13,7 @@ import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import java.util.Set;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -55,13 +55,13 @@ public final class ACPluginRegistry {
                 }
                 provider = providers.next();
             } catch (ServiceConfigurationError error) {
-                AbyssalCraft.LOGGER.error("Unable to inspect an AbyssalCraft plugin provider", error);
+                ModInfo.LOGGER.error("Unable to inspect an AbyssalCraft plugin provider", error);
                 continue;
             }
             try {
                 registerDiscovered(provider.get());
             } catch (ServiceConfigurationError | RuntimeException error) {
-                AbyssalCraft.LOGGER.error("Unable to load AbyssalCraft plugin provider {}", provider.type(), error);
+                ModInfo.LOGGER.error("Unable to load AbyssalCraft plugin provider {}", provider.type(), error);
             }
         }
     }
@@ -84,7 +84,7 @@ public final class ACPluginRegistry {
             if (previous != null) {
                 String message = "Duplicate AbyssalCraft plugin id " + id;
                 if (discoveredProvider) {
-                    AbyssalCraft.LOGGER.error(message);
+                    ModInfo.LOGGER.error(message);
                     return;
                 }
                 throw new IllegalArgumentException(message);
@@ -137,7 +137,7 @@ public final class ACPluginRegistry {
         }
         String pluginIds = plugins.stream().map(plugin -> plugin.id().toString())
             .collect(java.util.stream.Collectors.joining(","));
-        AbyssalCraft.LOGGER.info(
+        ModInfo.LOGGER.info(
             "Published {} AbyssalCraft plugins [{}]: shoggothFood={} dreadImmunity={} dreadCarriers={} coraliumImmunity={} coraliumCarriers={}",
             plugins.size(), pluginIds, result.shoggothFoods.size(), result.dreadImmunity.size(),
             result.dreadCarriers.size(), result.coraliumImmunity.size(), result.coraliumCarriers.size());
@@ -223,7 +223,7 @@ public final class ACPluginRegistry {
                 .sorted(Comparator.comparing(value -> value.id().toString())).toList()) {
             if (plugin.apiVersion() != IACPlugin.API_VERSION) {
                 if (logFailures) {
-                    AbyssalCraft.LOGGER.error("Skipping AbyssalCraft plugin {}: API version {} != {}",
+                    ModInfo.LOGGER.error("Skipping AbyssalCraft plugin {}: API version {} != {}",
                         plugin.id(), plugin.apiVersion(), IACPlugin.API_VERSION);
                 }
                 continue;
@@ -237,7 +237,7 @@ public final class ACPluginRegistry {
             } catch (RuntimeException error) {
                 context.close();
                 if (logFailures) {
-                    AbyssalCraft.LOGGER.error("Skipping failed AbyssalCraft plugin {}", plugin.id(), error);
+                    ModInfo.LOGGER.error("Skipping failed AbyssalCraft plugin {}", plugin.id(), error);
                 }
             }
         }

@@ -7,7 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 
 /** Headless-safe closure audit for modern BlockEntityRenderer hosts. */
 public final class BlockEntityRendererHostAudit {
@@ -50,7 +50,7 @@ public final class BlockEntityRendererHostAudit {
         Set<String> actual = new TreeSet<>();
         for (BlockEntityType<?> type : BuiltInRegistries.BLOCK_ENTITY_TYPE) {
             ResourceLocation id = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type);
-            if (id != null && AbyssalCraft.MODID.equals(id.getNamespace())) actual.add(id.getPath());
+            if (id != null && ModInfo.MOD_ID.equals(id.getNamespace())) actual.add(id.getPath());
         }
         Set<String> classified = new TreeSet<>(BER_REQUIRED);
         classified.addAll(NO_BER_REQUIRED);
@@ -62,7 +62,7 @@ public final class BlockEntityRendererHostAudit {
             throw new IllegalStateException("BER host classification changed: unclassified=" + missing
                 + ", stale=" + stale + ", actual=" + actual.size());
         }
-        AbyssalCraft.LOGGER.info(
+        ModInfo.LOGGER.info(
             "RR_BER_HOST_CLOSURE_OK registered={} noBer={} total={} replacedLegacy={} deferredLegacy={}",
             BER_REQUIRED.size(), NO_BER_REQUIRED.size(), actual.size(), 5, 0);
     }

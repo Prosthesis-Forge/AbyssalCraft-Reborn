@@ -4,6 +4,7 @@ import java.util.function.Consumer;
 
 import com.mojang.datafixers.util.Pair;
 
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -31,17 +32,17 @@ public final class DarklandsRegion extends Region {
     @Override
     public void addBiomes(Registry<Biome> registry,
                           Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
-        add(mapper, DarklandsBiomes.DARKLANDS, Temperature.NEUTRAL, Humidity.NEUTRAL,
+        add(mapper, ACBiomes.DARKLANDS, Temperature.NEUTRAL, Humidity.NEUTRAL,
             Continentalness.NEAR_INLAND, Erosion.EROSION_3, Weirdness.MID_SLICE_NORMAL_ASCENDING);
-        add(mapper, DarklandsBiomes.FOREST, Temperature.COOL, Humidity.HUMID,
+        add(mapper, ACBiomes.FOREST, Temperature.COOL, Humidity.HUMID,
             Continentalness.MID_INLAND, Erosion.EROSION_4, Weirdness.MID_SLICE_NORMAL_DESCENDING);
-        add(mapper, DarklandsBiomes.PLAINS, Temperature.NEUTRAL, Humidity.NEUTRAL,
+        add(mapper, ACBiomes.PLAINS, Temperature.NEUTRAL, Humidity.NEUTRAL,
             Continentalness.FAR_INLAND, Erosion.EROSION_5, Weirdness.MID_SLICE_NORMAL_ASCENDING);
-        add(mapper, DarklandsBiomes.HILLS, Temperature.COOL, Humidity.NEUTRAL,
+        add(mapper, ACBiomes.HILLS, Temperature.COOL, Humidity.NEUTRAL,
             Continentalness.MID_INLAND, Erosion.EROSION_1, Weirdness.HIGH_SLICE_NORMAL_ASCENDING);
-        add(mapper, DarklandsBiomes.MOUNTAINS, Temperature.COOL, Humidity.NEUTRAL,
+        add(mapper, ACBiomes.MOUNTAINS, Temperature.COOL, Humidity.NEUTRAL,
             Continentalness.FAR_INLAND, Erosion.EROSION_0, Weirdness.HIGH_SLICE_NORMAL_DESCENDING);
-        add(mapper, DarklandsBiomes.CORALIUM_INFESTED_SWAMP, Temperature.NEUTRAL, Humidity.HUMID,
+        add(mapper, ACBiomes.CORALIUM_INFESTED_SWAMP, Temperature.NEUTRAL, Humidity.HUMID,
             Continentalness.COAST, Erosion.EROSION_6, Weirdness.VALLEY);
     }
 

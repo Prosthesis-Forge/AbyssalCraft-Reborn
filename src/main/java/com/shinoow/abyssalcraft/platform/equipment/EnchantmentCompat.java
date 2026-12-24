@@ -10,8 +10,8 @@ import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
-import com.shinoow.abyssalcraft.content.ritual.item.StaffOfRendingItem;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 //?}
 
 /**
@@ -32,7 +32,7 @@ public final class EnchantmentCompat {
 
     //? if forge {
     private static final DeferredRegister<Enchantment> ENCHANTMENTS =
-            DeferredRegister.create(Registries.ENCHANTMENT, AbyssalCraft.MODID);
+            DeferredRegister.create(Registries.ENCHANTMENT, ModInfo.MOD_ID);
 
         /** Custom category matching the production Staff of Rending item family. */
     private static final EnchantmentCategory STAFF_OF_RENDING =

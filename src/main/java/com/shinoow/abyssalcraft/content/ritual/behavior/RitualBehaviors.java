@@ -8,11 +8,7 @@ import java.util.function.Supplier;
 
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
-import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlockEntity;
-import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
-import com.shinoow.abyssalcraft.content.world.portal.GatewayKeyItem;
 import com.shinoow.abyssalcraft.core.ritual.ManifestRitual;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehavior;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehaviorRegistry;
@@ -20,8 +16,6 @@ import com.shinoow.abyssalcraft.core.ritual.RitualHost;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
-import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
-import com.shinoow.abyssalcraft.content.world.structure.StructureKind;
 
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -45,20 +39,17 @@ import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-/** Specialized ritual behavior implementations. */
+/** What rituals do to creatures, items, weather and biomes. Those that build or open something are in the world module. */
 public final class RitualBehaviors {
 
     private RitualBehaviors() {}
 
     public static void bootstrap(RitualBehaviorRegistry registry) {
-        registry.register("portal", new PortalBehavior());
         registry.register("summon_asorah", new SummonBehavior());
         registry.register("summon_sacthoth", new SummonBehavior());
-        registry.register("respawn_jzahar", new JzaharRespawnBehavior());
         registry.register("breeding", new BreedingBehavior());
         registry.register("dread_spawn", new DreadSpawnBehavior());
         registry.register("coralium_plague_aoe", new PotionAoeBehavior(ACEffects.CORALIUM_PLAGUE));
@@ -66,48 +57,12 @@ public final class RitualBehaviors {
         registry.register("antimatter_aoe", new PotionAoeBehavior(ACEffects.ANTIMATTER));
         registry.register("weather", new WeatherBehavior());
         registry.register("resurrection", new ResurrectionBehavior());
-        registry.register("house", new HouseBehavior());
         registry.register("cleansing", new BiomeBehavior(BiomeRitualTasks.Kind.CLEANSING));
         registry.register("corruption", new BiomeBehavior(BiomeRitualTasks.Kind.CORRUPTION));
         registry.register("infesting", new BiomeBehavior(BiomeRitualTasks.Kind.INFESTING));
         registry.register("curing", new BiomeBehavior(BiomeRitualTasks.Kind.CURING));
         registry.register("purging", new BiomeBehavior(BiomeRitualTasks.Kind.PURGING));
         registry.register("mass_enchanting", new MassEnchantBehavior());
-    }
-
-    private static final class PortalBehavior implements RitualBehavior {
-
-        @Override
-        public boolean canStart(ManifestRitual ritual, Level level, BlockPos altar,
-                                Player player, RitualHost host) {
-            if (!(level instanceof ServerLevel server)
-                || !(host.ritualCenter().getItem() instanceof GatewayKeyItem key)) return false;
-            ResourceKey<Level> destination = key.selectedDestination(host.ritualCenter());
-            return !destination.equals(server.dimension())
-                && DimensionDataRegistry.instance().areDimensionsConnected(
-                    server.dimension(), destination, key.gatewayTier());
-        }
-
-        @Override
-        public void complete(ManifestRitual ritual, Level level, BlockPos altar,
-                             Player player, RitualHost host) {
-            if (!(level instanceof ServerLevel server)
-                || !(host.ritualCenter().getItem() instanceof GatewayKeyItem key)) {
-                throw new IllegalStateException("Portal ritual lost its Gateway Key");
-            }
-            ItemStack returnedKey = host.ritualCenter().copy();
-            ResourceKey<Level> destination = key.selectedDestination(returnedKey);
-            int tier = key.gatewayTier();
-            for (BlockPos pedestal : host.ritualPedestalPositions()) {
-                server.setBlock(pedestal, EnergyBlocks.MONOLITH_PILLAR.get().defaultBlockState(), 3);
-            }
-            server.setBlock(altar, PortalBlocks.PORTAL_ANCHOR.get().defaultBlockState(), 3);
-            if (!(server.getBlockEntity(altar) instanceof PortalAnchorBlockEntity anchor)
-                || anchor.toggle(player, destination, tier) != PortalAnchorBlockEntity.ActivationResult.ACTIVATED) {
-                throw new IllegalStateException("Portal Anchor failed to activate");
-            }
-            if (!player.addItem(returnedKey)) player.drop(returnedKey, false);
-        }
     }
 
     private static final class SummonBehavior implements RitualBehavior {
@@ -138,36 +93,6 @@ public final class RitualBehaviors {
             if (ritual.manifest().actionTargets().size() != 1) return null;
             ResourceLocation id = ritual.manifest().actionTargets().get(0);
             return BuiltInRegistries.ENTITY_TYPE.containsKey(id) ? BuiltInRegistries.ENTITY_TYPE.get(id) : null;
-        }
-    }
-
-    private static final class JzaharRespawnBehavior implements RitualBehavior {
-
-        @Override
-        public boolean canStart(ManifestRitual ritual, Level level, BlockPos altar,
-                                Player player, RitualHost host) {
-            return level instanceof ServerLevel && altar.equals(new BlockPos(4, 54, 85));
-        }
-
-        @Override
-        public void complete(ManifestRitual ritual, Level level, BlockPos altar,
-                             Player player, RitualHost host) {
-            if (!(level instanceof ServerLevel server)) return;
-            int pieces = RitualStructurePlacer.place(server, StructureKind.JZAHAR_TEMPLE,
-                new BlockPos(4, 53, 7));
-            if (pieces != 7) throw new IllegalStateException("Jzahar temple layout must contain seven pieces");
-        }
-    }
-
-    private static final class HouseBehavior implements RitualBehavior {
-
-        @Override
-        public void complete(ManifestRitual ritual, Level level, BlockPos altar,
-                             Player player, RitualHost host) {
-            if (!(level instanceof ServerLevel server)) return;
-            int pieces = RitualStructurePlacer.place(server, StructureKind.ETHAXIUM_HOUSE, altar);
-            if (pieces != 1) throw new IllegalStateException("House ritual layout must contain one piece");
-            host.setRitualCenter(ItemStack.EMPTY);
         }
     }
 

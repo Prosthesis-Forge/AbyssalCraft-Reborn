@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 
 public final class EntityCatalogInvariant {
@@ -76,7 +76,7 @@ public final class EntityCatalogInvariant {
         Set<String> ids = new TreeSet<>();
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
-            if (AbyssalCraft.MODID.equals(id.getNamespace())) ids.add(id.getPath());
+            if (ModInfo.MOD_ID.equals(id.getNamespace())) ids.add(id.getPath());
         }
         return ids;
     }
@@ -85,7 +85,7 @@ public final class EntityCatalogInvariant {
         Set<String> ids = new TreeSet<>();
         for (Item item : BuiltInRegistries.ITEM) {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-            if (AbyssalCraft.MODID.equals(id.getNamespace()) && id.getPath().endsWith(suffix)) ids.add(id.getPath());
+            if (ModInfo.MOD_ID.equals(id.getNamespace()) && id.getPath().endsWith(suffix)) ids.add(id.getPath());
         }
         return ids;
     }

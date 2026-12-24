@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
-import com.shinoow.abyssalcraft.core.menu.ModMenus;
 import com.shinoow.abyssalcraft.core.knowledge.NecroDataCapability;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
@@ -46,7 +45,7 @@ public final class SpellbookMenu extends AbstractContainerMenu {
 
     private SpellbookMenu(int windowId, Inventory inventory, SimpleContainer inputs, InteractionHand hand,
                           ItemStack book, int sourceHotbarSlot) {
-        super(ModMenus.SPELLBOOK.get(), windowId);
+        super(Spells.SPELLBOOK_MENU.get(), windowId);
         this.inputs = inputs;
         this.hand = hand;
         this.sourceHotbarSlot = sourceHotbarSlot;

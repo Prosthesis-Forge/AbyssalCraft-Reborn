@@ -91,7 +91,7 @@ public final class ItemTransferAttachmentCompat {
     //?} else {
     /*private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
         DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
-            com.shinoow.abyssalcraft.core.AbyssalCraft.MODID);
+            com.shinoow.abyssalcraft.core.ModInfo.MOD_ID);
 
     private static final Supplier<AttachmentType<ItemTransferHost>> ITEM_TRANSFER = ATTACHMENTS.register(
         "item_transfer", () -> AttachmentType.builder(ItemTransferAttachmentCompat::newHolder)

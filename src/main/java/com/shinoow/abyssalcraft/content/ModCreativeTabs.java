@@ -13,10 +13,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.GhoulHeadBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
 import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
@@ -31,7 +32,7 @@ import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.content.world.portal.PortalItems;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
-import com.shinoow.abyssalcraft.content.ritual.item.TabletItems;
+import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.content.equipment.ToolItems;
 import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
@@ -43,9 +44,8 @@ import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
 import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.world.LiquidAntimatterCompat;
+import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.world.LiquidCoraliumCompat;
 
 /**
  * Creative-mode tabs (modern replacement for the 1.12.2 {@code ACTabs}).
@@ -64,7 +64,7 @@ public final class ModCreativeTabs {
 
     /** DeferredRegister wrapper for {@code minecraft:creative_mode_tab} in the AbyssalCraft namespace. */
     public static final ModRegistrar<CreativeModeTab> TABS =
-        ModRegistrar.of(Registries.CREATIVE_MODE_TAB, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.CREATIVE_MODE_TAB, ModInfo.MOD_ID);
 
     // Food / miscellaneous split -- MiscItems exposes items as individual public fields, not lists.
     private static final List<Supplier<Item>> FOOD = List.of(
@@ -110,8 +110,8 @@ public final class ModCreativeTabs {
             .displayItems((params, output) -> {
                 acceptAll(output, MaterialItems.BASICS);
                 acceptAll(output, CrystalBagItems.ALL);
-                output.accept(LiquidCoraliumCompat.BUCKET.get());
-                output.accept(LiquidAntimatterCompat.BUCKET.get());
+                output.accept(ModFluids.CORALIUM.bucket());
+                output.accept(ModFluids.ANTIMATTER.bucket());
                 acceptAll(output, MISC);
                 acceptAll(output, BookItems.ALL);
                 acceptAll(output, PortalItems.ALL);
@@ -172,7 +172,10 @@ public final class ModCreativeTabs {
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.decorations"))
             .icon(() -> new ItemStack(DecoBlocks.MURAL.get()))
-            .displayItems((params, output) -> acceptAll(output, DecoBlocks.BLOCKS.entries()))
+            .displayItems((params, output) -> {
+                acceptAll(output, DecoBlocks.BLOCKS.entries());
+                acceptAll(output, TombstoneBlocks.BLOCKS.entries());
+            })
             .build());
 
     /** Crystals: the 26-element crystal / shard / fragment set (1.12.2 {@code tabCrystals}). */

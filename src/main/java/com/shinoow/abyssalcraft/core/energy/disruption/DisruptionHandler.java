@@ -8,7 +8,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.content.energy.network.DisruptionMessage;
+import com.shinoow.abyssalcraft.core.energy.network.DisruptionMessage;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 
 import net.minecraft.core.BlockPos;

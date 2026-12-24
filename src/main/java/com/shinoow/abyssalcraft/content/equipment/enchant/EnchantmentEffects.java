@@ -1,10 +1,6 @@
 package com.shinoow.abyssalcraft.content.equipment.enchant;
 
-import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
-import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
-import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.ArmorDurabilityCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
@@ -29,7 +25,7 @@ public final class EnchantmentEffects {
     }
 
     public static float modifyDamage(LivingEntity victim, DamageSource source, float amount) {
-        if (source.getEntity() instanceof LivingEntity attacker && isShadow(victim)) {
+        if (source.getEntity() instanceof LivingEntity attacker && CreatureKinds.isShadow(victim)) {
             int lightPierce = level(attacker.getMainHandItem(), "light_pierce");
             amount += lightPierceBonus(lightPierce);
         }
@@ -62,15 +58,6 @@ public final class EnchantmentEffects {
 
     public static double multiRendRadius(int level) {
         return level > 0 ? 3.0D : 0.0D;
-    }
-
-    public static boolean isShadow(LivingEntity entity) {
-        if (entity instanceof AbstractShoggoth shoggoth) return shoggoth.getShoggothType() == 4;
-        if (entity.getType() == GhoulEntities.SHADOW_GHOUL.get()
-                || entity.getType() == LegacyEntities.SHADOW_CREATURE.get()
-                || entity.getType() == LegacyEntities.SHADOW_MONSTER.get()
-                || entity.getType() == LegacyEntities.SHADOW_BEAST.get()) return true;
-        return entity instanceof BossMob boss && boss.kind() == BossKind.SACTHOTH;
     }
 
     private static int level(ItemStack stack, String id) {

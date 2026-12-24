@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.content.world.client;
 
-import com.shinoow.abyssalcraft.platform.world.client.DimensionSkyCompat;
+import com.shinoow.abyssalcraft.platform.world.content.client.DimensionSkyCompat;
 import com.shinoow.abyssalcraft.core.client.ClientFxConfig;
 
 import net.minecraft.resources.ResourceLocation;
@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
  * The Abyssal Wasteland, Dreadlands and Omothol each paint their environment texture; the Dark Realm reuses
  * Omothol's texture with its own tint (faithful to the 1.12.2 {@code WorldProviderDarkRealm} skybox). A
  * {@code null} {@link #skyTexture()} keeps a plain void sky. The fog methods stay fork-free; the loader axis
- * lives in {@link com.shinoow.abyssalcraft.platform.world.client.DimensionEffectsCompat} (registration) and
+ * lives in {@link com.shinoow.abyssalcraft.platform.world.content.client.DimensionEffectsCompat} (registration) and
  * {@link DimensionSkyCompat} (render).
  */
 public class ACDimensionEffects extends DimensionSkyCompat {

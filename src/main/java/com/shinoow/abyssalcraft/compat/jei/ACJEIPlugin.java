@@ -15,7 +15,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.content.machine.crystallizer.Crystallizers;
 import com.shinoow.abyssalcraft.content.machine.crystallizer.CrystallizerMenu;
 import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
@@ -51,31 +51,31 @@ public class ACJEIPlugin implements IModPlugin {
 
     /** One machine's JEI wiring: JEI category type, the MC recipe type to enumerate, icon, title key. */
     private static final RecipeType<CrystallizationRecipe> CRYSTALLIZATION_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "crystallization", CrystallizationRecipe.class);
+        RecipeType.create(ModInfo.MOD_ID, "crystallization", CrystallizationRecipe.class);
     private static final RecipeType<MaterializationRecipe> MATERIALIZATION_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "materialization", MaterializationRecipe.class);
+        RecipeType.create(ModInfo.MOD_ID, "materialization", MaterializationRecipe.class);
     private static final RecipeType<TransmutationRecipe> TRANSMUTATION_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "transmutation", TransmutationRecipe.class);
+        RecipeType.create(ModInfo.MOD_ID, "transmutation", TransmutationRecipe.class);
 
     /** Anvil forging (PJ-1): a distinct recipe class ({@link AnvilForgingRecipe}), so its own JEI type + category. */
     private static final RecipeType<AnvilForgingRecipe> ANVIL_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "anvil_forging", AnvilForgingRecipe.class);
+        RecipeType.create(ModInfo.MOD_ID, "anvil_forging", AnvilForgingRecipe.class);
     private static final RecipeType<FuelRecipe> CRYSTALLIZER_FUEL_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "crystallizer_fuel", FuelRecipe.class);
+        RecipeType.create(ModInfo.MOD_ID, "crystallizer_fuel", FuelRecipe.class);
     private static final RecipeType<FuelRecipe> TRANSMUTATOR_FUEL_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "transmutator_fuel", FuelRecipe.class);
+        RecipeType.create(ModInfo.MOD_ID, "transmutator_fuel", FuelRecipe.class);
     private static final RecipeType<RendingRecipe> RENDING_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "rending", RendingRecipe.class);
+        RecipeType.create(ModInfo.MOD_ID, "rending", RendingRecipe.class);
     private static final RecipeType<RitualManifest> INFUSION_RITUAL_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "infusion_ritual", RitualManifest.class);
+        RecipeType.create(ModInfo.MOD_ID, "infusion_ritual", RitualManifest.class);
     private static final RecipeType<RitualManifest> RITUAL_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "ritual", RitualManifest.class);
+        RecipeType.create(ModInfo.MOD_ID, "ritual", RitualManifest.class);
     private static final RecipeType<RitualManifest> CREATION_RITUAL_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "creation_ritual", RitualManifest.class);
+        RecipeType.create(ModInfo.MOD_ID, "creation_ritual", RitualManifest.class);
     private static final RecipeType<RitualManifest> TRANSFORMATION_RITUAL_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "transformation_ritual", RitualManifest.class);
+        RecipeType.create(ModInfo.MOD_ID, "transformation_ritual", RitualManifest.class);
     private static final RecipeType<SpellManifest> SPELL_JEI =
-        RecipeType.create(AbyssalCraft.MODID, "spell", SpellManifest.class);
+        RecipeType.create(ModInfo.MOD_ID, "spell", SpellManifest.class);
 
     @Override
     public ResourceLocation getPluginUid() {

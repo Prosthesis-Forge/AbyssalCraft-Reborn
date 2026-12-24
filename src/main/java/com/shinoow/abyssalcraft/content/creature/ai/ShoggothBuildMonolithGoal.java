@@ -15,7 +15,7 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.world.feature.MonolithFeature;
+import com.shinoow.abyssalcraft.content.building.Monolith;
 
 /** Four-Shoggoth cooperative goal that constructs a monolith after the configured cooldown. */
 public final class ShoggothBuildMonolithGoal extends Goal {
@@ -77,7 +77,7 @@ public final class ShoggothBuildMonolithGoal extends Goal {
         moveGroupToTarget();
         if (shoggoth.distanceToSqr(target.getX() + 0.5D, target.getY(), target.getZ() + 0.5D) <= 64.0D
                 && allAssistantsNearby()) {
-            MonolithFeature.placeMonolith(level, target, shoggoth.getRandom(),
+            Monolith.place(level, target, shoggoth.getRandom(),
                 BaseBlocks.MONOLITH_STONE.get().defaultBlockState());
             shoggoth.resetMonolithTimer();
             moveNearbyShoggothsAway(level, target);

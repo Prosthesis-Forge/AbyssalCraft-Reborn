@@ -16,7 +16,7 @@
     {
       "type": "patchouli:custom",
       "action": "#action",
-      "class": "com.shinoow.abyssalcraft.content.knowledge.client.PatchouliActionComponent",
+      "class": "com.shinoow.abyssalcraft.content.guide.client.PatchouliActionComponent",
       "page": "#page",
       "x": 0,
       "y": 140

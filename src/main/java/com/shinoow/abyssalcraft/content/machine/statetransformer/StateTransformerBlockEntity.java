@@ -4,8 +4,8 @@ import java.util.stream.IntStream;
 
 import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

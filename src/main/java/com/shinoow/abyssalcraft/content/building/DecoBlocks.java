@@ -2,18 +2,15 @@ package com.shinoow.abyssalcraft.content.building;
 
 import java.util.function.Supplier;
 
-import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlock;
-import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.ChatFormatting;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
 
@@ -40,12 +37,10 @@ public final class DecoBlocks {
     private DecoBlocks() {}
 
     /** {@code minecraft:block} registrar in the AbyssalCraft namespace. */
-    public static final ModRegistrar<Block> BLOCKS = ModRegistrar.of(Registries.BLOCK, AbyssalCraft.MODID);
+    public static final ModRegistrar<Block> BLOCKS = ModRegistrar.of(Registries.BLOCK, ModInfo.MOD_ID);
 
     /** {@code minecraft:item} registrar for the block items. */
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
-    public static final ModRegistrar<BlockEntityType<?>> BLOCK_ENTITIES =
-        ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     // --- Decorative deity statues (facing; strength 6.0 / 12.0, from 1.12.2) ---
     public static final Supplier<Block> DECORATIVE_CTHULHU_STATUE = facing("decorative_cthulhu_statue", 6.0F, 12.0F, DecoFacingBlock.ShapeKind.STATUE);
@@ -58,22 +53,6 @@ public final class DecoBlocks {
 
     // --- Mural (facing; 5.0 / 10.0) ---
     public static final Supplier<Block> MURAL = facing("mural", 5.0F, 10.0F, DecoFacingBlock.ShapeKind.MURAL);
-
-    // --- Tombstones (facing; 2.5 / 20.0) ---
-    public static final Supplier<Block> TOMBSTONE_STONE = facing("tombstone_stone", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<Block> TOMBSTONE_ABYSSAL_STONE = facing("tombstone_abyssal_stone", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<Block> TOMBSTONE_CORALIUM_STONE = facing("tombstone_coralium_stone", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<Block> TOMBSTONE_DARKSTONE = facing("tombstone_darkstone", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<Block> TOMBSTONE_DREADSTONE = facing("tombstone_dreadstone", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<Block> TOMBSTONE_ELYSIAN_STONE = facing("tombstone_elysian_stone", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<Block> TOMBSTONE_ETHAXIUM = facing("tombstone_ethaxium", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<Block> TOMBSTONE_MONOLITH_STONE = facing("tombstone_monolith_stone", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<Block> TOMBSTONE_OMOTHOL_STONE = facing("tombstone_omothol_stone", 2.5F, 20.0F, DecoFacingBlock.ShapeKind.TOMBSTONE);
-    public static final Supplier<BlockEntityType<TombstoneBlockEntity>> TOMBSTONE_BE =
-        BLOCK_ENTITIES.register("tombstone", () -> BlockEntityType.Builder.of(TombstoneBlockEntity::new,
-            TOMBSTONE_STONE.get(), TOMBSTONE_ABYSSAL_STONE.get(), TOMBSTONE_CORALIUM_STONE.get(),
-            TOMBSTONE_DARKSTONE.get(), TOMBSTONE_DREADSTONE.get(), TOMBSTONE_ELYSIAN_STONE.get(),
-            TOMBSTONE_ETHAXIUM.get(), TOMBSTONE_MONOLITH_STONE.get(), TOMBSTONE_OMOTHOL_STONE.get()).build(null));
 
     // --- Ingot / storage blocks (metal; 5.0 / 6.0) ---
     public static final Supplier<Block> BLOCK_OF_ABYSSALNITE = solid("block_of_abyssalnite", 5.0F, 6.0F, SoundType.METAL);
@@ -100,9 +79,8 @@ public final class DecoBlocks {
 
     /** Register a horizontally-facing decorative block plus its item. */
     private static Supplier<Block> facing(String name, float hardness, float resistance, DecoFacingBlock.ShapeKind shape) {
-        return blocked(name, () -> shape == DecoFacingBlock.ShapeKind.TOMBSTONE
-            ? new TombstoneBlock(BlockBehaviour.Properties.of().strength(hardness, resistance).sound(SoundType.STONE).noOcclusion())
-            : new DecoFacingBlock(BlockBehaviour.Properties.of().strength(hardness, resistance).sound(SoundType.STONE).noOcclusion(), shape));
+        return blocked(name, () -> new DecoFacingBlock(
+            BlockBehaviour.Properties.of().strength(hardness, resistance).sound(SoundType.STONE).noOcclusion(), shape));
     }
 
     /** Register a plain full-cube block plus its item. */

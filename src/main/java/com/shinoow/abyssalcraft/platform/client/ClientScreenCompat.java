@@ -18,15 +18,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 *///?}
 
-/**
- * Compat: client menu-screen registration + background rendering (loader + vanilla axes).
- *
- * <p><b>Client-only</b> -- never referenced on a dedicated server (the main class attaches it through
- * {@link SideExecutor#runWhenClient}, which defers class loading). Forge registers screens via
- * {@code MenuScreens.register} inside {@code FMLClientSetupEvent}; NeoForge removed that call and uses
- * {@code RegisterMenuScreensEvent}. 1.21 also added mouse/partialTick params to
- * {@code Screen.renderBackground}.
- */
+/** Registers the screens of menus and draws the background behind a screen. */
 public final class ClientScreenCompat {
 
     private ClientScreenCompat() {}
@@ -45,26 +37,12 @@ public final class ClientScreenCompat {
     }
 
     /** Attach the client-setup listener to the MOD bus (client side only). */
-    public static void attach(IEventBus modBus, Runnable afterRegistration) {
+    public static void attach(IEventBus modBus) {
         //? if forge {
-        modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
-            registerAll();
-            afterRegistration.run();
-        }));
+        modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ClientScreenCompat::registerAll));
         //?} else {
-        /*modBus.addListener((RegisterMenuScreensEvent event) -> {
-            registerAll(event);
-            afterRegistration.run();
-        });
+        /*modBus.addListener((RegisterMenuScreensEvent event) -> registerAll(event));
         *///?}
-    }
-
-    public static int queuedCount() {
-        return ENTRIES.size();
-    }
-
-    public static boolean isQueued(Supplier<? extends MenuType<?>> type) {
-        return ENTRIES.stream().anyMatch(entry -> entry.type().equals(type));
     }
 
     //? if forge {

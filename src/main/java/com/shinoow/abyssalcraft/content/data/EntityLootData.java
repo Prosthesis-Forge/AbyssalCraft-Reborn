@@ -24,9 +24,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
-import com.shinoow.abyssalcraft.dev.validation.ContentSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.EntityLootAudit;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.content.creature.EntityLootCatalog;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
@@ -81,8 +80,7 @@ public final class EntityLootData implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
         try {
-            ContentSelfTest.run();
-            EntityLootAudit.validate();
+            EntityLootCatalog.validate();
             Path dataRoot = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK);
             Path projectRoot = locateProjectRoot(dataRoot);
             Path source = projectRoot.resolve(
@@ -103,11 +101,11 @@ public final class EntityLootData implements DataProvider {
             }
             applyBossRewards(converted);
 
-            Set<String> auditIds = new HashSet<>(EntityLootAudit.entries().stream()
-                .map(EntityLootAudit.Entry::legacyTable).toList());
+            Set<String> auditIds = new HashSet<>(EntityLootCatalog.entries().stream()
+                .map(EntityLootCatalog.Entry::legacyTable).toList());
             require(converted.keySet().equals(auditIds), "69 entity loot source/audit id mismatch");
 
-            Map<String, String> aliases = EntityLootAudit.modernAliases();
+            Map<String, String> aliases = EntityLootCatalog.modernAliases();
             require(aliases.size() == 28, "modern entity loot alias count changed: " + aliases.size());
             Set<String> outputIds = new HashSet<>(converted.keySet());
             for (var alias : aliases.entrySet()) {
@@ -116,7 +114,7 @@ public final class EntityLootData implements DataProvider {
             }
             require(outputIds.size() == 97, "entity loot logical output count changed: " + outputIds.size());
 
-            Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(AbyssalCraft.MODID);
+            Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(ModInfo.MOD_ID);
             List<CompletableFuture<?>> futures = new ArrayList<>();
             for (var entry : converted.entrySet()) {
                 writeBoth(output, futures, base, entry.getKey(), entry.getValue());

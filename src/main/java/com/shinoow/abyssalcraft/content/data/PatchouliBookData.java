@@ -10,15 +10,15 @@ import java.util.concurrent.CompletableFuture;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 import com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconPageManifest;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconPageManifest.PageEntry;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconPageManifest.PageType;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconRecipePages;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest.PageEntry;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest.PageType;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconRecipePages;
 import com.shinoow.abyssalcraft.core.knowledge.condition.IUnlockCondition;
 
 import net.minecraft.core.HolderLookup;
@@ -33,9 +33,9 @@ import net.minecraft.world.item.ItemStack;
 public final class PatchouliBookData implements DataProvider {
 
     private static final String COMPONENT_CLASS =
-        "com.shinoow.abyssalcraft.content.knowledge.client.PatchouliActionComponent";
+        "com.shinoow.abyssalcraft.content.guide.client.PatchouliActionComponent";
     private static final String MANIFEST_COMPONENT_CLASS =
-        "com.shinoow.abyssalcraft.content.knowledge.client.PatchouliManifestComponent";
+        "com.shinoow.abyssalcraft.content.guide.client.PatchouliManifestComponent";
     private static final String[] BOOKS = {
         "necronomicon", "abyssal_wasteland_necronomicon", "dreadlands_necronomicon",
         "omothol_necronomicon", "abyssalnomicon"
@@ -67,8 +67,8 @@ public final class PatchouliBookData implements DataProvider {
     private CompletableFuture<?> generate(CachedOutput output, HolderLookup.Provider registries) {
         KnowledgeContent.bootstrap();
         NecronomiconPageManifest.bootstrap(registries);
-        Path dataRoot = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(AbyssalCraft.MODID);
-        Path assetRoot = packOutput.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(AbyssalCraft.MODID);
+        Path dataRoot = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(ModInfo.MOD_ID);
+        Path assetRoot = packOutput.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(ModInfo.MOD_ID);
         List<CompletableFuture<?>> futures = new ArrayList<>();
         List<PageEntry> pages = NecronomiconPageManifest.pages();
 

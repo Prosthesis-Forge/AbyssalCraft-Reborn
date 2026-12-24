@@ -37,12 +37,12 @@ import net.minecraft.world.phys.Vec3;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
-import com.shinoow.abyssalcraft.content.creature.behavior.EldritchEntities;
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.creature.misc.BlackHole;
 import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.content.world.portal.DimensionTeleport;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
 import com.shinoow.abyssalcraft.platform.entity.WitherSkullCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
@@ -354,7 +354,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
         Vec3 look = getLookAngle();
         AABB area = getBoundingBox().inflate(64.0D).move(look.scale(32.0D));
         for (Entity entity : level().getEntities(this, area)) {
-            if (entity instanceof LivingEntity living && EldritchEntities.isEldritch(living)) continue;
+            if (entity instanceof LivingEntity living && CreatureKinds.isEldritch(living)) continue;
             double velocity = 2.0D + getRandom().nextDouble() * 8.0D;
             Vec3 force = look.add(getRandom().nextGaussian() * 0.075D,
                 getRandom().nextGaussian() * 0.075D, getRandom().nextGaussian() * 0.075D);
@@ -371,7 +371,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
 
     private void applyEarthquake() {
         for (LivingEntity living : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(64.0D),
-                target -> target != this && target.onGround() && !EldritchEntities.isEldritch(target))) {
+                target -> target != this && target.onGround() && !CreatureKinds.isEldritch(target))) {
             living.push(getRandom().nextDouble() * 0.1D - 0.05D,
                 getRandom().nextDouble() * 0.1D - 0.05D,
                 getRandom().nextDouble() * 0.1D - 0.05D);

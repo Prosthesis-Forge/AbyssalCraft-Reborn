@@ -5,8 +5,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.core.knowledge.network.ShouldSyncMessage;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.core.knowledge.NecroDataCapability;
 import com.shinoow.abyssalcraft.core.knowledge.AdvancementKnowledge;
@@ -100,11 +98,7 @@ public final class KnowledgeHooks {
         if (unlockedWhisper) {
             KnowledgeSync.unlock(player, 5, whisper);
         }
-        if (completed > 0) {
-            KnowledgeSync.full(player);
-        } else if (ACConfig.syncDataOnBookOpening.get()) {
-            ACNetwork.sendToPlayer(player, new ShouldSyncMessage(0L));
-        }
+        if (completed > 0 || ACConfig.syncDataOnBookOpening.get()) KnowledgeSync.full(player);
     }
 
     /** Record a completed AC progression advancement and synchronize its Necronomicon entry. */

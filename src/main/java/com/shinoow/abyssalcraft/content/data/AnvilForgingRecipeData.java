@@ -8,7 +8,7 @@ import java.util.concurrent.CompletableFuture;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,7 +27,7 @@ public final class AnvilForgingRecipeData implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
-        Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(AbyssalCraft.MODID);
+        Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(ModInfo.MOD_ID);
         List<CompletableFuture<?>> futures = new ArrayList<>();
         int executable = 0;
         for (LegacyAnvilForgingCatalog.Entry entry : LegacyAnvilForgingCatalog.entries()) {

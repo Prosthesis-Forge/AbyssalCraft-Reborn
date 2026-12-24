@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.ritual.network;
 
 import com.shinoow.abyssalcraft.content.ritual.client.ClientRitualEffects;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-import com.shinoow.abyssalcraft.platform.SideExecutor;
+import com.shinoow.abyssalcraft.platform.Platform;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -43,6 +43,8 @@ public class RitualStartMessage implements NetworkChannel.ACPacket {
 
     @Override
     public void handle(NetworkChannel.Context ctx) {
-        SideExecutor.runWhenClient(() -> () -> ClientRitualEffects.start(pos, id, sacrifice, timerMax));
+        if (Platform.isPhysicalClient()) {
+            ClientRitualEffects.start(pos, id, sacrifice, timerMax);
+        }
     }
 }

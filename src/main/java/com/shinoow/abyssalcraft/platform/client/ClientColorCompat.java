@@ -17,15 +17,7 @@ import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 *///?}
 
-/**
- * Compat: client item-colour (tint) handler registration (loader axis).
- *
- * <p><b>Client-only</b> -- attached through {@link SideExecutor#runWhenClient} so it never class-loads
- * on a dedicated server. Forge and NeoForge both fire {@code RegisterColorHandlersEvent.Item} with an
- * identical {@code register(ItemColor, ItemLike...)} signature (verified by javap on both merged jars);
- * only the event package differs, so that is the sole forked import. Used by PB-1 to tint the grayscale
- * elemental crystal textures per element.
- */
+/** Registers the colours that block and item models are tinted with. */
 public final class ClientColorCompat {
 
     private ClientColorCompat() {}

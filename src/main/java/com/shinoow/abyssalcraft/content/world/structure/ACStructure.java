@@ -25,19 +25,19 @@ import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.world.ModWorldgen;
 import com.shinoow.abyssalcraft.content.world.WorldgenConfigGate;
-import com.shinoow.abyssalcraft.content.world.darklands.DarklandsBiomes;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 /**
  * The single programmatic AbyssalCraft structure (owned by PG-5 / Stage G1). Its {@link StructureKind}
  * field selects the code-built variant; {@link ACStructurePiece} does the block placement. The codec is
  * a version-neutral {@code MapCodec} (the loader {@code StructureType} split is adapted in
- * {@link com.shinoow.abyssalcraft.platform.world.StructureCompat}).
+ * {@link com.shinoow.abyssalcraft.platform.world.content.StructureCompat}).
  */
 public class ACStructure extends Structure {
 
     private static final Set<ResourceKey<Biome>> LEGACY_DARKLANDS_BRANCH = Set.of(
-        DarklandsBiomes.DARKLANDS, DarklandsBiomes.FOREST, DarklandsBiomes.PLAINS,
-        DarklandsBiomes.HILLS, DarklandsBiomes.MOUNTAINS, DarklandsBiomes.DARK_REALM);
+        ACBiomes.DARKLANDS, ACBiomes.FOREST, ACBiomes.PLAINS,
+        ACBiomes.HILLS, ACBiomes.MOUNTAINS, ACBiomes.DARK_REALM);
     private static final int LEGACY_SURFACE_RADIUS = 3;
     private record DarklandsPlacement(LegacyStructureLayout.DarklandsVariant variant,
                                       BlockPos origin) {}
@@ -233,10 +233,10 @@ public class ACStructure extends Structure {
     }
 
     private static BlockState legacyDarklandsBase(ResourceKey<Biome> biome, BlockState sampledSurface) {
-        if (DarklandsBiomes.DARK_REALM.equals(biome)) {
+        if (ACBiomes.DARK_REALM.equals(biome)) {
             return BaseBlocks.DARKSTONE.get().defaultBlockState();
         }
-        if (DarklandsBiomes.DARKLANDS.equals(biome)
+        if (ACBiomes.DARKLANDS.equals(biome)
             && sampledSurface.is(DecoBlocks.DREADLANDS_GRASS.get())) {
             return DecoBlocks.DREADLANDS_GRASS.get().defaultBlockState();
         }

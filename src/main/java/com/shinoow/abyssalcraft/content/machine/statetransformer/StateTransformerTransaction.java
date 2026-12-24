@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItem;
-import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
-import com.shinoow.abyssalcraft.content.transfer.SpiritTabletItem;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
+import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -50,7 +49,7 @@ public final class StateTransformerTransaction {
 
     public static boolean isContentAllowed(ItemStack stack) {
         if (stack.isEmpty() || stack.getItem() instanceof StoneTabletItem
-            || stack.getItem() instanceof SpiritTabletItem || stack.getItem() instanceof CrystalBagItem) {
+            || stack.getItem() instanceof PortableContainerItem) {
             return false;
         }
         return !(stack.getItem() instanceof BlockItem blockItem

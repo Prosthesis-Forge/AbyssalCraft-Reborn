@@ -22,6 +22,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 import com.shinoow.abyssalcraft.platform.transfer.ItemTransferAttachmentCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
@@ -29,9 +30,9 @@ import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.transfer.network.DisplayRoutesMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
-import com.shinoow.abyssalcraft.core.menu.network.ToggleStateMessage;
+import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 
-public final class SpiritTabletItem extends TooltipCompat {
+public final class SpiritTabletItem extends TooltipCompat implements PortableContainerItem {
 
     public SpiritTabletItem() {
         super(new Item.Properties().stacksTo(1));

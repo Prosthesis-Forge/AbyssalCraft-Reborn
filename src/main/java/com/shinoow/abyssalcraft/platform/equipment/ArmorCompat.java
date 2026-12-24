@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.platform.equipment;
 
 import java.util.function.Supplier;
 
+import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.equipment.client.ArmorClientCompat;
 import net.minecraft.sounds.SoundEvents;
@@ -16,7 +17,7 @@ import java.util.Map;
 import net.minecraft.core.Holder;
 *///?}
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.util.GeckoLibUtil;
 //? if <1.21 {
@@ -132,7 +133,7 @@ public final class ArmorCompat {
             @Override public int getEnchantmentValue() { return m.enchantValue; }
             @Override public net.minecraft.sounds.SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_IRON; }
             @Override public Ingredient getRepairIngredient() { return m.repair.get(); }
-            @Override public String getName() { return AbyssalCraft.MODID + ":" + m.name; }
+            @Override public String getName() { return ModInfo.MOD_ID + ":" + m.name; }
             @Override public float getToughness() { return m.toughness; }
             @Override public float getKnockbackResistance() { return m.knockbackResistance; }
         };
@@ -180,12 +181,16 @@ public final class ArmorCompat {
         //? if <1.21 {
         @Override
         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
-            consumer.accept(ArmorClientCompat.samuraiExtension());
+            if (Platform.isPhysicalClient()) {
+                consumer.accept(ArmorClientCompat.samuraiExtension());
+            }
         }
         //?} else {
         /*@Override
         public void createGeoRenderer(java.util.function.Consumer<GeoRenderProvider> consumer) {
-            consumer.accept(ArmorClientCompat.samuraiGeoProvider());
+            if (Platform.isPhysicalClient()) {
+                consumer.accept(ArmorClientCompat.samuraiGeoProvider());
+            }
         }
         *///?}
 

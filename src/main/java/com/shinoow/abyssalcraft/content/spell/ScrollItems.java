@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.content.spell;
 import java.util.List;
 import java.util.function.Supplier;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.core.spell.ScrollType;
 
@@ -15,7 +15,7 @@ public final class ScrollItems {
 
     private ScrollItems() {}
 
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     public static final Supplier<ScrollItem> BASIC = scroll("basic_scroll", ScrollType.BASIC);
     public static final Supplier<ScrollItem> LESSER = scroll("lesser_scroll", ScrollType.LESSER);

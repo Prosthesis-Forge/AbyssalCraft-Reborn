@@ -1,8 +1,8 @@
 package com.shinoow.abyssalcraft.core.knowledge.network;
 
-import com.shinoow.abyssalcraft.content.knowledge.client.ClientNecroSync;
+import com.shinoow.abyssalcraft.core.knowledge.client.ClientKnowledge;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-import com.shinoow.abyssalcraft.platform.SideExecutor;
+import com.shinoow.abyssalcraft.platform.Platform;
 
 import net.minecraft.network.FriendlyByteBuf;
 
@@ -34,6 +34,8 @@ public class KnowledgeUnlockMessage implements NetworkChannel.ACPacket {
 
     @Override
     public void handle(NetworkChannel.Context ctx) {
-        SideExecutor.runWhenClient(() -> () -> ClientNecroSync.applyUnlock(type, data));
+        if (Platform.isPhysicalClient()) {
+            ClientKnowledge.applyUnlock(type, data);
+        }
     }
 }

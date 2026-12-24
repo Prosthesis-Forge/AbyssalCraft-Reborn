@@ -23,7 +23,7 @@ import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalB
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.DataDirs;
-import com.shinoow.abyssalcraft.platform.world.StructureNbtCompat;
+import com.shinoow.abyssalcraft.platform.world.content.StructureNbtCompat;
 
 /**
  * Structure fixture validation for T5.6c - verifies dynamic marker content and palette integrity.

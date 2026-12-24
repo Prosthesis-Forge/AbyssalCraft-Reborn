@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.misc;
 import java.util.UUID;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.creature.behavior.EldritchEntities;
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
@@ -56,7 +56,7 @@ public class Implosion extends ACSimpleEntity {
 
     private java.util.List<LivingEntity> targets() {
         return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(64.0D),
-            entity -> entity.isAlive() && !EldritchEntities.isEldritch(entity));
+            entity -> entity.isAlive() && !CreatureKinds.isEldritch(entity));
     }
 
     private void collapse() {

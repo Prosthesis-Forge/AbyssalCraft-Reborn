@@ -1,7 +1,8 @@
 package com.shinoow.abyssalcraft.content.transfer.network;
 
+import com.shinoow.abyssalcraft.content.transfer.client.TransferRoutes;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-import com.shinoow.abyssalcraft.platform.SideExecutor;
+import com.shinoow.abyssalcraft.platform.Platform;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -30,7 +31,8 @@ public class DisplayRoutesMessage implements NetworkChannel.ACPacket {
 
     @Override
     public void handle(NetworkChannel.Context ctx) {
-        SideExecutor.runWhenClient(() -> () ->
-            com.shinoow.abyssalcraft.core.client.network.ClientNetworkEffects.displayRoutes(nbt));
+        if (Platform.isPhysicalClient()) {
+            TransferRoutes.display(nbt);
+        }
     }
 }

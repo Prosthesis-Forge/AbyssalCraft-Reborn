@@ -12,7 +12,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
 import com.shinoow.abyssalcraft.content.material.MaterialItems;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
@@ -35,7 +35,7 @@ public final class CrystalClusterRecipeData implements DataProvider {
         if (MaterialItems.CRYSTAL_ELEMENTS.length != 26 || CrystalClusterBlocks.CLUSTERS.size() != 26) {
             throw new IllegalStateException("crystal cluster recipe catalog must contain 26 elements");
         }
-        Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(AbyssalCraft.MODID);
+        Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(ModInfo.MOD_ID);
         List<CompletableFuture<?>> futures = new ArrayList<>(104);
         for (String element : MaterialItems.CRYSTAL_ELEMENTS) {
             saveElement(futures, output, base, element);
@@ -48,8 +48,8 @@ public final class CrystalClusterRecipeData implements DataProvider {
 
     private static void saveElement(List<CompletableFuture<?>> futures, CachedOutput output, Path base,
                                     String element) {
-            String crystal = AbyssalCraft.MODID + ":crystal_" + element;
-            String cluster = AbyssalCraft.MODID + ":" + element + "_crystal_cluster";
+            String crystal = ModInfo.MOD_ID + ":crystal_" + element;
+            String cluster = ModInfo.MOD_ID + ":" + element + "_crystal_cluster";
             saveBoth(futures, output, base, element + "_crystal_cluster",
                 shaped(crystal, cluster, 1, "item"), shaped(crystal, cluster, 1, "id"));
             saveBoth(futures, output, base, "crystal_" + element + "_from_cluster",

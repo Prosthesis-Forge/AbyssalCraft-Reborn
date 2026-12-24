@@ -17,7 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
 /**
@@ -39,11 +39,11 @@ public final class ACBlockLoot implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
-        Path root = gen.packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(AbyssalCraft.MODID);
+        Path root = gen.packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(ModInfo.MOD_ID);
         List<CompletableFuture<?>> futures = new ArrayList<>();
         for (Block block : BuiltInRegistries.BLOCK) {
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
-            if (!AbyssalCraft.MODID.equals(id.getNamespace())) {
+            if (!ModInfo.MOD_ID.equals(id.getNamespace())) {
                 continue;
             }
             String path = id.getPath();

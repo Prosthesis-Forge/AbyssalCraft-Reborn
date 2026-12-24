@@ -774,7 +774,7 @@ const necronomiconItemSource = fs.readFileSync(path.join(ROOT,
 const patchouliBookSource = fs.readFileSync(path.join(ROOT,
     'src/main/java/com/shinoow/abyssalcraft/content/data/PatchouliBookData.java'), 'utf8');
 const patchouliActionSource = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/content/knowledge/client/PatchouliActionComponent.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/content/guide/client/PatchouliActionComponent.java'), 'utf8');
 if (!necronomiconItemSource.includes('PatchouliNecronomicon.open(bookType)')) {
     missing.push('Necronomicon items do not route normal use through Patchouli');
 }
@@ -839,7 +839,7 @@ for (const file of javaFiles) {
 }
 
 const clientSetup = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/client/ACClientSetup.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/client/AbyssalCraftClient.java'), 'utf8');
 const screens = [...clientSetup.matchAll(/ClientScreenCompat\.queue\(/g)].length;
 if (screens !== 13 || !clientSetup.includes('ClientScreenCompat.queuedCount() != 13')) {
     missing.push(`screen registration coverage expected=13 actual=${screens}`);

@@ -10,10 +10,10 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.world.DensityFunctionCompat;
-import com.shinoow.abyssalcraft.platform.world.StructureCompat;
+import com.shinoow.abyssalcraft.platform.world.content.DensityFunctionCompat;
+import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
 import com.shinoow.abyssalcraft.content.world.density.ConfigurableAmplifiedOffset;
 import com.shinoow.abyssalcraft.content.world.feature.AbyssalWastelandPlantsFeature;
@@ -50,7 +50,7 @@ public final class ModWorldgen {
 
     /** {@code minecraft:feature} registrar in the AbyssalCraft namespace (PG-4 extends this). */
     public static final ModRegistrar<Feature<?>> FEATURES =
-        ModRegistrar.of(Registries.FEATURE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.FEATURE, ModInfo.MOD_ID);
 
     /** Fixed-seed Dark Realm cavity density function (Codec on 1.20, MapCodec on 1.21). */
     public static final ModRegistrar<?> DENSITY_FUNCTION_TYPES =
@@ -91,10 +91,10 @@ public final class ModWorldgen {
 
     /** {@code minecraft:structure_type} registrar. */
     public static final ModRegistrar<StructureType<?>> STRUCTURE_TYPES =
-        ModRegistrar.of(Registries.STRUCTURE_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.STRUCTURE_TYPE, ModInfo.MOD_ID);
     /** {@code minecraft:structure_piece} registrar. */
     public static final ModRegistrar<StructurePieceType> STRUCTURE_PIECES =
-        ModRegistrar.of(Registries.STRUCTURE_PIECE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.STRUCTURE_PIECE, ModInfo.MOD_ID);
 
     /** The single AbyssalCraft programmatic structure type (variant carried by {@code kind}). */
     public static final Supplier<StructureType<ACStructure>> AC_STRUCTURE =

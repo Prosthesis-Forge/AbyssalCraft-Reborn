@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.ChatFormatting;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.block.BlockFactory;
@@ -29,10 +29,10 @@ public final class RitualBlocks {
 
     private RitualBlocks() {}
 
-    public static final ModRegistrar<Block> BLOCKS = ModRegistrar.of(Registries.BLOCK, AbyssalCraft.MODID);
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Block> BLOCKS = ModRegistrar.of(Registries.BLOCK, ModInfo.MOD_ID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
     public static final ModRegistrar<BlockEntityType<?>> BLOCK_ENTITIES =
-        ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, ModInfo.MOD_ID);
 
     public static final Supplier<Block> RITUAL_ALTAR = BLOCKS.register("ritual_altar", () ->
         new RitualAltarBlock(BlockBehaviour.Properties.of().strength(3.5F).noOcclusion()));

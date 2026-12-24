@@ -27,7 +27,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
@@ -110,7 +110,7 @@ public final class LegacyCraftingRecipeData implements DataProvider {
             List<Audit> audits = new ArrayList<>();
             List<CompletableFuture<?>> futures = new ArrayList<>();
             Set<String> generatedIds = new HashSet<>();
-            Path base = dataRoot.resolve(AbyssalCraft.MODID);
+            Path base = dataRoot.resolve(ModInfo.MOD_ID);
 
             for (Path file : files) {
                 String legacyName = stripJson(file.getFileName().toString());

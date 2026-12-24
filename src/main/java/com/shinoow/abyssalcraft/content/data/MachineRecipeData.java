@@ -12,10 +12,8 @@ import com.google.gson.JsonObject;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.core.HolderLookup;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
-import com.shinoow.abyssalcraft.dev.validation.MachineSelfTest;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
 /**
@@ -33,11 +31,9 @@ import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 public final class MachineRecipeData implements DataProvider {
 
     private final PackOutput packOutput;
-    private final CompletableFuture<HolderLookup.Provider> lookup;
 
     public MachineRecipeData(DataGenCompat.Gen gen) {
         this.packOutput = gen.packOutput;
-        this.lookup = gen.lookup;
     }
 
     @Override
@@ -47,8 +43,7 @@ public final class MachineRecipeData implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
-        MachineSelfTest.run(lookup.join());
-        Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(AbyssalCraft.MODID);
+        Path base = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(ModInfo.MOD_ID);
         List<CompletableFuture<?>> futures = new ArrayList<>();
 
         List<LegacyMachineRecipeCatalog.Entry> entries = LegacyMachineRecipeCatalog.entries();
@@ -105,7 +100,7 @@ public final class MachineRecipeData implements DataProvider {
 
     private static JsonObject recipeJson(LegacyMachineRecipeCatalog.Entry entry, String resultKey) {
         JsonObject json = new JsonObject();
-        json.addProperty("type", AbyssalCraft.MODID + ":" + entry.kind().name().toLowerCase(java.util.Locale.ROOT));
+        json.addProperty("type", ModInfo.MOD_ID + ":" + entry.kind().name().toLowerCase(java.util.Locale.ROOT));
         if (entry.kind() == LegacyMachineRecipeCatalog.Kind.MATERIALIZATION) {
             JsonArray inputs = new JsonArray();
             for (LegacyMachineRecipeSource.StackRef input : entry.inputs()) {
@@ -210,7 +205,7 @@ public final class MachineRecipeData implements DataProvider {
     private static JsonObject rendingJson(String name, int maxEnergy, String outputId,
                                           String entity, int dimension, String resultKey) {
         JsonObject json = new JsonObject();
-        json.addProperty("type", AbyssalCraft.MODID + ":rending");
+        json.addProperty("type", ModInfo.MOD_ID + ":rending");
         json.addProperty("name", name);
         json.addProperty("max_energy", maxEnergy);
         json.add("result", result(outputId, 1, resultKey));
@@ -277,7 +272,7 @@ public final class MachineRecipeData implements DataProvider {
     private static JsonObject recipeJson(String type, String input, String result, int count, int time,
                                          float experience, String resultKey) {
         JsonObject json = new JsonObject();
-        json.addProperty("type", AbyssalCraft.MODID + ":" + type);
+        json.addProperty("type", ModInfo.MOD_ID + ":" + type);
         JsonObject in = new JsonObject();
         in.addProperty("item", input);
         json.add("input", in);
@@ -292,7 +287,7 @@ public final class MachineRecipeData implements DataProvider {
 
     private static JsonObject materializationRecipeJson(String input, String result, int count, String resultKey) {
         JsonObject json = new JsonObject();
-        json.addProperty("type", AbyssalCraft.MODID + ":materialization");
+        json.addProperty("type", ModInfo.MOD_ID + ":materialization");
         com.google.gson.JsonArray inputs = new com.google.gson.JsonArray();
         JsonObject counted = new JsonObject();
         JsonObject ingredient = new JsonObject();

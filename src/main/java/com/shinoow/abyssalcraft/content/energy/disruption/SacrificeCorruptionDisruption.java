@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.energy.disruption;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
 import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;

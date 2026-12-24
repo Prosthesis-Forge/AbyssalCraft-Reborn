@@ -10,7 +10,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.core.menu.ModMenus;
 
 public final class CrystalBagMenu extends AbstractContainerMenu {
 
@@ -25,7 +24,7 @@ public final class CrystalBagMenu extends AbstractContainerMenu {
 
     private CrystalBagMenu(int windowId, Inventory playerInventory, Container bag, InteractionHand hand,
                            int selectedHotbarSlot) {
-        super(ModMenus.CRYSTAL_BAG.get(), windowId);
+        super(CrystalBagItems.MENU.get(), windowId);
         this.bag = bag;
         this.bagSlots = bag.getContainerSize();
         this.hand = hand;

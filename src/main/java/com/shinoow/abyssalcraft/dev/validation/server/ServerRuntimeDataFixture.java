@@ -5,7 +5,7 @@ import java.util.Set;
 
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.dev.validation.EntityLootAudit;
+import com.shinoow.abyssalcraft.content.creature.EntityLootCatalog;
 import com.shinoow.abyssalcraft.content.data.LegacyMachineRecipeCatalog;
 import com.shinoow.abyssalcraft.content.data.LegacyAnvilForgingCatalog;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -45,11 +45,11 @@ public final class ServerRuntimeDataFixture {
             + " expected=" + expectedRecipes.size());
         runAnvilForging(level);
 
-        int legacyLoot = EntityLootAudit.entries().size();
-        int logicalLoot = EntityLootAudit.logicalTables().size();
+        int legacyLoot = EntityLootCatalog.entries().size();
+        int logicalLoot = EntityLootCatalog.logicalTables().size();
         require(legacyLoot == 69, "legacy entity loot catalog count=" + legacyLoot);
         require(logicalLoot == 97, "logical entity loot count=" + logicalLoot);
-        for (String table : EntityLootAudit.logicalTables()) {
+        for (String table : EntityLootCatalog.logicalTables()) {
             LootTable resolved = ServerDataCompat.lootTable(server, ACRef.id("entities/" + table));
             require(resolved != LootTable.EMPTY, "live loot data is missing entities/" + table);
         }

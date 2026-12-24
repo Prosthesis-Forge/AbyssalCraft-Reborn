@@ -7,7 +7,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 import com.shinoow.abyssalcraft.platform.datagen.ItemModelGen;
 
@@ -39,7 +39,7 @@ public final class ModelItemData extends ItemModelGen {
     protected void generate() {
         for (Item item : BuiltInRegistries.ITEM) {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-            if (!AbyssalCraft.MODID.equals(id.getNamespace())) {
+            if (!ModInfo.MOD_ID.equals(id.getNamespace())) {
                 continue;
             }
             auditedItems++;

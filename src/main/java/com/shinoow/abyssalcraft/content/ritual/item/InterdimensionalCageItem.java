@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.ritual.item;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
@@ -26,7 +27,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 /** PE-powered cage that stores one non-boss living entity as item custom data. */
-public final class InterdimensionalCageItem extends RitualEnergyItem {
+public final class InterdimensionalCageItem extends PotentialEnergyItem {
 
     public static final String ENTITY_KEY = "Entity";
     public static final String ENTITY_NAME_KEY = "EntityName";

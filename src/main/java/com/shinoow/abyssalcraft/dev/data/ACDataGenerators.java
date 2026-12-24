@@ -1,69 +1,75 @@
 package com.shinoow.abyssalcraft.dev.data;
 
-import net.minecraft.data.DataProvider;
-
+import com.shinoow.abyssalcraft.content.creature.mob.EntityCatalogInvariant;
+import com.shinoow.abyssalcraft.content.data.ACBlockLoot;
+import com.shinoow.abyssalcraft.content.data.ACTagData;
+import com.shinoow.abyssalcraft.content.data.AnvilForgingRecipeData;
+import com.shinoow.abyssalcraft.content.data.BaseBlockData;
+import com.shinoow.abyssalcraft.content.data.CookingRecipeData;
+import com.shinoow.abyssalcraft.content.data.CrystalClusterRecipeData;
+import com.shinoow.abyssalcraft.content.data.DecoBlockData;
+import com.shinoow.abyssalcraft.content.data.EnergyBlockData;
+import com.shinoow.abyssalcraft.content.data.EnergyItemData;
+import com.shinoow.abyssalcraft.content.data.EntityLootData;
+import com.shinoow.abyssalcraft.content.data.LegacyCraftingRecipeData;
+import com.shinoow.abyssalcraft.content.data.MachineRecipeData;
+import com.shinoow.abyssalcraft.content.data.ModelItemData;
+import com.shinoow.abyssalcraft.content.data.OreLootData;
+import com.shinoow.abyssalcraft.content.data.PatchouliBookData;
+import com.shinoow.abyssalcraft.dev.data.client.ClientFxValidationData;
+import com.shinoow.abyssalcraft.dev.data.client.JEIAutomationValidationData;
+import com.shinoow.abyssalcraft.dev.validation.world.WorldgenInvariant;
+import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
-/**
- * Datagen aggregator (relay file, owned by PA-4).
- *
- * <p>{@code runData} fires {@code GatherDataEvent}; {@link DataGenCompat} turns it into a neutral
- * {@link DataGenCompat.Gen} and calls {@link #gather}. Each content stage's {@code XxxData} provider
- * is appended here one line at a time at its Gate; parallel content tasks never edit this file.
- * Carries no loader-forked API - the {@code GatherDataEvent} fork lives in {@code platform/DataGenCompat}.
- */
+/** Adds everything that writes or checks data files. */
 public final class ACDataGenerators {
 
     private ACDataGenerators() {}
 
     /** Called during {@code runData}. Registers every mod {@code DataProvider} on the generator. */
     public static void gather(DataGenCompat.Gen gen) {
-        com.shinoow.abyssalcraft.content.creature.mob.EntityCatalogInvariant.validate();
-        com.shinoow.abyssalcraft.content.world.WorldgenInvariant.validate();
-        // Infrastructure smoke provider; real providers (models/blockstates/recipes/loot/lang/tags)
-        // are appended here at each stage Gate.
-        gen.generator.addProvider(gen.includeServer, (DataProvider.Factory<ACExampleProvider>) ACExampleProvider::new);
-        // PB-3 building-material blocks: blockstates + block models + item models (client assets).
-        gen.generator.addProvider(gen.includeClient, new com.shinoow.abyssalcraft.content.data.BaseBlockData(gen));
-        gen.generator.addProvider(gen.includeClient, new com.shinoow.abyssalcraft.content.data.DecoBlockData(gen));
-        gen.generator.addProvider(gen.includeClient, new com.shinoow.abyssalcraft.content.data.EnergyBlockData(gen));
-        gen.generator.addProvider(gen.includeClient, new com.shinoow.abyssalcraft.content.data.EnergyItemData(gen));
-        // PK-3 (Stage K) item models: generated/spawn-egg models for every registered item lacking one.
-        gen.generator.addProvider(gen.includeClient, new com.shinoow.abyssalcraft.content.data.ModelItemData(gen));
-        // PK-5 (Stage K) block loot: self-drop table for every AC block that lacks one (skips the
-        // ore loot already shipped by PB-4); faithful ore gem-drops for the few not yet covered.
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.ACBlockLoot(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.OreLootData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.EntityLootData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.LegacyCraftingRecipeData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.CookingRecipeData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.ACTagData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.CrystalClusterRecipeData(gen));
-        // PC-9 (Stage C2b) machine recipes: crystallizer/transmutator/materializer example ProcessingRecipes.
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.MachineRecipeData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.content.data.AnvilForgingRecipeData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.MenuHostValidationData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.StateTransformerValidationData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.RendingPedestalValidationData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.KnowledgeValidationData(gen));
+        EntityCatalogInvariant.validate();
+        WorldgenInvariant.validate();
+        gen.generator.addProvider(gen.includeClient, new BaseBlockData(gen));
+        gen.generator.addProvider(gen.includeClient, new DecoBlockData(gen));
+        gen.generator.addProvider(gen.includeClient, new EnergyBlockData(gen));
+        gen.generator.addProvider(gen.includeClient, new EnergyItemData(gen));
+        gen.generator.addProvider(gen.includeClient, new ModelItemData(gen));
+        gen.generator.addProvider(gen.includeServer, new ACBlockLoot(gen));
+        gen.generator.addProvider(gen.includeServer, new OreLootData(gen));
+        gen.generator.addProvider(gen.includeServer, new ContentValidationData(gen));
+        gen.generator.addProvider(gen.includeServer, new EntityLootData(gen));
+        gen.generator.addProvider(gen.includeServer, new LegacyCraftingRecipeData(gen));
+        gen.generator.addProvider(gen.includeServer, new CookingRecipeData(gen));
+        gen.generator.addProvider(gen.includeServer, new ACTagData(gen));
+        gen.generator.addProvider(gen.includeServer, new CrystalClusterRecipeData(gen));
+        gen.generator.addProvider(gen.includeServer, new MachineRecipeData(gen));
+        gen.generator.addProvider(gen.includeServer, new AnvilForgingRecipeData(gen));
+        gen.generator.addProvider(gen.includeServer, new MenuHostValidationData(gen));
+        gen.generator.addProvider(gen.includeServer, new StateTransformerValidationData(gen));
+        gen.generator.addProvider(gen.includeServer, new RendingPedestalValidationData(gen));
+        gen.generator.addProvider(gen.includeServer, new KnowledgeValidationData(gen));
         gen.generator.addProvider(gen.includeServer || gen.includeClient,
-            new com.shinoow.abyssalcraft.content.data.PatchouliBookData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.R2GateValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.EnergyValidationData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.PortalValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.RitualSpellPortalValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.SystemMatrixValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.EntityBehaviorValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.NetworkValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.ClientFxValidationData(gen));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.LangValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.AdvApiValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.ConfigValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.AssetBlockValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.AssetCatalogValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.BlockEntityRendererHostValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.JEIAutomationValidationData());
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.WorldgenValidationData(gen.packOutput));
-        gen.generator.addProvider(gen.includeServer, new com.shinoow.abyssalcraft.dev.data.DatagenClosureValidationData(gen));
+            new PatchouliBookData(gen));
+        gen.generator.addProvider(gen.includeServer, new R2GateValidationData());
+        gen.generator.addProvider(gen.includeServer, new EnergyValidationData(gen));
+        gen.generator.addProvider(gen.includeServer, new PortalValidationData());
+        gen.generator.addProvider(gen.includeServer, new RitualSpellPortalValidationData());
+        gen.generator.addProvider(gen.includeServer, new SystemMatrixValidationData());
+        gen.generator.addProvider(gen.includeServer, new EntityBehaviorValidationData());
+        gen.generator.addProvider(gen.includeServer, new NetworkValidationData());
+        gen.generator.addProvider(gen.includeServer, new LangValidationData());
+        gen.generator.addProvider(gen.includeServer, new AdvApiValidationData());
+        gen.generator.addProvider(gen.includeServer, new ConfigValidationData());
+        gen.generator.addProvider(gen.includeServer, new AssetBlockValidationData());
+        gen.generator.addProvider(gen.includeServer, new AssetCatalogValidationData());
+        gen.generator.addProvider(gen.includeServer, new BlockEntityRendererHostValidationData());
+        gen.generator.addProvider(gen.includeServer, new WorldgenValidationData(gen.packOutput));
+        gen.generator.addProvider(gen.includeServer, new DatagenClosureValidationData(gen));
+        if (Platform.isPhysicalClient()) {
+            gen.generator.addProvider(gen.includeServer, new ClientFxValidationData(gen));
+            gen.generator.addProvider(gen.includeServer, new JEIAutomationValidationData());
+        }
     }
 }

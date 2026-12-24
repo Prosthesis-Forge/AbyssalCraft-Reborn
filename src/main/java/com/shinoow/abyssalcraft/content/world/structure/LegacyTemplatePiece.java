@@ -22,9 +22,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraft.world.level.WorldGenLevel;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.IdolOfFadingBlockEntity;
 import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
@@ -35,11 +36,11 @@ import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
-import com.shinoow.abyssalcraft.platform.world.StructureCompat;
+import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.world.ModWorldgen;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.content.world.darklands.DarklandsBiomes;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 /** Template-backed piece for converted 1.12.2 structures. */
 public final class LegacyTemplatePiece extends TemplateStructurePiece {
@@ -51,8 +52,8 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
         DecoBlocks.DECORATIVE_SHUB_NIGGURATH_STATUE);
     private static final List<java.util.function.Supplier<Block>> FUNCTIONAL_STATUES = EnergyBlocks.DEITY_STATUES;
     private static final Set<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>>
-        DREADLANDS_BIOMES = Set.of(DarklandsBiomes.DREADLANDS, DarklandsBiomes.DREADLANDS_FOREST,
-            DarklandsBiomes.DREADLANDS_MOUNTAINS, DarklandsBiomes.DREADLANDS_OCEAN);
+        DREADLANDS_BIOMES = Set.of(ACBiomes.DREADLANDS, ACBiomes.DREADLANDS_FOREST,
+            ACBiomes.DREADLANDS_MOUNTAINS, ACBiomes.DREADLANDS_OCEAN);
 
     private final StructureKind kind;
     private final ResourceLocation template;
@@ -246,7 +247,7 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
                 level.setBlock(pos, crystal, 2);
             }
         } else if (metadata.startsWith("replacement:")) {
-            AbyssalCraft.LOGGER.debug("Using stable structure replacement for {} at {}", metadata, pos);
+            ModInfo.LOGGER.debug("Using stable structure replacement for {} at {}", metadata, pos);
             level.setBlock(pos, kind.block(), 2);
         }
     }
@@ -296,19 +297,19 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
 
     private static BlockState randomTombstone(ServerLevel level, RandomSource random) {
         if (level.dimension() == ACDimensions.ABYSSAL_WASTELAND) {
-            return facing((random.nextBoolean() ? DecoBlocks.TOMBSTONE_CORALIUM_STONE
-                : DecoBlocks.TOMBSTONE_ABYSSAL_STONE).get().defaultBlockState(), Direction.NORTH);
+            return facing((random.nextBoolean() ? TombstoneBlocks.CORALIUM_STONE
+                : TombstoneBlocks.ABYSSAL_STONE).get().defaultBlockState(), Direction.NORTH);
         }
         if (level.dimension() == ACDimensions.DREADLANDS) {
-            return facing((random.nextBoolean() ? DecoBlocks.TOMBSTONE_ELYSIAN_STONE
-                : DecoBlocks.TOMBSTONE_DREADSTONE).get().defaultBlockState(), Direction.NORTH);
+            return facing((random.nextBoolean() ? TombstoneBlocks.ELYSIAN_STONE
+                : TombstoneBlocks.DREADSTONE).get().defaultBlockState(), Direction.NORTH);
         }
         if (level.dimension() == ACDimensions.OMOTHOL) {
-            return facing((random.nextBoolean() ? DecoBlocks.TOMBSTONE_ETHAXIUM
-                : DecoBlocks.TOMBSTONE_OMOTHOL_STONE).get().defaultBlockState(), Direction.NORTH);
+            return facing((random.nextBoolean() ? TombstoneBlocks.ETHAXIUM
+                : TombstoneBlocks.OMOTHOL_STONE).get().defaultBlockState(), Direction.NORTH);
         }
-        return facing((random.nextInt(10) == 0 ? DecoBlocks.TOMBSTONE_DARKSTONE
-            : DecoBlocks.TOMBSTONE_STONE).get().defaultBlockState(), Direction.NORTH);
+        return facing((random.nextInt(10) == 0 ? TombstoneBlocks.DARKSTONE
+            : TombstoneBlocks.STONE).get().defaultBlockState(), Direction.NORTH);
     }
 
     private static BlockState graveyardTopBlock(ServerLevel level) {

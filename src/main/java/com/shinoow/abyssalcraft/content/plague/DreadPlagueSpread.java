@@ -9,7 +9,7 @@ import java.util.function.BooleanSupplier;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.content.world.darklands.DarklandsBiomes;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -22,9 +22,9 @@ import net.minecraft.world.level.chunk.LevelChunk;
 public final class DreadPlagueSpread {
 
     private static final Set<ResourceKey<Biome>> IMMUNE_BIOMES = Set.of(
-        DarklandsBiomes.DREADLANDS, DarklandsBiomes.DREADLANDS_FOREST,
-        DarklandsBiomes.DREADLANDS_MOUNTAINS, DarklandsBiomes.DREADLANDS_OCEAN,
-        DarklandsBiomes.PURGED);
+        ACBiomes.DREADLANDS, ACBiomes.DREADLANDS_FOREST,
+        ACBiomes.DREADLANDS_MOUNTAINS, ACBiomes.DREADLANDS_OCEAN,
+        ACBiomes.PURGED);
 
     private DreadPlagueSpread() {}
 
@@ -57,7 +57,7 @@ public final class DreadPlagueSpread {
         }
         for (Map.Entry<LevelChunk, Set<Long>> entry : columnsByChunk.entrySet()) {
             BiomeMutationCompat.rewriteQuartColumns(level, entry.getKey(), entry.getValue(),
-                DreadPlagueSpread::canReplace, DarklandsBiomes.DREADLANDS);
+                DreadPlagueSpread::canReplace, ACBiomes.DREADLANDS);
         }
     }
 }

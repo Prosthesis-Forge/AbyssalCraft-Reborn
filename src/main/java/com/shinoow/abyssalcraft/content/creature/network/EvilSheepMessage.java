@@ -2,8 +2,9 @@ package com.shinoow.abyssalcraft.content.creature.network;
 
 import java.util.UUID;
 
+import com.shinoow.abyssalcraft.content.creature.client.EvilSheepDisguise;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-import com.shinoow.abyssalcraft.platform.SideExecutor;
+import com.shinoow.abyssalcraft.platform.Platform;
 
 import net.minecraft.network.FriendlyByteBuf;
 
@@ -39,7 +40,8 @@ public class EvilSheepMessage implements NetworkChannel.ACPacket {
 
     @Override
     public void handle(NetworkChannel.Context ctx) {
-        SideExecutor.runWhenClient(() -> () ->
-            com.shinoow.abyssalcraft.core.client.network.ClientNetworkEffects.evilSheep(playerUUID, playerName, id));
+        if (Platform.isPhysicalClient()) {
+            EvilSheepDisguise.apply(playerUUID, playerName, id);
+        }
     }
 }

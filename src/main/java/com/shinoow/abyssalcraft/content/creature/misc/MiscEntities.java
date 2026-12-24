@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
 /**
@@ -23,7 +23,7 @@ public final class MiscEntities {
 
     /** {@code minecraft:entity_type} registrar in the AbyssalCraft namespace. */
     public static final ModRegistrar<EntityType<?>> ENTITIES =
-        ModRegistrar.of(Registries.ENTITY_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.ENTITY_TYPE, ModInfo.MOD_ID);
 
     public static final Supplier<EntityType<BlackHole>> BLACK_HOLE = ENTITIES.register("blackhole", () ->
         EntityType.Builder.<BlackHole>of(BlackHole::new, MobCategory.MISC).sized(2.0F, 2.0F).build("blackhole"));

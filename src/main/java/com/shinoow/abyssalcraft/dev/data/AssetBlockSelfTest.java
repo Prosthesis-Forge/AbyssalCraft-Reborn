@@ -13,7 +13,7 @@ import java.util.Set;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Block;
 /** Permanent RR-ASSET-BLOCK closure audit for registered block client resources. */
 public final class AssetBlockSelfTest {
 
-    private static final String ASSET_ROOT = "assets/" + AbyssalCraft.MODID + "/";
+    private static final String ASSET_ROOT = "assets/" + ModInfo.MOD_ID + "/";
     private static final Map<String, Integer> FACING_ROTATIONS = Map.of(
         "north", 0, "east", 90, "south", 180, "west", 270);
 
@@ -34,7 +34,7 @@ public final class AssetBlockSelfTest {
         int blocks = 0;
         for (Block block : BuiltInRegistries.BLOCK) {
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
-            if (!AbyssalCraft.MODID.equals(id.getNamespace())) {
+            if (!ModInfo.MOD_ID.equals(id.getNamespace())) {
                 continue;
             }
             blocks++;
@@ -93,8 +93,8 @@ public final class AssetBlockSelfTest {
     }
 
     private static void validateModel(String reference, Set<String> visitedModels) {
-        String[] id = split(reference, AbyssalCraft.MODID);
-        if (!AbyssalCraft.MODID.equals(id[0])) {
+        String[] id = split(reference, ModInfo.MOD_ID);
+        if (!ModInfo.MOD_ID.equals(id[0])) {
             return;
         }
         if (!visitedModels.add(id[0] + ":" + id[1])) {
@@ -113,7 +113,7 @@ public final class AssetBlockSelfTest {
                 continue;
             }
             String[] textureId = split(referenceValue, "minecraft");
-            if (AbyssalCraft.MODID.equals(textureId[0])) {
+            if (ModInfo.MOD_ID.equals(textureId[0])) {
                 requireResource("assets/" + textureId[0] + "/textures/" + textureId[1] + ".png");
             }
         }

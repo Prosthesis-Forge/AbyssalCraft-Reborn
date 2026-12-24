@@ -25,7 +25,7 @@ const MAPS = [
   ['src/main/java/com/shinoow/abyssalcraft/content/data/LegacyCraftingRecipeData.java', 'FIELD_OVERRIDES'],
   ['src/main/java/com/shinoow/abyssalcraft/content/data/LegacyCraftingRecipeData.java', 'LEGACY_ID_OVERRIDES'],
   ['src/main/java/com/shinoow/abyssalcraft/content/data/EntityLootData.java', 'ITEM_IDS'],
-  ['src/main/java/com/shinoow/abyssalcraft/content/knowledge/NecronomiconItemVisuals.java', 'RENAMES'],
+  ['src/main/java/com/shinoow/abyssalcraft/content/guide/NecronomiconItemVisuals.java', 'RENAMES'],
 ];
 const NODE_ONLY_PATHS = new Map([
   ['src/main/resources/data/abyssalcraft/tags/item/enchantable/staff_of_rending.json',

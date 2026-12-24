@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
@@ -34,9 +34,9 @@ public final class BossEntities {
 
     /** {@code minecraft:entity_type} registrar for the boss family. */
     public static final ModRegistrar<EntityType<?>> ENTITIES =
-        ModRegistrar.of(Registries.ENTITY_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.ENTITY_TYPE, ModInfo.MOD_ID);
     /** {@code minecraft:item} registrar for the boss spawn eggs. */
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     // --- Four bar bosses (BossMob + ServerBossEvent health bar) ---
     public static final Supplier<EntityType<BossMob>> CHAGAROTH = boss(BossKind.CHAGAROTH);

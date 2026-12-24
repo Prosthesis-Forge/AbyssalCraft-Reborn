@@ -26,7 +26,7 @@ import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.content.world.darklands.DarklandsBiomes;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 //? if forge {
 import net.minecraftforge.event.level.LevelEvent;
@@ -195,7 +195,7 @@ public final class SpawnCandidateCompat {
             return List.of();
         }
         if (y <= 5) return SHADOW_REALM;
-        if (dimension == ACDimensions.DREADLANDS && biome == DarklandsBiomes.DARKLANDS) {
+        if (dimension == ACDimensions.DREADLANDS && biome == ACBiomes.DARKLANDS) {
             return DREADLANDS_OVERRIDE;
         }
         return List.of();

@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import com.shinoow.abyssalcraft.content.plague.DreadPlagueSpread;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.content.world.darklands.DarklandsBiomes;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
@@ -39,11 +39,11 @@ public final class DreadPlagueSelfTest {
             && !DreadPlagueSpread.shouldRun(false, true, 1, ACDimensions.OMOTHOL, true, 100),
             "immune dimension boundary changed");
         require(DreadPlagueSpread.canReplace(Biomes.PLAINS)
-            && !DreadPlagueSpread.canReplace(DarklandsBiomes.DREADLANDS)
-            && !DreadPlagueSpread.canReplace(DarklandsBiomes.DREADLANDS_FOREST)
-            && !DreadPlagueSpread.canReplace(DarklandsBiomes.DREADLANDS_MOUNTAINS)
-            && !DreadPlagueSpread.canReplace(DarklandsBiomes.DREADLANDS_OCEAN)
-            && !DreadPlagueSpread.canReplace(DarklandsBiomes.PURGED),
+            && !DreadPlagueSpread.canReplace(ACBiomes.DREADLANDS)
+            && !DreadPlagueSpread.canReplace(ACBiomes.DREADLANDS_FOREST)
+            && !DreadPlagueSpread.canReplace(ACBiomes.DREADLANDS_MOUNTAINS)
+            && !DreadPlagueSpread.canReplace(ACBiomes.DREADLANDS_OCEAN)
+            && !DreadPlagueSpread.canReplace(ACBiomes.PURGED),
             "Dread Plague biome boundary changed");
         String[] hosts = {"dreaded_ghoul", "dreadling", "dreadspawn", "dreadguard",
             "chagaroth", "chagarothspawn", "dreadslug", "dreadedcharge"};

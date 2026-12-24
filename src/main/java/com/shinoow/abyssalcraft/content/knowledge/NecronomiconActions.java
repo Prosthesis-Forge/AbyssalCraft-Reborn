@@ -1,88 +1,74 @@
 package com.shinoow.abyssalcraft.content.knowledge;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
-import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.energy.place.StructureHandler;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Ordered modern equivalent of the 1.12.2 Necronomicon action registry. */
+/**
+ * What a Necronomicon does to the block it is used on. The first action whose condition holds runs. Modules
+ * register theirs in order at start-up; forming a Place of Power is tried after all of them.
+ */
 public final class NecronomiconActions {
 
-    private static final List<Action> ACTIONS = List.of(
-        new Action("create_altar", NecronomiconActions::canCreateAltar, NecronomiconActions::createAltar),
-        new Action("ritual", NecronomiconActions::isRitualAltar, NecronomiconActions::performRitual),
-        new Action("place_of_power", NecronomiconActions::canFormStructure, NecronomiconActions::formStructure));
+    private static final List<Action> REGISTERED = new ArrayList<>();
+    private static final Action PLACE_OF_POWER = new Action("place_of_power",
+        (player, level, pos, bookType) -> StructureHandler.instance().canFormStructure(level, pos, bookType, player),
+        (player, level, pos, bookType, hand) ->
+            StructureHandler.instance().formStructure(level, pos, bookType, player));
 
     private NecronomiconActions() {}
 
+    /** Adds an action; {@code id} is what research and advancements refer to. */
+    public static void register(String id, Condition condition, Executor executor) {
+        if (actionIds().contains(id)) throw new IllegalStateException("Duplicate Necronomicon action: " + id);
+        REGISTERED.add(new Action(id, condition, executor));
+    }
+
     public static InteractionResult execute(Player player, Level level, BlockPos pos, int bookType,
                                             InteractionHand hand) {
-        for (Action action : ACTIONS) {
-            if (!action.predicate().test(player, level, pos, bookType)) {
-                continue;
+        for (Action action : REGISTERED) {
+            if (action.condition().test(player, level, pos, bookType)) {
+                return run(action, player, level, pos, bookType, hand);
             }
-            if (!level.isClientSide) {
-                action.executor().execute(player, level, pos, bookType, hand);
-                if (player instanceof ServerPlayer serverPlayer) {
-                    com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks.onAction(serverPlayer, action.id());
-                }
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return InteractionResult.PASS;
+        return PLACE_OF_POWER.condition().test(player, level, pos, bookType)
+            ? run(PLACE_OF_POWER, player, level, pos, bookType, hand) : InteractionResult.PASS;
     }
 
+    private static InteractionResult run(Action action, Player player, Level level, BlockPos pos, int bookType,
+                                         InteractionHand hand) {
+        if (!level.isClientSide) {
+            action.executor().execute(player, level, pos, bookType, hand);
+            if (player instanceof ServerPlayer serverPlayer) KnowledgeHooks.onAction(serverPlayer, action.id());
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** The ids in the order the actions are tried. */
     public static List<String> actionIds() {
-        return ACTIONS.stream().map(Action::id).toList();
+        List<String> ids = new ArrayList<>();
+        REGISTERED.forEach(action -> ids.add(action.id()));
+        ids.add(PLACE_OF_POWER.id());
+        return List.copyOf(ids);
     }
 
-    private static boolean canCreateAltar(Player player, Level level, BlockPos pos, int bookType) {
-        return RitualAltarFormation.canCreate(level, pos, bookType);
-    }
-
-    private static void createAltar(Player player, Level level, BlockPos pos, int bookType,
-                                    InteractionHand hand) {
-        RitualAltarFormation.create(level, pos);
-        level.playSound(null, pos, ModSounds.event("remnant.scream"), SoundSource.PLAYERS, 3.0F, 1.0F);
-    }
-
-    private static boolean isRitualAltar(Player player, Level level, BlockPos pos, int bookType) {
-        return level.getBlockEntity(pos) instanceof RitualAltarBlockEntity;
-    }
-
-    private static void performRitual(Player player, Level level, BlockPos pos, int bookType,
-                                      InteractionHand hand) {
-        ((RitualAltarBlockEntity) level.getBlockEntity(pos)).tryRitual(level, pos, player, hand);
-    }
-
-    private static boolean canFormStructure(Player player, Level level, BlockPos pos, int bookType) {
-        return StructureHandler.instance().canFormStructure(level, pos, bookType, player);
-    }
-
-    private static void formStructure(Player player, Level level, BlockPos pos, int bookType,
-                                      InteractionHand hand) {
-        StructureHandler.instance().formStructure(level, pos, bookType, player);
-    }
-
-    private record Action(String id, Predicate predicate, Executor executor) {}
+    private record Action(String id, Condition condition, Executor executor) {}
 
     @FunctionalInterface
-    private interface Predicate {
+    public interface Condition {
         boolean test(Player player, Level level, BlockPos pos, int bookType);
     }
 
     @FunctionalInterface
-    private interface Executor {
+    public interface Executor {
         void execute(Player player, Level level, BlockPos pos, int bookType, InteractionHand hand);
     }
 }

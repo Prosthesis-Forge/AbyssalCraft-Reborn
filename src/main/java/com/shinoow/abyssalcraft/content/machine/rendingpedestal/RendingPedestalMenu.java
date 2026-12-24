@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
-import com.shinoow.abyssalcraft.content.ritual.item.StaffOfRendingItem;
+import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
-import com.shinoow.abyssalcraft.core.ritual.RendingEnergyType;
+import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;

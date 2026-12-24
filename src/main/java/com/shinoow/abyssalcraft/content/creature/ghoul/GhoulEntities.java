@@ -8,7 +8,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
@@ -32,9 +32,9 @@ public final class GhoulEntities {
 
     /** {@code minecraft:entity_type} registrar in the AbyssalCraft namespace for the ghoul family. */
     public static final ModRegistrar<EntityType<?>> ENTITIES =
-        ModRegistrar.of(Registries.ENTITY_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.ENTITY_TYPE, ModInfo.MOD_ID);
     /** {@code minecraft:item} registrar for the ghoul spawn eggs. */
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     public static final Supplier<EntityType<Ghoul>> GHOUL = ENTITIES.register("ghoul", () ->
         EntityType.Builder.<Ghoul>of(Ghoul::new, MobCategory.MONSTER).sized(0.9F, 1.7F).build("ghoul"));

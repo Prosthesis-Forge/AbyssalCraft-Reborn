@@ -5,11 +5,11 @@ import java.util.UUID;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.content.creature.behavior.EldritchEntities;
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
-import com.shinoow.abyssalcraft.content.world.portal.DimensionTeleport;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
@@ -49,7 +49,7 @@ public class BlackHole extends ACSimpleEntity {
         }
         LivingEntity owner = owner();
         for (LivingEntity target : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(48.0D))) {
-            if (!target.isAlive() || EldritchEntities.isEldritch(target)) continue;
+            if (!target.isAlive() || CreatureKinds.isEldritch(target)) continue;
             if (target.getY() < getY()) target.push(0.0D, 0.025D, 0.0D);
             double dx = getX() + (random.nextDouble() * 8.0D - 4.0D) - target.getX();
             double dy = getY() + (random.nextDouble() * 8.0D - 4.0D) - target.getY();

@@ -60,8 +60,12 @@ public final class SpellRegistry {
     }
 
     public Spell getSpell(String id) {
-        String canonicalId = aliases.getOrDefault(id, id);
-        return getSpellExact(canonicalId);
+        return getSpellExact(canonicalId(id));
+    }
+
+    /** The id a legacy or transitional id stands for, or {@code id} itself. */
+    public String canonicalId(String id) {
+        return aliases.getOrDefault(id, id);
     }
 
     private Spell getSpellExact(String id) {

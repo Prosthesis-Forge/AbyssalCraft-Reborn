@@ -5,7 +5,7 @@ import java.util.function.IntSupplier;
 
 import net.minecraft.resources.ResourceLocation;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.content.world.structure.StructureKind;
@@ -74,7 +74,7 @@ public final class WorldgenConfigGate {
         if (ABYSSAL_WASTELAND_PILLARS.equals(id)) {
             return ACConfig.generateAbyssalWastelandPillars.get();
         }
-        if (!AbyssalCraft.MODID.equals(id.getNamespace())) return true;
+        if (!ModInfo.MOD_ID.equals(id.getNamespace())) return true;
         return switch (id.getPath()) {
             case "coralium_swamp_ores", "ore_coralium_swamp", "ore_coralium_ocean",
                  "ore_coralium_deep_ocean" -> ACConfig.generateCoraliumOre.get();

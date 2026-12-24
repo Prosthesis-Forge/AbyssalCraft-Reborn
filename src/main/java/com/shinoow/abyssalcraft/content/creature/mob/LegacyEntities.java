@@ -9,7 +9,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
@@ -20,8 +20,8 @@ public final class LegacyEntities {
     private LegacyEntities() {}
 
     public static final ModRegistrar<EntityType<?>> ENTITIES =
-        ModRegistrar.of(Registries.ENTITY_TYPE, AbyssalCraft.MODID);
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.ENTITY_TYPE, ModInfo.MOD_ID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     public static final Supplier<EntityType<AbyssalZombie>> ABYSSAL_ZOMBIE = ENTITIES.register("abyssalzombie", () ->
         EntityType.Builder.<AbyssalZombie>of(AbyssalZombie::new, MobCategory.MONSTER)

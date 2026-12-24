@@ -1,6 +1,8 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.energy.EnergyItemHolder;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
 
@@ -15,7 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Persistent two-slot storage behind all five energy-container variants. */
-public class EnergyContainerBlockEntity extends InventoryEnergyBlockEntity implements TickingBlockEntity, MenuProvider {
+public class EnergyContainerBlockEntity extends InventoryEnergyBlockEntity
+    implements EnergyItemHolder, TickingBlockEntity, MenuProvider {
 
     private static final float ITEM_TRANSFER_QUANTA = 20.0F;
     private final ContainerData dataAccess = new ContainerData() {

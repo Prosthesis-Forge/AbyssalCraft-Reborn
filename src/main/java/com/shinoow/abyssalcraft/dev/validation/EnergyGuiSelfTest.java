@@ -8,8 +8,8 @@ import com.shinoow.abyssalcraft.content.energy.EnergyContainerBlockEntity;
 import com.shinoow.abyssalcraft.content.energy.EnergyDepositionerBlockEntity;
 import com.shinoow.abyssalcraft.content.energy.EnergyPedestalBlockEntity;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
-import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
-import com.shinoow.abyssalcraft.content.ritual.item.TabletItems;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
+import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 

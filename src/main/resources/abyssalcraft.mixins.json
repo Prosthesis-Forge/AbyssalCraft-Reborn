@@ -4,11 +4,11 @@
   "package": "com.shinoow.abyssalcraft.platform.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "MineshaftCorridorMixin",
-    "PlacedFeatureMixin",
+    "world.MineshaftCorridorMixin",
+    "world.PlacedFeatureMixin",
     "RecipeManagerCompatMixin",
-    "StructurePieceMixin",
-    "StructureStartMixin"
+    "world.StructurePieceMixin",
+    "world.StructureStartMixin"
   ],
   "client": [
     "client.BiomeClientVarsMixin",

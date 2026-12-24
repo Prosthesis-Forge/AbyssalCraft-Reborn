@@ -3,11 +3,9 @@ package com.shinoow.abyssalcraft.content.creature.client;
 import java.util.Set;
 
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.creature.client.effect.BillboardRenderer;
 import com.shinoow.abyssalcraft.content.creature.client.effect.CompassTentacleRenderer;
 import com.shinoow.abyssalcraft.content.creature.client.effect.ImplosionRenderer;
-import com.shinoow.abyssalcraft.content.creature.client.effect.PrimedODBRenderer;
 import com.shinoow.abyssalcraft.content.creature.client.effect.PortalRenderer;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
@@ -39,10 +37,6 @@ public final class MiscRenderers {
         dedicated(renderers, handled, MiscEntities.COMPASS_TENTACLE.get(), CompassTentacleRenderer::new);
         dedicated(renderers, handled, MiscEntities.PORTAL.get(), PortalRenderer::new);
         dedicated(renderers, handled, MiscEntities.SINGLE_PORTAL.get(), PortalRenderer::new);
-        dedicated(renderers, handled, MiscEntities.PRIMED_ODB.get(),
-            ctx -> new PrimedODBRenderer(ctx, RitualBlocks.OBLIVION_DEATHBOMB.get().defaultBlockState()));
-        dedicated(renderers, handled, MiscEntities.PRIMED_ODB_CORE.get(),
-            ctx -> new PrimedODBRenderer(ctx, RitualBlocks.ODB_CORE.get().defaultBlockState()));
         billboard(renderers, handled, MiscEntities.POWERSTONE_TRACKER.get(),
             ACRef.id("textures/model/powerstone_tracker.png"), 0.5F, 1.0F, 0.0F, false);
         item(renderers, handled, MiscEntities.SPIRIT_ITEM.get());

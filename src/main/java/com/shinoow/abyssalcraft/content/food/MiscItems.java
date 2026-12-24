@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.platform.item.FoodCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -36,7 +36,7 @@ public final class MiscItems {
     private MiscItems() {}
 
     /** {@code minecraft:item} registrar in the AbyssalCraft namespace for food/misc items. */
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     // --- Food (nutrition / saturation preserved from 1.12.2 ItemHandler; eat-time effects deferred to T7.10) ---
     public static final Supplier<Item> CORALIUM_PLAGUED_FLESH = effectFood("coralium_plagued_flesh", 2, 0.1F, (level, entity) -> {

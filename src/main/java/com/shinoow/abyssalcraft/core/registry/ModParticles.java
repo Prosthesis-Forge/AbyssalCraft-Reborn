@@ -6,7 +6,7 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
 /**
@@ -24,7 +24,7 @@ public final class ModParticles {
 
     /** {@code minecraft:particle_type} registrar in the AbyssalCraft namespace. */
     public static final ModRegistrar<ParticleType<?>> PARTICLES =
-        ModRegistrar.of(Registries.PARTICLE_TYPE, AbyssalCraft.MODID);
+        ModRegistrar.of(Registries.PARTICLE_TYPE, ModInfo.MOD_ID);
 
     /**
      * Soft fading spark (faithful to 1.12.2 {@code ACParticleFX}). {@code new SimpleParticleType(false){}}

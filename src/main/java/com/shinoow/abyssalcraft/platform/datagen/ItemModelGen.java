@@ -6,7 +6,7 @@ import net.minecraftforge.client.model.generators.ItemModelProvider;
 /*import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 *///?}
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 
 /**
  * Compat: item-model datagen facade (loader axis), the item-model peer of {@link BlockModelGen}.
@@ -19,7 +19,7 @@ import com.shinoow.abyssalcraft.core.AbyssalCraft;
 public abstract class ItemModelGen extends ItemModelProvider {
 
     protected ItemModelGen(DataGenCompat.Gen gen) {
-        super(gen.packOutput, AbyssalCraft.MODID, gen.existingFiles);
+        super(gen.packOutput, ModInfo.MOD_ID, gen.existingFiles);
     }
 
     @Override

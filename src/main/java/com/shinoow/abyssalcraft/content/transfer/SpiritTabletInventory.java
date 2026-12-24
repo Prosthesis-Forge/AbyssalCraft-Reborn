@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
+import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
+
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -52,8 +54,7 @@ public final class SpiritTabletInventory implements Container {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return !(stack.getItem() instanceof SpiritTabletItem)
-            && !(stack.getItem() instanceof com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItem)
+        return !(stack.getItem() instanceof PortableContainerItem)
             && (!(stack.getItem() instanceof BlockItem blockItem)
                 || !(blockItem.getBlock() instanceof ShulkerBoxBlock));
     }

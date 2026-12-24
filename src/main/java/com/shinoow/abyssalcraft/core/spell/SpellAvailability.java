@@ -4,10 +4,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 
-/** Live server policy for the fourteen configurable spells. */
+/** Which spells the configuration allows. A spell without an option of its own is always allowed. */
 public final class SpellAvailability {
 
     private static final Map<String, Supplier<Boolean>> ENABLED = enabledById();
@@ -23,10 +22,8 @@ public final class SpellAvailability {
     }
 
     public static boolean isEnabled(String idOrAlias) {
-        SpellManifest manifest = SpellManifestCatalog.get(idOrAlias);
-        if (manifest == null) return true;
-        Supplier<Boolean> configured = ENABLED.get(manifest.id());
-        return configured != null && configured.get();
+        Supplier<Boolean> configured = ENABLED.get(SpellRegistry.instance().canonicalId(idOrAlias));
+        return configured == null || configured.get();
     }
 
     public static Map<String, Supplier<Boolean>> enabledById() {

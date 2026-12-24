@@ -16,7 +16,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
@@ -40,7 +40,7 @@ public final class CookingRecipeData implements DataProvider {
 
         Path dataRoot = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK);
         Path projectRoot = locateProjectRoot(dataRoot);
-        Path base = dataRoot.resolve(AbyssalCraft.MODID);
+        Path base = dataRoot.resolve(ModInfo.MOD_ID);
         List<CompletableFuture<?>> futures = new ArrayList<>();
         List<Audit> audits = new ArrayList<>();
 

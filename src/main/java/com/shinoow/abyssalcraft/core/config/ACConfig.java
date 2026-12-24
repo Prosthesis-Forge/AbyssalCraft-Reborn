@@ -539,7 +539,10 @@ public final class ACConfig {
         ConfigCompat.register(ConfigCompat.Type.CLIENT, client);
     }
 
-        public static boolean isCommonConfig(Object spec) {
-                return common != null && common.matches(spec);
+        /** Brings what is derived from the common configuration up to date after a configuration file was read. */
+        public static void onRead(Object spec) {
+                if (common == null || !common.matches(spec)) return;
+                if (WorldgenConfigMigration.migrate()) ConfigCompat.save(spec);
+                ComplexConfig.reload();
         }
 }

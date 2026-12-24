@@ -10,10 +10,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.item.ToolCompat;
+import com.shinoow.abyssalcraft.platform.equipment.ToolCompat;
 
 /**
  * Tool items (owned by PB-6): 4 AbyssalCraft material tiers x {pickaxe, axe, shovel, hoe, sword} = 20.
@@ -34,7 +34,7 @@ public final class ToolItems {
     private ToolItems() {}
 
     /** {@code minecraft:item} registrar in the AbyssalCraft namespace for tools. */
-    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, AbyssalCraft.MODID);
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     /** Every registered tool, in registration order (for datagen / creative fill). */
     public static final List<Supplier<Item>> ALL = new ArrayList<>();

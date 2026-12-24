@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.ritual.item;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.shinoow.abyssalcraft.core.menu.ModMenus;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 
 import net.minecraft.network.FriendlyByteBuf;
@@ -34,7 +33,7 @@ public final class BookOfManyFacesMenu extends AbstractContainerMenu {
 
     public BookOfManyFacesMenu(int windowId, Inventory inventory, InteractionHand hand,
                                List<FaceEntry> entries) {
-        super(ModMenus.BOOK_OF_MANY_FACES.get(), windowId);
+        super(RitualItems.BOOK_OF_MANY_FACES_MENU.get(), windowId);
         owner = inventory.player;
         this.hand = hand;
         this.entries = List.copyOf(entries.subList(0, Math.min(MAX_ENTRIES, entries.size())));

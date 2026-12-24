@@ -3,8 +3,9 @@ package com.shinoow.abyssalcraft.content.energy;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 import com.shinoow.abyssalcraft.core.energy.IEnergyCollector;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
@@ -83,7 +84,7 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
     }
 
     static boolean validTarget(Mob mob) {
-        if (!mob.isAlive() || mob.isBaby() || EnchantmentEffects.isShadow(mob)) return false;
+        if (!mob.isAlive() || mob.isBaby() || CreatureKinds.isShadow(mob)) return false;
         //? if <1.21 {
         return mob.getMobType() != MobType.UNDEAD;
         //?} else {

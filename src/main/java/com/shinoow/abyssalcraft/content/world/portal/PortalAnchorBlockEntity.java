@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.content.world.portal;
 
 import java.util.UUID;
 
+import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
+import com.shinoow.abyssalcraft.core.world.ReturnAnchor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -21,7 +23,7 @@ import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
 /** Persistent destination and entity linkage for a Portal Anchor. */
-public final class PortalAnchorBlockEntity extends BlockEntityCompat {
+public final class PortalAnchorBlockEntity extends BlockEntityCompat implements ReturnAnchor {
 
     private ResourceKey<Level> destination;
     private int color = 0xFFFFFFFF;
@@ -34,6 +36,11 @@ public final class PortalAnchorBlockEntity extends BlockEntityCompat {
 
     public ResourceKey<Level> getDestination() {
         return destination;
+    }
+
+    @Override
+    public boolean returnsTo(ResourceKey<Level> dimension) {
+        return getBlockState().getValue(PortalAnchorBlock.ACTIVE) && dimension.equals(destination);
     }
 
     public int getColor() {

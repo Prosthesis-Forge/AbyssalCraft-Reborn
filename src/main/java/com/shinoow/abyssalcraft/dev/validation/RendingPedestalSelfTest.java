@@ -9,11 +9,11 @@ import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalB
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.material.MaterialItems;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
-import com.shinoow.abyssalcraft.content.ritual.item.StaffOfRendingItem;
+import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
-import com.shinoow.abyssalcraft.core.ritual.RendingEnergyType;
+import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

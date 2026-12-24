@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 
-import com.shinoow.abyssalcraft.core.AbyssalCraft;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
@@ -30,7 +30,7 @@ public final class ModSounds {
     private ModSounds() {}
 
     /** {@code minecraft:sound_event} registrar in the AbyssalCraft namespace. */
-    public static final ModRegistrar<SoundEvent> SOUNDS = ModRegistrar.of(Registries.SOUND_EVENT, AbyssalCraft.MODID);
+    public static final ModRegistrar<SoundEvent> SOUNDS = ModRegistrar.of(Registries.SOUND_EVENT, ModInfo.MOD_ID);
 
     /** Faithful 1.12.2 sound-event ids (match {@code sounds.json} keys). */
     private static final String[] IDS = {

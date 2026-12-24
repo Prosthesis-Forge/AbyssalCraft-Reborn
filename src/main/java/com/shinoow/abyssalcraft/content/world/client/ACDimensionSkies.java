@@ -6,7 +6,7 @@ import com.shinoow.abyssalcraft.core.client.hud.ClientVars;
 import com.shinoow.abyssalcraft.core.client.hud.ClientVarsManager;
 import com.shinoow.abyssalcraft.core.client.ClientFxConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.world.client.DimensionEffectsCompat;
+import com.shinoow.abyssalcraft.platform.world.content.client.DimensionEffectsCompat;
 
 /**
  * Dimension-effects relay (PH-2 / RR-CLIENT-FX). <b>Client-only</b>, fork-free.

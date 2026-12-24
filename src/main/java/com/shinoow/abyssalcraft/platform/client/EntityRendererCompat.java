@@ -22,19 +22,7 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 *///?}
 
-/**
- * Compat: entity-renderer + model-layer registration dispatch (loader axis). <b>Client-only</b>.
- *
- * <p>Both loaders publish the same {@code EntityRenderersEvent} (nested {@code RegisterRenderers} /
- * {@code RegisterLayerDefinitions}, with identical {@code registerEntityRenderer} /
- * {@code registerLayerDefinition} methods) on the MOD bus; only the package differs (Forge
- * {@code net.minecraftforge.client.event} vs NeoForge {@code net.neoforged.neoforge.client.event}).
- * So only the import forks -- the body is loader-neutral. Business relays ({@code ACEntityRenderers})
- * receive the fork-free {@link Renderers}/{@link Layers} sinks and never import the loader event.
- *
- * <p>Never referenced on a dedicated server: the main class attaches it inside
- * {@link SideExecutor#runWhenClient}, so this class (and the client-render packages) never load there.
- */
+/** Registers entity renderers, model layers and the layers added to the player renderer. */
 public final class EntityRendererCompat {
 
     private EntityRendererCompat() {}

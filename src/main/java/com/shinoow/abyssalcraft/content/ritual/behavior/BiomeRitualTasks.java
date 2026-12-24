@@ -8,12 +8,12 @@ import java.util.Set;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
-import com.shinoow.abyssalcraft.platform.world.LiquidAntimatterCompat;
+import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.content.world.darklands.DarklandsBiomes;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -45,11 +45,11 @@ public final class BiomeRitualTasks extends SavedDataCompat {
     private static final String DATA_NAME = "abyssalcraft_biome_rituals";
     private static final int CHUNKS_PER_LEVEL_TICK = 1;
     private static final Set<ResourceKey<Biome>> DARKLANDS = Set.of(
-        DarklandsBiomes.DARKLANDS, DarklandsBiomes.PLAINS, DarklandsBiomes.FOREST,
-        DarklandsBiomes.HILLS, DarklandsBiomes.MOUNTAINS);
+        ACBiomes.DARKLANDS, ACBiomes.PLAINS, ACBiomes.FOREST,
+        ACBiomes.HILLS, ACBiomes.MOUNTAINS);
     private static final Set<ResourceKey<Biome>> DREADLANDS = Set.of(
-        DarklandsBiomes.DREADLANDS, DarklandsBiomes.DREADLANDS_FOREST,
-        DarklandsBiomes.DREADLANDS_MOUNTAINS, DarklandsBiomes.DREADLANDS_OCEAN);
+        ACBiomes.DREADLANDS, ACBiomes.DREADLANDS_FOREST,
+        ACBiomes.DREADLANDS_MOUNTAINS, ACBiomes.DREADLANDS_OCEAN);
     private static final Set<ResourceKey<Biome>> PLAINS = Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
     private static final Set<ResourceKey<Biome>> FORESTS = Set.of(
         Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST,
@@ -100,7 +100,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         for (int x = center.getX() - 24; x <= center.getX() + 24; x += 4) {
             for (int z = center.getZ() - 24; z <= center.getZ() + 24; z += 4) {
                 ResourceKey<Biome> key = level.getBiome(new BlockPos(x, center.getY(), z)).unwrapKey().orElse(null);
-                if (key != null && !DREADLANDS.contains(key) && key != DarklandsBiomes.PURGED) return key;
+                if (key != null && !DREADLANDS.contains(key) && key != ACBiomes.PURGED) return key;
             }
         }
         return null;
@@ -140,16 +140,16 @@ public final class BiomeRitualTasks extends SavedDataCompat {
 
     private static ResourceKey<Biome> target(Task task, ResourceKey<Biome> key) {
         return switch (task.kind) {
-            case CLEANSING -> key == DarklandsBiomes.FOREST ? Biomes.FOREST
-                : key == DarklandsBiomes.HILLS ? Biomes.WINDSWEPT_HILLS
-                : key == DarklandsBiomes.MOUNTAINS ? Biomes.SNOWY_SLOPES : Biomes.PLAINS;
-            case CORRUPTION -> FORESTS.contains(key) ? DarklandsBiomes.FOREST
-                : SNOWY_MOUNTAINS.contains(key) ? DarklandsBiomes.MOUNTAINS
-                : HILLS.contains(key) ? (task.variant ? DarklandsBiomes.MOUNTAINS : DarklandsBiomes.HILLS)
-                : task.variant ? DarklandsBiomes.PLAINS : DarklandsBiomes.DARKLANDS;
-            case INFESTING -> DarklandsBiomes.CORALIUM_INFESTED_SWAMP;
+            case CLEANSING -> key == ACBiomes.FOREST ? Biomes.FOREST
+                : key == ACBiomes.HILLS ? Biomes.WINDSWEPT_HILLS
+                : key == ACBiomes.MOUNTAINS ? Biomes.SNOWY_SLOPES : Biomes.PLAINS;
+            case CORRUPTION -> FORESTS.contains(key) ? ACBiomes.FOREST
+                : SNOWY_MOUNTAINS.contains(key) ? ACBiomes.MOUNTAINS
+                : HILLS.contains(key) ? (task.variant ? ACBiomes.MOUNTAINS : ACBiomes.HILLS)
+                : task.variant ? ACBiomes.PLAINS : ACBiomes.DARKLANDS;
+            case INFESTING -> ACBiomes.CORALIUM_INFESTED_SWAMP;
             case CURING -> task.replacement;
-            case PURGING -> DarklandsBiomes.PURGED;
+            case PURGING -> ACBiomes.PURGED;
         };
     }
 
@@ -370,7 +370,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
             if (dx * dx + dz * dz > 5) continue;
             BlockPos pos = center.offset(dx, 0, dz);
             if (level.getBlockState(pos).getDestroySpeed(level, pos) >= 0) {
-                level.setBlock(pos, LiquidAntimatterCompat.BLOCK.get().defaultBlockState(), 2);
+                level.setBlock(pos, ModFluids.ANTIMATTER.block().defaultBlockState(), 2);
             }
         }
     }

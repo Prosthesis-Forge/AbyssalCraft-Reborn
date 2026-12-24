@@ -2,8 +2,6 @@ package com.shinoow.abyssalcraft.content.machine.client;
 
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformerBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformerMenu;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.core.menu.network.UpdateModeMessage;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 
@@ -38,7 +36,7 @@ public final class StateTransformerScreen extends AbstractContainerScreen<StateT
         if (!menu.processing()) {
             int nextMode = menu.mode() == StateTransformerBlockEntity.MODE_INSERT
                 ? StateTransformerBlockEntity.MODE_EXTRACT : StateTransformerBlockEntity.MODE_INSERT;
-            ACNetwork.sendToServer(new UpdateModeMessage(nextMode, 0));
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, nextMode);
         }
     }
 
