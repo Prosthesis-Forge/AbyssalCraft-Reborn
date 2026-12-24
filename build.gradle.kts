@@ -124,7 +124,7 @@ tasks {
             "terrablenderRange" to prop("vers.terrablender"),
             "patchouliRange" to prop("vers.patchouli"),
             "geckolibRange" to prop("vers.geckolib"),
-            "packFormat" to prop("vers.packFormat"),
+            "packFormat" to "\"pack_format\": ${prop("vers.packFormat")}",
         )
         inputs.properties(props)
         filteringCharset = "UTF-8"

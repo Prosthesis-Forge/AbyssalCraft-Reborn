@@ -22,7 +22,11 @@ stonecutter {
     create(rootProject) {
         // Node id != logical version, otherwise "-forge" is parsed as a SemVer pre-release.
         versions("1.20.1-forge" to "1.20.1")
-        versions("1.21.1-neoforge" to "1.21.1").buildscript("build-neoforge.gradle.kts")
+        versions(
+            "1.21.1-neoforge" to "1.21.1",
+            "26.1.2-neoforge" to "26.1.2",
+            "26.4.1-neoforge" to "26.4.1",
+        ).buildscript("build-neoforge.gradle.kts")
 
         // Sources committed to git are always in the 1.20.1-forge form.
         vcsVersion = "1.20.1-forge"

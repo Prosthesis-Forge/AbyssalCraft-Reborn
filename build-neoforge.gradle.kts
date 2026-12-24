@@ -8,6 +8,7 @@ plugins {
 }
 
 fun prop(name: String): String = project.property(name).toString()
+fun optionalProp(name: String): String? = project.findProperty(name)?.toString()
 
 val modId = prop("mod.id")
 val mcVersion = prop("deps.minecraft")
@@ -81,6 +82,19 @@ modstitch {
 
 base.archivesName = "$modId-neoforge"
 
+/** The members of pack.mcmeta that name the format: one number up to 64, a range of formats for Minecraft 1.21.9 and later. */
+fun packFormat(format: Int): String =
+    if (format <= 64) "\"pack_format\": $format" else "\"min_format\": $format,\n    \"max_format\": $format"
+
+/** The mods that this one needs, as far as they exist for the Minecraft version of the node. */
+fun libraries(): String = listOf("terrablender", "patchouli", "geckolib")
+    .filter { optionalProp("vers.$it") != null }
+    .joinToString("") {
+        "\n\n[[dependencies.$modId]]\nmodId = \"$it\"\ntype = \"required\"\n" +
+            "versionRange = \"${prop("vers.$it")}\"\nordering = \"AFTER\"\nside = \"BOTH\""
+    }
+
+// ModStitch adds the repository of Modrinth.
 repositories {
     mavenCentral()
     maven("https://maven.minecraftforge.net/")
@@ -95,13 +109,14 @@ dependencies {
 
     // NeoForge mod jars are Mojang-named: plain configurations, no remapping.
     implementation(prop("deps.terrablender"))
-    implementation(prop("deps.patchouli"))
+    optionalProp("deps.patchouli")?.let { implementation(it) }
     implementation(prop("deps.geckolib"))
 
     // JEI is optional: compile against the API, run the full mod in dev.
     compileOnly("mezz.jei:jei-$mcVersion-common-api:${prop("deps.jei")}")
     compileOnly("mezz.jei:jei-$mcVersion-neoforge-api:${prop("deps.jei")}")
     runtimeOnly("mezz.jei:jei-$mcVersion-neoforge:${prop("deps.jei")}") { isTransitive = false }
+    optionalProp("deps.mezzconfig")?.let { runtimeOnly(it) }
 }
 
 java {
@@ -132,10 +147,8 @@ tasks {
             "loaderRange" to prop("vers.loaderRange"),
             "loaderDepRange" to prop("vers.loaderDepRange"),
             "minecraftRange" to prop("vers.minecraftRange"),
-            "terrablenderRange" to prop("vers.terrablender"),
-            "patchouliRange" to prop("vers.patchouli"),
-            "geckolibRange" to prop("vers.geckolib"),
-            "packFormat" to prop("vers.packFormat"),
+            "libraries" to libraries(),
+            "packFormat" to packFormat(prop("vers.packFormat").toInt()),
         )
         inputs.properties(props)
         filteringCharset = "UTF-8"
