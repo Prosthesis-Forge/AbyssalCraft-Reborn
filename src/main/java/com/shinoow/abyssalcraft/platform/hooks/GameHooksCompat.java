@@ -3,11 +3,12 @@ package com.shinoow.abyssalcraft.platform.hooks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
-import com.shinoow.abyssalcraft.content.creature.ShadowConversion;
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
+import com.shinoow.abyssalcraft.content.plague.DeathConversions;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.content.world.Omothol;
@@ -21,7 +22,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.level.block.Blocks;
@@ -45,8 +48,10 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerSetSpawnEvent;
 import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 //?} else {
-/*import net.neoforged.neoforge.common.ItemAbilities;
+/*import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
@@ -73,7 +78,7 @@ public final class GameHooksCompat {
 
     /** Subscribe the knowledge event hooks to the game/runtime event bus. Server + client safe. */
     public static void attach() {
-        EventBuses.game().addListener((LivingDeathEvent event) -> onLivingDeath(event));
+        EventBuses.game().addListener(EventPriority.LOWEST, (LivingDeathEvent event) -> onLivingDeath(event));
         EventBuses.game().addListener((EntityJoinLevelEvent event) -> {
             if (!event.getLevel().isClientSide()) Hardcore.toughen(event.getEntity());
         });
@@ -103,6 +108,13 @@ public final class GameHooksCompat {
         EventBuses.game().addListener((AnimalTameEvent event) -> onAnimalTame(event));
         EventBuses.game().addListener((BonemealEvent event) -> onBonemeal(event));
         EventBuses.game().addListener((PlayerInteractEvent.RightClickBlock event) -> onRightClickBlock(event));
+        EventBuses.game().addListener((PlayerInteractEvent.EntityInteract event) -> {
+            if (!(event.getTarget() instanceof AntiEntity) || !(event.getTarget() instanceof Mob creature)) return;
+            InteractionResult named = AntiEntity.useNameTag(creature, event.getEntity(), event.getItemStack());
+            if (!named.consumesAction()) return;
+            event.setCancellationResult(named);
+            event.setCanceled(true);
+        });
         EventBuses.game().addListener((BlockEvent.BlockToolModificationEvent event) -> onToolModification(event));
         EventBuses.game().addListener((PlayerSetSpawnEvent event) -> onSetSpawn(event));
         EventBuses.game().addListener(GameHooksCompat::onSleep);
@@ -171,12 +183,8 @@ public final class GameHooksCompat {
         }
         if (victim.level() instanceof ServerLevel level) {
             NecromancyData.remember(level, victim);
-            boolean spawned = EffectHooks.onLivingDeath(level, victim);
-            if (!spawned) {
-                spawned = EffectHooks
-                    .applyConfiguredDemonTransformation(level, victim);
-            }
-            if (!spawned) ShadowConversion.onDeath(level, victim, event.getSource().getEntity());
+            EffectHooks.onDeath(victim);
+            DeathConversions.onDeath(level, victim, event.getSource());
         }
     }
 

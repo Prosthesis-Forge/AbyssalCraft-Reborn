@@ -109,7 +109,7 @@ public final class StructureBlockFixture {
         overworld.removeBlock(pos.above(), false);
         overworld.removeBlock(pos, false);
 
-        var mountains = dreadlands.findClosestBiome3d(biome -> biome.is(ACBiomes.DREADLANDS_MOUNTAINS), BlockPos.ZERO,
+        var mountains = dreadlands.findClosestBiome3d(biome -> biome.is(ACBiomes.DREADLANDS_MOUNTAINS), BlockPos.ZERO.atY(64),
             SEARCH_RADIUS, 32, 64);
         require(mountains != null, "the dreadlands have no mountains");
         BlockPos ground = mountains.getFirst().atY(60);

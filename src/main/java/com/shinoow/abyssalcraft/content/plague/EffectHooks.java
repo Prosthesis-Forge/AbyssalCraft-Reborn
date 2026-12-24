@@ -9,44 +9,23 @@ import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.api.ACPluginRegistry;
-import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
-import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
-import com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal;
-import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
-import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
-import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AreaEffectCloud;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ambient.Bat;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Cow;
-import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.animal.Sheep;
-import net.minecraft.world.entity.animal.Squid;
-import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.Skeleton;
-import net.minecraft.world.entity.monster.Spider;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.phys.AABB;
 
-/** Server-side plague, antidote, antimatter and death-conversion behavior. */
+/** Server-side plague, antidote and antimatter behavior. */
 public final class EffectHooks {
 
     private EffectHooks() {}
@@ -60,7 +39,7 @@ public final class EffectHooks {
             spreadNearby(entity, ACEffects.CORALIUM_PLAGUE, 2.0D, EffectHooks::isCoraliumImmune);
         }
         if (!isCoraliumImmune(entity) && entity.tickCount % Math.max(1, 40 >> amplifier) == 0) {
-            entity.hurt(ACDamageTypes.source(entity, ACDamageTypes.CORALIUM), 2.0F);
+            entity.hurt(ACDamageTypes.source(entity.level(), ACDamageTypes.CORALIUM), 2.0F);
         }
     }
 
@@ -75,13 +54,13 @@ public final class EffectHooks {
             spreadNearby(entity, ACEffects.DREAD_PLAGUE, 3.0D, EffectHooks::isDreadImmune);
         }
         if (!isDreadImmune(entity) && entity.tickCount % Math.max(1, 25 >> amplifier) == 0) {
-            entity.hurt(ACDamageTypes.source(entity, ACDamageTypes.DREAD), 1.0F);
+            entity.hurt(ACDamageTypes.source(entity.level(), ACDamageTypes.DREAD), 1.0F);
         }
     }
 
     public static void antimatterTick(LivingEntity entity, int amplifier) {
         if (!entity.level().isClientSide() && !isAntimatterImmune(entity)) {
-            entity.hurt(ACDamageTypes.source(entity, ACDamageTypes.ANTIMATTER), 5.0F);
+            entity.hurt(ACDamageTypes.source(entity.level(), ACDamageTypes.ANTIMATTER), 5.0F);
         }
     }
 
@@ -111,11 +90,10 @@ public final class EffectHooks {
         }
     }
 
-    public static boolean onLivingDeath(ServerLevel level, LivingEntity victim) {
-        if (isPurged(victim)) return false;
+    public static void onDeath(LivingEntity victim) {
+        if (isPurged(victim)) return;
         boolean hasCoralium = MobEffectCompat.hasEffect(victim, ACEffects.CORALIUM_PLAGUE);
         boolean hasDread = MobEffectCompat.hasEffect(victim, ACEffects.DREAD_PLAGUE);
-        boolean hasAntimatter = MobEffectCompat.hasEffect(victim, ACEffects.ANTIMATTER);
         if (hasCoralium) {
             spreadDeath(victim, ACEffects.CORALIUM_PLAGUE, EffectHooks::isCoraliumImmune);
         }
@@ -127,11 +105,6 @@ public final class EffectHooks {
         if (!hasCoralium && isCoraliumCarrier(victim)) {
             createCarrierCloud(victim, ACEffects.CORALIUM_PLAGUE);
         }
-
-        boolean spawned = hasCoralium && convertCoralium(level, victim);
-        if (!spawned && hasDread) spawned = convertDread(level, victim);
-        if (!spawned && hasAntimatter) spawned = convertAntimatter(level, victim);
-        return spawned;
     }
 
     private static void createCarrierCloud(LivingEntity source, Supplier<MobEffect> effect) {
@@ -219,103 +192,5 @@ public final class EffectHooks {
 
     private static ResourceLocation entityId(LivingEntity entity) {
         return BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
-    }
-
-    public static boolean applyConfiguredDemonTransformation(ServerLevel level, LivingEntity victim) {
-        if (victim instanceof DemonAnimal
-                || victim instanceof EvilAnimal) return false;
-        ComplexConfig.DemonTransformation mapping = ComplexConfig.demonTransformations().get(entityId(victim));
-        if (mapping == null || level.random.nextFloat() >= mapping.chance()) return false;
-        Supplier<? extends EntityType<? extends Mob>> target = switch (mapping.demonType()) {
-            case 0 -> DemonEntities.DEMON_PIG;
-            case 1 -> DemonEntities.DEMON_COW;
-            case 2 -> DemonEntities.DEMON_CHICKEN;
-            case 3 -> DemonEntities.DEMON_SHEEP;
-            default -> null;
-        };
-        return spawnReplacement(level, victim, target, false);
-    }
-
-    private static boolean convertAntimatter(ServerLevel level, LivingEntity victim) {
-        if (isAntimatterImmune(victim)) return false;
-        Supplier<? extends EntityType<? extends Mob>> target = null;
-        EntityType<?> type = victim.getType();
-        if (type == CommonEntities.ABYSSAL_ZOMBIE.get()) target = AntiEntities.ANTI_ABYSSAL_ZOMBIE;
-        else if (isGhoul(type)) target = AntiEntities.ANTI_GHOUL;
-        else if (victim instanceof Zombie) target = AntiEntities.ANTI_ZOMBIE;
-        else if (victim instanceof Bat) target = AntiEntities.ANTI_BAT;
-        else if (victim instanceof Chicken) target = AntiEntities.ANTI_CHICKEN;
-        else if (victim instanceof Cow) target = AntiEntities.ANTI_COW;
-        else if (victim instanceof Creeper) target = AntiEntities.ANTI_CREEPER;
-        else if (victim instanceof Pig) target = AntiEntities.ANTI_PIG;
-        else if (victim instanceof Skeleton) target = AntiEntities.ANTI_SKELETON;
-        else if (victim instanceof Spider) target = AntiEntities.ANTI_SPIDER;
-        else if (victim instanceof ServerPlayer) target = AntiEntities.ANTI_PLAYER;
-        return spawnReplacement(level, victim, target, victim instanceof ServerPlayer);
-    }
-
-    private static boolean convertCoralium(ServerLevel level, LivingEntity victim) {
-        if (isCoraliumImmune(victim)) return false;
-        Supplier<? extends EntityType<? extends Mob>> target = null;
-        if ((victim instanceof Zombie || victim instanceof ServerPlayer) && shouldTransform(level, 8)) target = CommonEntities.ABYSSAL_ZOMBIE;
-        else if (victim instanceof Squid && level.random.nextBoolean()) target = CommonEntities.CORALIUM_SQUID;
-        else if (isGhoul(victim.getType()) && shouldTransform(level, 8)) target = GhoulEntities.DEPTHS_GHOUL;
-        return spawnReplacement(level, victim, target, victim instanceof ServerPlayer);
-    }
-
-    private static boolean convertDread(ServerLevel level, LivingEntity victim) {
-        if (isDreadImmune(victim) || !level.random.nextBoolean()) return false;
-        Supplier<? extends EntityType<? extends Mob>> target;
-        if (victim.getType() == BossEntities.SKELETON_GOLIATH.get()) target = BossEntities.DREADGUARD;
-        else if (victim instanceof Pig) target = DemonEntities.DEMON_PIG;
-        else if (victim instanceof Cow) target = DemonEntities.DEMON_COW;
-        else if (victim instanceof Chicken) target = DemonEntities.DEMON_CHICKEN;
-        else if (victim instanceof Sheep) target = DemonEntities.DEMON_SHEEP;
-        else if (isGhoul(victim.getType())) target = GhoulEntities.DREADED_GHOUL;
-        else if (victim instanceof Zombie || victim instanceof Skeleton || victim instanceof ServerPlayer)
-            target = CommonEntities.DREADLING;
-        else target = CommonEntities.DREAD_SPAWN;
-        return spawnReplacement(level, victim, target, victim instanceof ServerPlayer);
-    }
-
-    private static boolean shouldTransform(ServerLevel level, int bound) {
-        return level.getDifficulty() == Difficulty.HARD && level.random.nextBoolean()
-            || level.random.nextInt(bound) == 0;
-    }
-
-    private static boolean isGhoul(EntityType<?> type) {
-        return type == GhoulEntities.GHOUL.get() || type == GhoulEntities.DEPTHS_GHOUL.get()
-            || type == GhoulEntities.DREADED_GHOUL.get() || type == GhoulEntities.OMOTHOL_GHOUL.get()
-            || type == GhoulEntities.SHADOW_GHOUL.get();
-    }
-
-    private static boolean spawnReplacement(ServerLevel level, LivingEntity victim,
-                                            Supplier<? extends EntityType<? extends Mob>> target,
-                                            boolean retainVictim) {
-        if (target == null) return false;
-        Mob replacement = target.get().create(level);
-        if (replacement == null) return false;
-        replacement.copyPosition(victim);
-        if (victim.hasCustomName()) replacement.setCustomName(victim.getCustomName());
-        if (replacement.getType() == AntiEntities.ANTI_PLAYER.get() && victim instanceof ServerPlayer player) {
-            replacement.setCustomName(Component.literal(invertName(player.getGameProfile().getName())));
-        }
-        replacement.setPersistenceRequired();
-        if (!level.addFreshEntity(replacement)) return false;
-        if (!retainVictim) victim.discard();
-        MobEffectCompat.removeEffect(victim, ACEffects.CORALIUM_PLAGUE);
-        MobEffectCompat.removeEffect(victim, ACEffects.DREAD_PLAGUE);
-        MobEffectCompat.removeEffect(victim, ACEffects.ANTIMATTER);
-        return true;
-    }
-
-    public static String invertName(String name) {
-        StringBuilder result = new StringBuilder(name.length());
-        for (int source = name.length() - 1, target = 0; source >= 0; source--, target++) {
-            char character = name.charAt(source);
-            result.append(Character.isUpperCase(name.charAt(target))
-                ? Character.toUpperCase(character) : Character.toLowerCase(character));
-        }
-        return result.toString();
     }
 }

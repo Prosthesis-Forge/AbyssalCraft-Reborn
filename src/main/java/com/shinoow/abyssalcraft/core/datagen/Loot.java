@@ -59,7 +59,8 @@ public final class Loot {
         return Json.object("condition", type);
     }
 
-    private static JsonElement between(int min, int max) {
+    /** A number between both, each equally likely. */
+    public static JsonElement between(int min, int max) {
         return min == max ? new JsonPrimitive(min)
             : Json.object("type", "minecraft:uniform", "min", min, "max", max);
     }

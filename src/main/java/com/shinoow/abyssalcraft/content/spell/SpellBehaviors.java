@@ -303,7 +303,7 @@ public final class SpellBehaviors {
             switch (spell.id()) {
                 case "lifedrain" -> {
                     float amount = 5.0F + 2.5F * context.quality().quality();
-                    if (target.hurt(ACDamageTypes.attributedSource(context.caster(), ACDamageTypes.SPELL), amount)) {
+                    if (target.hurt(ACDamageTypes.source(context.caster(), ACDamageTypes.SPELL), amount)) {
                         context.caster().heal(amount);
                         particleLine(context.level(), context.caster(), target);
                     }
@@ -313,7 +313,7 @@ public final class SpellBehaviors {
                     target.setSprinting(false);
                     target.addEffect(MobEffectCompat.vanillaEffect(MobEffects.MOVEMENT_SLOWDOWN, 10, 14));
                     if (target.tickCount % 20 == 0 && target.getHealth() > 1.0F) {
-                        target.hurt(ACDamageTypes.attributedSource(context.caster(), ACDamageTypes.SPELL),
+                        target.hurt(ACDamageTypes.source(context.caster(), ACDamageTypes.SPELL),
                             Math.max(0, context.quality().quality()));
                     }
                 }
@@ -363,7 +363,7 @@ public final class SpellBehaviors {
     }
 
     private static void teleportHostilesEffect(SpellCastContext context, LivingEntity target) {
-        if (!target.hurt(ACDamageTypes.attributedSource(context.caster(), ACDamageTypes.SPELL), 200.0F)) return;
+        if (!target.hurt(ACDamageTypes.source(context.caster(), ACDamageTypes.SPELL), 200.0F)) return;
         AABB area = context.caster().getBoundingBox().inflate(50.0D);
         for (LivingEntity mob : context.level().getEntitiesOfClass(LivingEntity.class, area,
                 entity -> entity.getType().getCategory() == MobCategory.MONSTER && entity.isAlive())) {

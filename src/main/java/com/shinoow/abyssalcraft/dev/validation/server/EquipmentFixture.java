@@ -108,13 +108,13 @@ public final class EquipmentFixture {
         Mob bare = mob(level, EntityType.ZOMBIE);
         Mob samurai = mob(level, EntityType.ZOMBIE);
         wear(samurai, "dreadium_samurai");
-        var dread = ACDamageTypes.source(samurai, ACDamageTypes.DREAD);
+        var dread = ACDamageTypes.source(samurai.level(), ACDamageTypes.DREAD);
         require(ArmorEffects.modifyDamage(samurai, dread, 4.0F) == 2.0F && ArmorEffects.modifyDamage(bare, dread, 4.0F) == 4.0F,
             "samurai armor does not halve dread damage");
         Mob ethaxium = mob(level, EntityType.ZOMBIE);
         wear(ethaxium, "ethaxium");
         float health = ethaxium.getHealth();
-        ethaxium.hurt(ACDamageTypes.source(ethaxium, ACDamageTypes.ACID), 5.0F);
+        ethaxium.hurt(ACDamageTypes.source(ethaxium.level(), ACDamageTypes.ACID), 5.0F);
         require(ethaxium.getHealth() == health, "acid burns through ethaxium armor");
     }
 

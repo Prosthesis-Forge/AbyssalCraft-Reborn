@@ -10,6 +10,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
+import com.shinoow.abyssalcraft.content.creature.NaturalSpawns;
 import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
@@ -51,10 +52,8 @@ public class EliteMob extends ModeledMob {
         if (!super.checkSpawnRules(level, spawnType)) return false;
         if (kind != EliteKind.SHUB_OFFSPRING) return true;
         if (getY() < level.getSeaLevel()) return false;
-        if (!(level instanceof Level actual)) return false;
-        if (!actual.isNight()) return false;
-        int phase = actual.dimensionType().moonPhase(actual.getDayTime());
-        return phase == 0 || getRandom().nextFloat() + 0.01F > phase / 7.0F;
+        return level instanceof Level actual && actual.isNight()
+            && getRandom().nextFloat() < NaturalSpawns.moonDarkness(actual) + 0.01F;
     }
 
     // Per-kind elite sounds. Dreadguard keeps its full idle/hit/death set; the remnant's scream is its ambient. Kinds

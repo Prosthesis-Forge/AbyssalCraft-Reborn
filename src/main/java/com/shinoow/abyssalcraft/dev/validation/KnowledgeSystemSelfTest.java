@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
@@ -27,7 +28,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.core.knowledge.condition.EntityPredicateCondition;
 
 public final class KnowledgeSystemSelfTest {
@@ -111,7 +111,7 @@ public final class KnowledgeSystemSelfTest {
         require(Arrays.equals(ComplexConfig.parseCoraliumOre(List.of(12, 8, 40)),
             new int[] {12, 8, 40}),
             "coralium ore parser changed");
-        require("CbA".equals(EffectHooks.invertName("AbC")), "anti-player name inversion changed");
+        require("CbA".equals(AntiEntity.reversed("AbC")), "anti-player name inversion changed");
 
         validatePages();
 

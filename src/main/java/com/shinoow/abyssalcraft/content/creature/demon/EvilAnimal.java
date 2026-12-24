@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.demon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import com.shinoow.abyssalcraft.content.creature.NaturalSpawns;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -25,7 +26,6 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.creature.network.EvilSheepMessage;
 import com.shinoow.abyssalcraft.platform.entity.ShearableCompat;
@@ -34,7 +34,6 @@ import com.shinoow.abyssalcraft.platform.entity.ShearableCompat;
 public class EvilAnimal extends ACMob implements ShearableCompat {
 
     private final AnimalKind kind;
-    private boolean convertedByShearing;
     private UUID killedPlayerId;
     private String killedPlayerName = "";
 
@@ -112,18 +111,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
         if (!super.checkSpawnRules(level, spawnType)) return false;
         if (!ACConfig.evilAnimalNewMoonSpawning.get()) return true;
-        return level instanceof Level actual && actual.isNight()
-            && actual.dimensionType().moonPhase(actual.getDayTime()) == 0;
-    }
-
-    @Override
-    public void die(DamageSource source) {
-        boolean transform = !isDeadOrDying() && !convertedByShearing
-            && ACConfig.demonAnimalsSpawnOnDeath.get()
-            && !(source.getEntity() instanceof AbstractShoggoth)
-            && level() instanceof ServerLevel;
-        super.die(source);
-        if (transform) convertToDemon((ServerLevel) level());
+        return level instanceof Level actual && actual.isNight() && NaturalSpawns.moonDarkness(actual) == 1.0F;
     }
 
     @Override
@@ -144,8 +132,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
         playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
         playSound(SoundEvents.GHAST_HURT, 1.0F, 0.2F);
         if (level() instanceof ServerLevel server) {
-            convertedByShearing = true;
-            convertToDemon(server);
+            MobSpawnCompat.spawnInPlaceOf(server, this, DemonEntities.demonType(kind).get());
             discard();
         }
         return drops;
@@ -158,14 +145,5 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
             case PIG -> Items.PORKCHOP;
             case SHEEP -> Items.WHITE_WOOL;
         };
-    }
-
-    private void convertToDemon(ServerLevel server) {
-        DemonAnimal demon = DemonEntities.demonType(kind).get().create(server);
-        if (demon != null) {
-            demon.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
-            MobSpawnCompat.finalizeSpawn(server, demon, MobSpawnType.CONVERSION);
-            server.addFreshEntity(demon);
-        }
     }
 }

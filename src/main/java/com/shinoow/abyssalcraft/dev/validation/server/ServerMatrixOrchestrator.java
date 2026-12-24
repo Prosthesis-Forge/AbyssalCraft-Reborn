@@ -77,11 +77,12 @@ public final class ServerMatrixOrchestrator {
         DeityStatuePEFixture.run(server.overworld());
         runRitualAltarFixtures(server);
         EntityBehaviorSelfTest.run();
-        NaturalSpawnServerFixture.run(server);
+        NaturalSpawnFixture.run(server);
         ServerRuntimeDataFixture.run(server);
         StructureBlockFixture.run(server);
         NatureFixture.run(server.overworld());
         CreatureFixture.run(server.overworld());
+        ConversionFixture.run(server.overworld());
         TradeFixture.run(server.overworld());
         ProgressFixture.run(server.overworld());
         MachineFixture.run(server.overworld());

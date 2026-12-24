@@ -1,12 +1,18 @@
 package com.shinoow.abyssalcraft.platform.entity;
 
+import javax.annotation.Nullable;
+
 import java.util.function.Consumer;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -25,7 +31,25 @@ public final class MobSpawnCompat {
         *///?}
     }
 
-    /** Create and spawn one mob at a viable position within the legacy 16-block disruption radius. */
+    /** Lets a new creature take the place, the age and the name of another one, which stays for now. */
+    @Nullable
+    public static <T extends Mob> T spawnInPlaceOf(ServerLevel level, LivingEntity other, EntityType<T> type) {
+        T mob = type.create(level);
+        if (mob == null) return null;
+        mob.moveTo(other.getX(), other.getY(), other.getZ(), other.getYRot(), other.getXRot());
+        finalizeSpawn(level, mob, MobSpawnType.CONVERSION);
+        mob.setBaby(other.isBaby());
+        if (other.hasCustomName()) mob.setCustomName(other.getCustomName());
+        if (other instanceof Player || other instanceof Mob old && old.isPersistenceRequired()) mob.setPersistenceRequired();
+        return level.addFreshEntity(mob) ? mob : null;
+    }
+
+    /** Takes a dying entity out of the world as soon as the game has dropped its loot. */
+    public static void vanish(ServerLevel level, Entity entity) {
+        level.getServer().tell(new TickTask(level.getServer().getTickCount(), entity::discard));
+    }
+
+    /** Spawns a creature at a free place at most 16 blocks away. */
     public static boolean spawnNear(ServerLevel level, BlockPos origin, EntityType<?> type) {
         return spawnNear(level, origin, type, mob -> {});
     }

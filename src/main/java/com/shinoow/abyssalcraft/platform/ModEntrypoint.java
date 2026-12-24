@@ -22,7 +22,8 @@ import com.shinoow.abyssalcraft.platform.client.LineRenderCompat;
 import com.shinoow.abyssalcraft.platform.client.ParticleCompat;
 import com.shinoow.abyssalcraft.platform.compat.IMCCompat;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
-import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
+import com.shinoow.abyssalcraft.platform.creature.SpawnPool;
+import com.shinoow.abyssalcraft.content.creature.NaturalSpawns;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.dev.WorldgenServerValidationCompat;
@@ -83,7 +84,7 @@ public final class ModEntrypoint {
         EnchantmentCompat.attach(modBus);
         GameHooksCompat.attach();
         IMCCompat.attach(modBus);
-        SpawnCandidateCompat.attach();
+        SpawnPool.attach(NaturalSpawns::adjust);
         WorldgenServerValidationCompat.attach();
         RitualTaskCompat.attach();
         Datagen.attach(modBus, () -> {

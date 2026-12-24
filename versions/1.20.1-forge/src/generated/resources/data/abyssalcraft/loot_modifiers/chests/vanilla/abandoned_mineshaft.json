@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:added_loot",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/abandoned_mineshaft"
+    }
+  ],
+  "table": "abyssalcraft:chests/vanilla/abandoned_mineshaft"
+}

@@ -1,22 +1,15 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
 import com.shinoow.abyssalcraft.content.plague.Infection;
-import net.minecraft.server.level.ServerLevel;
-import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 import com.shinoow.abyssalcraft.platform.entity.ZombieCompat;
@@ -70,25 +63,6 @@ public final class AbyssalZombie extends ZombieCompat {
     public boolean wantsToPickUp(ItemStack stack) {
         return !ComplexConfig.mobItemPickupBlacklist().contains(BuiltInRegistries.ITEM.getKey(stack.getItem()))
             && super.wantsToPickUp(stack);
-    }
-
-    @Override
-    public boolean killedEntity(ServerLevel level, LivingEntity victim) {
-        Difficulty difficulty = level.getDifficulty();
-        boolean validVictim = victim instanceof Zombie || victim instanceof Player || victim instanceof Villager;
-        if (!validVictim || difficulty != Difficulty.NORMAL && difficulty != Difficulty.HARD
-            || difficulty == Difficulty.NORMAL && getRandom().nextBoolean()) return true;
-
-        AbyssalZombie converted = CommonEntities.ABYSSAL_ZOMBIE.get().create(level);
-        if (converted == null) return true;
-        converted.moveTo(victim.getX(), victim.getY(), victim.getZ(), victim.getYRot(), victim.getXRot());
-        MobSpawnCompat.finalizeSpawn(level, converted, MobSpawnType.CONVERSION);
-        if (victim.isBaby()) converted.setBaby(true);
-        if (victim.hasCustomName()) converted.setCustomName(victim.getCustomName());
-        if (!(victim instanceof Player)) victim.discard();
-        level.addFreshEntity(converted);
-        level.levelEvent(null, 1026, blockPosition(), 0);
-        return true;
     }
 
     @Override

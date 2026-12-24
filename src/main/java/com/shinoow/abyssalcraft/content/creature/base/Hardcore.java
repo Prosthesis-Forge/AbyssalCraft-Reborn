@@ -34,7 +34,7 @@ public final class Hardcore {
     public static void pierce(Mob attacker, Entity target, float damage) {
         if (damage <= 0.0F || attacker.level().isClientSide() || !ACConfig.hardcoreMode.get()
             || !(target instanceof Player)) return;
-        target.hurt(ACDamageTypes.attributedSource(attacker, ACDamageTypes.DREAD),
+        target.hurt(ACDamageTypes.source(attacker, ACDamageTypes.DREAD),
             piercingDamage(damage, ACConfig.damageAmpl.get()));
     }
 

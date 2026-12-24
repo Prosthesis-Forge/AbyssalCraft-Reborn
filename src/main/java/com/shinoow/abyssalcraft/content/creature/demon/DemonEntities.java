@@ -26,8 +26,8 @@ public final class DemonEntities {
         ModRegistrar.of(Registries.ENTITY_TYPE, ModInfo.MOD_ID);
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
-    /** Species -> demon type, so {@link EvilAnimal} can spawn its matching demon on death. */
     private static final Map<AnimalKind, Supplier<EntityType<DemonAnimal>>> DEMON_TYPES = new EnumMap<>(AnimalKind.class);
+    private static final Map<AnimalKind, Supplier<EntityType<EvilAnimal>>> EVIL_TYPES = new EnumMap<>(AnimalKind.class);
 
     public static final Supplier<EntityType<DemonAnimal>> DEMON_CHICKEN = demon(AnimalKind.CHICKEN);
     public static final Supplier<EntityType<DemonAnimal>> DEMON_COW = demon(AnimalKind.COW);
@@ -68,6 +68,7 @@ public final class DemonEntities {
                 .sized(kind.width(), kind.height())
                 .fireImmune()
                 .build(name));
+        EVIL_TYPES.put(kind, type);
         EntityAttributeCompat.register(type, () -> DemonAnimal.createAttributes(kind.health()));
         SpawnPlacementCompat.registerGroundMonster(type);
         return type;
@@ -78,8 +79,11 @@ public final class DemonEntities {
         return ITEMS.register(id + "_spawn_egg", () -> SpawnEggCompat.create(type, background, highlight));
     }
 
-    /** The demon {@link EntityType} for a species (used by {@link EvilAnimal}'s death transform). */
     public static Supplier<EntityType<DemonAnimal>> demonType(AnimalKind kind) {
         return DEMON_TYPES.get(kind);
+    }
+
+    public static Supplier<EntityType<EvilAnimal>> evilType(AnimalKind kind) {
+        return EVIL_TYPES.get(kind);
     }
 }

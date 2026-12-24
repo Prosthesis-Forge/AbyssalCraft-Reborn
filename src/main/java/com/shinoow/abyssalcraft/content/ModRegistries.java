@@ -51,7 +51,7 @@ import com.shinoow.abyssalcraft.core.registry.ModParticles;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.world.content.ContentLootCompat;
+import com.shinoow.abyssalcraft.platform.world.content.AddedLoot;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 
 /** Every registrar of the mod, in the order in which they are attached. */
@@ -62,7 +62,7 @@ public final class ModRegistries {
     /** Every mod Registrar, in mount order. Extended one line at a time per Gate. */
     public static final List<ModRegistrar<?>> ALL = List.of(
         ModCreativeTabs.TABS,
-        ContentLootCompat.MODIFIERS,
+        AddedLoot.MODIFIERS,
         Materializers.BLOCKS,
         Materializers.ITEMS,
         Materializers.BLOCK_ENTITIES,

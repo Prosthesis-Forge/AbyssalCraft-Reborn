@@ -9,7 +9,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.Level;
 
+/** The kinds of damage that only the mod deals. */
 public final class ACDamageTypes {
 
     public static final ResourceKey<DamageType> CORALIUM = key("coralium");
@@ -21,12 +23,13 @@ public final class ACDamageTypes {
 
     private ACDamageTypes() {}
 
-    public static DamageSource source(LivingEntity entity, ResourceKey<DamageType> key) {
-        return new DamageSource(RegistryCompat.holder(entity.level(), Registries.DAMAGE_TYPE, key));
+    /** Damage that nobody causes. */
+    public static DamageSource source(Level level, ResourceKey<DamageType> key) {
+        return new DamageSource(RegistryCompat.holder(level, Registries.DAMAGE_TYPE, key));
     }
 
-    public static DamageSource attributedSource(LivingEntity caster, ResourceKey<DamageType> key) {
-        return new DamageSource(RegistryCompat.holder(caster.level(), Registries.DAMAGE_TYPE, key), caster, caster);
+    public static DamageSource source(LivingEntity attacker, ResourceKey<DamageType> key) {
+        return new DamageSource(RegistryCompat.holder(attacker.level(), Registries.DAMAGE_TYPE, key), attacker, attacker);
     }
 
     public static DamageSource projectile(Projectile projectile,
