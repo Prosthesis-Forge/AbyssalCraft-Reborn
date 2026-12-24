@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.EntityBlock;
@@ -14,28 +17,40 @@ import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ServerLevelData;
 
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.equipment.Rending;
+import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.content.machine.Machines;
+import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStandBlock;
+import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStandBlockEntity;
+import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStands;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
+import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
-/** Lets every machine work through every one of its recipes, and the rending pedestal drain a creature. */
+/** Lets every machine work through every one of its recipes, the rending pedestal drain a creature, and two stands brew. */
 public final class MachineFixture {
 
     private MachineFixture() {}
@@ -45,6 +60,7 @@ public final class MachineFixture {
         try {
             for (Machine machine : Machines.ALL) runMachine(level, pos, machine);
             runPedestal(level, pos);
+            brew(level, pos);
             clickBlocks(level, pos);
         } finally {
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
@@ -118,6 +134,59 @@ public final class MachineFixture {
             shadow.discard();
             zombie.discard();
             pedestal.clearContent();
+        }
+    }
+
+    /** Fills a stand by shift-click, which passes its potions through a second stand into a chest. */
+    private static void brew(ServerLevel level, BlockPos pos) {
+        List<Item> bottles = List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION);
+        for (PotionBrewingCompat.Mix mix : ACEffects.BREWING) {
+            ItemStack ingredient = new ItemStack(BuiltInRegistries.ITEM.get(ACRef.parse(mix.ingredient())));
+            for (Item bottle : bottles) {
+                ItemStack made = PotionBrewingCompat.mix(level, ingredient, PotionBrewingCompat.bottle(bottle, mix.from()));
+                require(ItemStack.matches(made, PotionBrewingCompat.bottle(bottle, mix.to())), mix + " makes " + made);
+            }
+        }
+
+        BlockState stand = BrewingStands.BREWING_STAND.get().defaultBlockState().setValue(BrewingStandBlock.FACING, Direction.EAST);
+        level.setBlockAndUpdate(pos, stand);
+        level.setBlockAndUpdate(pos.east(), stand);
+        level.setBlockAndUpdate(pos.east(2), Blocks.CHEST.defaultBlockState());
+        BrewingStandBlockEntity first = (BrewingStandBlockEntity) level.getBlockEntity(pos);
+        BrewingStandBlockEntity second = (BrewingStandBlockEntity) level.getBlockEntity(pos.east());
+        Container chest = (Container) level.getBlockEntity(pos.east(2));
+        ServerLevelData data = (ServerLevelData) level.getLevelData();
+        long time = data.getGameTime();
+        try {
+            ServerPlayer player = PlayerDevCompat.player(level);
+            List<ItemStack> given = new ArrayList<>(List.of(new ItemStack(Items.BLAZE_POWDER, 2),
+                new ItemStack(FoodItems.CORALIUM_PLAGUED_FLESH.get())));
+            bottles.forEach(bottle -> given.add(PotionBrewingCompat.bottle(bottle, "minecraft:awkward")));
+            AbstractContainerMenu menu = first.createMenu(1, player.getInventory(), player);
+            for (int item = 0; item < given.size(); item++) {
+                player.getInventory().setItem(9 + item, given.get(item).copy());
+                menu.quickMoveStack(player, BrewingStandBlockEntity.SLOT_COUNT + item);
+            }
+            require(first.getItem(BrewingStandBlockEntity.SLOT_FUEL).getCount() == 2 && player.getInventory().isEmpty(),
+                "a shift-click fills the brewing stand wrongly");
+            second.setItem(BrewingStandBlockEntity.SLOT_FUEL, new ItemStack(Items.BLAZE_POWDER));
+            second.setItem(BrewingStandBlockEntity.SLOT_INGREDIENT, new ItemStack(Items.REDSTONE));
+            for (int tick = 0; tick < 850; tick++) {
+                data.setGameTime(tick);
+                first.serverTick();
+                second.serverTick();
+            }
+            for (int slot = 0; slot < bottles.size(); slot++) {
+                require(ItemStack.matches(chest.getItem(slot), PotionBrewingCompat.bottle(bottles.get(slot), "abyssalcraft:cplague_long")),
+                    "the stands brewed " + chest.getItem(slot));
+            }
+            require(first.getItem(BrewingStandBlockEntity.SLOT_FUEL).getCount() == 1 && second.isEmpty(), "the stands kept something");
+            System.out.println("RR_BREWING_OK recipes=" + ACEffects.BREWING.size());
+        } finally {
+            data.setGameTime(time);
+            for (Container container : List.of(first, second, chest)) container.clearContent();
+            level.removeBlock(pos.east(), false);
+            level.removeBlock(pos.east(2), false);
         }
     }
 

@@ -56,30 +56,6 @@ public abstract class EnergyStorageMenu extends ContainerMenuBase {
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
-        Slot slot = slots.get(index);
-        if (slot == null || !slot.hasItem()) return ItemStack.EMPTY;
-        ItemStack stack = slot.getItem();
-        ItemStack original = stack.copy();
-        if (index < 2) {
-            if (!moveItemStackTo(stack, 2, slots.size(), true)) return ItemStack.EMPTY;
-        } else if (stack.getItem() instanceof IEnergyContainerItem) {
-            if (!moveItemStackTo(stack, 0, 2, false)) return ItemStack.EMPTY;
-        } else {
-            int hotbarStart = 29;
-            if (index < hotbarStart) {
-                if (!moveItemStackTo(stack, hotbarStart, slots.size(), false)) return ItemStack.EMPTY;
-            } else if (!moveItemStackTo(stack, 2, hotbarStart, false)) return ItemStack.EMPTY;
-        }
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
-        else slot.setChanged();
-        if (stack.getCount() == original.getCount()) return ItemStack.EMPTY;
-        slot.onTake(player, original);
-        return original;
-    }
-
-    @Override
     public boolean stillValid(Player player) {
         return storage.stillValid(player);
     }

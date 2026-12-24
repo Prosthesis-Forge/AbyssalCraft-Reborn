@@ -10,7 +10,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
@@ -18,15 +17,16 @@ import net.minecraft.world.item.ItemStack;
 
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
+import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
-public final class MaterializerMenu extends AbstractContainerMenu {
+/** What a crystal bag and a Necronomicon can become together, in pages. */
+public final class MaterializerMenu extends ContainerMenuBase {
 
     public static final int RESULT_COUNT = 18;
-    private static final int PLAYER_START = 2 + RESULT_COUNT;
     private final Container machine;
     private final SimpleContainer results = new SimpleContainer(RESULT_COUNT);
     private final ContainerData pages;
@@ -45,7 +45,7 @@ public final class MaterializerMenu extends AbstractContainerMenu {
     }
 
     private MaterializerMenu(int windowId, Inventory inventory, Container machine, ContainerData pages) {
-        super(Materializers.MATERIALIZER_MENU.get(), windowId);
+        super(Materializers.MATERIALIZER_MENU.get(), windowId, MaterializerBlockEntity.SLOT_COUNT + RESULT_COUNT);
         checkContainerSize(machine, MaterializerBlockEntity.SLOT_COUNT);
         checkContainerDataCount(pages, 2);
         this.machine = machine;
@@ -62,9 +62,7 @@ public final class MaterializerMenu extends AbstractContainerMenu {
             int index = col + row * 6;
             addSlot(new MaterializerResultSlot(this, results, index, 44 + col * 18, 17 + row * 18));
         }
-        for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++)
-            addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
-        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+        addPlayerInventory(inventory, 84);
         addDataSlots(pages);
         refreshResults();
     }
@@ -154,27 +152,12 @@ public final class MaterializerMenu extends AbstractContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        Slot slot = slots.get(index);
-        if (slot == null || !slot.hasItem()) return ItemStack.EMPTY;
-        if (index >= 2 && index < PLAYER_START) return quickCraftResult(player, index - 2);
-        ItemStack stack = slot.getItem();
-        ItemStack original = stack.copy();
-        if (index < 2) {
-            if (!moveItemStackTo(stack, PLAYER_START, PLAYER_START + 36, true)) return ItemStack.EMPTY;
-        } else if (CrystalBagStorage.isBag(stack)) {
-            if (!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
-        } else if (stack.getItem() instanceof NecronomiconItem) {
-            if (!moveItemStackTo(stack, 1, 2, false)) return ItemStack.EMPTY;
-        } else {
-            int hotbarStart = PLAYER_START + 27;
-            if (index < hotbarStart) {
-                if (!moveItemStackTo(stack, hotbarStart, PLAYER_START + 36, false)) return ItemStack.EMPTY;
-            } else if (!moveItemStackTo(stack, PLAYER_START, hotbarStart, false)) return ItemStack.EMPTY;
+        if (index >= MaterializerBlockEntity.SLOT_COUNT && index < contentSlots) {
+            return quickCraftResult(player, index - MaterializerBlockEntity.SLOT_COUNT);
         }
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY); else slot.setChanged();
-        slot.onTake(player, stack);
+        ItemStack moved = super.quickMoveStack(player, index);
         refreshResults();
-        return original;
+        return moved;
     }
 
     private ItemStack quickCraftResult(Player player, int visibleIndex) {
@@ -183,11 +166,11 @@ public final class MaterializerMenu extends AbstractContainerMenu {
         ItemStack result = visible.get(visibleIndex).value().result();
         ItemStack moved = ItemStack.EMPTY;
         int maxExecutions = Math.max(1, result.getMaxStackSize() / Math.max(1, result.getCount()));
-        for (int execution = 0; execution < maxExecutions && canFullyMove(result); execution++) {
+        for (int execution = 0; execution < maxExecutions && fits(result); execution++) {
             ItemStack crafted = blockEntity.craft(recipeId);
             if (crafted.isEmpty()) break;
             ItemStack transfer = crafted.copy();
-            if (!moveItemStackTo(transfer, PLAYER_START, PLAYER_START + 36, false) || !transfer.isEmpty()) {
+            if (!moveItemStackTo(transfer, contentSlots, slots.size(), false) || !transfer.isEmpty()) {
                 player.drop(transfer, false);
                 break;
             }
@@ -195,16 +178,5 @@ public final class MaterializerMenu extends AbstractContainerMenu {
         }
         refreshResults();
         return moved;
-    }
-
-    private boolean canFullyMove(ItemStack stack) {
-        int remaining = stack.getCount();
-        for (int index = PLAYER_START; index < PLAYER_START + 36; index++) {
-            ItemStack target = slots.get(index).getItem();
-            if (target.isEmpty()) remaining -= stack.getMaxStackSize();
-            else if (ItemDataCompat.isSame(target, stack)) remaining -= target.getMaxStackSize() - target.getCount();
-            if (remaining <= 0) return true;
-        }
-        return false;
     }
 }

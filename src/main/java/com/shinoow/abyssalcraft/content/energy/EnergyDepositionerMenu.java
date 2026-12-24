@@ -9,7 +9,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
@@ -44,23 +43,6 @@ public final class EnergyDepositionerMenu extends EnergyStorageMenu {
         return new Slot(container, 1, 116, 38) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         };
-    }
-
-    @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        if (index >= 2 && index < slots.size()) {
-            ItemStack stack = slots.get(index).getItem();
-            if (stack.getItem() instanceof StoneTabletItem
-                && StoneTabletStorage.hasInventory(stack) && !StoneTabletStorage.isCursed(stack)) {
-                ItemStack original = stack.copy();
-                if (!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
-                if (stack.isEmpty()) slots.get(index).set(ItemStack.EMPTY);
-                else slots.get(index).setChanged();
-                slots.get(index).onTake(player, original);
-                return original;
-            }
-        }
-        return super.quickMoveStack(player, index);
     }
 
     public int processingTime() { return data.get(EnergyDepositionerBlockEntity.DATA_PROCESSING); }

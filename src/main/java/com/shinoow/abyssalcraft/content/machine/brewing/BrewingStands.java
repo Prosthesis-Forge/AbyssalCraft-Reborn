@@ -36,6 +36,5 @@ public final class BrewingStands {
             (pos, state) -> new BrewingStandBlockEntity(pos, state), BREWING_STAND.get()).build(null));
 
     public static final Supplier<MenuType<BrewingStandMenu>> BREWING_STAND_MENU = MENUS.register("sequential_brewing_stand", () ->
-        MenuCompat.create((windowId, inventory, data) ->
-            new BrewingStandMenu(BrewingStands.BREWING_STAND_MENU.get(), windowId, inventory)));
+        MenuCompat.create((windowId, inventory, data) -> new BrewingStandMenu(windowId, inventory)));
 }

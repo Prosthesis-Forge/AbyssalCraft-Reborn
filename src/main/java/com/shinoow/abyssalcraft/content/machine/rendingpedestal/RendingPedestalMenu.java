@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
+import java.util.stream.IntStream;
+
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -61,29 +63,10 @@ public final class RendingPedestalMenu extends ContainerMenuBase {
         return data.get(RendingPedestalBlockEntity.DATA_PE);
     }
 
+    /** A staff holds Potential Energy too, so it is tried as the staff first. */
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        Slot slot = slots.get(index);
-        if (!slot.hasItem()) return ItemStack.EMPTY;
-        ItemStack stack = slot.getItem();
-        ItemStack before = stack.copy();
-        if (!quickMove(stack, index)) return ItemStack.EMPTY;
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
-        else slot.setChanged();
-        slot.onTake(player, stack);
-        return before;
-    }
-
-    private boolean quickMove(ItemStack stack, int index) {
-        int hotbar = contentSlots + 27;
-        int end = contentSlots + 36;
-        if (index < contentSlots) return moveItemStackTo(stack, contentSlots, end, true);
-        // A staff holds Potential Energy too, so it is tried as the staff first.
-        for (int slot : new int[] {RendingPedestalBlockEntity.SLOT_STAFF, RendingPedestalBlockEntity.SLOT_ENERGY}) {
-            if (RendingPedestalBlockEntity.accepts(slot, stack) && moveItemStackTo(stack, slot, slot + 1, false)) return true;
-        }
-        return index < hotbar ? moveItemStackTo(stack, hotbar, end, false)
-            : moveItemStackTo(stack, contentSlots, hotbar, false);
+    protected IntStream quickMoveOrder() {
+        return IntStream.of(RendingPedestalBlockEntity.SLOT_STAFF, RendingPedestalBlockEntity.SLOT_ENERGY);
     }
 
     @Override

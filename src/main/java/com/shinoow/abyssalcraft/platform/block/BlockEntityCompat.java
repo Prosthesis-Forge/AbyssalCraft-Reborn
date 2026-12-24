@@ -23,10 +23,19 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 //?} else {
-/*import net.minecraft.core.HolderLookup;
+/*import com.shinoow.abyssalcraft.core.ModInfo;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.WorldlyContainer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 *///?}
 
-/** A block entity that saves through {@link DataWriter} and, on Forge, offers its inventory to other mods. */
+/** A block entity that saves through {@link DataWriter} and offers its inventory, if it has sides, to the pipes of any mod. */
 public abstract class BlockEntityCompat extends BlockEntity {
 
     //? if forge {
@@ -109,5 +118,18 @@ public abstract class BlockEntityCompat extends BlockEntity {
         sidedItemHandlers.values().forEach(LazyOptional::invalidate);
         sidedItemHandlers.clear();
     }
-    //?}
+    //?} else {
+    /*public static void attach(IEventBus modBus) {
+        modBus.addListener((RegisterCapabilitiesEvent event) -> BuiltInRegistries.BLOCK_ENTITY_TYPE.entrySet().forEach(entry -> {
+            if (entry.getKey().location().getNamespace().equals(ModInfo.MOD_ID)) {
+                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, entry.getValue(), BlockEntityCompat::items);
+            }
+        }));
+    }
+
+    private static IItemHandler items(BlockEntity blockEntity, Direction side) {
+        if (!(blockEntity instanceof WorldlyContainer inventory)) return null;
+        return side == null ? new InvWrapper(inventory) : new SidedInvWrapper(inventory, side);
+    }
+    *///?}
 }

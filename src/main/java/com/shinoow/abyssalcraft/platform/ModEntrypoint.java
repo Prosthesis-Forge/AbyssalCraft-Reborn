@@ -24,6 +24,8 @@ import com.shinoow.abyssalcraft.platform.compat.IMCCompat;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPool;
 import com.shinoow.abyssalcraft.content.creature.NaturalSpawns;
+import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.dev.WorldgenServerValidationCompat;
@@ -32,8 +34,6 @@ import com.shinoow.abyssalcraft.platform.equipment.client.ArmorClientCompat;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 import com.shinoow.abyssalcraft.platform.hooks.GameHooksCompat;
 import com.shinoow.abyssalcraft.platform.knowledge.PlayerDataCompat;
-import com.shinoow.abyssalcraft.platform.machine.content.MachineCapabilityCompat;
-import com.shinoow.abyssalcraft.platform.machine.content.MenuHostCapabilityCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
 import com.shinoow.abyssalcraft.platform.ritual.RitualTaskCompat;
@@ -67,11 +67,10 @@ public final class ModEntrypoint {
         AbyssalCraft.init();
         LifecycleCompat.onSetup(modBus, AbyssalCraft::setup);
         ProgressTrigger.register(modBus, Milestones.ALL);
-        PotionBrewingCompat.attach(modBus);
-        MachineCapabilityCompat.attach(modBus);
-        MenuHostCapabilityCompat.attach(modBus);
+        PotionBrewingCompat.attach(modBus, ACEffects.BREWING);
         //? if neoforge {
         /*ModFluid.attach(modBus);
+        BlockEntityCompat.attach(modBus);
         *///?}
         DarklandsWorldgenCompat.attach(modBus);
         DimensionLoadingCompat.attach();

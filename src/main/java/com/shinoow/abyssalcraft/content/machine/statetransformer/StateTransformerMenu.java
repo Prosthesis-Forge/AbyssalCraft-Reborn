@@ -83,32 +83,6 @@ public final class StateTransformerMenu extends ContainerMenuBase {
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        if (processing() || index < 0 || index >= slots.size()) return ItemStack.EMPTY;
-        Slot slot = slots.get(index);
-        if (slot == null || !slot.hasItem()) return ItemStack.EMPTY;
-        ItemStack stack = slot.getItem();
-        ItemStack original = stack.copy();
-        if (index < StateTransformerBlockEntity.SLOT_COUNT) {
-            if (!moveItemStackTo(stack, StateTransformerBlockEntity.SLOT_COUNT, slots.size(), true)) {
-                return ItemStack.EMPTY;
-            }
-        } else if (stack.getItem() instanceof StoneTabletItem && !StoneTabletStorage.isCursed(stack)) {
-            if (!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
-        } else if (StateTransformerTransaction.isContentAllowed(stack)) {
-            if (!moveItemStackTo(stack, StateTransformerBlockEntity.FIRST_CONTENT_SLOT,
-                StateTransformerBlockEntity.SLOT_COUNT, false)) return ItemStack.EMPTY;
-        } else {
-            return ItemStack.EMPTY;
-        }
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
-        else slot.setChanged();
-        if (stack.getCount() == original.getCount()) return ItemStack.EMPTY;
-        slot.onTake(player, original);
-        return original;
-    }
-
-    @Override
     public boolean stillValid(Player player) {
         return transformer.stillValid(player);
     }

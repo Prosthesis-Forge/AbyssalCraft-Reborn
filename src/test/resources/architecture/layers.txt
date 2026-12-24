@@ -52,7 +52,7 @@ layer 5b open living world and hand-held content
   content.knowledge     content.knowledge..
 
 layer 5c closed content modules
-  content.machine       content.machine.. platform.machine.content
+  content.machine       content.machine..
   content.transfer      content.transfer..
   content.energy        content.energy..
   content.ritual        content.ritual.. platform.ritual

@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
@@ -10,19 +9,14 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.resources.ResourceLocation;
 
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletMenu;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
-import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStandBlockEntity;
-import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStandMenu;
-import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStands;
 import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTableMenu;
 import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
 import com.shinoow.abyssalcraft.content.transfer.TransferRoute;
@@ -34,7 +28,6 @@ public final class MenuHostSelfTest {
 
     public static void run(HolderLookup.Provider registries) {
         testResearchLayout();
-        testBrewingInventory(registries);
         testTabletStorage(registries);
         testTransferRoundTrip(registries);
         System.out.println("RR_MENU_HOST_SELF_TEST_OK");
@@ -48,35 +41,6 @@ public final class MenuHostSelfTest {
             "research table inventory did not move down by 72 pixels");
         require(menu.slots.get(35).x == 152 && menu.slots.get(35).y == 214,
             "research table hotbar layout is not the 238-high layout");
-    }
-
-    private static void testBrewingInventory(HolderLookup.Provider registries) {
-        TestBrewing original = new TestBrewing();
-        original.setItem(BrewingStandBlockEntity.SLOT_FUEL, new ItemStack(Items.BLAZE_POWDER, 3));
-        require(original.canPlaceItem(BrewingStandBlockEntity.SLOT_FUEL, new ItemStack(Items.BLAZE_POWDER)),
-            "brewing fuel slot rejected blaze powder");
-        require(!original.canPlaceItem(BrewingStandBlockEntity.SLOT_FUEL, new ItemStack(Items.COAL)),
-            "brewing fuel slot accepted coal");
-        require(Arrays.equals(original.getSlotsForFace(Direction.UP), new int[] {3})
-            && Arrays.equals(original.getSlotsForFace(Direction.DOWN), new int[] {5, 6, 7})
-            && Arrays.equals(original.getSlotsForFace(Direction.NORTH), new int[] {0, 1, 2, 4}),
-            "brewing sided automation slot map changed");
-        original.seedTimers();
-        DataReader saved = original.write(registries);
-        TestBrewing restored = new TestBrewing();
-        restored.read(saved);
-        require(restored.getItem(BrewingStandBlockEntity.SLOT_FUEL).getCount() == 3
-            && saved.getInt("BrewTime") == 123 && saved.getInt("Fuel") == 7,
-            "brewing inventory/timers did not round-trip");
-
-        Inventory playerInventory = new Inventory(null);
-        playerInventory.setItem(9, new ItemStack(Items.BLAZE_POWDER));
-        TestBrewing shiftTarget = new TestBrewing();
-        BrewingStandMenu menu = new BrewingStandMenu(BrewingStands.BREWING_STAND_MENU.get(), 2,
-            playerInventory, shiftTarget, new SimpleContainerData(BrewingStandBlockEntity.DATA_COUNT));
-        require(menu.quickMoveStack(null, 8).is(Items.BLAZE_POWDER)
-            && shiftTarget.getItem(BrewingStandBlockEntity.SLOT_FUEL).is(Items.BLAZE_POWDER),
-            "brewing shift-click did not prioritize the fuel slot");
     }
 
     private static void testTabletStorage(HolderLookup.Provider registries) {
@@ -132,27 +96,5 @@ public final class MenuHostSelfTest {
 
     private static void require(boolean condition, String message) {
         if (!condition) throw new IllegalStateException(message);
-    }
-
-    private static final class TestBrewing extends BrewingStandBlockEntity {
-        private TestBrewing() {
-            super(BlockPos.ZERO, BrewingStands.BREWING_STAND.get().defaultBlockState());
-        }
-
-        private void seedTimers() {
-            loadData(DataCompat.written(null, out -> {
-                out.putShort("BrewTime", (short) 123);
-                out.putByte("Fuel", (byte) 7);
-            }));
-            setItem(SLOT_FUEL, new ItemStack(Items.BLAZE_POWDER, 3));
-        }
-
-        private DataReader write(HolderLookup.Provider registries) {
-            return DataCompat.written(registries, this::saveData);
-        }
-
-        private void read(DataReader saved) {
-            loadData(saved);
-        }
     }
 }

@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.core.menu;
 
+import java.util.stream.IntStream;
+
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -68,31 +70,15 @@ public final class MachineMenu extends ContainerMenuBase {
         return container.stillValid(player);
     }
 
+    /** What is fuel or a tool goes there first, even when a recipe wants it too. */
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        Slot slot = slots.get(index);
-        if (!slot.hasItem()) return ItemStack.EMPTY;
-        ItemStack stack = slot.getItem();
-        ItemStack before = stack.copy();
-        if (!quickMove(player, stack, index)) return ItemStack.EMPTY;
-        slot.onQuickCraft(stack, before);
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
-        else slot.setChanged();
-        slot.onTake(player, stack);
-        return before;
+    protected IntStream quickMoveOrder() {
+        return IntStream.of(MachineBlockEntity.SLOT_HELPER, MachineBlockEntity.SLOT_INPUT);
     }
 
-    private boolean quickMove(Player player, ItemStack stack, int index) {
-        int hotbar = contentSlots + 27;
-        int end = contentSlots + 36;
-        if (index < contentSlots) return moveItemStackTo(stack, contentSlots, end, true);
-        if (machine.isHelper(stack)) {
-            return moveItemStackTo(stack, MachineBlockEntity.SLOT_HELPER, MachineBlockEntity.SLOT_HELPER + 1, false);
-        }
-        if (RecipeFinder.accepts(player.level(), machine.recipes(), stack)) {
-            return moveItemStackTo(stack, MachineBlockEntity.SLOT_INPUT, MachineBlockEntity.SLOT_INPUT + 1, false);
-        }
-        return index < hotbar ? moveItemStackTo(stack, hotbar, end, false)
-            : moveItemStackTo(stack, contentSlots, hotbar, false);
+    @Override
+    protected boolean wants(Slot slot, ItemStack stack, Player player) {
+        if (slot.getContainerSlot() == MachineBlockEntity.SLOT_HELPER) return machine.isHelper(stack);
+        return !machine.isHelper(stack) && RecipeFinder.accepts(player.level(), machine.recipes(), stack);
     }
 }

@@ -1,11 +1,13 @@
 package com.shinoow.abyssalcraft.content.plague;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat.ACMobEffect;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
@@ -55,4 +57,12 @@ public final class ACEffects {
             () -> new Potion("antimatter", MobEffectCompat.effectInstance(ANTIMATTER, 3600, 0)));
     public static final Supplier<Potion> ANTIMATTER_LONG = POTIONS.register("antimatter_long",
             () -> new Potion("antimatter", MobEffectCompat.effectInstance(ANTIMATTER, 9600, 0)));
+
+    public static final List<PotionBrewingCompat.Mix> BREWING = List.of(
+        new PotionBrewingCompat.Mix("minecraft:awkward", "abyssalcraft:coralium_plagued_flesh", "abyssalcraft:cplague"),
+        new PotionBrewingCompat.Mix("minecraft:awkward", "abyssalcraft:abyssal_ghoul_flesh", "abyssalcraft:cplague"),
+        new PotionBrewingCompat.Mix("abyssalcraft:cplague", "minecraft:redstone", "abyssalcraft:cplague_long"),
+        new PotionBrewingCompat.Mix("minecraft:awkward", "abyssalcraft:dread_fragment", "abyssalcraft:dplague"),
+        new PotionBrewingCompat.Mix("abyssalcraft:dplague", "minecraft:redstone", "abyssalcraft:dplague_long"),
+        new PotionBrewingCompat.Mix("abyssalcraft:dplague", "minecraft:glowstone_dust", "abyssalcraft:dplague_strong"));
 }
