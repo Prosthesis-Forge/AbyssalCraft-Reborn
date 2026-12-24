@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -87,7 +87,7 @@ public final class SpellIngredient {
             if (id.equals(providedId)) {
                 if (!strictData) return true;
                 ItemStack required = new ItemStack(BuiltInRegistries.ITEM.get(id), count);
-                return ContainerCompat.canStack(provided.copyWithCount(1), required.copyWithCount(1));
+                return ItemDataCompat.isSame(provided.copyWithCount(1), required.copyWithCount(1));
             }
         }
         return false;

@@ -1,41 +1,36 @@
 package com.shinoow.abyssalcraft.core.knowledge.network;
 
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.core.knowledge.client.ClientKnowledge;
-import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import com.shinoow.abyssalcraft.platform.Platform;
-
+import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.network.FriendlyByteBuf;
 
-/**
- * Server &rarr; client: unlock a piece of necronomicon knowledge on the client (owned by PS-1). The
- * The legacy numeric dimension payload is modernised to the same namespaced string representation used
- * by every other trigger.
- */
-public class KnowledgeUnlockMessage implements NetworkChannel.ACPacket {
+/** Tells a player about one new piece of knowledge. */
+public final class KnowledgeUnlockMessage implements NetworkChannel.ACPacket {
 
-    private final int type;
-    private final String data;
+    private final KnowledgeTopic topic;
+    private final String name;
 
-    public KnowledgeUnlockMessage(int type, String data) {
-        this.type = type;
-        this.data = data;
+    public KnowledgeUnlockMessage(KnowledgeTopic topic, String name) {
+        this.topic = topic;
+        this.name = name;
     }
 
-    public KnowledgeUnlockMessage(FriendlyByteBuf buf) {
-        this.type = buf.readVarInt();
-        this.data = buf.readUtf();
+    public KnowledgeUnlockMessage(FriendlyByteBuf buffer) {
+        this(buffer.readEnum(KnowledgeTopic.class), buffer.readUtf());
     }
 
     @Override
-    public void write(FriendlyByteBuf buf) {
-        buf.writeVarInt(type);
-        buf.writeUtf(data);
+    public void write(FriendlyByteBuf buffer) {
+        buffer.writeEnum(topic);
+        buffer.writeUtf(name);
     }
 
     @Override
-    public void handle(NetworkChannel.Context ctx) {
+    public void handle(NetworkChannel.Context context) {
         if (Platform.isPhysicalClient()) {
-            ClientKnowledge.applyUnlock(type, data);
+            ClientKnowledge.learn(topic, name);
         }
     }
 }

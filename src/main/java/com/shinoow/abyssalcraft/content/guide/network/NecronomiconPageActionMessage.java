@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.content.guide.network;
 
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-import com.shinoow.abyssalcraft.core.knowledge.NecroDataCapability;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
@@ -61,7 +61,7 @@ public final class NecronomiconPageActionMessage implements NetworkChannel.ACPac
         if (page.researchId() == null) {
             return true;
         }
-        NecroData data = NecroDataCapability.get(player);
-        return data.hasUnlockedAllKnowledge() || data.getCompletedResearches().contains(page.researchId().toString());
+        NecroData data = NecroData.of(player);
+        return data.hasAllKnowledge() || data.knows(KnowledgeTopic.RESEARCH, page.researchId().toString());
     }
 }

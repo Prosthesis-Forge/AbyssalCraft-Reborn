@@ -1,9 +1,7 @@
 package com.shinoow.abyssalcraft.core.machine;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
@@ -11,7 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 
 /**
  * Reusable inventory block entity (owned by PC-1) -- a {@link Container} backed by a fixed-size stack
@@ -102,12 +101,12 @@ public class InventoryBlockEntity extends ACBlockEntity implements Container {
     // --- persistence (registries is null on 1.20.1, the component lookup on 1.21) ---
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        ContainerCompat.saveItems(tag, items, registries);
+    protected void saveData(DataWriter out) {
+        out.putItems(items);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        ContainerCompat.loadItems(tag, items, registries);
+    protected void loadData(DataReader in) {
+        in.getItems(items);
     }
 }

@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import net.minecraft.world.entity.MobSpawnType;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.core.ritual.ManifestRitual;
@@ -83,7 +84,7 @@ public final class RitualBehaviors {
             }
             mob.moveTo(altar.getX() + 0.5D, altar.getY() + 1.0D, altar.getZ() + 0.5D,
                 server.random.nextFloat() * 360.0F, 0.0F);
-            MobSpawnCompat.finalizeTriggeredSpawn(server, mob);
+            MobSpawnCompat.finalizeSpawn(server, mob, MobSpawnType.TRIGGERED);
             if (!server.addFreshEntity(mob)) throw new IllegalStateException("Unable to spawn " + ritual.name());
             mob.setPortalCooldown();
             if (player instanceof ServerPlayer serverPlayer) CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayer, mob);
@@ -142,7 +143,7 @@ public final class RitualBehaviors {
                 if (evil == null) return;
                 evil.moveTo(victim.getX(), victim.getY(), victim.getZ(), victim.getYRot(), victim.getXRot());
                 victim.discard();
-                MobSpawnCompat.finalizeTriggeredSpawn(level, evil);
+                MobSpawnCompat.finalizeSpawn(level, evil, MobSpawnType.TRIGGERED);
                 level.addFreshEntity(evil);
             } else if (victim instanceof Horse || victim instanceof Ocelot
                 || victim instanceof Wolf || victim instanceof Rabbit) {

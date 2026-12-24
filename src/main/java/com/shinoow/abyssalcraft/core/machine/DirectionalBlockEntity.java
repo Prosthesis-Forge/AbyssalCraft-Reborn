@@ -1,9 +1,10 @@
 package com.shinoow.abyssalcraft.core.machine;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -33,12 +34,12 @@ public class DirectionalBlockEntity extends ACBlockEntity {
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putByte("Facing", (byte) facing.get3DDataValue());
+    protected void saveData(DataWriter out) {
+        out.putByte("Facing", (byte) facing.get3DDataValue());
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        facing = Direction.from3DDataValue(tag.getByte("Facing"));
+    protected void loadData(DataReader in) {
+        facing = Direction.from3DDataValue(in.getByte("Facing", (byte) 0));
     }
 }

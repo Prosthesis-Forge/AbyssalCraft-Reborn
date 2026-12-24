@@ -20,10 +20,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.Level;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
@@ -172,19 +173,19 @@ public class BossMob extends ACBossMob implements GeoEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        if (getACDeathTime() > 0) tag.putInt("ACDeathTime", getACDeathTime());
-        tag.putInt("DialogPhase", dialogPhase);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        if (getACDeathTime() > 0) out.putInt("ACDeathTime", getACDeathTime());
+        out.putInt("DialogPhase", dialogPhase);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        int acDeathTime = tag.getInt("ACDeathTime");
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        int acDeathTime = in.getInt("ACDeathTime");
         setSyncedDeathTime(acDeathTime);
         if (acDeathTime > 0) deathTime = acDeathTime;
-        dialogPhase = Math.max(0, tag.getInt("DialogPhase"));
+        dialogPhase = Math.max(0, in.getInt("DialogPhase"));
     }
 
     private void broadcastDialog(String phase) {

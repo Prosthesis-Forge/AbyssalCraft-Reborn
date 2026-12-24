@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -35,6 +34,9 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
@@ -71,27 +73,15 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
         return SynchedEntityData.defineId(JzaharBoss.class, EntityDataSerializers.INT);
     }
 
-    //? if <1.21 {
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(EARTHQUAKE_TIMER, 0);
-        entityData.define(BLACK_HOLE_TIMER, 0);
-        entityData.define(IMPLOSION_TIMER, 0);
-        entityData.define(SHOUT_TIMER, 0);
-        entityData.define(GLOBAL_COOLDOWN, 0);
+    protected void defineSyncedData(SyncedData data) {
+        super.defineSyncedData(data);
+        data.define(EARTHQUAKE_TIMER, 0);
+        data.define(BLACK_HOLE_TIMER, 0);
+        data.define(IMPLOSION_TIMER, 0);
+        data.define(SHOUT_TIMER, 0);
+        data.define(GLOBAL_COOLDOWN, 0);
     }
-    //?} else {
-    /*@Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(EARTHQUAKE_TIMER, 0);
-        builder.define(BLACK_HOLE_TIMER, 0);
-        builder.define(IMPLOSION_TIMER, 0);
-        builder.define(SHOUT_TIMER, 0);
-        builder.define(GLOBAL_COOLDOWN, 0);
-    }
-    *///?}
 
     @Override
     protected void registerGoals() {
@@ -173,31 +163,31 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("EarthquakeTimer", getTimer(EARTHQUAKE_TIMER));
-        tag.putInt("BlackHoleTimer", getTimer(BLACK_HOLE_TIMER));
-        tag.putInt("ImplosionTimer", getTimer(IMPLOSION_TIMER));
-        tag.putInt("ShoutTimer", getTimer(SHOUT_TIMER));
-        tag.putInt("GlobalCooldown", getTimer(GLOBAL_COOLDOWN));
-        tag.putInt("ShoutTicks", shoutTicks);
-        tag.putInt("IFrames", iframes);
-        tag.putInt("CreativeDialogCooldown", creativeDialogCooldown);
-        tag.putBoolean("ChargingShout", chargingShout);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("EarthquakeTimer", getTimer(EARTHQUAKE_TIMER));
+        out.putInt("BlackHoleTimer", getTimer(BLACK_HOLE_TIMER));
+        out.putInt("ImplosionTimer", getTimer(IMPLOSION_TIMER));
+        out.putInt("ShoutTimer", getTimer(SHOUT_TIMER));
+        out.putInt("GlobalCooldown", getTimer(GLOBAL_COOLDOWN));
+        out.putInt("ShoutTicks", shoutTicks);
+        out.putInt("IFrames", iframes);
+        out.putInt("CreativeDialogCooldown", creativeDialogCooldown);
+        out.putBoolean("ChargingShout", chargingShout);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        setTimer(EARTHQUAKE_TIMER, tag.getInt("EarthquakeTimer"));
-        setTimer(BLACK_HOLE_TIMER, tag.getInt("BlackHoleTimer"));
-        setTimer(IMPLOSION_TIMER, tag.getInt("ImplosionTimer"));
-        setTimer(SHOUT_TIMER, tag.getInt("ShoutTimer"));
-        setTimer(GLOBAL_COOLDOWN, tag.getInt("GlobalCooldown"));
-        shoutTicks = tag.getInt("ShoutTicks");
-        iframes = Math.max(0, tag.getInt("IFrames"));
-        creativeDialogCooldown = Math.max(0, tag.getInt("CreativeDialogCooldown"));
-        chargingShout = tag.getBoolean("ChargingShout");
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        setTimer(EARTHQUAKE_TIMER, in.getInt("EarthquakeTimer"));
+        setTimer(BLACK_HOLE_TIMER, in.getInt("BlackHoleTimer"));
+        setTimer(IMPLOSION_TIMER, in.getInt("ImplosionTimer"));
+        setTimer(SHOUT_TIMER, in.getInt("ShoutTimer"));
+        setTimer(GLOBAL_COOLDOWN, in.getInt("GlobalCooldown"));
+        shoutTicks = in.getInt("ShoutTicks");
+        iframes = Math.max(0, in.getInt("IFrames"));
+        creativeDialogCooldown = Math.max(0, in.getInt("CreativeDialogCooldown"));
+        chargingShout = in.getBoolean("ChargingShout");
     }
 
     @Override

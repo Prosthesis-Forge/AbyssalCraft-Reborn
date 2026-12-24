@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,6 +13,8 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
@@ -57,7 +58,7 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
         AbstractShoggoth shoggoth = biomass.createShoggoth(level);
         if (shoggoth == null) return;
         biomass.setPosition(level, shoggoth);
-        MobSpawnCompat.finalizeSpawnerSpawn(level, shoggoth);
+        MobSpawnCompat.finalizeSpawn(level, shoggoth, MobSpawnType.SPAWNER);
         if (!level.addFreshEntity(shoggoth)) return;
         if (++biomass.spawnedShoggoths >= 5) {
             level.setBlock(pos, BaseBlocks.MONOLITH_STONE.get().defaultBlockState(), 2);
@@ -141,14 +142,14 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("Cooldown", cooldown);
-        tag.putInt("SpawnedShoggoths", spawnedShoggoths);
+    protected void saveData(DataWriter out) {
+        out.putInt("Cooldown", cooldown);
+        out.putInt("SpawnedShoggoths", spawnedShoggoths);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        cooldown = Math.max(0, tag.getInt("Cooldown"));
-        spawnedShoggoths = Math.max(0, tag.getInt("SpawnedShoggoths"));
+    protected void loadData(DataReader in) {
+        cooldown = Math.max(0, in.getInt("Cooldown"));
+        spawnedShoggoths = Math.max(0, in.getInt("SpawnedShoggoths"));
     }
 }

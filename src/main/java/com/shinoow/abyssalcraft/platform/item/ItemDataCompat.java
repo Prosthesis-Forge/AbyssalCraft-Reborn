@@ -1,74 +1,126 @@
 package com.shinoow.abyssalcraft.platform.item;
 
+import java.util.Set;
+import java.util.function.Consumer;
+
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 //? if >=1.21 {
 /*import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.CustomData;
 *///?}
 
-/**
- * Compat: per-{@link ItemStack} mod data (vanilla axis).
- *
- * <p>1.20.1 stores arbitrary mod data in the stack's NBT tag ({@code getTag}/{@code getOrCreateTag});
- * 1.21 moved it behind the {@code minecraft:custom_data} component ({@code CustomData}). Item code
- * reads/writes its stored floats (e.g. Potential Energy) through this class so the version divergence
- * stays out of business items. This is the ItemStack-NBT fork the spell/energy items deferred (PS-7).
- */
+/** The data of the mod on an item stack. {@code registries} is only needed for data that holds item stacks. */
 public final class ItemDataCompat {
+
+    private static final CompoundTag NONE = new CompoundTag();
 
     private ItemDataCompat() {}
 
-    /** Return a defensive copy of the stack's complete custom-data compound. */
-    public static CompoundTag copyData(ItemStack stack) {
-        //? if >=1.21 {
-        /*CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? new CompoundTag() : data.copyTag();
-        *///?} else {
-        CompoundTag tag = stack.getTag();
-        return tag == null ? new CompoundTag() : tag.copy();
-        //?}
+    public static DataReader read(ItemStack stack) {
+        return read(stack, null);
     }
 
-    /** Replace the stack's complete custom-data compound with a defensive copy of {@code tag}. */
-    public static void setData(ItemStack stack, CompoundTag tag) {
-        //? if >=1.21 {
-        /*stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag.copy()));
-        *///?} else {
-        stack.setTag(tag.copy());
-        //?}
+    public static DataReader read(ItemStack stack, HolderLookup.Provider registries) {
+        return DataCompat.reader(view(stack), registries);
     }
 
-    /** Read a float stored under {@code key} in the stack's mod data ({@code 0} if absent). */
+    public static void update(ItemStack stack, Consumer<DataWriter> change) {
+        update(stack, null, change);
+    }
+
+    /** Adds what {@code change} writes to the data of the stack. */
+    public static void update(ItemStack stack, HolderLookup.Provider registries, Consumer<DataWriter> change) {
+        edit(stack, tag -> change.accept(DataCompat.writer(tag, registries)));
+    }
+
+    public static void remove(ItemStack stack, String... keys) {
+        edit(stack, tag -> {
+            for (String key : keys) tag.remove(key);
+        });
+    }
+
+    /** Copies the values under {@code keys} that {@code from} has to {@code to}. */
+    public static void copy(ItemStack from, ItemStack to, Set<String> keys) {
+        CompoundTag source = view(from);
+        edit(to, tag -> {
+            for (String key : keys) {
+                Tag value = source.get(key);
+                if (value != null) tag.put(key, value.copy());
+            }
+        });
+    }
+
+    /** A number that changes when the data of the stack does. */
+    public static int hash(ItemStack stack) {
+        return view(stack).hashCode();
+    }
+
     public static float getFloat(ItemStack stack, String key) {
-        return copyData(stack).getFloat(key);
+        return read(stack).getFloat(key);
     }
 
-    /** Store {@code value} under {@code key} in the stack's mod data. */
     public static void putFloat(ItemStack stack, String key, float value) {
-        CompoundTag tag = copyData(stack);
-        tag.putFloat(key, value);
-        setData(stack, tag);
+        update(stack, data -> data.putFloat(key, value));
     }
 
     public static int getInt(ItemStack stack, String key, int fallback) {
-        CompoundTag tag = copyData(stack);
-        return tag.contains(key) ? tag.getInt(key) : fallback;
+        return read(stack).getInt(key, fallback);
     }
 
     public static void putInt(ItemStack stack, String key, int value) {
-        CompoundTag tag = copyData(stack);
-        tag.putInt(key, value);
-        setData(stack, tag);
+        update(stack, data -> data.putInt(key, value));
     }
 
     public static String getString(ItemStack stack, String key) {
-        return copyData(stack).getString(key);
+        return read(stack).getString(key);
     }
 
     public static void putString(ItemStack stack, String key, String value) {
-        CompoundTag tag = copyData(stack);
-        tag.putString(key, value);
-        setData(stack, tag);
+        update(stack, data -> data.putString(key, value));
+    }
+
+    /** Whether two stacks are the same item with the same data, whatever their counts. */
+    public static boolean isSame(ItemStack first, ItemStack second) {
+        //? if >=1.21 {
+        /*return ItemStack.isSameItemSameComponents(first, second);
+        *///?} else {
+        return ItemStack.isSameItemSameTags(first, second);
+        //?}
+    }
+
+    /** Like {@link #isSame}, but worn items count as new ones. */
+    public static boolean isSameIgnoringDamage(ItemStack first, ItemStack second) {
+        if (!ItemStack.isSameItem(first, second)) return false;
+        ItemStack firstRepaired = first.copy();
+        ItemStack secondRepaired = second.copy();
+        firstRepaired.setDamageValue(0);
+        secondRepaired.setDamageValue(0);
+        return isSame(firstRepaired, secondRepaired);
+    }
+
+    /** The data itself, not a copy: only for reading. */
+    private static CompoundTag view(ItemStack stack) {
+        //? if >=1.21 {
+        /*CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data == null ? NONE : data.getUnsafe();
+        *///?} else {
+        CompoundTag tag = stack.getTag();
+        return tag == null ? NONE : tag;
+        //?}
+    }
+
+    private static void edit(ItemStack stack, Consumer<CompoundTag> change) {
+        //? if >=1.21 {
+        /*CustomData.update(DataComponents.CUSTOM_DATA, stack, change);
+        *///?} else {
+        change.accept(stack.getOrCreateTag());
+        if (stack.getTag().isEmpty()) stack.setTag(null);
+        //?}
     }
 }

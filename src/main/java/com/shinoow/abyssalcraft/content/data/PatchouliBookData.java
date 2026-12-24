@@ -12,14 +12,13 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
-import com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest.PageEntry;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest.PageType;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconRecipePages;
-import com.shinoow.abyssalcraft.core.knowledge.condition.IUnlockCondition;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -254,8 +253,8 @@ public final class PatchouliBookData implements DataProvider {
     }
 
     private static JsonObject researchBookEntry(IResearchItem research) {
-        String category = ResearchAdvancementCompat.category(research);
-        String advancement = ResearchAdvancementCompat.advancementId(research).toString();
+        String category = ResearchAdvancements.category(research);
+        String advancement = ResearchAdvancements.advancementId(research).toString();
         JsonObject entry = new JsonObject();
         entry.addProperty("name", research.getName());
         entry.addProperty("category", "abyssalcraft:research/" + category);
@@ -480,7 +479,7 @@ public final class PatchouliBookData implements DataProvider {
     }
 
     private static JsonObject researchAdvancement(IResearchItem research, boolean modern) {
-        String category = ResearchAdvancementCompat.category(research);
+        String category = ResearchAdvancements.category(research);
         JsonObject json = advancement("abyssalcraft:research/category/" + category,
             categoryIcon(category), research.getName(), null, "goal", modern);
         json.getAsJsonObject("display").add("description", researchDescription(research));
@@ -512,10 +511,10 @@ public final class PatchouliBookData implements DataProvider {
 
     private static JsonObject researchDescription(IResearchItem research) {
         JsonObject description = new JsonObject();
-        description.addProperty("translate", ResearchAdvancementCompat.conditionTranslationKey(research));
+        description.addProperty("translate", ResearchAdvancements.conditionTranslationKey(research));
         JsonArray with = new JsonArray();
         JsonObject target = new JsonObject();
-        target.addProperty("text", ResearchAdvancementCompat.conditionTarget(research));
+        target.addProperty("text", ResearchAdvancements.conditionTarget(research));
         with.add(target);
         description.add("with", with);
         return description;

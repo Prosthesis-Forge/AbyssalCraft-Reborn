@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
@@ -124,14 +124,14 @@ public final class MaterializerMenu extends AbstractContainerMenu {
     private int machineFingerprint(MaterializerBlockEntity blockEntity) {
         ItemStack bag = blockEntity.getItem(MaterializerBlockEntity.SLOT_BAG);
         ItemStack book = blockEntity.getItem(MaterializerBlockEntity.SLOT_BOOK);
-        int hash = 31 * BuiltInRegistries.ITEM.getId(bag.getItem()) + ItemDataCompat.copyData(bag).hashCode();
+        int hash = 31 * BuiltInRegistries.ITEM.getId(bag.getItem()) + ItemDataCompat.hash(bag);
         return 31 * hash + BuiltInRegistries.ITEM.getId(book.getItem());
     }
 
     boolean canCraftVisible(int index, Player player) {
         ItemStack carried = getCarried();
         ItemStack result = displayedResult(index);
-        boolean cursorRoom = carried.isEmpty() || ContainerCompat.canStack(carried, result)
+        boolean cursorRoom = carried.isEmpty() || ItemDataCompat.isSame(carried, result)
             && carried.getCount() + result.getCount() <= carried.getMaxStackSize();
         return index >= 0 && index < RESULT_COUNT && !results.getItem(index).isEmpty()
             && cursorRoom && (!(machine instanceof MaterializerBlockEntity) || index < visible.size());
@@ -205,7 +205,7 @@ public final class MaterializerMenu extends AbstractContainerMenu {
         for (int index = PLAYER_START; index < PLAYER_START + 36; index++) {
             ItemStack target = slots.get(index).getItem();
             if (target.isEmpty()) remaining -= stack.getMaxStackSize();
-            else if (ContainerCompat.canStack(target, stack)) remaining -= target.getMaxStackSize() - target.getCount();
+            else if (ItemDataCompat.isSame(target, stack)) remaining -= target.getMaxStackSize() - target.getCount();
             if (remaining <= 0) return true;
         }
         return false;

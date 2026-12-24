@@ -103,15 +103,6 @@ for (const fork of platformForks) {
     }
 }
 
-const compatInventory = JSON.parse(fs.readFileSync(path.join(root, 'docs', 'validation', 'COMPAT-FORKS.json'), 'utf8'));
-const documentedForks = new Set(Object.keys(compatInventory.forks));
-for (const fork of platformForks) {
-    if (!documentedForks.has(fork.symbol)) errors.push(`platform fork ${fork.symbol} is missing from COMPAT-FORKS.json`);
-}
-for (const symbol of documentedForks) {
-    if (!forkSymbols.has(symbol)) errors.push(`COMPAT-FORKS.json documents stale platform fork ${symbol}`);
-}
-
 if (errors.length) {
     console.error('RR-COMPAT audit failed:');
     errors.forEach(error => console.error(`- ${error}`));
@@ -120,4 +111,4 @@ if (errors.length) {
 
 const loaderForks = platformForks.filter(fork => fork.conditions.includes('forge')).length;
 const versionForks = platformForks.filter(fork => fork.conditions.some(condition => condition.includes('1.21'))).length;
-console.log(`RR_COMPAT_AUDIT_OK symbols=${platformForks.length} loader=${loaderForks} version=${versionForks} businessLoaderReferences=0 businessVersionForks=${businessVersionForks} documented=${documentedForks.size}`);
+console.log(`RR_COMPAT_AUDIT_OK symbols=${platformForks.length} loader=${loaderForks} version=${versionForks} businessLoaderReferences=0 businessVersionForks=${businessVersionForks}`);

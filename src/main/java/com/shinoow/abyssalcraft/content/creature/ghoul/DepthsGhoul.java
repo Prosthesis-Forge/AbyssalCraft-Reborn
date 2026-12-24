@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
@@ -8,7 +11,6 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
 import java.util.UUID;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -18,8 +20,6 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -55,21 +55,12 @@ public class DepthsGhoul extends AbstractGhoul {
         super(type, level);
     }
 
-    //? if <1.21 {
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(TYPE, 0);
-        entityData.define(BABY, false);
+    protected void defineSyncedData(SyncedData data) {
+        super.defineSyncedData(data);
+        data.define(TYPE, 0);
+        data.define(BABY, false);
     }
-    //?} else {
-    /*@Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(TYPE, 0);
-        builder.define(BABY, false);
-    }
-    *///?}
 
     public int getGhoulType() {
         return entityData.get(TYPE);
@@ -126,34 +117,24 @@ public class DepthsGhoul extends AbstractGhoul {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-                                        MobSpawnType spawnType, SpawnGroupData spawnData
-                                        //? if <1.21 {
-                                        , CompoundTag tag
-                                        //?}
-    ) {
-        SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, spawnData
-            //? if <1.21 {
-            , tag
-            //?}
-        );
+    protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {
+        super.onSpawn(level, difficulty);
         if (getRandom().nextFloat() < 0.2F) setGhoulType(getRandom().nextInt(4));
         setBaby(getRandom().nextFloat() < 0.05F);
-        return result;
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("GhoulType", getGhoulType());
-        tag.putBoolean("IsBaby", isBaby());
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("GhoulType", getGhoulType());
+        out.putBoolean("IsBaby", isBaby());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        if (tag.contains("GhoulType")) setGhoulType(tag.getInt("GhoulType"));
-        setBaby(tag.getBoolean("IsBaby"));
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        if (in.has("GhoulType")) setGhoulType(in.getInt("GhoulType"));
+        setBaby(in.getBoolean("IsBaby"));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -163,7 +144,7 @@ public class DepthsGhoul extends AbstractGhoul {
     }
 
     @Override
-    protected String legacyLootTable() {
+    protected String lootTable() {
         return switch (getGhoulType()) {
             case 1 -> "depths_ghoul_pete";
             case 2 -> "depths_ghoul_wilson";

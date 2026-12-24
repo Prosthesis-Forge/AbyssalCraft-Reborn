@@ -73,10 +73,6 @@ public final class StructureFixtureValidator {
 
     private StructureFixtureValidator() {}
 
-    public static int legacyTemplateCount() {
-        return LEGACY_TEMPLATES.size();
-    }
-
     public static int totalStructureCoverage() {
         return LEGACY_TEMPLATES.size() + PROCEDURAL_STRUCTURES.length;
     }
@@ -86,7 +82,7 @@ public final class StructureFixtureValidator {
      * <p>
      * <strong>VALIDATION SCOPE:</strong>
      * <ul>
-     * <li>Template count matches expected 37</li>
+     * <li>Template count matches expected 48</li>
      * <li>Palette blocks reference registered entries</li>
     * <li>Dynamic marker metadata is readable by {@code LegacyTemplatePiece}</li>
     * <li>Embedded loot table references are well-formed</li>
@@ -96,7 +92,7 @@ public final class StructureFixtureValidator {
      * <strong>NOT VALIDATED (manual U-WORLD):</strong> Rotation correctness, seam quality,
      * visual structure integrity.
      * </p>
-    * @return "RR_WORLD_FIXTURE_OK templates=37 ... paletteEntries=X blocks=Y markers=Z lootRefs=N"
+    * @return "RR_WORLD_FIXTURE_OK templates=48 ... paletteEntries=X blocks=Y markers=Z lootRefs=N"
      */
     public static String validateFixtures() {
         // Template count audit
@@ -105,10 +101,6 @@ public final class StructureFixtureValidator {
 
         if (legacyCount != 48) {
             return String.format("RR_WORLD_FIXTURE_FAIL expectedLegacy=48 actual=%d", legacyCount);
-        }
-        if (totalStructureCoverage() < 37) {
-            return String.format("RR_WORLD_FIXTURE_FAIL expectedTotalAtLeast=37 actual=%d",
-                totalStructureCoverage());
         }
         String hostFailure = auditMarkerHosts();
         if (hostFailure != null) {

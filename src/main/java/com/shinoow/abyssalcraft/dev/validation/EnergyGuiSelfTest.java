@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.dev.validation;
 
 import java.util.Arrays;
 
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.energy.DeityStatueBlockEntity;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyContainerBlockEntity;
@@ -80,9 +82,9 @@ public final class EnergyGuiSelfTest {
         for (int tick = 0; tick < 73; tick++) depositioner.processTabletTick();
         require(depositioner.processingTime() == 73 && depositioner.getContainedEnergy() == 365.0F,
             "Depositioner tick 73 PE/progress changed");
-        CompoundTag saved = depositioner.write(registries);
+        DataReader saved = depositioner.write(registries);
         TestDepositioner restored = new TestDepositioner();
-        restored.read(saved, registries);
+        restored.read(saved);
         require(restored.processingTime() == 73 && !restored.processingStack().isEmpty(),
             "Depositioner restart lost its in-flight Stone Tablet");
         for (int tick = 73; tick < EnergyDepositionerBlockEntity.PROCESS_DURATION; tick++) {
@@ -164,14 +166,12 @@ public final class EnergyGuiSelfTest {
             super(BlockPos.ZERO, EnergyBlocks.ENERGY_DEPOSITIONER.get().defaultBlockState());
         }
 
-        private CompoundTag write(HolderLookup.Provider registries) {
-            CompoundTag tag = new CompoundTag();
-            saveData(tag, registries);
-            return tag;
+        private DataReader write(HolderLookup.Provider registries) {
+            return DataCompat.written(registries, this::saveData);
         }
 
-        private void read(CompoundTag tag, HolderLookup.Provider registries) {
-            loadData(tag, registries);
+        private void read(DataReader saved) {
+            loadData(saved);
         }
     }
 }

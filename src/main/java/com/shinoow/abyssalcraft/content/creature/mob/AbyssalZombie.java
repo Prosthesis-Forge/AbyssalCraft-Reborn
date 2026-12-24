@@ -1,13 +1,13 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
 import net.minecraft.server.level.ServerLevel;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -18,6 +18,7 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.platform.entity.ZombieCompat;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
@@ -28,7 +29,7 @@ import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-public final class AbyssalZombie extends Zombie {
+public final class AbyssalZombie extends ZombieCompat {
 
     public AbyssalZombie(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
@@ -64,20 +65,9 @@ public final class AbyssalZombie extends Zombie {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-                                        MobSpawnType spawnType, SpawnGroupData spawnData
-                                        //? if <1.21 {
-                                        , net.minecraft.nbt.CompoundTag tag
-                                        //?}
-    ) {
-        SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, spawnData
-            //? if <1.21 {
-            , tag
-            //?}
-        );
+    protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {
         setCanPickUpLoot(ACConfig.hardcoreMode.get()
             || getRandom().nextFloat() < 0.55F * difficulty.getSpecialMultiplier());
-        return result;
     }
 
     @Override
@@ -96,13 +86,7 @@ public final class AbyssalZombie extends Zombie {
         AbyssalZombie converted = LegacyEntities.ABYSSAL_ZOMBIE.get().create(level);
         if (converted == null) return true;
         converted.moveTo(victim.getX(), victim.getY(), victim.getZ(), victim.getYRot(), victim.getXRot());
-        //? if <1.21 {
-        converted.finalizeSpawn(level, level.getCurrentDifficultyAt(converted.blockPosition()),
-            MobSpawnType.CONVERSION, null, null);
-        //?} else {
-        /*converted.finalizeSpawn(level, level.getCurrentDifficultyAt(converted.blockPosition()),
-            MobSpawnType.CONVERSION, null);
-        *///?}
+        MobSpawnCompat.finalizeSpawn(level, converted, MobSpawnType.CONVERSION);
         if (victim.isBaby()) converted.setBaby(true);
         if (victim.hasCustomName()) converted.setCustomName(victim.getCustomName());
         if (!(victim instanceof Player)) victim.discard();

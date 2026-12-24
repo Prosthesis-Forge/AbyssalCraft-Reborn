@@ -2,16 +2,15 @@ package com.shinoow.abyssalcraft.content.ritual;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -22,53 +21,39 @@ public final class NecromancyData extends SavedDataCompat {
     private static final String DATA_NAME = "abyssalcraft_necromancy";
     private static final int MAX_ENTRIES = 20;
 
-    /** One captured dead-entity snapshot. */
-    public record Entry(String name, CompoundTag tag) {}
+    /** A dead creature: its name, the size of the crystals its ritual needs and all its data. */
+    public record Entry(String name, int crystalSize, CompoundTag creature) {}
 
     private final List<Entry> entries = new ArrayList<>();
 
-    public NecromancyData() {}
-
-    /** The necromancy data for {@code level} (created if absent). */
     public static NecromancyData get(ServerLevel level) {
-        return SavedDataCompat.getOrCreate(level, DATA_NAME, NecromancyData::new, NecromancyData::load);
+        return SavedDataCompat.getOrCreate(level, DATA_NAME, NecromancyData::new);
     }
 
     /** Remembers {@code victim}, who has just died, if it had a name and was not a boss. */
     public static void remember(ServerLevel level, LivingEntity victim) {
         if (!(victim instanceof Mob) || !victim.hasCustomName() || CreatureKinds.isBoss(victim)) return;
-        CompoundTag tag = victim.saveWithoutId(new CompoundTag());
-        tag.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString());
-        get(level).storeData(victim.getName().getString(), tag, crystalSize(victim.getBbHeight()));
+        get(level).storeData(victim.getName().getString(), EntityDataCompat.save(victim), crystalSize(victim.getBbHeight()));
     }
 
-    /** Capture a dead entity's NBT (with the resurrection crystal size), capped at 20 (oldest dropped). */
-    public void storeData(String name, CompoundTag data, int crystalSize) {
-        data.putInt("ResurrectionRitualCrystalSize", crystalSize);
-        if (entries.size() >= MAX_ENTRIES) {
-            entries.remove(0);
-        }
-        entries.add(new Entry(name, data));
+    /** Remembers a creature, and forgets the oldest one when there are too many. */
+    public void storeData(String name, CompoundTag creature, int crystalSize) {
+        if (entries.size() >= MAX_ENTRIES) entries.remove(0);
+        entries.add(new Entry(name, crystalSize, creature));
         setDirty();
     }
 
-    public CompoundTag getDataForName(String name) {
+    /** The oldest creature of that name, or {@code null}. */
+    public Entry find(String name) {
         for (Entry entry : entries) {
-            if (entry.name().equals(name)) {
-                return entry.tag();
-            }
+            if (entry.name().equals(name)) return entry;
         }
         return null;
     }
 
     public void clearEntry(String name) {
-        for (Iterator<Entry> it = entries.iterator(); it.hasNext();) {
-            if (it.next().name().equals(name)) {
-                it.remove();
-                setDirty();
-                return;
-            }
-        }
+        Entry entry = find(name);
+        if (entry != null && entries.remove(entry)) setDirty();
     }
 
     public List<Entry> getData() {
@@ -81,37 +66,22 @@ public final class NecromancyData extends SavedDataCompat {
         return 0;
     }
 
-    /** Serialize through the version-neutral payload used by SavedDataCompat. */
-    public CompoundTag serialize() {
-        return saveData(new CompoundTag());
+    @Override
+    public void saveData(DataWriter out) {
+        DataWriter.ListWriter list = out.list("Entries");
+        for (Entry entry : entries) {
+            DataWriter saved = list.add();
+            saved.putString("Name", entry.name());
+            saved.putInt("CrystalSize", entry.crystalSize());
+            saved.put("Creature", CompoundTag.CODEC, entry.creature());
+        }
     }
 
     @Override
-    protected CompoundTag saveData(CompoundTag tag) {
-        tag.putInt("Version", 1);
-        CompoundTag data = new CompoundTag();
-        for (Entry entry : entries) {
-            ListTag list = data.getList(entry.name(), Tag.TAG_COMPOUND);
-            list.add(entry.tag());
-            data.put(entry.name(), list);
+    public void loadData(DataReader in) {
+        for (DataReader saved : in.list("Entries")) {
+            saved.get("Creature", CompoundTag.CODEC).ifPresent(creature ->
+                entries.add(new Entry(saved.getString("Name"), saved.getInt("CrystalSize"), creature)));
         }
-        tag.put("Data", data);
-        return tag;
-    }
-
-    /** Rebuild from saved NBT (referenced by {@code platform/SavedDataCompat.getOrCreate}). */
-    public static NecromancyData load(CompoundTag tag) {
-        NecromancyData necromancy = new NecromancyData();
-        CompoundTag data = tag.getCompound("Data");
-        for (String name : data.getAllKeys()) {
-            ListTag list = data.getList(name, Tag.TAG_COMPOUND);
-            for (int i = 0; i < list.size(); i++) {
-                if (necromancy.entries.size() >= MAX_ENTRIES) {
-                    necromancy.entries.remove(0);
-                }
-                necromancy.entries.add(new Entry(name, list.getCompound(i)));
-            }
-        }
-        return necromancy;
     }
 }

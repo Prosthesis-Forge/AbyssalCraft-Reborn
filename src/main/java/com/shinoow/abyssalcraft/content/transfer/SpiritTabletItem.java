@@ -5,9 +5,7 @@ import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.LongTag;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -28,7 +26,7 @@ import com.shinoow.abyssalcraft.platform.transfer.ItemTransferAttachmentCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.content.transfer.network.DisplayRoutesMessage;
+import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 
@@ -67,17 +65,7 @@ public final class SpiritTabletItem extends TooltipCompat implements PortableCon
             Component.translatable("container.abyssalcraft.spirit_tablet"));
         MenuCompat.open(player, provider, buffer -> buffer.writeBoolean(hand == InteractionHand.MAIN_HAND));
         List<BlockPos> route = SpiritTabletStorage.route(tablet);
-        if (!route.isEmpty()) {
-            CompoundTag root = new CompoundTag();
-            ListTag routes = new ListTag();
-            ListTag points = new ListTag();
-            for (int index = 0; index < Math.min(route.size(), 64); index++) {
-                points.add(LongTag.valueOf(route.get(index).asLong()));
-            }
-            routes.add(points);
-            root.put("Routes", routes);
-            ACNetwork.sendToPlayer(player, new DisplayRoutesMessage(root));
-        }
+        if (!route.isEmpty()) ACNetwork.sendToPlayer(player, new DisplayRouteMessage(route));
     }
 
     @Override
@@ -145,7 +133,8 @@ public final class SpiritTabletItem extends TooltipCompat implements PortableCon
             .entrySide(SpiritTabletStorage.entrySide(tablet))
             .ignoreSubtypes(SpiritTabletStorage.ignoreSubtypes(tablet))
             .matchComponents(SpiritTabletStorage.matchComponents(tablet));
-        NonNullListCopy.copyFilter(tablet, player, configuration);
+        NonNullList<ItemStack> filter = SpiritTabletStorage.loadFilter(tablet, level.registryAccess());
+        for (int slot = 0; slot < filter.size(); slot++) configuration.filterSlot(slot, filter.get(slot));
         host.addTransferConfiguration(configuration);
         SpiritTabletStorage.clearRoute(tablet);
         feedback(player, "message.abyssalcraft.spirit_tablet.applied");
@@ -162,15 +151,5 @@ public final class SpiritTabletItem extends TooltipCompat implements PortableCon
 
     private static void feedback(Player player, String key) {
         player.displayClientMessage(Component.translatable(key), true);
-    }
-
-    private static final class NonNullListCopy {
-        private static void copyFilter(ItemStack tablet, Player player, ItemTransferConfiguration configuration) {
-            net.minecraft.core.NonNullList<ItemStack> filter = SpiritTabletStorage.loadFilter(tablet,
-                player.level().registryAccess());
-            for (int slot = 0; slot < filter.size(); slot++) {
-                configuration.filterSlot(slot, filter.get(slot));
-            }
-        }
     }
 }

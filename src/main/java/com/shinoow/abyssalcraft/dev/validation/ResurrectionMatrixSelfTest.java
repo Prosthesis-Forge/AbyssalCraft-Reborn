@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 
 import com.shinoow.abyssalcraft.content.ritual.behavior.ResurrectionBehavior;
@@ -16,14 +17,11 @@ public final class ResurrectionMatrixSelfTest {
         entity.putString("id", "minecraft:zombie");
         entity.putInt("HealthFixture", 17);
         snapshots.storeData("Fixture", entity, 2);
-        CompoundTag read = snapshots.getDataForName("Fixture");
-        require(read != null && read.getInt("HealthFixture") == 17
-            && read.getInt("ResurrectionRitualCrystalSize") == 2, "snapshot read or crystal size changed");
+        NecromancyData.Entry read = snapshots.find("Fixture");
+        require(read != null && read.creature() == entity && read.crystalSize() == 2, "snapshot read or crystal size changed");
 
-        NecromancyData reloaded = NecromancyData.load(snapshots.serialize());
-        require(reloaded.getDataForName("Fixture") != null
-            && reloaded.getDataForName("Fixture").getInt("HealthFixture") == 17,
-            "snapshot NBT reload changed");
+        NecromancyData reloaded = reload(snapshots);
+        require(read.equals(reloaded.find("Fixture")), "snapshot NBT reload changed");
 
         require(ResurrectionBehavior.crystalOfferingSize("crystal_shard_carbon") == 0
             && ResurrectionBehavior.crystalOfferingSize("crystal_carbon") == 1
@@ -41,13 +39,19 @@ public final class ResurrectionMatrixSelfTest {
             "degradation must only apply to legacy reanimations 4-10");
 
         ResurrectionBehavior.clearSnapshotAfterSpawn(reloaded, "Fixture", false);
-        require(reloaded.getDataForName("Fixture") != null, "failed completion must retain the snapshot");
+        require(reloaded.find("Fixture") != null, "failed completion must retain the snapshot");
         ResurrectionBehavior.clearSnapshotAfterSpawn(reloaded, "Fixture", true);
-        require(reloaded.getDataForName("Fixture") == null, "successful completion must clear the snapshot");
-        require(NecromancyData.load(reloaded.serialize()).getDataForName("Fixture") == null,
+        require(reloaded.find("Fixture") == null, "successful completion must clear the snapshot");
+        require(reload(reloaded).find("Fixture") == null,
             "cleared snapshot must stay cleared after NBT reload");
 
         System.out.println("RR_RESURRECTION_MATRIX_OK snapshots=1 crystalSizes=3 degradation=4-10 failure=retain success=clear reload=ok");
+    }
+
+    private static NecromancyData reload(NecromancyData data) {
+        NecromancyData result = new NecromancyData();
+        result.loadData(DataCompat.written(null, data::saveData));
+        return result;
     }
 
     private static void require(boolean condition, String message) {

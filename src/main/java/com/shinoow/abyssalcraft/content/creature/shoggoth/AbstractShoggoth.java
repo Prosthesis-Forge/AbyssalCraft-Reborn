@@ -5,7 +5,6 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -22,7 +21,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnGroupData;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -46,6 +45,9 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.api.ACPluginRegistry;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
@@ -132,25 +134,14 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
         return geoCache;
     }
 
-    //? if <1.21 {
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(TYPE, 0);
-        entityData.define(FOOD, 0);
-        entityData.define(BUILDING, false);
-        entityData.define(ASSISTING, false);
+    protected void defineSyncedData(SyncedData data) {
+        super.defineSyncedData(data);
+        data.define(TYPE, 0);
+        data.define(FOOD, 0);
+        data.define(BUILDING, false);
+        data.define(ASSISTING, false);
     }
-    //?} else {
-    /*@Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(TYPE, 0);
-        builder.define(FOOD, 0);
-        builder.define(BUILDING, false);
-        builder.define(ASSISTING, false);
-    }
-    *///?}
 
     @Override
     protected void registerGoals() {
@@ -243,45 +234,35 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-                                        MobSpawnType spawnType, SpawnGroupData spawnData
-                                        //? if <1.21 {
-                                        , CompoundTag tag
-                                        //?}
-    ) {
-        SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, spawnData
-            //? if <1.21 {
-            , tag
-            //?}
-        );
+    protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {
+        super.onSpawn(level, difficulty);
         setShoggothType(typeForDimension(level.getLevel().dimension()));
-        return result;
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("ShoggothType", getShoggothType());
-        tag.putInt("FoodLevel", getFoodLevel());
-        tag.putInt("MonolithTimer", monolithTimer);
-        tag.putBoolean("BuildingMonolith", isBuildingMonolith());
-        tag.putBoolean("AssistingMonolith", isAssistingMonolith());
-        tag.putInt("BuildAttemptTicks", buildAttemptTicks);
-        if (monolithTarget != null) tag.putLong("MonolithTarget", monolithTarget.asLong());
-        if (monolithLeader != null) tag.putUUID("MonolithLeader", monolithLeader);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("ShoggothType", getShoggothType());
+        out.putInt("FoodLevel", getFoodLevel());
+        out.putInt("MonolithTimer", monolithTimer);
+        out.putBoolean("BuildingMonolith", isBuildingMonolith());
+        out.putBoolean("AssistingMonolith", isAssistingMonolith());
+        out.putInt("BuildAttemptTicks", buildAttemptTicks);
+        out.putPos("MonolithTarget", monolithTarget);
+        out.putUuid("MonolithLeader", monolithLeader);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        if (tag.contains("ShoggothType")) setShoggothType(tag.getInt("ShoggothType"));
-        if (tag.contains("FoodLevel")) setFoodLevel(tag.getInt("FoodLevel"));
-        monolithTimer = Math.max(0, tag.getInt("MonolithTimer"));
-        entityData.set(BUILDING, tag.getBoolean("BuildingMonolith"));
-        entityData.set(ASSISTING, tag.getBoolean("AssistingMonolith"));
-        buildAttemptTicks = Math.max(0, tag.getInt("BuildAttemptTicks"));
-        monolithTarget = tag.contains("MonolithTarget") ? BlockPos.of(tag.getLong("MonolithTarget")) : null;
-        monolithLeader = tag.hasUUID("MonolithLeader") ? tag.getUUID("MonolithLeader") : null;
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        if (in.has("ShoggothType")) setShoggothType(in.getInt("ShoggothType"));
+        if (in.has("FoodLevel")) setFoodLevel(in.getInt("FoodLevel"));
+        monolithTimer = Math.max(0, in.getInt("MonolithTimer"));
+        entityData.set(BUILDING, in.getBoolean("BuildingMonolith"));
+        entityData.set(ASSISTING, in.getBoolean("AssistingMonolith"));
+        buildAttemptTicks = Math.max(0, in.getInt("BuildAttemptTicks"));
+        monolithTarget = in.getPos("MonolithTarget");
+        monolithLeader = in.getUuid("MonolithLeader");
         if ((isBuildingMonolith() && monolithTarget == null)
             || (isAssistingMonolith() && monolithLeader == null)) clearMonolithBuildState();
     }
@@ -394,7 +375,7 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
     protected abstract PartProfile partProfile();
 
     @Override
-    protected String legacyLootTable() {
+    protected String lootTable() {
         String size = this instanceof LesserShoggoth ? "lesser_"
             : this instanceof GreaterShoggoth ? "greater_" : "";
         String variant = switch (getShoggothType()) {
@@ -425,11 +406,7 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
         T spawned = type.create(server);
         if (spawned == null) return null;
         spawned.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
-        spawned.finalizeSpawn(server, server.getCurrentDifficultyAt(blockPosition()), reason, null
-            //? if <1.21 {
-            , null
-            //?}
-        );
+        MobSpawnCompat.finalizeSpawn(server, spawned, reason);
         spawned.setShoggothType(getShoggothType());
         if (hasCustomName()) spawned.setCustomName(getCustomName());
         server.addFreshEntity(spawned);

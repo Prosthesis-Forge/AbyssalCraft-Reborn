@@ -2,10 +2,7 @@ package com.shinoow.abyssalcraft.content.machine.brewing;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -20,6 +17,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -236,21 +235,21 @@ public class BrewingStandBlockEntity extends InventoryBlockEntity
     // --- persistence (super handles the 8 item stacks) ---
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveData(tag, registries);
-        tag.putShort("BrewTime", (short) brewTime);
-        tag.putByte("Fuel", (byte) fuel);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putShort("BrewTime", (short) brewTime);
+        out.putByte("Fuel", (byte) fuel);
         if (ingredient != null) {
-            tag.putString("Ingredient", BuiltInRegistries.ITEM.getKey(ingredient).toString());
+            out.putString("Ingredient", BuiltInRegistries.ITEM.getKey(ingredient).toString());
         }
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadData(tag, registries);
-        brewTime = tag.getShort("BrewTime");
-        fuel = tag.getByte("Fuel");
-        ingredient = tag.contains("Ingredient", Tag.TAG_STRING)
-            ? BuiltInRegistries.ITEM.get(ACRef.parse(tag.getString("Ingredient"))) : null;
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        brewTime = in.getShort("BrewTime", (short) 0);
+        fuel = in.getByte("Fuel", (byte) 0);
+        ingredient = in.has("Ingredient")
+            ? BuiltInRegistries.ITEM.getOptional(ACRef.parse(in.getString("Ingredient"))).orElse(null) : null;
     }
 }

@@ -15,7 +15,7 @@ import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.core.recipe.TransmutationRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 
@@ -113,7 +113,7 @@ public class TransmutatorBlockEntity extends MachineBlockEntity implements World
         if (out.isEmpty()) {
             return true;
         }
-        if (!ContainerCompat.canStack(out, result)) {
+        if (!ItemDataCompat.isSame(out, result)) {
             return false;
         }
         return out.getCount() + result.getCount() <= out.getMaxStackSize();

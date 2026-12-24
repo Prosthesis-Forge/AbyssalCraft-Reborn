@@ -4,7 +4,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 /**
  * Adapts a vanilla {@link Container} (a block-entity inventory, a menu backing store, or a plain
@@ -40,7 +40,7 @@ public final class ContainerItemView implements CapabilityAccess.ItemView {
         ItemStack existing = container.getItem(slot);
         int limit = Math.min(container.getMaxStackSize(), stack.getMaxStackSize());
         if (!existing.isEmpty()) {
-            if (!ContainerCompat.canStack(existing, stack)) {
+            if (!ItemDataCompat.isSame(existing, stack)) {
                 return stack;
             }
             limit -= existing.getCount();

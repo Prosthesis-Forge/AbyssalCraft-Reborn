@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.dev.command;
 
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 
-import net.minecraft.nbt.CompoundTag;
 
 /** Permanent pure-state invariant for {@code /acunlockallknowledge}. */
 public final class CommandSelfTest {
@@ -10,10 +9,10 @@ public final class CommandSelfTest {
     private CommandSelfTest() {}
 
     public static void run() {
-        NecroData data = new NecroData(new CompoundTag());
-        require(ACCommands.toggleAllKnowledge(data) && data.hasUnlockedAllKnowledge(),
+        NecroData data = new NecroData();
+        require(ACCommands.toggleAllKnowledge(data) && data.hasAllKnowledge(),
             "first command toggle did not unlock knowledge");
-        require(!ACCommands.toggleAllKnowledge(data) && !data.hasUnlockedAllKnowledge(),
+        require(!ACCommands.toggleAllKnowledge(data) && !data.hasAllKnowledge(),
             "second command toggle did not re-lock knowledge");
     }
 

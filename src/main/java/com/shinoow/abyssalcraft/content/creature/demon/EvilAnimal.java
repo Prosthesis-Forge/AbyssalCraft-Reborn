@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.demon;
 
 import net.minecraft.server.level.ServerLevel;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -23,6 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
@@ -88,17 +91,17 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     }
 
     @Override
-    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        if (killedPlayerId != null) tag.putUUID("PlayerUUID", killedPlayerId);
-        if (!killedPlayerName.isEmpty()) tag.putString("PlayerName", killedPlayerName);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putUuid("PlayerUUID", killedPlayerId);
+        if (!killedPlayerName.isEmpty()) out.putString("PlayerName", killedPlayerName);
     }
 
     @Override
-    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        killedPlayerId = tag.hasUUID("PlayerUUID") ? tag.getUUID("PlayerUUID") : null;
-        killedPlayerName = tag.getString("PlayerName");
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        killedPlayerId = in.getUuid("PlayerUUID");
+        killedPlayerName = in.getString("PlayerName");
     }
 
     @Override
@@ -183,13 +186,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
         DemonAnimal demon = DemonEntities.demonType(kind).get().create(server);
         if (demon != null) {
             demon.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
-            //? if <1.21 {
-            demon.finalizeSpawn(server, server.getCurrentDifficultyAt(blockPosition()),
-                MobSpawnType.CONVERSION, null, null);
-            //?} else {
-            /*demon.finalizeSpawn(server, server.getCurrentDifficultyAt(blockPosition()),
-                MobSpawnType.CONVERSION, null);
-            *///?}
+            MobSpawnCompat.finalizeSpawn(server, demon, MobSpawnType.CONVERSION);
             server.addFreshEntity(demon);
         }
     }

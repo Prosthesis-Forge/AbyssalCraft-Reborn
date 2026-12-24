@@ -79,9 +79,6 @@ public final class ServerMatrixOrchestrator {
         ShoggothLairLocateFixture.run(server.overworld());
         DeityStatuePEFixture.run(server.overworld());
         runRitualAltarFixtures(server);
-        require(StructureFixtureValidator.legacyTemplateCount() == 37
-            && StructureFixtureValidator.totalStructureCoverage() >= 37,
-            "structure coverage is below the 37-structure contract");
         EntityBehaviorSelfTest.run();
         NaturalSpawnServerFixture.run(server);
         ServerRuntimeDataFixture.run(server);

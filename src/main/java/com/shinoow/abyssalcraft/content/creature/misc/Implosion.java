@@ -2,14 +2,14 @@ package com.shinoow.abyssalcraft.content.creature.misc;
 
 import java.util.UUID;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -75,13 +75,13 @@ public class Implosion extends ACSimpleEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
-        if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
+    protected void saveData(DataWriter out) {
+        out.putUuid("Owner", ownerUuid);
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        ownerUuid = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
+    protected void loadData(DataReader in) {
+        ownerUuid = in.getUuid("Owner");
     }
 
     @Override

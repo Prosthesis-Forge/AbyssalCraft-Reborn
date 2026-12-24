@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.platform.transfer;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
-import net.minecraft.core.HolderLookup;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
@@ -21,6 +21,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 //?} else {
 /*import java.util.function.Supplier;
 
+import net.minecraft.core.HolderLookup;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
@@ -61,12 +62,12 @@ public final class ItemTransferAttachmentCompat {
 
         @Override
         public CompoundTag serializeNBT() {
-            return holder.save(null);
+            return DataCompat.write(null, holder::save);
         }
 
         @Override
         public void deserializeNBT(CompoundTag tag) {
-            holder.load(tag, null);
+            holder.load(DataCompat.reader(tag, null));
         }
     }
 
@@ -100,13 +101,13 @@ public final class ItemTransferAttachmentCompat {
                 public ItemTransferHost read(IAttachmentHolder holder, CompoundTag tag,
                                              HolderLookup.Provider registries) {
                     ItemTransferHost transfer = newHolder(holder);
-                    transfer.load(tag, registries);
+                    transfer.load(DataCompat.reader(tag, registries));
                     return transfer;
                 }
 
                 @Override
                 public CompoundTag write(ItemTransferHost transfer, HolderLookup.Provider registries) {
-                    return transfer.isEmpty() ? null : transfer.save(registries);
+                    return transfer.isEmpty() ? null : DataCompat.write(registries, transfer::save);
                 }
             }).build());
 

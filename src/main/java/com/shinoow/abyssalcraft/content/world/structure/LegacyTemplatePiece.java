@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.WorldGenLevel;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
@@ -35,6 +37,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
@@ -70,13 +73,16 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
     }
 
     public LegacyTemplatePiece(StructurePieceSerializationContext context, CompoundTag tag) {
+        this(context, tag, DataCompat.reader(tag, null));
+    }
+
+    private LegacyTemplatePiece(StructurePieceSerializationContext context, CompoundTag tag, DataReader in) {
         super(ModWorldgen.AC_PIECE.get(), tag, context.structureTemplateManager(),
-            ignored -> settings(Rotation.valueOf(tag.getString("Rotation"))));
-        this.kind = StructureKind.valueOf(tag.getString("Kind"));
-        this.template = tag.contains("LegacyTemplate")
-            ? ACRef.parse(tag.getString("LegacyTemplate")) : fallbackTemplate(kind);
-        this.rotation = Rotation.valueOf(tag.getString("Rotation"));
-        this.storageTreasurePlaced = tag.getBoolean("StorageTreasurePlaced");
+            ignored -> settings(in.getEnum("Rotation", Rotation.class, Rotation.NONE)));
+        this.kind = in.getEnum("Kind", StructureKind.class, StructureKind.DARK_SHRINE);
+        this.template = ACRef.parse(in.getString("LegacyTemplate"));
+        this.rotation = in.getEnum("Rotation", Rotation.class, Rotation.NONE);
+        this.storageTreasurePlaced = in.getBoolean("StorageTreasurePlaced");
     }
 
     public static LegacyTemplatePiece create(StructureKind kind, StructureTemplateManager manager,
@@ -142,7 +148,7 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
             }
             remnant.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
                 random.nextFloat() * 360.0F, 0.0F);
-            MobSpawnCompat.finalizeTriggeredSpawn(level.getLevel(), remnant);
+            MobSpawnCompat.finalizeSpawn(level, remnant, MobSpawnType.TRIGGERED);
             remnant.setProfession(remnantProfession(random));
             remnant.setPersistenceRequired();
             if (!level.addFreshEntity(remnant)) {
@@ -151,14 +157,14 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
         } else if (metadata.equals("treasure")) {
             if (random.nextBoolean()) {
                 level.setBlock(pos, Blocks.CHEST.defaultBlockState(), 2);
-                StructureCompat.setChestLoot(level.getLevel(), pos, kind.lootTable(), random.nextLong());
+                StructureCompat.setLoot(level, pos, kind.lootTable(), random.nextLong());
             }
         } else if (metadata.equals("chest")) {
             if (kind == StructureKind.OMOTHOL_CITY) {
                 placeCrate(level, pos, omotholCityLoot(), random);
             } else if (random.nextBoolean()) {
                 level.setBlock(pos, Blocks.CHEST.defaultBlockState(), 2);
-                StructureCompat.setChestLoot(level.getLevel(), pos, kind.lootTable(), random.nextLong());
+                StructureCompat.setLoot(level, pos, kind.lootTable(), random.nextLong());
             }
         } else if (metadata.startsWith("crate")) {
             if (kind == StructureKind.OMOTHOL_STORAGE) {
@@ -230,7 +236,7 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
             Direction direction = Direction.byName(payload.substring(facingSeparator + 1));
             level.setBlock(pos, facing(Blocks.CHEST.defaultBlockState(),
                 direction == null ? Direction.NORTH : direction), 2);
-            StructureCompat.setChestLoot(level.getLevel(), pos, loot, random.nextLong());
+            StructureCompat.setLoot(level, pos, loot, random.nextLong());
         } else if (metadata.startsWith("sealing_lock:") || metadata.startsWith("replacement:sealing_lock")) {
             level.setBlock(pos, StructureContent.SEALING_LOCK.get().defaultBlockState(), 2);
             if (level.getBlockEntity(pos) instanceof com.shinoow.abyssalcraft.content.world.structure.SealingLockBlockEntity lock) {
@@ -257,7 +263,7 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
         if (!(level.getBlockEntity(pos) instanceof com.shinoow.abyssalcraft.content.world.structure.CrateBlockEntity)) {
             throw new IllegalStateException("Crate marker did not create its loot host at " + pos);
         }
-        StructureCompat.setChestLoot(level.getLevel(), pos, loot, random.nextLong());
+        StructureCompat.setLoot(level, pos, loot, random.nextLong());
     }
 
     private int remnantProfession(RandomSource random) {
@@ -408,15 +414,6 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
     private static BlockState legacyLog(BlockState log, Direction.Axis axis, RandomSource random) {
         random.nextInt(10);
         return withAxis(log, axis);
-    }
-
-    private static ResourceLocation fallbackTemplate(StructureKind kind) {
-        return switch (kind) {
-            case ABYRUIN -> ACRef.id("legacy/abyss/abyruin");
-            case GRAVEYARD -> ACRef.id("legacy/graveyard/graveyard_small");
-            case SHOGGOTH_PIT, SHOGGOTH_PIT_RIVER -> ACRef.id("legacy/shoggothlair/shoggothlair_1");
-            default -> ACRef.id("legacy/shrine/dark_shrine");
-        };
     }
 
     private static BlockState facing(BlockState state, Direction direction) {

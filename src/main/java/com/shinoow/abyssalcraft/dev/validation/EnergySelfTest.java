@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.dev.validation;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.DeityStatueBlock;
 import com.shinoow.abyssalcraft.content.energy.IdolOfFadingBlockEntity;
@@ -30,7 +31,6 @@ import com.shinoow.abyssalcraft.content.energy.disruption.InvisibleSwarmDisrupti
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
@@ -187,10 +187,8 @@ public final class EnergySelfTest {
         state.setActiveDeity(DeityType.HASTUR);
         state.setActiveAmplifier(AmplifierType.RANGE);
         state.collectors().addAll(List.of(new BlockPos(1, 2, 3), new BlockPos(-4, 5, -6)));
-        CompoundTag saved = new CompoundTag();
-        state.save(saved);
         ManipulatorState restored = new ManipulatorState();
-        restored.load(saved);
+        restored.load(DataCompat.written(null, state::save));
         require(restored.tolerance() == 73 && restored.activeDeity() == DeityType.HASTUR
             && restored.activeAmplifier() == AmplifierType.RANGE
             && restored.collectors().equals(state.collectors()),

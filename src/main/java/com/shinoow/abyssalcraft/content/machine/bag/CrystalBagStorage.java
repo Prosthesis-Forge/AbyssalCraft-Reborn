@@ -1,22 +1,22 @@
 package com.shinoow.abyssalcraft.content.machine.bag;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import com.shinoow.abyssalcraft.content.material.MaterialItems;
 import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
+/** The crystals inside a Crystal Bag. */
 public final class CrystalBagStorage {
 
-    private static final String SIZE_KEY = "InvSize";
-    private static final String ITEMS_KEY = "ItemInventory";
+    private static final String INVENTORY = "ItemInventory";
 
     private CrystalBagStorage() {}
 
@@ -30,12 +30,9 @@ public final class CrystalBagStorage {
             || contains(MaterialItems.CRYSTAL_FRAGMENTS, stack);
     }
 
-    private static boolean contains(List<? extends java.util.function.Supplier<? extends net.minecraft.world.item.Item>> items,
-                                    ItemStack stack) {
-        for (java.util.function.Supplier<? extends net.minecraft.world.item.Item> item : items) {
-            if (stack.is(item.get())) {
-                return true;
-            }
+    private static boolean contains(List<? extends Supplier<? extends Item>> items, ItemStack stack) {
+        for (Supplier<? extends Item> item : items) {
+            if (stack.is(item.get())) return true;
         }
         return false;
     }
@@ -44,13 +41,8 @@ public final class CrystalBagStorage {
         if (!(bag.getItem() instanceof CrystalBagItem bagItem)) {
             return NonNullList.create();
         }
-        CompoundTag root = ItemDataCompat.copyData(bag);
         NonNullList<ItemStack> contents = NonNullList.withSize(bagItem.capacity(), ItemStack.EMPTY);
-        CompoundTag containerTag = new CompoundTag();
-        if (root.contains(ITEMS_KEY, Tag.TAG_LIST)) {
-            containerTag.put("Items", root.getList(ITEMS_KEY, Tag.TAG_COMPOUND).copy());
-        }
-        ContainerCompat.loadItems(containerTag, contents, registries);
+        ItemDataCompat.read(bag, registries).child(INVENTORY).getItems(contents);
         return contents;
     }
 
@@ -73,16 +65,7 @@ public final class CrystalBagStorage {
         if (requireOnlyCrystals && !hasOnlyCrystals(contents)) {
             throw new IllegalArgumentException("Crystal Bag inventory contains a non-crystal item");
         }
-        CompoundTag containerTag = new CompoundTag();
-        ContainerCompat.saveItems(containerTag, contents, registries);
-        CompoundTag root = ItemDataCompat.copyData(bag);
-        root.putInt(SIZE_KEY, bagItem.capacity());
-        if (containerTag.contains("Items", Tag.TAG_LIST)) {
-            root.put(ITEMS_KEY, containerTag.getList("Items", Tag.TAG_COMPOUND).copy());
-        } else {
-            root.remove(ITEMS_KEY);
-        }
-        ItemDataCompat.setData(bag, root);
+        ItemDataCompat.update(bag, registries, data -> data.child(INVENTORY).putItems(contents));
     }
 
     public static boolean canConsume(ItemStack bag, List<CountedIngredient> inputs,

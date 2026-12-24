@@ -3,9 +3,9 @@ package com.shinoow.abyssalcraft.content.creature.misc;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -19,6 +19,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
@@ -26,6 +28,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
@@ -125,9 +128,9 @@ public class DimensionPortal extends ACSimpleEntity {
     }
 
     @Override
-    protected void defineSimpleSyncedData(SyncedDataBuilder builder) {
-        builder.define(DESTINATION, "");
-        builder.define(UNCHAINED, false);
+    protected void defineSyncedData(SyncedData data) {
+        data.define(DESTINATION, "");
+        data.define(UNCHAINED, false);
     }
 
     @Override
@@ -179,29 +182,29 @@ public class DimensionPortal extends ACSimpleEntity {
         BlockPos spawn = blockPosition().above();
         entity.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D,
             random.nextFloat() * 360.0F, 0.0F);
-        if (entity instanceof Mob mob) MobSpawnCompat.finalizePortalSpawn(server, mob);
+        if (entity instanceof Mob mob) MobSpawnCompat.finalizeSpawn(server, mob, MobSpawnType.TRIGGERED);
         if (server.addFreshEntity(entity)) entity.setPortalCooldown();
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    protected void saveData(DataWriter out) {
         ResourceKey<Level> destination = getDestination();
         if (destination != null)
-            tag.putString("Destination", destination.location().toString());
-        tag.putBoolean("Unchained", isUnchained());
-        if (anchorPos != null) tag.putLong("AnchorPos", anchorPos.asLong());
-        else tag.putInt("RemainingLifetime", remainingLifetime);
+            out.putString("Destination", destination.location().toString());
+        out.putBoolean("Unchained", isUnchained());
+        out.putPos("AnchorPos", anchorPos);
+        if (anchorPos == null) out.putInt("RemainingLifetime", remainingLifetime);
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        if (tag.contains("Destination"))
-            setDestination(ResourceKey.create(Registries.DIMENSION, ACRef.parse(tag.getString("Destination"))));
-        setUnchained(tag.getBoolean("Unchained"));
-        anchorPos = tag.contains("AnchorPos") ? BlockPos.of(tag.getLong("AnchorPos")) : null;
+    protected void loadData(DataReader in) {
+        if (in.has("Destination"))
+            setDestination(ResourceKey.create(Registries.DIMENSION, ACRef.parse(in.getString("Destination"))));
+        setUnchained(in.getBoolean("Unchained"));
+        anchorPos = in.getPos("AnchorPos");
         remainingLifetime = anchorPos != null ? PERSISTENT_LIFETIME
-            : tag.contains("RemainingLifetime")
-                ? Math.max(1, tag.getInt("RemainingLifetime"))
+            : in.has("RemainingLifetime")
+                ? Math.max(1, in.getInt("RemainingLifetime"))
                 : TRANSIENT_LIFETIME_TICKS;
     }
 }

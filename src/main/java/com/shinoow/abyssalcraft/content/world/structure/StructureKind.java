@@ -9,29 +9,15 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/**
- * The AbyssalCraft programmatic-structure variants (owned by PG-5 / Stage G1).
- *
- * <p>Following the entity/dimension enum-collapse pattern (PD-4 {@code AnimalKind}), one
- * {@link ACStructure} class + one {@code StructureType} serves every code-built structure; the variant
- * is carried by this {@code kind} field (serialized into the structure JSON) and drives the block
- * palette + chest loot table in {@link ACStructurePiece}. These are the R2 "programmatic StructureType"
- * structures -- the 36 1.12.2 {@code .nbt} template structures (graveyard/chagaroth_lair/omothol city/
- * jzahar_temple/...) need binary format conversion + palette remap (in-game structure block) and are
- * deferred to a jigsaw pass.
- */
+/** The structures of the mod, with the block that fills unknown markers and the loot of their containers. */
 public enum StructureKind implements StringRepresentable {
-    /** Small graveyard of tombstone pillars + a loot chest (1.12.2 {@code StructureGraveyard}). */
     GRAVEYARD("graveyard", "abyssalcraft:darkstone_brick", "graveyard"),
-    /** Abyssal ruin of brick walls + a loot chest (1.12.2 {@code abyss/Abyruin}). */
     ABYRUIN("abyruin", "abyssalcraft:abyssal_stone_brick", "abyruin"),
-    /** Dark shrine platform + a loot chest (1.12.2 {@code overworld/StructureDarkShrine}). */
     DARK_SHRINE("dark_shrine", "abyssalcraft:darkstone_brick", "dark_shrine"),
-    /** Programmatic Darklands ritual grounds, independently rate-gated from shrines. */
+    /** The smaller Darklands structures, which have their own chance apart from the shrines. */
     DARK_RITUAL_GROUNDS("dark_ritual_grounds", "abyssalcraft:darkstone_brick", "dark_shrine"),
-    /** One of the three converted Shoggoth pit templates. */
     SHOGGOTH_PIT("shoggoth_pit", "abyssalcraft:monolith_stone", "graveyard"),
-    /** River-biome branch of the same three pit templates with its legacy independent rate. */
+    /** The same pits in rivers, with their own chance. */
     SHOGGOTH_PIT_RIVER("shoggoth_pit_river", "abyssalcraft:monolith_stone", "graveyard"),
     OMOTHOL_CITY("omothol_city", "abyssalcraft:omothol_stone", "omothol/house"),
     OMOTHOL_TEMPLE("omothol_temple", "abyssalcraft:omothol_stone", "omothol/house"),
@@ -61,10 +47,6 @@ public enum StructureKind implements StringRepresentable {
     /** The chest loot table id ({@code abyssalcraft:chests/<name>}). */
     public ResourceLocation lootTable() {
         return lootTable;
-    }
-
-    public boolean usesLegacyTemplate() {
-        return this != ABYRUIN && this != DARK_RITUAL_GROUNDS;
     }
 
     @Override

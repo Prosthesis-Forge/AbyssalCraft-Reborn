@@ -2,9 +2,9 @@ package com.shinoow.abyssalcraft.dev.validation.world;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.content.world.structure.CrateBlockEntity;
 import com.shinoow.abyssalcraft.content.world.structure.SealingLockBlockEntity;
 import com.shinoow.abyssalcraft.content.world.structure.StructureContent;
@@ -31,11 +31,9 @@ public final class StructureContentSelfTest {
         SealingLockBlockEntity lock = new SealingLockBlockEntity(BlockPos.ZERO,
             StructureContent.SEALING_LOCK.get().defaultBlockState());
         lock.configureMarker("sealing_lock:locked");
-        CompoundTag saved = new CompoundTag();
-        lock.saveMarkerData(saved);
         SealingLockBlockEntity restored = new SealingLockBlockEntity(BlockPos.ZERO,
             StructureContent.SEALING_LOCK.get().defaultBlockState());
-        restored.loadMarkerData(saved);
+        restored.loadMarkerData(DataCompat.written(null, lock::saveMarkerData));
         require("locked".equals(restored.markerTarget()), "sealing lock marker target did not persist");
         require(!restored.isUnlocked(), "fresh sealing lock restored unlocked");
         restored.configureMarker("sealing_lock:unlocked");

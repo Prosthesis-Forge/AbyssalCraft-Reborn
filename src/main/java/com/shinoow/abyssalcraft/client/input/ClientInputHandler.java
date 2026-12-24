@@ -13,7 +13,6 @@ import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessa
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.client.ClientInputContract;
 import com.shinoow.abyssalcraft.core.spell.SpellUtils;
 
@@ -84,7 +83,7 @@ public final class ClientInputHandler {
 
     private static boolean isEmptyCage(ItemStack stack) {
         return stack.getItem() instanceof InterdimensionalCageItem
-            && !ItemDataCompat.copyData(stack).contains(InterdimensionalCageItem.ENTITY_KEY);
+            && !InterdimensionalCageItem.hasCreature(stack);
     }
 
     private static void cycleTabletModes(Player player) {

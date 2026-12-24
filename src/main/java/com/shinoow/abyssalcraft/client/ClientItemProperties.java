@@ -40,7 +40,7 @@ public final class ClientItemProperties {
         ItemProperties.register(MiscItems.DREAD_ANTIDOTE.get(), content,
             (stack, level, entity, seed) -> AntidoteItem.visualContent(stack));
         ItemProperties.register(RitualItems.INTERDIMENSIONAL_CAGE.get(), ACRef.id("captured"),
-            (stack, level, entity, seed) -> InterdimensionalCageItem.hasCapturedEntity(stack) ? 1.0F : 0.0F);
+            (stack, level, entity, seed) -> InterdimensionalCageItem.hasCreature(stack) ? 1.0F : 0.0F);
         ItemProperties.register(SoulReaperItems.SOUL_REAPER_BLADE.get(), ACRef.id("level"),
             (stack, level, entity, seed) -> soulReaperLevel(SoulReaperItem.souls(stack)));
         ItemProperties.register(TransferContent.SPIRIT_TABLET.get(), ACRef.id("mode"),

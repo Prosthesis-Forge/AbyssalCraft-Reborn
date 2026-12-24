@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.energy.disruption;
 import java.util.List;
 
 import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
+import net.minecraft.world.entity.MobSpawnType;
 import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
@@ -39,7 +40,7 @@ public final class SacrificeCorruptionDisruption extends Disruption {
                 ghoul.setCustomName(target.getCustomName());
             }
             ghoul.setPersistenceRequired();
-            MobSpawnCompat.finalizeSpawnerSpawn(server, ghoul);
+            MobSpawnCompat.finalizeSpawn(server, ghoul, MobSpawnType.SPAWNER);
             if (server.addFreshEntity(ghoul)) {
                 target.discard();
             }

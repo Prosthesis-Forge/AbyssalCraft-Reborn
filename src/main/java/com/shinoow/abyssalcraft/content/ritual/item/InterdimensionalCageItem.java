@@ -5,6 +5,7 @@ import java.util.List;
 import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
+import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.spell.SpellUtils;
 
@@ -16,9 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -26,26 +25,34 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-/** PE-powered cage that stores one non-boss living entity as item custom data. */
+/** A cage that holds one living creature, except a boss, for energy that depends on its size. */
 public final class InterdimensionalCageItem extends PotentialEnergyItem {
 
-    public static final String ENTITY_KEY = "Entity";
-    public static final String ENTITY_NAME_KEY = "EntityName";
+    private static final String CREATURE = "Entity";
+    private static final String CREATURE_NAME = "EntityName";
 
     public InterdimensionalCageItem() {
         super(1000);
     }
 
-    public static boolean hasCapturedEntity(ItemStack stack) {
-        return ItemDataCompat.copyData(stack).contains(ENTITY_KEY, CompoundTag.TAG_COMPOUND);
+    public static boolean hasCreature(ItemStack stack) {
+        return ItemDataCompat.read(stack).has(CREATURE);
+    }
+
+    /** Puts the creature into the cage and out of the world. */
+    public static void capture(ItemStack stack, LivingEntity target) {
+        ItemDataCompat.update(stack, data -> {
+            data.put(CREATURE, CompoundTag.CODEC, EntityDataCompat.save(target));
+            data.putString(CREATURE_NAME, target.getName().getString());
+        });
+        target.discard();
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        CompoundTag root = ItemDataCompat.copyData(stack);
-        if (hasCapturedEntity(stack)) {
-            if (level instanceof ServerLevel server) release(server, player, stack, root);
+        if (hasCreature(stack)) {
+            if (level instanceof ServerLevel server) release(server, player, stack);
         } else if (level.isClientSide) {
             LivingEntity target = SpellUtils.rayTraceTarget(player, 3.0F);
             if (target != null) ACNetwork.sendToServer(new InterdimensionalCageMessage(target.getId(), hand));
@@ -53,26 +60,22 @@ public final class InterdimensionalCageItem extends PotentialEnergyItem {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
-    private static void release(ServerLevel level, Player player, ItemStack stack, CompoundTag root) {
+    private static void release(ServerLevel level, Player player, ItemStack stack) {
         HitResult hit = player.pick(5.0D, 0.0F, true);
         if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return;
         BlockPos pos = blockHit.getBlockPos().relative(blockHit.getDirection());
         if (!player.mayUseItemAt(pos, blockHit.getDirection(), stack)) return;
-        CompoundTag entityTag = root.getCompound(ENTITY_KEY).copy();
-        Entity entity = EntityType.create(entityTag, level).orElse(null);
+        Entity entity = ItemDataCompat.read(stack).get(CREATURE, CompoundTag.CODEC)
+            .map(creature -> EntityDataCompat.create(creature, level)).orElse(null);
         if (entity == null) return;
         entity.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
             level.random.nextFloat() * 360.0F, 0.0F);
-        if (level.addFreshEntity(entity)) {
-            root.remove(ENTITY_KEY);
-            root.remove(ENTITY_NAME_KEY);
-            ItemDataCompat.setData(stack, root);
-        }
+        if (level.addFreshEntity(entity)) ItemDataCompat.remove(stack, CREATURE, CREATURE_NAME);
     }
 
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        String name = ItemDataCompat.getString(stack, ENTITY_NAME_KEY);
+        String name = ItemDataCompat.getString(stack, CREATURE_NAME);
         if (!name.isEmpty()) tooltip.add(Component.literal(name).withStyle(ChatFormatting.GOLD));
         super.appendTooltip(stack, tooltip, flag);
     }

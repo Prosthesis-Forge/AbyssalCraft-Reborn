@@ -2,14 +2,15 @@ package com.shinoow.abyssalcraft.content.energy;
 
 import java.util.function.Supplier;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import net.minecraft.world.entity.MobSpawnType;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyHostileMob;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
@@ -65,7 +66,7 @@ public final class IdolOfFadingBlockEntity extends EnergyBlockEntity implements 
         }
         shadow.moveTo(worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(),
             level.random.nextFloat() * 360.0F, 0.0F);
-        MobSpawnCompat.finalizeSpawnerSpawn(level, shadow);
+        MobSpawnCompat.finalizeSpawn(level, shadow, MobSpawnType.SPAWNER);
         level.addFreshEntity(shadow);
         consumeEnergy(energyCost(variant));
     }
@@ -86,12 +87,12 @@ public final class IdolOfFadingBlockEntity extends EnergyBlockEntity implements 
     }
 
     @Override
-    protected void saveEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("Cooldown", cooldown);
+    protected void saveEnergyData(DataWriter out) {
+        out.putInt("Cooldown", cooldown);
     }
 
     @Override
-    protected void loadEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        cooldown = Math.max(0, tag.getInt("Cooldown"));
+    protected void loadEnergyData(DataReader in) {
+        cooldown = Math.max(0, in.getInt("Cooldown"));
     }
 }

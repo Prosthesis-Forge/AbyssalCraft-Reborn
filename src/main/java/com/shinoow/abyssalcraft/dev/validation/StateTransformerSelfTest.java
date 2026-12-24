@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.dev.validation;
 
 import java.util.Arrays;
 
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformerBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
@@ -11,7 +13,6 @@ import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -24,9 +25,9 @@ public final class StateTransformerSelfTest {
         for (int tick = 0; tick < 73; tick++) transformer.tick(registries);
         require(transformer.processingTime() == 73, "State Transformer did not advance to tick 73");
 
-        CompoundTag saved = transformer.write(registries);
+        DataReader saved = transformer.write(registries);
         TestTransformer restored = new TestTransformer();
-        restored.read(saved, registries);
+        restored.read(saved);
         require(restored.processingTime() == 73 && restored.getItem(1).getCount() == 4,
             "State Transformer restart lost progress or input");
         for (int tick = 73; tick < StateTransformerBlockEntity.PROCESS_DURATION; tick++) {
@@ -96,14 +97,12 @@ public final class StateTransformerSelfTest {
             super(BlockPos.ZERO, StateTransformers.STATE_TRANSFORMER.get().defaultBlockState());
         }
 
-        private CompoundTag write(HolderLookup.Provider registries) {
-            CompoundTag tag = new CompoundTag();
-            saveData(tag, registries);
-            return tag;
+        private DataReader write(HolderLookup.Provider registries) {
+            return DataCompat.written(registries, this::saveData);
         }
 
-        private void read(CompoundTag tag, HolderLookup.Provider registries) {
-            loadData(tag, registries);
+        private void read(DataReader saved) {
+            loadData(saved);
         }
     }
 }

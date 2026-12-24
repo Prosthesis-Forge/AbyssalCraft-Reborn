@@ -2,8 +2,8 @@ package com.shinoow.abyssalcraft.content.creature.boss;
 
 import java.util.List;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -26,6 +26,9 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
@@ -50,19 +53,11 @@ public final class ChagarothBoss extends BossMob {
         super(type, level, BossKind.CHAGAROTH);
     }
 
-    //? if <1.21 {
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(BARF_TIMER, 0);
+    protected void defineSyncedData(SyncedData data) {
+        super.defineSyncedData(data);
+        data.define(BARF_TIMER, 0);
     }
-    //?} else {
-    /*@Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(BARF_TIMER, 0);
-    }
-    *///?}
 
     @Override
     protected void customServerAiStep() {
@@ -101,15 +96,15 @@ public final class ChagarothBoss extends BossMob {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("BarfTimer", getBarfTimer());
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("BarfTimer", getBarfTimer());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        setBarfTimer(tag.getInt("BarfTimer"));
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        setBarfTimer(in.getInt("BarfTimer"));
     }
 
     @Override
@@ -268,7 +263,7 @@ public final class ChagarothBoss extends BossMob {
             Mob passenger = passengerType.create(server);
             if (passenger != null) {
                 passenger.moveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
-                MobSpawnCompat.finalizeSpawnerSpawn(server, passenger);
+                MobSpawnCompat.finalizeSpawn(server, passenger, MobSpawnType.SPAWNER);
                 server.addFreshEntity(passenger);
                 passenger.startRiding(slug, true);
             }
@@ -311,7 +306,7 @@ public final class ChagarothBoss extends BossMob {
         Mob mob = type.create(level);
         if (mob == null) return;
         mob.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
-        MobSpawnCompat.finalizeSpawnerSpawn(level, mob);
+        MobSpawnCompat.finalizeSpawn(level, mob, MobSpawnType.SPAWNER);
         level.addFreshEntity(mob);
     }
 }

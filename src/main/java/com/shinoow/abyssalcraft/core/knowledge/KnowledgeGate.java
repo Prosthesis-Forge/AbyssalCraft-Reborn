@@ -5,17 +5,12 @@ import com.shinoow.abyssalcraft.core.knowledge.condition.IUnlockCondition;
 import com.shinoow.abyssalcraft.core.knowledge.condition.NecronomiconCondition;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * The knowledge gate (owned by PS-8): decides whether an {@link IUnlockCondition} / {@link IResearchItem} is
- * unlocked for a player by reading their necrodata (PS-2's {@link NecroData}), faithful to the 1.12.2
- * {@code NecroDataCapability.isUnlocked(...)} logic. This is the consumption layer PS-2 deliberately left to
- * PS-8 (PS-2 only stores the triggers / completed researches / points).
- *
- * <p>Research that passes is recorded via {@link NecroData#completeResearch(String)} (auto-complete). The
- * {@code hasAllKnowledge} flag short-circuits every condition <b>except</b> the mandatory multi-entity type
- * (11), faithful to the original.
+ * Decides whether a player has unlocked something in the Necronomicon. Research that passes is recorded for good. With
+ * all knowledge unlocked every condition holds, except the one that asks for a whole group of creatures.
  */
 public final class KnowledgeGate {
 
@@ -37,7 +32,7 @@ public final class KnowledgeGate {
         if (cond instanceof NecronomiconCondition bookCondition) {
             return bookType >= bookCondition.requiredBookType();
         }
-        if (cond.getType() == -1 || data.hasUnlockedAllKnowledge() && cond.getType() != 11) {
+        if (cond.getType() == -1 || data.hasAllKnowledge() && cond.getType() != 11) {
             return true;
         }
         return ConditionProcessorRegistry.instance().getProcessor(cond.getType()).processUnlock(cond, data, player);
@@ -50,33 +45,17 @@ public final class KnowledgeGate {
 
     /** Evaluate and auto-complete research in the context of a specific book tier. */
     public static boolean isUnlocked(NecroData data, IResearchItem research, Player player, int bookType) {
-        if (research.getRequiredLevel() == -2) {
-            return false;
-        }
-        if (!isBookAllowedInDimension(player, bookType)) {
-            return false;
-        }
-        if (research.getRequiredLevel() == -1
-                || data.hasUnlockedAllKnowledge()
-                || data.getCompletedResearches().contains(research.getID().toString())) {
-            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-                com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat.award(serverPlayer, research);
-            }
-            return true;
-        }
-        boolean unlocked = true;
-        for (IUnlockCondition cond : research.getUnlockConditions()) {
-            if (!isUnlocked(data, cond, player, bookType)) {
-                unlocked = false;
+        if (research.getRequiredLevel() == -2 || !isBookAllowedInDimension(player, bookType)) return false;
+        String id = research.getID().toString();
+        if (data.hasAllKnowledge() || data.knows(KnowledgeTopic.RESEARCH, id)) return true;
+        if (research.getRequiredLevel() != -1) {
+            for (IUnlockCondition condition : research.getUnlockConditions()) {
+                if (!isUnlocked(data, condition, player, bookType)) return false;
             }
         }
-        if (unlocked) {
-            data.completeResearch(research.getID().toString());
-            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-                com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat.award(serverPlayer, research);
-            }
-        }
-        return unlocked;
+        data.learn(KnowledgeTopic.RESEARCH, id);
+        if (player instanceof ServerPlayer serverPlayer) ResearchAdvancements.award(serverPlayer, research);
+        return true;
     }
 
     private static boolean isBookAllowedInDimension(Player player, int bookType) {

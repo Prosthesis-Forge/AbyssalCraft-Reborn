@@ -5,19 +5,18 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.core.knowledge.AdvancementKnowledge;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 
 /** Permanent datagen invariants for RR-ADV-API advancement resources and knowledge storage. */
@@ -37,12 +36,11 @@ public final class AdvApiSelfTest {
             validateResource(entry, "advancement", true);
         }
 
-        CompoundTag tag = new CompoundTag();
-        NecroData data = new NecroData(tag);
+        NecroData data = new NecroData();
         String root = ACRef.id("root").toString();
-        require(data.triggerAdvancementUnlock(root), "first advancement mutation was ignored");
-        require(!data.triggerAdvancementUnlock(root), "duplicate advancement mutation changed store");
-        require(data.getAdvancementTriggers().equals(List.of(root)), "advancement store round-trip changed");
+        require(data.learn(KnowledgeTopic.ADVANCEMENT, root), "first advancement mutation was ignored");
+        require(!data.learn(KnowledgeTopic.ADVANCEMENT, root), "duplicate advancement mutation changed store");
+        require(data.learned(KnowledgeTopic.ADVANCEMENT).equals(Set.of(root)), "advancement store round-trip changed");
 
         require(com.shinoow.abyssalcraft.platform.compat.IMCCompat.retainedKeyCount() == 5,
             "retained IMC key count changed");

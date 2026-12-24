@@ -8,13 +8,15 @@ import com.shinoow.abyssalcraft.content.creature.block.DemonBlocks;
 import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
-import com.shinoow.abyssalcraft.content.transfer.network.DisplayRoutesMessage;
+import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.core.energy.network.DisruptionMessage;
 import com.shinoow.abyssalcraft.content.creature.network.EvilSheepMessage;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
+import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.core.knowledge.network.KnowledgeUnlockMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.core.network.LineEffectMessage;
-import com.shinoow.abyssalcraft.core.knowledge.network.NecroDataCapMessage;
+import com.shinoow.abyssalcraft.core.knowledge.network.KnowledgeSnapshotMessage;
 import com.shinoow.abyssalcraft.core.energy.network.PEStreamMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualStartMessage;
@@ -31,9 +33,6 @@ import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.LongTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.InteractionHand;
 
@@ -66,17 +65,9 @@ public final class NetworkSelfTest {
         UUID uuid = UUID.fromString("2b46db9c-84c1-4d14-b2e3-2ca433a7e621");
         BlockPos from = new BlockPos(1, 64, -3);
         BlockPos to = new BlockPos(9, 70, 12);
-        CompoundTag data = new CompoundTag();
-        data.putString("Marker", "rr-net-round-trip");
-        data.putInt("Value", 42);
-        CompoundTag routes = new CompoundTag();
-        ListTag routeList = new ListTag();
-        ListTag route = new ListTag();
-        route.add(LongTag.valueOf(from.asLong()));
-        route.add(LongTag.valueOf(to.asLong()));
-        routeList.add(route);
-        routes.put("Routes", routeList);
-
+        NecroData knowledge = new NecroData();
+        knowledge.learn(KnowledgeTopic.BIOME, "abyssalcraft:darklands");
+        knowledge.learn(KnowledgeTopic.RESEARCH, "abyssalcraft:default");
         List<NetworkChannel.ACPacket> samples = List.of(
             new FireMessage(from),
             new ToggleStateMessage(from),
@@ -90,17 +81,17 @@ public final class NetworkSelfTest {
             new RitualStartMessage(from, "cleansing", 42, 200),
             new DisruptionMessage("CTHULHU", "lightning", from),
             new EvilSheepMessage(uuid, "RRNet", 42),
-            new KnowledgeUnlockMessage(1, "abyssalcraft:ghoul"),
-            new KnowledgeUnlockMessage(3, "abyssalcraft:artifact_fixture"),
-            new KnowledgeUnlockMessage(4, "abyssalcraft:page_fixture"),
-            new KnowledgeUnlockMessage(5, "book/4"),
-            new KnowledgeUnlockMessage(7, "abyssalcraft:root"),
-            new NecroDataCapMessage(data.copy()),
+            new KnowledgeUnlockMessage(KnowledgeTopic.ENTITY, "abyssalcraft:ghoul"),
+            new KnowledgeUnlockMessage(KnowledgeTopic.ARTIFACT, "abyssalcraft:artifact_fixture"),
+            new KnowledgeUnlockMessage(KnowledgeTopic.PAGE, "abyssalcraft:page_fixture"),
+            new KnowledgeUnlockMessage(KnowledgeTopic.WHISPER, "book/4"),
+            new KnowledgeUnlockMessage(KnowledgeTopic.ADVANCEMENT, "abyssalcraft:root"),
+            new KnowledgeSnapshotMessage(knowledge),
             new PEStreamMessage(from, to),
             new LineEffectMessage(new net.minecraft.world.phys.Vec3(1.25D, 64.5D, -3.75D),
                 new net.minecraft.world.phys.Vec3(9.0D, 70.25D, 12.5D),
                 0xE6D6F8FF, 0xE629A8E0, 8),
-            new DisplayRoutesMessage(routes));
+            new DisplayRouteMessage(List.of(from, to)));
         samples = new java.util.ArrayList<>(samples);
         samples.add(new NecronomiconPageActionMessage(
             com.shinoow.abyssalcraft.platform.ACRef.id("legacy/information_abyssalcraft_page_1")));

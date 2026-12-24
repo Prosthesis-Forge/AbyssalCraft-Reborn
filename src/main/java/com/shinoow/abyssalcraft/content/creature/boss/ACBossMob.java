@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 
 /**
@@ -39,19 +40,11 @@ public abstract class ACBossMob extends ACMob {
                 getDisplayName(), color, BossEvent.BossBarOverlay.PROGRESS).setDarkenScreen(true);
     }
 
-    //? if <1.21 {
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(AC_DEATH_TIME, 0);
+    protected void defineSyncedData(SyncedData data) {
+        super.defineSyncedData(data);
+        data.define(AC_DEATH_TIME, 0);
     }
-    //?} else {
-    /*@Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(AC_DEATH_TIME, 0);
-    }
-    *///?}
 
     protected final int getSyncedDeathTime() {
         return entityData.get(AC_DEATH_TIME);

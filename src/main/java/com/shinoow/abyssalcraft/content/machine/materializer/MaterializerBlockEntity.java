@@ -4,9 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
@@ -18,11 +16,12 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 
@@ -32,7 +31,6 @@ public class MaterializerBlockEntity extends BlockEntityCompat implements Contai
     public static final int SLOT_BOOK = 1;
     public static final int SLOT_COUNT = 2;
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
-    private final NonNullList<ItemStack> migrationDrops = NonNullList.withSize(3, ItemStack.EMPTY);
 
     public MaterializerBlockEntity(BlockPos pos, BlockState state) {
         super(Materializers.MATERIALIZER_BE.get(), pos, state);
@@ -67,10 +65,6 @@ public class MaterializerBlockEntity extends BlockEntityCompat implements Contai
             .sorted(Comparator.comparing(entry -> entry.id().toString())).toList();
     }
 
-    public NonNullList<ItemStack> migrationDrops() {
-        return migrationDrops;
-    }
-
     @Override public int getContainerSize() { return SLOT_COUNT; }
     @Override public boolean isEmpty() { return items.stream().allMatch(ItemStack::isEmpty); }
     @Override public ItemStack getItem(int slot) { return items.get(slot); }
@@ -101,26 +95,11 @@ public class MaterializerBlockEntity extends BlockEntityCompat implements Contai
         return new MaterializerMenu(windowId, inventory, this);
     }
 
-    @Override protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("MachineDataVersion", 2);
-        ContainerCompat.saveItems(tag, items, registries);
-        CompoundTag pending = new CompoundTag();
-        ContainerCompat.saveItems(pending, migrationDrops, registries);
-        tag.put("PendingMigration", pending);
+    @Override protected void saveData(DataWriter out) {
+        out.putItems(items);
     }
 
-    @Override protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        NonNullList<ItemStack> legacy = NonNullList.withSize(3, ItemStack.EMPTY);
-        ContainerCompat.loadItems(tag, legacy, registries);
-        items.clear();
-        migrationDrops.clear();
-        if (CrystalBagStorage.isBag(legacy.get(0))) items.set(SLOT_BAG, legacy.get(0));
-        else migrationDrops.set(0, legacy.get(0));
-        if (legacy.get(1).getItem() instanceof NecronomiconItem) items.set(SLOT_BOOK, legacy.get(1));
-        else migrationDrops.set(1, legacy.get(1));
-        migrationDrops.set(2, legacy.get(2));
-        if (tag.contains("PendingMigration")) {
-            ContainerCompat.loadItems(tag.getCompound("PendingMigration"), migrationDrops, registries);
-        }
+    @Override protected void loadData(DataReader in) {
+        in.getItems(items);
     }
 }

@@ -1,10 +1,12 @@
 package com.shinoow.abyssalcraft.core.energy;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+
 import java.util.LinkedHashSet;
 import java.util.Set;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 
 /** Persistent state shared by statue and depositioner PE manipulators. */
 public final class ManipulatorState {
@@ -44,19 +46,19 @@ public final class ManipulatorState {
         this.activeAmplifier = activeAmplifier;
     }
 
-    public void save(CompoundTag tag) {
-        tag.putInt("Tolerance", tolerance);
-        tag.putString("ActiveDeity", activeDeity == null ? "" : activeDeity.name());
-        tag.putString("ActiveAmplifier", activeAmplifier == null ? "" : activeAmplifier.name());
-        tag.putLongArray("EnergyCollectors", collectors.stream().mapToLong(BlockPos::asLong).toArray());
+    public void save(DataWriter out) {
+        out.putInt("Tolerance", tolerance);
+        out.putString("ActiveDeity", activeDeity == null ? "" : activeDeity.name());
+        out.putString("ActiveAmplifier", activeAmplifier == null ? "" : activeAmplifier.name());
+        out.putLongs("EnergyCollectors", collectors.stream().mapToLong(BlockPos::asLong).toArray());
     }
 
-    public void load(CompoundTag tag) {
-        setTolerance(tag.getInt("Tolerance"));
-        activeDeity = parseEnum(DeityType.class, tag.getString("ActiveDeity"));
-        activeAmplifier = parseEnum(AmplifierType.class, tag.getString("ActiveAmplifier"));
+    public void load(DataReader in) {
+        setTolerance(in.getInt("Tolerance"));
+        activeDeity = parseEnum(DeityType.class, in.getString("ActiveDeity"));
+        activeAmplifier = parseEnum(AmplifierType.class, in.getString("ActiveAmplifier"));
         collectors.clear();
-        long[] positions = tag.getLongArray("EnergyCollectors");
+        long[] positions = in.getLongs("EnergyCollectors");
         for (int index = 0; index < Math.min(positions.length, MAX_COLLECTORS); index++) {
             collectors.add(BlockPos.of(positions[index]));
         }

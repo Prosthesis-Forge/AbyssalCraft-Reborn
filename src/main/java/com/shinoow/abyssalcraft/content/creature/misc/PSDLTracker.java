@@ -1,12 +1,13 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.EntityType;
@@ -88,23 +89,23 @@ public class PSDLTracker extends ACSimpleEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putDouble("TargetX", targetX);
-        tag.putDouble("TargetY", targetY);
-        tag.putDouble("TargetZ", targetZ);
-        tag.putInt("DespawnTimer", despawnTimer);
-        tag.putBoolean("DropAtEnd", dropAtEnd);
-        tag.putBoolean("HasTarget", hasTarget);
+    protected void saveData(DataWriter out) {
+        out.putDouble("TargetX", targetX);
+        out.putDouble("TargetY", targetY);
+        out.putDouble("TargetZ", targetZ);
+        out.putInt("DespawnTimer", despawnTimer);
+        out.putBoolean("DropAtEnd", dropAtEnd);
+        out.putBoolean("HasTarget", hasTarget);
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        targetX = tag.getDouble("TargetX");
-        targetY = tag.getDouble("TargetY");
-        targetZ = tag.getDouble("TargetZ");
-        despawnTimer = tag.getInt("DespawnTimer");
-        dropAtEnd = tag.getBoolean("DropAtEnd");
-        hasTarget = tag.getBoolean("HasTarget");
+    protected void loadData(DataReader in) {
+        targetX = in.getDouble("TargetX", 0.0D);
+        targetY = in.getDouble("TargetY", 0.0D);
+        targetZ = in.getDouble("TargetZ", 0.0D);
+        despawnTimer = in.getInt("DespawnTimer");
+        dropAtEnd = in.getBoolean("DropAtEnd");
+        hasTarget = in.getBoolean("HasTarget");
     }
 
     @Override

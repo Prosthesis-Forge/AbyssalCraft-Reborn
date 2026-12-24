@@ -3,8 +3,8 @@ package com.shinoow.abyssalcraft.content.spell;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
-import com.shinoow.abyssalcraft.core.knowledge.NecroDataCapability;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
@@ -128,7 +128,7 @@ public final class SpellbookMenu extends AbstractContainerMenu {
     private boolean researchUnlocked(Spell spell, int bookType) {
         if (spell.researchId() == null) return true;
         IResearchItem research = ResearchRegistry.instance().getResearchItemById(spell.researchId());
-        return research != null && KnowledgeGate.isUnlocked(NecroDataCapability.get(user), research, user, bookType);
+        return research != null && KnowledgeGate.isUnlocked(NecroData.of(user), research, user, bookType);
     }
 
     private boolean canCommit(Player player) {

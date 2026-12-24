@@ -1,13 +1,10 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.FleeSunGoal;
 import net.minecraft.world.entity.ai.goal.RestrictSunGoal;
 import net.minecraft.world.entity.monster.Monster;
@@ -39,22 +36,12 @@ public final class SkeletonGoliathMob extends EliteMob {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-                                        net.minecraft.world.entity.MobSpawnType spawnType, SpawnGroupData spawnData
-                                        //? if <1.21 {
-                                        , CompoundTag tag
-                                        //?}
-    ) {
-        SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, spawnData
-            //? if <1.21 {
-            , tag
-            //?}
-        );
+    protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {
+        super.onSpawn(level, difficulty);
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ToolItems.CUDGEL.get()));
         setDropChance(EquipmentSlot.MAINHAND, 0.085F);
         setCanPickUpLoot(com.shinoow.abyssalcraft.core.config.ACConfig.hardcoreMode.get()
             || getRandom().nextFloat() < 0.55F * difficulty.getSpecialMultiplier());
-        return result;
     }
 
     @Override

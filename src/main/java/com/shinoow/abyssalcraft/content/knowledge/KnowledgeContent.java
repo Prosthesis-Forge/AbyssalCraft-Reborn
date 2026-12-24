@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.knowledge;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
@@ -11,7 +12,6 @@ import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeType;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-import com.shinoow.abyssalcraft.core.knowledge.NecroDataCapability;
 import com.shinoow.abyssalcraft.core.knowledge.condition.BiomePredicateCondition;
 import com.shinoow.abyssalcraft.core.knowledge.condition.DimensionCondition;
 import com.shinoow.abyssalcraft.core.knowledge.condition.EntityCondition;
@@ -150,12 +150,12 @@ public final class KnowledgeContent {
     }
 
     public static int completeAvailable(ServerPlayer player, int bookType) {
-        NecroData data = NecroDataCapability.get(player);
-        int before = data.getCompletedResearches().size();
+        NecroData data = NecroData.of(player);
+        int before = data.learned(KnowledgeTopic.RESEARCH).size();
         for (IResearchItem research : RESEARCHES) {
             KnowledgeGate.isUnlocked(data, research, player, bookType);
         }
-        return data.getCompletedResearches().size() - before;
+        return data.learned(KnowledgeTopic.RESEARCH).size() - before;
     }
 
     public static List<IResearchItem> researches() {

@@ -16,6 +16,8 @@ import javax.imageio.ImageIO;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
 import com.shinoow.abyssalcraft.content.guide.LegacyNecronomiconPageCatalog;
 import com.shinoow.abyssalcraft.content.guide.LegacyNecronomiconPageManifest;
@@ -75,31 +77,32 @@ public final class KnowledgeSystemSelfTest {
         }
         require(offerings == 11, "offering catalog is not 11");
 
-        CompoundTag tag = new CompoundTag();
-        NecroData data = new NecroData(tag);
-        require(data.triggerEntityUnlock("abyssalcraft:ghoul"), "first mutation was ignored");
-        require(!data.triggerEntityUnlock("abyssalcraft:ghoul"), "duplicate mutation changed store");
-        require(data.triggerArtifactUnlock("abyssalcraft:artifact_fixture"), "artifact trigger was ignored");
-        require(data.triggerPageUnlock("abyssalcraft:page_fixture"), "page trigger was ignored");
-        require(data.triggerWhisperUnlock("book/4"), "whisper trigger was ignored");
-        NecroData reconnected = new NecroData(tag.copy());
-        require(reconnected.getArtifactTriggers().contains("abyssalcraft:artifact_fixture")
-            && reconnected.getPageTriggers().contains("abyssalcraft:page_fixture")
-            && reconnected.getWhisperTriggers().contains("book/4"), "knowledge NBT reconnect lost triggers");
-        require(data.unlockAllKnowledge(true) && !data.unlockAllKnowledge(true), "boolean mutation is not idempotent");
+        NecroData data = new NecroData();
+        require(data.learn(KnowledgeTopic.ENTITY, "abyssalcraft:ghoul"), "first mutation was ignored");
+        require(!data.learn(KnowledgeTopic.ENTITY, "abyssalcraft:ghoul"), "duplicate mutation changed store");
+        require(data.learn(KnowledgeTopic.ARTIFACT, "abyssalcraft:artifact_fixture"), "artifact trigger was ignored");
+        require(data.learn(KnowledgeTopic.PAGE, "abyssalcraft:page_fixture"), "page trigger was ignored");
+        require(data.learn(KnowledgeTopic.WHISPER, "book/4"), "whisper trigger was ignored");
+        NecroData reconnected = new NecroData();
+        reconnected.load(DataCompat.written(null, data::save));
+        require(reconnected.knows(KnowledgeTopic.ARTIFACT, "abyssalcraft:artifact_fixture")
+            && reconnected.knows(KnowledgeTopic.PAGE, "abyssalcraft:page_fixture")
+            && reconnected.knows(KnowledgeTopic.WHISPER, "book/4"), "knowledge NBT reconnect lost triggers");
+        require(reconnected.learned(KnowledgeTopic.RESEARCH).isEmpty() && !reconnected.hasAllKnowledge(),
+            "knowledge appeared from nowhere");
 
         require(processors.hasProcessor(5) && processors.hasProcessor(6), "predicate processors are not permanent");
         require(!ConditionProcessorRegistry.matchesRegistered(KnowledgePredicate.DARKLANDS_BIOMES,
             "abyssalcraft:not_registered", BuiltInRegistries.ITEM), "stale type 5 registry id matched");
         require(!ConditionProcessorRegistry.matchesRegistered(KnowledgePredicate.DREAD_ENTITIES,
             "abyssalcraft:not_registered", BuiltInRegistries.ENTITY_TYPE), "stale type 6 entity matched registry");
-        NecroData predicateData = new NecroData(new CompoundTag());
-        predicateData.triggerEntityUnlock("abyssalcraft:dreadling");
+        NecroData predicateData = new NecroData();
+        predicateData.learn(KnowledgeTopic.ENTITY, "abyssalcraft:dreadling");
         require(processors.getProcessor(6).processUnlock(
             new com.shinoow.abyssalcraft.core.knowledge.condition.EntityPredicateCondition(
                 KnowledgePredicate.DREAD_ENTITIES), predicateData, null), "registered type 6 entity did not match");
-        NecroData stalePredicateData = new NecroData(new CompoundTag());
-        stalePredicateData.triggerEntityUnlock("abyssalcraft:not_registered");
+        NecroData stalePredicateData = new NecroData();
+        stalePredicateData.learn(KnowledgeTopic.ENTITY, "abyssalcraft:not_registered");
         require(!processors.getProcessor(6).processUnlock(
             new com.shinoow.abyssalcraft.core.knowledge.condition.EntityPredicateCondition(
                 KnowledgePredicate.DREAD_ENTITIES), stalePredicateData, null), "stale type 6 entity matched");
@@ -109,10 +112,11 @@ public final class KnowledgeSystemSelfTest {
         NecromancyData snapshots = new NecromancyData();
         for (int i = 0; i < 21; i++) snapshots.storeData("mob-" + i, new CompoundTag(), i % 3);
         require(snapshots.getData().size() == 20, "necromancy snapshot cap is not 20");
-        require(snapshots.getDataForName("mob-0") == null && snapshots.getDataForName("mob-20") != null,
+        require(snapshots.find("mob-0") == null && snapshots.find("mob-20") != null,
             "necromancy snapshot eviction order changed");
-        CompoundTag saved = snapshots.serialize();
-        require(NecromancyData.load(saved).getData().size() == 20, "necromancy snapshot round-trip failed");
+        NecromancyData reloaded = new NecromancyData();
+        reloaded.loadData(DataCompat.written(null, snapshots::saveData));
+        require(reloaded.getData().equals(snapshots.getData()), "necromancy snapshot round-trip failed");
         require(NecromancyData.crystalSize(0.74F) == 0 && NecromancyData.crystalSize(0.75F) == 1
             && NecromancyData.crystalSize(1.5F) == 2, "necromancy crystal-size boundaries changed");
         require(java.util.Arrays.equals(ComplexConfig.parsePortalColor(java.util.List.of(255, 255, 255)),

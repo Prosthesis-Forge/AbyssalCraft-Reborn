@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
@@ -8,8 +10,6 @@ import com.shinoow.abyssalcraft.core.energy.place.IStructureBase;
 import com.shinoow.abyssalcraft.core.energy.place.StructureHandler;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Persistent master state for an activated Place of Power. */
@@ -58,14 +58,14 @@ public final class PlaceOfPowerBaseBlockEntity extends ACBlockEntity
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveData(DataWriter out) {
         if (place != null) {
-            tag.putString("Structure", place.getIdentifier());
+            out.putString("Structure", place.getIdentifier());
         }
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        place = StructureHandler.instance().getStructureByName(tag.getString("Structure"));
+    protected void loadData(DataReader in) {
+        place = StructureHandler.instance().getStructureByName(in.getString("Structure"));
     }
 }

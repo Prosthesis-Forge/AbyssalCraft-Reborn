@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
@@ -17,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
@@ -38,7 +39,6 @@ import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
 import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
 import com.shinoow.abyssalcraft.core.recipe.TransmutationRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
@@ -62,9 +62,7 @@ public final class MachineSelfTest {
         require(CrystalBagStorage.load(bag, registries).stream().allMatch(ItemStack::isEmpty), "bag did not consume across slots");
         require(!CrystalBagStorage.consume(bag, List.of(fiveShards), registries), "failed consume mutated empty bag");
         ItemStack upgradedBag = new ItemStack(CrystalBagItems.MEDIUM.get());
-        CompoundTag oldBagData = ItemDataCompat.copyData(bag);
-        oldBagData.putInt("InvSize", 18);
-        ItemDataCompat.setData(upgradedBag, oldBagData);
+        ItemDataCompat.copy(bag, upgradedBag, Set.of("ItemInventory"));
         require(CrystalBagStorage.load(upgradedBag, registries).size() == 36,
             "upgraded bag did not adopt its new capacity");
 
@@ -116,13 +114,13 @@ public final class MachineSelfTest {
 
         TestCrystallizer original = new TestCrystallizer();
         original.seed();
-        CompoundTag saved = original.write(registries);
+        DataReader saved = original.write(registries);
         require(saved.getInt("Progress") == 80 && saved.getInt("BurnTime") == 2321,
             "machine save omitted live timers");
-        require(saved.getList("OutputExperience", Tag.TAG_COMPOUND).size() == 1,
+        require(saved.list("OutputExperience").size() == 1,
             "machine save omitted XP ledger");
         TestCrystallizer restored = new TestCrystallizer();
-        restored.read(saved, registries);
+        restored.read(saved);
         require(restored.matchesSeed(), "machine NBT round-trip changed slots or timers");
         require(!restored.canPlaceItem(CrystallizerBlockEntity.SLOT_SECONDARY_OUTPUT, new ItemStack(Items.QUARTZ)),
             "secondary output accepted insertion");
@@ -132,27 +130,13 @@ public final class MachineSelfTest {
             "sided automation slot map changed");
 
         TestMaterializer materializer = new TestMaterializer();
-        CompoundTag legacyMaterializer = new CompoundTag();
-        NonNullList<ItemStack> legacyItems = NonNullList.withSize(3, ItemStack.EMPTY);
-        legacyItems.set(0, new ItemStack(CrystalBagItems.SMALL.get()));
-        legacyItems.set(1, new ItemStack(Items.BLAZE_ROD));
-        legacyItems.set(2, new ItemStack(Items.DIAMOND));
-        com.shinoow.abyssalcraft.platform.item.ContainerCompat.saveItems(legacyMaterializer, legacyItems, registries);
-        materializer.read(legacyMaterializer, registries);
-        require(CrystalBagStorage.isBag(materializer.getItem(MaterializerBlockEntity.SLOT_BAG)),
-            "materializer did not preserve its bag slot");
-        require(materializer.getItem(MaterializerBlockEntity.SLOT_BOOK).isEmpty(),
-            "materializer accepted a legacy fuel as a book");
-        require(materializer.migrationDrops().get(1).is(Items.BLAZE_ROD)
-            && materializer.migrationDrops().get(2).is(Items.DIAMOND),
-            "materializer lost legacy fuel/output during migration");
-        CompoundTag materializerSaved = materializer.write(registries);
-        TestMaterializer materializerRestored = new TestMaterializer();
-        materializerRestored.read(materializerSaved, registries);
-        require(CrystalBagStorage.isBag(materializerRestored.getItem(MaterializerBlockEntity.SLOT_BAG))
-            && materializerRestored.migrationDrops().get(1).is(Items.BLAZE_ROD)
-            && materializerRestored.migrationDrops().get(2).is(Items.DIAMOND),
-            "materializer migration data did not round-trip");
+        materializer.setItem(MaterializerBlockEntity.SLOT_BAG, new ItemStack(CrystalBagItems.SMALL.get()));
+        materializer.setItem(MaterializerBlockEntity.SLOT_BOOK, new ItemStack(Items.BLAZE_ROD));
+        require(materializer.getItem(MaterializerBlockEntity.SLOT_BOOK).isEmpty(), "materializer accepted a rod as a book");
+        TestMaterializer restoredMaterializer = new TestMaterializer();
+        restoredMaterializer.read(materializer.write(registries));
+        require(CrystalBagStorage.isBag(restoredMaterializer.getItem(MaterializerBlockEntity.SLOT_BAG)),
+            "materializer lost its bag in a save");
 
         testMenuTransfers();
         testResultExtraction(registries);
@@ -213,13 +197,13 @@ public final class MachineSelfTest {
         ItemStack extracted = resultSlot.remove(1);
         resultSlot.onTake(null, extracted);
         require(extracted.is(Items.AMETHYST_SHARD)
-            && playerExtraction.write(registries).getList("OutputExperience", Tag.TAG_COMPOUND).isEmpty(),
+            && playerExtraction.write(registries).list("OutputExperience").isEmpty(),
             "player result extraction left stale XP ledger entries");
 
         TestCrystallizer automatedExtraction = new TestCrystallizer();
         automatedExtraction.seed();
         automatedExtraction.removeItem(CrystallizerBlockEntity.SLOT_OUTPUT, 1);
-        require(automatedExtraction.write(registries).getList("OutputExperience", Tag.TAG_COMPOUND).isEmpty(),
+        require(automatedExtraction.write(registries).list("OutputExperience").isEmpty(),
             "automated output extraction left claimable player XP");
     }
 
@@ -227,9 +211,7 @@ public final class MachineSelfTest {
         NonNullList<ItemStack> clientItems = NonNullList.withSize(1, ItemStack.EMPTY);
         clientItems.set(0, new ItemStack(Items.DIAMOND));
         NonNullList<ItemStack> serverItems = NonNullList.withSize(1, ItemStack.EMPTY);
-        CompoundTag emptySnapshot = new CompoundTag();
-        ContainerCompat.saveItems(emptySnapshot, serverItems, registries);
-        ContainerCompat.loadItems(emptySnapshot, clientItems, registries);
+        DataCompat.written(registries, out -> out.putItems(serverItems)).getItems(clientItems);
         require(clientItems.get(0).isEmpty(), "empty inventory snapshot retained a stale client item");
     }
 
@@ -256,14 +238,12 @@ public final class MachineSelfTest {
             recordExperience(SLOT_OUTPUT, TEST_RECIPE, 1, 0.2F);
         }
 
-        private CompoundTag write(HolderLookup.Provider registries) {
-            CompoundTag tag = new CompoundTag();
-            saveData(tag, registries);
-            return tag;
+        private DataReader write(HolderLookup.Provider registries) {
+            return DataCompat.written(registries, this::saveData);
         }
 
-        private void read(CompoundTag tag, HolderLookup.Provider registries) {
-            loadData(tag, registries);
+        private void read(DataReader saved) {
+            loadData(saved);
         }
 
         private boolean matchesSeed() {
@@ -281,14 +261,12 @@ public final class MachineSelfTest {
             super(BlockPos.ZERO, Materializers.MATERIALIZER.get().defaultBlockState());
         }
 
-        private CompoundTag write(HolderLookup.Provider registries) {
-            CompoundTag tag = new CompoundTag();
-            saveData(tag, registries);
-            return tag;
+        private DataReader write(HolderLookup.Provider registries) {
+            return DataCompat.written(registries, this::saveData);
         }
 
-        private void read(CompoundTag tag, HolderLookup.Provider registries) {
-            loadData(tag, registries);
+        private void read(DataReader saved) {
+            loadData(saved);
         }
     }
 

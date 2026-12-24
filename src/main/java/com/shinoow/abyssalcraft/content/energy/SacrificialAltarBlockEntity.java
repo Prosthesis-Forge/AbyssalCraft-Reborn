@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.content.energy;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
@@ -12,8 +14,6 @@ import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -127,14 +127,14 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
     }
 
     @Override
-    protected void saveEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("CollectionLimit", collectionLimit);
-        tag.putInt("CoolDown", cooldown);
+    protected void saveEnergyData(DataWriter out) {
+        out.putInt("CollectionLimit", collectionLimit);
+        out.putInt("CoolDown", cooldown);
     }
 
     @Override
-    protected void loadEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        collectionLimit = Math.max(0, tag.getInt("CollectionLimit"));
-        cooldown = Math.max(0, tag.getInt("CoolDown"));
+    protected void loadEnergyData(DataReader in) {
+        collectionLimit = Math.max(0, in.getInt("CollectionLimit"));
+        cooldown = Math.max(0, in.getInt("CoolDown"));
     }
 }

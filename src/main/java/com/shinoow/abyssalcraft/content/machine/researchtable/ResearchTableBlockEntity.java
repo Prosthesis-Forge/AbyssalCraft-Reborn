@@ -1,8 +1,6 @@
 package com.shinoow.abyssalcraft.content.machine.researchtable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,6 +8,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 
 /**
@@ -37,12 +37,12 @@ public class ResearchTableBlockEntity extends ACBlockEntity implements MenuProvi
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveData(DataWriter out) {
         // No persistent state yet (research/knowledge deferred to Stage S-B).
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadData(DataReader in) {
         // No persistent state yet (research/knowledge deferred to Stage S-B).
     }
 }

@@ -45,8 +45,7 @@ public final class BookOfManyFacesMenu extends AbstractContainerMenu {
 
     public static List<FaceEntry> snapshot(NecromancyData data) {
         return data.getData().stream().limit(MAX_ENTRIES)
-            .map(entry -> new FaceEntry(entry.name(),
-                entry.tag().getInt("ResurrectionRitualCrystalSize")))
+            .map(entry -> new FaceEntry(entry.name(), entry.crystalSize()))
             .toList();
     }
 

@@ -65,7 +65,8 @@ public final class SpiritTabletMenu extends AbstractContainerMenu {
         if (id < 0 || id > 1 || !(tablet.getItem() instanceof SpiritTabletItem)) {
             return false;
         }
-        SpiritTabletStorage.toggleFilter(tablet, id);
+        if (id == 0) SpiritTabletStorage.toggleIgnoreSubtypes(tablet);
+        else SpiritTabletStorage.toggleMatchComponents(tablet);
         subtype.set(SpiritTabletStorage.ignoreSubtypes(tablet) ? 1 : 0);
         components.set(SpiritTabletStorage.matchComponents(tablet) ? 1 : 0);
         return true;

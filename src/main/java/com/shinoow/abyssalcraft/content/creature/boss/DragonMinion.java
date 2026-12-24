@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -12,6 +11,8 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 
 /** Multipart flying spectral Dragon Minion. */
@@ -64,15 +65,15 @@ public final class DragonMinion extends EliteMob implements EntityPartCompat.Par
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        dragon.save(tag);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        dragon.save(out);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        dragon.load(tag);
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        dragon.load(in);
     }
 
     @Override

@@ -68,7 +68,6 @@ public class MaterializerBlock extends InteractiveBlockCompat implements EntityB
         if (!state.is(newState.getBlock())) {
             if (level.getBlockEntity(pos) instanceof MaterializerBlockEntity machine) {
                 Containers.dropContents(level, pos, machine);
-                Containers.dropContents(level, pos, machine.migrationDrops());
                 level.updateNeighbourForOutputSignal(pos, this);
             }
             super.onRemove(state, level, pos, newState, moving);

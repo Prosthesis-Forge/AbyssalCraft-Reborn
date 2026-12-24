@@ -7,11 +7,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
@@ -23,12 +24,8 @@ import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.QuartPos;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -297,33 +294,20 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
     }
 
     @Override
-    protected void saveEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        manipulatorState.save(tag);
-        tag.putInt("ProcessingTime", processingTime);
+    protected void saveEnergyData(DataWriter out) {
+        manipulatorState.save(out);
+        out.putInt("ProcessingTime", processingTime);
         NonNullList<ItemStack> processing = NonNullList.withSize(1, ItemStack.EMPTY);
         processing.set(0, processingStack);
-        CompoundTag processingTag = new CompoundTag();
-        ContainerCompat.saveItems(processingTag, processing, registries);
-        tag.put("ProcessingStack", processingTag);
+        out.child("ProcessingStack").putItems(processing);
     }
 
     @Override
-    protected void loadEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        manipulatorState.load(tag);
-        processingTime = Math.max(0, Math.min(PROCESS_DURATION - 1, tag.getInt("ProcessingTime")));
+    protected void loadEnergyData(DataReader in) {
+        manipulatorState.load(in);
+        processingTime = Math.max(0, Math.min(PROCESS_DURATION - 1, in.getInt("ProcessingTime")));
         NonNullList<ItemStack> processing = NonNullList.withSize(1, ItemStack.EMPTY);
-        if (tag.contains("ProcessingStack", Tag.TAG_COMPOUND)) {
-            CompoundTag processingTag = tag.getCompound("ProcessingStack");
-            if (!processingTag.contains("Items", Tag.TAG_LIST) && processingTag.contains("id")) {
-                CompoundTag legacyStack = processingTag.copy();
-                legacyStack.putByte("Slot", (byte) 0);
-                ListTag items = new ListTag();
-                items.add(legacyStack);
-                processingTag = new CompoundTag();
-                processingTag.put("Items", items);
-            }
-            ContainerCompat.loadItems(processingTag, processing, registries);
-        }
+        in.child("ProcessingStack").getItems(processing);
         processingStack = processing.get(0);
         if (!processingStack.isEmpty() && !isProcessableTablet(processingStack)) {
             processingStack = ItemStack.EMPTY;

@@ -7,40 +7,21 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Compat: finalize a mob spawned by a block entity across the 1.20/1.21 signature change. */
+/** Brings creatures into the world the way natural spawning does. */
 public final class MobSpawnCompat {
 
     private MobSpawnCompat() {}
 
-    public static void finalizeSpawnerSpawn(ServerLevel level, Mob mob) {
+    /** Gives a creature that is about to appear its equipment and variation. */
+    public static void finalizeSpawn(ServerLevelAccessor level, Mob mob, MobSpawnType reason) {
+        var difficulty = level.getCurrentDifficultyAt(mob.blockPosition());
         //? if <1.21 {
-        mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()),
-            MobSpawnType.SPAWNER, null, null);
+        mob.finalizeSpawn(level, difficulty, reason, null, null);
         //?} else {
-        /*mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()),
-            MobSpawnType.SPAWNER, null);
-        *///?}
-    }
-
-    public static void finalizeTriggeredSpawn(ServerLevel level, Mob mob) {
-        //? if <1.21 {
-        mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()),
-            MobSpawnType.TRIGGERED, null, null);
-        //?} else {
-        /*mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()),
-            MobSpawnType.TRIGGERED, null);
-        *///?}
-    }
-
-    public static void finalizePortalSpawn(ServerLevel level, Mob mob) {
-        //? if <1.21 {
-        mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()),
-            MobSpawnType.TRIGGERED, null, null);
-        //?} else {
-        /*mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()),
-            MobSpawnType.TRIGGERED, null);
+        /*mob.finalizeSpawn(level, difficulty, reason, null);
         *///?}
     }
 
@@ -54,7 +35,7 @@ public final class MobSpawnCompat {
         BlockPos spawnPos = findSpawnPosition(level, origin);
         mob.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5,
             level.random.nextFloat() * 360.0F, 0.0F);
-        finalizeSpawnerSpawn(level, mob);
+        finalizeSpawn(level, mob, MobSpawnType.SPAWNER);
         setup.accept(mob);
         return level.addFreshEntity(mob);
     }

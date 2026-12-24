@@ -3,11 +3,11 @@ package com.shinoow.abyssalcraft.content.creature.mob;
 import java.util.Comparator;
 import java.util.List;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -15,9 +15,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
-//? if <1.21 {
-import net.minecraft.world.entity.MobType;
-//?}
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -34,17 +31,21 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
 import com.shinoow.abyssalcraft.content.creature.ai.ACWallClimberNavigation;
 import com.shinoow.abyssalcraft.content.creature.projectile.DreadSlug;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.entity.MonsterCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
@@ -54,7 +55,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
-public final class LegacyHostileMob extends Monster implements RangedAttackMob, GeoEntity {
+public final class LegacyHostileMob extends MonsterCompat implements RangedAttackMob, GeoEntity {
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final LegacyMobKind kind;
@@ -168,21 +169,9 @@ public final class LegacyHostileMob extends Monster implements RangedAttackMob, 
     }
 
     @Override
-    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(
-            net.minecraft.world.level.ServerLevelAccessor level,
-            net.minecraft.world.DifficultyInstance difficulty,
-            MobSpawnType spawnType, net.minecraft.world.entity.SpawnGroupData spawnData
-            //? if <1.21 {
-            , CompoundTag tag
-            //?}
-    ) {
-        var result = super.finalizeSpawn(level, difficulty, spawnType, spawnData
-            //? if <1.21 {
-            , tag
-            //?}
-        );
+    protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {
+        super.onSpawn(level, difficulty);
         if (isShadow()) ShadowEntityEffects.equipHalloweenHead(this);
-        return result;
     }
 
     @Override
@@ -215,18 +204,18 @@ public final class LegacyHostileMob extends Monster implements RangedAttackMob, 
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putBoolean("SplitOnDeath", splitOnDeath);
-        if (kind == LegacyMobKind.SHADOW_BEAST) tag.putInt("BreathTimer", breathTimer);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putBoolean("SplitOnDeath", splitOnDeath);
+        if (kind == LegacyMobKind.SHADOW_BEAST) out.putInt("BreathTimer", breathTimer);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        splitOnDeath = !tag.contains("SplitOnDeath") || tag.getBoolean("SplitOnDeath");
-        if (kind == LegacyMobKind.SHADOW_BEAST && tag.contains("BreathTimer")) {
-            breathTimer = tag.getInt("BreathTimer");
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        splitOnDeath = in.getBoolean("SplitOnDeath", true);
+        if (kind == LegacyMobKind.SHADOW_BEAST && in.has("BreathTimer")) {
+            breathTimer = in.getInt("BreathTimer");
         }
     }
 
@@ -265,16 +254,6 @@ public final class LegacyHostileMob extends Monster implements RangedAttackMob, 
             .add(Attributes.ARMOR, kind.armor)
             .add(Attributes.KNOCKBACK_RESISTANCE, kind.knockbackResistance);
     }
-
-    //? if <1.21 {
-    @Override public boolean canBreatheUnderwater() { return kind.breathesUnderwater; }
-    //?}
-    //? if <1.21 {
-    @Override public MobType getMobType() {
-        if (kind == LegacyMobKind.LESSER_DREADBEAST) return MobType.ARTHROPOD;
-        return kind.undead ? MobType.UNDEAD : MobType.UNDEFINED;
-    }
-    //?}
 
     private boolean isDread() {
         return kind == LegacyMobKind.DREADLING || isDreadAggregate();

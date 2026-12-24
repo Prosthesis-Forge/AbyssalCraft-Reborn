@@ -5,6 +5,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
@@ -17,23 +19,15 @@ import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -63,7 +57,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
     private final List<Task> tasks = new ArrayList<>();
 
     public static BiomeRitualTasks get(ServerLevel level) {
-        return SavedDataCompat.getOrCreate(level, DATA_NAME, BiomeRitualTasks::new, BiomeRitualTasks::load);
+        return SavedDataCompat.getOrCreate(level, DATA_NAME, BiomeRitualTasks::new);
     }
 
     public static void tick(MinecraftServer server) {
@@ -159,18 +153,14 @@ public final class BiomeRitualTasks extends SavedDataCompat {
     }
 
     @Override
-    protected CompoundTag saveData(CompoundTag tag) {
-        ListTag list = new ListTag();
-        for (Task task : tasks) list.add(task.save());
-        tag.put("Tasks", list);
-        return tag;
+    public void saveData(DataWriter out) {
+        DataWriter.ListWriter list = out.list("Tasks");
+        tasks.forEach(task -> task.save(list.add()));
     }
 
-    public static BiomeRitualTasks load(CompoundTag tag) {
-        BiomeRitualTasks result = new BiomeRitualTasks();
-        ListTag list = tag.getList("Tasks", Tag.TAG_COMPOUND);
-        for (int index = 0; index < list.size(); index++) result.tasks.add(Task.load(list.getCompound(index)));
-        return result;
+    @Override
+    public void loadData(DataReader in) {
+        in.list("Tasks").forEach(entry -> tasks.add(Task.load(entry)));
     }
 
     public enum Kind {
@@ -250,27 +240,25 @@ public final class BiomeRitualTasks extends SavedDataCompat {
             return chunkX > maxChunkX;
         }
 
-        private CompoundTag save() {
-            CompoundTag tag = new CompoundTag();
-            tag.putString("Kind", kind.name());
-            tag.putInt("MinX", minChunkX);
-            tag.putInt("MaxX", maxChunkX);
-            tag.putInt("MinZ", minChunkZ);
-            tag.putInt("MaxZ", maxChunkZ);
-            tag.putInt("X", chunkX);
-            tag.putInt("Z", chunkZ);
-            tag.putInt("SampleY", sampleY);
-            tag.putBoolean("Variant", variant);
-            if (replacement != null) tag.putString("Replacement", replacement.location().toString());
-            return tag;
+        private void save(DataWriter out) {
+            out.putEnum("Kind", kind);
+            out.putInt("MinX", minChunkX);
+            out.putInt("MaxX", maxChunkX);
+            out.putInt("MinZ", minChunkZ);
+            out.putInt("MaxZ", maxChunkZ);
+            out.putInt("X", chunkX);
+            out.putInt("Z", chunkZ);
+            out.putInt("SampleY", sampleY);
+            out.putBoolean("Variant", variant);
+            if (replacement != null) out.putString("Replacement", replacement.location().toString());
         }
 
-        private static Task load(CompoundTag tag) {
-            ResourceKey<Biome> replacement = tag.contains("Replacement")
-                ? ResourceKey.create(Registries.BIOME, ACRef.parse(tag.getString("Replacement"))) : null;
-            return new Task(Kind.valueOf(tag.getString("Kind")),
-                tag.getInt("MinX"), tag.getInt("MaxX"), tag.getInt("MinZ"), tag.getInt("MaxZ"),
-                tag.getInt("X"), tag.getInt("Z"), replacement, tag.getInt("SampleY"), tag.getBoolean("Variant"));
+        private static Task load(DataReader in) {
+            ResourceKey<Biome> replacement = in.has("Replacement")
+                ? ResourceKey.create(Registries.BIOME, ACRef.parse(in.getString("Replacement"))) : null;
+            return new Task(in.getEnum("Kind", Kind.class, Kind.CLEANSING),
+                in.getInt("MinX"), in.getInt("MaxX"), in.getInt("MinZ"), in.getInt("MaxZ"),
+                in.getInt("X"), in.getInt("Z"), replacement, in.getInt("SampleY"), in.getBoolean("Variant"));
         }
     }
 

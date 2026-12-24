@@ -4,8 +4,6 @@ import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -59,14 +57,7 @@ public final class ManifestRitual extends Ritual {
         }
         ItemStack result = new ItemStack(BuiltInRegistries.ITEM.get(manifest.result()));
         if (!manifest.copyCenterData() || center.isEmpty()) return result;
-
-        CompoundTag source = ItemDataCompat.copyData(center);
-        CompoundTag target = ItemDataCompat.copyData(result);
-        for (String key : manifest.copiedDataKeys()) {
-            Tag value = source.get(key);
-            if (value != null) target.put(key, value.copy());
-        }
-        ItemDataCompat.setData(result, target);
+        ItemDataCompat.copy(center, result, manifest.copiedDataKeys());
         return result;
     }
 }

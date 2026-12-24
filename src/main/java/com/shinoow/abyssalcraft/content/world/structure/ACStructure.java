@@ -27,12 +27,7 @@ import com.shinoow.abyssalcraft.content.world.ModWorldgen;
 import com.shinoow.abyssalcraft.content.world.WorldgenConfigGate;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
-/**
- * The single programmatic AbyssalCraft structure (owned by PG-5 / Stage G1). Its {@link StructureKind}
- * field selects the code-built variant; {@link ACStructurePiece} does the block placement. The codec is
- * a version-neutral {@code MapCodec} (the loader {@code StructureType} split is adapted in
- * {@link com.shinoow.abyssalcraft.platform.world.content.StructureCompat}).
- */
+/** Every structure of the mod that is made of templates; its {@link StructureKind} says which one. */
 public class ACStructure extends Structure {
 
     private static final Set<ResourceKey<Biome>> LEGACY_DARKLANDS_BRANCH = Set.of(
@@ -75,12 +70,8 @@ public class ACStructure extends Structure {
         int y = context.chunkGenerator().getFirstOccupiedHeight(x, z,
             Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
         BlockPos origin = new BlockPos(x, y, z);
-        if (kind.usesLegacyTemplate()) {
-            return Optional.of(new GenerationStub(origin, builder -> LegacyStructureLayout.addPieces(
-                kind, context.structureTemplateManager(), context.random(), origin, builder::addPiece)));
-        }
-        return Optional.of(new GenerationStub(origin,
-            builder -> builder.addPiece(new ACStructurePiece(kind, origin))));
+        return Optional.of(new GenerationStub(origin, builder -> LegacyStructureLayout.addPieces(
+            kind, context.structureTemplateManager(), context.random(), origin, builder::addPiece)));
     }
 
     private Optional<GenerationStub> findAbyruinGenerationPoint(GenerationContext context) {

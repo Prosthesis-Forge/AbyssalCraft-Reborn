@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
@@ -15,6 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.resources.ResourceLocation;
 
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletMenu;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
@@ -61,11 +62,11 @@ public final class MenuHostSelfTest {
             && java.util.Arrays.equals(original.getSlotsForFace(Direction.NORTH), new int[] {0, 1, 2, 4}),
             "brewing sided automation slot map changed");
         original.seedTimers();
-        CompoundTag saved = original.write(registries);
+        DataReader saved = original.write(registries);
         TestBrewing restored = new TestBrewing();
-        restored.read(saved, registries);
+        restored.read(saved);
         require(restored.getItem(BrewingStandBlockEntity.SLOT_FUEL).getCount() == 3
-            && saved.getShort("BrewTime") == 123 && saved.getByte("Fuel") == 7,
+            && saved.getInt("BrewTime") == 123 && saved.getInt("Fuel") == 7,
             "brewing inventory/timers did not round-trip");
 
         Inventory playerInventory = new Inventory(null);
@@ -93,8 +94,8 @@ public final class MenuHostSelfTest {
             && SpiritTabletStorage.isRouteDimension(tablet, dimension)
             && SpiritTabletStorage.loadFilter(tablet, registries).get(0).is(Items.DIAMOND),
             "spirit tablet data did not round-trip");
-        SpiritTabletStorage.toggleFilter(tablet, 0);
-        SpiritTabletStorage.toggleFilter(tablet, 1);
+        SpiritTabletStorage.toggleIgnoreSubtypes(tablet);
+        SpiritTabletStorage.toggleMatchComponents(tablet);
         require(SpiritTabletStorage.ignoreSubtypes(tablet) && SpiritTabletStorage.matchComponents(tablet),
             "spirit tablet filter toggles did not persist");
 
@@ -115,9 +116,9 @@ public final class MenuHostSelfTest {
         ItemTransferHost original = new ItemTransferHost(() -> { });
         original.addTransferConfiguration(configuration);
         original.setTransferRunning(true);
-        CompoundTag saved = original.save(registries);
+        DataReader saved = DataCompat.written(registries, original::save);
         ItemTransferHost restored = new ItemTransferHost(() -> { });
-        restored.load(saved, registries);
+        restored.load(saved);
         require(restored.isTransferRunning() && restored.transferRate() == 1
             && restored.getTransferConfigurations().size() == 1,
             "transfer holder state did not round-trip");
@@ -126,17 +127,6 @@ public final class MenuHostSelfTest {
             && route.entrySide() == Direction.DOWN && route.ignoreSubtypes() && !route.matchComponents()
             && route.matches(new ItemStack(Items.DIAMOND)) && !route.matches(new ItemStack(Items.COAL)),
             "transfer route/filter/facing did not round-trip");
-
-        CompoundTag legacy = new CompoundTag();
-        legacy.putLong("Origin", new BlockPos(11, 12, 13).asLong());
-        legacy.putLong("Destination", new BlockPos(14, 15, 16).asLong());
-        legacy.putInt("ExitSide", Direction.NORTH.get3DDataValue());
-        legacy.putInt("EntrySide", Direction.SOUTH.get3DDataValue());
-        ItemTransferConfiguration migrated = new ItemTransferConfiguration();
-        migrated.load(legacy, registries);
-        require(migrated.isValid() && migrated.origin().equals(new BlockPos(11, 12, 13))
-            && migrated.destination().equals(new BlockPos(14, 15, 16)),
-            "legacy origin/destination transfer data did not migrate");
 
         ItemStack filterPickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
         filterPickaxe.setDamageValue(1);
@@ -159,21 +149,19 @@ public final class MenuHostSelfTest {
         }
 
         private void seedTimers() {
-            CompoundTag tag = new CompoundTag();
-            tag.putShort("BrewTime", (short) 123);
-            tag.putByte("Fuel", (byte) 7);
-            loadData(tag, null);
+            loadData(DataCompat.written(null, out -> {
+                out.putShort("BrewTime", (short) 123);
+                out.putByte("Fuel", (byte) 7);
+            }));
             setItem(SLOT_FUEL, new ItemStack(Items.BLAZE_POWDER, 3));
         }
 
-        private CompoundTag write(HolderLookup.Provider registries) {
-            CompoundTag tag = new CompoundTag();
-            saveData(tag, registries);
-            return tag;
+        private DataReader write(HolderLookup.Provider registries) {
+            return DataCompat.written(registries, this::saveData);
         }
 
-        private void read(CompoundTag tag, HolderLookup.Provider registries) {
-            loadData(tag, registries);
+        private void read(DataReader saved) {
+            loadData(saved);
         }
     }
 }

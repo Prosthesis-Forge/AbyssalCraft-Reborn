@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 
@@ -54,11 +55,7 @@ public class AntiGhoul extends ACMob implements AntiEntity {
         var ghoul = GhoulEntities.OMOTHOL_GHOUL.get().create(level);
         if (ghoul == null) return;
         ghoul.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
-        //? if <1.21 {
-        ghoul.finalizeSpawn(level, level.getCurrentDifficultyAt(blockPosition()), MobSpawnType.CONVERSION, null, null);
-        //?} else {
-        /*ghoul.finalizeSpawn(level, level.getCurrentDifficultyAt(blockPosition()), MobSpawnType.CONVERSION, null);
-        *///?}
+        MobSpawnCompat.finalizeSpawn(level, ghoul, MobSpawnType.CONVERSION);
         if (hasCustomName()) ghoul.setCustomName(getCustomName());
         level.addFreshEntity(ghoul);
         discard();

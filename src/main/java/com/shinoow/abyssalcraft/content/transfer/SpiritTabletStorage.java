@@ -1,124 +1,108 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.List;
+
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
+/** The mode, the route being drawn and the filter on a Spirit Tablet. */
 public final class SpiritTabletStorage {
 
     public static final int FILTER_SIZE = 5;
-    private static final String FILTER_KEY = "FilterItems";
+    private static final int MODES = 3;
+    private static final String MODE = "Mode";
+    private static final String ROUTE = "Route";
+    private static final String ROUTE_DIMENSION = "RouteDimension";
+    private static final String ENTRY_SIDE = "EntrySide";
+    private static final String FILTER = "FilterItems";
+    private static final String IGNORE_SUBTYPES = "FilterSubtypes";
+    private static final String MATCH_COMPONENTS = "FilterNBT";
 
     private SpiritTabletStorage() {}
 
     public static int mode(ItemStack tablet) {
-        return Math.floorMod(ItemDataCompat.copyData(tablet).getInt("Mode"), 3);
+        return Math.floorMod(ItemDataCompat.getInt(tablet, MODE, 0), MODES);
     }
 
     public static void setMode(ItemStack tablet, int mode) {
-        CompoundTag tag = ItemDataCompat.copyData(tablet);
-        tag.putInt("Mode", Math.floorMod(mode, 3));
-        ItemDataCompat.setData(tablet, tag);
+        ItemDataCompat.putInt(tablet, MODE, Math.floorMod(mode, MODES));
     }
 
     public static List<BlockPos> route(ItemStack tablet) {
-        long[] positions = ItemDataCompat.copyData(tablet).getLongArray("Route");
-        List<BlockPos> route = new ArrayList<>(positions.length);
-        for (long position : positions) {
-            route.add(BlockPos.of(position));
-        }
-        return Collections.unmodifiableList(route);
+        return Arrays.stream(ItemDataCompat.read(tablet).getLongs(ROUTE)).mapToObj(BlockPos::of).toList();
     }
 
+    /** Adds a point to the route, or starts a new one in another dimension. */
     public static void appendRoute(ItemStack tablet, BlockPos position, Direction entrySide,
                                    ResourceLocation dimension) {
-        CompoundTag tag = ItemDataCompat.copyData(tablet);
-        if (tag.contains("RouteDimension") && !tag.getString("RouteDimension").equals(dimension.toString())) {
-            tag.remove("Route");
-        }
-        long[] oldRoute = tag.getLongArray("Route");
-        long[] route = new long[oldRoute.length + 1];
-        System.arraycopy(oldRoute, 0, route, 0, oldRoute.length);
-        route[oldRoute.length] = position.asLong();
-        tag.putLongArray("Route", route);
-        tag.putInt("EntrySide", entrySide.get3DDataValue());
-        tag.putString("RouteDimension", dimension.toString());
-        ItemDataCompat.setData(tablet, tag);
+        long[] previous = isRouteDimension(tablet, dimension)
+            ? ItemDataCompat.read(tablet).getLongs(ROUTE) : new long[0];
+        long[] route = Arrays.copyOf(previous, previous.length + 1);
+        route[previous.length] = position.asLong();
+        ItemDataCompat.update(tablet, data -> {
+            data.putLongs(ROUTE, route);
+            data.putInt(ENTRY_SIDE, entrySide.get3DDataValue());
+            data.putString(ROUTE_DIMENSION, dimension.toString());
+        });
     }
 
     public static void clearRoute(ItemStack tablet) {
-        CompoundTag tag = ItemDataCompat.copyData(tablet);
-        tag.remove("Route");
-        tag.remove("EntrySide");
-        tag.remove("RouteDimension");
-        ItemDataCompat.setData(tablet, tag);
+        ItemDataCompat.remove(tablet, ROUTE, ENTRY_SIDE, ROUTE_DIMENSION);
     }
 
     public static Direction entrySide(ItemStack tablet) {
-        return Direction.from3DDataValue(ItemDataCompat.copyData(tablet).getInt("EntrySide"));
+        return Direction.from3DDataValue(ItemDataCompat.getInt(tablet, ENTRY_SIDE, 0));
     }
 
     public static boolean isRouteDimension(ItemStack tablet, ResourceLocation dimension) {
-        CompoundTag tag = ItemDataCompat.copyData(tablet);
-        return tag.contains("RouteDimension") && tag.getString("RouteDimension").equals(dimension.toString());
+        return routeDimension(tablet).equals(dimension.toString());
     }
 
+    /** The dimension of the route, or an empty text without a route. */
     public static String routeDimension(ItemStack tablet) {
-        CompoundTag tag = ItemDataCompat.copyData(tablet);
-        return tag.contains("RouteDimension") ? tag.getString("RouteDimension") : "-";
+        return ItemDataCompat.getString(tablet, ROUTE_DIMENSION);
     }
 
     public static boolean ignoreSubtypes(ItemStack tablet) {
-        CompoundTag tag = ItemDataCompat.copyData(tablet);
-        return tag.getBoolean("FilterSubtypes");
+        return ItemDataCompat.read(tablet).getBoolean(IGNORE_SUBTYPES);
     }
 
     public static boolean matchComponents(ItemStack tablet) {
-        CompoundTag tag = ItemDataCompat.copyData(tablet);
-        return tag.contains("FilterNBT") ? tag.getBoolean("FilterNBT") : tag.getBoolean("FilterComponents");
+        return ItemDataCompat.read(tablet).getBoolean(MATCH_COMPONENTS);
     }
 
-    public static void toggleFilter(ItemStack tablet, int id) {
-        CompoundTag tag = ItemDataCompat.copyData(tablet);
-        String key = id == 0 ? "FilterSubtypes" : "FilterNBT";
-        boolean current = tag.getBoolean(key);
-        tag.putBoolean(key, !current);
-        ItemDataCompat.setData(tablet, tag);
+    public static void toggleIgnoreSubtypes(ItemStack tablet) {
+        toggle(tablet, IGNORE_SUBTYPES);
+    }
+
+    public static void toggleMatchComponents(ItemStack tablet) {
+        toggle(tablet, MATCH_COMPONENTS);
+    }
+
+    private static void toggle(ItemStack tablet, String key) {
+        boolean value = !ItemDataCompat.read(tablet).getBoolean(key);
+        ItemDataCompat.update(tablet, data -> data.putBoolean(key, value));
     }
 
     public static NonNullList<ItemStack> loadFilter(ItemStack tablet, HolderLookup.Provider registries) {
         NonNullList<ItemStack> filter = NonNullList.withSize(FILTER_SIZE, ItemStack.EMPTY);
-        CompoundTag root = ItemDataCompat.copyData(tablet);
-        if (root.contains(FILTER_KEY, Tag.TAG_COMPOUND)) {
-            ContainerCompat.loadItems(root.getCompound(FILTER_KEY), filter, registries);
-        }
+        ItemDataCompat.read(tablet, registries).child(FILTER).getItems(filter);
         return filter;
     }
 
     public static int filterCount(ItemStack tablet) {
-        CompoundTag root = ItemDataCompat.copyData(tablet);
-        if (!root.contains(FILTER_KEY, Tag.TAG_COMPOUND)) return 0;
-        return root.getCompound(FILTER_KEY).getList("Items", Tag.TAG_COMPOUND).size();
+        return ItemDataCompat.read(tablet).child(FILTER).itemCount();
     }
 
     public static void saveFilter(ItemStack tablet, NonNullList<ItemStack> filter,
                                   HolderLookup.Provider registries) {
-        CompoundTag filterTag = new CompoundTag();
-        ContainerCompat.saveItems(filterTag, filter, registries);
-        CompoundTag root = ItemDataCompat.copyData(tablet);
-        root.put(FILTER_KEY, filterTag);
-        ItemDataCompat.setData(tablet, root);
+        ItemDataCompat.update(tablet, registries, data -> data.child(FILTER).putItems(filter));
     }
 }

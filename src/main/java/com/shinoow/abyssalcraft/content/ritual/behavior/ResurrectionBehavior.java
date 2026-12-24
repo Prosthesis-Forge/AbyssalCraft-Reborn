@@ -1,10 +1,12 @@
 package com.shinoow.abyssalcraft.content.ritual.behavior;
 
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import net.minecraft.world.entity.MobSpawnType;
 import com.shinoow.abyssalcraft.core.ritual.ManifestRitual;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehavior;
 import com.shinoow.abyssalcraft.core.ritual.RitualHost;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 
@@ -48,12 +50,10 @@ public final class ResurrectionBehavior implements RitualBehavior {
     public boolean canStart(ManifestRitual ritual, Level level, BlockPos altar,
                             Player player, RitualHost host) {
         if (!(level instanceof ServerLevel server) || !ItemNameCompat.hasCustomName(host.ritualCenter())) return false;
-        CompoundTag data = NecromancyData.get(server).getDataForName(host.ritualCenter().getHoverName().getString());
-        if (data == null) return false;
-        int size = data.getInt("ResurrectionRitualCrystalSize");
-        if (size < 0 || size > 2) return false;
+        NecromancyData.Entry entry = NecromancyData.get(server).find(host.ritualCenter().getHoverName().getString());
+        if (entry == null) return false;
         return host.ritualOfferingSnapshot().stream().filter(stack -> !stack.isEmpty())
-            .allMatch(stack -> crystalSize(stack) == size);
+            .allMatch(stack -> crystalSize(stack) == entry.crystalSize());
     }
 
     @Override
@@ -62,17 +62,17 @@ public final class ResurrectionBehavior implements RitualBehavior {
         if (!(level instanceof ServerLevel server)) return;
         String name = host.ritualCenter().getHoverName().getString();
         NecromancyData snapshots = NecromancyData.get(server);
-        CompoundTag data = snapshots.getDataForName(name);
-        if (data == null) throw new IllegalStateException("Missing necromancy snapshot for " + name);
+        NecromancyData.Entry entry = snapshots.find(name);
+        if (entry == null) throw new IllegalStateException("Missing necromancy snapshot for " + name);
 
-        Entity loaded = EntityType.create(data.copy(), server).orElse(null);
+        Entity loaded = EntityDataCompat.create(entry.creature(), server);
         if (!(loaded instanceof Mob mob)) throw new IllegalStateException("Snapshot is not a living mob: " + name);
-        Mob revived = degraded(server, mob, data.getInt("ResurrectionRitualCrystalSize"));
+        Mob revived = degraded(server, mob, entry.crystalSize());
         revived.moveTo(altar.getX() + 0.5D, altar.getY() + 1.0D, altar.getZ() + 0.5D,
             revived.getYRot(), revived.getXRot());
         revived.setHealth(revived.getMaxHealth());
         boolean spawned = spawnAttempt.add(server, revived);
-      clearSnapshotAfterSpawn(snapshots, name, spawned);
+        clearSnapshotAfterSpawn(snapshots, name, spawned);
         if (!spawned) throw new IllegalStateException("Unable to spawn resurrected mob");
 
         LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(server);
@@ -100,7 +100,7 @@ public final class ResurrectionBehavior implements RitualBehavior {
         Mob replacement = type.create(level);
         if (replacement == null) return original;
         replacement.setCustomName(original.getCustomName());
-        MobSpawnCompat.finalizeTriggeredSpawn(level, replacement);
+        MobSpawnCompat.finalizeSpawn(level, replacement, MobSpawnType.TRIGGERED);
         return replacement;
     }
 

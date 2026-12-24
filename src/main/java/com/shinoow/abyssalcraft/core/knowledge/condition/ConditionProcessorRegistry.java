@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.core.knowledge.condition;
 
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -57,17 +58,17 @@ public final class ConditionProcessorRegistry {
 
     private void registerBuiltins() {
         // 0 biome / 1 entity / 2 dimension / 7 artifact / 8 page / 9 whisper / 10 misc: single-string contains.
-        processors.put(0, (c, d, p) -> d.getBiomeTriggers().contains(c.getConditionObject()));
-        processors.put(1, (c, d, p) -> d.getEntityTriggers().contains(c.getConditionObject()));
-        processors.put(2, (c, d, p) -> d.getDimensionTriggers().contains(c.getConditionObject()));
-        processors.put(7, (c, d, p) -> d.getArtifactTriggers().contains(c.getConditionObject()));
-        processors.put(8, (c, d, p) -> d.getPageTriggers().contains(c.getConditionObject()));
-        processors.put(9, (c, d, p) -> d.getWhisperTriggers().contains(c.getConditionObject()));
-        processors.put(10, (c, d, p) -> d.getMiscTriggers().contains(c.getConditionObject()));
+        processors.put(0, (c, d, p) -> d.knows(KnowledgeTopic.BIOME, c.getConditionObject()));
+        processors.put(1, (c, d, p) -> d.knows(KnowledgeTopic.ENTITY, c.getConditionObject()));
+        processors.put(2, (c, d, p) -> d.knows(KnowledgeTopic.DIMENSION, c.getConditionObject()));
+        processors.put(7, (c, d, p) -> d.knows(KnowledgeTopic.ARTIFACT, c.getConditionObject()));
+        processors.put(8, (c, d, p) -> d.knows(KnowledgeTopic.PAGE, c.getConditionObject()));
+        processors.put(9, (c, d, p) -> d.knows(KnowledgeTopic.WHISPER, c.getConditionObject()));
+        processors.put(10, (c, d, p) -> d.knows(KnowledgeTopic.MISC, c.getConditionObject()));
         // 3 multi-biome (any) / 4 multi-entity (any): any of the String[] is triggered.
         processors.put(3, (c, d, p) -> {
             for (String name : (String[]) c.getConditionObject()) {
-                if (d.getBiomeTriggers().contains(name)) {
+                if (d.knows(KnowledgeTopic.BIOME, name)) {
                     return true;
                 }
             }
@@ -75,7 +76,7 @@ public final class ConditionProcessorRegistry {
         });
         processors.put(4, (c, d, p) -> {
             for (String name : (String[]) c.getConditionObject()) {
-                if (d.getEntityTriggers().contains(name)) {
+                if (d.knows(KnowledgeTopic.ENTITY, name)) {
                     return true;
                 }
             }
@@ -87,7 +88,7 @@ public final class ConditionProcessorRegistry {
             }
             KnowledgePredicate predicate = (KnowledgePredicate) c.getConditionObject();
             Registry<Biome> biomes = p.level().registryAccess().registryOrThrow(Registries.BIOME);
-            for (String trigger : d.getBiomeTriggers()) {
+            for (String trigger : d.learned(KnowledgeTopic.BIOME)) {
                 if (matchesRegistered(predicate, trigger, biomes)) {
                     return true;
                 }
@@ -96,7 +97,7 @@ public final class ConditionProcessorRegistry {
         });
         processors.put(6, (c, d, p) -> {
             KnowledgePredicate predicate = (KnowledgePredicate) c.getConditionObject();
-            for (String trigger : d.getEntityTriggers()) {
+            for (String trigger : d.learned(KnowledgeTopic.ENTITY)) {
                 if (matchesRegistered(predicate, trigger, BuiltInRegistries.ENTITY_TYPE)) {
                     return true;
                 }
@@ -106,7 +107,7 @@ public final class ConditionProcessorRegistry {
         // 11 mandatory multi-entity (all): every String[] entry must be triggered.
         processors.put(11, (c, d, p) -> {
             for (String name : (String[]) c.getConditionObject()) {
-                if (!d.getEntityTriggers().contains(name)) {
+                if (!d.knows(KnowledgeTopic.ENTITY, name)) {
                     return false;
                 }
             }

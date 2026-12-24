@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 
 /** Persistent host for a structure sealing lock's one-way unlocked state. */
@@ -44,22 +44,22 @@ public final class SealingLockBlockEntity extends BlockEntityCompat {
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        saveMarkerData(tag);
+    protected void saveData(DataWriter out) {
+        saveMarkerData(out);
     }
 
-    public void saveMarkerData(CompoundTag tag) {
-        tag.putBoolean("Unlocked", unlocked);
-        tag.putString("MarkerTarget", markerTarget);
+    public void saveMarkerData(DataWriter out) {
+        out.putBoolean("Unlocked", unlocked);
+        out.putString("MarkerTarget", markerTarget);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        loadMarkerData(tag);
+    protected void loadData(DataReader in) {
+        loadMarkerData(in);
     }
 
-    public void loadMarkerData(CompoundTag tag) {
-        unlocked = tag.getBoolean("Unlocked");
-        markerTarget = tag.contains("MarkerTarget") ? tag.getString("MarkerTarget") : "locked";
+    public void loadMarkerData(DataReader in) {
+        unlocked = in.getBoolean("Unlocked");
+        markerTarget = in.getString("MarkerTarget", "locked");
     }
 }

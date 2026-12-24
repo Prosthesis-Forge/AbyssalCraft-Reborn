@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -198,7 +198,7 @@ public final class RitualIngredient {
     private static boolean sameData(ItemStack provided, ItemStack required) {
         ItemStack normalizedProvided = provided.copyWithCount(1);
         ItemStack normalizedRequired = required.copyWithCount(1);
-        return ContainerCompat.canStack(normalizedProvided, normalizedRequired);
+        return ItemDataCompat.isSame(normalizedProvided, normalizedRequired);
     }
 
     private static int positive(int count) {

@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
 import java.util.stream.IntStream;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
@@ -10,7 +12,6 @@ import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -164,16 +165,16 @@ public class StateTransformerBlockEntity extends InventoryBlockEntity
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveData(tag, registries);
-        tag.putInt("ProcessingTime", processingTime);
-        tag.putInt("Mode", mode);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("ProcessingTime", processingTime);
+        out.putInt("Mode", mode);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadData(tag, registries);
-        processingTime = Math.max(0, Math.min(PROCESS_DURATION - 1, tag.getInt("ProcessingTime")));
-        mode = tag.getInt("Mode") == MODE_EXTRACT ? MODE_EXTRACT : MODE_INSERT;
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        processingTime = Math.max(0, Math.min(PROCESS_DURATION - 1, in.getInt("ProcessingTime")));
+        mode = in.getInt("Mode") == MODE_EXTRACT ? MODE_EXTRACT : MODE_INSERT;
     }
 }

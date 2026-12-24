@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.energy.disruption;
 import java.util.List;
 
 import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
+import net.minecraft.world.entity.MobSpawnType;
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.TamableCompat;
@@ -72,7 +73,7 @@ public final class AnimalCorruptionDisruption extends Disruption {
         }
         replacement.setPersistenceRequired();
         if (finalizeSpawn) {
-            MobSpawnCompat.finalizeSpawnerSpawn(server, replacement);
+            MobSpawnCompat.finalizeSpawn(server, replacement, MobSpawnType.SPAWNER);
         }
         if (server.addFreshEntity(replacement)) {
             animal.discard();

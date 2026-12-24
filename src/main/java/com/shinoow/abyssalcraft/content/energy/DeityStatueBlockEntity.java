@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.content.energy;
 import java.util.List;
 import java.util.Set;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
@@ -17,8 +19,6 @@ import com.shinoow.abyssalcraft.core.energy.place.IStructureComponent;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
@@ -206,21 +206,19 @@ public class DeityStatueBlockEntity extends ACBlockEntity
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("Timer", timer);
-        manipulatorState.save(tag);
-        tag.putBoolean("IsMultiblock", inMultiblock);
-        if (basePosition != null) {
-            tag.putLong("BasePosition", basePosition.asLong());
-        }
+    protected void saveData(DataWriter out) {
+        out.putInt("Timer", timer);
+        manipulatorState.save(out);
+        out.putBoolean("IsMultiblock", inMultiblock);
+        out.putPos("BasePosition", basePosition);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        timer = tag.getInt("Timer");
-        manipulatorState.load(tag);
-        inMultiblock = tag.getBoolean("IsMultiblock");
-        basePosition = tag.contains("BasePosition") ? BlockPos.of(tag.getLong("BasePosition")) : null;
+    protected void loadData(DataReader in) {
+        timer = in.getInt("Timer");
+        manipulatorState.load(in);
+        inMultiblock = in.getBoolean("IsMultiblock");
+        basePosition = in.getPos("BasePosition");
     }
 
     private void triggerDisruption() {

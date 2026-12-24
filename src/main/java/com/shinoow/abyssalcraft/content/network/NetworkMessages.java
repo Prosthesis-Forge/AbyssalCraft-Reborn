@@ -12,13 +12,13 @@ import com.shinoow.abyssalcraft.content.ritual.network.RitualStartMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
 import com.shinoow.abyssalcraft.content.spell.network.MobSpellMessage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
-import com.shinoow.abyssalcraft.content.transfer.network.DisplayRoutesMessage;
+import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 import com.shinoow.abyssalcraft.core.energy.network.DisruptionMessage;
 import com.shinoow.abyssalcraft.core.energy.network.PEStreamMessage;
 import com.shinoow.abyssalcraft.core.knowledge.network.KnowledgeUnlockMessage;
-import com.shinoow.abyssalcraft.core.knowledge.network.NecroDataCapMessage;
+import com.shinoow.abyssalcraft.core.knowledge.network.KnowledgeSnapshotMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.core.network.LineEffectMessage;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel.ACPacket;
@@ -48,9 +48,9 @@ public final class NetworkMessages {
         toClient(DisruptionMessage.class, DisruptionMessage::new);
         toClient(EvilSheepMessage.class, EvilSheepMessage::new);
         toClient(KnowledgeUnlockMessage.class, KnowledgeUnlockMessage::new);
-        toClient(NecroDataCapMessage.class, NecroDataCapMessage::new);
+        toClient(KnowledgeSnapshotMessage.class, KnowledgeSnapshotMessage::new);
         toClient(PEStreamMessage.class, PEStreamMessage::new);
-        toClient(DisplayRoutesMessage.class, DisplayRoutesMessage::new);
+        toClient(DisplayRouteMessage.class, DisplayRouteMessage::new);
         toClient(LineEffectMessage.class, LineEffectMessage::new);
     }
 

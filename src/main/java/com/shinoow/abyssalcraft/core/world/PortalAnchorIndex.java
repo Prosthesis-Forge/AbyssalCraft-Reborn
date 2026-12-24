@@ -9,14 +9,13 @@ import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
 
 /** Persistent per-dimension index of active portal anchors. */
@@ -27,7 +26,7 @@ public final class PortalAnchorIndex extends SavedDataCompat {
     private final Map<Long, ResourceKey<Level>> destinations = new LinkedHashMap<>();
 
     public static PortalAnchorIndex get(ServerLevel level) {
-        return SavedDataCompat.getOrCreate(level, DATA_NAME, PortalAnchorIndex::new, PortalAnchorIndex::load);
+        return SavedDataCompat.getOrCreate(level, DATA_NAME, PortalAnchorIndex::new);
     }
 
     public void register(BlockPos pos, ResourceKey<Level> destination) {
@@ -76,31 +75,21 @@ public final class PortalAnchorIndex extends SavedDataCompat {
     }
 
     @Override
-    protected CompoundTag saveData(CompoundTag tag) {
-        ListTag anchors = new ListTag();
+    public void saveData(DataWriter out) {
+        DataWriter.ListWriter anchors = out.list("Anchors");
         destinations.forEach((position, destination) -> {
-            CompoundTag anchor = new CompoundTag();
+            DataWriter anchor = anchors.add();
             anchor.putLong("Position", position);
             anchor.putString("Destination", destination.location().toString());
-            anchors.add(anchor);
         });
-        tag.put("Anchors", anchors);
-        return tag;
     }
 
-    private static PortalAnchorIndex load(CompoundTag tag) {
-        PortalAnchorIndex index = new PortalAnchorIndex();
-        ListTag anchors = tag.getList("Anchors", Tag.TAG_COMPOUND);
-        for (int i = 0; i < anchors.size(); i++) {
-            CompoundTag anchor = anchors.getCompound(i);
-            try {
-                ResourceKey<Level> destination = ResourceKey.create(Registries.DIMENSION,
-                    ACRef.parse(anchor.getString("Destination")));
-                index.destinations.put(anchor.getLong("Position"), destination);
-            } catch (RuntimeException ignored) {
-                // Invalid legacy or manually edited entries are dropped on the next save.
-            }
+    @Override
+    public void loadData(DataReader in) {
+        for (DataReader anchor : in.list("Anchors")) {
+            ResourceLocation destination = ResourceLocation.tryParse(anchor.getString("Destination"));
+            if (destination == null) continue;
+            destinations.put(anchor.getLong("Position", 0L), ResourceKey.create(Registries.DIMENSION, destination));
         }
-        return index;
     }
 }

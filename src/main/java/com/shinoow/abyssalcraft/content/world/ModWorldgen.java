@@ -25,7 +25,6 @@ import com.shinoow.abyssalcraft.content.world.feature.MiniPillarFeature;
 import com.shinoow.abyssalcraft.content.world.feature.MonolithFeature;
 import com.shinoow.abyssalcraft.content.world.feature.StalagmiteFeature;
 import com.shinoow.abyssalcraft.content.world.structure.ACStructure;
-import com.shinoow.abyssalcraft.content.world.structure.ACStructurePiece;
 import com.shinoow.abyssalcraft.content.world.structure.LegacyTemplatePiece;
 
 /**
@@ -101,18 +100,5 @@ public final class ModWorldgen {
         STRUCTURE_TYPES.register("structure", () -> StructureCompat.structureType(ACStructure.CODEC));
     /** The block-placing piece type for {@link ACStructure}. */
     public static final Supplier<StructurePieceType> AC_PIECE =
-        STRUCTURE_PIECES.register("piece", () -> (StructurePieceType) (context, tag) ->
-            tag.contains("LegacyTemplate")
-                || tag.contains("Kind") && StructureKindUsesTemplate.uses(tag.getString("Kind"))
-                ? new LegacyTemplatePiece(context, tag) : new ACStructurePiece(context, tag));
-
-    private static final class StructureKindUsesTemplate {
-        private static boolean uses(String name) {
-            try {
-                return com.shinoow.abyssalcraft.content.world.structure.StructureKind.valueOf(name).usesLegacyTemplate();
-            } catch (IllegalArgumentException ignored) {
-                return false;
-            }
-        }
-    }
+        STRUCTURE_PIECES.register("piece", () -> (StructurePieceType) LegacyTemplatePiece::new);
 }

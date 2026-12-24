@@ -5,15 +5,17 @@ import java.util.List;
 import java.util.UUID;
 
 import com.mojang.logging.LogUtils;
+import com.shinoow.abyssalcraft.core.knowledge.NecroData;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualStartMessage;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.core.knowledge.NecroDataCapability;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
@@ -27,10 +29,8 @@ import com.shinoow.abyssalcraft.core.ritual.RitualIngredient;
 import com.shinoow.abyssalcraft.core.ritual.RitualRegistry;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -294,13 +294,13 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
 
     private static boolean sameStack(ItemStack first, ItemStack second) {
         if (first.isEmpty() || second.isEmpty()) return first.isEmpty() && second.isEmpty();
-        return ContainerCompat.canStack(first, second) && first.getCount() == second.getCount();
+        return ItemDataCompat.isSame(first, second) && first.getCount() == second.getCount();
     }
 
     private static boolean researchUnlocked(Ritual ritual, Player player, int bookType) {
         if (ritual.researchId() == null) return true;
         IResearchItem research = ResearchRegistry.instance().getResearchItemById(ritual.researchId());
-        return research != null && KnowledgeGate.isUnlocked(NecroDataCapability.get(player), research, player, bookType);
+        return research != null && KnowledgeGate.isUnlocked(NecroData.of(player), research, player, bookType);
     }
 
     private static Mob findSacrifice(Level level, BlockPos pos) {
@@ -431,47 +431,35 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        ContainerCompat.saveItems(tag, center, registries);
-        CompoundTag snapshot = new CompoundTag();
-        ContainerCompat.saveItems(snapshot, offeringSnapshot, registries);
-        tag.put("OfferingSnapshot", snapshot);
-        CompoundTag locked = new CompoundTag();
-        ContainerCompat.saveItems(locked, lockedCenter, registries);
-        tag.put("LockedCenter", locked);
-        tag.putString("CeremonyPhase", phase.name());
-        tag.putString("Ritual", ritualId);
-        if (userUuid != null) tag.putUUID("RitualUser", userUuid);
-        if (sacrificeUuid != null) tag.putUUID("RitualSacrifice", sacrificeUuid);
-        tag.putInt("RitualTicks", ritualTicks);
-        tag.putInt("RitualDuration", durationTicks);
-        tag.putFloat("ConsumedEnergy", consumedEnergy);
-        tag.putFloat("EnergyPerSecond", energyPerSecond);
-        tag.putBoolean("SacrificeDead", sacrificeDead);
+    protected void saveData(DataWriter out) {
+        out.putItems(center);
+        out.child("OfferingSnapshot").putItems(offeringSnapshot);
+        out.child("LockedCenter").putItems(lockedCenter);
+        out.putString("CeremonyPhase", phase.name());
+        out.putString("Ritual", ritualId);
+        out.putUuid("RitualUser", userUuid);
+        out.putUuid("RitualSacrifice", sacrificeUuid);
+        out.putInt("RitualTicks", ritualTicks);
+        out.putInt("RitualDuration", durationTicks);
+        out.putFloat("ConsumedEnergy", consumedEnergy);
+        out.putFloat("EnergyPerSecond", energyPerSecond);
+        out.putBoolean("SacrificeDead", sacrificeDead);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        ContainerCompat.loadItems(tag, center, registries);
-        if (tag.contains("OfferingSnapshot")) {
-            ContainerCompat.loadItems(tag.getCompound("OfferingSnapshot"), offeringSnapshot, registries);
-        }
-        if (tag.contains("LockedCenter")) {
-            ContainerCompat.loadItems(tag.getCompound("LockedCenter"), lockedCenter, registries);
-        }
-        try {
-            phase = CeremonyPhase.valueOf(tag.getString("CeremonyPhase"));
-        } catch (IllegalArgumentException exception) {
-            phase = CeremonyPhase.IDLE;
-        }
-        ritualId = tag.getString("Ritual");
-        userUuid = tag.hasUUID("RitualUser") ? tag.getUUID("RitualUser") : null;
-        sacrificeUuid = tag.hasUUID("RitualSacrifice") ? tag.getUUID("RitualSacrifice") : null;
-        ritualTicks = tag.getInt("RitualTicks");
-        durationTicks = tag.getInt("RitualDuration");
-        consumedEnergy = tag.getFloat("ConsumedEnergy");
-        energyPerSecond = tag.getFloat("EnergyPerSecond");
-        sacrificeDead = tag.getBoolean("SacrificeDead");
+    protected void loadData(DataReader in) {
+        in.getItems(center);
+        in.child("OfferingSnapshot").getItems(offeringSnapshot);
+        in.child("LockedCenter").getItems(lockedCenter);
+        phase = in.getEnum("CeremonyPhase", CeremonyPhase.class, CeremonyPhase.IDLE);
+        ritualId = in.getString("Ritual");
+        userUuid = in.getUuid("RitualUser");
+        sacrificeUuid = in.getUuid("RitualSacrifice");
+        ritualTicks = in.getInt("RitualTicks");
+        durationTicks = in.getInt("RitualDuration");
+        consumedEnergy = in.getFloat("ConsumedEnergy");
+        energyPerSecond = in.getFloat("EnergyPerSecond");
+        sacrificeDead = in.getBoolean("SacrificeDead");
         sacrificeSeenSinceLoad = false;
         if (phase != CeremonyPhase.IDLE && (ritualId.isBlank() || userUuid == null || durationTicks < 1)) {
             resetCeremony();

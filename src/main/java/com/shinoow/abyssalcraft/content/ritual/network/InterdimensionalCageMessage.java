@@ -3,11 +3,9 @@ package com.shinoow.abyssalcraft.content.ritual.network;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -15,11 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Client &rarr; server: activate the Interdimensional Cage held in {@code hand} on the entity with
- * network {@code id} (owned by PS-1). Serialization is faithful; the capture effect is deferred until
- * the energy-container API + cage item are ported.
- */
+/** Asks to catch the creature a player looks at with the cage in their hand. */
 public class InterdimensionalCageMessage implements NetworkChannel.ACPacket {
 
     private final int id;
@@ -46,7 +40,7 @@ public class InterdimensionalCageMessage implements NetworkChannel.ACPacket {
         if (!(ctx.player() instanceof ServerPlayer player)) return;
         ItemStack stack = player.getItemInHand(hand);
         if (!(stack.getItem() instanceof InterdimensionalCageItem cage)
-            || ItemDataCompat.copyData(stack).contains(InterdimensionalCageItem.ENTITY_KEY)
+            || InterdimensionalCageItem.hasCreature(stack)
             || !(player.level().getEntity(id) instanceof LivingEntity target)
             || target instanceof Player || !target.isAlive() || target.level() != player.level()
             || CreatureKinds.isBoss(target) || target.isPassenger() || target.isVehicle()
@@ -55,13 +49,6 @@ public class InterdimensionalCageMessage implements NetworkChannel.ACPacket {
                 BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()))) return;
         float cost = InterdimensionalCageItem.energyCost(target);
         if (cage.getContainedEnergy(stack) < cost) return;
-        CompoundTag entityTag = target.saveWithoutId(new CompoundTag());
-        entityTag.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
-        if (cage.consumeEnergy(stack, cost) + 0.001F < cost) return;
-        CompoundTag root = ItemDataCompat.copyData(stack);
-        root.put(InterdimensionalCageItem.ENTITY_KEY, entityTag);
-        root.putString(InterdimensionalCageItem.ENTITY_NAME_KEY, target.getName().getString());
-        ItemDataCompat.setData(stack, root);
-        target.discard();
+        if (cage.consumeEnergy(stack, cost) + 0.001F >= cost) InterdimensionalCageItem.capture(stack, target);
     }
 }

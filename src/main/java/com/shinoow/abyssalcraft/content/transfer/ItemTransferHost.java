@@ -4,10 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 
 /**
  * The queryable "item-transfer capability" (owned by PC-4): implemented by block entities that host
@@ -65,27 +63,21 @@ public final class ItemTransferHost {
         return configurations.isEmpty() && !running;
     }
 
-    public CompoundTag save(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        ListTag routes = new ListTag();
-        for (ItemTransferConfiguration configuration : configurations) {
-            routes.add(configuration.save(new CompoundTag(), registries));
-        }
-        tag.put("Configurations", routes);
-        tag.putBoolean("Running", running);
-        return tag;
+    public void save(DataWriter out) {
+        DataWriter.ListWriter routes = out.list("Configurations");
+        configurations.forEach(configuration -> configuration.save(routes.add()));
+        out.putBoolean("Running", running);
     }
 
-    public void load(CompoundTag tag, HolderLookup.Provider registries) {
+    public void load(DataReader in) {
         configurations.clear();
-        ListTag routes = tag.getList("Configurations", Tag.TAG_COMPOUND);
-        for (int index = 0; index < routes.size(); index++) {
+        for (DataReader entry : in.list("Configurations")) {
             ItemTransferConfiguration configuration = new ItemTransferConfiguration();
-            configuration.load(routes.getCompound(index), registries);
+            configuration.load(entry);
             if (configuration.isValid()) {
                 configurations.add(configuration);
             }
         }
-        running = tag.getBoolean("Running");
+        running = in.getBoolean("Running");
     }
 }

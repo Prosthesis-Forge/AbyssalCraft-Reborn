@@ -4,7 +4,6 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,6 +12,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
@@ -85,18 +86,18 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
         if (!parent.level().isClientSide && parent.isAlive() && parent.hurtTime == 0) attackWithParts();
     }
 
-    void save(CompoundTag tag) {
-        tag.putDouble("DragonTargetX", targetX);
-        tag.putDouble("DragonTargetY", targetY);
-        tag.putDouble("DragonTargetZ", targetZ);
-        if (healingPartner != null) tag.putUUID("HealingPartner", healingPartner);
+    void save(DataWriter out) {
+        out.putDouble("DragonTargetX", targetX);
+        out.putDouble("DragonTargetY", targetY);
+        out.putDouble("DragonTargetZ", targetZ);
+        out.putUuid("HealingPartner", healingPartner);
     }
 
-    void load(CompoundTag tag) {
-        targetX = tag.contains("DragonTargetX") ? tag.getDouble("DragonTargetX") : parent.getX();
-        targetY = tag.contains("DragonTargetY") ? tag.getDouble("DragonTargetY") : 100.0D;
-        targetZ = tag.contains("DragonTargetZ") ? tag.getDouble("DragonTargetZ") : parent.getZ();
-        healingPartner = tag.hasUUID("HealingPartner") ? tag.getUUID("HealingPartner") : null;
+    void load(DataReader in) {
+        targetX = in.getDouble("DragonTargetX", parent.getX());
+        targetY = in.getDouble("DragonTargetY", 100.0D);
+        targetZ = in.getDouble("DragonTargetZ", parent.getZ());
+        healingPartner = in.getUuid("HealingPartner");
     }
 
     private void recordMovement() {

@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -55,12 +54,12 @@ public class RitualPedestalBlockEntity extends ACBlockEntity implements RitualPe
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        ContainerCompat.saveItems(tag, items, registries);
+    protected void saveData(DataWriter out) {
+        out.putItems(items);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        ContainerCompat.loadItems(tag, items, registries);
+    protected void loadData(DataReader in) {
+        in.getItems(items);
     }
 }

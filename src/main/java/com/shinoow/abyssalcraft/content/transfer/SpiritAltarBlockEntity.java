@@ -4,14 +4,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.transfer.ItemTransferAttachmentCompat;
@@ -119,12 +119,12 @@ public final class SpiritAltarBlockEntity extends ACBlockEntity implements Ticki
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putBoolean("Enabled", enabled);
+    protected void saveData(DataWriter out) {
+        out.putBoolean("Enabled", enabled);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        enabled = tag.getBoolean("Enabled");
+    protected void loadData(DataReader in) {
+        enabled = in.getBoolean("Enabled");
     }
 }

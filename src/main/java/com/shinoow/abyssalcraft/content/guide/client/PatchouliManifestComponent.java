@@ -9,7 +9,7 @@ import java.util.function.UnaryOperator;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
@@ -199,8 +199,8 @@ public final class PatchouliManifestComponent implements ICustomComponent {
         }
         drawCentered(graphics, Component.translatable(research.getName()), y);
         drawLines(graphics, List.of(Component.translatable(
-            ResearchAdvancementCompat.conditionTranslationKey(research),
-            ResearchAdvancementCompat.conditionTarget(research))), y + 18);
+            ResearchAdvancements.conditionTranslationKey(research),
+            ResearchAdvancements.conditionTarget(research))), y + 18);
     }
 
     private static List<ItemStack> structureStacks(IPlaceOfPower structure) {

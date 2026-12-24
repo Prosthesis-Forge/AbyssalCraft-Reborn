@@ -2,11 +2,11 @@ package com.shinoow.abyssalcraft.content.world.portal;
 
 import java.util.UUID;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
 import com.shinoow.abyssalcraft.core.world.ReturnAnchor;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -151,18 +151,18 @@ public final class PortalAnchorBlockEntity extends BlockEntityCompat implements 
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        if (destination != null) tag.putString("Destination", destination.location().toString());
-        tag.putInt("Color", color);
-        if (portalUuid != null) tag.putUUID("Portal", portalUuid);
+    protected void saveData(DataWriter out) {
+        if (destination != null) out.putString("Destination", destination.location().toString());
+        out.putInt("Color", color);
+        out.putUuid("Portal", portalUuid);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadData(DataReader in) {
         destination = DimensionDataRegistry.instance()
-            .parseRegisteredDimension(tag.getString("Destination")).orElse(null);
-        color = tag.contains("Color") ? tag.getInt("Color") : 0xFFFFFFFF;
-        portalUuid = tag.hasUUID("Portal") ? tag.getUUID("Portal") : null;
+            .parseRegisteredDimension(in.getString("Destination")).orElse(null);
+        color = in.getInt("Color", 0xFFFFFFFF);
+        portalUuid = in.getUuid("Portal");
     }
 
     public enum ActivationResult {

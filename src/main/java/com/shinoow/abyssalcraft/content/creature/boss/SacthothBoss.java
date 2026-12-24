@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -16,11 +16,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
@@ -83,15 +84,15 @@ public final class SacthothBoss extends BossMob {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("BreathTimer", breathTimer);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("BreathTimer", breathTimer);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        breathTimer = tag.getInt("BreathTimer");
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        breathTimer = in.getInt("BreathTimer");
     }
 
     @Override
@@ -122,7 +123,7 @@ public final class SacthothBoss extends BossMob {
         net.minecraft.world.entity.Mob shadow = type.create(level);
         if (shadow == null) return;
         shadow.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
-        MobSpawnCompat.finalizeSpawnerSpawn(level, shadow);
+        MobSpawnCompat.finalizeSpawn(level, shadow, MobSpawnType.SPAWNER);
         level.addFreshEntity(shadow);
     }
 

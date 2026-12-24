@@ -2,11 +2,13 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
@@ -15,8 +17,6 @@ import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
@@ -142,7 +142,7 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
 
     private boolean canOutput(int slot, ItemStack result) {
         ItemStack output = getItem(slot);
-        return output.isEmpty() || ContainerCompat.canStack(output, result)
+        return output.isEmpty() || ItemDataCompat.isSame(output, result)
             && output.getCount() + result.getCount() <= output.getMaxStackSize();
     }
 
@@ -221,18 +221,18 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
     }
 
     @Override
-    protected void saveEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("TicksExisted", ticksExisted);
+    protected void saveEnergyData(DataWriter out) {
+        out.putInt("TicksExisted", ticksExisted);
         for (RendingEnergyType type : RendingEnergyType.values()) {
-            tag.putInt(type.dataKey(), getRendingEnergy(type));
+            out.putInt(type.dataKey(), getRendingEnergy(type));
         }
     }
 
     @Override
-    protected void loadEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        ticksExisted = Math.max(0, tag.getInt("TicksExisted"));
+    protected void loadEnergyData(DataReader in) {
+        ticksExisted = Math.max(0, in.getInt("TicksExisted"));
         for (RendingEnergyType type : RendingEnergyType.values()) {
-            rendingEnergy[type.ordinal()] = Math.max(0, tag.getInt(type.dataKey()));
+            rendingEnergy[type.ordinal()] = Math.max(0, in.getInt(type.dataKey()));
         }
     }
 }

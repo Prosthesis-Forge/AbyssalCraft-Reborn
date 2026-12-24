@@ -1,12 +1,12 @@
 package com.shinoow.abyssalcraft.content.energy;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
 
@@ -41,18 +41,18 @@ public abstract class EnergyBlockEntity extends ACBlockEntity implements IEnergy
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putFloat("PotEnergy", energy);
-        saveEnergyData(tag, registries);
+    protected void saveData(DataWriter out) {
+        out.putFloat("PotEnergy", energy);
+        saveEnergyData(out);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        energy = Mth.clamp(tag.getFloat("PotEnergy"), 0.0F, maxEnergy);
-        loadEnergyData(tag, registries);
+    protected void loadData(DataReader in) {
+        energy = Mth.clamp(in.getFloat("PotEnergy"), 0.0F, maxEnergy);
+        loadEnergyData(in);
     }
 
-    protected void saveEnergyData(CompoundTag tag, HolderLookup.Provider registries) {}
+    protected void saveEnergyData(DataWriter out) {}
 
-    protected void loadEnergyData(CompoundTag tag, HolderLookup.Provider registries) {}
+    protected void loadEnergyData(DataReader in) {}
 }

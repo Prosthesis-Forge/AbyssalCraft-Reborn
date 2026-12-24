@@ -2,13 +2,15 @@ package com.shinoow.abyssalcraft.content.creature.misc;
 
 import java.util.UUID;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -173,13 +175,7 @@ public class PrimedODB extends ACSimpleEntity {
             if (sacthoth != null) {
                 sacthoth.moveTo(center.getX() + 0.5D, center.getY() + 1.0D, center.getZ() + 0.5D,
                     getYRot(), getXRot());
-                //? if <1.21 {
-                sacthoth.finalizeSpawn(server, server.getCurrentDifficultyAt(center),
-                    MobSpawnType.TRIGGERED, null, null);
-                //?} else {
-                /*sacthoth.finalizeSpawn(server, server.getCurrentDifficultyAt(center),
-                    MobSpawnType.TRIGGERED, null);
-                *///?}
+                MobSpawnCompat.finalizeSpawn(server, sacthoth, MobSpawnType.TRIGGERED);
                 server.addFreshEntity(sacthoth);
             }
         }
@@ -192,29 +188,29 @@ public class PrimedODB extends ACSimpleEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putShort("Fuse", (short) fuse);
-        if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
-        tag.putBoolean("Detonating", detonating);
-        tag.putBoolean("BlastApplied", blastApplied);
-        tag.putInt("Radius", radius);
-        tag.putInt("ScanX", scanX);
-        tag.putInt("ScanY", scanY);
-        tag.putInt("ScanZ", scanZ);
-        tag.putInt("ScanZMax", scanZMax);
+    protected void saveData(DataWriter out) {
+        out.putShort("Fuse", (short) fuse);
+        out.putUuid("Owner", ownerUuid);
+        out.putBoolean("Detonating", detonating);
+        out.putBoolean("BlastApplied", blastApplied);
+        out.putInt("Radius", radius);
+        out.putInt("ScanX", scanX);
+        out.putInt("ScanY", scanY);
+        out.putInt("ScanZ", scanZ);
+        out.putInt("ScanZMax", scanZMax);
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        fuse = tag.getShort("Fuse");
-        ownerUuid = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
-        detonating = tag.getBoolean("Detonating");
-        blastApplied = tag.getBoolean("BlastApplied");
-        radius = tag.getInt("Radius");
-        scanX = tag.getInt("ScanX");
-        scanY = tag.getInt("ScanY");
-        scanZ = tag.getInt("ScanZ");
-        scanZMax = tag.getInt("ScanZMax");
+    protected void loadData(DataReader in) {
+        fuse = in.getShort("Fuse", (short) 0);
+        ownerUuid = in.getUuid("Owner");
+        detonating = in.getBoolean("Detonating");
+        blastApplied = in.getBoolean("BlastApplied");
+        radius = in.getInt("Radius");
+        scanX = in.getInt("ScanX");
+        scanY = in.getInt("ScanY");
+        scanZ = in.getInt("ScanZ");
+        scanZMax = in.getInt("ScanZMax");
         if (detonating) {
             noPhysics = true;
             setDeltaMovement(Vec3.ZERO);

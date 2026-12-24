@@ -8,8 +8,8 @@ import com.shinoow.abyssalcraft.core.ritual.RitualHost;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 
+import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -37,9 +37,9 @@ public final class ResurrectionLiveFixture {
     public static Result run(MinecraftServer server) {
         ServerLevel level = server.overworld();
         NecromancyData snapshots = NecromancyData.get(level);
-        CompoundTag restart = snapshots.getDataForName(RESTART_PROBE);
+        NecromancyData.Entry restart = snapshots.find(RESTART_PROBE);
         if (restart != null) {
-            require(restart.getBoolean("FixtureSaved"), "SavedData restart probe changed");
+            require(restart.creature().contains("FixtureSaved"), "SavedData restart probe changed");
             snapshots.clearEntry(RESTART_PROBE);
             cleanup(level, level.getSharedSpawnPos());
             System.out.println("RR_RESURRECTION_LIVE_FIXTURE_OK spawn=1 failureRetained=1 successCleared=1 restart=ok");
@@ -57,9 +57,7 @@ public final class ResurrectionLiveFixture {
         require(source != null, "unable to create source zombie");
         source.setCustomName(Component.literal(ENTITY_NAME));
         source.getPersistentData().putInt("Reanimations", 4);
-        CompoundTag entityTag = source.saveWithoutId(new CompoundTag());
-        entityTag.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(source.getType()).toString());
-        snapshots.storeData(snapshotName, entityTag, 1);
+        snapshots.storeData(snapshotName, EntityDataCompat.save(source), 1);
         Entity[] failedSpawn = new Entity[1];
         ResurrectionBehavior failure = new ResurrectionBehavior((ignored, count) -> true,
             (ignored, entity) -> {
@@ -69,14 +67,14 @@ public final class ResurrectionLiveFixture {
         expectSpawnFailure(() -> failure.complete(null, level, altar, null, failedHost));
         require(failedSpawn[0] != null && failedSpawn[0].getType() == LegacyEntities.GREATER_DREAD_SPAWN.get(),
             "forced degradation did not replace the deserialized entity");
-        require(snapshots.getDataForName(snapshotName) != null,
+        require(snapshots.find(snapshotName) != null,
             "failed addFreshEntity removed the snapshot");
 
         FixtureHost successfulHost = new FixtureHost();
         ResurrectionBehavior success = new ResurrectionBehavior((ignored, count) -> true,
             ServerLevel::addFreshEntity);
         success.complete(null, level, altar, null, successfulHost);
-        require(snapshots.getDataForName(snapshotName) == null, "successful spawn retained the snapshot");
+        require(snapshots.find(snapshotName) == null, "successful spawn retained the snapshot");
         require(successfulHost.ritualCenter().isEmpty(), "successful completion retained the ritual center");
         require(level.getEntitiesOfClass(Mob.class, new AABB(altar).inflate(8.0D),
             entity -> ENTITY_NAME.equals(entity.getName().getString())

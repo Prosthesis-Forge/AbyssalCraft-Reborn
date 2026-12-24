@@ -1,177 +1,88 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.knowledge.PlayerDataCompat;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.player.Player;
 
 /**
- * The necrodata capability's data (owned by PS-2), a thin fork-free view over the player's neutral
- * {@link CompoundTag} (attached by {@code platform/PlayerDataCompat}). Mutations write straight into the
- * backing tag, so they persist with the player and serialize on save automatically.
- *
- * <p>Faithful to the 1.12.2 {@code NecroDataCapability} data: seven unlock-trigger lists + completed
- * researches + the all-knowledge flag + a knowledge level + per-branch knowledge points. The
- * <em>consumption</em> of this data (unlock-condition processing, research gating) is the knowledge
- * subsystem's job (PS-8); this class is only the store. Dimension triggers are modernised from the
- * 1.12.2 numeric dimension ids to dimension {@code ResourceLocation} strings.
+ * What a player has learned for the Necronomicon. The server holds the real data and saves it with the player; the
+ * client has a copy of it for the book.
  */
 public final class NecroData {
 
-    private final CompoundTag tag;
+    private static final String ALL_KNOWLEDGE = "HasAllKnowledge";
 
-    public NecroData(CompoundTag tag) {
-        this.tag = tag;
+    private final Map<KnowledgeTopic, Set<String>> learned = new EnumMap<>(KnowledgeTopic.class);
+    private boolean allKnowledge;
+
+    public static NecroData of(Player player) {
+        return PlayerDataCompat.get(player);
     }
 
-    // --- unlock triggers (append-unique) ---
+    /** Adds a piece of knowledge and tells whether it was new. */
+    public boolean learn(KnowledgeTopic topic, String name) {
+        return learned.computeIfAbsent(topic, ignored -> new LinkedHashSet<>()).add(name);
+    }
 
-    public boolean triggerEntityUnlock(String name) {
-        if (name != null && name.contains(":")) {
-            return addUnique("entityTriggers", name);
+    public boolean knows(KnowledgeTopic topic, Object name) {
+        return learned(topic).contains(name);
+    }
+
+    public Set<String> learned(KnowledgeTopic topic) {
+        return Collections.unmodifiableSet(learned.getOrDefault(topic, Set.of()));
+    }
+
+    public boolean hasAllKnowledge() {
+        return allKnowledge;
+    }
+
+    public void setAllKnowledge(boolean allKnowledge) {
+        this.allKnowledge = allKnowledge;
+    }
+
+    /** Takes over everything {@code other} knows and forgets the rest. */
+    public void copyFrom(NecroData other) {
+        learned.clear();
+        other.learned.forEach((topic, names) -> learned.put(topic, new LinkedHashSet<>(names)));
+        allKnowledge = other.allKnowledge;
+    }
+
+    public void save(DataWriter out) {
+        learned.forEach((topic, names) -> out.putStrings(topic.key, List.copyOf(names)));
+        out.putBoolean(ALL_KNOWLEDGE, allKnowledge);
+    }
+
+    public void load(DataReader in) {
+        learned.clear();
+        for (KnowledgeTopic topic : KnowledgeTopic.values()) {
+            List<String> names = in.getStrings(topic.key);
+            if (!names.isEmpty()) learned.put(topic, new LinkedHashSet<>(names));
         }
-        return false;
+        allKnowledge = in.getBoolean(ALL_KNOWLEDGE);
     }
 
-    public boolean triggerBiomeUnlock(String name) {
-        return addUnique("biomeTriggers", name);
-    }
-
-    public boolean triggerDimensionUnlock(String dimension) {
-        return addUnique("dimensionTriggers", dimension);
-    }
-
-    public boolean triggerArtifactUnlock(String name) {
-        return addUnique("artifactTriggers", name);
-    }
-
-    public boolean triggerPageUnlock(String name) {
-        return addUnique("pageTriggers", name);
-    }
-
-    public boolean triggerWhisperUnlock(String name) {
-        return addUnique("whisperTriggers", name);
-    }
-
-    public boolean triggerMiscUnlock(String name) {
-        return addUnique("miscTriggers", name);
-    }
-
-    public boolean triggerAdvancementUnlock(String name) {
-        return addUnique("advancementTriggers", name);
-    }
-
-    public boolean completeResearch(String research) {
-        return addUnique("completedResearches", research);
-    }
-
-    public List<String> getEntityTriggers() {
-        return getStringList("entityTriggers");
-    }
-
-    public List<String> getBiomeTriggers() {
-        return getStringList("biomeTriggers");
-    }
-
-    public List<String> getDimensionTriggers() {
-        return getStringList("dimensionTriggers");
-    }
-
-    public List<String> getArtifactTriggers() {
-        return getStringList("artifactTriggers");
-    }
-
-    public List<String> getPageTriggers() {
-        return getStringList("pageTriggers");
-    }
-
-    public List<String> getWhisperTriggers() {
-        return getStringList("whisperTriggers");
-    }
-
-    public List<String> getMiscTriggers() {
-        return getStringList("miscTriggers");
-    }
-
-    public List<String> getAdvancementTriggers() {
-        return getStringList("advancementTriggers");
-    }
-
-    public List<String> getCompletedResearches() {
-        return getStringList("completedResearches");
-    }
-
-    // --- all-knowledge flag + level + points ---
-
-    public boolean hasUnlockedAllKnowledge() {
-        return tag.getBoolean("HasAllKnowledge");
-    }
-
-    public boolean unlockAllKnowledge(boolean unlock) {
-        if (hasUnlockedAllKnowledge() == unlock) {
-            return false;
+    public void write(FriendlyByteBuf buffer) {
+        for (KnowledgeTopic topic : KnowledgeTopic.values()) {
+            buffer.writeCollection(learned(topic), FriendlyByteBuf::writeUtf);
         }
-        tag.putBoolean("HasAllKnowledge", unlock);
-        return true;
+        buffer.writeBoolean(allKnowledge);
     }
 
-    public int getKnowledgeLevel() {
-        return tag.getInt("knowledgeLevel");
-    }
-
-    public boolean setKnowledgeLevel(int level) {
-        if (getKnowledgeLevel() == level) {
-            return false;
+    public static NecroData read(FriendlyByteBuf buffer) {
+        NecroData data = new NecroData();
+        for (KnowledgeTopic topic : KnowledgeTopic.values()) {
+            data.learned.put(topic, buffer.readCollection(LinkedHashSet::new, FriendlyByteBuf::readUtf));
         }
-        tag.putInt("knowledgeLevel", level);
-        return true;
-    }
-
-    public int getKnowledgePoints(KnowledgeType type) {
-        return tag.getInt("kp_" + type.name());
-    }
-
-    public boolean setKnowledgePoints(KnowledgeType type, int points) {
-        if (getKnowledgePoints(type) == points) {
-            return false;
-        }
-        tag.putInt("kp_" + type.name(), points);
-        return true;
-    }
-
-    public boolean increaseKnowledgePoints(KnowledgeType type, int points) {
-        return points != 0 && setKnowledgePoints(type, getKnowledgePoints(type) + points);
-    }
-
-    /** The backing tag (the live store; mutations here persist with the player). */
-    public CompoundTag toNbt() {
-        return tag;
-    }
-
-    private List<String> getStringList(String key) {
-        ListTag list = tag.getList(key, Tag.TAG_STRING);
-        List<String> out = new ArrayList<>(list.size());
-        for (int i = 0; i < list.size(); i++) {
-            out.add(list.getString(i));
-        }
-        return out;
-    }
-
-    private boolean addUnique(String key, String value) {
-        if (value == null) {
-            return false;
-        }
-        ListTag list = tag.getList(key, Tag.TAG_STRING);
-        for (int i = 0; i < list.size(); i++) {
-            if (value.equals(list.getString(i))) {
-                return false;
-            }
-        }
-        list.add(StringTag.valueOf(value));
-        tag.put(key, list);
-        return true;
+        data.allKnowledge = buffer.readBoolean();
+        return data;
     }
 }

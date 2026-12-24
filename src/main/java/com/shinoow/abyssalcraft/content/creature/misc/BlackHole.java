@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.content.creature.misc;
 import java.util.List;
 import java.util.UUID;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
@@ -11,7 +13,6 @@ import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
@@ -97,15 +98,15 @@ public class BlackHole extends ACSimpleEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
-        if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
-        tag.putDouble("PullSpeed", speed);
+    protected void saveData(DataWriter out) {
+        out.putUuid("Owner", ownerUuid);
+        out.putDouble("PullSpeed", speed);
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        ownerUuid = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
-        speed = tag.contains("PullSpeed") ? tag.getDouble("PullSpeed") : 0.05D;
+    protected void loadData(DataReader in) {
+        ownerUuid = in.getUuid("Owner");
+        speed = in.getDouble("PullSpeed", 0.05D);
     }
 
     @Override

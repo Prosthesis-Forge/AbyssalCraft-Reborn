@@ -8,11 +8,9 @@ import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
-import com.shinoow.abyssalcraft.core.knowledge.AdvancementKnowledge;
 import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -246,26 +244,7 @@ public final class GameHooksCompat {
 
     private static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            backfillAdvancementKnowledge(player);
-            ResearchAdvancementCompat.backfill(player);
-            KnowledgeHooks.scheduleSync(player);
-        }
-    }
-
-    private static void backfillAdvancementKnowledge(ServerPlayer player) {
-        var manager = player.getServer().getAdvancements();
-        for (AdvancementKnowledge.Entry entry : AdvancementKnowledge.ENTRIES) {
-            //? if forge {
-            net.minecraft.advancements.Advancement advancement = manager.getAdvancement(entry.id());
-            if (advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone()) {
-                KnowledgeHooks.onAdvancementEarned(player, entry.id());
-            }
-            //?} else {
-            /*net.minecraft.advancements.AdvancementHolder advancement = manager.get(entry.id());
-            if (advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone()) {
-                KnowledgeHooks.onAdvancementEarned(player, entry.id());
-            }
-            *///?}
+            KnowledgeHooks.onLoggedIn(player);
         }
     }
 

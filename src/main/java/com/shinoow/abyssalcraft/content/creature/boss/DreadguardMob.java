@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -15,6 +14,9 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
@@ -31,19 +33,11 @@ public final class DreadguardMob extends EliteMob {
         super(type, level, EliteKind.DREADGUARD);
     }
 
-    //? if <1.21 {
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(BARF_TIMER, 0);
+    protected void defineSyncedData(SyncedData data) {
+        super.defineSyncedData(data);
+        data.define(BARF_TIMER, 0);
     }
-    //?} else {
-    /*@Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(BARF_TIMER, 0);
-    }
-    *///?}
 
     @Override
     protected void customServerAiStep() {
@@ -75,15 +69,15 @@ public final class DreadguardMob extends EliteMob {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("BarfTimer", entityData.get(BARF_TIMER));
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("BarfTimer", entityData.get(BARF_TIMER));
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        entityData.set(BARF_TIMER, tag.getInt("BarfTimer"));
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        entityData.set(BARF_TIMER, in.getInt("BarfTimer"));
     }
 
     private LivingEntity findBreathTarget() {

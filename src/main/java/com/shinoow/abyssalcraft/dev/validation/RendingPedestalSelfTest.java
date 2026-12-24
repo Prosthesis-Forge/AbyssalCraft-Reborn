@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.dev.validation;
 import java.util.Arrays;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlock;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlockEntity;
@@ -18,7 +20,6 @@ import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -75,9 +76,9 @@ public final class RendingPedestalSelfTest {
 
         pedestal.setEnergy(321.5F);
         pedestal.addRendingEnergy(RendingEnergyType.DREAD, 90);
-        CompoundTag saved = pedestal.write(registries);
+        DataReader saved = pedestal.write(registries);
         TestPedestal restored = new TestPedestal();
-        restored.read(saved, registries);
+        restored.read(saved);
         require(restored.getContainedEnergy() == 321.5F
             && restored.getRendingEnergy(RendingEnergyType.DREAD)
                 == pedestal.getRendingEnergy(RendingEnergyType.DREAD),
@@ -131,14 +132,12 @@ public final class RendingPedestalSelfTest {
             super(BlockPos.ZERO, RendingPedestals.RENDING_PEDESTAL.get().defaultBlockState());
         }
 
-        private CompoundTag write(HolderLookup.Provider registries) {
-            CompoundTag tag = new CompoundTag();
-            saveData(tag, registries);
-            return tag;
+        private DataReader write(HolderLookup.Provider registries) {
+            return DataCompat.written(registries, this::saveData);
         }
 
-        private void read(CompoundTag tag, HolderLookup.Provider registries) {
-            loadData(tag, registries);
+        private void read(DataReader saved) {
+            loadData(saved);
         }
 
         @Override

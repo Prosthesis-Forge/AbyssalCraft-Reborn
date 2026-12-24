@@ -1,9 +1,10 @@
 package com.shinoow.abyssalcraft.platform.block;
 
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -21,15 +22,11 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
-//?}
+//?} else {
+/*import net.minecraft.core.HolderLookup;
+*///?}
 
-/**
- * Compat: BlockEntity NBT persistence (vanilla axis).
- *
- * <p>1.21 added a {@code HolderLookup.Provider} parameter to {@code saveAdditional} and renamed
- * {@code load} to {@code loadAdditional}. Subclasses implement the version-neutral
- * {@link #saveData}/{@link #loadData}.
- */
+/** A block entity that saves through {@link DataWriter} and, on Forge, offers its inventory to other mods. */
 public abstract class BlockEntityCompat extends BlockEntity {
 
     //? if forge {
@@ -45,36 +42,31 @@ public abstract class BlockEntityCompat extends BlockEntity {
     /*@Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        saveData(tag, registries);
+        saveData(DataCompat.writer(tag, registries));
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        loadData(tag, registries);
+        loadData(DataCompat.reader(tag, registries));
     }
     *///?} else {
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        saveData(tag, null);
+        saveData(DataCompat.writer(tag, null));
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        loadData(tag, null);
+        loadData(DataCompat.reader(tag, null));
     }
     //?}
 
-    /**
-     * Write persistent data. {@code registries} is the component lookup on 1.21 and {@code null} on
-     * 1.20.1 (unused there); pass it straight through to {@link ContainerCompat} for item stacks.
-     */
-    protected abstract void saveData(CompoundTag tag, HolderLookup.Provider registries);
+    protected abstract void saveData(DataWriter out);
 
-    /** Read persistent data. {@code registries} mirrors {@link #saveData}. */
-    protected abstract void loadData(CompoundTag tag, HolderLookup.Provider registries);
+    protected abstract void loadData(DataReader in);
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {

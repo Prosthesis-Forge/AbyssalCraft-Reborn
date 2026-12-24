@@ -1,12 +1,13 @@
 package com.shinoow.abyssalcraft.content.creature.demon;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.content.creature.block.DemonBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
@@ -14,8 +15,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -90,35 +89,25 @@ public class DemonAnimal extends ACMob {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-                                        MobSpawnType spawnType, SpawnGroupData spawnData
-                                        //? if <1.21 {
-                                        , CompoundTag tag
-                                        //?}
-    ) {
-        SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, spawnData
-            //? if <1.21 {
-            , tag
-            //?}
-        );
+    protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {
+        super.onSpawn(level, difficulty);
         if (level.getLevel().dimension() == Level.OVERWORLD && ACConfig.demonAnimalFire.get()
                 && getRandom().nextInt(3) == 0
             || level.getLevel().dimension() == Level.NETHER && getRandom().nextBoolean()) {
             canBurn = true;
         }
-        return result;
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putBoolean("CanBurn", canBurn);
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putBoolean("CanBurn", canBurn);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        canBurn = tag.getBoolean("CanBurn");
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        canBurn = in.getBoolean("CanBurn");
     }
 
     private boolean fireEnabled() {

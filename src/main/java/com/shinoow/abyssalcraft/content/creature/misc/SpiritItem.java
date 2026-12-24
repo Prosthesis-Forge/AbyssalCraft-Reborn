@@ -3,14 +3,16 @@ package com.shinoow.abyssalcraft.content.creature.misc;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
+import com.shinoow.abyssalcraft.platform.entity.ItemEntityCompat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
  * during spirit-altar crafting. Route, progress and destination side survive save/reload; delivery
  * uses the loader-neutral item capability view shared by the modern transfer engine.
  */
-public class SpiritItem extends ItemEntity {
+public class SpiritItem extends ItemEntityCompat {
 
     private final List<BlockPos> route = new ArrayList<>();
     private Direction facing = Direction.DOWN;
@@ -99,22 +101,18 @@ public class SpiritItem extends ItemEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        long[] positions = new long[route.size()];
-        for (int index = 0; index < route.size(); index++) positions[index] = route.get(index).asLong();
-        tag.putLongArray("Route", positions);
-        tag.putInt("PathIndex", pathIndex);
-        tag.putInt("Facing", facing.get3DDataValue());
+    protected void saveData(DataWriter out) {
+        out.putLongs("Route", route.stream().mapToLong(BlockPos::asLong).toArray());
+        out.putInt("PathIndex", pathIndex);
+        out.putInt("Facing", facing.get3DDataValue());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    protected void loadData(DataReader in) {
         route.clear();
-        for (long position : tag.getLongArray("Route")) route.add(BlockPos.of(position));
-        pathIndex = Math.max(0, tag.getInt("PathIndex"));
-        facing = Direction.from3DDataValue(tag.getInt("Facing"));
+        for (long position : in.getLongs("Route")) route.add(BlockPos.of(position));
+        pathIndex = Math.max(0, in.getInt("PathIndex"));
+        facing = Direction.from3DDataValue(in.getInt("Facing"));
         setNoGravity(true);
         setNeverPickUp();
         setUnlimitedLifetime();

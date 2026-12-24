@@ -79,13 +79,8 @@ public final class StateTransformerTransaction {
 
     private static boolean extract(NonNullList<ItemStack> machine, HolderLookup.Provider registries) {
         ItemStack transformedTablet = machine.get(StateTransformerBlockEntity.SLOT_TABLET).copy();
-        final NonNullList<ItemStack> payload;
-        try {
-            payload = StoneTabletStorage.load(transformedTablet, registries);
-        } catch (RuntimeException malformedPayload) {
-            return false;
-        }
-        if (payload.size() != StoneTabletStorage.INVENTORY_SIZE) return false;
+        NonNullList<ItemStack> payload = StoneTabletStorage.load(transformedTablet, registries);
+        if (payload == null) return false;
 
         StoneTabletStorage.clear(transformedTablet);
         machine.set(StateTransformerBlockEntity.SLOT_TABLET, transformedTablet);

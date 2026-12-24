@@ -7,12 +7,12 @@ import java.util.function.Predicate;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 /**
  * A single item-transfer route (owned by PC-4) -- the data plane of the AbyssalCraft item-transport
@@ -102,8 +102,8 @@ public final class ItemTransferConfiguration {
                 continue;
             }
             if (!matchComponents || (ignoreSubtypes
-                    ? ContainerCompat.canStackIgnoringDamage(f, stack)
-                    : ContainerCompat.canStack(f, stack))) {
+                    ? ItemDataCompat.isSameIgnoringDamage(f, stack)
+                    : ItemDataCompat.isSame(f, stack))) {
                 return true;
             }
         }
@@ -115,36 +115,24 @@ public final class ItemTransferConfiguration {
         return this::matches;
     }
 
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        long[] positions = new long[route.size()];
-        for (int index = 0; index < route.size(); index++) {
-            positions[index] = route.get(index).asLong();
-        }
-        tag.putLongArray("Route", positions);
-        tag.putInt("ExitSide", exitSide.get3DDataValue());
-        tag.putInt("EntrySide", entrySide.get3DDataValue());
-        tag.putBoolean("FilterSubtypes", ignoreSubtypes);
-        tag.putBoolean("FilterNBT", matchComponents);
-        ContainerCompat.saveItems(tag, filter, registries);
-        return tag;
+    public void save(DataWriter out) {
+        out.putLongs("Route", route.stream().mapToLong(BlockPos::asLong).toArray());
+        out.putInt("ExitSide", exitSide.get3DDataValue());
+        out.putInt("EntrySide", entrySide.get3DDataValue());
+        out.putBoolean("FilterSubtypes", ignoreSubtypes);
+        out.putBoolean("FilterNBT", matchComponents);
+        out.putItems(filter);
     }
 
-    public void load(CompoundTag tag, HolderLookup.Provider registries) {
+    public void load(DataReader in) {
         route.clear();
-        for (long position : tag.getLongArray("Route")) {
+        for (long position : in.getLongs("Route")) {
             route.add(BlockPos.of(position));
         }
-        if (route.size() < 2 && tag.contains("Origin") && tag.contains("Destination")) {
-            route.clear();
-            route.add(BlockPos.of(tag.getLong("Origin")));
-            route.add(BlockPos.of(tag.getLong("Destination")));
-        }
-        exitSide = Direction.from3DDataValue(tag.getInt("ExitSide"));
-        entrySide = Direction.from3DDataValue(tag.getInt("EntrySide"));
-        ignoreSubtypes = tag.contains("FilterSubtypes")
-            ? tag.getBoolean("FilterSubtypes") : tag.getBoolean("MatchSubtypes");
-        matchComponents = tag.contains("FilterNBT")
-            ? tag.getBoolean("FilterNBT") : tag.getBoolean("MatchComponents");
-        ContainerCompat.loadItems(tag, filter, registries);
+        exitSide = Direction.from3DDataValue(in.getInt("ExitSide"));
+        entrySide = Direction.from3DDataValue(in.getInt("EntrySide"));
+        ignoreSubtypes = in.getBoolean("FilterSubtypes");
+        matchComponents = in.getBoolean("FilterNBT");
+        in.getItems(filter);
     }
 }

@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
@@ -10,6 +9,8 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
 import com.shinoow.abyssalcraft.content.creature.ghoul.AbstractGhoul;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
@@ -38,7 +39,7 @@ public final class TombstoneBlockEntity extends BlockEntityCompat {
         if (ghoul == null || spawn == null) return;
         ghoul.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D,
             level.random.nextFloat() * 360.0F, 0.0F);
-        MobSpawnCompat.finalizeTriggeredSpawn(level, ghoul);
+        MobSpawnCompat.finalizeSpawn(level, ghoul, MobSpawnType.TRIGGERED);
         level.addFreshEntity(ghoul);
     }
 
@@ -57,12 +58,12 @@ public final class TombstoneBlockEntity extends BlockEntityCompat {
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("Timer", timer);
+    protected void saveData(DataWriter out) {
+        out.putInt("Timer", timer);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        timer = Math.max(0, tag.getInt("Timer"));
+    protected void loadData(DataReader in) {
+        timer = Math.max(0, in.getInt("Timer"));
     }
 }

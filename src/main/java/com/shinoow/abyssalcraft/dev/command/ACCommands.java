@@ -10,20 +10,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-import com.shinoow.abyssalcraft.core.knowledge.NecroDataCapability;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeSync;
 
-/**
- * AbyssalCraft commands (owned by PJ-3 / Stage J). Fork-free: Brigadier ({@code com.mojang.brigadier})
- * and {@link Commands}/{@link CommandSourceStack} are identical on 1.20.1 and 1.21, so the whole builder
- * is loader-neutral. The loader axis (the {@code RegisterCommandsEvent} package) lives only in
- * {@code platform/CommandCompat}, which calls {@link #register}.
- *
- * <p>Faithful to the 1.12.2 {@code CommandUnlockAllKnowledge} ({@code /acunlockallknowledge}): toggles the
- * player's "all knowledge" flag on their necrodata (PS-2). The server-side knowledge gating (PS-8
- * {@code KnowledgeGate}) reflects it immediately; the client Necronomicon GUI updates once the necrodata
- * client-sync lands (the {@code NecroDataCapMessage} handler is a tracked PS-1/PS-8 stub).
- */
+/** The commands of the mod: {@code /acunlockallknowledge} opens the whole Necronomicon, or locks it again. */
 public final class ACCommands {
 
     private ACCommands() {}
@@ -38,9 +28,9 @@ public final class ACCommands {
 
     private static int unlockAllKnowledge(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        NecroData data = NecroDataCapability.get(player);
+        NecroData data = NecroData.of(player);
         boolean unlock = toggleAllKnowledge(data);
-        com.shinoow.abyssalcraft.platform.knowledge.ResearchAdvancementCompat.synchronize(player);
+        ResearchAdvancements.synchronize(player);
         KnowledgeSync.full(player);
         source.sendSuccess(() -> Component.literal(unlock
             ? "All knowledge has been unlocked!"
@@ -49,8 +39,7 @@ public final class ACCommands {
     }
 
     static boolean toggleAllKnowledge(NecroData data) {
-        boolean unlock = !data.hasUnlockedAllKnowledge();
-        data.unlockAllKnowledge(unlock);
-        return unlock;
+        data.setAllKnowledge(!data.hasAllKnowledge());
+        return data.hasAllKnowledge();
     }
 }

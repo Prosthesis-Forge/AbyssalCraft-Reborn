@@ -8,8 +8,6 @@ import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -25,12 +23,9 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -40,6 +35,9 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.ai.WorshipGoal;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
@@ -75,19 +73,11 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
         super(type, level, EliteKind.REMNANT);
     }
 
-    //? if <1.21 {
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(PROFESSION, 0);
+    protected void defineSyncedData(SyncedData data) {
+        super.defineSyncedData(data);
+        data.define(PROFESSION, 0);
     }
-    //?} else {
-    /*@Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PROFESSION, 0);
-    }
-    *///?}
 
     @Override
     protected void registerGoals() {
@@ -124,7 +114,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     }
 
     @Override
-    protected String legacyLootTable() {
+    protected String lootTable() {
         return switch (getProfession()) {
             case 1 -> "remnant_librarian";
             case 2 -> "remnant_priest";
@@ -212,47 +202,37 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-                                        MobSpawnType spawnType, SpawnGroupData spawnData
-                                        //? if <1.21 {
-                                        , CompoundTag tag
-                                        //?}
-    ) {
-        SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, spawnData
-            //? if <1.21 {
-            , tag
-            //?}
-        );
+    protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {
+        super.onSpawn(level, difficulty);
         setProfession(getRandom().nextInt(7));
-        return result;
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("AngerTime", angerTime);
-        if (angerTarget != null) tag.putUUID("AngerTarget", angerTarget);
-        tag.putInt("Profession", getProfession());
-        tag.putInt("Money", wealth);
-        tag.putInt("VillagerXp", villagerXp);
-        tag.putInt("RestockTime", restockTime);
-        tag.putBoolean("RestockOffers", restockOffers);
-        tag.putBoolean("Sheared", sheared);
-        if (offers != null) tag.put("Offers", MerchantOfferCompat.save(offers));
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("AngerTime", angerTime);
+        out.putUuid("AngerTarget", angerTarget);
+        out.putInt("Profession", getProfession());
+        out.putInt("Money", wealth);
+        out.putInt("VillagerXp", villagerXp);
+        out.putInt("RestockTime", restockTime);
+        out.putBoolean("RestockOffers", restockOffers);
+        out.putBoolean("Sheared", sheared);
+        if (offers != null) SavedOffers.write(out.child("Offers"), offers);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        angerTime = Math.max(0, tag.getInt("AngerTime"));
-        angerTarget = tag.hasUUID("AngerTarget") ? tag.getUUID("AngerTarget") : null;
-        entityData.set(PROFESSION, Math.max(0, Math.min(6, tag.getInt("Profession"))));
-        wealth = Math.max(0, tag.getInt("Money"));
-        villagerXp = Math.max(0, tag.getInt("VillagerXp"));
-        restockTime = Math.max(0, tag.getInt("RestockTime"));
-        restockOffers = tag.getBoolean("RestockOffers");
-        sheared = tag.getBoolean("Sheared");
-        offers = tag.contains("Offers") ? MerchantOfferCompat.load(tag.getCompound("Offers")) : null;
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        angerTime = Math.max(0, in.getInt("AngerTime"));
+        angerTarget = in.getUuid("AngerTarget");
+        entityData.set(PROFESSION, Math.max(0, Math.min(6, in.getInt("Profession"))));
+        wealth = Math.max(0, in.getInt("Money"));
+        villagerXp = Math.max(0, in.getInt("VillagerXp"));
+        restockTime = Math.max(0, in.getInt("RestockTime"));
+        restockOffers = in.getBoolean("RestockOffers");
+        sheared = in.getBoolean("Sheared");
+        offers = in.has("Offers") ? SavedOffers.read(in.child("Offers")) : null;
     }
 
     @Override

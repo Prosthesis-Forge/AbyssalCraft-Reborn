@@ -6,11 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -27,10 +23,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.menu.MachineMenu;
 import com.shinoow.abyssalcraft.core.menu.MachineMenus;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
-import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 /**
@@ -267,52 +264,42 @@ public class MachineBlockEntity extends BlockEntityCompat implements Container, 
         return new MachineMenu(MachineMenus.MACHINE.get(), windowId, playerInv, this, dataAccess);
     }
 
-    // --- persistence (registries is null on 1.20.1, the component lookup on 1.21) ---
-
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("MachineDataVersion", DATA_VERSION);
-        tag.putInt("Progress", progress);
-        tag.putInt("MaxProgress", maxProgress);
-        tag.putInt("BurnTime", burnTime);
-        tag.putInt("MaxBurnTime", maxBurnTime);
+    protected void saveData(DataWriter out) {
+        out.putInt("Progress", progress);
+        out.putInt("MaxProgress", maxProgress);
+        out.putInt("BurnTime", burnTime);
+        out.putInt("MaxBurnTime", maxBurnTime);
         if (activeRecipeId != null) {
-            tag.putString("ActiveRecipe", activeRecipeId.toString());
+            out.putString("ActiveRecipe", activeRecipeId.toString());
         }
-        ContainerCompat.saveItems(tag, items, registries);
-        ListTag ledger = new ListTag();
-        for (Map.Entry<Integer, ArrayDeque<ExperienceBatch>> entry : experienceLedger.entrySet()) {
-            for (ExperienceBatch batch : entry.getValue()) {
-                CompoundTag batchTag = new CompoundTag();
-                batchTag.putInt("Slot", entry.getKey());
-                batchTag.putString("Recipe", batch.recipeId.toString());
-                batchTag.putInt("Count", batch.remaining);
-                batchTag.putFloat("Experience", batch.experiencePerItem);
-                ledger.add(batchTag);
-            }
-        }
-        tag.put(EXPERIENCE_LEDGER_KEY, ledger);
+        out.putItems(items);
+        DataWriter.ListWriter ledger = out.list(EXPERIENCE_LEDGER_KEY);
+        experienceLedger.forEach((slot, batches) -> batches.forEach(batch -> {
+            DataWriter entry = ledger.add();
+            entry.putInt("Slot", slot);
+            entry.putString("Recipe", batch.recipeId.toString());
+            entry.putInt("Count", batch.remaining);
+            entry.putFloat("Experience", batch.experiencePerItem);
+        }));
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        progress = tag.getInt("Progress");
-        maxProgress = tag.contains("MaxProgress", Tag.TAG_INT) && tag.getInt("MaxProgress") > 0
-            ? tag.getInt("MaxProgress") : defaultMaxProgress;
-        burnTime = tag.getInt("BurnTime");
-        maxBurnTime = tag.getInt("MaxBurnTime");
-        activeRecipeId = tag.contains("ActiveRecipe", Tag.TAG_STRING)
-            ? ACRef.parse(tag.getString("ActiveRecipe")) : null;
-        ContainerCompat.loadItems(tag, items, registries);
+    protected void loadData(DataReader in) {
+        progress = in.getInt("Progress");
+        maxProgress = in.getInt("MaxProgress");
+        if (maxProgress <= 0) maxProgress = defaultMaxProgress;
+        burnTime = in.getInt("BurnTime");
+        maxBurnTime = in.getInt("MaxBurnTime");
+        activeRecipeId = in.has("ActiveRecipe") ? ACRef.parse(in.getString("ActiveRecipe")) : null;
+        in.getItems(items);
         experienceLedger.clear();
-        ListTag ledger = tag.getList(EXPERIENCE_LEDGER_KEY, Tag.TAG_COMPOUND);
-        for (int index = 0; index < ledger.size(); index++) {
-            CompoundTag batchTag = ledger.getCompound(index);
-            int slot = batchTag.getInt("Slot");
-            int count = batchTag.getInt("Count");
-            float experience = batchTag.getFloat("Experience");
+        for (DataReader batch : in.list(EXPERIENCE_LEDGER_KEY)) {
+            int slot = batch.getInt("Slot");
+            int count = batch.getInt("Count");
+            float experience = batch.getFloat("Experience");
             if (slot >= 0 && slot < items.size() && count > 0 && experience >= 0F) {
-                ResourceLocation recipeId = ACRef.parse(batchTag.getString("Recipe"));
+                ResourceLocation recipeId = ACRef.parse(batch.getString("Recipe"));
                 experienceLedger.computeIfAbsent(slot, ignored -> new ArrayDeque<>())
                     .addLast(new ExperienceBatch(recipeId, count, experience));
             }
