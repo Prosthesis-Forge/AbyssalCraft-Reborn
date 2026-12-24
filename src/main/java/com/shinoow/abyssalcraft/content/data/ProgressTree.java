@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 import com.shinoow.abyssalcraft.core.datagen.Advancements;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.core.knowledge.Milestones;
-import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
@@ -67,12 +67,12 @@ final class ProgressTree {
         item("necronomicon_omothol", "necronomicon_dreadlands", "omothol_necronomicon");
         item("abyssalnomicon", "necronomicon_omothol", "abyssalnomicon");
         event("ritual_altar", "root", "ritual_altar", text("build_altar"), Milestones.ALTAR_BUILT, null, null);
-        ritual("ritual_summon", "ritual_altar", "oblivion_catalyst", RitualManifest.Kind.SUMMON);
-        ritual("ritual_create", "ritual_altar", "life_crystal", RitualManifest.Kind.CREATION);
-        ritual("ritual_breed", "ritual_altar", "minecraft:wheat", RitualManifest.Kind.BREEDING);
+        ritual("ritual_summon", "ritual_altar", "oblivion_catalyst", Ritual.Kind.SUMMON);
+        ritual("ritual_create", "ritual_altar", "life_crystal", Ritual.Kind.CREATION);
+        ritual("ritual_breed", "ritual_altar", "minecraft:wheat", Ritual.Kind.BREEDING);
         summon("shoggoth_infestation", "ritual_breed", "overworld_shoggoth_flesh", text("shoggoth_infestation"), "lesser_shoggoth");
-        ritual("ritual_potion_aoe", "ritual_altar", "minecraft:splash_potion", RitualManifest.Kind.POTION_AOE);
-        ritual("ritual_infusion", "ritual_altar", "transmutation_gem", RitualManifest.Kind.INFUSION);
+        ritual("ritual_potion_aoe", "ritual_altar", "minecraft:splash_potion", Ritual.Kind.POTION_AOE);
+        ritual("ritual_infusion", "ritual_altar", "transmutation_gem", Ritual.Kind.INFUSION);
     }
 
     private void dimensionsAndBosses() {
@@ -140,7 +140,7 @@ final class ProgressTree {
             .when("minecraft:changed_dimension", Json.object("to", place)).write(sink, id);
     }
 
-    private void ritual(String id, String parent, String icon, RitualManifest.Kind kind) {
+    private void ritual(String id, String parent, String icon, Ritual.Kind kind) {
         event(id, parent, icon, text(id), Milestones.RITUAL_PERFORMED, "kind", kind.id());
     }
 

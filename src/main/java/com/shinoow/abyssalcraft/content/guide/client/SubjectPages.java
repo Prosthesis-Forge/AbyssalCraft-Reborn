@@ -7,7 +7,7 @@ import java.util.Locale;
 import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
-import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
 import com.shinoow.abyssalcraft.content.spell.Spell;
@@ -17,7 +17,7 @@ import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
-import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
 
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -47,7 +47,7 @@ public final class SubjectPages {
 
     public static void facts(String kind, String id, PagePen pen) {
         switch (kind) {
-            case "ritual" -> ritual(RitualManifestCatalog.get(id), pen);
+            case "ritual" -> ritual(Rituals.get(id), pen);
             case "spell" -> spell(Spells.get(id), pen);
             case "place_of_power" -> place(place(id), pen);
             case "research" -> research(id, pen);
@@ -58,9 +58,9 @@ public final class SubjectPages {
     public static void layout(String kind, String id, PagePen pen) {
         switch (kind) {
             case "ritual" -> {
-                RitualManifest ritual = RitualManifestCatalog.get(id);
+                Ritual ritual = Rituals.get(id);
                 pen.title(text("ritual.layout"), 0);
-                ring(pen, shown(ritual.center()), ritual.offeringLayout());
+                ring(pen, shown(ritual.middle()), ritual.layout());
                 if (ritual.result() != null) pen.item(new ItemStack(BuiltInRegistries.ITEM.get(ritual.result())), CENTER - ITEM / 2, 126, ITEM);
             }
             case "spell" -> {
@@ -77,17 +77,17 @@ public final class SubjectPages {
         }
     }
 
-    private static void ritual(RitualManifest ritual, PagePen pen) {
+    private static void ritual(Ritual ritual, PagePen pen) {
         List<Component> facts = new ArrayList<>();
         facts.add(text("ritual.kind", Component.translatable("jei.abyssalcraft.ritual_kind." + ritual.kind().id())));
-        facts.add(text("energy", number(ritual.requiredEnergy())));
-        facts.add(text("book_tier", ritual.bookType()));
+        facts.add(text("energy", ritual.energy()));
+        facts.add(text("book_tier", ritual.book()));
         facts.add(text("dimension", ritual.dimension() == null ? text("any")
             : Component.translatable(Util.makeDescriptionId("dimension", ritual.dimension().location()))));
-        facts.add(text("sacrifice", onOff(ritual.requiresSacrifice())));
+        facts.add(text("sacrifice", onOff(ritual.sacrifice())));
         if (ritual.result() != null) facts.add(text("ritual.result", name(ritual.result())));
-        if (!ritual.actionTargets().isEmpty()) {
-            facts.add(text("ritual.targets", ComponentUtils.formatList(ritual.actionTargets(), SubjectPages::name)));
+        if (!ritual.targets().isEmpty()) {
+            facts.add(text("ritual.targets", ComponentUtils.formatList(ritual.targets(), SubjectPages::name)));
         }
         write(pen, Component.translatable(NecronomiconPages.title(ritual)), facts);
     }

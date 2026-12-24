@@ -23,7 +23,7 @@ import com.shinoow.abyssalcraft.content.machine.client.MachineScreen;
 import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.core.menu.MachineMenu;
-import com.shinoow.abyssalcraft.core.ritual.RitualManifest.Kind;
+import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** Shows the recipes, the rituals and the spells of the mod in JEI. */

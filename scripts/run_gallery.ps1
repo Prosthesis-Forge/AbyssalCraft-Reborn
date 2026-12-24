@@ -11,7 +11,8 @@ $ErrorActionPreference = 'Stop'
 foreach ($version in $Node) {
     foreach ($name in $Show) {
         $session = New-GameSession "gallery-$name-$version"
-        Set-Content (Join-Path $session.Directory 'options.txt') @('onboardAccessibility:false', 'guiScale:1',
+        $scale = if ($name -eq 'screens') { 3 } else { 1 }
+        Set-Content (Join-Path $session.Directory 'options.txt') @('onboardAccessibility:false', "guiScale:$scale",
             'pauseOnLostFocus:false', 'tutorialStep:none') -Encoding ascii
         Invoke-Game $session ":${version}:runClient" "abyssalcraft.gallery.$name" 'client' | Out-Null
         Write-Output (Join-Path $session.Directory 'screenshots')

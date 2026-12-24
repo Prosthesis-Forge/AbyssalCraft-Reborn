@@ -38,7 +38,7 @@ public class RitualAltarBlock extends InteractiveBlockCompat implements EntityBl
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level instanceof ServerLevel server
             && level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar) {
-            altar.onBroken(server, pos);
+            altar.onBroken(server);
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
@@ -77,7 +77,7 @@ public class RitualAltarBlock extends InteractiveBlockCompat implements EntityBl
                                                   Player player, InteractionHand hand) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar) {
             if (stack.getItem() instanceof NecronomiconItem) {
-                altar.tryRitual(level, pos, player, hand);
+                altar.tryRitual(player, hand);
             } else if (altar.isPerformingRitual()) {
                 player.displayClientMessage(Component.translatable("message.abyssalcraft.ritual.busy"), true);
             } else if (altar.getCenterItem().isEmpty()) {

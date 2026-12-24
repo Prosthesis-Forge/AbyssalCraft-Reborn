@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -110,7 +111,7 @@ public final class SpellbookMenu extends AbstractContainerMenu {
             || ScrollItem.spell(inputs.getItem(0)) != null) return null;
         List<ItemStack> reagents = reagents();
         return Spells.ALL.stream().filter(spell -> spell.isEnabled() && spell.book() <= necronomicon.bookType()
-            && scroll.type().carries(spell.scroll()) && spell.match(reagents) != null).findFirst().orElse(null);
+            && scroll.type().carries(spell.scroll()) && Requirement.assign(spell.reagents(), reagents) != null).findFirst().orElse(null);
     }
 
     private List<ItemStack> reagents() {
@@ -124,7 +125,7 @@ public final class SpellbookMenu extends AbstractContainerMenu {
     private ItemStack commit(Player player) {
         if (!canCommit(player)) return ItemStack.EMPTY;
         Spell spell = currentSpell;
-        List<Integer> used = spell.match(reagents());
+        List<Integer> used = Requirement.assign(spell.reagents(), reagents());
         ItemStack output = ScrollItem.inscribe(inputs.getItem(0), spell);
         inputs.removeItem(0, 1);
         for (int index = 0; index < used.size(); index++) {

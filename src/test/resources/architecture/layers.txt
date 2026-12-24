@@ -33,7 +33,6 @@ layer 1 open mechanics
 
 layer 2 open recipe and casting framework
   recipe                core.recipe platform.recipe
-  ritual                core.ritual
 
 layer 3 open machine framework
   machine               core.machine platform.machine

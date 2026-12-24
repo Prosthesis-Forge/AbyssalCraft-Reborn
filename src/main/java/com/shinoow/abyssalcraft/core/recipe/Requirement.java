@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -43,6 +44,22 @@ public final class Requirement {
 
     public static Requirement of(ItemStack stack) {
         return new Requirement(List.of(BuiltInRegistries.ITEM.getKey(stack.getItem())), null, stack.getCount());
+    }
+
+    /**
+     * Says which of the stacks meets each of the requirements, or null unless together they are exactly what is asked for.
+     * Empty stacks do not count.
+     */
+    public static List<Integer> assign(List<Requirement> wanted, List<ItemStack> stacks) {
+        if (stacks.stream().filter(stack -> !stack.isEmpty()).count() != wanted.size()) return null;
+        List<Integer> used = new ArrayList<>();
+        for (Requirement requirement : wanted) {
+            int slot = 0;
+            while (slot < stacks.size() && (used.contains(slot) || !requirement.matches(stacks.get(slot)))) slot++;
+            if (slot == stacks.size()) return null;
+            used.add(slot);
+        }
+        return used;
     }
 
     public boolean isEmpty() {

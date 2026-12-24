@@ -2,16 +2,19 @@ package com.shinoow.abyssalcraft.content.ritual.behavior;
 
 import javax.annotation.Nullable;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.IdentityHashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.save.DataReader;
@@ -32,6 +35,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
@@ -41,11 +45,15 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.AABB;
 
-/** Persistent, bounded-work queue for the five large biome rituals. */
+/**
+ * The land that the five biome rituals still have to change. They go on outwards from the altar, chunk by chunk, and wait
+ * for chunks that are not loaded.
+ */
 public final class BiomeRitualTasks extends SavedDataCompat {
 
     private static final String DATA_NAME = "abyssalcraft_biome_rituals";
-    private static final int CHUNKS_PER_LEVEL_TICK = 1;
+    /** How many chunks a tick looks at until it finds a loaded one, which it changes. */
+    private static final int LOOKS_PER_TICK = 16;
     private static final Set<ResourceKey<Biome>> DARKLANDS = Set.of(
         ACBiomes.DARKLANDS, ACBiomes.PLAINS, ACBiomes.FOREST,
         ACBiomes.HILLS, ACBiomes.MOUNTAINS);
@@ -72,62 +80,49 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         for (ServerLevel level : server.getAllLevels()) get(level).tick(level);
     }
 
-    public void enqueue(Kind kind, BlockPos center, int configuredRange, ResourceKey<Biome> replacement) {
-        int blockRadius = configuredRange * 8;
-        int minChunkX = Math.floorDiv(center.getX() - blockRadius, 16);
-        int maxChunkX = Math.floorDiv(center.getX() + blockRadius, 16);
-        int minChunkZ = Math.floorDiv(center.getZ() - blockRadius, 16);
-        int maxChunkZ = Math.floorDiv(center.getZ() + blockRadius, 16);
-        tasks.add(new Task(kind, minChunkX, maxChunkX, minChunkZ, maxChunkZ,
-            minChunkX, minChunkZ, replacement, center.getY(), levelVariant(center)));
+    public void add(Kind kind, ServerLevel level, BlockPos center, int range) {
+        int radius = range * 8;
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(center.offset(-radius, 0, -radius)),
+            new ChunkPos(center.offset(radius, 0, radius))).collect(Collectors.toList());
+        chunks.sort(Comparator.comparingDouble(chunk -> chunk.getMiddleBlockPosition(center.getY()).distSqr(center)));
+        ArrayDeque<Long> waiting = new ArrayDeque<>();
+        chunks.forEach(chunk -> waiting.add(chunk.toLong()));
+        tasks.add(new Task(kind, center.immutable(), kind == Kind.CURING ? cured(level, center) : null, waiting));
         setDirty();
     }
 
+    /** The chunks that still wait for a change. */
     public int size() {
-        return tasks.size();
-    }
-
-    public static int chunkRadius(int configuredRange) {
-        return (configuredRange * 8 + 15) / 16;
+        return tasks.stream().mapToInt(task -> task.waiting().size()).sum();
     }
 
     public static boolean canStart(Kind kind, ServerLevel level, BlockPos center) {
         if ((kind == Kind.CURING || kind == Kind.PURGING) && level.dimension() == ACDimensions.DREADLANDS) {
             return false;
         }
-        return scanNearby(level, center, key -> applies(kind, key));
+        return near(level, center, key -> applies(kind, key)) != null && (kind != Kind.CURING || cured(level, center) != null);
     }
 
-    public static ResourceKey<Biome> curingReplacement(ServerLevel level, BlockPos center) {
-        for (int x = center.getX() - 24; x <= center.getX() + 24; x += 4) {
-            for (int z = center.getZ() - 24; z <= center.getZ() + 24; z += 4) {
-                ResourceKey<Biome> key = level.getBiome(new BlockPos(x, center.getY(), z)).unwrapKey().orElse(null);
-                if (key != null && !DREADLANDS.contains(key) && key != ACBiomes.PURGED) return key;
-            }
-        }
-        return null;
+    /** What the Dreadlands around a place were before, or null if they are all that is there. */
+    private static ResourceKey<Biome> cured(ServerLevel level, BlockPos center) {
+        return near(level, center, key -> !DREADLANDS.contains(key) && key != ACBiomes.PURGED);
     }
 
     private void tick(ServerLevel level) {
-        int processed = 0;
-        for (Iterator<Task> iterator = tasks.iterator(); iterator.hasNext() && processed < CHUNKS_PER_LEVEL_TICK;) {
-            Task task = iterator.next();
-            task.process(level);
-            processed++;
-            if (task.done()) iterator.remove();
-            setDirty();
-        }
+        if (tasks.isEmpty()) return;
+        Task task = tasks.remove(0);
+        if (task.goOn(level)) setDirty();
+        if (!task.waiting().isEmpty()) tasks.add(task);
     }
 
-    private static boolean scanNearby(ServerLevel level, BlockPos center,
-                                      Predicate<ResourceKey<Biome>> predicate) {
-        for (int x = center.getX() - 24; x <= center.getX() + 24; x += 4) {
-            for (int z = center.getZ() - 24; z <= center.getZ() + 24; z += 4) {
-                ResourceKey<Biome> key = level.getBiome(new BlockPos(x, center.getY(), z)).unwrapKey().orElse(null);
-                if (key != null && predicate.test(key)) return true;
+    private static ResourceKey<Biome> near(ServerLevel level, BlockPos center, Predicate<ResourceKey<Biome>> wanted) {
+        for (int x = -24; x <= 24; x += 4) {
+            for (int z = -24; z <= 24; z += 4) {
+                ResourceKey<Biome> key = level.getBiome(center.offset(x, 0, z)).unwrapKey().orElse(null);
+                if (key != null && wanted.test(key)) return key;
             }
         }
-        return false;
+        return null;
     }
 
     private static boolean applies(Kind kind, ResourceKey<Biome> key) {
@@ -137,27 +132,8 @@ public final class BiomeRitualTasks extends SavedDataCompat {
                 || HILLS.contains(key) || SNOWY_MOUNTAINS.contains(key);
             case INFESTING -> key == Biomes.SWAMP || key == Biomes.MANGROVE_SWAMP;
             case CURING, PURGING -> DREADLANDS.contains(key);
+            default -> throw new IllegalArgumentException(kind + " changes no biome");
         };
-    }
-
-    private static ResourceKey<Biome> target(Task task, ResourceKey<Biome> key) {
-        return switch (task.kind) {
-            case CLEANSING -> key == ACBiomes.FOREST ? Biomes.FOREST
-                : key == ACBiomes.HILLS ? Biomes.WINDSWEPT_HILLS
-                : key == ACBiomes.MOUNTAINS ? Biomes.SNOWY_SLOPES : Biomes.PLAINS;
-            case CORRUPTION -> FORESTS.contains(key) ? ACBiomes.FOREST
-                : SNOWY_MOUNTAINS.contains(key) ? ACBiomes.MOUNTAINS
-                : HILLS.contains(key) ? (task.variant ? ACBiomes.MOUNTAINS : ACBiomes.HILLS)
-                : task.variant ? ACBiomes.PLAINS : ACBiomes.DARKLANDS;
-            case INFESTING -> ACBiomes.CORALIUM_INFESTED_SWAMP;
-            case CURING -> task.replacement;
-            case PURGING -> ACBiomes.PURGED;
-        };
-    }
-
-    private static boolean levelVariant(BlockPos center) {
-        long hash = center.asLong() * 0x9E3779B97F4A7C15L;
-        return (hash & 1L) == 0;
     }
 
     @Override
@@ -171,102 +147,84 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         in.list("Tasks").forEach(entry -> tasks.add(Task.load(entry)));
     }
 
-    public enum Kind {
-        CLEANSING,
-        CORRUPTION,
-        INFESTING,
-        CURING,
-        PURGING
-    }
+    /**
+     * What a ritual still has to do.
+     *
+     * @param cured   the biome that the ritual of curing brings back, or null
+     * @param waiting the chunks that are left
+     */
+    private record Task(Kind kind, BlockPos center, ResourceKey<Biome> cured, ArrayDeque<Long> waiting) {
 
-    private static final class Task {
-
-        private final Kind kind;
-        private final int minChunkX;
-        private final int maxChunkX;
-        private final int minChunkZ;
-        private final int maxChunkZ;
-        private final ResourceKey<Biome> replacement;
-        private final int sampleY;
-        private final boolean variant;
-        private int chunkX;
-        private int chunkZ;
-
-        private Task(Kind kind, int minChunkX, int maxChunkX, int minChunkZ, int maxChunkZ,
-                     int chunkX, int chunkZ, ResourceKey<Biome> replacement, int sampleY, boolean variant) {
-            this.kind = kind;
-            this.minChunkX = minChunkX;
-            this.maxChunkX = maxChunkX;
-            this.minChunkZ = minChunkZ;
-            this.maxChunkZ = maxChunkZ;
-            this.chunkX = chunkX;
-            this.chunkZ = chunkZ;
-            this.replacement = replacement;
-            this.sampleY = sampleY;
-            this.variant = variant;
+        /** Changes one chunk, or returns false if none of the next ones is loaded. */
+        private boolean goOn(ServerLevel level) {
+            for (int looks = Math.min(LOOKS_PER_TICK, waiting.size()); looks > 0; looks--) {
+                long pos = waiting.removeFirst();
+                LevelChunk chunk = level.getChunkSource().getChunkNow(ChunkPos.getX(pos), ChunkPos.getZ(pos));
+                if (chunk != null) {
+                    change(level, chunk);
+                    return true;
+                }
+                waiting.addLast(pos);
+            }
+            return false;
         }
 
-        private void process(ServerLevel level) {
-            LevelChunk chunk = level.getChunk(chunkX, chunkZ);
+        private void change(ServerLevel level, LevelChunk chunk) {
             boolean[][] columns = affectedColumns(level, chunk);
-            boolean changed = BiomeMutationCompat.rewriteChunk(level, chunk,
-                key -> applies(kind, key) ? target(this, key) : key);
-            if (changed) {
-                switch (kind) {
-                    case CLEANSING -> change(level, chunk, columns, (state, pos) -> swap(DarklandsBlocks.CLEANSED, state));
-                    case CORRUPTION -> change(level, chunk, columns, (state, pos) -> swap(DarklandsBlocks.CORRUPTED, state));
-                    case INFESTING -> maybeGenerateAntimatter(level, chunk);
-                    case CURING -> clearDreadCarriers(level, chunk);
-                    case PURGING -> purge(level, chunk, columns);
-                }
+            if (!BiomeMutationCompat.rewriteChunk(level, chunk, key -> applies(kind, key) ? target(key) : key)) return;
+            switch (kind) {
+                case CLEANSING -> changeBlocks(level, chunk, columns, (state, pos) -> swap(DarklandsBlocks.CLEANSED, state));
+                case CORRUPTION -> changeBlocks(level, chunk, columns, (state, pos) -> swap(DarklandsBlocks.CORRUPTED, state));
+                case INFESTING -> maybeGenerateAntimatter(level, chunk);
+                case CURING -> clearDreadCarriers(level, chunk);
+                case PURGING -> purge(level, chunk, columns);
+                default -> { }
             }
-            advance();
         }
 
         private boolean[][] affectedColumns(ServerLevel level, LevelChunk chunk) {
             boolean[][] affected = new boolean[16][16];
-            int baseX = chunk.getPos().getMinBlockX();
-            int baseZ = chunk.getPos().getMinBlockZ();
             for (int x = 0; x < 16; x++) {
                 for (int z = 0; z < 16; z++) {
-                    ResourceKey<Biome> key = level.getBiome(new BlockPos(baseX + x, sampleY, baseZ + z))
-                        .unwrapKey().orElse(null);
+                    ResourceKey<Biome> key = level.getBiome(chunk.getPos().getBlockAt(x, center.getY(), z)).unwrapKey().orElse(null);
                     affected[x][z] = key != null && applies(kind, key);
                 }
             }
             return affected;
         }
 
-        private void advance() {
-            if (++chunkZ > maxChunkZ) {
-                chunkZ = minChunkZ;
-                chunkX++;
-            }
+        private ResourceKey<Biome> target(ResourceKey<Biome> key) {
+            return switch (kind) {
+                case CLEANSING -> key == ACBiomes.FOREST ? Biomes.FOREST
+                    : key == ACBiomes.HILLS ? Biomes.WINDSWEPT_HILLS
+                    : key == ACBiomes.MOUNTAINS ? Biomes.SNOWY_SLOPES : Biomes.PLAINS;
+                case CORRUPTION -> FORESTS.contains(key) ? ACBiomes.FOREST
+                    : SNOWY_MOUNTAINS.contains(key) ? ACBiomes.MOUNTAINS
+                    : HILLS.contains(key) ? (isOdd() ? ACBiomes.MOUNTAINS : ACBiomes.HILLS)
+                    : isOdd() ? ACBiomes.PLAINS : ACBiomes.DARKLANDS;
+                case INFESTING -> ACBiomes.CORALIUM_INFESTED_SWAMP;
+                case CURING -> cured;
+                default -> ACBiomes.PURGED;
+            };
         }
 
-        private boolean done() {
-            return chunkX > maxChunkX;
+        /** Half of all altars bring one kind of Darklands, the others another. */
+        private boolean isOdd() {
+            return (center.asLong() * 0x9E3779B97F4A7C15L & 1L) == 0;
         }
 
         private void save(DataWriter out) {
             out.putEnum("Kind", kind);
-            out.putInt("MinX", minChunkX);
-            out.putInt("MaxX", maxChunkX);
-            out.putInt("MinZ", minChunkZ);
-            out.putInt("MaxZ", maxChunkZ);
-            out.putInt("X", chunkX);
-            out.putInt("Z", chunkZ);
-            out.putInt("SampleY", sampleY);
-            out.putBoolean("Variant", variant);
-            if (replacement != null) out.putString("Replacement", replacement.location().toString());
+            out.putPos("Center", center);
+            if (cured != null) out.putString("Cured", cured.location().toString());
+            out.putLongs("Waiting", waiting.stream().mapToLong(Long::longValue).toArray());
         }
 
         private static Task load(DataReader in) {
-            ResourceKey<Biome> replacement = in.has("Replacement")
-                ? ResourceKey.create(Registries.BIOME, ACRef.parse(in.getString("Replacement"))) : null;
-            return new Task(in.getEnum("Kind", Kind.class, Kind.CLEANSING),
-                in.getInt("MinX"), in.getInt("MaxX"), in.getInt("MinZ"), in.getInt("MaxZ"),
-                in.getInt("X"), in.getInt("Z"), replacement, in.getInt("SampleY"), in.getBoolean("Variant"));
+            ArrayDeque<Long> waiting = new ArrayDeque<>();
+            for (long pos : in.getLongs("Waiting")) waiting.add(pos);
+            return new Task(in.getEnum("Kind", Kind.class, Kind.CLEANSING), in.getPos("Center"),
+                in.has("Cured") ? ResourceKey.create(Registries.BIOME, ACRef.parse(in.getString("Cured"))) : null, waiting);
         }
     }
 
@@ -277,7 +235,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         BlockState apply(BlockState state, BlockPos pos);
     }
 
-    private static void change(ServerLevel level, LevelChunk chunk, boolean[][] columns, Change change) {
+    private static void changeBlocks(ServerLevel level, LevelChunk chunk, boolean[][] columns, Change change) {
         LevelChunkSection[] sections = chunk.getSections();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int index = 0; index < sections.length; index++) {
@@ -354,7 +312,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area,
                 entity -> entity.isAlive() && !(entity instanceof Player))) entity.kill();
         BlockState stone = DecoBlocks.CALCIFIED_STONE.get().defaultBlockState();
-        change(level, chunk, columns, (state, pos) -> {
+        changeBlocks(level, chunk, columns, (state, pos) -> {
             if (state.isAir() || state.hasBlockEntity() || state.getDestroySpeed(level, pos) < 0) return null;
             return state.getFluidState().isEmpty() && state.isCollisionShapeFullBlock(level, pos) ? stone : Blocks.AIR.defaultBlockState();
         });

@@ -255,7 +255,6 @@
   "message.abyssalcraft.ritual.no_ritual": "No ritual matches these offerings.",
   "message.abyssalcraft.ritual.no_energy": "The Necronomicon lacks the Potential Energy for this ritual.",
   "message.abyssalcraft.ritual.busy": "祭壇はすでに儀式を行っている。",
-  "message.abyssalcraft.ritual.locked": "必要な知識が解放されていない。",
   "message.abyssalcraft.ritual.invalid": "ここではこの儀式を行えない。",
   "message.abyssalcraft.ritual.no_sacrifice": "この儀式には生贄が必要だ。",
   "message.abyssalcraft.ritual.started": "儀式が始まる。",

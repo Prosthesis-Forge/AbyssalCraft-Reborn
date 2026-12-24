@@ -19,7 +19,7 @@ import com.shinoow.abyssalcraft.dev.validation.PortalSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.RendingPedestalSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ResurrectionMatrixSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.RitualAltarSyncSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.RitualManifestSelfTest;
+import com.shinoow.abyssalcraft.dev.validation.RitualSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.RitualPedestalSyncSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.SpellSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.StateTransformerSelfTest;
@@ -52,7 +52,7 @@ public final class SelfTests {
         PortalSelfTest.run();
         RitualAltarSyncSelfTest.run();
         RitualPedestalSyncSelfTest.run();
-        RitualManifestSelfTest.run();
+        RitualSelfTest.run();
         SpellSelfTest.run();
         EnchantmentSelfTest.run();
         ResurrectionMatrixSelfTest.run();

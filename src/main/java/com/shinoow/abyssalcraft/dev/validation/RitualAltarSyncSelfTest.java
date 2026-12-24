@@ -14,7 +14,7 @@ public final class RitualAltarSyncSelfTest {
         TestAltar altar = new TestAltar();
         altar.setCenterItem(new ItemStack(Items.DIAMOND));
         ItemStack removed = altar.takeCenterItem();
-        altar.setRitualCenter(new ItemStack(Items.EMERALD));
+        altar.setCenterItem(new ItemStack(Items.EMERALD));
         if (!removed.is(Items.DIAMOND) || !altar.getCenterItem().is(Items.EMERALD)
             || altar.renderUpdates != 3) {
             throw new IllegalStateException("Ritual Altar center-item changes did not refresh the client renderer");

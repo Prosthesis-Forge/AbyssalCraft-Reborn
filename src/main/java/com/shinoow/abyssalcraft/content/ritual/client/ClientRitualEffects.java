@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.content.ritual.client;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -8,8 +7,8 @@ import java.util.Map;
 
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
-import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
-import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
+import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -24,14 +23,6 @@ import net.minecraft.world.item.ItemStack;
 /** The particles of running rituals. */
 public final class ClientRitualEffects {
 
-    /** Ring pedestal offsets (mirrors {@code RitualAltarBlockEntity.PEDESTAL_OFFSETS}). */
-    private static final BlockPos[] PEDESTAL_OFFSETS = {
-        new BlockPos(-3, 0, 0), new BlockPos(0, 0, -3),
-        new BlockPos(3, 0, 0), new BlockPos(0, 0, 3),
-        new BlockPos(-2, 0, 2), new BlockPos(-2, 0, -2),
-        new BlockPos(2, 0, 2), new BlockPos(2, 0, -2)
-    };
-
     private static final Map<BlockPos, ActiveRitual> ACTIVE = new HashMap<>();
 
     private ClientRitualEffects() {}
@@ -40,7 +31,7 @@ public final class ClientRitualEffects {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null || durationTicks < 1) return;
         ACTIVE.put(pos.immutable(), new ActiveRitual(level, id, sacrificeId,
-            level.getGameTime() + Math.min(durationTicks, 20 * 60), displayOfferings(id)));
+            level.getGameTime() + Math.min(durationTicks, 20 * 60), Rituals.get(id).layout().stream().map(Requirement::example).toList()));
     }
 
     public static void finish(BlockPos pos, String id, String disruption, boolean failed) {
@@ -114,8 +105,8 @@ public final class ClientRitualEffects {
 
     private static void emitPedestals(ClientLevel level, BlockPos altar, ActiveRitual ritual) {
         List<ItemStack> offerings = ritual.offerings();
-        for (int index = 0; index < PEDESTAL_OFFSETS.length; index++) {
-            BlockPos pedestal = altar.offset(PEDESTAL_OFFSETS[index]);
+        for (int index = 0; index < offerings.size(); index++) {
+            BlockPos pedestal = altar.offset(RitualAltarFormation.PEDESTAL_OFFSETS.get(index));
             double px = pedestal.getX() + 0.5D;
             double py = pedestal.getY() + 1.0D;
             double pz = pedestal.getZ() + 0.5D;
@@ -123,26 +114,13 @@ public final class ClientRitualEffects {
             level.addParticle(ModParticles.BLUE_FLAME.get(), px, py, pz, 0.0D, 0.0D, 0.0D);
             level.addParticle(ParticleTypes.SMOKE, px, py, pz, 0.0D, 0.0D, 0.0D);
             // ITEM ritual: an item-icon particle drifting from the pedestal toward the altar.
-            ItemStack offering = index < offerings.size() ? offerings.get(index) : ItemStack.EMPTY;
+            ItemStack offering = offerings.get(index);
             if (!offering.isEmpty() && level.getGameTime() % 3 == 0) {
                 double vx = (altar.getX() + 0.5D - px) * 0.2D;
                 double vz = (altar.getZ() + 0.5D - pz) * 0.2D;
                 level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, offering), px, py, pz, vx, 0.15D, vz);
             }
         }
-    }
-
-    /** Rebuild the eight-slot offering display from the ritual manifest (empty slots stay empty). */
-    private static List<ItemStack> displayOfferings(String id) {
-        RitualManifest manifest = RitualManifestCatalog.get(id);
-        List<ItemStack> stacks = new ArrayList<>(RitualManifest.PEDESTAL_COUNT);
-        if (manifest == null) {
-            return stacks;
-        }
-        for (Requirement ingredient : manifest.offeringLayout()) {
-            stacks.add(ingredient.isEmpty() ? ItemStack.EMPTY : ingredient.example());
-        }
-        return stacks;
     }
 
     private record ActiveRitual(ClientLevel level, String id, int sacrificeId, long endGameTime,

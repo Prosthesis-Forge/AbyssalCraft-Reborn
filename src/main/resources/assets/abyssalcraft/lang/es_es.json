@@ -255,7 +255,6 @@
   "message.abyssalcraft.ritual.no_ritual": "No ritual matches these offerings.",
   "message.abyssalcraft.ritual.no_energy": "The Necronomicon lacks the Potential Energy for this ritual.",
   "message.abyssalcraft.ritual.busy": "El altar ya está realizando un ritual.",
-  "message.abyssalcraft.ritual.locked": "El conocimiento necesario aún no se ha desbloqueado.",
   "message.abyssalcraft.ritual.invalid": "Este ritual no puede realizarse aquí.",
   "message.abyssalcraft.ritual.no_sacrifice": "Este ritual requiere un sacrificio vivo.",
   "message.abyssalcraft.ritual.started": "El ritual comienza.",

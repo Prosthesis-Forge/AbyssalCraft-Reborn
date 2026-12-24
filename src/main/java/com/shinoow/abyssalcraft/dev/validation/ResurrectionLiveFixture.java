@@ -3,8 +3,11 @@ package com.shinoow.abyssalcraft.dev.validation;
 import java.util.List;
 
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
-import com.shinoow.abyssalcraft.content.ritual.behavior.ResurrectionBehavior;
-import com.shinoow.abyssalcraft.core.ritual.RitualHost;
+import com.shinoow.abyssalcraft.content.ritual.behavior.Resurrection;
+import com.shinoow.abyssalcraft.content.ritual.Ceremony;
+import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
+import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 
@@ -46,8 +49,8 @@ public final class ResurrectionLiveFixture {
         }
 
         BlockPos altar = level.getSharedSpawnPos().above(2);
-        FixtureHost failedHost = new FixtureHost();
-        String snapshotName = failedHost.ritualCenter().getHoverName().getString();
+        Ceremony ceremony = ceremony(level, altar);
+        String snapshotName = ENTITY_NAME;
         cleanup(level, altar);
         snapshots.clearEntry(snapshotName);
         snapshots.clearEntry(RESTART_PROBE);
@@ -58,23 +61,18 @@ public final class ResurrectionLiveFixture {
         source.getPersistentData().putInt("Reanimations", 4);
         snapshots.storeData(snapshotName, EntityDataCompat.save(source), 1);
         Entity[] failedSpawn = new Entity[1];
-        ResurrectionBehavior failure = new ResurrectionBehavior((ignored, count) -> true,
-            (ignored, entity) -> {
-                failedSpawn[0] = entity;
-                return false;
-            });
-        expectSpawnFailure(() -> failure.complete(null, level, altar, null, failedHost));
+        expectSpawnFailure(() -> Resurrection.perform(ceremony, times -> true, entity -> {
+            failedSpawn[0] = entity;
+            return false;
+        }));
         require(failedSpawn[0] != null && failedSpawn[0].getType() == CommonEntities.GREATER_DREAD_SPAWN.get(),
             "forced degradation did not replace the deserialized entity");
         require(snapshots.find(snapshotName) != null,
             "failed addFreshEntity removed the snapshot");
 
-        FixtureHost successfulHost = new FixtureHost();
-        ResurrectionBehavior success = new ResurrectionBehavior((ignored, count) -> true,
-            ServerLevel::addFreshEntity);
-        success.complete(null, level, altar, null, successfulHost);
+        Resurrection.perform(ceremony, times -> true, level::addFreshEntity);
         require(snapshots.find(snapshotName) == null, "successful spawn retained the snapshot");
-        require(successfulHost.ritualCenter().isEmpty(), "successful completion retained the ritual center");
+        require(ceremony.altar().getCenterItem().isEmpty(), "successful completion retained the ritual center");
         require(level.getEntitiesOfClass(Mob.class, new AABB(altar).inflate(8.0D),
             entity -> ENTITY_NAME.equals(entity.getName().getString())
                 && entity.getType() == CommonEntities.GREATER_DREAD_SPAWN.get()).size() == 1,
@@ -89,6 +87,15 @@ public final class ResurrectionLiveFixture {
         return Result.PENDING_RESTART;
     }
 
+    /** A ritual at an altar that is not in the world, with the name of the creature on it. */
+    private static Ceremony ceremony(ServerLevel level, BlockPos pos) {
+        RitualAltarBlockEntity altar = new RitualAltarBlockEntity(pos, RitualBlocks.RITUAL_ALTAR.get().defaultBlockState());
+        ItemStack name = new ItemStack(Items.PAPER);
+        ItemNameCompat.setCustomName(name, Component.literal(ENTITY_NAME));
+        altar.setCenterItem(name);
+        return new Ceremony(Rituals.get("resurrection"), level, altar, null, List.of());
+    }
+
     private static void cleanup(ServerLevel level, BlockPos center) {
         for (Mob entity : level.getEntitiesOfClass(Mob.class, new AABB(center).inflate(16.0D),
             entity -> ENTITY_NAME.equals(entity.getName().getString()))) {
@@ -101,46 +108,12 @@ public final class ResurrectionLiveFixture {
             action.run();
             throw new IllegalStateException("RR resurrection live fixture failed: failed spawn did not throw");
         } catch (IllegalStateException exception) {
-            require("Unable to spawn resurrected mob".equals(exception.getMessage()),
+            require(("Unable to spawn " + ENTITY_NAME).equals(exception.getMessage()),
                 "failed spawn raised an unexpected exception: " + exception.getMessage());
         }
     }
 
     private static void require(boolean condition, String message) {
         if (!condition) throw new IllegalStateException("RR resurrection live fixture failed: " + message);
-    }
-
-    private static final class FixtureHost implements RitualHost {
-
-        private ItemStack center = fixtureCenter();
-
-        private static ItemStack fixtureCenter() {
-            ItemStack stack = new ItemStack(Items.PAPER);
-            ItemNameCompat.setCustomName(stack, Component.literal(ENTITY_NAME));
-            return stack;
-        }
-
-        @Override
-        public ItemStack ritualCenter() {
-            return center;
-        }
-
-        @Override
-        public void setRitualCenter(ItemStack stack) {
-            center = stack;
-        }
-
-        @Override
-        public List<ItemStack> ritualOfferingSnapshot() {
-            return List.of();
-        }
-
-        @Override
-        public List<BlockPos> ritualPedestalPositions() {
-            return List.of();
-        }
-
-        @Override
-        public void fillRitualPedestals(ItemStack stack) {}
     }
 }

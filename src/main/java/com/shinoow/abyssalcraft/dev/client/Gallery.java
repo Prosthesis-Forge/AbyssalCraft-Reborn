@@ -7,13 +7,14 @@ import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import com.shinoow.abyssalcraft.platform.dev.ClientDevCompat;
 
 /**
- * Shows one thing after the other in a flat world, saves a picture of each and closes the game. A show runs when the
+ * Shows one thing after the other in a new world, saves a picture of each and closes the game. A show runs when the
  * game starts with {@code -Dabyssalcraft.gallery.<name>=true}.
  */
 public final class Gallery {
@@ -55,7 +56,7 @@ public final class Gallery {
             if (!(minecraft.screen instanceof TitleScreen)) return;
             joined = true;
             minecraft.getWindow().setWindowed(1600, 960);
-            ClientDevCompat.createFlatWorld("gallery");
+            ClientDevCompat.createWorld("gallery", show.equals("structures") ? WorldPresets.NORMAL : WorldPresets.FLAT);
         }
         if (minecraft.player == null || ++ticks < (pictures == null ? WORLD_START : pictures.get(picture).pause())) return;
         ticks = 0;

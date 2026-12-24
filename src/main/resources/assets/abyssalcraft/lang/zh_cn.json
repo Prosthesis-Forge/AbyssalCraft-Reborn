@@ -255,7 +255,6 @@
   "message.abyssalcraft.ritual.no_ritual": "没有与这些祭品匹配的仪式。",
   "message.abyssalcraft.ritual.no_energy": "死灵之书没有足够的PE来完成此仪式。",
   "message.abyssalcraft.ritual.busy": "祭坛正在进行仪式。",
-  "message.abyssalcraft.ritual.locked": "尚未解锁所需知识。",
   "message.abyssalcraft.ritual.invalid": "无法在此处举行该仪式。",
   "message.abyssalcraft.ritual.no_sacrifice": "该仪式需要活祭。",
   "message.abyssalcraft.ritual.started": "仪式开始了。",

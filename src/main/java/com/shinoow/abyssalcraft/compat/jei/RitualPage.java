@@ -18,14 +18,14 @@ import net.minecraft.world.level.Level;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
-import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
-import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
-import com.shinoow.abyssalcraft.core.ritual.RitualManifest.Kind;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
+import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** The rituals that make an item, those that turn the offerings into something else, or those that do neither. */
-final class RitualPage extends Page<RitualManifest> {
+final class RitualPage extends Page<Ritual> {
 
     private static final int WIDTH = 166;
     private static final int PICTURE_HEIGHT = 140;
@@ -41,7 +41,7 @@ final class RitualPage extends Page<RitualManifest> {
     private final Kind kind;
 
     RitualPage(IGuiHelper gui, Kind kind) {
-        super(type(id(kind), RitualManifest.class), Component.translatable("jei.abyssalcraft." + id(kind)),
+        super(type(id(kind), Ritual.class), Component.translatable("jei.abyssalcraft." + id(kind)),
             gui.createDrawableItemLike(RitualBlocks.RITUAL_ALTAR_ITEM.get()), WIDTH, PICTURE_HEIGHT + LINES * LINE_HEIGHT,
             gui.createDrawable(ACRef.id("textures/gui/container/"
                 + (kind == Kind.TRANSFORMATION ? "transformation_ritual_jei.png" : "ritual_nei.png")), 5, 11, WIDTH, PICTURE_HEIGHT));
@@ -57,8 +57,8 @@ final class RitualPage extends Page<RitualManifest> {
     }
 
     @Override
-    List<RitualManifest> recipes(Level level) {
-        return RitualManifestCatalog.entries().stream().filter(ritual -> !ritual.hidden())
+    List<Ritual> recipes(Level level) {
+        return Rituals.ALL.stream().filter(ritual -> !ritual.isHidden())
             .filter(ritual -> kind == null ? !hasOwnPage(ritual.kind()) : ritual.kind() == kind).toList();
     }
 
@@ -68,12 +68,12 @@ final class RitualPage extends Page<RitualManifest> {
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, RitualManifest ritual, IFocusGroup focuses) {
+    public void setRecipe(IRecipeLayoutBuilder builder, Ritual ritual, IFocusGroup focuses) {
         boolean transforms = kind == Kind.TRANSFORMATION;
-        if (!ritual.center().isEmpty()) {
-            builder.addInputSlot(CENTER_X, CENTER_Y).addItemStacks(ritual.center().examples());
+        if (!ritual.middle().isEmpty()) {
+            builder.addInputSlot(CENTER_X, CENTER_Y).addItemStacks(ritual.middle().examples());
         }
-        List<Requirement> offerings = ritual.offeringLayout();
+        List<Requirement> offerings = ritual.layout();
         for (int index = 0; index < offerings.size(); index++) {
             if (offerings.get(index).isEmpty()) continue;
             builder.addInputSlot(PEDESTALS[index][0], PEDESTALS[index][1]).addItemStacks(offerings.get(index).examples());
@@ -85,21 +85,21 @@ final class RitualPage extends Page<RitualManifest> {
             builder.addOutputSlot(CENTER_X, RESULT_Y).addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(ritual.result())));
         }
         builder.addSlot(RecipeIngredientRole.CATALYST, 14, transforms ? 87 : 108)
-            .addItemStack(new ItemStack(BookItems.ALL.get(ritual.bookType()).get()));
+            .addItemStack(new ItemStack(BookItems.ALL.get(ritual.book()).get()));
     }
 
     @Override
-    public void createRecipeExtras(IRecipeExtrasBuilder builder, RitualManifest ritual, IFocusGroup focuses) {
+    public void createRecipeExtras(IRecipeExtrasBuilder builder, Ritual ritual, IFocusGroup focuses) {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(NecronomiconPages.title(ritual)));
-        lines.add(Component.translatable("jei.abyssalcraft.ritual_book_type", ritual.bookType()));
-        lines.add(Component.translatable("jei.abyssalcraft.ritual_energy", (int) ritual.requiredEnergy()));
+        lines.add(Component.translatable("jei.abyssalcraft.ritual_book_type", ritual.book()));
+        lines.add(Component.translatable("jei.abyssalcraft.ritual_energy", ritual.energy()));
         if (ritual.dimension() != null) {
             ResourceLocation dimension = ritual.dimension().location();
             lines.add(Component.translatable("jei.abyssalcraft.ritual_dimension",
                 Component.translatable(dimension.toLanguageKey("dimension"))));
         }
-        if (ritual.requiresSacrifice()) lines.add(Component.translatable("jei.abyssalcraft.ritual_sacrifice"));
+        if (ritual.sacrifice()) lines.add(Component.translatable("jei.abyssalcraft.ritual_sacrifice"));
         addLines(builder, 2, PICTURE_HEIGHT, lines);
     }
 }

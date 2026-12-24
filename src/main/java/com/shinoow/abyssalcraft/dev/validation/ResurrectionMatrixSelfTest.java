@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.dev.validation;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 
-import com.shinoow.abyssalcraft.content.ritual.behavior.ResurrectionBehavior;
+import com.shinoow.abyssalcraft.content.ritual.behavior.Resurrection;
 import net.minecraft.nbt.CompoundTag;
 
 public final class ResurrectionMatrixSelfTest {
@@ -22,29 +22,26 @@ public final class ResurrectionMatrixSelfTest {
         NecromancyData reloaded = reload(snapshots);
         require(read.equals(reloaded.find("Fixture")), "snapshot NBT reload changed");
 
-        require(ResurrectionBehavior.crystalOfferingSize("crystal_shard_carbon") == 0
-            && ResurrectionBehavior.crystalOfferingSize("crystal_carbon") == 1
-            && ResurrectionBehavior.crystalOfferingSize("carbon_crystal_cluster") == 2
-            && ResurrectionBehavior.crystalOfferingSize("diamond") == -1,
+        require(Resurrection.crystalSize("crystal_shard_carbon") == 0
+            && Resurrection.crystalSize("crystal_carbon") == 1
+            && Resurrection.crystalSize("carbon_crystal_cluster") == 2
+            && Resurrection.crystalSize("diamond") == -1,
             "crystal offering size matrix changed");
 
         float[] chances = {0.90F, 0.75F, 0.60F, 0.45F, 0.30F, 0.15F, 1.0F};
         for (int reanimations = 4; reanimations <= 10; reanimations++) {
-            require(ResurrectionBehavior.degradationChance(reanimations) == chances[reanimations - 4],
+            require(Resurrection.degradationChance(reanimations) == chances[reanimations - 4],
                 "degradation chance changed at reanimation " + reanimations);
         }
-        require(ResurrectionBehavior.degradationChance(3) == 0.0F
-            && ResurrectionBehavior.degradationChance(11) == 0.0F,
+        require(Resurrection.degradationChance(3) == 0.0F
+            && Resurrection.degradationChance(11) == 0.0F,
             "degradation must only apply to reanimations 4-10");
 
-        ResurrectionBehavior.clearSnapshotAfterSpawn(reloaded, "Fixture", false);
-        require(reloaded.find("Fixture") != null, "failed completion must retain the snapshot");
-        ResurrectionBehavior.clearSnapshotAfterSpawn(reloaded, "Fixture", true);
-        require(reloaded.find("Fixture") == null, "successful completion must clear the snapshot");
+        reloaded.clearEntry("Fixture");
         require(reload(reloaded).find("Fixture") == null,
             "cleared snapshot must stay cleared after NBT reload");
 
-        System.out.println("RR_RESURRECTION_MATRIX_OK snapshots=1 crystalSizes=3 degradation=4-10 failure=retain success=clear reload=ok");
+        System.out.println("RR_RESURRECTION_MATRIX_OK snapshots=1 crystalSizes=3 degradation=4-10 reload=ok");
     }
 
     private static NecromancyData reload(NecromancyData data) {

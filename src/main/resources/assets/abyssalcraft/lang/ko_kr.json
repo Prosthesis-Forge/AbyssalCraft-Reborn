@@ -255,7 +255,6 @@
   "message.abyssalcraft.ritual.no_ritual": "No ritual matches these offerings.",
   "message.abyssalcraft.ritual.no_energy": "The Necronomicon lacks the Potential Energy for this ritual.",
   "message.abyssalcraft.ritual.busy": "제단에서 이미 의식을 진행 중입니다.",
-  "message.abyssalcraft.ritual.locked": "필요한 지식이 해금되지 않았습니다.",
   "message.abyssalcraft.ritual.invalid": "이곳에서는 이 의식을 진행할 수 없습니다.",
   "message.abyssalcraft.ritual.no_sacrifice": "이 의식에는 살아 있는 제물이 필요합니다.",
   "message.abyssalcraft.ritual.started": "의식이 시작됩니다.",

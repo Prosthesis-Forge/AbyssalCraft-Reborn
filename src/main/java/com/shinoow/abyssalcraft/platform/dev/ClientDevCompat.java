@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.GameRules;
@@ -16,20 +17,20 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.levelgen.presets.WorldPreset;
 
 /** What the development tools need from the client. */
 public final class ClientDevCompat {
 
     private ClientDevCompat() {}
 
-    /** Creates a flat creative world and joins it. */
-    public static void createFlatWorld(String name) {
+    /** Creates a creative world and joins it. */
+    public static void createWorld(String name, ResourceKey<WorldPreset> preset) {
         Minecraft minecraft = Minecraft.getInstance();
         LevelSettings settings = new LevelSettings(name, GameType.CREATIVE, false, Difficulty.NORMAL, true,
             new GameRules(), WorldDataConfiguration.DEFAULT);
-        minecraft.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(0L, false, false),
-            registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT)
+        minecraft.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(0L, true, false),
+            registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(preset)
                 .value().createWorldDimensions()/*? if >=1.21 {*//*, minecraft.screen*//*?}*/);
     }
 

@@ -255,7 +255,6 @@
   "message.abyssalcraft.ritual.no_ritual": "No ritual matches these offerings.",
   "message.abyssalcraft.ritual.no_energy": "The Necronomicon lacks the PE for this ritual.",
   "message.abyssalcraft.ritual.busy": "祭壇已在進行儀式。",
-  "message.abyssalcraft.ritual.locked": "尚未解鎖所需知識。",
   "message.abyssalcraft.ritual.invalid": "無法在此進行這項儀式。",
   "message.abyssalcraft.ritual.no_sacrifice": "這項儀式需要活祭品。",
   "message.abyssalcraft.ritual.started": "儀式開始了。",

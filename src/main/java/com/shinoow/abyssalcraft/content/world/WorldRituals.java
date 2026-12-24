@@ -9,17 +9,14 @@ import com.shinoow.abyssalcraft.content.ritual.AltarStone;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
 import com.shinoow.abyssalcraft.content.world.portal.GatewayKeyItem;
 import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
-import com.shinoow.abyssalcraft.core.ritual.ManifestRitual;
-import com.shinoow.abyssalcraft.core.ritual.RitualBehavior;
-import com.shinoow.abyssalcraft.core.ritual.RitualBehaviorRegistry;
-import com.shinoow.abyssalcraft.core.ritual.RitualHost;
+import com.shinoow.abyssalcraft.content.ritual.Ceremony;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 
 /** The rituals that open a portal or raise a structure. */
 public final class WorldRituals {
@@ -27,63 +24,37 @@ public final class WorldRituals {
     private WorldRituals() {}
 
     public static void bootstrap() {
-        RitualBehaviorRegistry registry = RitualBehaviorRegistry.instance();
-        registry.register("portal", new PortalBehavior());
-        registry.register("respawn_jzahar", new JzaharRespawnBehavior());
-        registry.register("house", new HouseBehavior());
+        Rituals.register(Ritual.Kind.PORTAL, ceremony -> destination(ceremony) != null, WorldRituals::openPortal);
+        Rituals.register(Ritual.Kind.RESPAWN_JZAHAR, ceremony -> ceremony.pos().equals(JzaharTemple.ALTAR), WorldRituals::rebuildTemple);
+        Rituals.register(Ritual.Kind.HOUSE, ceremony -> true, WorldRituals::buildHouse);
     }
 
-    private static final class PortalBehavior implements RitualBehavior {
-
-        @Override
-        public boolean canStart(ManifestRitual ritual, Level level, BlockPos altar,
-                                Player player, RitualHost host) {
-            ItemStack stack = host.ritualCenter();
-            return stack.getItem() instanceof GatewayKeyItem key && key.destination(stack, level) != null;
-        }
-
-        @Override
-        public void complete(ManifestRitual ritual, Level level, BlockPos altar,
-                             Player player, RitualHost host) {
-            ItemStack stack = host.ritualCenter().copy();
-            if (!(level instanceof ServerLevel server) || !(stack.getItem() instanceof GatewayKeyItem key)) return;
-            DimensionData destination = key.destination(stack, level);
-            if (destination == null) return;
-            host.setRitualCenter(ItemStack.EMPTY);
-            for (BlockPos pedestal : host.ritualPedestalPositions()) {
-                server.setBlockAndUpdate(pedestal, EnergyBlocks.MONOLITH_PILLAR.get().defaultBlockState());
-            }
-            PortalAnchorBlock.build(server, altar, destination.dimension(), false);
-            if (!player.addItem(stack)) player.drop(stack, false);
-        }
+    private static DimensionData destination(Ceremony ceremony) {
+        ItemStack key = ceremony.altar().getCenterItem();
+        return key.getItem() instanceof GatewayKeyItem gatewayKey ? gatewayKey.destination(key, ceremony.level()) : null;
     }
 
-    private static final class JzaharRespawnBehavior implements RitualBehavior {
-
-        @Override
-        public boolean canStart(ManifestRitual ritual, Level level, BlockPos altar,
-                                Player player, RitualHost host) {
-            return level instanceof ServerLevel && altar.equals(JzaharTemple.ALTAR);
+    /** The altar becomes a portal and its pedestals pillars. The key goes back to the player. */
+    private static void openPortal(Ceremony ceremony) {
+        ServerLevel level = ceremony.level();
+        DimensionData destination = destination(ceremony);
+        ItemStack key = ceremony.altar().takeCenterItem();
+        for (BlockPos offset : RitualAltarFormation.PEDESTAL_OFFSETS) {
+            level.setBlockAndUpdate(ceremony.pos().offset(offset), EnergyBlocks.MONOLITH_PILLAR.get().defaultBlockState());
         }
-
-        @Override
-        public void complete(ManifestRitual ritual, Level level, BlockPos altar,
-                             Player player, RitualHost host) {
-            if (!(level instanceof ServerLevel server)) return;
-            AltarStone stone = AltarStone.of(server.getBlockState(altar));
-            StructureLayout.build(server, JzaharTemple.ORIGIN, JzaharTemple::layout);
-            RitualAltarFormation.place(server, altar, stone);
-        }
+        PortalAnchorBlock.build(level, ceremony.pos(), destination.dimension(), false);
+        if (!ceremony.player().addItem(key)) ceremony.player().drop(key, false);
     }
 
-    private static final class HouseBehavior implements RitualBehavior {
+    /** J'zahar comes back with the temple, which is built anew around the altar. */
+    private static void rebuildTemple(Ceremony ceremony) {
+        AltarStone stone = AltarStone.of(ceremony.level().getBlockState(ceremony.pos()));
+        StructureLayout.build(ceremony.level(), JzaharTemple.ORIGIN, JzaharTemple::layout);
+        RitualAltarFormation.place(ceremony.level(), ceremony.pos(), stone);
+    }
 
-        @Override
-        public void complete(ManifestRitual ritual, Level level, BlockPos altar,
-                             Player player, RitualHost host) {
-            if (!(level instanceof ServerLevel server)) return;
-            host.setRitualCenter(ItemStack.EMPTY);
-            StructureLayout.build(server, altar, OmotholBuildings::house);
-        }
+    private static void buildHouse(Ceremony ceremony) {
+        ceremony.altar().takeCenterItem();
+        StructureLayout.build(ceremony.level(), ceremony.pos(), OmotholBuildings::house);
     }
 }

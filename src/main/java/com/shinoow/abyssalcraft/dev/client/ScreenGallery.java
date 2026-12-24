@@ -20,6 +20,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import vazkii.patchouli.api.PatchouliAPI;
+import vazkii.patchouli.client.book.gui.GuiBookCategory;
+import vazkii.patchouli.common.book.Book;
+import vazkii.patchouli.common.book.BookRegistry;
 
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
@@ -33,6 +36,8 @@ final class ScreenGallery {
     private static final int WAIT = 15;
     private static final BlockPos SITE = new BlockPos(2, -60, 2);
     private static final ResourceLocation BOOK = ACRef.id("abyssalnomicon");
+    private static final List<String> LONG_TITLES = List.of("recipe/crafting_necronomicon_c", "ritual/abyssal_wasteland_staff_of_rending",
+        "ritual/resurrection", "ritual/portal", "spell/compass");
     private static final String ENTRIES = "patchouli_books/abyssalnomicon/en_us/entries";
 
     private ScreenGallery() {}
@@ -55,18 +60,23 @@ final class ScreenGallery {
         }
         pictures.add(picture("spellbook", hold("abyssalnomicon"), () -> ACNetwork.sendToServer(new OpenSpellbookMessage())));
         pictures.add(picture("spirit_tablet_overlay", hold("spirit_tablet"), () -> {}));
-        String locked = entries().values().iterator().next();
-        pictures.add(picture("entry-locked", () -> PatchouliAPI.get().openBookEntry(BOOK, ACRef.id(locked), 0)));
+        pictures.add(picture("chapter-locked", () -> openChapter("information")));
         pictures.add(picture("unlocked", onServer(player -> player.server.getCommands()
             .performPrefixedCommand(player.createCommandSourceStack().withPermission(4), "acunlockallknowledge"))));
-        entries().forEach((kind, entry) -> {
-            for (int page = 0; page <= 2; page += 2) {
-                int first = page;
-                pictures.add(picture("entry-" + kind + "-" + page,
-                    () -> PatchouliAPI.get().openBookEntry(BOOK, ACRef.id(entry), first)));
-            }
-        });
+        pictures.add(picture("chapter-information", () -> openChapter("information")));
+        pictures.add(picture("chapter-recipe", () -> openChapter("recipe")));
+        entries().forEach((kind, entry) -> pictures.add(picture("entry-" + kind, () -> openEntry(entry))));
+        for (String entry : LONG_TITLES) pictures.add(picture("entry-" + entry.replace('/', '-'), () -> openEntry(entry)));
         return pictures;
+    }
+
+    private static void openEntry(String entry) {
+        PatchouliAPI.get().openBookEntry(BOOK, ACRef.id(entry), 0);
+    }
+
+    private static void openChapter(String chapter) {
+        Book book = BookRegistry.INSTANCE.books.get(BOOK);
+        book.getContents().openLexiconGui(new GuiBookCategory(book, book.getContents().categories.get(ACRef.id(chapter))), false);
     }
 
     private static Gallery.Picture picture(String name, Runnable... steps) {
@@ -123,6 +133,7 @@ final class ScreenGallery {
     private static void block(List<Gallery.Picture> pictures, String id, String... contents) {
         pictures.add(picture(id, onServer(player -> {
             player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            player.connection.teleport(SITE.getX() + 0.5D, SITE.getY(), SITE.getZ() + 3.0D, 180.0F, 20.0F);
             player.level().setBlockAndUpdate(SITE, BuiltInRegistries.BLOCK.get(ACRef.id(id)).defaultBlockState());
             if (!(player.level().getBlockEntity(SITE) instanceof Container container)) return;
             for (int slot = 0; slot < contents.length; slot++) container.setItem(slot, stack(player, contents[slot]));

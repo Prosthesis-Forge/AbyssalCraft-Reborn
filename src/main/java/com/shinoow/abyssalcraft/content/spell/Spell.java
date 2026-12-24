@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.content.spell;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -53,19 +52,6 @@ public record Spell(String id, int book, int energy, ScrollType scroll, Target t
 
     public boolean isEnabled() {
         return option.get();
-    }
-
-    /** Which of the stacks writes each reagent, or null if they do not write this spell. Empty stacks do not count. */
-    List<Integer> match(List<ItemStack> stacks) {
-        if (stacks.stream().filter(stack -> !stack.isEmpty()).count() != reagents.size()) return null;
-        List<Integer> used = new ArrayList<>();
-        for (Requirement reagent : reagents) {
-            int slot = 0;
-            while (slot < stacks.size() && (used.contains(slot) || !reagent.matches(stacks.get(slot)))) slot++;
-            if (slot == stacks.size()) return null;
-            used.add(slot);
-        }
-        return used;
     }
 
     /** Casts the spell and takes its energy from an item the caster holds. Returns false if nothing came of it. */

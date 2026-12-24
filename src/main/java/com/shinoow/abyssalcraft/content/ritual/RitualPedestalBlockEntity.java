@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Keeps the offering of a ritual pedestal. */
-public class RitualPedestalBlockEntity extends ACBlockEntity implements RitualPedestal {
+public class RitualPedestalBlockEntity extends ACBlockEntity {
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
 
@@ -19,19 +19,13 @@ public class RitualPedestalBlockEntity extends ACBlockEntity implements RitualPe
         super(RitualBlocks.RITUAL_PEDESTAL_BE.get(), pos, state);
     }
 
-    @Override
     public ItemStack getOffering() {
         return items.get(0);
     }
 
-    @Override
-    public void consumeOffering(int count) {
-        ItemStack offering = items.get(0);
-        if (offering.isEmpty() || count <= 0) return;
-        ItemStack remainder = MachineItemCompat.craftingRemainder(offering.copyWithCount(1));
-        offering.shrink(Math.min(count, offering.getCount()));
-        if (offering.isEmpty()) items.set(0, remainder);
-        markUpdated();
+    /** Takes the offering and leaves what remains of it, such as an empty bucket. */
+    public void consumeOffering() {
+        setOffering(MachineItemCompat.craftingRemainder(getOffering()));
     }
 
     /** Place {@code offering} on the pedestal (a single item). */

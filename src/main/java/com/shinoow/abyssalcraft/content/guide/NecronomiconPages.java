@@ -21,10 +21,10 @@ import net.minecraft.resources.ResourceLocation;
 import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Category;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Kind;
-import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
-import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** The pages of the Necronomicon: the written ones, and one for each ritual, spell and Place of Power. */
@@ -57,8 +57,8 @@ public final class NecronomiconPages {
     private static List<NecronomiconPage> read() {
         List<NecronomiconPage> pages = new ArrayList<>();
         for (Written page : written()) pages.add(page.toPage());
-        for (RitualManifest ritual : RitualManifestCatalog.entries()) {
-            pages.add(entry(Category.RITUAL, Kind.RITUAL, ritual.id(), title(ritual), null, ritual.bookType()));
+        for (Ritual ritual : Rituals.ALL) {
+            pages.add(entry(Category.RITUAL, Kind.RITUAL, ritual.id(), title(ritual), null, ritual.book()));
         }
         Spells.ALL.forEach(spell -> pages.add(entry(Category.SPELL, Kind.SPELL, spell.id(),
             spell.translationKey(), null, spell.book())));
@@ -76,7 +76,7 @@ public final class NecronomiconPages {
     }
 
     /** The title of a ritual: what it makes or summons, or a text of its own. */
-    public static String title(RitualManifest ritual) {
+    public static String title(Ritual ritual) {
         ResourceLocation result = ritual.result();
         if (result != null) return BuiltInRegistries.ITEM.get(result).getDescriptionId();
         return KEYS + "ritual." + ritual.id() + ".title";
