@@ -346,10 +346,10 @@ mob_effect/coralium_plague,18x18,1,状态效果图标,6,已绘制待确认,,珊�
 mob_effect/dread_antidote,18x18,1,状态效果图标,6,已绘制待确认,,恐惧瘟疫解药,
 mob_effect/dread_plague,18x18,1,状态效果图标,6,已绘制待确认,,恐惧瘟疫,
 block/dghead,16x16,1,方块-雕像头颅,7,已绘制待确认,,深渊食尸鬼头颅,
-block/ghoul_head/depths_ghoul,128x128,1,方块-雕像头颅,7,占位,,深渊食尸鬼头颅,所用模型为占位，需先重做模型
-block/ghoul_head/depths_ghoul_orange,128x128,1,方块-雕像头颅,7,占位,,奥兰治医生的头颅,所用模型为占位，需先重做模型
-block/ghoul_head/depths_ghoul_pete,128x128,1,方块-雕像头颅,7,占位,,皮特的头颅,所用模型为占位，需先重做模型
-block/ghoul_head/depths_ghoul_wilson,128x128,1,方块-雕像头颅,7,占位,,威尔逊先生的头颅,所用模型为占位，需先重做模型
+block/ghoul_head/depths_ghoul,64x64,1,方块-雕像头颅,7,已绘制待确认,,深渊食尸鬼头颅,
+block/ghoul_head/depths_ghoul_orange,64x64,1,方块-雕像头颅,7,已绘制待确认,,奥兰治医生的头颅,
+block/ghoul_head/depths_ghoul_pete,64x64,1,方块-雕像头颅,7,已绘制待确认,,皮特的头颅,
+block/ghoul_head/depths_ghoul_wilson,64x64,1,方块-雕像头颅,7,已绘制待确认,,威尔逊先生的头颅,
 block/legacy_obj/cudgel,32x32,1,方块-雕像头颅,7,已绘制待确认,,棍棒,
 block/legacy_obj/katana,32x32,1,方块-雕像头颅,7,已绘制待确认,,恐惧素武士刀、恐惧素武士刀刀柄,
 block/legacy_obj/staff,32x32,1,方块-雕像头颅,7,已绘制待确认,,守门人之杖,
@@ -507,16 +507,16 @@ environment/dreadlands_sky,128x128,1,天空环境,8,已绘制待确认,,恐惧�
 environment/omothol_sky,128x128,1,天空环境,8,已绘制待确认,,奥穆索,
 misc/coraliumblur,256x256,1,杂项,8,已绘制待确认,,珊瑚视界遮罩,动画，mcmeta 目前锁定首帧
 font/aklo,256x256,1,字体,8,已绘制待确认,,阿克洛字体图集,字符表 font/aklo.json 已改成 16 行，与贴图的 16×16 格对应
-armor/ghoul/base_1,128x64,1,护甲穿戴层,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/base_1_overlay,128x64,1,护甲穿戴层,9,占位,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/base_2,128x64,1,护甲穿戴层,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/base_2_overlay,128x64,1,护甲穿戴层,9,占位,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/chainmail_1,128x64,1,护甲穿戴层,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/chainmail_2,128x64,1,护甲穿戴层,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/leather_1,128x64,1,护甲穿戴层,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/leather_1_overlay,128x64,1,护甲穿戴层,9,占位,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/leather_2,128x64,1,护甲穿戴层,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-armor/ghoul/leather_2_overlay,128x64,1,护甲穿戴层,9,占位,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/base_1,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/base_1_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/base_2,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/base_2_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/chainmail_1,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/chainmail_2,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/leather_1,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/leather_1_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/leather_2,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+armor/ghoul/leather_2_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
 armor/skeleton_goliath/base_1,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
 armor/skeleton_goliath/base_1_overlay,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
 armor/skeleton_goliath/base_2,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
@@ -551,7 +551,7 @@ model/anti/bat,64x64,1,实体皮肤,9,占位,,反物质蝙蝠,模型为占位方
 model/anti/chicken,64x32,1,实体皮肤,9,占位,,反物质鸡,模型为占位方块，等模型与 UV 定稿
 model/anti/cow,64x32,1,实体皮肤,9,占位,,反物质牛,模型为占位方块，等模型与 UV 定稿
 model/anti/creeper,64x32,1,实体皮肤,9,占位,,反物质苦力怕,模型为占位方块，等模型与 UV 定稿
-model/anti/depths_ghoul,128x64,1,实体皮肤,9,占位,,深渊食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/anti/depths_ghoul,128x64,1,实体皮肤,9,已绘制待确认,,深渊食尸鬼,模型为占位方块，等模型与 UV 定稿
 model/anti/pig,64x32,1,实体皮肤,9,占位,,反物质猪,模型为占位方块，等模型与 UV 定稿
 model/anti/skeleton,64x32,1,实体皮肤,9,占位,,反物质骷髅,模型为占位方块，等模型与 UV 定稿
 model/anti/spider,64x32,1,实体皮肤,9,占位,,反物质蜘蛛,模型为占位方块，等模型与 UV 定稿
@@ -561,9 +561,9 @@ model/anti/zombie,64x64,1,实体皮肤,9,占位,,反物质僵尸,模型为占位
 model/black_hole,256x256,1,实体皮肤,9,占位,,黑洞,模型为占位方块，等模型与 UV 定稿
 model/blocks/odb,128x128,1,实体皮肤,9,占位,,湮灭死亡炸弹,模型为占位方块，等模型与 UV 定稿
 model/boss/chagaroth,256x256,1,实体皮肤,9,已绘制待确认,,恐惧野兽查伽洛斯,模型为占位方块，等模型与 UV 定稿
-model/boss/dragonboss,256x256,1,实体皮肤,9,占位,,龙族首领,模型为占位方块，等模型与 UV 定稿
-model/boss/dragonboss_exploding,256x256,1,实体皮肤,9,占位,,龙族首领,模型为占位方块，等模型与 UV 定稿
-model/boss/dragonboss_eyes,256x256,1,实体皮肤,9,占位,,龙族首领（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/boss/dragonboss,256x256,1,实体皮肤,9,已绘制待确认,,龙族首领,模型为占位方块，等模型与 UV 定稿
+model/boss/dragonboss_exploding,256x256,1,实体皮肤,9,已绘制待确认,,龙族首领,模型为占位方块，等模型与 UV 定稿
+model/boss/dragonboss_eyes,256x256,1,实体皮肤,9,已绘制待确认,,龙族首领（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/boss/jzahar,256x128,1,实体皮肤,9,已绘制待确认,,扎哈尔,模型为占位方块，等模型与 UV 定稿
 model/boss/jzahar_glowmask,256x128,1,实体皮肤,9,已绘制待确认,,扎哈尔（发光遮罩）,模型为占位方块，等模型与 UV 定稿
 model/boss/sacthoth,128x128,1,实体皮肤,9,已绘制待确认,,萨克托斯,模型为占位方块，等模型与 UV 定稿
@@ -584,8 +584,8 @@ model/dread_spawn,64x32,1,实体皮肤,9,已绘制待确认,,恐惧孳生体,模
 model/dread_tentacle,16x16,1,实体皮肤,9,已绘制待确认,,恐惧触手实体纹理,模型为占位方块，等模型与 UV 定稿
 model/dreaded_fireball,16x16,1,实体皮肤,9,占位,,恐惧火球实体纹理,模型为占位方块，等模型与 UV 定稿
 model/dreadling,64x64,1,实体皮肤,9,已绘制待确认,,惧魔,模型为占位方块，等模型与 UV 定稿
-model/elite/dragonminion,256x256,1,实体皮肤,9,占位,,龙族仆从,模型为占位方块，等模型与 UV 定稿
-model/elite/dragonminion_eyes,256x256,1,实体皮肤,9,占位,,龙族仆从（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/elite/dragonminion,256x256,1,实体皮肤,9,已绘制待确认,,龙族仆从,模型为占位方块，等模型与 UV 定稿
+model/elite/dragonminion_eyes,256x256,1,实体皮肤,9,已绘制待确认,,龙族仆从（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/elite/dreadguard,64x64,1,实体皮肤,9,已绘制待确认,,恐惧守卫,模型为占位方块，等模型与 UV 定稿
 model/elite/dreadguard_overlay,64x64,1,实体皮肤,9,已绘制待确认,,恐惧守卫（覆盖层）,模型为占位方块，等模型与 UV 定稿
 model/elite/gatekeeperminion,128x64,1,实体皮肤,9,已绘制待确认,,守门人仆从,模型为占位方块，等模型与 UV 定稿
@@ -594,18 +594,18 @@ model/elite/lesser_dreadbeast,64x32,1,实体皮肤,9,已绘制待确认,,小型�
 model/elite/shadowbeast,128x64,1,实体皮肤,9,已绘制待确认,,暗影野兽,模型为占位方块，等模型与 UV 定稿
 model/elite/shadowbeast_eyes,128x64,1,实体皮肤,9,已绘制待确认,,暗影野兽（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/elite/skeletongoliath,128x64,1,实体皮肤,9,已绘制待确认,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
-model/ghoul/depths_ghoul,128x64,1,实体皮肤,9,占位,,深渊食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/ghoul/depths_ghoul_eyes,128x64,1,实体皮肤,9,占位,,深渊食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/ghoul/depths_ghoul_orange,128x64,1,实体皮肤,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/ghoul/depths_ghoul_pete,128x64,1,实体皮肤,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/ghoul/depths_ghoul_wilson,128x64,1,实体皮肤,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/ghoul/dreaded_ghoul,128x64,1,实体皮肤,9,占位,,恐惧食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/ghoul/dreaded_ghoul_eyes,128x64,1,实体皮肤,9,占位,,恐惧食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/ghoul/ghoul,128x64,1,实体皮肤,9,占位,,食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/ghoul/ghoul_eyes,128x64,1,实体皮肤,9,占位,,食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/ghoul/omothol_ghoul,128x64,1,实体皮肤,9,占位,,奥穆索食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/ghoul/shadow_ghoul,128x64,1,实体皮肤,9,占位,,暗影食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/ghoul/shadow_ghoul_eyes,128x64,1,实体皮肤,9,占位,,暗影食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/ghoul/depths_ghoul,128x64,1,实体皮肤,9,已绘制待确认,,深渊食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/ghoul/depths_ghoul_eyes,128x64,1,实体皮肤,9,已绘制待确认,,深渊食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/ghoul/depths_ghoul_orange,128x64,1,实体皮肤,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/ghoul/depths_ghoul_pete,128x64,1,实体皮肤,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/ghoul/depths_ghoul_wilson,128x64,1,实体皮肤,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/ghoul/dreaded_ghoul,128x64,1,实体皮肤,9,已绘制待确认,,恐惧食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/ghoul/dreaded_ghoul_eyes,128x64,1,实体皮肤,9,已绘制待确认,,恐惧食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/ghoul/ghoul,128x64,1,实体皮肤,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/ghoul/ghoul_eyes,128x64,1,实体皮肤,9,已绘制待确认,,食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/ghoul/omothol_ghoul,128x64,1,实体皮肤,9,已绘制待确认,,奥穆索食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/ghoul/shadow_ghoul,128x64,1,实体皮肤,9,已绘制待确认,,暗影食尸鬼,模型为占位方块，等模型与 UV 定稿
+model/ghoul/shadow_ghoul_eyes,128x64,1,实体皮肤,9,已绘制待确认,,暗影食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/greater_dread_spawn,64x32,1,实体皮肤,9,已绘制待确认,,大型恐惧孳生体,模型为占位方块，等模型与 UV 定稿
 model/katana,32x32,1,实体皮肤,9,占位,,恐惧素武士刀,模型为占位方块，等模型与 UV 定稿
 model/omothol_portal,256x256,1,实体皮肤,9,占位,,奥穆索传送门实体纹理,模型为占位方块，等模型与 UV 定稿
