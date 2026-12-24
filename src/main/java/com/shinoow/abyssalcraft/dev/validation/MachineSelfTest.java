@@ -137,7 +137,7 @@ public final class MachineSelfTest {
             "fuels burn for the wrong time");
         ItemStack usedGem = MachineItemCompat.craftingRemainder(gem);
         require(usedGem.is(gem.getItem()) && usedGem.getDamageValue() == 1, "a transmutation gem does not come back used");
-        usedGem.setDamageValue(usedGem.getMaxDamage());
+        usedGem.setDamageValue(usedGem.getMaxDamage() - 1);
         require(MachineItemCompat.craftingRemainder(usedGem).isEmpty(), "a spent transmutation gem comes back");
         require(MachineItemCompat.craftingRemainder(coralium).is(Items.BUCKET), "a bucket of liquid coralium leaves no bucket");
     }

@@ -56,7 +56,7 @@ public final class CreatureLoot {
         drops("antichicken", some("minecraft:feather", 0, 2), oneAndLooting("anti_chicken"));
         drops("anticow", some("minecraft:leather", 0, 2), some("anti_beef", 1, 3));
         drops("anticreeper", some("minecraft:gunpowder", 0, 2));
-        drops("antighoul", some("anti_ghoul_flesh", 0, 2));
+        drops("antighoul", some("anti_ghoul_flesh", 0, 2), some("rotten_anti_flesh_on_a_bone", 0, 1));
         drops("antipig", some("anti_pork", 1, 3));
         drops("antiplayer");
         drops("antiskeleton", some("minecraft:arrow", 0, 2), some("anti_bone", 0, 2));
@@ -110,7 +110,8 @@ public final class CreatureLoot {
     }
 
     private void depthsGhoul(String table, String head) {
-        drops(table, some("abyssal_ghoul_flesh", 0, 2), rare(one(head)));
+        drops(table, some("abyssal_ghoul_flesh", 0, 2), some("coralium_plagued_flesh_on_a_bone", 0, 1),
+            rare(one(head)));
     }
 
     private void shoggoths() {

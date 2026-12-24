@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.content.machine.Engravings;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
@@ -75,6 +76,7 @@ public final class ModRegistries {
         ModFluid.FLUIDS,
         ModFluid.BLOCKS,
         ModFluid.ITEMS,
+        FoodItems.ITEMS,
         MiscItems.ITEMS,
         BaseBlocks.BLOCKS,
         BaseBlocks.ITEMS,

@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
+import java.util.Arrays;
+
 import com.shinoow.abyssalcraft.core.knowledge.condition.ConditionProcessorRegistry;
 import com.shinoow.abyssalcraft.core.knowledge.condition.IUnlockCondition;
 import com.shinoow.abyssalcraft.core.knowledge.condition.NecronomiconCondition;
@@ -13,6 +15,9 @@ import net.minecraft.world.entity.player.Player;
  * all knowledge unlocked every condition holds, except the one that asks for a whole group of creatures.
  */
 public final class KnowledgeGate {
+
+    /** The type of a condition that asks for a whole group of creatures. */
+    private static final int ALL_OF_A_GROUP = 11;
 
     private KnowledgeGate() {}
 
@@ -32,10 +37,21 @@ public final class KnowledgeGate {
         if (cond instanceof NecronomiconCondition bookCondition) {
             return bookType >= bookCondition.requiredBookType();
         }
-        if (cond.getType() == -1 || data.hasAllKnowledge() && cond.getType() != 11) {
+        if (cond.getType() == -1 || data.hasAllKnowledge() && cond.getType() != ALL_OF_A_GROUP) {
             return true;
         }
         return ConditionProcessorRegistry.instance().getProcessor(cond.getType()).processUnlock(cond, data, player);
+    }
+
+    /** Whether the player has done the research or knows everything there is to teach. */
+    public static boolean isKnown(NecroData data, IResearchItem research) {
+        return data.knows(KnowledgeTopic.RESEARCH, research.getID().toString())
+            || data.hasAllKnowledge() && !mustBeEarned(research);
+    }
+
+    /** Whether only the player's own deeds complete the research, which no writing and no command can replace. */
+    public static boolean mustBeEarned(IResearchItem research) {
+        return Arrays.stream(research.getUnlockConditions()).anyMatch(condition -> condition.getType() == ALL_OF_A_GROUP);
     }
 
     /** Whether a research is unlocked (all conditions met); auto-completes it in {@code data} when it is. */
@@ -46,14 +62,13 @@ public final class KnowledgeGate {
     /** Evaluate and auto-complete research in the context of a specific book tier. */
     public static boolean isUnlocked(NecroData data, IResearchItem research, Player player, int bookType) {
         if (research.getRequiredLevel() == -2 || !isBookAllowedInDimension(player, bookType)) return false;
-        String id = research.getID().toString();
-        if (data.hasAllKnowledge() || data.knows(KnowledgeTopic.RESEARCH, id)) return true;
+        if (isKnown(data, research)) return true;
         if (research.getRequiredLevel() != -1) {
             for (IUnlockCondition condition : research.getUnlockConditions()) {
                 if (!isUnlocked(data, condition, player, bookType)) return false;
             }
         }
-        data.learn(KnowledgeTopic.RESEARCH, id);
+        data.learn(KnowledgeTopic.RESEARCH, research.getID().toString());
         if (player instanceof ServerPlayer serverPlayer) ResearchAdvancements.award(serverPlayer, research);
         return true;
     }

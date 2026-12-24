@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.plague;
 
+import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import net.minecraft.world.item.ItemStack;
@@ -33,10 +34,10 @@ public final class PotionBrewingCompat {
     /*private static void registerNeoRecipes(RegisterBrewingRecipesEvent event) {
         var builder = event.getBuilder();
         builder.addMix(net.minecraft.world.item.alchemy.Potions.AWKWARD,
-            com.shinoow.abyssalcraft.content.food.MiscItems.CORALIUM_PLAGUED_FLESH.get(),
+            FoodItems.CORALIUM_PLAGUED_FLESH.get(),
             net.minecraft.core.registries.BuiltInRegistries.POTION.wrapAsHolder(com.shinoow.abyssalcraft.content.plague.ACEffects.CPLAGUE.get()));
         builder.addMix(net.minecraft.world.item.alchemy.Potions.AWKWARD,
-            com.shinoow.abyssalcraft.content.food.MiscItems.ABYSSAL_GHOUL_FLESH.get(),
+            FoodItems.ABYSSAL_GHOUL_FLESH.get(),
             net.minecraft.core.registries.BuiltInRegistries.POTION.wrapAsHolder(com.shinoow.abyssalcraft.content.plague.ACEffects.CPLAGUE.get()));
         builder.addMix(net.minecraft.core.registries.BuiltInRegistries.POTION.wrapAsHolder(com.shinoow.abyssalcraft.content.plague.ACEffects.CPLAGUE.get()),
             net.minecraft.world.item.Items.REDSTONE,
@@ -54,10 +55,10 @@ public final class PotionBrewingCompat {
     *///?} else {
     private static void registerForgeRecipes() {
         addForgeMix(net.minecraft.world.item.alchemy.Potions.AWKWARD,
-            com.shinoow.abyssalcraft.content.food.MiscItems.CORALIUM_PLAGUED_FLESH.get(),
+            FoodItems.CORALIUM_PLAGUED_FLESH.get(),
             com.shinoow.abyssalcraft.content.plague.ACEffects.CPLAGUE.get());
         addForgeMix(net.minecraft.world.item.alchemy.Potions.AWKWARD,
-            com.shinoow.abyssalcraft.content.food.MiscItems.ABYSSAL_GHOUL_FLESH.get(),
+            FoodItems.ABYSSAL_GHOUL_FLESH.get(),
             com.shinoow.abyssalcraft.content.plague.ACEffects.CPLAGUE.get());
         addForgeMix(com.shinoow.abyssalcraft.content.plague.ACEffects.CPLAGUE.get(), net.minecraft.world.item.Items.REDSTONE,
             com.shinoow.abyssalcraft.content.plague.ACEffects.CPLAGUE_LONG.get());

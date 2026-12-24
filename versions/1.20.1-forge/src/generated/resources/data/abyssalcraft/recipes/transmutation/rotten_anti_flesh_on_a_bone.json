@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.3,
+  "input": {
+    "item": "abyssalcraft:rotten_anti_flesh_on_a_bone"
+  },
+  "result": {
+    "count": 2,
+    "item": "abyssalcraft:coralium_plagued_flesh_on_a_bone"
+  },
+  "time": 200
+}

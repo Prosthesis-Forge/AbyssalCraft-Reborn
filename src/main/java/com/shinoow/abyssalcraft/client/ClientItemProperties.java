@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.client;
 
+import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
 import com.shinoow.abyssalcraft.content.food.AntidoteItem;
-import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
@@ -35,9 +35,9 @@ public final class ClientItemProperties {
         ItemProperties.register(TabletItems.STONE_TABLET.get(), ACRef.id("cursed"),
             (stack, level, entity, seed) -> StoneTabletStorage.isCursed(stack) ? 1.0F : 0.0F);
         var content = ACRef.id("content");
-        ItemProperties.register(MiscItems.CORALIUM_ANTIDOTE.get(), content,
+        ItemProperties.register(FoodItems.CORALIUM_ANTIDOTE.get(), content,
             (stack, level, entity, seed) -> AntidoteItem.visualContent(stack));
-        ItemProperties.register(MiscItems.DREAD_ANTIDOTE.get(), content,
+        ItemProperties.register(FoodItems.DREAD_ANTIDOTE.get(), content,
             (stack, level, entity, seed) -> AntidoteItem.visualContent(stack));
         ItemProperties.register(RitualItems.INTERDIMENSIONAL_CAGE.get(), ACRef.id("captured"),
             (stack, level, entity, seed) -> InterdimensionalCageItem.hasCreature(stack) ? 1.0F : 0.0F);

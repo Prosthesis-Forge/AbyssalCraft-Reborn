@@ -1,197 +1,157 @@
 package com.shinoow.abyssalcraft.content;
 
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-import com.shinoow.abyssalcraft.content.machine.Engravings;
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.item.SwordItem;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
-import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
 import com.shinoow.abyssalcraft.content.creature.block.GhoulHeadBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
-import com.shinoow.abyssalcraft.content.material.OreBlocks;
-import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
-import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
-import com.shinoow.abyssalcraft.content.equipment.ArmorItems;
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
-import com.shinoow.abyssalcraft.content.knowledge.BookItems;
+import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
+import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
+import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
+import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyItems;
-import com.shinoow.abyssalcraft.content.material.MaterialItems;
-import com.shinoow.abyssalcraft.content.material.MachineContentItems;
-import com.shinoow.abyssalcraft.content.material.Crystals;
+import com.shinoow.abyssalcraft.content.equipment.ArmorItems;
+import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
+import com.shinoow.abyssalcraft.content.equipment.ToolItems;
+import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.content.food.MiscItems;
-import com.shinoow.abyssalcraft.content.world.portal.PortalItems;
+import com.shinoow.abyssalcraft.content.knowledge.BookItems;
+import com.shinoow.abyssalcraft.content.knowledge.LostPageItem;
+import com.shinoow.abyssalcraft.content.machine.Engravings;
+import com.shinoow.abyssalcraft.content.machine.Machines;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
+import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStands;
+import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
+import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
+import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
+import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
+import com.shinoow.abyssalcraft.content.material.Crystals;
+import com.shinoow.abyssalcraft.content.material.MachineContentItems;
+import com.shinoow.abyssalcraft.content.material.MaterialItems;
+import com.shinoow.abyssalcraft.content.material.OreBlocks;
+import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
+import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
 import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
-import com.shinoow.abyssalcraft.content.equipment.ToolItems;
-import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
-import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
-import com.shinoow.abyssalcraft.content.machine.Machines;
-import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
-import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
-import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
+import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
+import com.shinoow.abyssalcraft.content.world.portal.PortalItems;
+import com.shinoow.abyssalcraft.content.world.structure.StructureContent;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
+import com.shinoow.abyssalcraft.core.spell.Spell;
+import com.shinoow.abyssalcraft.core.spell.SpellRegistry;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 
-/** The creative tabs. Each one reads its items from the module that registers them. */
+/** The creative tabs. Together they show every item of the mod, module by module. */
 public final class ModCreativeTabs {
 
-    private ModCreativeTabs() {}
-
-    /** Registrar for {@code minecraft:creative_mode_tab} in the AbyssalCraft namespace. */
     public static final ModRegistrar<CreativeModeTab> TABS =
         ModRegistrar.of(Registries.CREATIVE_MODE_TAB, ModInfo.MOD_ID);
 
-    // Food / miscellaneous split -- MiscItems exposes items as individual public fields, not lists.
-    private static final List<Supplier<Item>> FOOD = List.of(
-        MiscItems.CORALIUM_PLAGUED_FLESH, MiscItems.ANTI_BEEF, MiscItems.ANTI_CHICKEN, MiscItems.ANTI_PORK,
-        MiscItems.ROTTEN_ANTI_FLESH, MiscItems.ANTI_SPIDER_EYE, MiscItems.ANTI_PLAGUED_FLESH, MiscItems.GENERIC_MEAT,
-        MiscItems.COOKED_GENERIC_MEAT, MiscItems.GHOUL_FLESH, MiscItems.ABYSSAL_GHOUL_FLESH, MiscItems.DREADED_GHOUL_FLESH,
-        MiscItems.OMOTHOL_GHOUL_FLESH, MiscItems.SHADOW_GHOUL_FLESH, MiscItems.ANTI_GHOUL_FLESH,
-        MiscItems.CORALIUM_ANTIDOTE, MiscItems.DREAD_ANTIDOTE);
+    private static final Predicate<Item> ANY = item -> true;
+    private static final Predicate<Item> BLOCK = BlockItem.class::isInstance;
+    private static final Predicate<Item> SWORD = SwordItem.class::isInstance;
 
-    private static final List<Supplier<Item>> MISC = List.of(
-        MiscItems.OBLIVION_CATALYST, MiscItems.ANTI_BONE, MiscItems.POWERSTONE_TRACKER,
-        MiscItems.EYE_OF_THE_ABYSS, MiscItems.ESSENCE_OF_THE_GATEKEEPER,
-        MiscItems.TOKEN_OF_JZAHAR, MiscItems.SPIRIT_TABLET_SHARD_0, MiscItems.SPIRIT_TABLET_SHARD_1,
-        MiscItems.SPIRIT_TABLET_SHARD_2, MiscItems.SPIRIT_TABLET_SHARD_3,
-        MiscItems.SKIN_OF_THE_ABYSSAL_WASTELAND, MiscItems.SKIN_OF_THE_DREADLANDS, MiscItems.SKIN_OF_OMOTHOL);
-
-    /** Blocks: building families + ores + machines. */
-    public static final Supplier<CreativeModeTab> BLOCKS = TABS.register("blocks", () ->
-        CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.abyssalcraft.blocks"))
-            .icon(() -> new ItemStack(BaseBlocks.DARKSTONE.get()))
-            .displayItems((params, output) -> {
-                acceptAll(output, BaseBlocks.BLOCKS.entries());
-                acceptAll(output, OreBlocks.BLOCKS.entries());
-                acceptAll(output, Materializers.BLOCKS.entries());
-                acceptAll(output, Machines.BLOCKS.entries());
-                acceptAll(output, StateTransformers.BLOCKS.entries());
-                acceptAll(output, RendingPedestals.BLOCKS.entries());
-                acceptAll(output, EnergyBlocks.BLOCKS.entries());
-                acceptAll(output, RitualBlocks.BLOCKS.entries());
-                acceptAll(output, PortalBlocks.BLOCKS.entries());
-                acceptAll(output, TransferContent.BLOCKS.entries());
-                acceptAll(output, GhoulHeadBlocks.BLOCKS.entries());
-            })
-            .build());
-
-    /** Items: crafting materials + miscellaneous item shells. */
-    public static final Supplier<CreativeModeTab> ITEMS = TABS.register("items", () ->
-        CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.abyssalcraft.items"))
-            .icon(() -> new ItemStack(MaterialItems.ALL.get(0).get()))
-            .displayItems((params, output) -> {
-                acceptAll(output, MaterialItems.ALL);
-                acceptAll(output, Engravings.ALL);
-                acceptAll(output, CrystalBagItems.ALL);
-                output.accept(ModFluids.CORALIUM.bucket());
-                output.accept(ModFluids.ANTIMATTER.bucket());
-                acceptAll(output, MISC);
-                acceptAll(output, BookItems.ALL);
-                acceptAll(output, PortalItems.ALL);
-                output.accept(PortalItems.DREAD_PLAGUED_GATEWAY_KEY.get());
-                acceptAll(output, RitualItems.ALL);
-                acceptAll(output, ScrollItems.ALL);
-                acceptAll(output, TabletItems.ALL);
-                acceptAll(output, EnergyItems.CHARMS);
-                output.accept(TransferContent.SPIRIT_TABLET.get());
-                acceptAll(output, LegacyEntities.ITEMS.entries());
-                acceptAll(output, DemonEntities.ITEMS.entries());
-            })
-            .build());
-
-    /** Tools: pickaxes / axes / shovels / hoes. */
-    public static final Supplier<CreativeModeTab> TOOLS = TABS.register("tools", () ->
-        CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.abyssalcraft.tools"))
-            .icon(() -> new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id("abyssalnite_axe"))))
-            .displayItems((params, output) -> {
-                ToolItems.ALL.forEach(supplier -> {
-                    Item tool = supplier.get();
-                    if (!isSword(tool)) {
-                        output.accept(tool);
-                    }
-                });
-                acceptAll(output, MachineContentItems.ALL);
-            })
-            .build());
-
-    /** Combat: swords + armor. */
-    public static final Supplier<CreativeModeTab> COMBAT = TABS.register("combat", () ->
-        CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.abyssalcraft.combat"))
-            .icon(() -> new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id("abyssalnite_sword"))))
-            .displayItems((params, output) -> {
-                ToolItems.ALL.forEach(supplier -> {
-                    Item tool = supplier.get();
-                    if (isSword(tool)) {
-                        output.accept(tool);
-                    }
-                });
-                output.accept(SoulReaperItems.SOUL_REAPER_BLADE.get());
-                acceptAll(output, ArmorItems.ALL);
-            })
-            .build());
-
-    /** Food. */
-    public static final Supplier<CreativeModeTab> FOOD_TAB = TABS.register("food", () ->
-        CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.abyssalcraft.food"))
-            .icon(() -> new ItemStack(MiscItems.ABYSSAL_GHOUL_FLESH.get()))
-            .displayItems((params, output) -> acceptAll(output, FOOD))
-            .build());
-
-    /** Decorations: statues / mural / tombstones / ingot blocks / ground / sand / glass / plants. */
-    public static final Supplier<CreativeModeTab> DECORATIONS = TABS.register("decorations", () ->
-        CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.abyssalcraft.decorations"))
-            .icon(() -> new ItemStack(DecoBlocks.MURAL.get()))
-            .displayItems((params, output) -> {
-                acceptAll(output, DecoBlocks.BLOCKS.entries());
-                acceptAll(output, TombstoneBlocks.BLOCKS.entries());
-            })
-            .build());
-
-    /** Crystals: the 26-element crystal / shard / fragment set. */
-    public static final Supplier<CreativeModeTab> CRYSTALS = TABS.register("crystals", () ->
-        CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.abyssalcraft.crystals"))
-            .icon(() -> new ItemStack(Crystals.element("coralium").crystal().get()))
-            .displayItems((params, output) -> {
-                for (Crystals.Element element : Crystals.ELEMENTS) output.accept(element.crystal().get());
-                for (Crystals.Element element : Crystals.ELEMENTS) output.accept(element.shard().get());
-                for (Crystals.Element element : Crystals.ELEMENTS) output.accept(element.fragment().get());
-                for (Crystals.Element element : Crystals.ELEMENTS) output.accept(element.cluster().get());
-            })
-            .build());
-
-    /** True if the item's registry id ends in {@code _sword} (splits the tool tier between tools/combat). */
-    private static boolean isSword(Item item) {
-        return BuiltInRegistries.ITEM.getKey(item).getPath().endsWith("_sword");
+    static {
+        tab("blocks", "darkstone", shelf -> {
+            for (ModRegistrar<Item> items : List.of(BaseBlocks.ITEMS, OreBlocks.ITEMS, Materializers.ITEMS,
+                    Machines.ITEMS, StateTransformers.ITEMS, RendingPedestals.ITEMS, ResearchTables.ITEMS,
+                    BrewingStands.ITEMS, EnergyBlocks.ITEMS, RitualBlocks.ITEMS, PortalBlocks.ITEMS,
+                    TransferContent.ITEMS, GhoulHeadBlocks.ITEMS, ShoggothBlocks.ITEMS, StructureContent.ITEMS)) {
+                shelf.add(items, BLOCK);
+            }
+        });
+        tab("items", "abyssalnite_ingot", shelf -> {
+            for (ModRegistrar<Item> items : List.of(MaterialItems.ITEMS, Engravings.ITEMS, CrystalBagItems.ITEMS,
+                    ModFluid.ITEMS, MiscItems.ITEMS, PortalItems.ITEMS, RitualItems.ITEMS, TabletItems.ITEMS,
+                    EnergyItems.ITEMS, TransferContent.ITEMS)) {
+                shelf.add(items, BLOCK.negate());
+            }
+            shelf.add(BookItems.ITEMS, item -> item != BookItems.LOST_PAGE.get());
+            ResearchRegistry.instance().getResearchItems().stream()
+                .filter(research -> !KnowledgeGate.mustBeEarned(research)).map(LostPageItem::of).forEach(shelf::add);
+            for (ModRegistrar<Item> eggs : List.of(LegacyEntities.ITEMS, DemonEntities.ITEMS, AntiEntities.ITEMS,
+                    GhoulEntities.ITEMS, ShoggothEntities.ITEMS, BossEntities.ITEMS)) {
+                shelf.add(eggs, ANY);
+            }
+        });
+        tab("tools", "abyssalnite_axe", shelf -> {
+            shelf.add(ToolItems.ITEMS, SWORD.negate());
+            shelf.add(MachineContentItems.ITEMS, ANY);
+        });
+        tab("combat", "abyssalnite_sword", shelf -> {
+            shelf.add(ToolItems.ITEMS, SWORD);
+            shelf.add(SoulReaperItems.ITEMS, ANY);
+            shelf.add(ArmorItems.ITEMS, ANY);
+        });
+        tab("food", "abyssal_ghoul_flesh", shelf -> shelf.add(FoodItems.ITEMS, ANY));
+        tab("decorations", "mural", shelf -> {
+            shelf.add(DecoBlocks.ITEMS, ANY);
+            shelf.add(TombstoneBlocks.ITEMS, ANY);
+        });
+        tab("spells", "greater_scroll", shelf -> {
+            shelf.add(ScrollItems.ITEMS, ANY);
+            ItemStack scroll = new ItemStack(ScrollItems.GREATER.get());
+            for (Spell spell : SpellRegistry.instance().getSpells()) shelf.add(ScrollItem.inscribe(scroll, spell));
+        });
+        tab("crystals", "crystal_coralium", shelf -> {
+            for (Crystals.Element element : Crystals.ELEMENTS) shelf.add(new ItemStack(element.crystal().get()));
+            for (Crystals.Element element : Crystals.ELEMENTS) shelf.add(new ItemStack(element.shard().get()));
+            for (Crystals.Element element : Crystals.ELEMENTS) shelf.add(new ItemStack(element.fragment().get()));
+            for (Crystals.Element element : Crystals.ELEMENTS) shelf.add(new ItemStack(element.cluster().get()));
+        });
     }
 
-    /** Add every supplier's element to the creative output (blocks are {@link ItemLike} via their BlockItem). */
-    private static void acceptAll(CreativeModeTab.Output output, List<? extends Supplier<? extends ItemLike>> suppliers) {
-        for (Supplier<? extends ItemLike> supplier : suppliers) {
-            ItemLike element = supplier.get();
-            if (element.asItem() != Items.AIR) {
-                output.accept(element);
+    private ModCreativeTabs() {}
+
+    private static void tab(String id, String icon, Consumer<Shelf> contents) {
+        TABS.register(id, () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.abyssalcraft." + id))
+            .icon(() -> new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id(icon))))
+            .displayItems((parameters, output) -> contents.accept(output::accept))
+            .build());
+    }
+
+    /** Takes the items of a tab in the order in which they are shown. */
+    private interface Shelf {
+
+        void add(ItemStack stack);
+
+        /** The items of a module. Those that hold energy are also shown full. */
+        default void add(ModRegistrar<Item> items, Predicate<Item> filter) {
+            for (Supplier<? extends Item> entry : items.entries()) {
+                Item item = entry.get();
+                if (!filter.test(item)) continue;
+                ItemStack stack = new ItemStack(item);
+                add(stack);
+                if (item instanceof IEnergyContainerItem holder) {
+                    ItemStack full = stack.copy();
+                    holder.setEnergy(full, holder.getMaxEnergy(full));
+                    add(full);
+                }
             }
         }
     }

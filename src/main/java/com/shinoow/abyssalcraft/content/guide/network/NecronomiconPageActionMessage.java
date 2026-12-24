@@ -1,6 +1,8 @@
 package com.shinoow.abyssalcraft.content.guide.network;
 
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
+import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
@@ -60,10 +62,8 @@ public final class NecronomiconPageActionMessage implements NetworkChannel.ACPac
                 .noneMatch(required -> bookType >= required)) {
             return false;
         }
-        if (page.research() == null) {
-            return true;
-        }
-        NecroData data = NecroData.of(player);
-        return data.hasAllKnowledge() || data.knows(KnowledgeTopic.RESEARCH, page.research().toString());
+        IResearchItem research = page.research() == null ? null
+            : ResearchRegistry.instance().getResearchItemById(page.research());
+        return research == null || KnowledgeGate.isKnown(NecroData.of(player), research);
     }
 }

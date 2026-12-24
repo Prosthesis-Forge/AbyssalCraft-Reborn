@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.hooks;
 
+import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.ShadowConversion;
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
@@ -31,6 +32,7 @@ import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.event.entity.EntityTeleportEvent;
 import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.event.AnvilUpdateEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -40,6 +42,7 @@ import net.minecraftforge.event.level.BlockEvent;
 //?} else {
 /*import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
@@ -65,6 +68,7 @@ public final class GameHooksCompat {
     public static void attach() {
         EventBuses.game().addListener((LivingDeathEvent event) -> onLivingDeath(event));
         EventBuses.game().addListener((AdvancementEvent.AdvancementEarnEvent event) -> onAdvancementEarned(event));
+        EventBuses.game().addListener((RegisterCommandsEvent event) -> KnowledgeCommand.register(event.getDispatcher()));
         EventBuses.game().addListener((AnvilUpdateEvent event) -> onAnvilUpdate(event));
         //? if forge {
         EventBuses.game().addListener((LivingHurtEvent event) -> {

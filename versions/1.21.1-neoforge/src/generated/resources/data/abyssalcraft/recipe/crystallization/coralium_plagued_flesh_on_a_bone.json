@@ -1,0 +1,16 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.2,
+  "input": {
+    "item": "abyssalcraft:coralium_plagued_flesh_on_a_bone"
+  },
+  "result": {
+    "count": 12,
+    "id": "abyssalcraft:crystal_shard_phosphorus"
+  },
+  "secondary_result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_coralium"
+  },
+  "time": 200
+}

@@ -8,7 +8,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 
-import com.shinoow.abyssalcraft.core.item.MachineRemainderItem;
 //? if forge {
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
@@ -21,14 +20,9 @@ public final class MachineItemCompat {
 
     private MachineItemCompat() {}
 
+    /** What is left of an item after a recipe has used it. */
     public static ItemStack craftingRemainder(ItemStack consumed) {
-        if (!consumed.isEmpty() && consumed.getItem() instanceof MachineRemainderItem dynamic) {
-            return dynamic.machineRemainder(consumed);
-        }
-        if (consumed.isEmpty() || !consumed.getItem().hasCraftingRemainingItem()) {
-            return ItemStack.EMPTY;
-        }
-        return new ItemStack(consumed.getItem().getCraftingRemainingItem());
+        return consumed.hasCraftingRemainingItem() ? consumed.getCraftingRemainingItem() : ItemStack.EMPTY;
     }
 
     public static int fluidAmount(ItemStack stack, ResourceLocation fluidId) {

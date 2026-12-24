@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.knowledge;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
@@ -136,17 +137,17 @@ public final class KnowledgeContent {
             return;
         }
         ResearchRegistry registry = ResearchRegistry.instance();
-        registry.addOffering(KnowledgeType.BASE, new ItemStack(MiscItems.GHOUL_FLESH.get()));
+        registry.addOffering(KnowledgeType.BASE, new ItemStack(FoodItems.GHOUL_FLESH.get()));
         registry.addOffering(KnowledgeType.BASE, new ItemStack(Items.ROTTEN_FLESH));
-        registry.addOffering(KnowledgeType.ABYSSAL, new ItemStack(MiscItems.ABYSSAL_GHOUL_FLESH.get()));
-        registry.addOffering(KnowledgeType.ABYSSAL, new ItemStack(MiscItems.CORALIUM_PLAGUED_FLESH.get()));
+        registry.addOffering(KnowledgeType.ABYSSAL, new ItemStack(FoodItems.ABYSSAL_GHOUL_FLESH.get()));
+        registry.addOffering(KnowledgeType.ABYSSAL, new ItemStack(FoodItems.CORALIUM_PLAGUED_FLESH.get()));
         registry.addOffering(KnowledgeType.ABYSSAL, new ItemStack(MiscItems.SKIN_OF_THE_ABYSSAL_WASTELAND.get()));
-        registry.addOffering(KnowledgeType.DREAD, new ItemStack(MiscItems.DREADED_GHOUL_FLESH.get()));
+        registry.addOffering(KnowledgeType.DREAD, new ItemStack(FoodItems.DREADED_GHOUL_FLESH.get()));
         registry.addOffering(KnowledgeType.DREAD, new ItemStack(MiscItems.SKIN_OF_THE_DREADLANDS.get()));
         registry.addOffering(KnowledgeType.DREAD, new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id("dread_fragment"))));
-        registry.addOffering(KnowledgeType.OMOTHOL, new ItemStack(MiscItems.OMOTHOL_GHOUL_FLESH.get()));
+        registry.addOffering(KnowledgeType.OMOTHOL, new ItemStack(FoodItems.OMOTHOL_GHOUL_FLESH.get()));
         registry.addOffering(KnowledgeType.OMOTHOL, new ItemStack(MiscItems.SKIN_OF_OMOTHOL.get()));
-        registry.addOffering(KnowledgeType.SHADOW, new ItemStack(MiscItems.SHADOW_GHOUL_FLESH.get()));
+        registry.addOffering(KnowledgeType.SHADOW, new ItemStack(FoodItems.SHADOW_GHOUL_FLESH.get()));
         offeringsBootstrapped = true;
     }
 

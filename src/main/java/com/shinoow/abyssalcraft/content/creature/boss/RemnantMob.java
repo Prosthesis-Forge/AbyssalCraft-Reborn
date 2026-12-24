@@ -35,6 +35,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
+import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
@@ -370,9 +371,9 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
 
     private void priestOffers(MerchantOffers list) {
         buy(list, Items.ROTTEN_FLESH, range(16, 28));
-        buy(list, MiscItems.CORALIUM_PLAGUED_FLESH.get(), range(16, 28));
+        buy(list, FoodItems.CORALIUM_PLAGUED_FLESH.get(), range(16, 28));
         buy(list, item("dread_fragment"), range(16, 28));
-        buy(list, MiscItems.OMOTHOL_GHOUL_FLESH.get(), range(32, 60));
+        buy(list, FoodItems.OMOTHOL_GHOUL_FLESH.get(), range(32, 60));
         sell(list, 7, Items.ENDER_EYE, 1);
         sell(list, 4, Items.EXPERIENCE_BOTTLE, 1);
         sell(list, 3, Items.GLOWSTONE, 1);

@@ -39,6 +39,22 @@ public final class ResearchAdvancements {
         });
     }
 
+    /** Completes a research, whatever its conditions, and tells whether it was new. */
+    public static boolean complete(ServerPlayer player, IResearchItem research) {
+        if (!NecroData.of(player).learn(KnowledgeTopic.RESEARCH, research.getID().toString())) return false;
+        award(player, research);
+        KnowledgeSync.full(player);
+        return true;
+    }
+
+    /** Gives or takes back the knowledge of everything, and tells which of the two it was. */
+    public static boolean setAllKnowledge(ServerPlayer player, boolean allKnowledge) {
+        NecroData.of(player).setAllKnowledge(allKnowledge);
+        synchronize(player);
+        KnowledgeSync.full(player);
+        return allKnowledge;
+    }
+
     /** Learns the research whose advancement the player already has, then brings the advancements in line. */
     public static void backfill(ServerPlayer player) {
         NecroData data = NecroData.of(player);
@@ -59,7 +75,7 @@ public final class ResearchAdvancements {
         Set<String> categories = new HashSet<>();
         update(player, () -> {
             for (IResearchItem research : ResearchRegistry.instance().getResearchItems()) {
-                boolean known = all || data.knows(KnowledgeTopic.RESEARCH, research.getID().toString());
+                boolean known = KnowledgeGate.isKnown(data, research);
                 AdvancementCompat.setDone(player, advancementId(research), known);
                 if (known) categories.add(category(research));
             }
@@ -77,10 +93,7 @@ public final class ResearchAdvancements {
         if (UPDATING.contains(player.getUUID())) return true;
         for (IResearchItem research : ResearchRegistry.instance().getResearchItems()) {
             if (!advancementId(research).equals(id)) continue;
-            if (NecroData.of(player).learn(KnowledgeTopic.RESEARCH, research.getID().toString())) {
-                award(player, research);
-                KnowledgeSync.full(player);
-            }
+            complete(player, research);
             return true;
         }
         return false;

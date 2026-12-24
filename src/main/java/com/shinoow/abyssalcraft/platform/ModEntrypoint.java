@@ -24,7 +24,6 @@ import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
-import com.shinoow.abyssalcraft.platform.dev.CommandCompat;
 import com.shinoow.abyssalcraft.platform.dev.EntityCatalogValidationCompat;
 import com.shinoow.abyssalcraft.platform.dev.WorldgenServerValidationCompat;
 import com.shinoow.abyssalcraft.platform.equipment.EnchantmentCompat;
@@ -86,7 +85,6 @@ public final class ModEntrypoint {
         EntityCatalogValidationCompat.attach();
         WorldgenServerValidationCompat.attach();
         RitualTaskCompat.attach();
-        CommandCompat.attach();
         Datagen.attach(modBus, () -> {
             ModData.register();
             SelfTests.register();

@@ -1,7 +1,12 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.function.Supplier;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.content.ModCreativeTabs;
 import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
@@ -11,7 +16,9 @@ import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.item.ItemStack;
@@ -33,7 +40,21 @@ public final class ServerRuntimeDataFixture {
             require(ServerDataCompat.lootTable(server, ACRef.id("entities/" + creature)) != LootTable.EMPTY,
                 creature + " drops nothing");
         }
+        runCreativeTabs(level);
         System.out.println("RR_SERVER_RUNTIME_DATA_OK");
+    }
+
+    /** Every item of the mod is in a creative tab. */
+    private static void runCreativeTabs(ServerLevel level) {
+        Set<Item> shown = new HashSet<>();
+        for (Supplier<? extends CreativeModeTab> tab : ModCreativeTabs.TABS.entries()) {
+            tab.get().buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), true, level.registryAccess()));
+            tab.get().getDisplayItems().forEach(stack -> shown.add(stack.getItem()));
+        }
+        List<ResourceLocation> missing = BuiltInRegistries.ITEM.entrySet().stream()
+            .filter(entry -> entry.getKey().location().getNamespace().equals(ModInfo.MOD_ID) && !shown.contains(entry.getValue()))
+            .map(entry -> entry.getKey().location()).sorted().toList();
+        require(missing.isEmpty(), "no creative tab shows " + missing);
     }
 
     public static void runAnvilForging(ServerLevel level) {

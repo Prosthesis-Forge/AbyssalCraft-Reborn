@@ -14,7 +14,7 @@ import com.shinoow.abyssalcraft.content.energy.data.EnergyRecipes;
 import com.shinoow.abyssalcraft.content.equipment.data.EquipmentRecipes;
 import com.shinoow.abyssalcraft.content.equipment.data.EnchantmentData;
 import com.shinoow.abyssalcraft.content.equipment.data.EquipmentTags;
-import com.shinoow.abyssalcraft.content.food.data.FoodRecipes;
+import com.shinoow.abyssalcraft.content.food.data.FoodData;
 import com.shinoow.abyssalcraft.content.guide.data.BookData;
 import com.shinoow.abyssalcraft.content.knowledge.data.KnowledgeAdvancements;
 import com.shinoow.abyssalcraft.content.knowledge.data.KnowledgeRecipes;
@@ -73,6 +73,7 @@ public final class ModData {
         RitualBlockData.tags(tags);
         WorldBlockData.tags(tags);
         EquipmentTags.write(tags);
+        FoodData.tags(tags);
         ResearchTags.write(tags);
         tags.write(sink);
     }
@@ -91,7 +92,7 @@ public final class ModData {
         MaterialRecipes.write(sink);
         BuildingRecipes.write(sink);
         EquipmentRecipes.write(sink);
-        FoodRecipes.write(sink);
+        FoodData.recipes(sink);
         KnowledgeRecipes.write(sink);
         TabletRecipes.write(sink);
         MachineRecipes.write(sink);

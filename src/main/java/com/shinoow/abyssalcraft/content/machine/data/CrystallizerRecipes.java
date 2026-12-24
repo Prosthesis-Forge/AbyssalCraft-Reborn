@@ -115,6 +115,7 @@ final class CrystallizerRecipes {
         String flesh = "8 crystal_shard_phosphorus";
         split("minecraft:rotten_flesh", 0.1F, flesh);
         split("coralium_plagued_flesh", 0.2F, flesh, "1 crystal_shard_coralium");
+        split("coralium_plagued_flesh_on_a_bone", 0.2F, "12 crystal_shard_phosphorus", "4 crystal_shard_coralium");
         split("overworld_shoggoth_flesh", 0.2F, flesh);
         split("abyssal_shoggoth_flesh", 0.2F, flesh, "2 crystal_fragment_coralium");
         split("dreaded_shoggoth_flesh", 0.2F, flesh, "2 crystal_fragment_dreadium");

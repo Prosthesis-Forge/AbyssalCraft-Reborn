@@ -70,6 +70,7 @@ public final class MachineRecipes {
         transmuted(sink, "anti_spider_eye", "minecraft:spider_eye", 2, 0.3F);
         transmuted(sink, "anti_plagued_flesh", "coralium_plagued_flesh", 2, 0.3F);
         transmuted(sink, "anti_ghoul_flesh", "ghoul_flesh", 2, 0.3F);
+        transmuted(sink, "rotten_anti_flesh_on_a_bone", "coralium_plagued_flesh_on_a_bone", 2, 0.3F);
 
         restored(sink, "abyssalnite", "abyssalnite_ingot");
         restored(sink, "coralium", "refined_coralium_ingot");
