@@ -7,7 +7,7 @@ const { openZip } = require('./lib/zip');
 
 const ROOT = path.resolve(__dirname, '..');
 const PROPERTIES = parseProperties(path.join(ROOT, 'gradle.properties'));
-const NODES = [
+const ALL_NODES = [
   {
     id: '1.20.1-forge', script: 'build.gradle.kts', minecraft: '1.20.1', metadata: 'META-INF/mods.toml',
     otherMetadata: 'META-INF/neoforge.mods.toml', structure: 'data/abyssalcraft/structures/',
@@ -19,6 +19,8 @@ const NODES = [
     otherStructure: 'data/abyssalcraft/structures/', dependencies: ['neoforge', 'minecraft', 'terrablender', 'geckolib'],
   },
 ];
+// The versions named on the command line, or all of them.
+const NODES = process.argv.length > 2 ? ALL_NODES.filter(node => process.argv.includes(node.id)) : ALL_NODES;
 const RELEASE_INPUTS = ['src/main/java', 'src/main/resources', 'gradle.properties'];
 const DEV_ONLY = [
   /^\.git(?:hub)?\//, /^\.idea\//, /^\.vscode\//, /^run\//, /^build\//, /^scripts\//, /^docs\//,
