@@ -211,7 +211,7 @@ block/ethaxium_pillar,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素�
 block/ethaxium_pillar_top,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素柱,
 block/ore_overlay/abyssal_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
 block/ore_overlay/abyssalnite,16x16,1,方块-矿石叠层,3,已绘制待确认,,渊素矿石、深渊渊素矿石、恐惧之地渊素矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/coralium,16x16,1,方块-矿石叠层,3,其他（非占位）,,珊瑚矿石,
+block/ore_overlay/coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,珊瑚矿石,模型为整块贴图（cube_all），所以石头底也画在图里，不透明
 block/ore_overlay/diamond,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊钻石矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
 block/ore_overlay/dreaded_abyssalnite,16x16,1,方块-矿石叠层,3,已绘制待确认,,恐惧渊素矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
 block/ore_overlay/gold,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊金矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
