@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.client.sky.ACDimensionSkies;
 import com.shinoow.abyssalcraft.config.ACConfig;
 import com.shinoow.abyssalcraft.data.ACDataGenerators;
 import com.shinoow.abyssalcraft.net.ACNetwork;
+import com.shinoow.abyssalcraft.net.NetworkMessages;
 import com.shinoow.abyssalcraft.registry.ModRegistries;
 
 //? if forge {
@@ -51,6 +52,7 @@ public final class ModBootstrapCompat {
         DimensionLoadingCompat.attach();
         EntityAttributeCompat.attach(modBus);
         SpawnPlacementCompat.attach(modBus);
+        NetworkMessages.register();
         ACNetwork.bootstrap(modBus);
         PlayerDataCompat.bootstrap(modBus);
         EnchantmentCompat.bootstrap(modBus);

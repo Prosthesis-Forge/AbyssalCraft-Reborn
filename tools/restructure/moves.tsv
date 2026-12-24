@@ -171,7 +171,6 @@ integration.api.ACPluginSelfTest	dev.validation.ACPluginSelfTest
 integration.jei	compat.jei
 mixin	platform.mixin
 mixin.client	platform.mixin.client
-data	content.data
 data.gen	content.data
 # client halves
 client.ClientFxConfig	core.client.ClientFxConfig
@@ -332,3 +331,4 @@ data.gen.SystemMatrixValidationData	dev.data.SystemMatrixValidationData
 data.gen.WorldgenValidationData	dev.data.WorldgenValidationData
 data.ACDataGenerators	dev.data.ACDataGenerators
 data.ACExampleProvider	dev.data.ACExampleProvider
+net.NetworkMessages	content.network.NetworkMessages
