@@ -24,7 +24,7 @@ item/nugget_abyssalnite,16x16,1,物品-材料,0,艺术家原稿,DTFuel,,文件�
 item/nugget_coralium,16x16,1,物品-材料,0,艺术家原稿,DTFuel,,文件名与模型不一致，已复制到 item/refined_coralium_nugget
 item/nugget_dreadium,16x16,1,物品-材料,0,艺术家原稿,DTFuel,,文件名与模型不一致，已复制到 item/dreadium_nugget
 item/nugget_ethaxium,16x16,1,物品-材料,0,艺术家原稿,DTFuel,,文件名与模型不一致，已复制到 item/ethaxium_nugget
-item/oblivion_catalyst,16x176,11,物品-材料,0,艺术家原稿,DTFuel,湮灭媒介,艺术家贴图，但没有模型引用，游戏里不显示
+item/oblivion_catalyst,16x176,11,物品-材料,0,艺术家原稿,DTFuel,湮灭媒介,
 item/refined_coralium_ingot,16x16,1,物品-材料,0,艺术家原稿,DTFuel,精炼珊瑚锭,
 item/refined_coralium_nugget,16x16,1,物品-材料,0,艺术家原稿,DTFuel,精炼珊瑚粒,
 item/shadow_fragment,16x16,1,物品-材料,0,艺术家原稿,DTFuel,暗影碎片,
@@ -34,16 +34,16 @@ item/shard_of_oblivion,16x16,1,物品-材料,0,艺术家原稿,DTFuel,湮灭碎�
 item/skin_of_omothol,16x16,1,物品-材料,0,艺术家原稿,Moolpools,奥穆索之皮,
 item/skin_of_the_abyssal_wasteland,16x16,1,物品-材料,0,艺术家原稿,Moolpools,深渊荒原之皮,
 item/skin_of_the_dreadlands,16x16,1,物品-材料,0,艺术家原稿,Moolpools,恐惧之地之皮,
-item/abyssal_wasteland_necronomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,深渊荒原死灵之书,所用模型为占位，需先重做模型
-item/abyssalnomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,深渊之书,所用模型为占位，需先重做模型
+item/abyssal_wasteland_necronomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,深渊荒原死灵之书,
+item/abyssalnomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,深渊之书,
 item/antimatter_scroll,16x16,1,物品-典籍符咒,0,艺术家原稿,Moolpools,反物质卷轴,
 item/basic_scroll,16x16,1,物品-典籍符咒,0,艺术家原稿,Moolpools,基础卷轴,
-item/dreadlands_necronomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,恐惧之地死灵之书,所用模型为占位，需先重做模型
+item/dreadlands_necronomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,恐惧之地死灵之书,
 item/greater_scroll,16x16,1,物品-典籍符咒,0,艺术家原稿,Moolpools,高级卷轴,
 item/lesser_scroll,16x16,1,物品-典籍符咒,0,艺术家原稿,Moolpools,低级卷轴,
 item/moderate_scroll,16x16,1,物品-典籍符咒,0,艺术家原稿,Moolpools,中等卷轴,
 item/necronomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,死灵之书,
-item/omothol_necronomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,奥穆索死灵之书,所用模型为占位，需先重做模型
+item/omothol_necronomicon,16x16,1,物品-典籍符咒,0,艺术家原稿,DTFuel,奥穆索死灵之书,
 item/abyssal_wasteland_staff_of_rending,32x32,1,物品-工具武器,0,艺术家原稿,DTFuel,深渊荒原撕裂法杖,
 item/abyssal_wasteland_staff_of_rending_in_hand,16x16,1,物品-工具武器,0,艺术家原稿,DTFuel,,艺术家贴图，但没有模型引用，游戏里不显示
 item/abyssalnite_axe,16x16,1,物品-工具武器,0,艺术家原稿,DTFuel,渊素斧,
@@ -131,10 +131,10 @@ item/overworld_shoggoth_flesh,16x16,1,物品-食物药剂,0,艺术家原稿,Mool
 item/rotten_anti_flesh,16x16,1,物品-食物药剂,0,艺术家原稿,Moolpools,反物质腐肉,
 item/shadow_ghoul_flesh,16x16,1,物品-食物药剂,0,艺术家原稿,Moolpools,暗影食尸鬼肉,
 item/shadow_shoggoth_flesh,16x16,1,物品-食物药剂,0,艺术家原稿,Moolpools,暗影修格斯腐肉,
-block/abyssal_stone,16x16,1,方块-石材,1,样张待确认,,深渊石、深渊石按钮、深渊石压力板、深渊荒原PE收集器 等 15 项,
-block/coralium_stone,16x16,1,方块-石材,1,样张待确认,,珊瑚石、珊瑚石按钮、珊瑚石压力板,
-block/darkstone,16x16,1,方块-石材,1,样张待确认,,暗黑石、暗黑石按钮、暗黑石压力板,
-block/dreadstone,16x16,1,方块-石材,1,样张待确认,,恐惧之地PE收集器、恐惧之地PE容器、恐惧之地PE基座、恐惧之地PE中继器 等 9 项,
+block/abyssal_stone,16x16,1,方块-石材,1,样张待确认,,深渊石、深渊石按钮、深渊石压力板、深渊荒原PE收集器 等 16 项,
+block/coralium_stone,16x16,1,方块-石材,1,样张待确认,,珊瑚石、珊瑚石按钮、珊瑚石压力板、珊瑚石质墓碑,
+block/darkstone,16x16,1,方块-石材,1,样张待确认,,暗黑石、暗黑石按钮、暗黑石压力板、灵魂祭坛 等 5 项,
+block/dreadstone,16x16,1,方块-石材,1,样张待确认,,恐惧之地PE收集器、恐惧之地PE容器、恐惧之地PE基座、恐惧之地PE中继器 等 10 项,
 item/coralium_brick,16x16,1,物品-材料,1,样张待确认,,珊瑚砖,
 item/coralium_gem,16x16,1,物品-材料,1,样张待确认,,珊瑚宝石,
 item/coralium_pearl,16x16,1,物品-材料,1,样张待确认,,珊瑚珍珠,
@@ -173,9 +173,9 @@ item/gatewaykeydl,16x16,1,物品-材料,2,已绘制待确认,,恐惧之地蕴能
 item/gatewaykeyjzh,16x16,1,物品-材料,2,已绘制待确认,,奥穆索铸门钥匙,
 item/interdimensional_cage,16x16,1,物品-材料,2,已绘制待确认,,跨维度笼,
 item/interdimensional_cage_captured,16x128,8,物品-材料,2,已绘制待确认,,跨维度笼,
-item/oblivion_catalyst/circle,16x224,14,物品-材料,2,占位,,湮灭媒介,艺术家已有成品 item/oblivion_catalyst，建议模型改用它；动画，mcmeta 目前锁定首帧
-item/oblivion_catalyst/container,16x16,1,物品-材料,2,占位,,湮灭媒介,艺术家已有成品 item/oblivion_catalyst，建议模型改用它
-item/oblivion_catalyst/eye,16x192,12,物品-材料,2,占位,,湮灭媒介,艺术家已有成品 item/oblivion_catalyst，建议模型改用它；动画，mcmeta 目前锁定首帧
+item/oblivion_catalyst/circle,16x224,14,物品-材料,2,占位,,湮灭媒介,模型已改用艺术家的 item/oblivion_catalyst，本图不再使用；动画，mcmeta 目前锁定首帧
+item/oblivion_catalyst/container,16x16,1,物品-材料,2,占位,,湮灭媒介,模型已改用艺术家的 item/oblivion_catalyst，本图不再使用
+item/oblivion_catalyst/eye,16x192,12,物品-材料,2,占位,,湮灭媒介,模型已改用艺术家的 item/oblivion_catalyst，本图不再使用；动画，mcmeta 目前锁定首帧
 item/omothol_essence,16x112,7,物品-材料,2,已绘制待确认,,奥穆索精华,
 item/powerstone_tracker,16x16,1,物品-材料,2,已绘制待确认,,能量石追踪器,
 item/sealing_key,16x16,1,物品-材料,2,已绘制待确认,,封印钥匙,
@@ -187,39 +187,39 @@ block/block_of_ethaxium,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素
 block/dark_ethaxium_brick,16x16,1,方块-魂素系列,3,已绘制待确认,,暗黑魂素砖,
 block/dark_ethaxium_pillar,16x16,1,方块-魂素系列,3,已绘制待确认,,暗黑魂素柱,
 block/dark_ethaxium_pillar_top,16x16,1,方块-魂素系列,3,已绘制待确认,,暗黑魂素柱,
-block/ethaxium,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素,
-block/ethaxium_bricks/bricks_base,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素、魂素墓碑,
+block/ethaxium_bricks/bricks_base,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
 block/ethaxium_bricks/composite_1,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖台阶、魂素砖楼梯,
 block/ethaxium_bricks/composite_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
 block/ethaxium_bricks/composite_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
-block/ethaxium_bricks/cracks,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_bricks_base,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/cracks,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/dark_bricks_base,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
 block/ethaxium_bricks/dark_composite_1,16x16,1,方块-魂素系列,3,已绘制待确认,,暗黑魂素砖台阶、暗黑魂素砖楼梯,
 block/ethaxium_bricks/dark_composite_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
 block/ethaxium_bricks/dark_composite_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
-block/ethaxium_bricks/dark_cracks,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_faces_1,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_faces_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_faces_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_sigil,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/faces_1,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/faces_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/faces_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/sigil,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/dark_cracks,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/dark_faces_1,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/dark_faces_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/dark_faces_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/dark_sigil,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/faces_1,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/faces_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/faces_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/sigil,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
 block/ethaxium_legacy_brick,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素,
 block/ethaxium_pillar,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素柱,
 block/ethaxium_pillar_top,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素柱,
-block/ore_overlay/abyssal_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/abyssalnite,16x16,1,方块-矿石叠层,3,已绘制待确认,,渊素矿石、深渊渊素矿石、恐惧之地渊素矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/abyssal_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊珊瑚矿石,
+block/ore_overlay/abyssalnite,16x16,1,方块-矿石叠层,3,已绘制待确认,,渊素矿石、深渊渊素矿石、恐惧之地渊素矿石,
 block/ore_overlay/coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,珊瑚矿石,模型为整块贴图（cube_all），所以石头底也画在图里，不透明
-block/ore_overlay/diamond,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊钻石矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/dreaded_abyssalnite,16x16,1,方块-矿石叠层,3,已绘制待确认,,恐惧渊素矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/gold,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊金矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/infused_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,珊瑚注能石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/iron,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊铁矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/liquified_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,液化珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/nitre,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊硝石矿石、硝石矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/pearlescent_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,珠光四射的珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/diamond,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊钻石矿石,
+block/ore_overlay/dreaded_abyssalnite,16x16,1,方块-矿石叠层,3,已绘制待确认,,恐惧渊素矿石,
+block/ore_overlay/gold,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊金矿石,
+block/ore_overlay/infused_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,珊瑚注能石,
+block/ore_overlay/iron,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊铁矿石,
+block/ore_overlay/liquified_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,液化珊瑚矿石,
+block/ore_overlay/nitre,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊硝石矿石、硝石矿石,
+block/ore_overlay/pearlescent_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,珠光四射的珊瑚矿石,
 block/abyssal_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,深渊圆石、深渊圆石台阶、深渊圆石楼梯,
 block/abyssal_sand,16x16,1,方块-石材,3,已绘制待确认,,深渊沙子、深渊熔沙,
 block/abyssal_sand_glass,16x16,1,方块-石材,3,已绘制待确认,,深渊沙玻璃,
@@ -241,7 +241,7 @@ block/cracked_coralium_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,�
 block/cracked_darkstone_brick,16x16,1,方块-石材,3,已绘制待确认,,裂纹暗黑石砖,
 block/cracked_dreadstone_brick,16x16,1,方块-石材,3,已绘制待确认,,裂纹恐惧石砖,
 block/cracked_elysian_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,裂纹乐土石砖,
-block/crystal_cluster,16x256,16,方块-石材,3,占位,,通用簇,动画，mcmeta 目前锁定首帧
+block/crystal_cluster,16x16,1,方块-石材,3,已绘制待确认,,%s簇,动画，mcmeta 目前锁定首帧
 block/darkstone_brick,16x16,1,方块-石材,3,已绘制待确认,,暗黑石砖、暗黑石砖台阶、暗黑石砖楼梯、发光暗黑石砖块,
 block/darkstone_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,暗黑石圆石、暗黑石圆石台阶、暗黑石圆石楼梯,
 block/darkstone_slab,16x16,1,方块-石材,3,已绘制待确认,,暗黑石台阶,
@@ -250,25 +250,25 @@ block/dreadlands_infused_powerstone,16x16,1,方块-石材,3,已绘制待确认,,
 block/dreadstone_brick,16x16,1,方块-石材,3,已绘制待确认,,恐惧石砖、恐惧石砖台阶、恐惧石砖楼梯,
 block/dreadstone_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,恐惧石圆石、恐惧石圆石台阶、恐惧石圆石楼梯,
 block/elysian_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,乐土圆石、乐土圆石台阶、乐土圆石楼梯,
-block/elysian_stone,16x16,1,方块-石材,3,已绘制待确认,,乐土石,
+block/elysian_stone,16x16,1,方块-石材,3,已绘制待确认,,乐土石、乐土石质墓碑,
 block/elysian_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,乐土石砖、乐土石砖台阶、乐土石砖楼梯,
 block/fused_abyssal_sand_side,16x16,1,方块-石材,3,已绘制待确认,,深渊熔沙,
 block/fused_abyssal_sand_top,16x16,1,方块-石材,3,已绘制待确认,,深渊熔沙,
 block/glowing_darkstone_bricks,16x16,1,方块-石材,3,已绘制待确认,,发光暗黑石砖块,
-block/monolith_pillar,16x16,1,方块-石材,3,占位,,巨石柱,所用模型为占位，需先重做模型
-block/monolith_stone,16x16,1,方块-石材,3,已绘制待确认,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 18 项,
-block/omothol_stone,16x16,1,方块-石材,3,已绘制待确认,,奥穆索PE收集器、奥穆索PE容器、奥穆索PE基座、奥穆索PE中继器 等 7 项,
+block/monolith_pillar,16x16,1,方块-石材,3,已绘制待确认,,巨石柱,
+block/monolith_stone,16x16,1,方块-石材,3,已绘制待确认,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 22 项,
+block/omothol_stone,16x16,1,方块-石材,3,已绘制待确认,,奥穆索PE收集器、奥穆索PE容器、奥穆索PE基座、奥穆索PE中继器 等 9 项,
 block/shoggoth_biomass,16x16,1,方块-石材,3,已绘制待确认,,修格斯生物质,
 block/shoggoth_ooze,16x16,1,方块-石材,3,已绘制待确认,,PE沉积器,
 item/coralium_longbow,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
 item/coralium_longbow_pulling_0,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
 item/coralium_longbow_pulling_1,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
 item/coralium_longbow_pulling_2,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
-item/cudgel,16x16,1,物品-工具武器,4,已绘制待确认,,棍棒,对应物品模型仍为占位，重做模型后才会显示
+item/cudgel,16x16,1,物品-工具武器,4,已绘制待确认,,棍棒,平面图标，手持模型改用 block/legacy_obj 里的贴图
 item/dreadium_katana_blade,16x16,1,物品-工具武器,4,已绘制待确认,,恐惧素武士刀刀刃,
-item/dreadium_katana_hilt,16x16,1,物品-工具武器,4,已绘制待确认,,恐惧素武士刀刀柄,对应物品模型仍为占位，重做模型后才会显示
+item/dreadium_katana_hilt,16x16,1,物品-工具武器,4,已绘制待确认,,恐惧素武士刀刀柄,平面图标，手持模型改用 block/legacy_obj 里的贴图
 item/soulreaper_5,16x16,1,物品-工具武器,4,已绘制待确认,,萨托斯的灵魂收割之刃,图形沿用 DTFuel 的 soulreaper_4，只换发光颜色
-item/staff_of_the_gatekeeper,16x16,1,物品-工具武器,4,已绘制待确认,,守门人之杖,对应物品模型仍为占位，重做模型后才会显示
+item/staff_of_the_gatekeeper,16x16,1,物品-工具武器,4,已绘制待确认,,守门人之杖,平面图标，手持模型改用 block/legacy_obj 里的贴图
 item/dreadium_samurai_boots,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士靴子,
 item/dreadium_samurai_chestplate,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士胸甲,
 item/dreadium_samurai_helmet,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士头盔,
@@ -280,10 +280,10 @@ block/liquid_coralium_still,16x512,32,方块-流体,5,已绘制待确认,,液态
 block/darklands_oak_door_bottom,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木门（底部）,
 block/darklands_oak_door_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木门（顶部）,
 block/darklands_oak_leaves,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木树叶,
-block/darklands_oak_log,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木,所用模型为占位，需先重做模型
-block/darklands_oak_log_overlay,16x512,32,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木,所用模型为占位，需先重做模型
-block/darklands_oak_log_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木,所用模型为占位，需先重做模型
-block/darklands_oak_planks,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木按钮、黑暗之地橡木栅栏门、黑暗之地橡木木板、黑暗之地橡木压力板 等 6 项,
+block/darklands_oak_log,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木、研究台,
+block/darklands_oak_log_overlay,16x512,32,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木,
+block/darklands_oak_log_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木,
+block/darklands_oak_planks,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木按钮、黑暗之地橡木栅栏门、黑暗之地橡木木板、黑暗之地橡木压力板 等 7 项,
 block/darklands_oak_sapling,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡树树苗,
 block/dead_tree,16x16,1,方块-植被木材地表,5,已绘制待确认,,枯木原木,
 block/dead_tree_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,枯木原木,
@@ -304,8 +304,8 @@ block/wastelands_thorn,16x16,1,方块-植被木材地表,5,已绘制待确认,,�
 item/darklands_oak_door,16x16,1,物品-材料,5,已绘制待确认,,黑暗之地橡木门,
 item/dreadwood_door,16x16,1,物品-材料,5,已绘制待确认,,恐惧之地木门,
 item/spell_overlay,16x16,1,物品-材料,6,已绘制待确认,,法术覆盖层物品纹理,
-item/abyssal_wasteland_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,深渊荒原死灵之书,所用模型为占位，需先重做模型
-item/abyssalnomicon_back,16x16,1,物品-典籍符咒,6,占位,,深渊之书,所用模型为占位，需先重做模型
+item/abyssal_wasteland_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,深渊荒原死灵之书,
+item/abyssalnomicon_back,16x16,1,物品-典籍符咒,6,占位,,深渊之书,
 item/book_of_many_faces,16x128,8,物品-典籍符咒,6,已绘制待确认,,千面之书,
 item/charms/azathoth,32x32,1,物品-典籍符咒,6,已绘制待确认,,阿撒托斯护符,
 item/charms/charm,16x16,1,物品-典籍符咒,6,已绘制待确认,,阿撒托斯护符、克苏鲁护符、哈斯塔护符、扎哈尔护符 等 7 项,
@@ -322,10 +322,10 @@ item/charms/range_alt,32x32,1,物品-典籍符咒,6,占位,,仪式护符,未找�
 item/charms/ritualcharm,16x16,1,物品-典籍符咒,6,已绘制待确认,,仪式护符,
 item/charms/shubniggurath,32x32,1,物品-典籍符咒,6,已绘制待确认,,莎布·尼古拉丝护符,
 item/charms/yogsothoth,32x32,1,物品-典籍符咒,6,已绘制待确认,,犹格·索托斯护符,
-item/dreadlands_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,恐惧之地死灵之书,所用模型为占位，需先重做模型
+item/dreadlands_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,恐惧之地死灵之书,
 item/necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,死灵之书,未找到引用，需确认是否仍在使用
 item/oblivion_scroll,16x16,1,物品-典籍符咒,6,已绘制待确认,,湮灭卷轴,图形沿用 Moolpools 的 basic_scroll，换成湮灭催化剂的配色
-item/omothol_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,奥穆索死灵之书,所用模型为占位，需先重做模型
+item/omothol_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,奥穆索死灵之书,
 item/spirit_tablet,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板,
 item/spirit_tablet/glyph_0,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板,
 item/spirit_tablet/glyph_1,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板,
@@ -350,53 +350,53 @@ block/ghoul_head/depths_ghoul,128x128,1,方块-雕像头颅,7,占位,,深渊食�
 block/ghoul_head/depths_ghoul_orange,128x128,1,方块-雕像头颅,7,占位,,奥兰治医生的头颅,所用模型为占位，需先重做模型
 block/ghoul_head/depths_ghoul_pete,128x128,1,方块-雕像头颅,7,占位,,皮特的头颅,所用模型为占位，需先重做模型
 block/ghoul_head/depths_ghoul_wilson,128x128,1,方块-雕像头颅,7,占位,,威尔逊先生的头颅,所用模型为占位，需先重做模型
-block/legacy_obj/cudgel,32x32,1,方块-雕像头颅,7,占位,,棍棒,
-block/legacy_obj/katana,32x32,1,方块-雕像头颅,7,占位,,恐惧素武士刀,
-block/legacy_obj/staff,32x32,1,方块-雕像头颅,7,占位,,守门人之杖,
+block/legacy_obj/cudgel,32x32,1,方块-雕像头颅,7,已绘制待确认,,棍棒,
+block/legacy_obj/katana,32x32,1,方块-雕像头颅,7,已绘制待确认,,恐惧素武士刀、恐惧素武士刀刀柄,
+block/legacy_obj/staff,32x32,1,方块-雕像头颅,7,已绘制待确认,,守门人之杖,
 block/ohead,16x16,1,方块-雕像头颅,7,已绘制待确认,,奥兰治医生的头颅,
 block/phead,16x16,1,方块-雕像头颅,7,已绘制待确认,,皮特的头颅,
-block/statue/azathoth,32x32,1,方块-雕像头颅,7,占位,,阿撒托斯方块纹理,
-block/statue/cthulhu,64x64,1,方块-雕像头颅,7,占位,,克苏鲁方块纹理,
-block/statue/hastur,64x64,1,方块-雕像头颅,7,占位,,哈斯塔方块纹理,
-block/statue/jzahar,32x32,1,方块-雕像头颅,7,占位,,扎哈尔,
-block/statue/nyarlathotep,32x32,1,方块-雕像头颅,7,占位,,奈亚拉托提普方块纹理,
-block/statue/shub_niggurath,64x64,1,方块-雕像头颅,7,占位,,莎布尼古拉丝方块纹理,
-block/statue/yog_sothoth,32x32,1,方块-雕像头颅,7,占位,,犹格索托斯方块纹理,
+block/statue/azathoth,64x64,1,方块-雕像头颅,7,已绘制待确认,,阿撒托斯方块纹理,
+block/statue/cthulhu,64x64,1,方块-雕像头颅,7,已绘制待确认,,克苏鲁方块纹理,
+block/statue/hastur,64x64,1,方块-雕像头颅,7,已绘制待确认,,哈斯塔方块纹理,
+block/statue/jzahar,64x64,1,方块-雕像头颅,7,已绘制待确认,,扎哈尔,
+block/statue/nyarlathotep,64x64,1,方块-雕像头颅,7,已绘制待确认,,奈亚拉托提普方块纹理,
+block/statue/shub_niggurath,64x64,1,方块-雕像头颅,7,已绘制待确认,,莎布尼古拉丝方块纹理,
+block/statue/yog_sothoth,64x64,1,方块-雕像头颅,7,已绘制待确认,,犹格索托斯方块纹理,
 block/whead,16x16,1,方块-雕像头颅,7,已绘制待确认,,威尔逊先生的头颅,
 block/crate,16x16,1,方块-机器仪式,7,已绘制待确认,,木制板条箱,
 block/crystallizer_front,16x16,1,方块-机器仪式,7,已绘制待确认,,结晶器,
 block/crystallizer_front_active,16x16,1,方块-机器仪式,7,已绘制待确认,,结晶器（正面、工作中）,
 block/crystallizer_side,16x16,1,方块-机器仪式,7,已绘制待确认,,结晶器,
 block/crystallizer_top,16x16,1,方块-机器仪式,7,已绘制待确认,,结晶器,
-block/energy_glow,16x16,1,方块-机器仪式,7,占位,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 15 项,所用模型为占位，需先重做模型
-block/energy_pedestal/overlay,16x16,1,方块-机器仪式,7,占位,,PE基座,
-block/energy_trim,16x16,1,方块-机器仪式,7,占位,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 12 项,所用模型为占位，需先重做模型
-block/energycollector,16x16,1,方块-机器仪式,7,占位,,深渊荒原PE收集器、恐惧之地PE收集器、PE收集器、奥穆索PE收集器 等 5 项,所用模型为占位，需先重做模型
-block/energycontainer,16x16,1,方块-机器仪式,7,占位,,深渊荒原PE容器、恐惧之地PE容器、PE容器、奥穆索PE容器 等 5 项,所用模型为占位，需先重做模型
-block/energydepositioner,16x16,1,方块-机器仪式,7,占位,,PE沉积器,所用模型为占位，需先重做模型
-block/legacy_obj/odb,128x128,1,方块-机器仪式,7,占位,,湮灭死亡炸弹,
+block/energy_glow,16x16,1,方块-机器仪式,7,已绘制待确认,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 15 项,
+block/energy_pedestal/overlay,16x16,1,方块-机器仪式,7,已绘制待确认,,PE基座,
+block/energy_trim,16x16,1,方块-机器仪式,7,已绘制待确认,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 12 项,
+block/energycollector,16x16,1,方块-机器仪式,7,已绘制待确认,,深渊荒原PE收集器、恐惧之地PE收集器、PE收集器、奥穆索PE收集器 等 5 项,
+block/energycontainer,16x16,1,方块-机器仪式,7,已绘制待确认,,深渊荒原PE容器、恐惧之地PE容器、PE容器、奥穆索PE容器 等 5 项,
+block/energydepositioner,16x16,1,方块-机器仪式,7,已绘制待确认,,PE沉积器,
+block/legacy_obj/odb,64x64,1,方块-机器仪式,7,已绘制待确认,,湮灭死亡炸弹,
 block/materializer_front,16x16,1,方块-机器仪式,7,已绘制待确认,,物质化器,
 block/materializer_side,16x16,1,方块-机器仪式,7,已绘制待确认,,物质化器,
 block/materializer_top,16x16,1,方块-机器仪式,7,已绘制待确认,,物质化器,
 block/multi_block,16x16,1,方块-机器仪式,7,已绘制待确认,,力量之地核心,
-block/odb_core,16x16,1,方块-机器仪式,7,已绘制待确认,,湮灭死亡炸弹核心,方块模型仍为占位，按立方体贴图绘制，重做模型后才会显示
-block/odb_core_end,16x16,1,方块-机器仪式,7,已绘制待确认,,湮灭死亡炸弹核心,方块模型仍为占位，按立方体贴图绘制，重做模型后才会显示
-block/portal_anchor/glyphs,16x16,1,方块-机器仪式,7,占位,,传送门之锚,
-block/portal_anchor/glyphs_2,16x16,1,方块-机器仪式,7,占位,,传送门之锚,未找到引用，需确认是否仍在使用
-block/research_table_misc,16x16,1,方块-机器仪式,7,占位,,研究台,未找到引用，需确认是否仍在使用
-block/ring_metal,16x16,1,方块-机器仪式,7,占位,,戒指,
+block/odb_core,16x16,1,方块-机器仪式,7,已绘制待确认,,湮灭死亡炸弹核心,
+block/odb_core_end,16x16,1,方块-机器仪式,7,已绘制待确认,,湮灭死亡炸弹核心,
+block/portal_anchor/glyphs,16x16,1,方块-机器仪式,7,已绘制待确认,,传送门之锚、无界传送门之锚,
+block/portal_anchor/glyphs_2,16x16,1,方块-机器仪式,7,已绘制待确认,,传送门之锚,
+block/research_table_misc,16x16,1,方块-机器仪式,7,已绘制待确认,,研究台,
+block/ring_metal,16x16,1,方块-机器仪式,7,已绘制待确认,,戒指,
 block/ritual_altar_cloth,16x16,1,方块-机器仪式,7,占位,,仪式祭坛,未找到引用，需确认是否仍在使用
 block/ritual_altar_parts,16x16,1,方块-机器仪式,7,占位,,仪式祭坛,未找到引用，需确认是否仍在使用
-block/ritual_altar/cloth,16x16,1,方块-机器仪式,7,占位,,仪式祭坛,
-block/ritual_altar/parts,16x16,1,方块-机器仪式,7,占位,,仪式祭坛,
+block/ritual_altar/cloth,16x16,1,方块-机器仪式,7,已绘制待确认,,仪式祭坛,
+block/ritual_altar/parts,16x16,1,方块-机器仪式,7,已绘制待确认,,仪式祭坛,
 block/ritual_pedestal_glyphs,16x16,1,方块-机器仪式,7,占位,,仪式基座,未找到引用，需确认是否仍在使用
 block/ritual_pedestal_overlay,16x16,1,方块-机器仪式,7,占位,,仪式基座（覆盖层）,未找到引用，需确认是否仍在使用
-block/ritual_pedestal/glyphs,16x16,1,方块-机器仪式,7,占位,,仪式基座,
+block/ritual_pedestal/glyphs,16x16,1,方块-机器仪式,7,已绘制待确认,,仪式基座,
 block/ritual_pedestal/overlay_0,16x16,1,方块-机器仪式,7,占位,,仪式基座,未找到引用，需确认是否仍在使用
 block/ritual_pedestal/overlay3,16x16,1,方块-机器仪式,7,占位,,仪式基座,未找到引用，需确认是否仍在使用
-block/sealing_lock_misc,16x16,1,方块-机器仪式,7,占位,,封印锁,未找到引用，需确认是否仍在使用
-block/statetransformer,16x16,1,方块-机器仪式,7,占位,,物态转换器,
-block/statetransformer_front,16x16,1,方块-机器仪式,7,占位,,物态转换器（正面）,未找到引用，需确认是否仍在使用
+block/sealing_lock_misc,16x16,1,方块-机器仪式,7,已绘制待确认,,封印锁,
+block/statetransformer,16x16,1,方块-机器仪式,7,已绘制待确认,,物态转换器,
+block/statetransformer_front,16x16,1,方块-机器仪式,7,已绘制待确认,,物态转换器,
 block/transmutator_front,16x16,1,方块-机器仪式,7,已绘制待确认,,嬗变器,
 block/transmutator_front_active,16x16,1,方块-机器仪式,7,已绘制待确认,,嬗变器（正面、工作中）,
 block/transmutator_side,16x16,1,方块-机器仪式,7,已绘制待确认,,嬗变器,
