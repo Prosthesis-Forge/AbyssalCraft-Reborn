@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -97,7 +98,7 @@ public final class PortalFixture {
         LivingEntity pig = pig(omothol, edge);
         require(Omothol.holds(pig, 0.0F), "Omothol lets a creature teleport");
         pig.checkBelowWorld();
-        LivingEntity fallen = darkRealm.getEntitiesOfClass(net.minecraft.world.entity.animal.Pig.class, pig.getBoundingBox().inflate(16.0D, 512.0D, 16.0D))
+        LivingEntity fallen = darkRealm.getEntitiesOfClass(Pig.class, pig.getBoundingBox().inflate(16.0D, 512.0D, 16.0D))
             .stream().findFirst().orElse(null);
         require(fallen != null, "a creature that fell out of Omothol is not in the Dark Realm");
         require(darkRealm.noCollision(fallen) && !darkRealm.getBlockState(fallen.blockPosition().below()).isAir(),

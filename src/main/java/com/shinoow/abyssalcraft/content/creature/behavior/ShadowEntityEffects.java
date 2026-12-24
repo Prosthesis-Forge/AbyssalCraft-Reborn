@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -33,6 +34,6 @@ public final class ShadowEntityEffects {
         if (date.getMonthValue() != 10 || date.getDayOfMonth() != 31) return;
         entity.setItemSlot(EquipmentSlot.HEAD, new ItemStack(
             entity.getRandom().nextFloat() < 0.1F ? Items.JACK_O_LANTERN : Items.CARVED_PUMPKIN));
-        if (entity instanceof net.minecraft.world.entity.Mob mob) mob.setDropChance(EquipmentSlot.HEAD, 0.0F);
+        if (entity instanceof Mob mob) mob.setDropChance(EquipmentSlot.HEAD, 0.0F);
     }
 }

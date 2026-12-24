@@ -57,7 +57,7 @@ public class NecronomiconItem extends ItemCompat implements IEnergyTransporterIt
                 PatchouliNecronomicon.open(bookType);
             }
         } else if (player instanceof ServerPlayer serverPlayer) {
-            com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks.onBookOpened(serverPlayer, bookType);
+            KnowledgeHooks.onBookOpened(serverPlayer, bookType);
         }
         return InteractionResult.SUCCESS;
     }

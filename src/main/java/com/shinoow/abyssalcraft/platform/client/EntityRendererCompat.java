@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,7 +30,7 @@ public final class EntityRendererCompat {
 
     /** Entity-renderer sink. */
     public interface Renderers {
-        void register(EntityType<?> type, EntityRendererProvider<?> provider);
+        <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider);
 
         /** BlockEntity-renderer sink: registered in the same {@code RegisterRenderers} event. */
         <T extends BlockEntity> void registerBlockEntity(BlockEntityType<T> type,
@@ -64,9 +65,9 @@ public final class EntityRendererCompat {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
             renderers.accept(new Renderers() {
                 @Override
-                @SuppressWarnings({"unchecked", "rawtypes"})
-                public void register(EntityType<?> type, EntityRendererProvider<?> provider) {
-                    event.registerEntityRenderer((EntityType) type, (EntityRendererProvider) provider);
+                public <T extends Entity> void register(EntityType<? extends T> type,
+                                                        EntityRendererProvider<T> provider) {
+                    event.registerEntityRenderer(type, provider);
                 }
 
                 @Override

@@ -25,9 +25,11 @@ import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
 import com.shinoow.abyssalcraft.core.energy.place.StructureHandler;
 import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
+import com.shinoow.abyssalcraft.content.energy.SacrificialAltarBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
 import com.shinoow.abyssalcraft.content.energy.disruption.FireRainDisruption;
 import com.shinoow.abyssalcraft.content.energy.disruption.InvisibleSwarmDisruption;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -54,11 +56,11 @@ public final class EnergySelfTest {
         int[] altarCapacity = {5000, 7500, 10000, 12500, 15000};
         int[] altarCooldown = {1200, 1000, 800, 600, 400};
         for (EnergyTier tier : EnergyTier.values()) {
-            require(com.shinoow.abyssalcraft.content.energy.SacrificialAltarBlockEntity.capacity(tier)
+            require(SacrificialAltarBlockEntity.capacity(tier)
                 == altarCapacity[tier.ordinal()], "sacrificial altar capacity changed for " + tier);
-            require(com.shinoow.abyssalcraft.content.energy.SacrificialAltarBlockEntity.maxTargets(tier)
+            require(SacrificialAltarBlockEntity.maxTargets(tier)
                 == tier.ordinal() + 1, "sacrificial altar target count changed for " + tier);
-            require(com.shinoow.abyssalcraft.content.energy.SacrificialAltarBlockEntity.cooldownTicks(tier)
+            require(SacrificialAltarBlockEntity.cooldownTicks(tier)
                 == altarCooldown[tier.ordinal()], "sacrificial altar cooldown changed for " + tier);
         }
         require(ACRef.id("energydepositioner").equals(
@@ -176,7 +178,7 @@ public final class EnergySelfTest {
         ItemStack storedBlock = EnergyDropBlock.stackWithEnergy(
             EnergyBlocks.ENERGY_COLLECTORS.get(0).get().defaultBlockState(), 321.5F);
         require(storedBlock.getItem() instanceof EnergyBlockItem
-            && com.shinoow.abyssalcraft.platform.item.ItemDataCompat.getFloat(
+            && ItemDataCompat.getFloat(
                 storedBlock, EnergyDropBlock.ENERGY_KEY) == 321.5F,
             "energy block drop did not retain PotEnergy");
 

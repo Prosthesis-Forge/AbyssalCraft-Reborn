@@ -18,6 +18,10 @@ stonecutter parameters {
             "software.bernie.geckolib.animatable.instance.AnimatableInstanceCache")
         replace("software.bernie.geckolib.core.animation.AnimatableManager", "software.bernie.geckolib.animation.AnimatableManager")
         replace("software.bernie.geckolib.core.animation.AnimationState", "software.bernie.geckolib.animation.AnimationState")
+        replace("software.bernie.geckolib.core.animation.Animation;", "software.bernie.geckolib.animation.Animation;")
+        replace("software.bernie.geckolib.core.animation.AnimationController", "software.bernie.geckolib.animation.AnimationController")
+        replace("software.bernie.geckolib.core.animation.RawAnimation", "software.bernie.geckolib.animation.RawAnimation")
+        replace("software.bernie.geckolib.core.object.PlayState", "software.bernie.geckolib.animation.PlayState")
         replace("software.bernie.geckolib.core.object.Color", "software.bernie.geckolib.util.Color")
     }
 }

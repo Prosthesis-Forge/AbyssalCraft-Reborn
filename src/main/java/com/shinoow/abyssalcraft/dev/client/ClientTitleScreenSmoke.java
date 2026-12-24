@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.client;
 
+import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 
@@ -14,7 +15,7 @@ public final class ClientTitleScreenSmoke {
 
     public static void register() {
         if (ENABLED) {
-            com.shinoow.abyssalcraft.platform.client.ClientHooksCompat.queueClientTick(ClientTitleScreenSmoke::tick);
+            ClientHooksCompat.queueClientTick(ClientTitleScreenSmoke::tick);
         }
     }
 

@@ -12,6 +12,7 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
 /** Tool materials and tools. */
@@ -90,7 +91,7 @@ public final class ToolCompat {
 
     /** The legacy Cudgel: 1500 durability, +19 attack, -2.4 speed, bone repair and no enchanting. */
     public static Item cudgel(Item.Properties props) {
-        Tier tier = weaponTier(1500, 0.0F, 0, () -> Ingredient.of(net.minecraft.world.item.Items.BONE));
+        Tier tier = weaponTier(1500, 0.0F, 0, () -> Ingredient.of(Items.BONE));
         //? if >=1.21 {
         /*return new SwordItem(tier, props.attributes(SwordItem.createAttributes(tier, 19, -2.4F))) {
             @Override public boolean isEnchantable(ItemStack stack) { return false; }

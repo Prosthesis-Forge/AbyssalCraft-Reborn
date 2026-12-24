@@ -1,9 +1,11 @@
 package com.shinoow.abyssalcraft.core.spell;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -27,8 +29,8 @@ public abstract class Spell {
     private ScrollType scrollType = ScrollType.BASIC;
 
     protected Spell(String id, int bookType, float requiredEnergy, ItemStack... reagents) {
-        this(id, bookType, requiredEnergy, java.util.Arrays.stream(reagents)
-            .map(stack -> SpellIngredient.item(net.minecraft.core.registries.BuiltInRegistries.ITEM
+        this(id, bookType, requiredEnergy, Arrays.stream(reagents)
+            .map(stack -> SpellIngredient.item(BuiltInRegistries.ITEM
                 .getKey(stack.getItem()).toString(), stack.getCount()))
             .toList());
     }

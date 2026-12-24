@@ -16,7 +16,7 @@ public class SimpleEyesLayer<T extends Entity, M extends EntityModel<T>> extends
 
     public SimpleEyesLayer(RenderLayerParent<T, M> parent, ResourceLocation eyesTexture) {
         super(parent);
-        this.renderType = ModelRenderCompat.eyes(eyesTexture);
+        this.renderType = RenderType.eyes(eyesTexture);
     }
 
     @Override

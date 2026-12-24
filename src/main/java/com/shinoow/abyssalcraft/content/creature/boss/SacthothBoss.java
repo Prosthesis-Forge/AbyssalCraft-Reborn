@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.sounds.SoundEvents;
@@ -11,8 +12,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -74,7 +77,7 @@ public final class SacthothBoss extends BossMob {
             return false;
         }
         if (source.is(DamageTypes.EXPLOSION) || source.is(DamageTypes.PLAYER_EXPLOSION)
-                || source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile) return false;
+                || source.getDirectEntity() instanceof Projectile) return false;
         if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide()) {
             discard();
             return false;
@@ -112,15 +115,15 @@ public final class SacthothBoss extends BossMob {
 
     @Override
     protected void tickACDeath(int deathTick) {
-        if (!(level() instanceof net.minecraft.server.level.ServerLevel server)) return;
+        if (!(level() instanceof ServerLevel server)) return;
         if (deathTick >= 100 && deathTick <= 110) spawnShadow(server, LegacyEntities.SHADOW_CREATURE.get());
         if (deathTick >= 160 && deathTick <= 165) spawnShadow(server, LegacyEntities.SHADOW_MONSTER.get());
         if (deathTick == 200) spawnShadow(server, LegacyEntities.SHADOW_BEAST.get());
     }
 
-    private void spawnShadow(net.minecraft.server.level.ServerLevel level,
-                             EntityType<? extends net.minecraft.world.entity.Mob> type) {
-        net.minecraft.world.entity.Mob shadow = type.create(level);
+    private void spawnShadow(ServerLevel level,
+                             EntityType<? extends Mob> type) {
+        Mob shadow = type.create(level);
         if (shadow == null) return;
         shadow.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
         MobSpawnCompat.finalizeSpawn(level, shadow, MobSpawnType.SPAWNER);

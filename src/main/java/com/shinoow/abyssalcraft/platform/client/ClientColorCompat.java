@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.platform.client;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
 import net.minecraft.world.level.ItemLike;
@@ -22,8 +23,8 @@ public final class ClientColorCompat {
 
     private ClientColorCompat() {}
 
-    private record ItemEntry(java.util.function.IntSupplier rgb, List<Supplier<? extends ItemLike>> items) {}
-    private record BlockEntry(java.util.function.IntSupplier rgb, List<Supplier<? extends Block>> blocks) {}
+    private record ItemEntry(IntSupplier rgb, List<Supplier<? extends ItemLike>> items) {}
+    private record BlockEntry(IntSupplier rgb, List<Supplier<? extends Block>> blocks) {}
     private record DynamicBlockEntry(BlockTint tint, List<Supplier<? extends Block>> blocks) {}
 
     private static final List<ItemEntry> ITEM_ENTRIES = new ArrayList<>();
@@ -42,7 +43,7 @@ public final class ClientColorCompat {
     }
 
     @SafeVarargs
-    public static void queueDynamic(java.util.function.IntSupplier rgb, Supplier<? extends ItemLike>... items) {
+    public static void queueDynamic(IntSupplier rgb, Supplier<? extends ItemLike>... items) {
         ITEM_ENTRIES.add(new ItemEntry(rgb, List.of(items)));
     }
 
@@ -52,7 +53,7 @@ public final class ClientColorCompat {
     }
 
     @SafeVarargs
-    public static void queueDynamicBlocks(java.util.function.IntSupplier rgb, Supplier<? extends Block>... blocks) {
+    public static void queueDynamicBlocks(IntSupplier rgb, Supplier<? extends Block>... blocks) {
         BLOCK_ENTRIES.add(new BlockEntry(rgb, List.of(blocks)));
     }
 

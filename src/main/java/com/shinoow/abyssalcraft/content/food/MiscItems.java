@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.food;
 
+import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
@@ -12,6 +13,8 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 
 /** Food, tokens, essences and other plain items. */
 public final class MiscItems {
@@ -112,7 +115,7 @@ public final class MiscItems {
     }
 
     private static Supplier<Item> effectFood(String name, int nutrition, float saturation,
-            java.util.function.BiConsumer<net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity> effects) {
+            BiConsumer<Level, LivingEntity> effects) {
         return ITEMS.register(name, () -> new EffectFoodItem(
             new Item.Properties().food(FoodCompat.food(nutrition, saturation)), effects));
     }

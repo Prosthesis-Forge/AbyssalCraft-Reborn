@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
@@ -57,9 +58,9 @@ public final class MenuHostSelfTest {
             "brewing fuel slot rejected blaze powder");
         require(!original.canPlaceItem(BrewingStandBlockEntity.SLOT_FUEL, new ItemStack(Items.COAL)),
             "brewing fuel slot accepted coal");
-        require(java.util.Arrays.equals(original.getSlotsForFace(Direction.UP), new int[] {3})
-            && java.util.Arrays.equals(original.getSlotsForFace(Direction.DOWN), new int[] {5, 6, 7})
-            && java.util.Arrays.equals(original.getSlotsForFace(Direction.NORTH), new int[] {0, 1, 2, 4}),
+        require(Arrays.equals(original.getSlotsForFace(Direction.UP), new int[] {3})
+            && Arrays.equals(original.getSlotsForFace(Direction.DOWN), new int[] {5, 6, 7})
+            && Arrays.equals(original.getSlotsForFace(Direction.NORTH), new int[] {0, 1, 2, 4}),
             "brewing sided automation slot map changed");
         original.seedTimers();
         DataReader saved = original.write(registries);

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Predicate;
 
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
@@ -113,7 +114,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
     }
 
     private static boolean scanNearby(ServerLevel level, BlockPos center,
-                                      java.util.function.Predicate<ResourceKey<Biome>> predicate) {
+                                      Predicate<ResourceKey<Biome>> predicate) {
         for (int x = center.getX() - 24; x <= center.getX() + 24; x += 4) {
             for (int z = center.getZ() - 24; z <= center.getZ() + 24; z += 4) {
                 ResourceKey<Biome> key = level.getBiome(new BlockPos(x, center.getY(), z)).unwrapKey().orElse(null);

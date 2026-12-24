@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 
 /** Client request to consume a displayed Necronomicon leaf page; the server checks that the player may read the page. */
 public final class NecronomiconPageActionMessage implements NetworkChannel.ACPacket {
@@ -47,7 +48,7 @@ public final class NecronomiconPageActionMessage implements NetworkChannel.ACPac
         return Math.max(main, offhand);
     }
 
-    private static int bookType(net.minecraft.world.item.ItemStack stack) {
+    private static int bookType(ItemStack stack) {
         return stack.getItem() instanceof NecronomiconItem book ? book.bookType() : -1;
     }
 

@@ -11,6 +11,7 @@ import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /** Brings back a named creature, weaker each time. */
@@ -81,7 +83,7 @@ public final class ResurrectionBehavior implements RitualBehavior {
             lightning.setVisualOnly(true);
             server.addFreshEntity(lightning);
         }
-        host.setRitualCenter(net.minecraft.world.item.ItemStack.EMPTY);
+        host.setRitualCenter(ItemStack.EMPTY);
     }
 
     private Mob degraded(ServerLevel level, Mob original, int crystalSize) {
@@ -104,8 +106,8 @@ public final class ResurrectionBehavior implements RitualBehavior {
         return replacement;
     }
 
-    private static int crystalSize(net.minecraft.world.item.ItemStack stack) {
-        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+    private static int crystalSize(ItemStack stack) {
+        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         return crystalOfferingSize(path);
     }
 

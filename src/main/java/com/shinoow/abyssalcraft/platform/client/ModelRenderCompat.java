@@ -8,7 +8,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -91,13 +90,10 @@ public final class ModelRenderCompat {
         //?}
     }
 
-    /** Glowing eyes, drawn at full brightness. */
-    public static RenderType eyes(ResourceLocation texture) {
-        //? if >=1.21 {
-        /*return RenderType.entityTranslucentEmissive(texture);
-        *///?} else {
-        return RenderType.eyes(texture);
-        //?}
+    /** The colour for {@link RenderType#eyes}, which light up fully at an opacity of 1 and not at all at 0. */
+    public static int eyesColor(float opacity) {
+        int channel = Math.round(Mth.clamp(opacity, 0.0F, 1.0F) * 255.0F);
+        return 0xFF000000 | channel << 16 | channel << 8 | channel;
     }
 
     //? if <1.21 {

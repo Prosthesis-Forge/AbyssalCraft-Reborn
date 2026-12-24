@@ -17,14 +17,6 @@ public final class ModModelLayers {
 
     private ModModelLayers() {}
 
-    /** Ghoul family mesh -- shared by all five ghoul entities. */
-    public static final ModelLayerLocation GHOUL = new ModelLayerLocation(ACRef.id("ghoul"), "main");
-    public static final ModelLayerLocation GHOUL_ARMOR_INNER = new ModelLayerLocation(ACRef.id("ghoul"), "armor_inner");
-    public static final ModelLayerLocation GHOUL_ARMOR_OUTER = new ModelLayerLocation(ACRef.id("ghoul"), "armor_outer");
-
-    /** Abyssal Dragon / Dragon Minion mesh. */
-    public static final ModelLayerLocation DRAGON = new ModelLayerLocation(ACRef.id("dragon"), "main");
-
     public static final ModelLayerLocation BILLBOARD = new ModelLayerLocation(ACRef.id("effect/billboard"), "main");
     public static final ModelLayerLocation ODB_CUBE = new ModelLayerLocation(ACRef.id("effect/primed_odb"), "main");
     public static final ModelLayerLocation DEMON_SHEEP = new ModelLayerLocation(ACRef.id("demon_sheep"), "main");

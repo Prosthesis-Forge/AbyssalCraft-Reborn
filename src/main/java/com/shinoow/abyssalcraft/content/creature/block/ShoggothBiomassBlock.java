@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -25,7 +26,7 @@ public final class ShoggothBiomassBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter level,
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level,
                                         BlockPos pos, CollisionContext context) {
         return SHAPE;
     }

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
@@ -23,7 +24,7 @@ public final class EntityBehaviorSelfTest {
 
         var shadow = SpawnCandidateCompat.candidateSnapshot(
             ACDimensions.ABYSSAL_WASTELAND, ACBiomes.FOREST, 5);
-        require(shadow.equals(java.util.List.of(
+        require(shadow.equals(List.of(
             new SpawnCandidateCompat.Candidate("shadowcreature", 60, 1, 5),
             new SpawnCandidateCompat.Candidate("shadowmonster", 40, 1, 3),
             new SpawnCandidateCompat.Candidate("shadowbeast", 10, 1, 1),
@@ -75,7 +76,7 @@ public final class EntityBehaviorSelfTest {
             "enabled biome dictionary switches did not add aquatic mobs");
         var darkForest = new SpawnCandidateCompat.ConfiguredSpawnContext(false, false, false, false, false, true);
         require(SpawnCandidateCompat.configuredCandidateSnapshot(darkForest, 0, 0, false, false, 50)
-            .equals(java.util.List.of(new SpawnCandidateCompat.Candidate("shuboffspring", 100, 1, 3))),
+            .equals(List.of(new SpawnCandidateCompat.Candidate("shuboffspring", 100, 1, 3))),
             "dark offspring double-weight mapping changed");
         require(JzaharBoss.fourthWallDialogEnabled(true, true)
             && !JzaharBoss.fourthWallDialogEnabled(true, false),

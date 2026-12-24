@@ -2,13 +2,16 @@ package com.shinoow.abyssalcraft.dev.validation.server;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.platform.data.ServerDataCompat;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -32,29 +35,29 @@ public final class ServerRuntimeDataFixture {
     }
 
     public static void runAnvilForging(ServerLevel level) {
-        var charm = com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe.find(level,
+        var charm = AnvilForgingRecipe.find(level,
             stack("abyssalcraft:charm"), new ItemStack(Items.ARROW)).orElseThrow(() ->
                 new IllegalStateException("RR_SERVER_MATRIX_FAIL base charm range forging missing"));
         require(charm.result().is(item("abyssalcraft:charm_range")) && charm.price() == 1
                 && charm.forgingType().equals("ritual_charm"),
             "base charm range forging changed");
 
-        var pedestal = com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe.find(level,
+        var pedestal = AnvilForgingRecipe.find(level,
             stack("abyssalcraft:energypedestal"), stack("abyssalcraft:ring_omothol")).orElseThrow(() ->
                 new IllegalStateException("RR_SERVER_MATRIX_FAIL Omothol pedestal forging missing"));
         require(pedestal.result().is(item("abyssalcraft:omothol_energy_pedestal"))
                 && pedestal.price() == 1 && pedestal.forgingType().equals("default"),
             "Omothol pedestal forging changed");
-        var altar = com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe.find(level,
+        var altar = AnvilForgingRecipe.find(level,
             stack("abyssalcraft:sacrificialaltar"), stack("abyssalcraft:ring_dreadlands")).orElseThrow(() ->
                 new IllegalStateException("RR_SERVER_MATRIX_FAIL Dreadlands Sacrificial Altar forging missing"));
         require(altar.result().is(item("abyssalcraft:dreadlands_sacrificial_altar"))
                 && altar.price() == 1 && altar.forgingType().equals("default"),
             "Dreadlands Sacrificial Altar forging changed");
-        require(com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe.find(level,
+        require(AnvilForgingRecipe.find(level,
             new ItemStack(Items.ARROW), stack("abyssalcraft:charm")).isEmpty(),
             "anvil forging accepted reversed inputs");
-        require(com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe.find(level,
+        require(AnvilForgingRecipe.find(level,
             stack("abyssalcraft:charm"), new ItemStack(Items.DIRT)).isEmpty(),
             "anvil forging accepted an unrelated material");
         System.out.println("RR_ANVIL_FORGING_RUNTIME_OK charm=ok peUpgrade=ok altarUpgrade=ok reversedRejected=true");
@@ -64,8 +67,8 @@ public final class ServerRuntimeDataFixture {
         return new ItemStack(item(id));
     }
 
-    private static net.minecraft.world.item.Item item(String id) {
-        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ACRef.parse(id));
+    private static Item item(String id) {
+        return BuiltInRegistries.ITEM.get(ACRef.parse(id));
     }
 
     private static void require(boolean condition, String reason) {

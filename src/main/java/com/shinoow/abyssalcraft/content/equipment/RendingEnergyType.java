@@ -10,6 +10,7 @@ import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -75,7 +76,7 @@ public enum RendingEnergyType {
     }
 
     public boolean validates(RendingRecipe recipe) {
-        ResourceLocation output = net.minecraft.core.registries.BuiltInRegistries.ITEM
+        ResourceLocation output = BuiltInRegistries.ITEM
             .getKey(recipe.result().getItem());
         return recipe.maxEnergy() == threshold
             && output.getNamespace().equals("abyssalcraft") && output.getPath().equals(outputPath);

@@ -5,9 +5,11 @@ import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
@@ -62,10 +64,10 @@ public final class ContentSelfTest {
     public static void run() {
         for (Map.Entry<String, ChatFormatting> entry : COLORED_BLOCK_ITEMS.entrySet()) {
             Item item = BuiltInRegistries.ITEM.get(ACRef.id(entry.getKey()));
-            require(item != null && item != net.minecraft.world.item.Items.AIR,
+            require(item != null && item != Items.AIR,
                 "missing colored block item: " + entry.getKey());
             Integer expected = entry.getValue().getColor();
-            net.minecraft.network.chat.TextColor actualColor = new ItemStack(item).getHoverName().getStyle().getColor();
+            TextColor actualColor = new ItemStack(item).getHoverName().getStyle().getColor();
             require(actualColor != null, "block item has no name color: " + entry.getKey());
             int actual = actualColor.getValue();
             require(expected != null && actual == expected, "wrong block item color: " + entry.getKey());

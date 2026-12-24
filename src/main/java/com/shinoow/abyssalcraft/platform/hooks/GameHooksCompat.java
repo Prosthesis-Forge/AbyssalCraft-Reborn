@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.platform.hooks;
 
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.ShadowConversion;
-import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
@@ -27,7 +26,6 @@ import net.minecraftforge.event.entity.living.BabyEntitySpawnEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
-import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.EntityTeleportEvent;
 import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.event.AnvilUpdateEvent;
@@ -41,7 +39,6 @@ import net.minecraftforge.event.level.BlockEvent;
 /*import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
-import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
@@ -91,7 +88,6 @@ public final class GameHooksCompat {
         EventBuses.game().addListener((PlayerEvent.PlayerLoggedOutEvent event) -> onLoggedOut(event));
         EventBuses.game().addListener((PlayerEvent.PlayerRespawnEvent event) -> onRespawn(event));
         EventBuses.game().addListener((BabyEntitySpawnEvent event) -> onBabySpawn(event));
-        EventBuses.game().addListener((EntityEvent.Size event) -> onEntitySize(event));
         EventBuses.game().addListener((AnimalTameEvent event) -> onAnimalTame(event));
         EventBuses.game().addListener((BonemealEvent event) -> onBonemeal(event));
         EventBuses.game().addListener((PlayerInteractEvent.RightClickBlock event) -> onRightClickBlock(event));
@@ -166,16 +162,6 @@ public final class GameHooksCompat {
     private static void onBabySpawn(BabyEntitySpawnEvent event) {
         if (PurgeHooks.isPurged(event.getParentA())) {
             event.setCanceled(true);
-        }
-    }
-
-    private static void onEntitySize(EntityEvent.Size event) {
-        if (event.getEntity() instanceof DepthsGhoul ghoul
-                && ghoul.isBaby()) {
-            event.setNewSize(event.getNewSize().scale(0.5F));
-            //? if forge {
-            event.setNewEyeHeight(event.getNewEyeHeight() * 0.5F);
-            //?}
         }
     }
 

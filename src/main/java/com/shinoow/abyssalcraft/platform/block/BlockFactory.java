@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.platform.block;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.mixin.block.FireBlockInvoker;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 /** Makes vanilla blocks, whose constructors differ between versions, and sets how they burn. */
 public final class BlockFactory {
@@ -67,8 +70,8 @@ public final class BlockFactory {
 
     /** Sapling bound to an AbyssalCraft configured tree feature. */
     public static SaplingBlock sapling(BlockBehaviour.Properties props, String featureName) {
-        net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> feature =
-            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE,
+        ResourceKey<ConfiguredFeature<?, ?>> feature =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE,
                 ACRef.id(featureName));
         //? if >=1.21 {
         /*net.minecraft.world.level.block.grower.TreeGrower grower =

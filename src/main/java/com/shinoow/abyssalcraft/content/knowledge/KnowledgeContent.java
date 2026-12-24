@@ -22,6 +22,7 @@ import com.shinoow.abyssalcraft.core.knowledge.condition.MandatoryMultiEntityCon
 import com.shinoow.abyssalcraft.core.knowledge.condition.MiscCondition;
 import com.shinoow.abyssalcraft.core.knowledge.condition.MultiEntityCondition;
 import com.shinoow.abyssalcraft.core.knowledge.condition.NecronomiconCondition;
+import com.shinoow.abyssalcraft.core.knowledge.condition.UnlockCondition;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,7 +38,7 @@ public final class KnowledgeContent {
     private static boolean offeringsBootstrapped;
 
     public static final IUnlockCondition DARKLANDS_BIOME = condition(new BiomePredicateCondition(KnowledgePredicate.DARKLANDS_BIOMES));
-    public static final IUnlockCondition CORALIUM_INFESTED_SWAMP = condition(new com.shinoow.abyssalcraft.core.knowledge.condition.UnlockCondition(0, "abyssalcraft:coralium_infested_swamp"));
+    public static final IUnlockCondition CORALIUM_INFESTED_SWAMP = condition(new UnlockCondition(0, "abyssalcraft:coralium_infested_swamp"));
     public static final IUnlockCondition CORALIUM_BIOMES = condition(new BiomePredicateCondition(KnowledgePredicate.CORALIUM_BIOMES));
     public static final IUnlockCondition ABYSSAL_WASTELAND = condition(new DimensionCondition("abyssalcraft:abyssal_wasteland"));
     public static final IUnlockCondition DREADLANDS = condition(new DimensionCondition("abyssalcraft:dreadlands"));

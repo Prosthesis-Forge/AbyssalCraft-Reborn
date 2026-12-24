@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.recipe;
 
+import java.util.List;
 import java.util.Optional;
 
 import net.minecraft.world.item.ItemStack;
@@ -71,7 +72,7 @@ public abstract class RecipeCompat implements Recipe<
      * where {@code getAllRecipesFor} returns {@code List<RecipeHolder<T>>} rather than {@code List<T>}. Used by the
      * JEI integration to enumerate a machine's recipes.
      */
-    public static <T extends RecipeCompat> java.util.List<T> allOfType(Level level, RecipeType<T> type) {
+    public static <T extends RecipeCompat> List<T> allOfType(Level level, RecipeType<T> type) {
         //? if forge {
         return level.getRecipeManager().getAllRecipesFor(type);
         //?} else {

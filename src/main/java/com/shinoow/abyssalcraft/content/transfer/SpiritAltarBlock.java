@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.content.transfer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
@@ -48,15 +50,15 @@ public final class SpiritAltarBlock extends InteractiveBlockCompat implements En
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        if (level.isClientSide() || type != com.shinoow.abyssalcraft.content.transfer.TransferContent.SPIRIT_ALTAR_BE.get()) {
+        if (level.isClientSide() || type != TransferContent.SPIRIT_ALTAR_BE.get()) {
             return null;
         }
         return TickingBlockEntity.serverTicker();
     }
 
     @Override
-    protected net.minecraft.world.InteractionResult onUse(BlockState state, Level level, BlockPos pos,
-                                                            net.minecraft.world.entity.player.Player player) {
-        return net.minecraft.world.InteractionResult.PASS;
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos,
+                                                            Player player) {
+        return InteractionResult.PASS;
     }
 }

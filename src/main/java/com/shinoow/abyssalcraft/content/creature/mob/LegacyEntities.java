@@ -4,11 +4,15 @@ import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.item.Item;
 
+import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
+import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
+import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -54,26 +58,26 @@ public final class LegacyEntities {
         SpawnPlacementCompat.registerWaterAnimal(CORALIUM_SQUID);
     }
 
-    public static boolean isCoralium(net.minecraft.world.entity.LivingEntity entity) {
+    public static boolean isCoralium(LivingEntity entity) {
         EntityType<?> type = entity.getType();
         return type == ABYSSAL_ZOMBIE.get() || type == CORALIUM_SQUID.get()
-            || type == com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities.DEPTHS_GHOUL.get()
-            || type == com.shinoow.abyssalcraft.content.creature.boss.BossEntities.DRAGON_MINION.get();
+            || type == GhoulEntities.DEPTHS_GHOUL.get()
+            || type == BossEntities.DRAGON_MINION.get();
     }
 
-    public static boolean isDread(net.minecraft.world.entity.LivingEntity entity) {
+    public static boolean isDread(LivingEntity entity) {
         EntityType<?> type = entity.getType();
         return type == DREADLING.get() || type == DREAD_SPAWN.get() || type == GREATER_DREAD_SPAWN.get()
             || type == LESSER_DREADBEAST.get()
-            || type == com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities.DREADED_GHOUL.get()
-            || type == com.shinoow.abyssalcraft.content.creature.boss.BossEntities.CHAGAROTH.get()
-            || type == com.shinoow.abyssalcraft.content.creature.boss.BossEntities.DREADGUARD.get()
-            || type == com.shinoow.abyssalcraft.content.creature.boss.BossEntities.CHAGAROTH_FIST.get()
-            || type == com.shinoow.abyssalcraft.content.creature.boss.BossEntities.CHAGAROTH_SPAWN.get()
-            || type == com.shinoow.abyssalcraft.content.creature.demon.DemonEntities.DEMON_CHICKEN.get()
-            || type == com.shinoow.abyssalcraft.content.creature.demon.DemonEntities.DEMON_COW.get()
-            || type == com.shinoow.abyssalcraft.content.creature.demon.DemonEntities.DEMON_PIG.get()
-            || type == com.shinoow.abyssalcraft.content.creature.demon.DemonEntities.DEMON_SHEEP.get();
+            || type == GhoulEntities.DREADED_GHOUL.get()
+            || type == BossEntities.CHAGAROTH.get()
+            || type == BossEntities.DREADGUARD.get()
+            || type == BossEntities.CHAGAROTH_FIST.get()
+            || type == BossEntities.CHAGAROTH_SPAWN.get()
+            || type == DemonEntities.DEMON_CHICKEN.get()
+            || type == DemonEntities.DEMON_COW.get()
+            || type == DemonEntities.DEMON_PIG.get()
+            || type == DemonEntities.DEMON_SHEEP.get();
     }
 
     private static Supplier<EntityType<LegacyHostileMob>> hostile(LegacyMobKind kind) {

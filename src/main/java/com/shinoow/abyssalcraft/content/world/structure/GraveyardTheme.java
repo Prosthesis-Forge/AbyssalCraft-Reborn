@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
@@ -86,6 +87,6 @@ enum GraveyardTheme {
     }
 
     ResourceLocation treasure() {
-        return ACRef.id("chests/graveyard/" + name().toLowerCase(java.util.Locale.ROOT));
+        return ACRef.id("chests/graveyard/" + name().toLowerCase(Locale.ROOT));
     }
 }

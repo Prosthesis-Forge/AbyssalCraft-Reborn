@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.transfer;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -97,7 +98,7 @@ public final class SpiritAltarBlockEntity extends ACBlockEntity implements Ticki
         return count[0];
     }
 
-    private void forEachHost(java.util.function.Consumer<ItemTransferHost> consumer) {
+    private void forEachHost(Consumer<ItemTransferHost> consumer) {
         if (level == null) return;
         hosts.removeIf(pos -> !level.isLoaded(pos));
         for (BlockPos pos : hosts) {

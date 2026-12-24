@@ -12,6 +12,8 @@ import java.util.Objects;
 import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import java.util.Set;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -136,7 +138,7 @@ public final class ACPluginRegistry {
             publishing = false;
         }
         String pluginIds = plugins.stream().map(plugin -> plugin.id().toString())
-            .collect(java.util.stream.Collectors.joining(","));
+            .collect(Collectors.joining(","));
         ModInfo.LOGGER.info(
             "Published {} AbyssalCraft plugins [{}]: shoggothFood={} dreadImmunity={} dreadCarriers={} coraliumImmunity={} coraliumCarriers={}",
             plugins.size(), pluginIds, result.shoggothFoods.size(), result.dreadImmunity.size(),
@@ -245,7 +247,7 @@ public final class ACPluginRegistry {
     }
 
     private static IACPlugin testPlugin(String path, int version,
-            java.util.function.Consumer<ACPluginContext> registration) {
+            Consumer<ACPluginContext> registration) {
         return new IACPlugin() {
             @Override
             public ResourceLocation id() {

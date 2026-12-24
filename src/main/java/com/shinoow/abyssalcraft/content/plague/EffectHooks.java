@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.plague;
 
 import java.util.function.Supplier;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
@@ -11,15 +12,21 @@ import com.shinoow.abyssalcraft.api.ACPluginRegistry;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
+import com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
+import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,6 +43,8 @@ import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 
 /** Server-side plague, antidote, antimatter and death-conversion behavior. */
@@ -88,7 +97,7 @@ public final class EffectHooks {
         MobEffectCompat.removeEffect(entity, ACEffects.DREAD_PLAGUE);
     }
 
-    public static void onLivingHurt(LivingEntity victim, net.minecraft.world.damagesource.DamageSource source) {
+    public static void onLivingHurt(LivingEntity victim, DamageSource source) {
         if (victim.level().isClientSide() || isPurged(victim) || !(source.getEntity() instanceof LivingEntity attacker)) return;
         if (MobEffectCompat.hasEffect(attacker, ACEffects.CORALIUM_PLAGUE)
                 && !isCoraliumImmune(victim) && victim.getRandom().nextFloat() > 0.5F) {
@@ -140,7 +149,7 @@ public final class EffectHooks {
     }
 
     private static void spreadNearby(LivingEntity source, Supplier<MobEffect> effect, double radius,
-                                     java.util.function.Predicate<LivingEntity> immune) {
+                                     Predicate<LivingEntity> immune) {
         MobEffectInstance active = MobEffectCompat.getEffect(source, effect);
         if (active == null) return;
         for (LivingEntity target : source.level().getEntitiesOfClass(LivingEntity.class,
@@ -150,7 +159,7 @@ public final class EffectHooks {
     }
 
     private static void spreadDeath(LivingEntity source, Supplier<MobEffect> effect,
-                                    java.util.function.Predicate<LivingEntity> immune) {
+                                    Predicate<LivingEntity> immune) {
         MobEffectInstance active = MobEffectCompat.getEffect(source, effect);
         if (active == null) return;
         if (!ACConfig.no_potion_clouds.get() && source.getRandom().nextFloat() > 0.1F) {
@@ -195,7 +204,7 @@ public final class EffectHooks {
     }
 
     private static boolean isCoraliumPlayer(LivingEntity entity) {
-        return entity instanceof net.minecraft.world.entity.player.Player
+        return entity instanceof Player
             && (CORALIUM_PLAYER_1.equals(entity.getUUID()) || CORALIUM_PLAYER_2.equals(entity.getUUID()));
     }
 
@@ -207,8 +216,8 @@ public final class EffectHooks {
 
     public static boolean isAntimatterImmune(LivingEntity entity) {
         return entity instanceof AntiEntity
-            || entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST)
-                .is(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ACRef.id("ethaxium_chestplate")));
+            || entity.getItemBySlot(EquipmentSlot.CHEST)
+                .is(BuiltInRegistries.ITEM.get(ACRef.id("ethaxium_chestplate")));
     }
 
     public static boolean isCoraliumCarrier(LivingEntity entity) {
@@ -224,12 +233,12 @@ public final class EffectHooks {
     }
 
     private static ResourceLocation entityId(LivingEntity entity) {
-        return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        return BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
     }
 
     public static boolean applyConfiguredDemonTransformation(ServerLevel level, LivingEntity victim) {
-        if (victim instanceof com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal
-                || victim instanceof com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal) return false;
+        if (victim instanceof DemonAnimal
+                || victim instanceof EvilAnimal) return false;
         ComplexConfig.DemonTransformation mapping = ComplexConfig.demonTransformations().get(entityId(victim));
         if (mapping == null || level.random.nextFloat() >= mapping.chance()) return false;
         Supplier<? extends EntityType<? extends Mob>> target = switch (mapping.demonType()) {
@@ -285,7 +294,7 @@ public final class EffectHooks {
     }
 
     private static boolean shouldTransform(ServerLevel level, int bound) {
-        return level.getDifficulty() == net.minecraft.world.Difficulty.HARD && level.random.nextBoolean()
+        return level.getDifficulty() == Difficulty.HARD && level.random.nextBoolean()
             || level.random.nextInt(bound) == 0;
     }
 
@@ -304,7 +313,7 @@ public final class EffectHooks {
         replacement.copyPosition(victim);
         if (victim.hasCustomName()) replacement.setCustomName(victim.getCustomName());
         if (replacement.getType() == AntiEntities.ANTI_PLAYER.get() && victim instanceof ServerPlayer player) {
-            replacement.setCustomName(net.minecraft.network.chat.Component.literal(invertName(player.getGameProfile().getName())));
+            replacement.setCustomName(Component.literal(invertName(player.getGameProfile().getName())));
         }
         replacement.setPersistenceRequired();
         if (!level.addFreshEntity(replacement)) return false;

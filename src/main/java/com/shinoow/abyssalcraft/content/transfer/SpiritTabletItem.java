@@ -85,7 +85,7 @@ public final class SpiritTabletItem extends ItemCompat implements PortableContai
         if (!player.mayUseItemAt(pos.relative(context.getClickedFace()), context.getClickedFace(), tablet)) {
             return InteractionResult.FAIL;
         }
-        if (level.getBlockEntity(pos) instanceof com.shinoow.abyssalcraft.content.transfer.SpiritAltarBlockEntity altar) {
+        if (level.getBlockEntity(pos) instanceof SpiritAltarBlockEntity altar) {
             altar.handleTablet(player, tablet);
             return InteractionResult.CONSUME;
         }

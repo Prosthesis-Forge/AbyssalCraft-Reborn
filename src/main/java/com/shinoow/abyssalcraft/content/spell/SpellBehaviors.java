@@ -2,6 +2,10 @@ package com.shinoow.abyssalcraft.content.spell;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.BiPredicate;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
@@ -27,6 +31,7 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -82,8 +87,8 @@ public final class SpellBehaviors {
         };
     }
 
-    private static SpellBehavior block(java.util.function.BiPredicate<ManifestSpell, SpellCastContext> canCast,
-                                       java.util.function.BiConsumer<ManifestSpell, SpellCastContext> cast) {
+    private static SpellBehavior block(BiPredicate<ManifestSpell, SpellCastContext> canCast,
+                                       BiConsumer<ManifestSpell, SpellCastContext> cast) {
         return new SpellBehavior() {
             @Override public boolean canCast(ManifestSpell spell, SpellCastContext context) {
                 return context.blockTarget() != null && canCast.test(spell, context);
@@ -92,8 +97,8 @@ public final class SpellBehaviors {
         };
     }
 
-    private static SpellBehavior self(java.util.function.Predicate<SpellCastContext> canCast,
-                                      java.util.function.Consumer<SpellCastContext> cast) {
+    private static SpellBehavior self(Predicate<SpellCastContext> canCast,
+                                      Consumer<SpellCastContext> cast) {
         return new SpellBehavior() {
             @Override public boolean canCast(ManifestSpell spell, SpellCastContext context) {
                 return canCast.test(context);
@@ -288,7 +293,7 @@ public final class SpellBehaviors {
         if (!context.level().addFreshEntity(tentacle)) throw new IllegalStateException("Unable to spawn Compass Tentacle");
         context.level().playSound(null, context.caster().blockPosition(), ModSounds.event("misc.compass"),
             SoundSource.PLAYERS, 3.0F, 1.0F);
-        context.caster().displayClientMessage(net.minecraft.network.chat.Component.literal("Ftah J'zahar fhtagn, nog"), false);
+        context.caster().displayClientMessage(Component.literal("Ftah J'zahar fhtagn, nog"), false);
     }
 
     private interface EntityEffect {

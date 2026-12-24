@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.core.spell;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 
 import net.minecraft.world.entity.LivingEntity;
@@ -112,7 +113,7 @@ public final class SpellUtils {
             return true;
         } catch (RuntimeException exception) {
             refund(debits);
-            com.shinoow.abyssalcraft.core.ModInfo.LOGGER.error(
+            ModInfo.LOGGER.error(
                 "Spell {} failed for {}", spell.id(), caster.getGameProfile().getName(), exception);
             return false;
         }

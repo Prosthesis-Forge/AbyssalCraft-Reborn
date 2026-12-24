@@ -7,10 +7,12 @@ import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.phys.AABB;
 
@@ -93,7 +95,7 @@ public final class NaturalSpawnServerFixture {
         }
     }
 
-    private static ServerLevel level(MinecraftServer server, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> key) {
+    private static ServerLevel level(MinecraftServer server, ResourceKey<Level> key) {
         ServerLevel level = server.getLevel(key);
         if (level == null) throw new IllegalStateException("RR_SERVER_MATRIX_FAIL missing spawn level " + key.location());
         return level;

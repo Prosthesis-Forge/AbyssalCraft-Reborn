@@ -14,6 +14,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
@@ -42,7 +43,7 @@ public class AntiCow extends Cow implements AntiEntity {
     }
 
     @Override
-    public InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, InteractionHand hand) {
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (held.is(Items.BUCKET) && !player.getAbilities().instabuild && !isBaby()) {
             player.playSound(SoundEvents.COW_MILK, 1.0F, 1.0F);

@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 
@@ -72,7 +73,7 @@ public final class DemonEntities {
         return type;
     }
 
-    private static Supplier<Item> egg(String id, Supplier<? extends EntityType<? extends net.minecraft.world.entity.Mob>> type,
+    private static Supplier<Item> egg(String id, Supplier<? extends EntityType<? extends Mob>> type,
                                       int background, int highlight) {
         return ITEMS.register(id + "_spawn_egg", () -> SpawnEggCompat.create(type, background, highlight));
     }

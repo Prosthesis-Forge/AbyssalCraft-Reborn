@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -27,7 +28,7 @@ public final class DreadlandsPowerstoneBlock extends Block {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (random.nextInt(10) == 0) {
-            level.addParticle(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE,
+            level.addParticle(ParticleTypes.LARGE_SMOKE,
                 pos.getX() + random.nextDouble(), pos.getY() + 1.1D, pos.getZ() + random.nextDouble(),
                 0.0D, 0.0D, 0.0D);
         }

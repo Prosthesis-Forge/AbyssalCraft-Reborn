@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.core.energy.network.DisruptionMessage;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -82,7 +83,7 @@ public final class DisruptionHandler {
         if (disruption != null) {
             disruption.disrupt(level, pos, players);
             players.forEach(player -> {
-                if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                if (player instanceof ServerPlayer serverPlayer) {
                     ACNetwork.sendToPlayer(serverPlayer, new DisruptionMessage(
                         deity == null ? "" : deity.name(), disruption.name(), pos));
                 }

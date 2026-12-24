@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
@@ -21,6 +22,7 @@ import com.shinoow.abyssalcraft.core.spell.SpellIngredient;
 import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 import com.shinoow.abyssalcraft.core.spell.SpellRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public final class SpellManifestSelfTest {
@@ -73,12 +75,12 @@ public final class SpellManifestSelfTest {
             SpellManifest manifest = spells.get(index);
             if (manifest.id().equals("teleportHome")) {
                 require(manifest.reagents().size() == 1
-                    && net.minecraft.resources.ResourceLocation.parse("minecraft:beds")
+                    && ResourceLocation.parse("minecraft:beds")
                         .equals(manifest.reagents().get(0).tagId()),
                     "Teleport Home bed tag changed");
                 continue;
             }
-            List<net.minecraft.world.item.ItemStack> reagents = manifest.reagents().stream()
+            List<ItemStack> reagents = manifest.reagents().stream()
                 .map(SpellIngredient::example).toList();
             require(SpellRegistry.instance().findIgnoringAvailability(manifest.bookType(), manifest.scrollType(),
                 manifest.parentId() == null ? "" : manifest.parentId(), reagents) == runtime.get(index),
@@ -97,7 +99,7 @@ public final class SpellManifestSelfTest {
 
     private static void validateAvailabilityMatrix(List<SpellManifest> manifests, List<Spell> runtime) {
         Map<String, Supplier<Boolean>> policies = SpellAvailability.enabledById();
-        require(policies.keySet().equals(manifests.stream().map(SpellManifest::id).collect(java.util.stream.Collectors.toSet())),
+        require(policies.keySet().equals(manifests.stream().map(SpellManifest::id).collect(Collectors.toSet())),
             "spell availability policy does not cover the manifest exactly");
         Map<Field, Object> originals = new LinkedHashMap<>();
         try {

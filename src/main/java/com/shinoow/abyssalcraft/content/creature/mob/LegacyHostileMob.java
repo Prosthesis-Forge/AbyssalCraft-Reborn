@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.mob;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -9,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -49,6 +51,8 @@ import com.shinoow.abyssalcraft.platform.entity.MonsterCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.util.GeckoLibUtil;
@@ -108,7 +112,7 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
     }
 
     @Override
-    public boolean causeFallDamage(float distance, float multiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
         return !isDreadAggregate() && super.causeFallDamage(distance, multiplier, source);
     }
 
@@ -131,7 +135,7 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
         }
         boolean hurt = super.doHurtTarget(target);
         if (hurt && isDread() && target instanceof LivingEntity living
-            && !com.shinoow.abyssalcraft.content.plague.EffectHooks.isDreadImmune(living)) {
+            && !EffectHooks.isDreadImmune(living)) {
             living.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, 100, 0));
         }
         if (kind == LegacyMobKind.DREAD_SPAWN) {
@@ -190,7 +194,7 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
     }
 
     @Override
-    public void die(net.minecraft.world.damagesource.DamageSource source) {
+    public void die(DamageSource source) {
         if (splitOnDeath && level() instanceof ServerLevel server) {
             if (kind == LegacyMobKind.GREATER_DREAD_SPAWN) {
                 spawn(server, LegacyEntities.DREAD_SPAWN);
@@ -226,7 +230,7 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
     }
 
     @Override
-    protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+    protected SoundEvent getHurtSound(DamageSource source) {
         if (isShadow()) return ModSounds.event("shadow.hit");
         if (isDread()) return ModSounds.event("dreadspawn.hit");
         return super.getHurtSound(source);
@@ -319,8 +323,8 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
             direct.getBoundingBox().inflate(2.0D), entity -> entity.isAlive() && entity != this)) {
             float damage = Math.max(0.0F, (float) (4.5D - distanceTo(living)));
             if (damage > 0.0F && living.hurt(
-                    com.shinoow.abyssalcraft.content.plague.ACDamageTypes.source(
-                        this, com.shinoow.abyssalcraft.content.plague.ACDamageTypes.SHADOW), damage)) {
+                    ACDamageTypes.source(
+                        this, ACDamageTypes.SHADOW), damage)) {
                 living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, living == direct ? 200 : 100));
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
                     living == direct ? 200 : 100, 1));
@@ -329,8 +333,8 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
     }
 
     private void merge(ServerLevel server,
-                       java.util.function.Supplier<? extends EntityType<? extends LegacyHostileMob>> source,
-                       java.util.function.Supplier<? extends EntityType<? extends LegacyHostileMob>> result,
+                       Supplier<? extends EntityType<? extends LegacyHostileMob>> source,
+                       Supplier<? extends EntityType<? extends LegacyHostileMob>> result,
                        double radius, int resultLimit) {
         if (getType() != source.get() || tickCount % 20 != 0 || !isAlive()) return;
         AABB nearbyBox = getBoundingBox().inflate(radius);
@@ -351,7 +355,7 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
     }
 
     private void spawnIfBelowLimit(ServerLevel server,
-                                   java.util.function.Supplier<? extends EntityType<? extends LegacyHostileMob>> type,
+                                   Supplier<? extends EntityType<? extends LegacyHostileMob>> type,
                                    int limit) {
         if (limit <= 0) return;
         int nearby = server.getEntitiesOfClass(LegacyHostileMob.class, getBoundingBox().inflate(32.0D),
@@ -360,7 +364,7 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
     }
 
     private void spawn(ServerLevel server,
-                       java.util.function.Supplier<? extends EntityType<? extends LegacyHostileMob>> type) {
+                       Supplier<? extends EntityType<? extends LegacyHostileMob>> type) {
         LegacyHostileMob child = type.get().create(server);
         if (child == null) return;
         child.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());

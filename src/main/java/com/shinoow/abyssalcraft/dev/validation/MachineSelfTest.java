@@ -41,6 +41,7 @@ import com.shinoow.abyssalcraft.core.recipe.TransmutationRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 
 public final class MachineSelfTest {
@@ -149,7 +150,7 @@ public final class MachineSelfTest {
         crystallizerInventory.setItem(9, new ItemStack(Items.BLAZE_POWDER));
         TestCrystallizer crystallizer = new TestCrystallizer();
         CrystallizerMenu crystallizerMenu = new CrystallizerMenu(1, crystallizerInventory, crystallizer,
-            new SimpleContainerData(com.shinoow.abyssalcraft.core.machine.MachineBlockEntity.DATA_COUNT));
+            new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
         require(crystallizerMenu.quickMoveStack(null, 4).is(Items.BLAZE_POWDER)
             && crystallizer.getItem(CrystallizerBlockEntity.SLOT_FUEL).is(Items.BLAZE_POWDER),
             "crystallizer shift-click did not route fuel");
@@ -158,7 +159,7 @@ public final class MachineSelfTest {
         transmutatorInventory.setItem(9, new ItemStack(Items.BLAZE_ROD));
         TestTransmutator transmutator = new TestTransmutator();
         TransmutatorMenu transmutatorMenu = new TransmutatorMenu(2, transmutatorInventory, transmutator,
-            new SimpleContainerData(com.shinoow.abyssalcraft.core.machine.MachineBlockEntity.DATA_COUNT));
+            new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
         require(transmutatorMenu.quickMoveStack(null, 3).is(Items.BLAZE_ROD)
             && transmutator.getItem(TransmutatorBlockEntity.SLOT_FUEL).is(Items.BLAZE_ROD),
             "transmutator shift-click did not route fuel");

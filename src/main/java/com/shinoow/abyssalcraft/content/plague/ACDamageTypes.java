@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.Projectile;
 
 public final class ACDamageTypes {
 
@@ -28,7 +29,7 @@ public final class ACDamageTypes {
         return new DamageSource(RegistryCompat.holder(caster.level(), Registries.DAMAGE_TYPE, key), caster, caster);
     }
 
-    public static DamageSource projectile(net.minecraft.world.entity.projectile.Projectile projectile,
+    public static DamageSource projectile(Projectile projectile,
                                           ResourceKey<DamageType> key) {
         return new DamageSource(RegistryCompat.holder(projectile.level(), Registries.DAMAGE_TYPE, key), projectile, projectile.getOwner());
     }

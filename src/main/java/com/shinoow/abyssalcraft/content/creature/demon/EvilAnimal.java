@@ -1,10 +1,13 @@
 package com.shinoow.abyssalcraft.content.creature.demon;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -16,6 +19,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
@@ -56,7 +60,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     }
 
     @Override
-    public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
+    public boolean doHurtTarget(Entity target) {
         boolean hurt = super.doHurtTarget(target);
         if (hurt && kind == AnimalKind.SHEEP && target instanceof Player player && !player.isAlive()) {
             setKilledPlayer(player.getUUID(), player.getGameProfile().getName());
@@ -75,7 +79,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
 
     private void syncKilledPlayer() {
         if (!(level() instanceof ServerLevel server) || killedPlayerId == null) return;
-        for (net.minecraft.server.level.ServerPlayer player : server.players()) {
+        for (ServerPlayer player : server.players()) {
             if (player.distanceToSqr(this) <= 16384.0D) {
                 ACNetwork.sendToPlayer(player, new EvilSheepMessage(killedPlayerId, killedPlayerName, getId()));
             }
@@ -125,7 +129,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     @Override
     public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
         if (!super.checkSpawnRules(level, spawnType)) return false;
-        if (!com.shinoow.abyssalcraft.core.config.ACConfig.evilAnimalNewMoonSpawning.get()) return true;
+        if (!ACConfig.evilAnimalNewMoonSpawning.get()) return true;
         return level instanceof Level actual && actual.isNight()
             && actual.dimensionType().moonPhase(actual.getDayTime()) == 0;
     }
@@ -141,13 +145,13 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     }
 
     @Override
-    public boolean acIsShearable(Player player, ItemStack item, Level level, net.minecraft.core.BlockPos pos) {
+    public boolean acIsShearable(Player player, ItemStack item, Level level, BlockPos pos) {
         return isAlive();
     }
 
     @Override
     public List<ItemStack> acOnSheared(Player player, ItemStack item, Level level,
-                                      net.minecraft.core.BlockPos pos) {
+                                      BlockPos pos) {
         return shear(player);
     }
 
@@ -165,7 +169,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
         return drops;
     }
 
-    private net.minecraft.world.item.Item shearingDrop() {
+    private Item shearingDrop() {
         return switch (kind) {
             case CHICKEN -> Items.FEATHER;
             case COW -> Items.LEATHER;

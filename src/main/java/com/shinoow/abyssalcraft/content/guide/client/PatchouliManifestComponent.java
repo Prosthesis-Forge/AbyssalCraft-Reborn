@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.guide.client;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.UnaryOperator;
 
@@ -84,7 +85,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
         List<Component> details = new ArrayList<>();
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.ritual.kind",
                 Component.translatable("jei.abyssalcraft.ritual_kind."
-                    + ritual.kind().name().toLowerCase(java.util.Locale.ROOT))));
+                    + ritual.kind().name().toLowerCase(Locale.ROOT))));
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.energy",
             format(ritual.requiredEnergy())));
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.book_tier", ritual.bookType()));
@@ -130,9 +131,9 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
             Component.translatable("gui.abyssalcraft.necronomicon.patchouli.energy", format(spell.requiredEnergy())),
             Component.translatable("gui.abyssalcraft.necronomicon.patchouli.book_tier", spell.bookType()),
             Component.translatable("gui.abyssalcraft.necronomicon.patchouli.spell.scroll",
-                Component.translatable("jei.abyssalcraft.scroll_type." + spell.scrollType().name().toLowerCase(java.util.Locale.ROOT))),
+                Component.translatable("jei.abyssalcraft.scroll_type." + spell.scrollType().name().toLowerCase(Locale.ROOT))),
             Component.translatable("gui.abyssalcraft.necronomicon.patchouli.spell.target",
-                Component.translatable("jei.abyssalcraft.spell_target." + spell.targetType().name().toLowerCase(java.util.Locale.ROOT))),
+                Component.translatable("jei.abyssalcraft.spell_target." + spell.targetType().name().toLowerCase(Locale.ROOT))),
             Component.translatable("gui.abyssalcraft.necronomicon.patchouli.spell.charging",
                 Component.translatable(spell.requiresCharging() ? "options.on" : "options.off")));
         lineY = drawLines(graphics, details, lineY);
@@ -175,7 +176,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
             if (amplifier != 0.0F) {
                 details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.structure.amplifier",
                     Component.translatable("gui.abyssalcraft.necronomicon.patchouli.amplifier."
-                        + type.name().toLowerCase(java.util.Locale.ROOT)), format(amplifier)));
+                        + type.name().toLowerCase(Locale.ROOT)), format(amplifier)));
             }
         }
         lineY = drawLines(graphics, details, lineY);

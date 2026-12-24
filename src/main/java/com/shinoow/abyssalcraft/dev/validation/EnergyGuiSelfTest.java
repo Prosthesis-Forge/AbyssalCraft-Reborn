@@ -21,6 +21,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 
 public final class EnergyGuiSelfTest {
 
@@ -106,10 +107,10 @@ public final class EnergyGuiSelfTest {
             && restored.canTakeItemThroughFace(1, restored.getItem(1), Direction.DOWN),
             "Depositioner sided automation changed");
         require(EnergyDepositionerBlockEntity.corrupt(Items.STONE.getDefaultInstance()
-                .getItem().equals(Items.STONE) ? net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()
-                : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState())
+                .getItem().equals(Items.STONE) ? Blocks.STONE.defaultBlockState()
+                : Blocks.AIR.defaultBlockState())
                 .is(BaseBlocks.DARKSTONE.get())
-            && EnergyDepositionerBlockEntity.corrupt(net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState())
+            && EnergyDepositionerBlockEntity.corrupt(Blocks.OAK_LOG.defaultBlockState())
                 .is(BaseBlocks.DARKLANDS_OAK_LOG.get()),
             "Depositioner Darklands block mapping changed");
 

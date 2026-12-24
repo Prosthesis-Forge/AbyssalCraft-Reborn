@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Real-level regression for the Necronomicon create-altar action. */
 public final class RitualAltarFormationFixture {
@@ -44,7 +45,7 @@ public final class RitualAltarFormationFixture {
             "dark_realm_cobblestone", 520, false);
     }
 
-    private static void run(ServerLevel level, net.minecraft.world.level.block.state.BlockState material,
+    private static void run(ServerLevel level, BlockState material,
                             int bookType, String label, int coordinate, boolean obstructed) {
         int y = LevelCompat.top(level) - 2;
         BlockPos center = new BlockPos(coordinate, y, coordinate);

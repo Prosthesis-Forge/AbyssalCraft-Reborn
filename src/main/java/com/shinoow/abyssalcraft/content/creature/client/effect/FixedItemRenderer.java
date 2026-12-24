@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -35,7 +36,7 @@ public final class FixedItemRenderer<T extends Entity> extends EntityRenderer<T>
         poseStack.mulPose(entityRenderDispatcher.cameraOrientation());
         poseStack.scale(scale, scale, scale);
         itemRenderer.renderStatic(item, ItemDisplayContext.GROUND, fullBright ? 15728880 : packedLight,
-            net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, poseStack, buffer,
+            OverlayTexture.NO_OVERLAY, poseStack, buffer,
             entity.level(), entity.getId());
         poseStack.popPose();
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);

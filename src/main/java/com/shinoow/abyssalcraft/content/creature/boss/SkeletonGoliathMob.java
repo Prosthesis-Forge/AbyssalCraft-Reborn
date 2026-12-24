@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.boss;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.goal.FleeSunGoal;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 import com.shinoow.abyssalcraft.content.equipment.ToolItems;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 
 /** Skeleton Goliath with sunlight behavior and its real Cudgel equipment. */
@@ -40,7 +42,7 @@ public final class SkeletonGoliathMob extends EliteMob {
         super.onSpawn(level, difficulty);
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ToolItems.CUDGEL.get()));
         setDropChance(EquipmentSlot.MAINHAND, 0.085F);
-        setCanPickUpLoot(com.shinoow.abyssalcraft.core.config.ACConfig.hardcoreMode.get()
+        setCanPickUpLoot(ACConfig.hardcoreMode.get()
             || getRandom().nextFloat() < 0.55F * difficulty.getSpecialMultiplier());
     }
 
@@ -50,7 +52,7 @@ public final class SkeletonGoliathMob extends EliteMob {
     }
 
     @Override
-    protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+    protected SoundEvent getHurtSound(DamageSource source) {
         return SoundEvents.SKELETON_HURT;
     }
 

@@ -11,6 +11,7 @@ import com.shinoow.abyssalcraft.core.spell.IScroll;
 import com.shinoow.abyssalcraft.core.spell.ManifestSpell;
 import com.shinoow.abyssalcraft.core.spell.ScrollType;
 import com.shinoow.abyssalcraft.core.spell.Spell;
+import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 import com.shinoow.abyssalcraft.core.spell.SpellRegistry;
 import com.shinoow.abyssalcraft.core.spell.SpellUtils;
 
@@ -68,12 +69,12 @@ public class ScrollItem extends ItemCompat implements IScroll {
         Spell registered = SpellRegistry.instance().getSpell(spellId(stack));
         if (!(registered instanceof ManifestSpell spell)) return;
         var targetType = spell.manifest().targetType();
-        if (targetType != com.shinoow.abyssalcraft.core.spell.SpellManifest.TargetType.ENTITY
-            && targetType != com.shinoow.abyssalcraft.core.spell.SpellManifest.TargetType.ENTITY_OR_SELF) {
+        if (targetType != SpellManifest.TargetType.ENTITY
+            && targetType != SpellManifest.TargetType.ENTITY_OR_SELF) {
             return;
         }
         LivingEntity target = SpellUtils.rayTraceTarget(player, 16.0F);
-        if (target == null && targetType == com.shinoow.abyssalcraft.core.spell.SpellManifest.TargetType.ENTITY_OR_SELF) {
+        if (target == null && targetType == SpellManifest.TargetType.ENTITY_OR_SELF) {
             target = player;
         }
         if (target != null) {

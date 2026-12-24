@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -88,7 +89,7 @@ public final class SacrificialAltarBlock extends TieredEnergyBlock {
             return InteractionCompat.success(level);
         }
         if (!level.isClientSide()) {
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+            player.displayClientMessage(Component.translatable(
                 "message.abyssalcraft.energy.status", (int) altar.getContainedEnergy(), altar.getMaxEnergy()), true);
         }
         return InteractionCompat.success(level);

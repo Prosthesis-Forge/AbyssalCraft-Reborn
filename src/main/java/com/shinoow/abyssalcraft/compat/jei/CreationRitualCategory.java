@@ -4,6 +4,7 @@ import java.util.List;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -89,7 +90,7 @@ public final class CreationRitualCategory implements IRecipeCategory<RitualManif
             builder.addSlot(RecipeIngredientRole.OUTPUT, RitualJeiLayout.OUTPUT_X, RitualJeiLayout.OUTPUT_Y)
                 .setBackground(slot, -1, -1)
                 .addItemStack(new ItemStack(
-                    net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ritual.result())));
+                    BuiltInRegistries.ITEM.get(ritual.result())));
         }
     }
 

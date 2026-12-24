@@ -28,6 +28,7 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.damagesource.DamageSource;
 
 public final class AbyssalZombie extends ZombieCompat {
 
@@ -101,7 +102,7 @@ public final class AbyssalZombie extends ZombieCompat {
     }
 
     @Override
-    protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+    protected SoundEvent getHurtSound(DamageSource source) {
         return ModSounds.event("abyssalzombie.hit");
     }
 

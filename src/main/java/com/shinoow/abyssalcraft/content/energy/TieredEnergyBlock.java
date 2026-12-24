@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,7 +30,7 @@ public abstract class TieredEnergyBlock extends EnergyDropBlock implements Entit
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, net.minecraft.world.level.Level level,
+    protected InteractionResult onUse(BlockState state, Level level,
                                       BlockPos pos, Player player) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IEnergyContainer container) {
             if (!handleEmptyHandUse(level, pos, player)) {
@@ -40,7 +41,7 @@ public abstract class TieredEnergyBlock extends EnergyDropBlock implements Entit
         return InteractionCompat.success(level);
     }
 
-    protected boolean handleEmptyHandUse(net.minecraft.world.level.Level level, BlockPos pos, Player player) {
+    protected boolean handleEmptyHandUse(Level level, BlockPos pos, Player player) {
         return false;
     }
 }

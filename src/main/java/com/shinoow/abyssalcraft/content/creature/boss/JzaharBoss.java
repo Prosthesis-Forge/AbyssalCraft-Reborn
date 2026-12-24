@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
@@ -223,11 +225,11 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
 
     private void finishGatekeeperDeath(ServerLevel server) {
         if (server.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
-            net.minecraft.core.BlockPos center = blockPosition();
+            BlockPos center = blockPosition();
             for (int x = -9; x <= 9; x++) {
                 for (int y = -9; y <= 9; y++) {
                     for (int z = -9; z <= 9; z++) {
-                        net.minecraft.core.BlockPos pos = center.offset(x, y, z);
+                        BlockPos pos = center.offset(x, y, z);
                         var state = server.getBlockState(pos);
                         if (!state.isAir() && !state.hasBlockEntity()
                                 && state.getBlock().getExplosionResistance() < 600000.0F) {
@@ -243,7 +245,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
                 addDeathEffects(player);
                 player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 255));
                 DimensionTeleport.teleport(player, ACDimensions.DARK_REALM);
-            } else if (entity instanceof LivingEntity || entity instanceof net.minecraft.world.entity.item.ItemEntity) {
+            } else if (entity instanceof LivingEntity || entity instanceof ItemEntity) {
                 entity.discard();
             }
         }

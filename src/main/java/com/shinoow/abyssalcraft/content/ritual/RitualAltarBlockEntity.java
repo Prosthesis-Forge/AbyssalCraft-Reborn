@@ -28,6 +28,7 @@ import com.shinoow.abyssalcraft.core.ritual.Ritual;
 import com.shinoow.abyssalcraft.core.ritual.RitualHost;
 import com.shinoow.abyssalcraft.core.ritual.RitualIngredient;
 import com.shinoow.abyssalcraft.core.ritual.RitualRegistry;
+import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -35,7 +36,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -78,7 +81,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
     }
 
     /** Attempt a ritual on a right click (server-side). */
-    public void tryRitual(Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand) {
+    public void tryRitual(Level level, BlockPos pos, Player player, InteractionHand hand) {
         if (!(level instanceof ServerLevel server)) return;
         if (isPerformingRitual()) {
             feedback(player, "message.abyssalcraft.ritual.busy");
@@ -227,7 +230,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
         resetCeremony();
     }
 
-    private static void sendToLevel(ServerLevel level, com.shinoow.abyssalcraft.platform.network.NetworkChannel.ACPacket message) {
+    private static void sendToLevel(ServerLevel level, NetworkChannel.ACPacket message) {
         for (ServerPlayer player : level.players()) ACNetwork.sendToPlayer(player, message);
     }
 
@@ -335,7 +338,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
         return drained;
     }
 
-    private static net.minecraft.sounds.SoundEvent randomChant(Level level) {
+    private static SoundEvent randomChant(Level level) {
         String[] chants = {"chant.cthulhu", "chant.yog_sothoth_1", "chant.yog_sothoth_2",
             "chant.hastur_1", "chant.hastur_2", "chant.sleeping", "chant.cthugha"};
         return ModSounds.event(chants[level.random.nextInt(chants.length)]);

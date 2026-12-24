@@ -3,12 +3,14 @@ package com.shinoow.abyssalcraft.dev.validation;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
 import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
@@ -39,7 +41,7 @@ public final class DisruptionAudit {
 
     public static void validate(DisruptionHandler handler) {
         List<Disruption> registered = handler.getDisruptions();
-        Set<String> names = registered.stream().map(Disruption::name).collect(java.util.stream.Collectors.toSet());
+        Set<String> names = registered.stream().map(Disruption::name).collect(Collectors.toSet());
         require(registered.size() == MIGRATED.size(), "registered disruption count changed");
         require(names.equals(MIGRATED), "registered disruption catalog differs from MIGRATED audit");
         require(MIGRATED.stream().noneMatch(BLOCKED::contains), "disruption audit states overlap");
@@ -53,7 +55,7 @@ public final class DisruptionAudit {
         requireRegistryId(BuiltInRegistries.ENTITY_TYPE, ACRef.vanilla("enderman"));
     }
 
-    private static void requireRegistryId(net.minecraft.core.Registry<?> registry, ResourceLocation id) {
+    private static void requireRegistryId(Registry<?> registry, ResourceLocation id) {
         require(registry.containsKey(id), "disruption dependency missing registry id: " + id);
     }
 

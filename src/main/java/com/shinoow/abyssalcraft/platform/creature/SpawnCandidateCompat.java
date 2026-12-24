@@ -9,6 +9,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
@@ -203,7 +204,7 @@ public final class SpawnCandidateCompat {
     }
 
     private static TagKey<Biome> biomeTag(String path) {
-        return TagKey.create(net.minecraft.core.registries.Registries.BIOME, ACRef.id(path));
+        return TagKey.create(Registries.BIOME, ACRef.id(path));
     }
 
     private static SpawnerData spawner(Candidate candidate) {

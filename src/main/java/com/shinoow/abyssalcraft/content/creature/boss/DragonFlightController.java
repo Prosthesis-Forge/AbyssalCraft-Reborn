@@ -1,9 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import java.util.Arrays;
 import java.util.UUID;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,14 +29,16 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
 
     private final T parent;
     private final boolean boss;
-    private final double[][] ringBuffer = new double[64][3];
+    /** The course of the last 64 ticks. The entry of the current tick is at {@link #now}. */
+    private final float[] yaws = new float[64];
+    private final double[] heights = new double[64];
     private final EntityPartCompat.Part<T> head;
     private final EntityPartCompat.Part<T> body;
     private final EntityPartCompat.Part<T>[] tails;
     private final EntityPartCompat.Part<T>[] wings;
     private final EntityPartCompat.Part<?>[] parts;
 
-    private int ringBufferIndex = -1;
+    private int now = -1;
     private float yawVelocity;
     private double targetX;
     private double targetY = 100.0D;
@@ -102,26 +106,22 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
     }
 
     private void recordMovement() {
-        if (ringBufferIndex < 0) {
-            for (double[] sample : ringBuffer) {
-                sample[0] = parent.getYRot();
-                sample[1] = parent.getY();
-            }
+        if (now < 0) {
+            Arrays.fill(yaws, parent.getYRot());
+            Arrays.fill(heights, parent.getY());
         }
-        ringBufferIndex = (ringBufferIndex + 1) & 63;
-        ringBuffer[ringBufferIndex][0] = parent.getYRot();
-        ringBuffer[ringBufferIndex][1] = parent.getY();
+        now = now + 1 & 63;
+        yaws[now] = parent.getYRot();
+        heights[now] = parent.getY();
     }
 
-    private double[] movementOffsets(int offset) {
-        int current = (ringBufferIndex - offset) & 63;
-        int previous = (ringBufferIndex - offset - 1) & 63;
-        double yaw = ringBuffer[current][0];
-        return new double[] {
-            yaw + Mth.wrapDegrees(ringBuffer[previous][0] - yaw),
-            ringBuffer[previous][1],
-            ringBuffer[previous][2]
-        };
+    /** The course some ticks before the last one. A partial tick of 1 leads to the tick after that. */
+    float pastYaw(int ticks, float partialTick) {
+        return now < 0 ? parent.getYRot() : Mth.rotLerp(partialTick, yaws[now - ticks - 1 & 63], yaws[now - ticks & 63]);
+    }
+
+    double pastY(int ticks, float partialTick) {
+        return now < 0 ? parent.getY() : Mth.lerp(partialTick, heights[now - ticks - 1 & 63], heights[now - ticks & 63]);
     }
 
     private void updateFlight() {
@@ -195,9 +195,8 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
     }
 
     private void updateParts() {
-        double[] oldBody = movementOffsets(5);
-        double[] olderBody = movementOffsets(10);
-        float pitch = (float) (oldBody[1] - olderBody[1]) * 10.0F * Mth.DEG_TO_RAD;
+        double height = pastY(5, 0.0F);
+        float pitch = (float) (height - pastY(10, 0.0F)) * 10.0F * Mth.DEG_TO_RAD;
         float pitchCos = Mth.cos(pitch);
         float pitchSin = -Mth.sin(pitch);
         float yaw = parent.getYRot() * Mth.DEG_TO_RAD;
@@ -214,23 +213,22 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
         movePart(wings[1], parent.getX() - yawCos * wingOffset, wingY,
             parent.getZ() - yawSin * wingOffset);
 
-        double[] headNow = movementOffsets(0);
         float headReach = boss ? 9.2F : 2.5F;
         float adjustedYaw = parent.getYRot() * Mth.DEG_TO_RAD - yawVelocity * 0.01F;
         movePart(head, parent.getX() + Mth.sin(adjustedYaw) * headReach * pitchCos,
-            parent.getY() + (headNow[1] - oldBody[1]) + pitchSin * headReach,
+            parent.getY() + (pastY(0, 0.0F) - height) + pitchSin * headReach,
             parent.getZ() - Mth.cos(adjustedYaw) * headReach * pitchCos);
 
         float tailBase = boss ? 1.5F : 0.1F;
         float tailStep = boss ? 3.0F : 1.5F;
         double tailY = boss ? 1.5D : 1.0D;
         for (int index = 0; index < tails.length; index++) {
-            double[] tailHistory = movementOffsets(12 + index * 2);
-            float tailYaw = yaw + Mth.wrapDegrees((float) (tailHistory[0] - oldBody[0])) * Mth.DEG_TO_RAD;
+            int ticks = 12 + index * 2;
+            float tailYaw = yaw + Mth.wrapDegrees(pastYaw(ticks, 0.0F) - pastYaw(5, 0.0F)) * Mth.DEG_TO_RAD;
             float length = (index + 1) * tailStep;
             movePart(tails[index],
                 parent.getX() - (yawSin * tailBase + Mth.sin(tailYaw) * length) * pitchCos,
-                parent.getY() + (tailHistory[1] - oldBody[1]) - (length + tailBase) * pitchSin + tailY,
+                parent.getY() + (pastY(ticks, 0.0F) - height) - (length + tailBase) * pitchSin + tailY,
                 parent.getZ() + (yawCos * tailBase + Mth.cos(tailYaw) * length) * pitchCos);
         }
     }
@@ -289,7 +287,7 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
     }
 
     private void updateHealingCircle() {
-        if (parent.tickCount % 10 != 0 || !(parent.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+        if (parent.tickCount % 10 != 0 || !(parent.level() instanceof ServerLevel server)) {
             return;
         }
         Entity linked = healingPartner == null ? null : server.getEntity(healingPartner);

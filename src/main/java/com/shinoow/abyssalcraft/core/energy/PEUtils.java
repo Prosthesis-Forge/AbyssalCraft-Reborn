@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.core.energy;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -263,8 +265,8 @@ public final class PEUtils {
 
     /** Broadcast the legacy PE stream to clients within thirty blocks of its source. */
     public static void broadcastPEStream(Level level, BlockPos origin, BlockPos target) {
-        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return;
-        for (net.minecraft.server.level.ServerPlayer player : server.players()) {
+        if (!(level instanceof ServerLevel server)) return;
+        for (ServerPlayer player : server.players()) {
             if (player.distanceToSqr(Vec3.atCenterOf(origin)) <= 900.0D) {
                 ACNetwork.sendToPlayer(player, new PEStreamMessage(origin, target));
             }

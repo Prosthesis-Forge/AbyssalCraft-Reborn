@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -466,7 +467,7 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
         }
     }
 
-    private static int typeForDimension(net.minecraft.resources.ResourceKey<Level> dimension) {
+    private static int typeForDimension(ResourceKey<Level> dimension) {
         if (dimension == ACDimensions.ABYSSAL_WASTELAND) return 1;
         if (dimension == ACDimensions.DREADLANDS) return 2;
         if (dimension == ACDimensions.OMOTHOL) return 3;

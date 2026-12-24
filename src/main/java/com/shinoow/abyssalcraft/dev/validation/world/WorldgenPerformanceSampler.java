@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import java.lang.management.ManagementFactory;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import jdk.jfr.Category;
 import jdk.jfr.Event;
@@ -141,9 +142,9 @@ public final class WorldgenPerformanceSampler {
         boolean fastEnough = p50Ms <= MAX_P50_MS && p95Ms <= MAX_P95_MS;
         String routeMs = latencies.stream()
             .map(duration -> Long.toString(duration / 1_000_000))
-            .collect(java.util.stream.Collectors.joining(","));
+            .collect(Collectors.joining(","));
         String routeGcMs = gcPauses.stream().map(Object::toString)
-            .collect(java.util.stream.Collectors.joining(","));
+            .collect(Collectors.joining(","));
         return String.format("RR_WORLD_PERF_%s_%s p50=%dms p95=%dms samples=%d routeMs=%s routeGcMs=%s warnings=%d seed=%d minSurface=%d maxSurface=%d floorAir=%d terrain=%s",
             dimName, !correct ? "FAIL" : fastEnough ? "OK" : "SLOW", p50Ms, p95Ms, sorted.length, routeMs, routeGcMs,
             warnings, level.getSeed(), minimumSurface, maximumSurface, floorAir,

@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.content.creature.client;
 
-import java.util.Set;
 
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.content.creature.client.effect.BillboardRenderer;
@@ -10,50 +9,32 @@ import com.shinoow.abyssalcraft.content.creature.client.effect.PortalRenderer;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.item.ItemEntity;
 
 /** Renderers of the entities that are not creatures. */
 public final class MiscRenderers {
 
     private MiscRenderers() {}
 
-    public static void register(EntityRendererCompat.Renderers renderers, Set<EntityType<?>> handled) {
-        billboard(renderers, handled, MiscEntities.BLACK_HOLE.get(), ACRef.id("textures/model/black_hole.png"), 4.0F, 1.0F, 2.0F, true);
-        dedicated(renderers, handled, MiscEntities.IMPLOSION.get(), ImplosionRenderer::new);
-        dedicated(renderers, handled, MiscEntities.COMPASS_TENTACLE.get(), CompassTentacleRenderer::new);
-        dedicated(renderers, handled, MiscEntities.PORTAL.get(), PortalRenderer::new);
-        dedicated(renderers, handled, MiscEntities.SINGLE_PORTAL.get(), PortalRenderer::new);
-        billboard(renderers, handled, MiscEntities.POWERSTONE_TRACKER.get(),
+    public static void register(EntityRendererCompat.Renderers renderers) {
+        billboard(renderers, MiscEntities.BLACK_HOLE.get(),
+            ACRef.id("textures/model/black_hole.png"), 4.0F, 1.0F, 2.0F, true);
+        renderers.register(MiscEntities.IMPLOSION.get(), ImplosionRenderer::new);
+        renderers.register(MiscEntities.COMPASS_TENTACLE.get(), CompassTentacleRenderer::new);
+        renderers.register(MiscEntities.PORTAL.get(), PortalRenderer::new);
+        renderers.register(MiscEntities.SINGLE_PORTAL.get(), PortalRenderer::new);
+        billboard(renderers, MiscEntities.POWERSTONE_TRACKER.get(),
             ACRef.id("textures/model/powerstone_tracker.png"), 0.5F, 1.0F, 0.0F, false);
-        item(renderers, handled, MiscEntities.SPIRIT_ITEM.get());
-        item(renderers, handled, MiscEntities.GATEKEEPER_ESSENCE.get());
+        renderers.register(MiscEntities.SPIRIT_ITEM.get(), ItemEntityRenderer::new);
+        renderers.register(MiscEntities.GATEKEEPER_ESSENCE.get(), ItemEntityRenderer::new);
     }
 
-    private static void billboard(EntityRendererCompat.Renderers renderers, Set<EntityType<?>> handled,
-                                  EntityType<?> type, ResourceLocation texture, float scale,
-                                  float verticalScale, float rotationSpeed, boolean wobble) {
-        EntityRendererProvider<Entity> provider = ctx -> new BillboardRenderer<>(ctx, texture, scale,
-            verticalScale, rotationSpeed, wobble);
-        renderers.register(type, provider);
-        handled.add(type);
-    }
-
-    private static <T extends Entity> void dedicated(EntityRendererCompat.Renderers renderers,
-                                                      Set<EntityType<?>> handled, EntityType<T> type,
-                                                      EntityRendererProvider<T> provider) {
-        renderers.register(type, provider);
-        handled.add(type);
-    }
-
-    private static void item(EntityRendererCompat.Renderers renderers, Set<EntityType<?>> handled,
-                             EntityType<?> type) {
-        EntityRendererProvider<ItemEntity> provider = ItemEntityRenderer::new;
-        renderers.register(type, provider);
-        handled.add(type);
+    private static void billboard(EntityRendererCompat.Renderers renderers, EntityType<?> type,
+                                  ResourceLocation texture, float scale, float verticalScale, float rotationSpeed,
+                                  boolean wobble) {
+        renderers.register(type, ctx -> new BillboardRenderer<>(ctx, texture, scale, verticalScale, rotationSpeed,
+            wobble));
     }
 }

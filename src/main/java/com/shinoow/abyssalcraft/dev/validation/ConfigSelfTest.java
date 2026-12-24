@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -11,6 +12,7 @@ import java.util.function.Supplier;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.core.config.ConfigEditorModel;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
 
 /** Checks the entries of the configuration, their parsing and the editor. */
@@ -44,14 +46,14 @@ public final class ConfigSelfTest {
         require(entriesByIdentity.keySet().equals(suppliers.keySet()),
             "a config field has no entry, or an entry no field");
 
-        require(ComplexConfig.parseDimensionMappings(java.util.List.of(
+        require(ComplexConfig.parseDimensionMappings(List.of(
             "abyssalcraft:abyssal_wasteland;1;Wasteland")).get(
-                com.shinoow.abyssalcraft.platform.ACRef.id("abyssal_wasteland")).bookType() == 1,
+                ACRef.id("abyssal_wasteland")).bookType() == 1,
             "dimension book mapping parse failed");
-        require(ComplexConfig.parseDimensionMappings(java.util.List.of(
+        require(ComplexConfig.parseDimensionMappings(List.of(
             "abyssalcraft:abyssal_wasteland;1", "abyssalcraft:abyssal_wasteland;2")).isEmpty(),
             "duplicate dimension book mapping did not fail closed");
-        require(ComplexConfig.parseDimensionMappings(java.util.List.of(
+        require(ComplexConfig.parseDimensionMappings(List.of(
             "abyssalcraft:abyssal_wasteland;5")).isEmpty(),
             "invalid dimension book mapping did not fail closed");
         ConfigEditorModel model = ConfigEditorModel.headless();

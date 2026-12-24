@@ -1,7 +1,9 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import com.shinoow.abyssalcraft.content.creature.block.DemonBlocks;
@@ -30,6 +32,7 @@ import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
 import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import io.netty.buffer.Unpooled;
 import net.minecraft.world.item.ItemStack;
@@ -37,6 +40,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.Vec3;
 
 public final class NetworkSelfTest {
 
@@ -52,7 +56,7 @@ public final class NetworkSelfTest {
             && RitualItems.DREADLANDS_STAFF_OF_RENDING.get() instanceof StaffOfRendingItem
             && RitualItems.OMOTHOL_STAFF_OF_RENDING.get() instanceof StaffOfRendingItem,
             "Staff of Rending tiers lost their network behavior");
-        require(java.util.Set.of(
+        require(Set.of(
             lineGradient((StaffOfRendingItem) RitualItems.STAFF_OF_RENDING.get()),
             lineGradient((StaffOfRendingItem) RitualItems.ABYSSAL_WASTELAND_STAFF_OF_RENDING.get()),
             lineGradient((StaffOfRendingItem) RitualItems.DREADLANDS_STAFF_OF_RENDING.get()),
@@ -89,13 +93,13 @@ public final class NetworkSelfTest {
             new KnowledgeUnlockMessage(KnowledgeTopic.ADVANCEMENT, "abyssalcraft:root"),
             new KnowledgeSnapshotMessage(knowledge),
             new PEStreamMessage(from, to),
-            new LineEffectMessage(new net.minecraft.world.phys.Vec3(1.25D, 64.5D, -3.75D),
-                new net.minecraft.world.phys.Vec3(9.0D, 70.25D, 12.5D),
+            new LineEffectMessage(new Vec3(1.25D, 64.5D, -3.75D),
+                new Vec3(9.0D, 70.25D, 12.5D),
                 0xE6D6F8FF, 0xE629A8E0, 8),
             new DisplayRouteMessage(List.of(from, to)));
-        samples = new java.util.ArrayList<>(samples);
+        samples = new ArrayList<>(samples);
         samples.add(new NecronomiconPageActionMessage(
-            com.shinoow.abyssalcraft.platform.ACRef.id("legacy/information_abyssalcraft_page_1")));
+            ACRef.id("legacy/information_abyssalcraft_page_1")));
 
         for (NetworkChannel.ACPacket sample : samples) {
             byte[] first = encode(sample);

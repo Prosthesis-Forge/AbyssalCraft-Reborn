@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.platform;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.function.Consumer;
@@ -100,7 +101,7 @@ public final class ConfigCompat {
         private static List<Integer> parseIntegerList(String text) {
             if (text.isBlank()) return List.of();
             try {
-                return java.util.Arrays.stream(text.split("\\s*,\\s*")).map(Integer::valueOf).toList();
+                return Arrays.stream(text.split("\\s*,\\s*")).map(Integer::valueOf).toList();
             } catch (NumberFormatException ex) {
                 throw new IllegalArgumentException("Expected comma-separated integers");
             }

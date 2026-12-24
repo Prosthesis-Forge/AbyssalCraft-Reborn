@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
+import java.util.List;
 import java.util.UUID;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
@@ -10,6 +11,7 @@ import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -54,7 +56,7 @@ public class Implosion extends ACSimpleEntity {
         }
     }
 
-    private java.util.List<LivingEntity> targets() {
+    private List<LivingEntity> targets() {
         return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(64.0D),
             entity -> entity.isAlive() && !CreatureKinds.isEldritch(entity));
     }
@@ -85,7 +87,7 @@ public class Implosion extends ACSimpleEntity {
     }
 
     @Override
-    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

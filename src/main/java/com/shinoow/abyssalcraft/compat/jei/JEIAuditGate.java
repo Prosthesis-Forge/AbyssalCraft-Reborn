@@ -17,6 +17,7 @@ import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
 import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 
 /** Headless-safe catalog and registry audit for the complete JEI integration. */
 public final class JEIAuditGate {
@@ -119,7 +120,7 @@ public final class JEIAuditGate {
         auditEntries("materialization", DataRecipeCompat.entriesOfType(level, ModRecipes.MATERIALIZATION.get()), counts, errors);
         auditEntries("transmutation", DataRecipeCompat.entriesOfType(level, ModRecipes.TRANSMUTATION.get()), counts, errors);
         auditEntries("anvil_forging", DataRecipeCompat.entriesOfType(level, ModRecipes.ANVIL_FORGING.get()), counts, errors);
-        List<DataRecipeCompat.Entry<com.shinoow.abyssalcraft.core.recipe.RendingRecipe>> rending =
+        List<DataRecipeCompat.Entry<RendingRecipe>> rending =
             DataRecipeCompat.entriesOfType(level, ModRecipes.RENDING.get());
         auditEntries("rending", rending, counts, errors);
         require(rending.size() == 4, "expected 4 rending recipes", errors);

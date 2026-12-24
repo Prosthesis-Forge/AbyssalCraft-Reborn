@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -72,12 +73,12 @@ public final class ClientHooksCompat {
     public static void blitFullscreen(GuiGraphics graphics, ResourceLocation texture,
                                       int width, int height, float alpha) {
         float resolvedAlpha = Math.max(0.0F, Math.min(1.0F, alpha));
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
         graphics.setColor(1.0F, 1.0F, 1.0F, resolvedAlpha);
         graphics.blit(texture, 0, 0, 0.0F, 0.0F, width, height, width, height);
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+        RenderSystem.disableBlend();
     }
 
     public static void attach(IEventBus modBus) {

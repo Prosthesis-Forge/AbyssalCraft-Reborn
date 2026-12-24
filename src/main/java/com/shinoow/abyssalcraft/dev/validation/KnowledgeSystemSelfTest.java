@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -27,6 +28,7 @@ import net.minecraft.nbt.CompoundTag;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.core.knowledge.condition.EntityPredicateCondition;
 
 public final class KnowledgeSystemSelfTest {
 
@@ -83,12 +85,12 @@ public final class KnowledgeSystemSelfTest {
         NecroData predicateData = new NecroData();
         predicateData.learn(KnowledgeTopic.ENTITY, "abyssalcraft:dreadling");
         require(processors.getProcessor(6).processUnlock(
-            new com.shinoow.abyssalcraft.core.knowledge.condition.EntityPredicateCondition(
+            new EntityPredicateCondition(
                 KnowledgePredicate.DREAD_ENTITIES), predicateData, null), "registered type 6 entity did not match");
         NecroData stalePredicateData = new NecroData();
         stalePredicateData.learn(KnowledgeTopic.ENTITY, "abyssalcraft:not_registered");
         require(!processors.getProcessor(6).processUnlock(
-            new com.shinoow.abyssalcraft.core.knowledge.condition.EntityPredicateCondition(
+            new EntityPredicateCondition(
                 KnowledgePredicate.DREAD_ENTITIES), stalePredicateData, null), "stale type 6 entity matched");
         require(NecronomiconActions.actionIds().equals(List.of("create_altar", "ritual", "place_of_power")),
             "Necronomicon action registry changed");
@@ -103,10 +105,10 @@ public final class KnowledgeSystemSelfTest {
         require(reloaded.getData().equals(snapshots.getData()), "necromancy snapshot round-trip failed");
         require(NecromancyData.crystalSize(0.74F) == 0 && NecromancyData.crystalSize(0.75F) == 1
             && NecromancyData.crystalSize(1.5F) == 2, "necromancy crystal-size boundaries changed");
-        require(java.util.Arrays.equals(ComplexConfig.parsePortalColor(java.util.List.of(255, 255, 255)),
+        require(Arrays.equals(ComplexConfig.parsePortalColor(List.of(255, 255, 255)),
             new int[] {255, 255, 255}),
             "portal color parser changed");
-        require(java.util.Arrays.equals(ComplexConfig.parseCoraliumOre(java.util.List.of(12, 8, 40)),
+        require(Arrays.equals(ComplexConfig.parseCoraliumOre(List.of(12, 8, 40)),
             new int[] {12, 8, 40}),
             "coralium ore parser changed");
         require("CbA".equals(EffectHooks.invertName("AbC")), "anti-player name inversion changed");

@@ -34,6 +34,7 @@ import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransforme
 import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.dev.client.ClientTitleScreenSmoke;
+import com.shinoow.abyssalcraft.dev.client.CreatureGallery;
 import com.shinoow.abyssalcraft.platform.client.ClientColorCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
@@ -66,6 +67,7 @@ public final class AbyssalCraftClient {
         ClientHooksCompat.queueClientTick(ClientRitualEffects::tick);
         DarkRealmSmoke.register();
         ClientTitleScreenSmoke.register();
+        CreatureGallery.register();
     }
 
     private static void registerScreens() {

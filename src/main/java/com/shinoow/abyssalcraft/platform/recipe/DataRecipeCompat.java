@@ -47,7 +47,7 @@ public abstract class DataRecipeCompat implements Recipe<
      * returns {@code List<RecipeHolder<T>>} rather than {@code List<T>}. Used by the JEI integration to enumerate
      * anvil forging / rending recipes.
      */
-    public static <T extends DataRecipeCompat> java.util.List<T> allOfType(Level level, RecipeType<T> type) {
+    public static <T extends DataRecipeCompat> List<T> allOfType(Level level, RecipeType<T> type) {
         //? if forge {
         return level.getRecipeManager().getAllRecipesFor(type);
         //?} else {

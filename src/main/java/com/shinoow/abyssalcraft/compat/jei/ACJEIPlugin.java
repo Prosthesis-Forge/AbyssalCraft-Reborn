@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 import mezz.jei.api.IModPlugin;
@@ -120,7 +121,7 @@ public class ACJEIPlugin implements IModPlugin {
         reg.addRecipeCatalyst(new ItemStack(Crystallizers.CRYSTALLIZER.get()), CRYSTALLIZATION_JEI);
         reg.addRecipeCatalyst(new ItemStack(Materializers.MATERIALIZER.get()), MATERIALIZATION_JEI);
         reg.addRecipeCatalyst(new ItemStack(Transmutators.TRANSMUTATOR.get()), TRANSMUTATION_JEI);
-        reg.addRecipeCatalyst(new ItemStack(net.minecraft.world.item.Items.ANVIL), ANVIL_JEI);
+        reg.addRecipeCatalyst(new ItemStack(Items.ANVIL), ANVIL_JEI);
         reg.addRecipeCatalyst(new ItemStack(Crystallizers.CRYSTALLIZER.get()), CRYSTALLIZER_FUEL_JEI);
         reg.addRecipeCatalyst(new ItemStack(Transmutators.TRANSMUTATOR.get()), TRANSMUTATOR_FUEL_JEI);
         reg.addRecipeCatalyst(new ItemStack(RendingPedestals.RENDING_PEDESTAL_ITEM.get()), RENDING_JEI);

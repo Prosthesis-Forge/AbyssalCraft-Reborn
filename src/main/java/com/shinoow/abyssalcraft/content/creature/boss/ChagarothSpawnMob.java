@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,7 +47,7 @@ public final class ChagarothSpawnMob extends EliteMob {
     }
 
     @Override
-    protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+    protected SoundEvent getHurtSound(DamageSource source) {
         return ModSounds.event("dreadspawn.hit");
     }
 

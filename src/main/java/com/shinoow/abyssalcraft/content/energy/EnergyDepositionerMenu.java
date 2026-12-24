@@ -9,6 +9,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
@@ -46,7 +47,7 @@ public final class EnergyDepositionerMenu extends EnergyStorageMenu {
     }
 
     @Override
-    public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player player, int index) {
+    public ItemStack quickMoveStack(Player player, int index) {
         if (index >= 2 && index < slots.size()) {
             ItemStack stack = slots.get(index).getItem();
             if (stack.getItem() instanceof StoneTabletItem

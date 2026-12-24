@@ -1,6 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.shoggoth;
 
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
@@ -22,9 +25,9 @@ public class Shoggoth extends AbstractShoggoth {
     @Override
     protected void performFoodAction() {
         AbstractShoggoth offspring = spawnShoggoth(ShoggothEntities.LESSER_SHOGGOTH.get(),
-            net.minecraft.world.entity.MobSpawnType.BREEDING);
+            MobSpawnType.BREEDING);
         if (offspring != null) {
-            playSound(com.shinoow.abyssalcraft.core.registry.ModSounds.event("shoggoth.birth"), 1.0F,
+            playSound(ModSounds.event("shoggoth.birth"), 1.0F,
                 (getRandom().nextFloat() - getRandom().nextFloat()) * 0.2F + 1.0F);
             launchOffspring(offspring);
         }

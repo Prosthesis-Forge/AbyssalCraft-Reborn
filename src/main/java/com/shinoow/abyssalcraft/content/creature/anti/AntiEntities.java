@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 
@@ -87,7 +88,7 @@ public final class AntiEntities {
         SpawnPlacementCompat.registerAmbientBat(ANTI_BAT);
     }
 
-    private static Supplier<Item> egg(String name, Supplier<? extends EntityType<? extends net.minecraft.world.entity.Mob>> type) {
+    private static Supplier<Item> egg(String name, Supplier<? extends EntityType<? extends Mob>> type) {
         return ITEMS.register(name, () -> SpawnEggCompat.create(type, 0xFFFFFF, 0xFFFFFF));
     }
 }

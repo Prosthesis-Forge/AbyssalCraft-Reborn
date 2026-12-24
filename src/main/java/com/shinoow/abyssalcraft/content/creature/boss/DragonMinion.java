@@ -13,10 +13,13 @@ import net.minecraft.world.level.Level;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 
+import software.bernie.geckolib.core.animation.AnimatableManager;
+
 /** Multipart flying spectral Dragon Minion. */
-public final class DragonMinion extends EliteMob implements EntityPartCompat.Parent {
+public final class DragonMinion extends EliteMob implements EntityPartCompat.Parent, Dragon {
 
     private final DragonFlightController<DragonMinion> dragon = new DragonFlightController<>(this, false);
 
@@ -35,6 +38,21 @@ public final class DragonMinion extends EliteMob implements EntityPartCompat.Par
     public void aiStep() {
         super.aiStep();
         dragon.tick();
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        CreatureAnimations.flyer(this, controllers);
+    }
+
+    @Override
+    public float pastYaw(int ticks, float partialTick) {
+        return dragon.pastYaw(ticks, partialTick);
+    }
+
+    @Override
+    public double pastY(int ticks, float partialTick) {
+        return dragon.pastY(ticks, partialTick);
     }
 
     @Override

@@ -41,6 +41,7 @@ import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.AABB;
 
 /** What rituals do to creatures, items, weather and biomes. Those that build or open something are in the world module. */
@@ -245,7 +246,7 @@ public final class RitualBehaviors {
         public void complete(ManifestRitual ritual, Level level, BlockPos altar,
                              Player player, RitualHost host) {
             if (!(level instanceof ServerLevel server)) return;
-            ResourceKey<net.minecraft.world.level.biome.Biome> replacement =
+            ResourceKey<Biome> replacement =
                 kind == BiomeRitualTasks.Kind.CURING
                     ? BiomeRitualTasks.curingReplacement(server, altar) : null;
             BiomeRitualTasks.get(server).enqueue(kind, altar, configuredRange(kind), replacement);

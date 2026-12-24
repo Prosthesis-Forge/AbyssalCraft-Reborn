@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -109,7 +110,7 @@ public final class FoodInteractionFixture {
         return consumer;
     }
 
-    private static void consume(net.minecraft.world.item.Item item, ServerLevel level, Mob consumer) {
+    private static void consume(Item item, ServerLevel level, Mob consumer) {
         item.finishUsingItem(new ItemStack(item), level, consumer);
     }
 
