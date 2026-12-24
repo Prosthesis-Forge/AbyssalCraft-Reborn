@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.client.look;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
@@ -41,13 +41,15 @@ public final class CreatureLooks {
         add(ShoggothEntities.SHOGGOTH, ShoggothLooks.shoggoth(1.0F));
         add(ShoggothEntities.GREATER_SHOGGOTH, ShoggothLooks.shoggoth(1.5F));
 
-        add(LegacyEntities.DREADLING, HordeLooks.dreadling());
-        add(LegacyEntities.DREAD_SPAWN, HordeLooks.dreadSpawn("dread_spawn", 1.0F));
-        add(LegacyEntities.GREATER_DREAD_SPAWN, HordeLooks.dreadSpawn("greater_dread_spawn", 2.0F));
-        add(LegacyEntities.LESSER_DREADBEAST, HordeLooks.lesserDreadbeast());
-        add(LegacyEntities.SHADOW_CREATURE, HordeLooks.shadowCreature());
-        add(LegacyEntities.SHADOW_MONSTER, HordeLooks.shadowMonster());
-        add(LegacyEntities.SHADOW_BEAST, HordeLooks.shadowBeast());
+        add(CommonEntities.DREADLING, HordeLooks.dreadling());
+        add(CommonEntities.DREAD_SPAWN, HordeLooks.dreadSpawn("dread_spawn", 1.0F));
+        add(CommonEntities.GREATER_DREAD_SPAWN, HordeLooks.dreadSpawn("greater_dread_spawn", 2.0F));
+        add(CommonEntities.LESSER_DREADBEAST, HordeLooks.lesserDreadbeast());
+        add(CommonEntities.SHADOW_CREATURE, HordeLooks.shadowCreature());
+        add(CommonEntities.SHADOW_MONSTER, HordeLooks.shadowMonster());
+        add(CommonEntities.SHADOW_BEAST, HordeLooks.shadowBeast());
+        add(CommonEntities.ABYSSALNITE_GOLEM, HordeLooks.golem("abyssalnite_golem"));
+        add(CommonEntities.DREADED_ABYSSALNITE_GOLEM, HordeLooks.golem("dreaded_abyssalnite_golem"));
 
         add(BossEntities.SKELETON_GOLIATH, EliteLooks.skeletonGoliath());
         add(BossEntities.REMNANT, EliteLooks.remnant());

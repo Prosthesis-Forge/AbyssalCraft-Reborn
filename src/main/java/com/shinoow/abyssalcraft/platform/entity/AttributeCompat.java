@@ -13,6 +13,26 @@ public final class AttributeCompat {
 
     private AttributeCompat() {}
 
+    /**
+     * Raises the base value by the fraction {@code amount} for good.
+     *
+     * @return whether the attribute exists and had no bonus with this id yet
+     */
+    public static boolean addLastingBonus(AttributeInstance attribute, ResourceLocation id, double amount) {
+        if (attribute == null) return false;
+        //? if >=1.21 {
+        /*if (attribute.hasModifier(id)) return false;
+        attribute.addPermanentModifier(
+            new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        *///?} else {
+        UUID uuid = uuid(id);
+        if (attribute.getModifier(uuid) != null) return false;
+        attribute.addPermanentModifier(
+            new AttributeModifier(uuid, id.toString(), amount, AttributeModifier.Operation.MULTIPLY_BASE));
+        //?}
+        return true;
+    }
+
     /** Raises the base value by the fraction {@code amount} until the creature is unloaded, or ends that. */
     public static void setBonus(AttributeInstance attribute, ResourceLocation id, double amount, boolean active) {
         if (attribute == null) return;
@@ -23,7 +43,7 @@ public final class AttributeCompat {
                 new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         }
         *///?} else {
-        UUID uuid = UUID.nameUUIDFromBytes(id.toString().getBytes(StandardCharsets.UTF_8));
+        UUID uuid = uuid(id);
         attribute.removeModifier(uuid);
         if (active) {
             attribute.addTransientModifier(
@@ -31,4 +51,10 @@ public final class AttributeCompat {
         }
         //?}
     }
+
+    //? if <1.21 {
+    private static UUID uuid(ResourceLocation id) {
+        return UUID.nameUUIDFromBytes(id.toString().getBytes(StandardCharsets.UTF_8));
+    }
+    //?}
 }

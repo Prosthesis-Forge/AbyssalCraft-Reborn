@@ -73,6 +73,8 @@ public final class CreatureLoot {
             drops(creature, some("dreaded_shard_of_abyssalnite", 0, 2));
         }
         drops("chagarothfist");
+        drops("abyssalnite_golem", Loot.when(some("chunk_of_abyssalnite", 0, 2), Loot.killedByPlayer()));
+        drops("dreaded_abyssalnite_golem", Loot.when(some("dreaded_chunk_of_abyssalnite", 0, 2), Loot.killedByPlayer()));
     }
 
     private void omothol() {

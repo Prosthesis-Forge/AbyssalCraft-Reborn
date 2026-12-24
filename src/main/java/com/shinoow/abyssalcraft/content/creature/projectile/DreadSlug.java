@@ -8,9 +8,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.platform.entity.ACThrowableProjectile;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
 
 /** A slug of dread that wounds and infects. */
 public class DreadSlug extends ACThrowableProjectile {
@@ -29,7 +28,7 @@ public class DreadSlug extends ACThrowableProjectile {
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         if (result.getEntity() instanceof LivingEntity living && !EffectHooks.isDreadImmune(living)) {
-            living.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, 100, 0));
+            Infection.dread(living);
             living.hurt(damageSources().thrown(this, getOwner()), 6.0F);
         }
     }

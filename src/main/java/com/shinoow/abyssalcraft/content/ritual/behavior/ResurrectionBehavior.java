@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.content.ritual.behavior;
 
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import net.minecraft.world.entity.MobSpawnType;
 import com.shinoow.abyssalcraft.core.ritual.ManifestRitual;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehavior;
@@ -95,9 +95,9 @@ public final class ResurrectionBehavior implements RitualBehavior {
             return original;
         }
         EntityType<? extends Mob> type = switch (crystalSize) {
-            case 1 -> LegacyEntities.GREATER_DREAD_SPAWN.get();
-            case 2 -> LegacyEntities.LESSER_DREADBEAST.get();
-            default -> LegacyEntities.DREAD_SPAWN.get();
+            case 1 -> CommonEntities.GREATER_DREAD_SPAWN.get();
+            case 2 -> CommonEntities.LESSER_DREADBEAST.get();
+            default -> CommonEntities.DREAD_SPAWN.get();
         };
         Mob replacement = type.create(level);
         if (replacement == null) return original;

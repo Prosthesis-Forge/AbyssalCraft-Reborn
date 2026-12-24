@@ -8,7 +8,7 @@ import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
+import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 
 /**
  * Anti-matter Skeleton.
@@ -24,7 +24,7 @@ public class AntiSkeleton extends Skeleton implements AntiEntity {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        HardcoreMeleeDamage.applyChip(this, target, 1.5F);
+        Hardcore.pierce(this, target, 1.5F);
         return super.doHurtTarget(target);
     }
 

@@ -1,0 +1,20 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "abyssalcraft:dreadlands"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:abyssalnite_golem",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 60
+    },
+    {
+      "type": "abyssalcraft:dreaded_abyssalnite_golem",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 60
+    }
+  ]
+}

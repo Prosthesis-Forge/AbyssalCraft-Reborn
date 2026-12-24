@@ -23,7 +23,7 @@ import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyItems;
@@ -93,7 +93,7 @@ public final class ModCreativeTabs {
             shelf.add(BookItems.ITEMS, item -> item != BookItems.LOST_PAGE.get());
             ResearchRegistry.instance().getResearchItems().stream()
                 .filter(research -> !KnowledgeGate.mustBeEarned(research)).map(LostPageItem::of).forEach(shelf::add);
-            for (ModRegistrar<Item> eggs : List.of(LegacyEntities.ITEMS, DemonEntities.ITEMS, AntiEntities.ITEMS,
+            for (ModRegistrar<Item> eggs : List.of(CommonEntities.ITEMS, DemonEntities.ITEMS, AntiEntities.ITEMS,
                     GhoulEntities.ITEMS, ShoggothEntities.ITEMS, BossEntities.ITEMS)) {
                 shelf.add(eggs, ANY);
             }

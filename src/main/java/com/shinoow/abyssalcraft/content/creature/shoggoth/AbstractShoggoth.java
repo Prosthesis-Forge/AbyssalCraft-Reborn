@@ -25,14 +25,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ambient.AmbientCreature;
 import net.minecraft.world.entity.animal.Animal;
@@ -40,7 +32,6 @@ import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Spider;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,37 +40,30 @@ import net.minecraft.world.phys.Vec3;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.api.ACPluginRegistry;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothOozeBlock;
-import com.shinoow.abyssalcraft.content.creature.base.ACMob;
-import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal;
 import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
 import com.shinoow.abyssalcraft.content.creature.ai.ACWallClimberNavigation;
 import com.shinoow.abyssalcraft.content.creature.ai.ShoggothBuildMonolithGoal;
 import com.shinoow.abyssalcraft.content.creature.ai.WorshipGoal;
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.content.creature.projectile.AcidProjectile;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.platform.item.FoodCompat;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
+import com.shinoow.abyssalcraft.content.plague.Infection;
 
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
 
 /**
  * What all shoggoths share: they climb, spit acid, eat to grow and multiply, leave ooze behind and build monoliths.
  */
-public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat.Parent, GeoEntity {
+public abstract class AbstractShoggoth extends ModeledMob implements EntityPartCompat.Parent {
 
     private static final EntityDataAccessor<Integer> TYPE =
         SynchedEntityData.defineId(AbstractShoggoth.class, EntityDataSerializers.INT);
@@ -93,7 +77,6 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
     private int monolithTimer;
     private int acidSpitCooldown;
     private int buildAttemptTicks;
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     @Nullable
     private BlockPos monolithTarget;
     @Nullable
@@ -111,14 +94,6 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
     }
 
     @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {}
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return geoCache;
-    }
-
-    @Override
     protected void defineSyncedData(SyncedData data) {
         super.defineSyncedData(data);
         data.define(TYPE, 0);
@@ -129,17 +104,10 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, true));
-        goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(this, 1.0D));
-        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        super.registerGoals();
         goalSelector.addGoal(8, new ShoggothBuildMonolithGoal(this));
         goalSelector.addGoal(9, new WorshipGoal(this, ShoggothBlocks.WORSHIP_TARGETS, 0.5D, 8,
             ModSounds.event("remnant.priest.chant")));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
     @Override
@@ -181,19 +149,10 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
     @Override
     public boolean doHurtTarget(Entity target) {
         boolean hurt = super.doHurtTarget(target);
-        HardcoreMeleeDamage.applyChip(this, target, 3.0F);
         if (!hurt || !(target instanceof LivingEntity living)) return hurt;
         switch (getShoggothType()) {
-            case 1 -> {
-                if (!EffectHooks.isCoraliumImmune(living)) {
-                    living.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, 100, 0));
-                }
-            }
-            case 2 -> {
-                if (!EffectHooks.isDreadImmune(living)) {
-                    living.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, 100, 0));
-                }
-            }
+            case 1 -> Infection.coralium(living);
+            case 2 -> Infection.dread(living);
             case 3 -> living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100));
             case 4 -> living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100));
             default -> { }
@@ -202,7 +161,7 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
     }
 
     @Override
-    protected float hardcoreChipBaseDamage() {
+    protected float piercingDamage() {
         return 3.0F;
     }
 
@@ -394,11 +353,9 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
         return spawned;
     }
 
-    /** Shared shoggoth attribute baseline; concrete shoggoths add health/damage. */
-    protected static AttributeSupplier.Builder shoggothAttributes() {
-        return ACMob.createAttributes()
+    protected static AttributeSupplier.Builder shoggothAttributes(double health, double damage) {
+        return createAttributes(health, damage, 0.25D)
             .add(Attributes.KNOCKBACK_RESISTANCE, 0.2D)
-            .add(Attributes.MOVEMENT_SPEED, 0.25D)
             .add(Attributes.FOLLOW_RANGE, 20.0D);
     }
 

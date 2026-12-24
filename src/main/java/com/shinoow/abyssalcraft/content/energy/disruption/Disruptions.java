@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.energy.disruption;
 
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
@@ -51,7 +51,7 @@ public final class Disruptions {
         handler.registerDisruption(new SpawnDisruption("spawnShoggoth", null,
             ShoggothEntities.LESSER_SHOGGOTH, 1));
         handler.registerDisruption(new SwarmDisruption("swarmShadow", null,
-            LegacyEntities.SHADOW_CREATURE, LegacyEntities.SHADOW_MONSTER, LegacyEntities.SHADOW_BEAST));
+            CommonEntities.SHADOW_CREATURE, CommonEntities.SHADOW_MONSTER, CommonEntities.SHADOW_BEAST));
         handler.registerDisruption(new SwarmDisruption("swarmSheep", DeityType.SHUBNIGGURATH,
             DemonEntities.EVIL_SHEEP, () -> EntityType.SHEEP));
         handler.registerDisruption(new SpawnDisruption("spawnShubOffspring", DeityType.SHUBNIGGURATH,

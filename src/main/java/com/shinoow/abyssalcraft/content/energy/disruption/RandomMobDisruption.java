@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.energy.disruption;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 
@@ -32,7 +32,7 @@ public final class RandomMobDisruption extends Disruption {
             SpawnerData selected = null;
             for (int attempt = 0; attempt < 10 && selected == null; attempt++) {
                 SpawnerData candidate = monsters.getRandom(server.random).orElse(null);
-                if (candidate != null && candidate.type != LegacyEntities.LESSER_DREADBEAST.get()) selected = candidate;
+                if (candidate != null && candidate.type != CommonEntities.LESSER_DREADBEAST.get()) selected = candidate;
             }
             if (selected == null) continue;
             EntityType<?> type = selected.type;

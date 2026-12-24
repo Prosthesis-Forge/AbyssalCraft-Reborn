@@ -79,6 +79,8 @@ public final class ServerMatrixOrchestrator {
         EntityBehaviorSelfTest.run();
         NaturalSpawnServerFixture.run(server);
         ServerRuntimeDataFixture.run(server);
+        NatureFixture.run(server.overworld());
+        CreatureFixture.run(server.overworld());
         MachineFixture.run(server.overworld());
         EquipmentFixture.run(server.overworld());
         FoodInteractionFixture.run(server.overworld());

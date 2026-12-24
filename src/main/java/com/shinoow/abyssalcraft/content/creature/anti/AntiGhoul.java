@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
-import com.shinoow.abyssalcraft.content.creature.base.ACMob;
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
@@ -11,28 +11,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** Anti-matter ghoul. */
-public class AntiGhoul extends ACMob implements AntiEntity, GeoEntity {
+public class AntiGhoul extends ModeledMob implements AntiEntity {
 
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     public AntiGhoul(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -41,11 +28,6 @@ public class AntiGhoul extends ACMob implements AntiEntity, GeoEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         CreatureAnimations.walker(this, controllers);
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return geoCache;
     }
 
     @Override
@@ -71,21 +53,7 @@ public class AntiGhoul extends ACMob implements AntiEntity, GeoEntity {
         discard();
     }
 
-    @Override
-    protected void registerGoals() {
-        this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, false));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-    }
-
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 45.0D)
-            .add(Attributes.ATTACK_DAMAGE, 5.0D)
-            .add(Attributes.MOVEMENT_SPEED, 0.28D);
+        return createAttributes(45.0D, 5.0D, 0.28D);
     }
 }

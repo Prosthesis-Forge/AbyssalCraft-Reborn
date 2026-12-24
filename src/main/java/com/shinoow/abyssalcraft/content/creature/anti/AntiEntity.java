@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.anti;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.ghoul.AbstractGhoul;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -27,7 +27,7 @@ public interface AntiEntity {
 	private static boolean isNormalCounterpart(Entity self, Entity other) {
 		EntityType<?> type = self.getType();
 		if (type == AntiEntities.ANTI_ZOMBIE.get()) return other.getType() == EntityType.ZOMBIE;
-		if (type == AntiEntities.ANTI_ABYSSAL_ZOMBIE.get()) return other.getType() == LegacyEntities.ABYSSAL_ZOMBIE.get();
+		if (type == AntiEntities.ANTI_ABYSSAL_ZOMBIE.get()) return other.getType() == CommonEntities.ABYSSAL_ZOMBIE.get();
 		if (type == AntiEntities.ANTI_CREEPER.get()) return other.getType() == EntityType.CREEPER;
 		if (type == AntiEntities.ANTI_SKELETON.get()) return other.getType() == EntityType.SKELETON;
 		if (type == AntiEntities.ANTI_SPIDER.get()) return other.getType() == EntityType.SPIDER;

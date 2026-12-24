@@ -10,13 +10,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 
 /**
  * A boss with a health bar that changes colour as its health falls and is shown to the players who track the boss.
  */
-public abstract class ACBossMob extends ACMob {
+public abstract class ACBossMob extends ModeledMob {
 
     private static final EntityDataAccessor<Integer> AC_DEATH_TIME =
         SynchedEntityData.defineId(ACBossMob.class, EntityDataSerializers.INT);
@@ -27,6 +27,11 @@ public abstract class ACBossMob extends ACMob {
         super(type, level);
         this.bossEvent = (ServerBossEvent) new ServerBossEvent(
                 getDisplayName(), color, BossEvent.BossBarOverlay.PROGRESS).setDarkenScreen(true);
+    }
+
+    @Override
+    protected float piercingDamage() {
+        return 4.5F;
     }
 
     @Override

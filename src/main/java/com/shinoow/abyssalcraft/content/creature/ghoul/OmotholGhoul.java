@@ -39,10 +39,8 @@ public class OmotholGhoul extends AbstractGhoul {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return ghoulAttributes()
+        return ghoulAttributes(60.0D, 15.0D)
             .add(Attributes.FOLLOW_RANGE, 64.0D)
-            .add(Attributes.KNOCKBACK_RESISTANCE, 0.2D)
-            .add(Attributes.MAX_HEALTH, 60.0D)
-            .add(Attributes.ATTACK_DAMAGE, 15.0D);
+            .add(Attributes.KNOCKBACK_RESISTANCE, 0.2D);
     }
 }

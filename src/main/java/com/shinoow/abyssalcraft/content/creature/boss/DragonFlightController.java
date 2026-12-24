@@ -20,9 +20,8 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.content.plague.Infection;
 
 /** Shared seven-part flight, collision and healing-circle controller for both AbyssalCraft dragons. */
 final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
@@ -274,7 +273,7 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
                         Math.max(1.0F, ACConfig.damageAmpl.get().floatValue()));
                 }
             } else if (!EffectHooks.isCoraliumImmune(target)) {
-                target.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, 200, 0));
+                Infection.coralium(target, 200);
                 if (ACConfig.hardcoreMode.get() && target instanceof Player) {
                     target.hurt(ACDamageTypes.source(parent, ACDamageTypes.CORALIUM), 1.0F);
                 }

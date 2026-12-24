@@ -1,26 +1,30 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
+import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
+import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
 import com.shinoow.abyssalcraft.content.creature.boss.JzaharBoss;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
+import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 
 public final class EntityBehaviorSelfTest {
 
     private EntityBehaviorSelfTest() {}
 
     public static void run() {
-        long content = BuiltInRegistries.ENTITY_TYPE.keySet().stream()
-            .filter(id -> ModInfo.MOD_ID.equals(id.getNamespace()))
-            .count();
-        if (content != 63) throw new IllegalStateException("entity content count mismatch: " + content);
+        checkCreatures();
 
         var shadow = SpawnCandidateCompat.candidateSnapshot(
             ACDimensions.ABYSSAL_WASTELAND, ACBiomes.FOREST, 5);
@@ -39,12 +43,24 @@ public final class EntityBehaviorSelfTest {
         require(SpawnCandidateCompat.candidateSnapshot(
             ACDimensions.DARK_REALM, ACBiomes.DARKLANDS, 5).isEmpty(),
             "candidate override leaked outside AW/Dreadlands");
-        require(HardcoreMeleeDamage.scaledDamage(1.5F, 0.5D) == 1.5F
-                && HardcoreMeleeDamage.scaledDamage(3.0F, 2.0D) == 6.0F
-                && HardcoreMeleeDamage.scaledDamage(4.5F, 2.0D) == 9.0F,
+        require(Hardcore.piercingDamage(1.5F, 0.5D) == 1.5F
+                && Hardcore.piercingDamage(3.0F, 2.0D) == 6.0F
+                && Hardcore.piercingDamage(4.5F, 2.0D) == 9.0F,
             "hardcore melee ordinary/elite/boss damage tiers changed");
         validateConfiguredSpawns();
-        System.out.println("RR_ENTITY_BEHAVIOR_SELF_TEST_OK content=63");
+        System.out.println("RR_ENTITY_BEHAVIOR_SELF_TEST_OK");
+    }
+
+    /** Every creature has a spawn egg, and all but the bosses have a rule for where they appear. */
+    private static void checkCreatures() {
+        Set<String> placed = SpawnPlacementCompat.registeredIds();
+        for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+            ResourceLocation id = EntityType.getKey(type);
+            if (!id.getNamespace().equals(ModInfo.MOD_ID) || type.getCategory() == MobCategory.MISC) continue;
+            require(BuiltInRegistries.ITEM.containsKey(id.withSuffix("_spawn_egg")), id + " has no spawn egg");
+            boolean boss = Arrays.stream(BossKind.values()).anyMatch(kind -> kind.id().equals(id.getPath()));
+            require(boss || placed.contains(id.getPath()), id + " has no spawn rule");
+        }
     }
 
     private static void validateConfiguredSpawns() {

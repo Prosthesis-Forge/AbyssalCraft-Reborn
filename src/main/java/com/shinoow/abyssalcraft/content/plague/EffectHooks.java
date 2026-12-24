@@ -16,7 +16,7 @@ import com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 
@@ -240,7 +240,7 @@ public final class EffectHooks {
         if (isAntimatterImmune(victim)) return false;
         Supplier<? extends EntityType<? extends Mob>> target = null;
         EntityType<?> type = victim.getType();
-        if (type == LegacyEntities.ABYSSAL_ZOMBIE.get()) target = AntiEntities.ANTI_ABYSSAL_ZOMBIE;
+        if (type == CommonEntities.ABYSSAL_ZOMBIE.get()) target = AntiEntities.ANTI_ABYSSAL_ZOMBIE;
         else if (isGhoul(type)) target = AntiEntities.ANTI_GHOUL;
         else if (victim instanceof Zombie) target = AntiEntities.ANTI_ZOMBIE;
         else if (victim instanceof Bat) target = AntiEntities.ANTI_BAT;
@@ -257,8 +257,8 @@ public final class EffectHooks {
     private static boolean convertCoralium(ServerLevel level, LivingEntity victim) {
         if (isCoraliumImmune(victim)) return false;
         Supplier<? extends EntityType<? extends Mob>> target = null;
-        if ((victim instanceof Zombie || victim instanceof ServerPlayer) && shouldTransform(level, 8)) target = LegacyEntities.ABYSSAL_ZOMBIE;
-        else if (victim instanceof Squid && level.random.nextBoolean()) target = LegacyEntities.CORALIUM_SQUID;
+        if ((victim instanceof Zombie || victim instanceof ServerPlayer) && shouldTransform(level, 8)) target = CommonEntities.ABYSSAL_ZOMBIE;
+        else if (victim instanceof Squid && level.random.nextBoolean()) target = CommonEntities.CORALIUM_SQUID;
         else if (isGhoul(victim.getType()) && shouldTransform(level, 8)) target = GhoulEntities.DEPTHS_GHOUL;
         return spawnReplacement(level, victim, target, victim instanceof ServerPlayer);
     }
@@ -273,8 +273,8 @@ public final class EffectHooks {
         else if (victim instanceof Sheep) target = DemonEntities.DEMON_SHEEP;
         else if (isGhoul(victim.getType())) target = GhoulEntities.DREADED_GHOUL;
         else if (victim instanceof Zombie || victim instanceof Skeleton || victim instanceof ServerPlayer)
-            target = LegacyEntities.DREADLING;
-        else target = LegacyEntities.DREAD_SPAWN;
+            target = CommonEntities.DREADLING;
+        else target = CommonEntities.DREAD_SPAWN;
         return spawnReplacement(level, victim, target, victim instanceof ServerPlayer);
     }
 

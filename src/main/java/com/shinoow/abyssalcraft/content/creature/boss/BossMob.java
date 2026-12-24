@@ -5,15 +5,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
@@ -25,37 +17,21 @@ import net.minecraft.world.entity.ExperienceOrb;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 
 
 /** One of the four bosses with a health bar. */
-public class BossMob extends ACBossMob implements GeoEntity {
+public class BossMob extends ACBossMob {
 
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossKind kind;
     private int dialogPhase;
 
     public BossMob(EntityType<? extends Monster> type, Level level, BossKind kind) {
         super(type, level, kind.color());
         this.kind = kind;
-        applyHardcoreAttributes();
-    }
-
-    @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return this.geoCache;
     }
 
     public BossKind kind() {
@@ -184,34 +160,11 @@ public class BossMob extends ACBossMob implements GeoEntity {
                 getBoundingBox().inflate(64.0D))) player.sendSystemMessage(message);
     }
 
-    @Override
-    protected void registerGoals() {
-        goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, true));
-        goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-    }
-
     public static AttributeSupplier.Builder createAttributes(BossKind kind) {
-        return ACMob.createAttributes()
-                .add(Attributes.MAX_HEALTH, kind.health())
-                .add(Attributes.ATTACK_DAMAGE, kind.attack())
-                .add(Attributes.MOVEMENT_SPEED, kind.speed())
-                .add(Attributes.FOLLOW_RANGE, kind.followRange())
-                .add(Attributes.ARMOR, kind.armor())
-                .add(Attributes.KNOCKBACK_RESISTANCE, kind.knockbackResistance());
-    }
-
-    private void applyHardcoreAttributes() {
-        if (!ACConfig.hardcoreMode.get()) return;
-        var health = getAttribute(Attributes.MAX_HEALTH);
-        var attack = getAttribute(Attributes.ATTACK_DAMAGE);
-        if (health != null) health.setBaseValue(kind.health() * 2.0D);
-        if (attack != null) attack.setBaseValue(kind.attack() * 2.0D);
-        setHealth(getMaxHealth());
+        return createAttributes(kind.health(), kind.attack(), kind.speed())
+            .add(Attributes.FOLLOW_RANGE, kind.followRange())
+            .add(Attributes.ARMOR, kind.armor())
+            .add(Attributes.KNOCKBACK_RESISTANCE, kind.knockbackResistance());
     }
 
     // Boss sounds. Sacthoth (the shadow boss) uses its shadow hurt cry + the dedicated sacthoth death stinger.

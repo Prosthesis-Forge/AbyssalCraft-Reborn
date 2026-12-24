@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.dev.data;
 
 import net.minecraft.core.HolderLookup;
 
-import com.shinoow.abyssalcraft.content.creature.mob.EntityCatalogInvariant;
 import com.shinoow.abyssalcraft.dev.data.client.ClientColorsSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ACPluginSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.BookOfManyFacesSelfTest;
@@ -40,7 +39,6 @@ public final class SelfTests {
     }
 
     private static void content(HolderLookup.Provider registries) {
-        EntityCatalogInvariant.validate();
         WorldgenInvariant.validate();
         ContentSelfTest.run();
         MachineSelfTest.run(registries);

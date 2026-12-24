@@ -1,19 +1,16 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import com.shinoow.abyssalcraft.content.plague.Infection;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.creature.ai.ACWallClimberNavigation;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
 
 /** Wall-climbing Spawn of Cha'garoth with Dread Plague melee. */
 public final class ChagarothSpawnMob extends EliteMob {
@@ -35,9 +32,7 @@ public final class ChagarothSpawnMob extends EliteMob {
     @Override
     public boolean doHurtTarget(Entity target) {
         boolean hurt = super.doHurtTarget(target);
-        if (hurt && target instanceof LivingEntity living && !EffectHooks.isDreadImmune(living)) {
-            living.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, 100, 0));
-        }
+        if (hurt) Infection.dread(target);
         return hurt;
     }
 

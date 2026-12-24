@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.projectile;
 
+import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.platform.entity.ArrowCompat;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,11 +23,9 @@ public class CoraliumArrow extends ArrowCompat {
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
-        int oldInvulnerability = result.getEntity().invulnerableTime;
+        Entity victim = result.getEntity();
+        int oldInvulnerability = victim.invulnerableTime;
         super.onHitEntity(result);
-        if (!level().isClientSide() && result.getEntity() instanceof LivingEntity living
-                && living.invulnerableTime != oldInvulnerability && !EffectHooks.isCoraliumImmune(living)) {
-            living.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, 100, 0));
-        }
+        if (!level().isClientSide() && victim.invulnerableTime != oldInvulnerability) Infection.coralium(victim);
     }
 }

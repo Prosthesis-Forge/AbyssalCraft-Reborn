@@ -11,7 +11,7 @@ import com.shinoow.abyssalcraft.content.creature.client.ProjectileRenderers;
 import com.shinoow.abyssalcraft.content.creature.client.layers.StarSpawnTentacleLayer;
 import com.shinoow.abyssalcraft.content.creature.client.layers.DepthsArmorOuterLayer;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 import com.shinoow.abyssalcraft.core.client.ModModelLayers;
 
@@ -56,8 +56,8 @@ public final class ACEntityRenderers {
         };
         CreatureLooks.register(checked);
         AntiDemonRenderers.register(checked);
-        checked.register(LegacyEntities.ABYSSAL_ZOMBIE.get(), AbyssalZombieRenderer::new);
-        checked.register(LegacyEntities.CORALIUM_SQUID.get(), CoraliumSquidRenderer::new);
+        checked.register(CommonEntities.ABYSSAL_ZOMBIE.get(), AbyssalZombieRenderer::new);
+        checked.register(CommonEntities.CORALIUM_SQUID.get(), CoraliumSquidRenderer::new);
         MiscRenderers.register(checked);
         ProjectileRenderers.register(checked);
         RitualRenderers.register(checked);
@@ -101,7 +101,7 @@ public final class ACEntityRenderers {
         targets.forHumanoid(EntityType.PIGLIN, DepthsArmorOuterLayer::attach);
         targets.forHumanoid(EntityType.PIGLIN_BRUTE, DepthsArmorOuterLayer::attach);
         targets.forHumanoid(EntityType.ZOMBIFIED_PIGLIN, DepthsArmorOuterLayer::attach);
-        targets.forHumanoid(LegacyEntities.ABYSSAL_ZOMBIE.get(), DepthsArmorOuterLayer::attach);
+        targets.forHumanoid(CommonEntities.ABYSSAL_ZOMBIE.get(), DepthsArmorOuterLayer::attach);
         targets.forHumanoid(AntiEntities.ANTI_ZOMBIE.get(), DepthsArmorOuterLayer::attach);
         targets.forHumanoid(AntiEntities.ANTI_ABYSSAL_ZOMBIE.get(), DepthsArmorOuterLayer::attach);
         targets.forHumanoid(AntiEntities.ANTI_SKELETON.get(), DepthsArmorOuterLayer::attachSkeleton);

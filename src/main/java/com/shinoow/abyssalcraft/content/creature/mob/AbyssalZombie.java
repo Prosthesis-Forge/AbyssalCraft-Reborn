@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
+import com.shinoow.abyssalcraft.content.plague.Infection;
 import net.minecraft.server.level.ServerLevel;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.sounds.SoundEvent;
@@ -21,11 +22,8 @@ import net.minecraft.world.level.Level;
 import com.shinoow.abyssalcraft.platform.entity.ZombieCompat;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.damagesource.DamageSource;
@@ -52,12 +50,9 @@ public final class AbyssalZombie extends ZombieCompat {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        HardcoreMeleeDamage.applyChip(this, target, 1.5F);
+        Hardcore.pierce(this, target, 1.5F);
         boolean hurt = super.doHurtTarget(target);
-        if (hurt && target instanceof LivingEntity living && !EffectHooks.isCoraliumImmune(living)
-            && (ACConfig.shouldInfect.get() || isInAbyssalWasteland())) {
-            living.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, 100, 0));
-        }
+        if (hurt) Infection.byCarrierOfCoralium(target);
         if (hurt && getMainHandItem().isEmpty() && isOnFire()
                 && getRandom().nextFloat() < level().getDifficulty().getId() * 0.3F) {
             IgniteCompat.ignite(target, 2 * level().getDifficulty().getId());
@@ -84,7 +79,7 @@ public final class AbyssalZombie extends ZombieCompat {
         if (!validVictim || difficulty != Difficulty.NORMAL && difficulty != Difficulty.HARD
             || difficulty == Difficulty.NORMAL && getRandom().nextBoolean()) return true;
 
-        AbyssalZombie converted = LegacyEntities.ABYSSAL_ZOMBIE.get().create(level);
+        AbyssalZombie converted = CommonEntities.ABYSSAL_ZOMBIE.get().create(level);
         if (converted == null) return true;
         converted.moveTo(victim.getX(), victim.getY(), victim.getZ(), victim.getYRot(), victim.getXRot());
         MobSpawnCompat.finalizeSpawn(level, converted, MobSpawnType.CONVERSION);
@@ -109,10 +104,5 @@ public final class AbyssalZombie extends ZombieCompat {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.event("abyssalzombie.death");
-    }
-
-    private boolean isInAbyssalWasteland() {
-        return level().dimension().location().getNamespace().equals("abyssalcraft")
-            && level().dimension().location().getPath().equals("abyssal_wasteland");
     }
 }

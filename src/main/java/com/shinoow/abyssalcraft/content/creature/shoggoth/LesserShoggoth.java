@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.creature.shoggoth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
@@ -15,9 +14,7 @@ public class LesserShoggoth extends AbstractShoggoth {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return shoggothAttributes()
-            .add(Attributes.MAX_HEALTH, 25.0D)
-            .add(Attributes.ATTACK_DAMAGE, 6.0D);
+        return shoggothAttributes(25.0D, 6.0D);
     }
 
     @Override

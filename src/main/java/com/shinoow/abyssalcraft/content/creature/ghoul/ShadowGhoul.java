@@ -4,7 +4,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
@@ -21,8 +20,6 @@ public class ShadowGhoul extends AbstractGhoul {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return ghoulAttributes()
-            .add(Attributes.MAX_HEALTH, 35.0D)
-            .add(Attributes.ATTACK_DAMAGE, 6.0D);
+        return ghoulAttributes(35.0D, 6.0D);
     }
 }

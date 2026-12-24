@@ -6,8 +6,8 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import net.minecraft.world.entity.MobSpawnType;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyHostileMob;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.ShadowMob;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 
 import net.minecraft.core.BlockPos;
@@ -55,12 +55,12 @@ public final class IdolOfFadingBlockEntity extends EnergyBlockEntity implements 
             return;
         }
         int variant = selectVariant(level.random.nextInt(10), level.random.nextInt(3));
-        Supplier<EntityType<LegacyHostileMob>> type = switch (variant) {
-            case 2 -> LegacyEntities.SHADOW_BEAST;
-            case 1 -> LegacyEntities.SHADOW_MONSTER;
-            default -> LegacyEntities.SHADOW_CREATURE;
+        Supplier<EntityType<ShadowMob>> type = switch (variant) {
+            case 2 -> CommonEntities.SHADOW_BEAST;
+            case 1 -> CommonEntities.SHADOW_MONSTER;
+            default -> CommonEntities.SHADOW_CREATURE;
         };
-        LegacyHostileMob shadow = type.get().create(level);
+        ShadowMob shadow = type.get().create(level);
         if (shadow == null) {
             return;
         }

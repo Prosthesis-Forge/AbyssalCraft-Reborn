@@ -1,13 +1,11 @@
 package com.shinoow.abyssalcraft.content.equipment.enchant;
 
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import com.shinoow.abyssalcraft.content.plague.Infection;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -50,12 +48,8 @@ public final class EnchantmentEffects {
         if (!(source.getEntity() instanceof LivingEntity attacker) || source.getDirectEntity() != attacker) return;
         ItemStack weapon = attacker.getMainHandItem();
         if (weapon.isEmpty()) return;
-        if (level(weapon, "coralium_infusion") > 0 && !EffectHooks.isCoraliumImmune(victim)) {
-            victim.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, INFECTION_TICKS, 0));
-        }
-        if (level(weapon, "dread_infusion") > 0 && !EffectHooks.isDreadImmune(victim)) {
-            victim.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, INFECTION_TICKS, 0));
-        }
+        if (level(weapon, "coralium_infusion") > 0) Infection.coralium(victim, INFECTION_TICKS);
+        if (level(weapon, "dread_infusion") > 0) Infection.dread(victim, INFECTION_TICKS);
     }
 
     public static float lightPierceBonus(int level) {

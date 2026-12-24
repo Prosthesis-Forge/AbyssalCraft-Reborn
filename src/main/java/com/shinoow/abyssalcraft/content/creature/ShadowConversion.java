@@ -1,8 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature;
 
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyHostileMob;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.ShadowMob;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +21,7 @@ public final class ShadowConversion {
         boolean amongShadows = level.dimension() == ACDimensions.DARK_REALM
             || attacker instanceof LivingEntity living && CreatureKinds.isShadow(living);
         if (!amongShadows || !(victim instanceof Player) && !level.random.nextBoolean()) return;
-        LegacyHostileMob shadow = shadowFor(victim).create(level);
+        ShadowMob shadow = shadowFor(victim).create(level);
         if (shadow == null) return;
         shadow.moveTo(victim.getX(), victim.getY(), victim.getZ(), victim.getYRot(), victim.getXRot());
         if (victim.hasCustomName()) shadow.setCustomName(victim.getCustomName());
@@ -29,9 +29,9 @@ public final class ShadowConversion {
         level.addFreshEntity(shadow);
     }
 
-    private static EntityType<? extends LegacyHostileMob> shadowFor(LivingEntity victim) {
-        if (victim instanceof Player) return LegacyEntities.SHADOW_MONSTER.get();
-        if (victim.getBbHeight() >= 2.2F) return LegacyEntities.SHADOW_BEAST.get();
-        return victim.getBbHeight() >= 1.2F ? LegacyEntities.SHADOW_MONSTER.get() : LegacyEntities.SHADOW_CREATURE.get();
+    private static EntityType<? extends ShadowMob> shadowFor(LivingEntity victim) {
+        if (victim instanceof Player) return CommonEntities.SHADOW_MONSTER.get();
+        if (victim.getBbHeight() >= 2.2F) return CommonEntities.SHADOW_BEAST.get();
+        return victim.getBbHeight() >= 1.2F ? CommonEntities.SHADOW_MONSTER.get() : CommonEntities.SHADOW_CREATURE.get();
     }
 }

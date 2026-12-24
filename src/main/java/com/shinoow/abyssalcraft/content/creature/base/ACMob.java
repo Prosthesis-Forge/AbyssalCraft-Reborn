@@ -1,16 +1,23 @@
 package com.shinoow.abyssalcraft.content.creature.base;
 
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.content.creature.boss.ACBossMob;
-import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.platform.entity.MonsterCompat;
 
-/** The base of the hostile creatures. In hardcore mode their blows also deal damage that passes through armor. */
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+/** The base of the hostile creatures. Unless told otherwise they walk up to players and hit them. */
 public class ACMob extends MonsterCompat {
 
     public ACMob(EntityType<? extends Monster> type, Level level) {
@@ -18,17 +25,31 @@ public class ACMob extends MonsterCompat {
     }
 
     @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, true));
+        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));
+        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    @Override
     public boolean doHurtTarget(Entity target) {
-        HardcoreMeleeDamage.applyChip(this, target, hardcoreChipBaseDamage());
+        Hardcore.pierce(this, target, piercingDamage());
         return super.doHurtTarget(target);
     }
 
-    protected float hardcoreChipBaseDamage() {
-        return this instanceof ACBossMob ? 4.5F : this instanceof EliteMob ? 3.0F : 1.5F;
+    /** The damage that passes through armor in hardcore mode. */
+    protected float piercingDamage() {
+        return 1.5F;
     }
 
-    /** The attributes of a vanilla monster, for creatures without values of their own. */
-    public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes();
+    public static AttributeSupplier.Builder createAttributes(double health, double damage, double speed) {
+        return Monster.createMonsterAttributes()
+            .add(Attributes.MAX_HEALTH, health)
+            .add(Attributes.ATTACK_DAMAGE, damage)
+            .add(Attributes.MOVEMENT_SPEED, speed);
     }
 }

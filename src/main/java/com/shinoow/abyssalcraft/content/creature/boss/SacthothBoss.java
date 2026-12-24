@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
@@ -116,9 +116,9 @@ public final class SacthothBoss extends BossMob {
     @Override
     protected void tickACDeath(int deathTick) {
         if (!(level() instanceof ServerLevel server)) return;
-        if (deathTick >= 100 && deathTick <= 110) spawnShadow(server, LegacyEntities.SHADOW_CREATURE.get());
-        if (deathTick >= 160 && deathTick <= 165) spawnShadow(server, LegacyEntities.SHADOW_MONSTER.get());
-        if (deathTick == 200) spawnShadow(server, LegacyEntities.SHADOW_BEAST.get());
+        if (deathTick >= 100 && deathTick <= 110) spawnShadow(server, CommonEntities.SHADOW_CREATURE.get());
+        if (deathTick >= 160 && deathTick <= 165) spawnShadow(server, CommonEntities.SHADOW_MONSTER.get());
+        if (deathTick == 200) spawnShadow(server, CommonEntities.SHADOW_BEAST.get());
     }
 
     private void spawnShadow(ServerLevel level,

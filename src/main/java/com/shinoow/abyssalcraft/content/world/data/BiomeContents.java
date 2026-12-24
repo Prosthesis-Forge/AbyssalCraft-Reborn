@@ -77,6 +77,8 @@ public final class BiomeContents {
             spawn("demon_pig", 5, 1, 2), spawn("demon_cow", 5, 1, 2), spawn("demon_chicken", 5, 1, 2),
             spawn("demon_sheep", 5, 1, 2), spawn("greaterdreadspawn", 5, 1, 1), spawn("dreadguard", 8, 1, 1),
             spawn("lesserdreadbeast", 1, 1, 1), spawn("dreaded_ghoul", 1, 1, 2));
+        spawns("dreadlands_golems", biomes("dreadlands"),
+            spawn("abyssalnite_golem", 60, 1, 3), spawn("dreaded_abyssalnite_golem", 60, 1, 3));
         spawns("dreadlands_forest_creatures", biomes("dreadlands_forest"),
             spawn("demon_pig", 40, 1, 3), spawn("demon_cow", 40, 1, 3), spawn("demon_chicken", 40, 1, 3),
             spawn("demon_sheep", 40, 1, 3), spawn("dreadspawn", 50, 1, 2));

@@ -1,14 +1,10 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.content.plague.Infection;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
@@ -27,15 +23,11 @@ public class DreadedGhoul extends AbstractGhoul {
     @Override
     public boolean doHurtTarget(Entity target) {
         boolean hurt = super.doHurtTarget(target);
-        if (hurt && target instanceof LivingEntity living && !EffectHooks.isDreadImmune(living)) {
-            living.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, 100, 0));
-        }
+        if (hurt) Infection.dread(target);
         return hurt;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return ghoulAttributes()
-            .add(Attributes.MAX_HEALTH, 35.0D)
-            .add(Attributes.ATTACK_DAMAGE, 6.0D);
+        return ghoulAttributes(35.0D, 6.0D);
     }
 }

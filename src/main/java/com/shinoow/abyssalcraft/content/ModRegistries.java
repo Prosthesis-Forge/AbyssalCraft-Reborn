@@ -22,7 +22,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.equipment.ArmorItems;
@@ -117,8 +117,8 @@ public final class ModRegistries {
         RendingPedestals.ITEMS,
         RendingPedestals.BLOCK_ENTITIES,
         RendingPedestals.MENUS,
-        LegacyEntities.ENTITIES,
-        LegacyEntities.ITEMS,
+        CommonEntities.ENTITIES,
+        CommonEntities.ITEMS,
         DemonEntities.ENTITIES,
         DemonEntities.ITEMS,
         AntiEntities.ENTITIES,

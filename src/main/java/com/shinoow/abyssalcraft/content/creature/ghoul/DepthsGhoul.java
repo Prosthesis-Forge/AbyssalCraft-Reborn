@@ -1,14 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
+import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.platform.entity.AttributeCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
 import net.minecraft.resources.ResourceLocation;
@@ -20,7 +17,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
@@ -115,9 +111,7 @@ public class DepthsGhoul extends AbstractGhoul {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return ghoulAttributes()
-            .add(Attributes.MAX_HEALTH, 35.0D)
-            .add(Attributes.ATTACK_DAMAGE, 6.0D);
+        return ghoulAttributes(35.0D, 6.0D);
     }
 
     @Override
@@ -133,15 +127,7 @@ public class DepthsGhoul extends AbstractGhoul {
     @Override
     public boolean doHurtTarget(Entity target) {
         boolean hurt = super.doHurtTarget(target);
-        if (hurt && target instanceof LivingEntity living && !EffectHooks.isCoraliumImmune(living)
-                && (ACConfig.shouldInfect.get() || isInAbyssalWasteland())) {
-            living.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, 100, 0));
-        }
+        if (hurt) Infection.byCarrierOfCoralium(target);
         return hurt;
-    }
-
-    private boolean isInAbyssalWasteland() {
-        return level().dimension().location().getNamespace().equals("abyssalcraft")
-            && level().dimension().location().getPath().equals("abyssal_wasteland");
     }
 }

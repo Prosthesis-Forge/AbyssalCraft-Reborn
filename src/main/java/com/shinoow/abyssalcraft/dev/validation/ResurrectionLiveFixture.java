@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.dev.validation;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.ritual.behavior.ResurrectionBehavior;
 import com.shinoow.abyssalcraft.core.ritual.RitualHost;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
@@ -64,7 +64,7 @@ public final class ResurrectionLiveFixture {
                 return false;
             });
         expectSpawnFailure(() -> failure.complete(null, level, altar, null, failedHost));
-        require(failedSpawn[0] != null && failedSpawn[0].getType() == LegacyEntities.GREATER_DREAD_SPAWN.get(),
+        require(failedSpawn[0] != null && failedSpawn[0].getType() == CommonEntities.GREATER_DREAD_SPAWN.get(),
             "forced degradation did not replace the deserialized entity");
         require(snapshots.find(snapshotName) != null,
             "failed addFreshEntity removed the snapshot");
@@ -77,7 +77,7 @@ public final class ResurrectionLiveFixture {
         require(successfulHost.ritualCenter().isEmpty(), "successful completion retained the ritual center");
         require(level.getEntitiesOfClass(Mob.class, new AABB(altar).inflate(8.0D),
             entity -> ENTITY_NAME.equals(entity.getName().getString())
-                && entity.getType() == LegacyEntities.GREATER_DREAD_SPAWN.get()).size() == 1,
+                && entity.getType() == CommonEntities.GREATER_DREAD_SPAWN.get()).size() == 1,
             "successful addFreshEntity did not publish the degraded replacement");
 
         cleanup(level, altar);

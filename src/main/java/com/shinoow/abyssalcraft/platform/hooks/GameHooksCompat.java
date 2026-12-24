@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.ShadowConversion;
+import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
@@ -33,6 +34,7 @@ import net.minecraftforge.event.entity.living.BabyEntitySpawnEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityTeleportEvent;
 import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.event.AnvilUpdateEvent;
@@ -48,6 +50,7 @@ import net.minecraftforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
@@ -71,6 +74,9 @@ public final class GameHooksCompat {
     /** Subscribe the knowledge event hooks to the game/runtime event bus. Server + client safe. */
     public static void attach() {
         EventBuses.game().addListener((LivingDeathEvent event) -> onLivingDeath(event));
+        EventBuses.game().addListener((EntityJoinLevelEvent event) -> {
+            if (!event.getLevel().isClientSide()) Hardcore.toughen(event.getEntity());
+        });
         EventBuses.game().addListener((AdvancementEvent.AdvancementEarnEvent event) -> onAdvancementEarned(event));
         EventBuses.game().addListener((RegisterCommandsEvent event) -> KnowledgeCommand.register(event.getDispatcher()));
         EventBuses.game().addListener((AnvilUpdateEvent event) -> onAnvilUpdate(event));

@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.content.machine.Machines;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlockEntity;
@@ -83,8 +83,8 @@ public final class MachineFixture {
     private static void runPedestal(ServerLevel level, BlockPos pos) {
         level.setBlockAndUpdate(pos, RendingPedestals.RENDING_PEDESTAL.get().defaultBlockState());
         RendingPedestalBlockEntity pedestal = (RendingPedestalBlockEntity) level.getBlockEntity(pos);
-        LivingEntity shadow = creature(level, pos.east(3), LegacyEntities.SHADOW_CREATURE.get());
-        LivingEntity zombie = creature(level, pos.west(3), LegacyEntities.ABYSSAL_ZOMBIE.get());
+        LivingEntity shadow = creature(level, pos.east(3), CommonEntities.SHADOW_CREATURE.get());
+        LivingEntity zombie = creature(level, pos.west(3), CommonEntities.ABYSSAL_ZOMBIE.get());
         try {
             for (RendingRecipe energy : RendingRecipe.all(level)) {
                 require(Rending.matches(energy, shadow) == energy.energy().equals("shadow"),

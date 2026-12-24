@@ -18,7 +18,7 @@ public final class CreatureBlockData {
         tags.entity("coralium_plague_carriers", "abyssalzombie", "coraliumsquid", "depths_ghoul", "dragonminion");
         tags.entity("dread_plague_carriers", "dreadling", "dreadspawn", "greaterdreadspawn", "lesserdreadbeast",
             "dreaded_ghoul", "dreadguard", "chagaroth", "chagarothfist", "chagarothspawn",
-            "demon_chicken", "demon_cow", "demon_pig", "demon_sheep");
+            "demon_chicken", "demon_cow", "demon_pig", "demon_sheep", "dreaded_abyssalnite_golem");
     }
 
     public static void loot(BlockLoot loot) {

@@ -15,9 +15,7 @@ import net.minecraft.world.level.LevelAccessor;
 
 import com.shinoow.abyssalcraft.content.creature.projectile.InkProjectile;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.content.plague.Infection;
 
 public final class CoraliumSquid extends Squid implements RangedAttackMob {
 
@@ -33,9 +31,7 @@ public final class CoraliumSquid extends Squid implements RangedAttackMob {
 
     @Override
     public void push(Entity entity) {
-        if (!level().isClientSide() && entity instanceof LivingEntity living && !EffectHooks.isCoraliumImmune(living)) {
-            living.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, 100, 0));
-        }
+        if (!level().isClientSide()) Infection.coralium(entity);
         super.push(entity);
     }
 
