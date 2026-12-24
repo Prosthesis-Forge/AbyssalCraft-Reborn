@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
-import com.shinoow.abyssalcraft.core.block.BlockParticles;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 import com.shinoow.abyssalcraft.core.energy.IEnergyCollector;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
@@ -12,7 +11,6 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -41,8 +39,8 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
     public void serverTick() {
         if (!(level instanceof ServerLevel server)) return;
         if (cooldown > 0) {
-            if (--cooldown % 20 == 0) BlockParticles.show(server, worldPosition, 1.0D, ParticleTypes.LAVA);
-            setChanged();
+            if (--cooldown == 0) markUpdated();
+            else setChanged();
         }
         if (PEUtils.transferToItem(this, getStoredItem(), ITEM_TRANSFER_QUANTA) > 0) setChanged();
         collectDeadTargets();
@@ -50,8 +48,13 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
         if (collectionLimit >= getMaxEnergy() / 5) {
             collectionLimit = 0;
             cooldown = cooldownTicks(tier());
-            setChanged();
+            markUpdated();
         }
+    }
+
+    /** Whether it rests before it collects again. Clients know it as well. */
+    boolean isResting() {
+        return cooldown > 0;
     }
 
     private void refreshTargets(ServerLevel level) {

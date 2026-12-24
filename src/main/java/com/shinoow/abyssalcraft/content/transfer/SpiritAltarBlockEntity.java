@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.transfer;
 
 import com.shinoow.abyssalcraft.content.creature.misc.SpiritItem;
 import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
-import com.shinoow.abyssalcraft.core.block.BlockParticles;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
@@ -13,7 +12,6 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -113,8 +111,7 @@ public final class SpiritAltarBlockEntity extends ACBlockEntity implements Ticki
             case APPLY -> {
                 enabled = !enabled;
                 markUpdated();
-                BlockParticles.show(player.serverLevel(), worldPosition, 1.0D,
-                    enabled ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.ANGRY_VILLAGER);
+                level.blockEvent(worldPosition, getBlockState().getBlock(), 0, 0);
                 yield enabled ? "enabled" : "disabled";
             }
             case CLEAR -> {

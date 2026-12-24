@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
+import com.shinoow.abyssalcraft.core.block.BlockParticles;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -37,11 +38,17 @@ public final class SpiritAltarBlock extends Block implements EntityBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (level.getBlockEntity(pos) instanceof SpiritAltarBlockEntity altar && altar.isEnabled()) {
-            level.addParticle(ParticleTypes.SOUL_FIRE_FLAME, pos.getX() + 0.5, pos.getY() + 0.7,
-                pos.getZ() + 0.5, 0.0, 0.0, 0.0);
-            level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.7,
-                pos.getZ() + 0.5, 0.0, 0.0, 0.0);
+            BlockParticles.show(level, pos, 0.7D, ParticleTypes.SOUL_FIRE_FLAME, ParticleTypes.SMOKE);
         }
+    }
+
+    /** Shows the players around that the altar was switched on or off. */
+    @Override
+    public boolean triggerEvent(BlockState state, Level level, BlockPos pos, int event, int data) {
+        if (level.isClientSide() && level.getBlockEntity(pos) instanceof SpiritAltarBlockEntity altar) {
+            BlockParticles.show(level, pos, 1.0D, altar.isEnabled() ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.ANGRY_VILLAGER);
+        }
+        return true;
     }
 
     @Override

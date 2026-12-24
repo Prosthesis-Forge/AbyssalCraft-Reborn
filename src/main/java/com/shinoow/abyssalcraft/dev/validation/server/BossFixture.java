@@ -14,9 +14,10 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
 
+import java.util.List;
 import java.util.function.Predicate;
 
-/** Checks the breaths, and what J'zahar does to foes and rivals. */
+/** Checks the breaths and deaths of the bosses, and what J'zahar does to foes and rivals. */
 public final class BossFixture extends StageFixture {
 
     private BossFixture(ServerLevel level) {
@@ -32,6 +33,8 @@ public final class BossFixture extends StageFixture {
         fixture.clean(() -> fixture.breath(BossEntities.SACTHOTH.get(), 3, blind));
         fixture.clean(() -> fixture.breath(CommonEntities.SHADOW_BEAST.get(), 3, blind));
         fixture.clean(fixture::gatekeeper);
+        List.of(BossEntities.CHAGAROTH, BossEntities.SACTHOTH, BossEntities.DRAGON_BOSS, BossEntities.JZAHAR)
+            .forEach(boss -> fixture.clean(() -> fixture.death(boss.get())));
         System.out.println("RR_BOSS_OK");
     }
 
@@ -67,6 +70,14 @@ public final class BossFixture extends StageFixture {
             require(cow.getHealth() < 1000.0F, "J'zahar never shouts");
             require(!level.getEntitiesOfClass(Implosion.class, new AABB(pos).inflate(32.0D)).isEmpty(), "J'zahar conjures no implosion");
         }
+    }
+
+    /** A boss dies slowly, and leaves its loot at the end. */
+    private void death(EntityType<? extends Mob> type) {
+        Mob boss = add(type, pos);
+        boss.setHealth(0.0F);
+        tick(boss, 1000);
+        require(boss.isRemoved(), "a dying " + EntityType.getKey(type) + " remains");
     }
 
     private static void require(boolean condition, String message) {

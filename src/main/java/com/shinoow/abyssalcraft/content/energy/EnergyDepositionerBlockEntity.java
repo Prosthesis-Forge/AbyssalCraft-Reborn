@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.energy;
 import com.shinoow.abyssalcraft.content.building.DarklandsBlocks;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
-import com.shinoow.abyssalcraft.core.block.BlockParticles;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
@@ -20,7 +19,6 @@ import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -94,13 +92,11 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
             if (!accepts(getItem(SLOT_TABLET))) return;
             processingStack = removeItemNoUpdate(SLOT_TABLET);
             processingTime = 0;
+            markUpdated();
         }
         float energy = StoneTabletStorage.potentialEnergy(processingStack);
         float released = energy * processingTime / PROCESS_DURATION;
         processingTime++;
-        if (processingTime % 5 == 0 && level instanceof ServerLevel server) {
-            BlockParticles.show(server, worldPosition, 0.9D, ParticleTypes.PORTAL);
-        }
         addEnergy(energy * processingTime / PROCESS_DURATION - released);
         if (processingTime < PROCESS_DURATION) {
             setChanged();
@@ -113,6 +109,11 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
         }
         items.set(SLOT_EMPTIED, emptied);
         markUpdated();
+    }
+
+    /** Whether it empties a tablet. Clients know it as well. */
+    boolean isWorking() {
+        return !processingStack.isEmpty();
     }
 
     /** Turns land around into Darklands, the faster the more there already is, and returns how many columns are Darklands then. */

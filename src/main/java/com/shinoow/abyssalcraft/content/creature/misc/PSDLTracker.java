@@ -71,7 +71,7 @@ public class PSDLTracker extends ACSimpleEntity {
             setDeltaMovement(Math.cos(angle) * speed, vertical, Math.sin(angle) * speed);
         }
 
-        if (ACConfig.particleEntity.get()) {
+        if (level().isClientSide() && ACConfig.particleEntity.get()) {
             var particle = isInWater() ? ParticleTypes.BUBBLE : ParticleTypes.SMOKE;
             level().addParticle(particle, getX() - getDeltaMovement().x * 0.25D,
                 getY() - getDeltaMovement().y * 0.25D - 0.5D,

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Supplier;
 
@@ -61,13 +62,14 @@ public abstract class BossMob extends ACBossMob {
         if (level().isClientSide()) {
             deathTime = getACDeathTime();
             setDeltaMovement(0.0D, 0.0D, 0.0D);
+            if (ACConfig.particleEntity.get()) showDeath(deathTime);
             return;
         }
         int acDeathTime = getACDeathTime() + 1;
         setSyncedDeathTime(acDeathTime);
         deathTime = acDeathTime;
         setDeltaMovement(0.0D, 0.0D, 0.0D);
-        tickDeathEffects((ServerLevel) level(), acDeathTime);
+        if (awardsExperience(acDeathTime)) ExperienceOrb.award((ServerLevel) level(), position(), 500);
         tickACDeath(acDeathTime);
         if (acDeathTime >= duration && !isRemoved()) {
             announcePhase("defeated");
@@ -78,59 +80,50 @@ public abstract class BossMob extends ACBossMob {
 
     protected void tickACDeath(int deathTick) {}
 
-    private void tickDeathEffects(ServerLevel server, int deathTick) {
-        if (awardsExperience(deathTick)) {
-            ExperienceOrb.award(server, position(), 500);
-        }
-        if (!ACConfig.particleEntity.get()) return;
-        switch (kind) {
-            case CHAGAROTH -> sendDeathParticles(server, deathTick, ParticleTypes.FLAME, ParticleTypes.LAVA,
-                ParticleTypes.LARGE_SMOKE);
-            case SACTHOTH -> sendDeathParticles(server, deathTick, ParticleTypes.SMOKE, ParticleTypes.LARGE_SMOKE,
-                ParticleTypes.EXPLOSION);
-            case DRAGON_BOSS -> {
-                if (deathTick >= 180) sendDeathParticles(server, deathTick, ParticleTypes.EXPLOSION_EMITTER);
-            }
-            case JZAHAR -> tickJzaharDeathParticles(server, deathTick);
-        }
-    }
-
     private boolean awardsExperience(int deathTick) {
         return (kind == BossKind.JZAHAR ? deathTick > 750 : deathTick > 150)
             && deathTick % 5 == 0;
     }
 
-    private void sendDeathParticles(ServerLevel server, int deathTick, ParticleOptions... particles) {
-        if (deathTick > 200) return;
-        double x = getX() + (getRandom().nextDouble() - 0.5D) * 8.0D;
-        double y = getY() + 2.0D + (getRandom().nextDouble() - 0.5D) * 4.0D;
-        double z = getZ() + (getRandom().nextDouble() - 0.5D) * 8.0D;
-        for (ParticleOptions particle : particles) server.sendParticles(particle, x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-        if (deathTick >= 190) server.sendParticles(ParticleTypes.EXPLOSION_EMITTER,
-            x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+    /** Shows one tick of the death on a client. */
+    private void showDeath(int time) {
+        switch (kind) {
+            case CHAGAROTH -> burst(time, ParticleTypes.FLAME, ParticleTypes.LAVA, ParticleTypes.LARGE_SMOKE);
+            case SACTHOTH -> burst(time, ParticleTypes.SMOKE, ParticleTypes.LARGE_SMOKE, ParticleTypes.EXPLOSION);
+            case DRAGON_BOSS -> {
+                if (time >= 180) burst(time, ParticleTypes.EXPLOSION_EMITTER);
+            }
+            case JZAHAR -> smoulder(time);
+        }
     }
 
-    private void sendDeathParticles(ServerLevel server, int deathTick, ParticleOptions particle) {
-        double x = getX() + (getRandom().nextDouble() - 0.5D) * 8.0D;
-        double y = getY() + 2.0D + (getRandom().nextDouble() - 0.5D) * 4.0D;
-        double z = getZ() + (getRandom().nextDouble() - 0.5D) * 8.0D;
-        server.sendParticles(particle, x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+    /** Shows particles at one random place in the body, and an explosion there at the end. */
+    private void burst(int time, ParticleOptions... particles) {
+        Vec3 place = position().add((random.nextDouble() - 0.5D) * 8.0D, 2.0D + (random.nextDouble() - 0.5D) * 4.0D,
+            (random.nextDouble() - 0.5D) * 8.0D);
+        for (ParticleOptions particle : particles) show(particle, place);
+        if (time >= 190) show(ParticleTypes.EXPLOSION_EMITTER, place);
     }
 
-    private void tickJzaharDeathParticles(ServerLevel server, int deathTick) {
-        if (deathTick < 800) server.sendParticles(ParticleTypes.LARGE_SMOKE,
-            getX(), getY() + 1.5D, getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-        if (deathTick < 400) server.sendParticles(ParticleTypes.LARGE_SMOKE,
-            getX(), getY() + 2.5D, getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-        if (deathTick >= 100 && deathTick < 400) {
-            server.sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 1, 1.5D, 1.0D, 1.5D, 0.0D);
+    private void smoulder(int time) {
+        Vec3 chest = position().add(0.0D, 1.5D, 0.0D);
+        Vec3 head = position().add(0.0D, 2.5D, 0.0D);
+        show(ParticleTypes.LARGE_SMOKE, chest);
+        if (time < 400) show(ParticleTypes.LARGE_SMOKE, head);
+        if (time >= 100 && time < 400) show(ParticleTypes.SMOKE, around());
+        if (time >= 200 && time < 400) {
+            show(ParticleTypes.LARGE_SMOKE, around());
+            show(ParticleTypes.LAVA, head);
         }
-        if (deathTick >= 200 && deathTick < 400) {
-            server.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY(), getZ(), 1, 1.5D, 1.0D, 1.5D, 0.0D);
-            server.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2.5D, getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-        }
-        if (deathTick >= 790) server.sendParticles(ParticleTypes.EXPLOSION_EMITTER,
-            getX(), getY() + 1.5D, getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        if (time >= 790) show(ParticleTypes.EXPLOSION_EMITTER, chest);
+    }
+
+    private Vec3 around() {
+        return position().add(random.nextGaussian() * 1.5D, random.nextGaussian(), random.nextGaussian() * 1.5D);
+    }
+
+    private void show(ParticleOptions particle, Vec3 place) {
+        level().addParticle(particle, place.x, place.y, place.z, 0.0D, 0.0D, 0.0D);
     }
 
     @Override

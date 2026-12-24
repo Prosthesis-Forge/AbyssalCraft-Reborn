@@ -1,9 +1,12 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.core.block.BlockParticles;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -40,6 +43,13 @@ public class EnergyDepositionerBlock extends EnergyDropBlock implements EntityBl
         return level.isClientSide() || type != EnergyBlocks.ENERGY_DEPOSITIONER_BE.get()
             ? null
             : TickingBlockEntity.serverTicker();
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof EnergyDepositionerBlockEntity depositioner && depositioner.isWorking()) {
+            BlockParticles.show(level, pos, 0.9D, ParticleTypes.PORTAL);
+        }
     }
 
     @Override

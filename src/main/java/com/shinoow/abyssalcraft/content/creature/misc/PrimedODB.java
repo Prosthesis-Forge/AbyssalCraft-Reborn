@@ -79,9 +79,11 @@ public class PrimedODB extends ACSimpleEntity {
                 return;
             }
             beginDetonation();
-        } else if (ACConfig.particleEntity.get() && level() instanceof ServerLevel server) {
-            server.sendParticles(core ? ParticleTypes.CRIMSON_SPORE : ParticleTypes.PORTAL,
-                getX(), getY() + 0.5D, getZ(), 10, 0.0D, 0.0D, 0.0D, 0.1D);
+        } else if (level().isClientSide() && ACConfig.particleEntity.get()) {
+            for (int index = 0; index < 10; index++) {
+                level().addParticle(core ? ParticleTypes.CRIMSON_SPORE : ParticleTypes.PORTAL, getX(), getY() + 0.5D, getZ(),
+                    random.nextGaussian() * 0.1D, random.nextGaussian() * 0.1D, random.nextGaussian() * 0.1D);
+            }
         }
     }
 

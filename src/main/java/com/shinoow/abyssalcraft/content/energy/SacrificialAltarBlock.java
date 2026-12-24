@@ -1,10 +1,13 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.core.block.BlockParticles;
 import com.shinoow.abyssalcraft.core.block.DisplayedItem;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -39,6 +42,13 @@ public final class SacrificialAltarBlock extends TieredEnergyBlock {
         return level.isClientSide() || type != EnergyBlocks.SACRIFICIAL_ALTAR_BE.get()
             ? null
             : TickingBlockEntity.serverTicker();
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(4) == 0 && level.getBlockEntity(pos) instanceof SacrificialAltarBlockEntity altar && altar.isResting()) {
+            BlockParticles.show(level, pos, 1.0D, ParticleTypes.LAVA);
+        }
     }
 
     @Override
