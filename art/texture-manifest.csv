@@ -517,16 +517,16 @@ armor/ghoul/leather_1,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼,�
 armor/ghoul/leather_1_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
 armor/ghoul/leather_2,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼,模型为占位方块，等模型与 UV 定稿
 armor/ghoul/leather_2_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,食尸鬼（覆盖层）,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/base_1,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/base_1_overlay,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/base_2,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/base_2_overlay,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/chainmail_1,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/chainmail_2,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/leather_1,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/leather_1_overlay,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/leather_2,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
-armor/skeleton_goliath/leather_2_overlay,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/base_1,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/base_1_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/base_2,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/base_2_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/chainmail_1,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/chainmail_2,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/leather_1,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/leather_1_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/leather_2,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
+armor/skeleton_goliath/leather_2_overlay,128x64,1,护甲穿戴层,9,已绘制待确认,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
 models/armor/abyssalnite_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,渊素层#1护甲纹理,
 models/armor/abyssalnite_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,渊素层#2护甲纹理,
 models/armor/depths_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,深渊层#1护甲纹理,
@@ -543,21 +543,21 @@ models/armor/plated_coralium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确�
 models/armor/plated_coralium_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,镀层珊瑚层#2护甲纹理,
 models/armor/refined_coralium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,精炼珊瑚层#1护甲纹理,
 models/armor/refined_coralium_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,精炼珊瑚层#2护甲纹理,
-model/abyssal_zombie,64x32,1,实体皮肤,9,占位,,深渊僵尸,模型为占位方块，等模型与 UV 定稿
-model/abyssal_zombie_eyes,64x32,1,实体皮肤,9,占位,,深渊僵尸（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/anti/abyssal_zombie,64x32,1,实体皮肤,9,占位,,反物质深渊僵尸,模型为占位方块，等模型与 UV 定稿
+model/abyssal_zombie,64x32,1,实体皮肤,9,已绘制待确认,,深渊僵尸,模型为占位方块，等模型与 UV 定稿
+model/abyssal_zombie_eyes,64x32,1,实体皮肤,9,已绘制待确认,,深渊僵尸（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/anti/abyssal_zombie,64x64,1,实体皮肤,9,已绘制待确认,,反物质深渊僵尸,模型为占位方块，等模型与 UV 定稿
 model/anti/abyssal_zombie_old,64x32,1,实体皮肤,9,占位,,反物质深渊僵尸,模型为占位方块，等模型与 UV 定稿
-model/anti/bat,64x64,1,实体皮肤,9,占位,,反物质蝙蝠,模型为占位方块，等模型与 UV 定稿
-model/anti/chicken,64x32,1,实体皮肤,9,占位,,反物质鸡,模型为占位方块，等模型与 UV 定稿
-model/anti/cow,64x32,1,实体皮肤,9,占位,,反物质牛,模型为占位方块，等模型与 UV 定稿
-model/anti/creeper,64x32,1,实体皮肤,9,占位,,反物质苦力怕,模型为占位方块，等模型与 UV 定稿
+model/anti/bat,64x64,1,实体皮肤,9,已绘制待确认,,反物质蝙蝠,模型为占位方块，等模型与 UV 定稿
+model/anti/chicken,64x32,1,实体皮肤,9,已绘制待确认,,反物质鸡,模型为占位方块，等模型与 UV 定稿
+model/anti/cow,64x32,1,实体皮肤,9,已绘制待确认,,反物质牛,模型为占位方块，等模型与 UV 定稿
+model/anti/creeper,64x32,1,实体皮肤,9,已绘制待确认,,反物质苦力怕,模型为占位方块，等模型与 UV 定稿
 model/anti/depths_ghoul,128x64,1,实体皮肤,9,已绘制待确认,,深渊食尸鬼,模型为占位方块，等模型与 UV 定稿
-model/anti/pig,64x32,1,实体皮肤,9,占位,,反物质猪,模型为占位方块，等模型与 UV 定稿
-model/anti/skeleton,64x32,1,实体皮肤,9,占位,,反物质骷髅,模型为占位方块，等模型与 UV 定稿
-model/anti/spider,64x32,1,实体皮肤,9,占位,,反物质蜘蛛,模型为占位方块，等模型与 UV 定稿
-model/anti/spider_eyes,64x32,1,实体皮肤,9,占位,,反物质蜘蛛（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/anti/steve,64x32,1,实体皮肤,9,占位,,反物质玩家,模型为占位方块，等模型与 UV 定稿
-model/anti/zombie,64x64,1,实体皮肤,9,占位,,反物质僵尸,模型为占位方块，等模型与 UV 定稿
+model/anti/pig,64x32,1,实体皮肤,9,已绘制待确认,,反物质猪,模型为占位方块，等模型与 UV 定稿
+model/anti/skeleton,64x32,1,实体皮肤,9,已绘制待确认,,反物质骷髅,模型为占位方块，等模型与 UV 定稿
+model/anti/spider,64x32,1,实体皮肤,9,已绘制待确认,,反物质蜘蛛,模型为占位方块，等模型与 UV 定稿
+model/anti/spider_eyes,64x32,1,实体皮肤,9,已绘制待确认,,反物质蜘蛛（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/anti/steve,64x64,1,实体皮肤,9,已绘制待确认,,反物质玩家,模型为占位方块，等模型与 UV 定稿
+model/anti/zombie,64x64,1,实体皮肤,9,已绘制待确认,,反物质僵尸,模型为占位方块，等模型与 UV 定稿
 model/black_hole,256x256,1,实体皮肤,9,占位,,黑洞,模型为占位方块，等模型与 UV 定稿
 model/blocks/odb,128x128,1,实体皮肤,9,占位,,湮灭死亡炸弹,模型为占位方块，等模型与 UV 定稿
 model/boss/chagaroth,256x256,1,实体皮肤,9,已绘制待确认,,恐惧野兽查伽洛斯,模型为占位方块，等模型与 UV 定稿
@@ -571,15 +571,15 @@ model/boss/sacthoth_glowmask,128x128,1,实体皮肤,9,已绘制待确认,,萨克
 model/chagarothfist,64x64,1,实体皮肤,9,已绘制待确认,,查伽洛斯之拳,模型为占位方块，等模型与 UV 定稿
 model/compass_tentacle,16x16,1,实体皮肤,9,已绘制待确认,,指南针触手,模型为占位方块，等模型与 UV 定稿
 model/coralium_fireball,16x16,1,实体皮肤,9,占位,,珊瑚火球实体纹理,模型为占位方块，等模型与 UV 定稿
-model/coraliumsquid,64x32,1,实体皮肤,9,占位,,珊瑚侵染鱿鱼,模型为占位方块，等模型与 UV 定稿
-model/coraliumsquid_eyes,64x32,1,实体皮肤,9,占位,,珊瑚侵染鱿鱼（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/coraliumsquid,64x32,1,实体皮肤,9,已绘制待确认,,珊瑚侵染鱿鱼,模型为占位方块，等模型与 UV 定稿
+model/coraliumsquid_eyes,64x32,1,实体皮肤,9,已绘制待确认,,珊瑚侵染鱿鱼（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/corarrow,32x32,1,实体皮肤,9,占位,,珊瑚箭实体纹理,模型为占位方块，等模型与 UV 定稿
 model/cudgel,32x32,1,实体皮肤,9,占位,,棍棒,模型为占位方块，等模型与 UV 定稿
-model/demon_chicken,128x64,1,实体皮肤,9,占位,,恶魔鸡,模型为占位方块，等模型与 UV 定稿
-model/demon_cow,128x64,1,实体皮肤,9,占位,,恶魔牛,模型为占位方块，等模型与 UV 定稿
-model/demon_pig,128x64,1,实体皮肤,9,占位,,恶魔猪,模型为占位方块，等模型与 UV 定稿
-model/demon_sheep,128x64,1,实体皮肤,9,占位,,恶魔羊,模型为占位方块，等模型与 UV 定稿
-model/demon_sheep_fur,128x64,1,实体皮肤,9,占位,,恶魔羊,模型为占位方块，等模型与 UV 定稿
+model/demon_chicken,64x32,1,实体皮肤,9,已绘制待确认,,恶魔鸡,模型为占位方块，等模型与 UV 定稿
+model/demon_cow,64x32,1,实体皮肤,9,已绘制待确认,,恶魔牛,模型为占位方块，等模型与 UV 定稿
+model/demon_pig,64x32,1,实体皮肤,9,已绘制待确认,,恶魔猪,模型为占位方块，等模型与 UV 定稿
+model/demon_sheep,64x32,1,实体皮肤,9,已绘制待确认,,恶魔羊,模型为占位方块，等模型与 UV 定稿
+model/demon_sheep_fur,64x32,1,实体皮肤,9,已绘制待确认,,恶魔羊,模型为占位方块，等模型与 UV 定稿
 model/dread_spawn,64x32,1,实体皮肤,9,已绘制待确认,,恐惧孳生体,模型为占位方块，等模型与 UV 定稿
 model/dread_tentacle,16x16,1,实体皮肤,9,已绘制待确认,,恐惧触手实体纹理,模型为占位方块，等模型与 UV 定稿
 model/dreaded_fireball,16x16,1,实体皮肤,9,占位,,恐惧火球实体纹理,模型为占位方块，等模型与 UV 定稿
