@@ -2,16 +2,16 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.content.block.energy.InventoryEnergyBlockEntity;
-import com.shinoow.abyssalcraft.content.blockentity.base.TickingBlockEntity;
-import com.shinoow.abyssalcraft.content.item.ritual.StaffOfRendingItem;
-import com.shinoow.abyssalcraft.content.recipe.rending.RendingRecipe;
-import com.shinoow.abyssalcraft.platform.ContainerCompat;
-import com.shinoow.abyssalcraft.platform.DataRecipeCompat;
-import com.shinoow.abyssalcraft.registry.ModRecipes;
-import com.shinoow.abyssalcraft.system.energy.IEnergyContainerItem;
-import com.shinoow.abyssalcraft.system.energy.PEUtils;
-import com.shinoow.abyssalcraft.system.rending.RendingEnergyType;
+import com.shinoow.abyssalcraft.content.energy.InventoryEnergyBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.content.ritual.item.StaffOfRendingItem;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
+import com.shinoow.abyssalcraft.core.energy.PEUtils;
+import com.shinoow.abyssalcraft.core.ritual.RendingEnergyType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -82,11 +82,11 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
         produceOutputs(DataRecipeCompat.allOfType(level, ModRecipes.RENDING.get()));
     }
 
-    void transferInputEnergy() {
+    public void transferInputEnergy() {
         PEUtils.transferFromItem(getItem(SLOT_ENERGY), this, 20.0F);
     }
 
-    void drainStaffLedgers() {
+    public void drainStaffLedgers() {
         ItemStack stack = getItem(SLOT_STAFF);
         if (!(stack.getItem() instanceof StaffOfRendingItem staff)) return;
         boolean changed = false;
@@ -125,7 +125,7 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
         return true;
     }
 
-    void produceOutputs(List<RendingRecipe> recipes) {
+    public void produceOutputs(List<RendingRecipe> recipes) {
         for (RendingEnergyType type : RendingEnergyType.values()) {
             RendingRecipe recipe = recipes.stream()
                 .filter(candidate -> RendingEnergyType.fromRecipe(candidate).orElse(null) == type

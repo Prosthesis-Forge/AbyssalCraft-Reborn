@@ -16,12 +16,12 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.content.item.bag.CrystalBagStorage;
-import com.shinoow.abyssalcraft.content.item.book.NecronomiconItem;
-import com.shinoow.abyssalcraft.content.recipe.materialization.MaterializationRecipe;
-import com.shinoow.abyssalcraft.platform.ContainerCompat;
-import com.shinoow.abyssalcraft.platform.DataRecipeCompat;
-import com.shinoow.abyssalcraft.platform.ItemDataCompat;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
+import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
+import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 public final class MaterializerMenu extends AbstractContainerMenu {
 

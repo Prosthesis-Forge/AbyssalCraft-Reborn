@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.ACBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 
 /**
  * Research Table block entity (owned by PC-8, Stage C2a).

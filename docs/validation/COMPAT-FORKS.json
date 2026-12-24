@@ -264,18 +264,18 @@
       ],
       "consumer": "knowledge/gameplay hooks"
     },
-    "IgniteCompat": {
-      "families": [
-        "V-WORLD"
-      ],
-      "consumer": "ignition consumers"
-    },
     "IMCCompat": {
       "families": [
         "L-BUS",
         "L-REG"
       ],
       "consumer": "integration bootstrap"
+    },
+    "IgniteCompat": {
+      "families": [
+        "V-WORLD"
+      ],
+      "consumer": "ignition consumers"
     },
     "InteractiveBlockCompat": {
       "families": [
@@ -314,6 +314,14 @@
       ],
       "consumer": "ModBootstrapCompat"
     },
+    "LineRenderCompat": {
+      "families": [
+        "L-BUS",
+        "L-HOOK",
+        "V-RENDER"
+      ],
+      "consumer": "LineEffectRenderer / ModBootstrapCompat"
+    },
     "LiquidAntimatterCompat": {
       "families": [
         "L-BUS",
@@ -341,14 +349,6 @@
       ],
       "consumer": "machine automation"
     },
-    "LineRenderCompat": {
-      "families": [
-        "L-BUS",
-        "L-HOOK",
-        "V-RENDER"
-      ],
-      "consumer": "LineEffectRenderer / ModBootstrapCompat"
-    },
     "MachineItemCompat": {
       "families": [
         "L-REG",
@@ -370,12 +370,6 @@
       ],
       "consumer": "menu hosts"
     },
-    "ResearchAdvancementCompat": {
-      "families": [
-        "V-DATA"
-      ],
-      "consumer": "knowledge hooks, commands and Patchouli research progression"
-    },
     "MenuHostCapabilityCompat": {
       "families": [
         "L-REG"
@@ -387,6 +381,12 @@
         "V-DATA"
       ],
       "consumer": "Remnant offers"
+    },
+    "MineshaftCorridorMixin": {
+      "families": [
+        "V-MIXIN"
+      ],
+      "consumer": "structure loot"
     },
     "MobEffectCompat": {
       "families": [
@@ -408,18 +408,18 @@
       ],
       "consumer": "loader mod discovery"
     },
-    "ModelPartRenderCompat": {
-      "families": [
-        "V-RENDER"
-      ],
-      "consumer": "entity models"
-    },
     "ModRegistrar": {
       "families": [
         "L-BUS",
         "L-REG"
       ],
       "consumer": "all content registrars"
+    },
+    "ModelPartRenderCompat": {
+      "families": [
+        "V-RENDER"
+      ],
+      "consumer": "entity models"
     },
     "NetworkChannel": {
       "families": [
@@ -463,6 +463,12 @@
       ],
       "consumer": "recipe display integration"
     },
+    "RecipeManagerCompatMixin": {
+      "families": [
+        "V-MIXIN"
+      ],
+      "consumer": "recipe loading"
+    },
     "RecipeSerializerCompat": {
       "families": [
         "L-REG",
@@ -476,6 +482,12 @@
         "V-RECIPE"
       ],
       "consumer": "rending recipes"
+    },
+    "ResearchAdvancementCompat": {
+      "families": [
+        "V-DATA"
+      ],
+      "consumer": "knowledge hooks, commands and Patchouli research progression"
     },
     "RitualTaskCompat": {
       "families": [
@@ -545,6 +557,12 @@
       ],
       "consumer": "structure template loading"
     },
+    "StructurePieceMixin": {
+      "families": [
+        "V-MIXIN"
+      ],
+      "consumer": "structure loot and block replacement"
+    },
     "TamableCompat": {
       "families": [
         "V-ENTITY"
@@ -589,14 +607,6 @@
         "L-HOOK"
       ],
       "consumer": "ModBootstrapCompat"
-    }
-  },
-  "mixinExceptions": {
-    "RecipeManagerCompatMixin": {
-      "families": [
-        "V-RECIPE"
-      ],
-      "reason": "Method descriptors differ across Minecraft versions and the class must stay in the dedicated mixin package."
     }
   }
 }

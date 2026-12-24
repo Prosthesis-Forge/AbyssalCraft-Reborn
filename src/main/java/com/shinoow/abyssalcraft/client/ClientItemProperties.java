@@ -1,18 +1,18 @@
 package com.shinoow.abyssalcraft.client;
 
-import com.shinoow.abyssalcraft.content.item.scroll.ScrollItem;
-import com.shinoow.abyssalcraft.content.item.scroll.ScrollItems;
-import com.shinoow.abyssalcraft.content.item.misc.AntidoteItem;
-import com.shinoow.abyssalcraft.content.item.misc.MiscItems;
-import com.shinoow.abyssalcraft.content.item.ritual.InterdimensionalCageItem;
-import com.shinoow.abyssalcraft.content.item.ritual.RitualItems;
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletStorage;
-import com.shinoow.abyssalcraft.content.item.tablet.TabletItems;
-import com.shinoow.abyssalcraft.content.item.transfer.SpiritTabletStorage;
-import com.shinoow.abyssalcraft.content.item.transfer.TransferContent;
-import com.shinoow.abyssalcraft.content.item.tool.ToolItems;
-import com.shinoow.abyssalcraft.content.item.weapon.SoulReaperItem;
-import com.shinoow.abyssalcraft.content.item.weapon.SoulReaperItems;
+import com.shinoow.abyssalcraft.content.spell.ScrollItem;
+import com.shinoow.abyssalcraft.content.spell.ScrollItems;
+import com.shinoow.abyssalcraft.content.food.AntidoteItem;
+import com.shinoow.abyssalcraft.content.food.MiscItems;
+import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
+import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
+import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
+import com.shinoow.abyssalcraft.content.ritual.item.TabletItems;
+import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
+import com.shinoow.abyssalcraft.content.transfer.TransferContent;
+import com.shinoow.abyssalcraft.content.equipment.ToolItems;
+import com.shinoow.abyssalcraft.content.equipment.SoulReaperItem;
+import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 import net.minecraft.client.renderer.item.ItemProperties;

@@ -11,8 +11,8 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.MachineBlockEntity;
-import com.shinoow.abyssalcraft.content.menu.base.MachineResultSlot;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MachineResultSlot;
 
 public final class CrystallizerMenu extends AbstractContainerMenu {
 

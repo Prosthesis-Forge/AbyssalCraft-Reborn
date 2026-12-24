@@ -19,9 +19,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.TickingBlockEntity;
-import com.shinoow.abyssalcraft.platform.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.MenuCompat;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 /**
  * Sequential Brewing Stand machine block (owned by PC-8, Stage C2a).

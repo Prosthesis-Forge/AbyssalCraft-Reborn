@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
-import com.shinoow.abyssalcraft.content.item.bag.CrystalBagItem;
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletStorage;
-import com.shinoow.abyssalcraft.content.item.transfer.SpiritTabletItem;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItem;
+import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletItem;
+import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
+import com.shinoow.abyssalcraft.content.transfer.SpiritTabletItem;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;

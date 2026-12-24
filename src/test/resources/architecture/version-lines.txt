@@ -98,10 +98,3 @@
 1	dev.validation.server.RitualAltarFormationFixture
 1	dev.validation.world.EntitySpawnStatistics
 4	dev.validation.world.WorldgenPerformanceSampler
-6	platform.mixin.MineshaftCorridorMixin
-1	platform.mixin.PlacedFeatureMixin
-3	platform.mixin.RecipeManagerCompatMixin
-6	platform.mixin.StructurePieceMixin
-1	platform.mixin.StructureStartMixin
-1	platform.mixin.client.BiomeClientVarsMixin
-1	platform.mixin.client.MobEffectClientVarsMixin

@@ -4,7 +4,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 
-import com.shinoow.abyssalcraft.content.menu.base.ContainerMenuBase;
+import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 
 /**
  * Research Table menu (owned by PC-8, Stage C2a).

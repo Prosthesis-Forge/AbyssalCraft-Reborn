@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
-import com.shinoow.abyssalcraft.platform.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.MenuCompat;
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 /**
  * Materializer machine block (owned by PP-3).

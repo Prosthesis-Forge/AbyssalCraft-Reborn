@@ -11,12 +11,12 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.MachineBlockEntity;
-import com.shinoow.abyssalcraft.content.recipe.crystallization.CrystallizationRecipe;
-import com.shinoow.abyssalcraft.platform.DataRecipeCompat;
-import com.shinoow.abyssalcraft.platform.ContainerCompat;
-import com.shinoow.abyssalcraft.platform.MachineItemCompat;
-import com.shinoow.abyssalcraft.registry.ModRecipes;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.core.recipe.CrystallizationRecipe;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 
 /**
  * Crystallizer block entity (owned by PP-2) -- a functional furnace-style machine on the PP-1

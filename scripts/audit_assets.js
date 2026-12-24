@@ -721,9 +721,9 @@ if (oblivionDeathbomb.loader !== '__LOADER__:obj'
     missing.push('Oblivion Deathbomb legacy OBJ model is missing');
 }
 const primedOdbRenderer = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/client/render/entity/effect/PrimedODBRenderer.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/content/creature/client/effect/PrimedODBRenderer.java'), 'utf8');
 const miscRenderers = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/client/render/entity/MiscRenderers.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/content/creature/client/MiscRenderers.java'), 'utf8');
 if (!primedOdbRenderer.includes('TntMinecartRenderer.renderWhiteSolidBlock')
     || !miscRenderers.includes('RitualBlocks.OBLIVION_DEATHBOMB.get().defaultBlockState()')
     || !miscRenderers.includes('RitualBlocks.ODB_CORE.get().defaultBlockState()')) {
@@ -739,7 +739,7 @@ for (const [id, modelPath] of [
     }
 }
 const eliteGeoModel = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/client/render/entity/boss/EliteGeoModel.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/content/creature/client/boss/EliteGeoModel.java'), 'utf8');
 for (const profession of [
     'remnant_librarian', 'remnant_priest', 'remnant_blacksmith',
     'remnant_butcher', 'remnant_banker', 'remnant_master_blacksmith',
@@ -770,11 +770,11 @@ for (const [source, routes] of eyeRoutes) {
     }
 }
 const necronomiconItemSource = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/content/item/book/NecronomiconItem.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/content/knowledge/NecronomiconItem.java'), 'utf8');
 const patchouliBookSource = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/data/gen/PatchouliBookData.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/content/data/PatchouliBookData.java'), 'utf8');
 const patchouliActionSource = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/client/necronomicon/PatchouliActionComponent.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/content/knowledge/client/PatchouliActionComponent.java'), 'utf8');
 if (!necronomiconItemSource.includes('PatchouliNecronomicon.open(bookType)')) {
     missing.push('Necronomicon items do not route normal use through Patchouli');
 }
@@ -797,7 +797,7 @@ if (!patchouliActionSource.includes('lookup.apply(IVariable.wrap(action')
     missing.push('Patchouli Necronomicon action component is incomplete');
 }
 const legacyJeiBackgrounds = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/integration/jei/LegacyJeiBackgrounds.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/compat/jei/LegacyJeiBackgrounds.java'), 'utf8');
 for (const texture of [
     'crystallizer_nei.png', 'materializer_nei.png', 'ritual_nei.png',
     'transformation_ritual_jei.png', 'transmutator_nei.png',
@@ -846,7 +846,7 @@ if (screens !== 13 || !clientSetup.includes('ClientScreenCompat.queuedCount() !=
 }
 
 const entityCatalog = fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/content/entity/legacy/EntityCatalogInvariant.java'), 'utf8');
+    'src/main/java/com/shinoow/abyssalcraft/content/creature/mob/EntityCatalogInvariant.java'), 'utf8');
 const entityMatch = entityCatalog.match(/CONTENT_ENTITIES = Set\.of\(([\s\S]*?)\n    \);/);
 const entities = entityMatch ? [...entityMatch[1].matchAll(/"[a-z0-9_]+"/g)].length : 0;
 const rendererRelay = fs.readFileSync(path.join(ROOT,
@@ -857,11 +857,11 @@ if (entities !== 63 || rendererRelay.includes('ACPlaceholderRenderer')
     missing.push(`faithful entity renderer coverage expected=63 catalog=${entities}`);
 }
 if (fs.existsSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/client/render/entity/ACPlaceholderRenderer.java'))) {
+    'src/main/java/com/shinoow/abyssalcraft/content/creature/client/ACPlaceholderRenderer.java'))) {
     missing.push('placeholder entity renderer remains in production');
 }
 const modelLayers = [...fs.readFileSync(path.join(ROOT,
-    'src/main/java/com/shinoow/abyssalcraft/registry/ModModelLayers.java'), 'utf8')
+    'src/main/java/com/shinoow/abyssalcraft/core/client/ModModelLayers.java'), 'utf8')
     .matchAll(/public static final ModelLayerLocation /g)].length;
 if (modelLayers < 20 || !rendererRelay.includes('Duplicate model layer')) {
     missing.push(`model layer coverage declarations=${modelLayers}`);

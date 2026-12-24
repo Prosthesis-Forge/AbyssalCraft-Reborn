@@ -2,10 +2,10 @@ package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
 import java.util.stream.IntStream;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.InventoryBlockEntity;
-import com.shinoow.abyssalcraft.content.blockentity.base.TickingBlockEntity;
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletStorage;
+import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletItem;
+import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -81,7 +81,7 @@ public class StateTransformerBlockEntity extends InventoryBlockEntity
         }
     }
 
-    void tick(HolderLookup.Provider registries) {
+    public void tick(HolderLookup.Provider registries) {
         if (!StateTransformerTransaction.canProcess(items, mode)) {
             if (processingTime != 0) {
                 processingTime = 0;

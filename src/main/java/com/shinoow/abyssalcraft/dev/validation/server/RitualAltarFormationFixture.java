@@ -1,0 +1,88 @@
+package com.shinoow.abyssalcraft.dev.validation.server;
+
+import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
+import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
+import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
+import com.shinoow.abyssalcraft.content.ritual.RitualPedestalBlockEntity;
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.block.Blocks;
+
+/** Real-level regression for the Necronomicon create-altar action. */
+public final class RitualAltarFormationFixture {
+
+    private RitualAltarFormationFixture() {}
+
+    public static void run(ServerLevel level) {
+        run(level, Blocks.COBBLESTONE.defaultBlockState(), 0, "cobblestone", 520, false);
+        run(level, Blocks.COBBLESTONE.defaultBlockState(), 0, "cross_chunk_cobblestone", 527, false);
+        run(level, Blocks.COBBLESTONE.defaultBlockState(), 0, "obstructed_cobblestone", 536, true);
+    }
+
+    public static void runAbyssalWasteland(ServerLevel level) {
+        run(level, BaseBlocks.ABYSSAL_COBBLESTONE.get().defaultBlockState(), 1,
+            "abyssal_cobblestone", 520, false);
+    }
+
+    public static void runDreadlands(ServerLevel level) {
+        run(level, BaseBlocks.DREADSTONE_COBBLESTONE.get().defaultBlockState(), 2,
+            "dreadstone_cobblestone", 520, false);
+    }
+
+    public static void runOmothol(ServerLevel level) {
+        run(level, BaseBlocks.ETHAXIUM_BRICKS.get().defaultBlockState(), 3,
+            "ethaxium_bricks", 520, false);
+    }
+
+    public static void runDarkRealm(ServerLevel level) {
+        run(level, Blocks.COBBLESTONE.defaultBlockState(), 4,
+            "dark_realm_cobblestone", 520, false);
+    }
+
+    private static void run(ServerLevel level, net.minecraft.world.level.block.state.BlockState material,
+                            int bookType, String label, int coordinate, boolean obstructed) {
+        int y = level.getMaxBuildHeight() - 2;
+        BlockPos center = new BlockPos(coordinate, y, coordinate);
+        BlockPos obstruction = center.offset(RitualAltarFormation.PEDESTAL_OFFSETS.get(0)).east();
+        level.setBlockAndUpdate(center, material);
+        for (BlockPos offset : RitualAltarFormation.PEDESTAL_OFFSETS) {
+            level.setBlockAndUpdate(center.offset(offset), material);
+        }
+        if (obstructed) level.setBlockAndUpdate(obstruction, Blocks.OBSIDIAN.defaultBlockState());
+        try {
+            require(RitualAltarFormation.canCreate(level, center, bookType),
+                "Necronomicon did not recognize the " + label + " ring in " + level.dimension().location());
+            require(RitualAltarFormation.canCreate(level, center, 4),
+                "Abyssalnomicon did not recognize the lower-tier " + label + " ring");
+            require(NecronomiconActions.execute(null, level, center, bookType, InteractionHand.MAIN_HAND)
+                .consumesAction(), "Necronomicon action registry did not create the " + label + " altar");
+            require(level.getBlockState(center).is(RitualBlocks.RITUAL_ALTAR.get())
+                && level.getBlockEntity(center) instanceof RitualAltarBlockEntity,
+                "center did not become a functional ritual altar");
+            for (BlockPos offset : RitualAltarFormation.PEDESTAL_OFFSETS) {
+                BlockPos pedestal = center.offset(offset);
+                require(level.getBlockState(pedestal).is(RitualBlocks.RITUAL_PEDESTAL.get())
+                    && level.getBlockEntity(pedestal) instanceof RitualPedestalBlockEntity,
+                    "ring block did not become a functional ritual pedestal at " + offset);
+            }
+            require(!obstructed || level.getBlockState(obstruction).is(Blocks.OBSIDIAN),
+                "altar formation replaced a block outside the nine designated points");
+            System.out.printf("RR_RITUAL_ALTAR_FORMATION_OK dimension=%s material=%s pedestals=8 book=%d%n",
+                level.dimension().location(), label, bookType);
+        } finally {
+            level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());
+            for (BlockPos offset : RitualAltarFormation.PEDESTAL_OFFSETS) {
+                level.setBlockAndUpdate(center.offset(offset), Blocks.AIR.defaultBlockState());
+            }
+            if (obstructed) level.setBlockAndUpdate(obstruction, Blocks.AIR.defaultBlockState());
+        }
+    }
+
+    private static void require(boolean condition, String reason) {
+        if (!condition) throw new IllegalStateException("RR_RITUAL_ALTAR_FORMATION_FAIL " + reason);
+    }
+}

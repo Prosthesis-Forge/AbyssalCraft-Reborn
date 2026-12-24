@@ -1,8 +1,8 @@
 package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletStorage;
-import com.shinoow.abyssalcraft.content.menu.base.ContainerMenuBase;
+import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletItem;
+import com.shinoow.abyssalcraft.content.ritual.item.StoneTabletStorage;
+import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;

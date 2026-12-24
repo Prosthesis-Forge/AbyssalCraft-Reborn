@@ -189,7 +189,7 @@ function emitFullClass(javaPath, className, entityFqn) {
     const rootSet = new Set(roots);
     const usesInflate = Object.keys(parts).some(n => parts[n].boxes.some(b => b.inflate && b.inflate !== 0));
 
-    let s = 'package com.shinoow.abyssalcraft.client.model.entity;\n\n';
+    let s = 'package com.shinoow.abyssalcraft.content.creature.client.model;\n\n';
     s += 'import net.minecraft.client.model.HierarchicalModel;\n';
     s += 'import net.minecraft.client.model.geom.ModelPart;\n';
     s += 'import net.minecraft.client.model.geom.PartPose;\n';

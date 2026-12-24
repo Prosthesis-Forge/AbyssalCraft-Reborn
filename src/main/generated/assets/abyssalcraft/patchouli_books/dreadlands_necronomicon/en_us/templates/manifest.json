@@ -2,7 +2,7 @@
   "components": [
     {
       "type": "patchouli:custom",
-      "class": "com.shinoow.abyssalcraft.client.necronomicon.PatchouliManifestComponent",
+      "class": "com.shinoow.abyssalcraft.content.knowledge.client.PatchouliManifestComponent",
       "id": "#id",
       "kind": "#kind",
       "page": "#page",

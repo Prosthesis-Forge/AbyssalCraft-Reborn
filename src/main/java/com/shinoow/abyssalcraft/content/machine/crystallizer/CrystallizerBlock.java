@@ -23,9 +23,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.MachineBlockEntity;
-import com.shinoow.abyssalcraft.platform.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.MenuCompat;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 /**
  * Crystallizer machine block (owned by PP-2).

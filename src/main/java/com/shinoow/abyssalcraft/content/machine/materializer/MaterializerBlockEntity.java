@@ -18,13 +18,13 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.content.item.bag.CrystalBagStorage;
-import com.shinoow.abyssalcraft.content.item.book.NecronomiconItem;
-import com.shinoow.abyssalcraft.content.recipe.materialization.MaterializationRecipe;
-import com.shinoow.abyssalcraft.platform.BlockEntityCompat;
-import com.shinoow.abyssalcraft.platform.ContainerCompat;
-import com.shinoow.abyssalcraft.platform.DataRecipeCompat;
-import com.shinoow.abyssalcraft.registry.ModRecipes;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
+import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.item.ContainerCompat;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 
 public class MaterializerBlockEntity extends BlockEntityCompat implements Container, MenuProvider {
 

@@ -1,8 +1,8 @@
 package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.TickingBlockEntity;
-import com.shinoow.abyssalcraft.platform.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.MenuCompat;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

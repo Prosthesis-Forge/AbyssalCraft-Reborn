@@ -12,9 +12,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.menu.base.ContainerMenuBase;
-import com.shinoow.abyssalcraft.platform.BrewingHooksCompat;
-import com.shinoow.abyssalcraft.platform.PotionBrewingCompat;
+import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
+import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
+import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 
 /**
  * Sequential Brewing Stand menu (owned by PC-8, Stage C2a).

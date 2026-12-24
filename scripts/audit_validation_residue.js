@@ -6,10 +6,10 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SCAN_ROOTS = ['src', 'integration'];
 const PERMANENT_FIXTURES = new Map([
-  ['src/main/java/com/shinoow/abyssalcraft/platform/ResurrectionLiveFixtureCompat.java', 'server restart fixture boundary'],
-  ['src/main/java/com/shinoow/abyssalcraft/system/ritual/ResurrectionLiveFixture.java', 'persistent resurrection restart contract'],
-  ['src/main/java/com/shinoow/abyssalcraft/validation/server/NaturalSpawnServerFixture.java', 'dedicated-server natural spawn contract'],
-  ['src/main/java/com/shinoow/abyssalcraft/validation/server/ServerRuntimeDataFixture.java', 'dedicated-server runtime data contract'],
+  ['src/main/java/com/shinoow/abyssalcraft/platform/dev/ResurrectionLiveFixtureCompat.java', 'server restart fixture boundary'],
+  ['src/main/java/com/shinoow/abyssalcraft/dev/validation/ResurrectionLiveFixture.java', 'persistent resurrection restart contract'],
+  ['src/main/java/com/shinoow/abyssalcraft/dev/validation/server/NaturalSpawnServerFixture.java', 'dedicated-server natural spawn contract'],
+  ['src/main/java/com/shinoow/abyssalcraft/dev/validation/server/ServerRuntimeDataFixture.java', 'dedicated-server runtime data contract'],
 ]);
 const PERMANENT_PATTERNS = [
   /(?:^|\/)validation\//,

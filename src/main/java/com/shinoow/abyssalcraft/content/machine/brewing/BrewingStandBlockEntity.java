@@ -20,12 +20,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.InventoryBlockEntity;
-import com.shinoow.abyssalcraft.content.blockentity.base.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.BrewingHooksCompat;
-import com.shinoow.abyssalcraft.platform.MachineItemCompat;
-import com.shinoow.abyssalcraft.platform.PotionBrewingCompat;
+import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 
 /**
  * Sequential Brewing Stand block entity (owned by PC-8, Stage C2a).

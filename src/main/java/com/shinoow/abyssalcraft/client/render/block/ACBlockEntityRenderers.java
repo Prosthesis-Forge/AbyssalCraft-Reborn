@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.client.render.block;
 
-import com.shinoow.abyssalcraft.content.block.energy.EnergyBlocks;
-import com.shinoow.abyssalcraft.content.block.ritual.RitualBlocks;
+import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
+import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
-import com.shinoow.abyssalcraft.platform.EntityRendererCompat;
+import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 
 /**
  * BlockEntity-renderer dispatch (owned by PE-6, Stage E2). <b>Client-only</b> relay.

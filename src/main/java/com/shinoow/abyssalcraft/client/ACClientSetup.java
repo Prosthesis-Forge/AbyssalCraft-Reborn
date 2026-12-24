@@ -1,30 +1,31 @@
 package com.shinoow.abyssalcraft.client;
 
-import com.shinoow.abyssalcraft.client.particle.ACFadeParticle;
-import com.shinoow.abyssalcraft.client.particle.PEStreamParticle;
-import com.shinoow.abyssalcraft.client.screen.energy.EnergyContainerScreen;
-import com.shinoow.abyssalcraft.client.screen.energy.EnergyDepositionerScreen;
-import com.shinoow.abyssalcraft.client.particle.BlueFlameParticle;
-import com.shinoow.abyssalcraft.client.screen.machine.brewing.BrewingStandScreen;
-import com.shinoow.abyssalcraft.client.screen.machine.crystallizer.CrystallizerScreen;
-import com.shinoow.abyssalcraft.client.screen.machine.materializer.MaterializerScreen;
-import com.shinoow.abyssalcraft.client.screen.machine.researchtable.ResearchTableScreen;
-import com.shinoow.abyssalcraft.client.screen.machine.rendingpedestal.RendingPedestalScreen;
-import com.shinoow.abyssalcraft.client.screen.machine.statetransformer.StateTransformerScreen;
-import com.shinoow.abyssalcraft.client.screen.machine.transmutator.TransmutatorScreen;
-import com.shinoow.abyssalcraft.client.screen.item.CrystalBagScreen;
-import com.shinoow.abyssalcraft.client.screen.item.BookOfManyFacesScreen;
-import com.shinoow.abyssalcraft.client.screen.item.SpiritTabletScreen;
-import com.shinoow.abyssalcraft.client.screen.item.SpellbookScreen;
-import com.shinoow.abyssalcraft.client.screen.config.ACConfigScreen;
-import com.shinoow.abyssalcraft.client.ritual.ClientRitualEffects;
-import com.shinoow.abyssalcraft.client.hud.ClientVarsManager;
-import com.shinoow.abyssalcraft.content.item.material.MaterialItems;
-import com.shinoow.abyssalcraft.content.block.energy.EnergyBlocks;
-import com.shinoow.abyssalcraft.content.block.deco.DecoBlocks;
-import com.shinoow.abyssalcraft.content.block.material.CrystalClusterBlocks;
-import com.shinoow.abyssalcraft.content.block.portal.PortalAnchorBlockEntity;
-import com.shinoow.abyssalcraft.content.block.portal.PortalBlocks;
+import com.shinoow.abyssalcraft.core.client.ClientFxEffects;
+import com.shinoow.abyssalcraft.core.client.particle.ACFadeParticle;
+import com.shinoow.abyssalcraft.core.client.particle.PEStreamParticle;
+import com.shinoow.abyssalcraft.content.energy.client.EnergyContainerScreen;
+import com.shinoow.abyssalcraft.content.energy.client.EnergyDepositionerScreen;
+import com.shinoow.abyssalcraft.core.client.particle.BlueFlameParticle;
+import com.shinoow.abyssalcraft.content.machine.client.BrewingStandScreen;
+import com.shinoow.abyssalcraft.content.machine.client.CrystallizerScreen;
+import com.shinoow.abyssalcraft.content.machine.client.MaterializerScreen;
+import com.shinoow.abyssalcraft.content.machine.client.ResearchTableScreen;
+import com.shinoow.abyssalcraft.content.machine.client.RendingPedestalScreen;
+import com.shinoow.abyssalcraft.content.machine.client.StateTransformerScreen;
+import com.shinoow.abyssalcraft.content.machine.client.TransmutatorScreen;
+import com.shinoow.abyssalcraft.content.machine.client.CrystalBagScreen;
+import com.shinoow.abyssalcraft.content.ritual.client.BookOfManyFacesScreen;
+import com.shinoow.abyssalcraft.content.transfer.client.SpiritTabletScreen;
+import com.shinoow.abyssalcraft.content.spell.client.SpellbookScreen;
+import com.shinoow.abyssalcraft.core.config.client.ACConfigScreen;
+import com.shinoow.abyssalcraft.content.ritual.client.ClientRitualEffects;
+import com.shinoow.abyssalcraft.core.client.hud.ClientVarsManager;
+import com.shinoow.abyssalcraft.content.material.MaterialItems;
+import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
+import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
+import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlockEntity;
+import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStands;
 import com.shinoow.abyssalcraft.content.machine.crystallizer.Crystallizers;
 import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
@@ -32,13 +33,14 @@ import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
 import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
-import com.shinoow.abyssalcraft.content.item.transfer.TransferContent;
-import com.shinoow.abyssalcraft.platform.ClientColorCompat;
-import com.shinoow.abyssalcraft.platform.ClientScreenCompat;
-import com.shinoow.abyssalcraft.platform.ClientHooksCompat;
-import com.shinoow.abyssalcraft.platform.ParticleCompat;
-import com.shinoow.abyssalcraft.registry.ModParticles;
-import com.shinoow.abyssalcraft.registry.ModMenus;
+import com.shinoow.abyssalcraft.content.transfer.TransferContent;
+import com.shinoow.abyssalcraft.dev.client.ClientTitleScreenSmoke;
+import com.shinoow.abyssalcraft.platform.client.ClientColorCompat;
+import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
+import com.shinoow.abyssalcraft.platform.client.ParticleCompat;
+import com.shinoow.abyssalcraft.core.registry.ModParticles;
+import com.shinoow.abyssalcraft.core.menu.ModMenus;
 import net.minecraft.client.gui.screens.Screen;
 
 /**
@@ -87,7 +89,7 @@ public final class ACClientSetup {
             || !ClientScreenCompat.isQueued(TransferContent.SPIRIT_TABLET_MENU)) {
             throw new IllegalStateException("R2 menu screen relay is incomplete or duplicated");
         }
-        com.shinoow.abyssalcraft.AbyssalCraft.LOGGER.info(
+        com.shinoow.abyssalcraft.core.AbyssalCraft.LOGGER.info(
             "RR_CLIENT_GUI_SCREENS_OK screens=13 stateTransformer=1 rendingPedestal=1 energy=2 facebook=1");
     }
 
