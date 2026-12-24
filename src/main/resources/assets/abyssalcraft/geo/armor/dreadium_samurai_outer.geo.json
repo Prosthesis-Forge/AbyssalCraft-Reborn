@@ -3,304 +3,124 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.abyssalcraft.placeholder",
-        "texture_width": 64,
+        "identifier": "geometry.abyssalcraft.dreadium_samurai_outer",
+        "texture_width": 128,
         "texture_height": 64,
-        "visible_bounds_width": 2,
-        "visible_bounds_height": 2,
-        "visible_bounds_offset": [
-          0,
-          1,
-          0
-        ]
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
       },
       "bones": [
         {
-          "name": "placeholder_root",
-          "pivot": [
-            0,
-            8,
-            0
-          ],
+          "name": "armorHead",
+          "pivot": [0, 24, 0]
+        },
+        {
+          "name": "armorBody",
+          "pivot": [0, 24, 0],
           "cubes": [
             {
-              "origin": [
-                -4,
-                4,
-                -4
-              ],
-              "size": [
-                8,
-                8,
-                8
-              ],
-              "uv": [
-                0,
-                0
-              ]
+              "origin": [-4, 12, -2],
+              "size": [8, 12, 4],
+              "inflate": 1,
+              "uv": [0, 16]
             }
           ]
         },
         {
-          "name": "armorHead",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "armorBody",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
           "name": "armorRightArm",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "pivot": [-5, 22, 0],
+          "cubes": [
+            {
+              "origin": [-8, 12, -2],
+              "size": [4, 12, 4],
+              "inflate": 0.7,
+              "uv": [68, 14]
+            },
+            {
+              "origin": [-9.5, 23, -3],
+              "size": [6, 2, 6],
+              "uv": [24, 20]
+            },
+            {
+              "origin": [-9.4, 14, -4],
+              "size": [1, 10, 8],
+              "pivot": [-9, 24, 0],
+              "rotation": [0, 0, 14],
+              "uv": [48, 19]
+            }
           ]
         },
         {
           "name": "armorLeftArm",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "pivot": [5, 22, 0],
+          "cubes": [
+            {
+              "origin": [4, 12, -2],
+              "size": [4, 12, 4],
+              "inflate": 0.7,
+              "uv": [68, 14],
+              "mirror": true
+            },
+            {
+              "origin": [3.5, 23, -3],
+              "size": [6, 2, 6],
+              "uv": [24, 20],
+              "mirror": true
+            },
+            {
+              "origin": [8.4, 14, -4],
+              "size": [1, 10, 8],
+              "pivot": [9, 24, 0],
+              "rotation": [0, 0, -14],
+              "uv": [48, 19],
+              "mirror": true
+            }
           ]
         },
         {
           "name": "armorRightLeg",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "pivot": [-2, 12, 0],
+          "cubes": [
+            {
+              "origin": [-4, 0, -2],
+              "size": [4, 12, 4],
+              "inflate": 0.8,
+              "uv": [112, 8]
+            },
+            {
+              "origin": [-4.5, -0.6, -5],
+              "size": [5, 3, 3],
+              "uv": [32, 14]
+            }
           ]
         },
         {
           "name": "armorLeftLeg",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "pivot": [2, 12, 0],
+          "cubes": [
+            {
+              "origin": [0, 0, -2],
+              "size": [4, 12, 4],
+              "inflate": 0.8,
+              "uv": [112, 8],
+              "mirror": true
+            },
+            {
+              "origin": [-0.5, -0.6, -5],
+              "size": [5, 3, 3],
+              "uv": [32, 14],
+              "mirror": true
+            }
           ]
         },
         {
           "name": "armorRightBoot",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "pivot": [-2, 12, 0]
         },
         {
           "name": "armorLeftBoot",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "headpiece1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "headpiece2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "headpiece3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "headside1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "headside2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftshoulder1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftshoulder2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftshoulder3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftshoulder4",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "chestplate1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "chestplate2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "chestplate3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightshoulder1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightshoulder2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightshoulder3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightshoulder4",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "legpiece",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftlegpiece1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftlegpiece2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightlegpiece1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightlegpiece2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "pivot": [2, 12, 0]
         }
       ]
     }

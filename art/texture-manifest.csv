@@ -535,8 +535,8 @@ models/armor/depths_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,深渊
 models/armor/depths_layer_2_outer,64x32,1,护甲穿戴层,9,已绘制待确认,,深渊层#2外角护甲纹理,
 models/armor/dreadium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,恐惧素层#1护甲纹理,
 models/armor/dreadium_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,恐惧素层#2护甲纹理,
-models/armor/dreadium_samurai_layer_1,64x64,1,护甲穿戴层,9,占位,,恐惧素武士层#1护甲纹理,
-models/armor/dreadium_samurai_layer_2,64x64,1,护甲穿戴层,9,占位,,恐惧素武士层#2护甲纹理,
+models/armor/dreadium_samurai_layer_1,128x64,1,护甲穿戴层,9,已绘制待确认,,恐惧素武士层#1护甲纹理,
+models/armor/dreadium_samurai_layer_2,128x64,1,护甲穿戴层,9,已绘制待确认,,恐惧素武士层#2护甲纹理,
 models/armor/ethaxium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,魂素（第 1 层）,
 models/armor/ethaxium_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,魂素（第 2 层）,
 models/armor/plated_coralium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,镀层珊瑚层#1护甲纹理,
@@ -560,16 +560,16 @@ model/anti/steve,64x32,1,实体皮肤,9,占位,,反物质玩家,模型为占位�
 model/anti/zombie,64x64,1,实体皮肤,9,占位,,反物质僵尸,模型为占位方块，等模型与 UV 定稿
 model/black_hole,256x256,1,实体皮肤,9,占位,,黑洞,模型为占位方块，等模型与 UV 定稿
 model/blocks/odb,128x128,1,实体皮肤,9,占位,,湮灭死亡炸弹,模型为占位方块，等模型与 UV 定稿
-model/boss/chagaroth,128x64,1,实体皮肤,9,占位,,恐惧野兽查伽洛斯,模型为占位方块，等模型与 UV 定稿
+model/boss/chagaroth,256x256,1,实体皮肤,9,已绘制待确认,,恐惧野兽查伽洛斯,模型为占位方块，等模型与 UV 定稿
 model/boss/dragonboss,256x256,1,实体皮肤,9,占位,,龙族首领,模型为占位方块，等模型与 UV 定稿
 model/boss/dragonboss_exploding,256x256,1,实体皮肤,9,占位,,龙族首领,模型为占位方块，等模型与 UV 定稿
 model/boss/dragonboss_eyes,256x256,1,实体皮肤,9,占位,,龙族首领（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/boss/jzahar,128x64,1,实体皮肤,9,占位,,扎哈尔,模型为占位方块，等模型与 UV 定稿
-model/boss/jzahar_glowmask,128x64,1,实体皮肤,9,占位,,扎哈尔（发光遮罩）,模型为占位方块，等模型与 UV 定稿
-model/boss/sacthoth,128x64,1,实体皮肤,9,占位,,萨克托斯,模型为占位方块，等模型与 UV 定稿
-model/boss/sacthoth_glowmask,128x64,1,实体皮肤,9,占位,,萨克托斯（发光遮罩）,模型为占位方块，等模型与 UV 定稿
+model/boss/jzahar,256x128,1,实体皮肤,9,已绘制待确认,,扎哈尔,模型为占位方块，等模型与 UV 定稿
+model/boss/jzahar_glowmask,256x128,1,实体皮肤,9,已绘制待确认,,扎哈尔（发光遮罩）,模型为占位方块，等模型与 UV 定稿
+model/boss/sacthoth,128x128,1,实体皮肤,9,已绘制待确认,,萨克托斯,模型为占位方块，等模型与 UV 定稿
+model/boss/sacthoth_glowmask,128x128,1,实体皮肤,9,已绘制待确认,,萨克托斯（发光遮罩）,模型为占位方块，等模型与 UV 定稿
 model/chagarothfist,64x64,1,实体皮肤,9,已绘制待确认,,查伽洛斯之拳,模型为占位方块，等模型与 UV 定稿
-model/compass_tentacle,16x16,1,实体皮肤,9,占位,,指南针触手,模型为占位方块，等模型与 UV 定稿
+model/compass_tentacle,16x16,1,实体皮肤,9,已绘制待确认,,指南针触手,模型为占位方块，等模型与 UV 定稿
 model/coralium_fireball,16x16,1,实体皮肤,9,占位,,珊瑚火球实体纹理,模型为占位方块，等模型与 UV 定稿
 model/coraliumsquid,64x32,1,实体皮肤,9,占位,,珊瑚侵染鱿鱼,模型为占位方块，等模型与 UV 定稿
 model/coraliumsquid_eyes,64x32,1,实体皮肤,9,占位,,珊瑚侵染鱿鱼（发光眼）,模型为占位方块，等模型与 UV 定稿
@@ -581,7 +581,7 @@ model/demon_pig,128x64,1,实体皮肤,9,占位,,恶魔猪,模型为占位方块�
 model/demon_sheep,128x64,1,实体皮肤,9,占位,,恶魔羊,模型为占位方块，等模型与 UV 定稿
 model/demon_sheep_fur,128x64,1,实体皮肤,9,占位,,恶魔羊,模型为占位方块，等模型与 UV 定稿
 model/dread_spawn,64x32,1,实体皮肤,9,已绘制待确认,,恐惧孳生体,模型为占位方块，等模型与 UV 定稿
-model/dread_tentacle,16x16,1,实体皮肤,9,占位,,恐惧触手实体纹理,模型为占位方块，等模型与 UV 定稿
+model/dread_tentacle,16x16,1,实体皮肤,9,已绘制待确认,,恐惧触手实体纹理,模型为占位方块，等模型与 UV 定稿
 model/dreaded_fireball,16x16,1,实体皮肤,9,占位,,恐惧火球实体纹理,模型为占位方块，等模型与 UV 定稿
 model/dreadling,64x64,1,实体皮肤,9,已绘制待确认,,惧魔,模型为占位方块，等模型与 UV 定稿
 model/elite/dragonminion,256x256,1,实体皮肤,9,占位,,龙族仆从,模型为占位方块，等模型与 UV 定稿
@@ -622,18 +622,18 @@ model/shadowcreature,32x32,1,实体皮肤,9,已绘制待确认,,暗影生物,模
 model/shadowcreature_eyes,32x32,1,实体皮肤,9,已绘制待确认,,暗影生物（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/shadowmonster,64x32,1,实体皮肤,9,已绘制待确认,,暗影怪物,模型为占位方块，等模型与 UV 定稿
 model/shadowmonster_eyes,64x32,1,实体皮肤,9,已绘制待确认,,暗影怪物（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/abyssalshoggoth,128x128,1,实体皮肤,9,占位,,修格斯,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/abyssalshoggoth_eyes,128x128,1,实体皮肤,9,占位,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/dreadedshoggoth,128x128,1,实体皮肤,9,占位,,修格斯,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/dreadedshoggoth_eyes,128x128,1,实体皮肤,9,占位,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/lessershoggoth,128x128,1,实体皮肤,9,占位,,修格斯,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/lessershoggoth_eyes,128x128,1,实体皮肤,9,占位,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/omotholshoggoth,128x128,1,实体皮肤,9,占位,,修格斯,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/omotholshoggoth_eyes,128x128,1,实体皮肤,9,占位,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/shadowshoggoth,128x128,1,实体皮肤,9,占位,,修格斯,模型为占位方块，等模型与 UV 定稿
-model/shoggoth/shadowshoggoth_eyes,128x128,1,实体皮肤,9,占位,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/abyssalshoggoth,128x64,1,实体皮肤,9,已绘制待确认,,修格斯,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/abyssalshoggoth_eyes,128x64,1,实体皮肤,9,已绘制待确认,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/dreadedshoggoth,128x64,1,实体皮肤,9,已绘制待确认,,修格斯,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/dreadedshoggoth_eyes,128x64,1,实体皮肤,9,已绘制待确认,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/lessershoggoth,128x64,1,实体皮肤,9,已绘制待确认,,修格斯,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/lessershoggoth_eyes,128x64,1,实体皮肤,9,已绘制待确认,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/omotholshoggoth,128x64,1,实体皮肤,9,已绘制待确认,,修格斯,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/omotholshoggoth_eyes,128x64,1,实体皮肤,9,已绘制待确认,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/shadowshoggoth,128x64,1,实体皮肤,9,已绘制待确认,,修格斯,模型为占位方块，等模型与 UV 定稿
+model/shoggoth/shadowshoggoth_eyes,128x64,1,实体皮肤,9,已绘制待确认,,修格斯（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/shub_offspring,128x128,1,实体皮肤,9,已绘制待确认,,黑暗幼崽,模型为占位方块，等模型与 UV 定稿
 model/shub_offspring_glowmask,128x128,1,实体皮肤,9,已绘制待确认,,黑暗幼崽（发光遮罩）,模型为占位方块，等模型与 UV 定稿
 model/spawn_of_chagaroth,64x32,1,实体皮肤,9,已绘制待确认,,查伽洛斯幼体,模型为占位方块，等模型与 UV 定稿
 model/staff,32x32,1,实体皮肤,9,占位,,守门人之杖,模型为占位方块，等模型与 UV 定稿
-model/tentacles,64x32,1,实体皮肤,9,占位,,触手实体纹理,模型为占位方块，等模型与 UV 定稿
+model/tentacles,32x32,1,实体皮肤,9,已绘制待确认,,触手实体纹理,模型为占位方块，等模型与 UV 定稿
