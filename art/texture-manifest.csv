@@ -558,7 +558,7 @@ model/anti/spider,64x32,1,实体皮肤,9,已绘制待确认,,反物质蜘蛛,模
 model/anti/spider_eyes,64x32,1,实体皮肤,9,已绘制待确认,,反物质蜘蛛（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/anti/steve,64x64,1,实体皮肤,9,已绘制待确认,,反物质玩家,模型为占位方块，等模型与 UV 定稿
 model/anti/zombie,64x64,1,实体皮肤,9,已绘制待确认,,反物质僵尸,模型为占位方块，等模型与 UV 定稿
-model/black_hole,256x256,1,实体皮肤,9,占位,,黑洞,模型为占位方块，等模型与 UV 定稿
+model/black_hole,64x64,1,实体皮肤,9,已绘制待确认,,黑洞,模型为占位方块，等模型与 UV 定稿
 model/blocks/odb,128x128,1,实体皮肤,9,占位,,湮灭死亡炸弹,模型为占位方块，等模型与 UV 定稿
 model/boss/chagaroth,256x256,1,实体皮肤,9,已绘制待确认,,恐惧野兽查伽洛斯,模型为占位方块，等模型与 UV 定稿
 model/boss/dragonboss,256x256,1,实体皮肤,9,已绘制待确认,,龙族首领,模型为占位方块，等模型与 UV 定稿
@@ -570,10 +570,10 @@ model/boss/sacthoth,128x128,1,实体皮肤,9,已绘制待确认,,萨克托斯,�
 model/boss/sacthoth_glowmask,128x128,1,实体皮肤,9,已绘制待确认,,萨克托斯（发光遮罩）,模型为占位方块，等模型与 UV 定稿
 model/chagarothfist,64x64,1,实体皮肤,9,已绘制待确认,,查伽洛斯之拳,模型为占位方块，等模型与 UV 定稿
 model/compass_tentacle,16x16,1,实体皮肤,9,已绘制待确认,,指南针触手,模型为占位方块，等模型与 UV 定稿
-model/coralium_fireball,16x16,1,实体皮肤,9,占位,,珊瑚火球实体纹理,模型为占位方块，等模型与 UV 定稿
+model/coralium_fireball,16x16,1,实体皮肤,9,已绘制待确认,,珊瑚火球实体纹理,模型为占位方块，等模型与 UV 定稿
 model/coraliumsquid,64x32,1,实体皮肤,9,已绘制待确认,,珊瑚侵染鱿鱼,模型为占位方块，等模型与 UV 定稿
 model/coraliumsquid_eyes,64x32,1,实体皮肤,9,已绘制待确认,,珊瑚侵染鱿鱼（发光眼）,模型为占位方块，等模型与 UV 定稿
-model/corarrow,32x32,1,实体皮肤,9,占位,,珊瑚箭实体纹理,模型为占位方块，等模型与 UV 定稿
+model/corarrow,32x32,1,实体皮肤,9,已绘制待确认,,珊瑚箭实体纹理,模型为占位方块，等模型与 UV 定稿
 model/cudgel,32x32,1,实体皮肤,9,占位,,棍棒,模型为占位方块，等模型与 UV 定稿
 model/demon_chicken,64x32,1,实体皮肤,9,已绘制待确认,,恶魔鸡,模型为占位方块，等模型与 UV 定稿
 model/demon_cow,64x32,1,实体皮肤,9,已绘制待确认,,恶魔牛,模型为占位方块，等模型与 UV 定稿
@@ -582,7 +582,7 @@ model/demon_sheep,64x32,1,实体皮肤,9,已绘制待确认,,恶魔羊,模型为
 model/demon_sheep_fur,64x32,1,实体皮肤,9,已绘制待确认,,恶魔羊,模型为占位方块，等模型与 UV 定稿
 model/dread_spawn,64x32,1,实体皮肤,9,已绘制待确认,,恐惧孳生体,模型为占位方块，等模型与 UV 定稿
 model/dread_tentacle,16x16,1,实体皮肤,9,已绘制待确认,,恐惧触手实体纹理,模型为占位方块，等模型与 UV 定稿
-model/dreaded_fireball,16x16,1,实体皮肤,9,占位,,恐惧火球实体纹理,模型为占位方块，等模型与 UV 定稿
+model/dreaded_fireball,16x16,1,实体皮肤,9,已绘制待确认,,恐惧火球实体纹理,模型为占位方块，等模型与 UV 定稿
 model/dreadling,64x64,1,实体皮肤,9,已绘制待确认,,惧魔,模型为占位方块，等模型与 UV 定稿
 model/elite/dragonminion,256x256,1,实体皮肤,9,已绘制待确认,,龙族仆从,模型为占位方块，等模型与 UV 定稿
 model/elite/dragonminion_eyes,256x256,1,实体皮肤,9,已绘制待确认,,龙族仆从（发光眼）,模型为占位方块，等模型与 UV 定稿
@@ -608,9 +608,9 @@ model/ghoul/shadow_ghoul,128x64,1,实体皮肤,9,已绘制待确认,,暗影食�
 model/ghoul/shadow_ghoul_eyes,128x64,1,实体皮肤,9,已绘制待确认,,暗影食尸鬼（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/greater_dread_spawn,64x32,1,实体皮肤,9,已绘制待确认,,大型恐惧孳生体,模型为占位方块，等模型与 UV 定稿
 model/katana,32x32,1,实体皮肤,9,占位,,恐惧素武士刀,模型为占位方块，等模型与 UV 定稿
-model/omothol_portal,256x256,1,实体皮肤,9,占位,,奥穆索传送门实体纹理,模型为占位方块，等模型与 UV 定稿
-model/portal,256x256,1,实体皮肤,9,占位,,传送门,模型为占位方块，等模型与 UV 定稿
-model/powerstone_tracker,16x16,1,实体皮肤,9,占位,,能量石追踪器,模型为占位方块，等模型与 UV 定稿
+model/omothol_portal,32x32,1,实体皮肤,9,已绘制待确认,,奥穆索传送门实体纹理,模型为占位方块，等模型与 UV 定稿
+model/portal,32x32,1,实体皮肤,9,已绘制待确认,,传送门,模型为占位方块，等模型与 UV 定稿
+model/powerstone_tracker,16x16,1,实体皮肤,9,已绘制待确认,,能量石追踪器,模型为占位方块，等模型与 UV 定稿
 model/remnant/remnant,128x64,1,实体皮肤,9,已绘制待确认,,残存者,模型为占位方块，等模型与 UV 定稿
 model/remnant/remnant_banker,128x64,1,实体皮肤,9,已绘制待确认,,残存者,模型为占位方块，等模型与 UV 定稿
 model/remnant/remnant_blacksmith,128x64,1,实体皮肤,9,已绘制待确认,,残存者,模型为占位方块，等模型与 UV 定稿
