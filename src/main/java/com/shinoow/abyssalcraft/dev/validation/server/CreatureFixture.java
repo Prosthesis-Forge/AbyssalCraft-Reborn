@@ -61,6 +61,7 @@ public final class CreatureFixture {
         List<TagKey<EntityType<?>>> tags = BuiltInRegistries.ENTITY_TYPE.getTagNames().filter(tag ->
             tag.location().getNamespace().equals(ModInfo.MOD_ID) && tag.location().getPath().startsWith("prey/")).toList();
         require(tags.size() == 15, "there are " + tags.size() + " tags of prey");
+        List<String> spared = new ArrayList<>();
         for (TagKey<EntityType<?>> tag : tags) {
             ResourceLocation id = ACRef.id(tag.location().getPath().substring("prey/".length()));
             require(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "there is prey for the unknown creature " + id);
@@ -68,13 +69,15 @@ public final class CreatureFixture {
                 Mob hunter = add(level, pos, mob(BuiltInRegistries.ENTITY_TYPE.get(id)));
                 Mob prey = add(level, pos.east(4), mob(kind.value()));
                 try {
-                    require(target(hunter) == prey, id + " spares " + EntityType.getKey(kind.value()));
+                    LivingEntity target = target(hunter);
+                    if (target != prey) spared.add(id.getPath() + " attacks " + target + " and not " + prey);
                 } finally {
                     hunter.discard();
                     prey.discard();
                 }
             }
         }
+        require(spared.isEmpty(), String.join("; ", spared));
     }
 
     @SuppressWarnings("unchecked")
