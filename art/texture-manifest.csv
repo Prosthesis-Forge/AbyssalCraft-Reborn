@@ -527,22 +527,22 @@ armor/skeleton_goliath/leather_1,128x64,1,护甲穿戴层,9,占位,,骷髅哥利
 armor/skeleton_goliath/leather_1_overlay,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
 armor/skeleton_goliath/leather_2,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚,模型为占位方块，等模型与 UV 定稿
 armor/skeleton_goliath/leather_2_overlay,128x64,1,护甲穿戴层,9,占位,,骷髅哥利亚（覆盖层）,模型为占位方块，等模型与 UV 定稿
-models/armor/abyssalnite_layer_1,64x32,1,护甲穿戴层,9,占位,,渊素层#1护甲纹理,
-models/armor/abyssalnite_layer_2,64x32,1,护甲穿戴层,9,占位,,渊素层#2护甲纹理,
-models/armor/depths_layer_1,64x32,1,护甲穿戴层,9,占位,,深渊层#1护甲纹理,
-models/armor/depths_layer_1_outer,64x32,1,护甲穿戴层,9,占位,,深渊层#1外角护甲纹理,
-models/armor/depths_layer_2,64x32,1,护甲穿戴层,9,占位,,深渊层#2护甲纹理,
-models/armor/depths_layer_2_outer,64x32,1,护甲穿戴层,9,占位,,深渊层#2外角护甲纹理,
-models/armor/dreadium_layer_1,64x32,1,护甲穿戴层,9,占位,,恐惧素层#1护甲纹理,
-models/armor/dreadium_layer_2,64x32,1,护甲穿戴层,9,占位,,恐惧素层#2护甲纹理,
+models/armor/abyssalnite_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,渊素层#1护甲纹理,
+models/armor/abyssalnite_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,渊素层#2护甲纹理,
+models/armor/depths_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,深渊层#1护甲纹理,
+models/armor/depths_layer_1_outer,64x32,1,护甲穿戴层,9,已绘制待确认,,深渊层#1外角护甲纹理,
+models/armor/depths_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,深渊层#2护甲纹理,
+models/armor/depths_layer_2_outer,64x32,1,护甲穿戴层,9,已绘制待确认,,深渊层#2外角护甲纹理,
+models/armor/dreadium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,恐惧素层#1护甲纹理,
+models/armor/dreadium_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,恐惧素层#2护甲纹理,
 models/armor/dreadium_samurai_layer_1,64x64,1,护甲穿戴层,9,占位,,恐惧素武士层#1护甲纹理,
 models/armor/dreadium_samurai_layer_2,64x64,1,护甲穿戴层,9,占位,,恐惧素武士层#2护甲纹理,
-models/armor/ethaxium_layer_1,64x32,1,护甲穿戴层,9,占位,,魂素（第 1 层）,
-models/armor/ethaxium_layer_2,64x32,1,护甲穿戴层,9,占位,,魂素（第 2 层）,
-models/armor/plated_coralium_layer_1,64x32,1,护甲穿戴层,9,占位,,镀层珊瑚层#1护甲纹理,
-models/armor/plated_coralium_layer_2,64x32,1,护甲穿戴层,9,占位,,镀层珊瑚层#2护甲纹理,
-models/armor/refined_coralium_layer_1,64x32,1,护甲穿戴层,9,占位,,精炼珊瑚层#1护甲纹理,
-models/armor/refined_coralium_layer_2,64x32,1,护甲穿戴层,9,占位,,精炼珊瑚层#2护甲纹理,
+models/armor/ethaxium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,魂素（第 1 层）,
+models/armor/ethaxium_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,魂素（第 2 层）,
+models/armor/plated_coralium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,镀层珊瑚层#1护甲纹理,
+models/armor/plated_coralium_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,镀层珊瑚层#2护甲纹理,
+models/armor/refined_coralium_layer_1,64x32,1,护甲穿戴层,9,已绘制待确认,,精炼珊瑚层#1护甲纹理,
+models/armor/refined_coralium_layer_2,64x32,1,护甲穿戴层,9,已绘制待确认,,精炼珊瑚层#2护甲纹理,
 model/abyssal_zombie,64x32,1,实体皮肤,9,占位,,深渊僵尸,模型为占位方块，等模型与 UV 定稿
 model/abyssal_zombie_eyes,64x32,1,实体皮肤,9,占位,,深渊僵尸（发光眼）,模型为占位方块，等模型与 UV 定稿
 model/anti/abyssal_zombie,64x32,1,实体皮肤,9,占位,,反物质深渊僵尸,模型为占位方块，等模型与 UV 定稿
