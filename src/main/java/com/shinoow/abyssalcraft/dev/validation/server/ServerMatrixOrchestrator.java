@@ -80,6 +80,7 @@ public final class ServerMatrixOrchestrator {
         NaturalSpawnServerFixture.run(server);
         ServerRuntimeDataFixture.run(server);
         MachineFixture.run(server.overworld());
+        EquipmentFixture.run(server.overworld());
         FoodInteractionFixture.run(server.overworld());
         MachineSelfTest.run(server.registryAccess());
         RitualManifestSelfTest.run();

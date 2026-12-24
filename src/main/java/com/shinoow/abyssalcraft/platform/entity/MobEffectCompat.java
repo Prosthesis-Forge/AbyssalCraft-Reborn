@@ -85,6 +85,17 @@ public final class MobEffectCompat {
         *///?}
     }
 
+    /** An effect of the game that shows its icon but no particles. */
+    public static MobEffectInstance quiet(
+            //? if >=1.21 {
+            /*Holder<MobEffect> effect,
+            *///?} else {
+            MobEffect effect,
+            //?}
+            int duration, int amplifier) {
+        return new MobEffectInstance(effect, duration, amplifier, false, false, true);
+    }
+
     /** Build an instance from a vanilla effect constant (raw value on 1.20, holder on 1.21). */
     public static MobEffectInstance vanillaEffect(
             //? if >=1.21 {

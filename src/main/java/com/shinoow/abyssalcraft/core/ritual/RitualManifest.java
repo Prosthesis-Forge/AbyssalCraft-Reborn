@@ -12,11 +12,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
-/** Immutable legacy ritual declaration used by registration, the Necronomicon and validation. */
+/** What a ritual needs and makes. The altar, the Necronomicon and the checks all read this one description. */
 public record RitualManifest(
-    int order,
     String id,
-    String legacyId,
     Kind kind,
     int bookType,
     ResourceKey<Level> dimension,
@@ -26,22 +24,15 @@ public record RitualManifest(
     List<Requirement> offeringLayout,
     ResourceLocation result,
     List<ResourceLocation> actionTargets,
-    boolean strictOfferings,
-    boolean strictCenterData,
     boolean copyCenterData,
-    ResourceLocation research,
     boolean hidden
 ) {
 
     public static final int PEDESTAL_COUNT = 8;
 
     public RitualManifest {
-        if (order < 1) throw new IllegalArgumentException("Ritual order must be positive");
         if (id == null || !id.matches("[a-z0-9_]+")) {
             throw new IllegalArgumentException("Invalid ritual id: " + id);
-        }
-        if (legacyId == null || legacyId.isBlank()) {
-            throw new IllegalArgumentException("Missing legacy ritual id: " + id);
         }
         Objects.requireNonNull(kind, "kind");
         if (bookType < 0 || bookType > 4) {
@@ -61,7 +52,7 @@ public record RitualManifest(
             throw new IllegalArgumentException("Ritual " + id + " has a null action target");
         }
         if (hidden && kind != Kind.HOUSE) {
-            throw new IllegalArgumentException("Only the legacy house ritual may be hidden");
+            throw new IllegalArgumentException("Only the house ritual may be hidden");
         }
     }
 

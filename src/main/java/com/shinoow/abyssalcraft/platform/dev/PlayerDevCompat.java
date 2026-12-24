@@ -1,0 +1,68 @@
+package com.shinoow.abyssalcraft.platform.dev;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
+//? if forge {
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraftforge.common.util.FakePlayerFactory;
+//?} else {
+/*import net.minecraft.world.item.crafting.CraftingInput;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+*///?}
+
+/** What the checks need of a player who is not there. */
+public final class PlayerDevCompat {
+
+    private static final int GRID_WIDTH = 3;
+
+    private PlayerDevCompat() {}
+
+    public static ServerPlayer player(ServerLevel level) {
+        return FakePlayerFactory.getMinecraft(level);
+    }
+
+    /** What the crafting table makes of the items, or nothing. They are laid out row by row. */
+    public static ItemStack craft(ServerLevel level, ItemStack... items) {
+        List<ItemStack> grid = new ArrayList<>(List.of(items));
+        while (grid.size() < GRID_WIDTH * GRID_WIDTH) grid.add(ItemStack.EMPTY);
+        //? if forge {
+        TransientCraftingContainer input = new TransientCraftingContainer(new NoMenu(), GRID_WIDTH, GRID_WIDTH);
+        for (int slot = 0; slot < grid.size(); slot++) input.setItem(slot, grid.get(slot));
+        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+            .map(recipe -> recipe.assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+        //?} else {
+        /*CraftingInput input = CraftingInput.of(GRID_WIDTH, GRID_WIDTH, grid);
+        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+            .map(recipe -> recipe.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+        *///?}
+    }
+
+    //? if forge {
+    private static final class NoMenu extends AbstractContainerMenu {
+
+        NoMenu() {
+            super(null, 0);
+        }
+
+        @Override
+        public void slotsChanged(net.minecraft.world.Container changed) {}
+
+        @Override
+        public ItemStack quickMoveStack(Player player, int slot) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return true;
+        }
+    }
+    //?}
+}

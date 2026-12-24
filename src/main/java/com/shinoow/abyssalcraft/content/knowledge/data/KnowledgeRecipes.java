@@ -17,12 +17,12 @@ public final class KnowledgeRecipes {
         bound(recipes, "abyssal_wasteland_necronomicon", "skin_of_the_abyssal_wasteland", "necronomicon");
         bound(recipes, "dreadlands_necronomicon", "skin_of_the_dreadlands", "abyssal_wasteland_necronomicon");
         bound(recipes, "omothol_necronomicon", "skin_of_omothol", "dreadlands_necronomicon");
-        recipes.shaped("abyssalnomicon", keys('#', "ethaxium_ingot", '%', "essence_of_the_gatekeeper",
+        recipes.upgrading("omothol_necronomicon").shaped("abyssalnomicon", keys('#', "ethaxium_ingot", '%', "essence_of_the_gatekeeper",
             '&', "eldritch_scale", '@', "omothol_necronomicon"), "#%#", "&@&", "#&#");
     }
 
     /** A book of the tier below, bound in the skin of a dimension. */
     private static void bound(Recipes recipes, String book, String skin, String previous) {
-        recipes.shaped(book, keys('#', skin, '%', previous), "##", "#%");
+        recipes.upgrading(previous).shaped(book, keys('#', skin, '%', previous), "##", "#%");
     }
 }

@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.platform.recipe.AnvilForgingRecipeSerializer;
 import com.shinoow.abyssalcraft.platform.recipe.MaterializationRecipeSerializer;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.recipe.RendingRecipeSerializer;
+import com.shinoow.abyssalcraft.platform.recipe.UpgradeRecipes;
 
 /** The recipe types of the mod. */
 public final class ModRecipes {
@@ -35,6 +36,12 @@ public final class ModRecipes {
 
     public static final Supplier<RecipeSerializer<MaterializationRecipe>> MATERIALIZATION_SERIALIZER = RECIPE_SERIALIZERS.register("materialization",
         MaterializationRecipeSerializer::new);
+
+    /** Crafting recipes whose result keeps the data of the ingredient that it is made of. */
+    public static final Supplier<RecipeSerializer<UpgradeRecipes.Shaped>> SHAPED_UPGRADE =
+        RECIPE_SERIALIZERS.register("shaped_upgrade", UpgradeRecipes::shaped);
+    public static final Supplier<RecipeSerializer<UpgradeRecipes.Shapeless>> SHAPELESS_UPGRADE =
+        RECIPE_SERIALIZERS.register("shapeless_upgrade", UpgradeRecipes::shapeless);
 
     // Anvil forging (input1 + input2 -> result, + price + forging_type)
     public static final Supplier<RecipeType<AnvilForgingRecipe>> ANVIL_FORGING = RECIPE_TYPES.register("anvil_forging", () ->

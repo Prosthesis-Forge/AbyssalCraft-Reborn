@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.content.equipment.enchant;
 
+import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
@@ -13,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 
 /** What the enchantments do. */
 public final class EnchantmentEffects {
+
+    private static final int INFECTION_TICKS = 100;
 
     private EnchantmentEffects() {}
 
@@ -38,6 +43,19 @@ public final class EnchantmentEffects {
             }
         }
         return amount;
+    }
+
+    /** Passes a plague on with a blow of an infused weapon. */
+    public static void infect(LivingEntity victim, DamageSource source) {
+        if (!(source.getEntity() instanceof LivingEntity attacker) || source.getDirectEntity() != attacker) return;
+        ItemStack weapon = attacker.getMainHandItem();
+        if (weapon.isEmpty()) return;
+        if (level(weapon, "coralium_infusion") > 0 && !EffectHooks.isCoraliumImmune(victim)) {
+            victim.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, INFECTION_TICKS, 0));
+        }
+        if (level(weapon, "dread_infusion") > 0 && !EffectHooks.isDreadImmune(victim)) {
+            victim.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, INFECTION_TICKS, 0));
+        }
     }
 
     public static float lightPierceBonus(int level) {

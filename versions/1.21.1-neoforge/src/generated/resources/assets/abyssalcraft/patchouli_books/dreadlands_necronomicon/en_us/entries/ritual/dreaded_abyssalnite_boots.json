@@ -1,0 +1,14 @@
+{
+  "category": "abyssalcraft:ritual",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "name": "item.abyssalcraft.dreaded_abyssalnite_boots",
+  "pages": [
+    {
+      "type": "abyssalcraft:manifest",
+      "id": "dreaded_abyssalnite_boots",
+      "kind": "ritual",
+      "page": "abyssalcraft:ritual/dreaded_abyssalnite_boots"
+    }
+  ],
+  "sortnum": 338
+}

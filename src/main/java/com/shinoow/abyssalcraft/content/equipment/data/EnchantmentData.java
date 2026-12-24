@@ -1,16 +1,20 @@
 package com.shinoow.abyssalcraft.content.equipment.data;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import com.google.gson.JsonObject;
 
 import com.shinoow.abyssalcraft.content.equipment.enchant.ACEnchantments;
 import com.shinoow.abyssalcraft.content.equipment.enchant.ACEnchantments.Definition;
+import com.shinoow.abyssalcraft.content.equipment.enchant.ACEnchantments.Group;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /** The enchantments, on versions that read them from files. */
 public final class EnchantmentData {
+
+    private static final String INFUSIONS = "exclusive_set/infusion";
 
     private EnchantmentData() {}
 
@@ -18,8 +22,13 @@ public final class EnchantmentData {
         if (!Datagen.HAS_ENCHANTMENT_FILES) return;
         for (Definition enchantment : ACEnchantments.ALL) sink.json(Datagen.Kind.ENCHANTMENT, enchantment.id(), json(enchantment));
         // Without this tag neither the enchanting table nor villagers nor chests offer them.
-        sink.json(Datagen.Kind.ENCHANTMENT_TAG, "minecraft:non_treasure", Json.object("values",
-            Json.strings(ACEnchantments.ALL.stream().map(enchantment -> Datagen.id(enchantment.id())).toList())));
+        tag(sink, "minecraft:non_treasure", ACEnchantments.ALL.stream());
+        tag(sink, INFUSIONS, ACEnchantments.ALL.stream().filter(enchantment -> enchantment.group() == Group.INFUSION));
+    }
+
+    private static void tag(Datagen.Sink sink, String tag, Stream<Definition> enchantments) {
+        sink.json(Datagen.Kind.ENCHANTMENT_TAG, tag, Json.object("values",
+            Json.strings(enchantments.map(enchantment -> Datagen.id(enchantment.id())).toList())));
     }
 
     private static JsonObject json(Definition enchantment) {
@@ -41,7 +50,11 @@ public final class EnchantmentData {
                 case CHEST_ARMOR -> "chest";
                 case WEAPON, STAFF_OF_RENDING -> "mainhand";
             })));
-        if (enchantment.replacesDamage()) json.addProperty("exclusive_set", "#minecraft:exclusive_set/damage");
+        switch (enchantment.group()) {
+            case NONE -> { }
+            case DAMAGE -> json.addProperty("exclusive_set", "#minecraft:exclusive_set/damage");
+            case INFUSION -> json.addProperty("exclusive_set", "#" + Datagen.id(INFUSIONS));
+        }
         return json;
     }
 

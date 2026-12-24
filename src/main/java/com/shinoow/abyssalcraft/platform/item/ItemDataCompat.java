@@ -43,13 +43,14 @@ public final class ItemDataCompat {
         });
     }
 
-    /** Gives {@code to} everything that sets {@code from} apart from a new item: data, name, enchantments, wear. */
-    public static void copy(ItemStack from, ItemStack to) {
+    /** Gives {@code to} everything that sets {@code from} apart from a new item, except wear: data, name, enchantments. */
+    public static void upgrade(ItemStack from, ItemStack to) {
         //? if >=1.21 {
         /*to.applyComponents(from.getComponentsPatch());
         *///?} else {
         if (from.hasTag()) to.setTag(from.getTag().copy());
         //?}
+        if (to.isDamaged()) to.setDamageValue(0);
     }
 
     /** A number that changes when the data of the stack does. */

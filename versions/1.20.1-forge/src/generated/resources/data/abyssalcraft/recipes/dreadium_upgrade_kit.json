@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:refined_coralium_ingot"
+    },
+    {
+      "item": "abyssalcraft:dreadium_ingot"
+    },
+    {
+      "item": "abyssalcraft:dreadium_ingot"
+    },
+    {
+      "item": "abyssalcraft:coralium_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "abyssalcraft:dreadium_upgrade_kit"
+  }
+}

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
@@ -21,11 +22,10 @@ public final class ToolCompat {
     private ToolCompat() {}
 
     /**
-     * Build a tool {@link Tier} from the classic parameters. Forge registers the four AC tiers after netherite in its
-     * sorting registry; 1.21 resolves the same order through each tier's {@code incorrect_for_*} tag. {@code repair}
-     * is resolved lazily so it can reference material items.
+     * A tier of tools that mines what the tier {@code below} it mines, and what asks for a tool of its own. Forge keeps the
+     * tiers in an order, newer versions name in the tag {@code incorrect_for_<name>_tool} what a tier cannot mine.
      */
-    public static Tier tier(String name, int level, int uses, float speed, float attackBonus, int enchantValue,
+    public static Tier tier(String name, ResourceLocation below, int level, int uses, float speed, float attackBonus, int enchantValue,
                             Supplier<Ingredient> repair) {
         Tier tier = new Tier() {
             @Override public int getUses() { return uses; }
@@ -41,22 +41,15 @@ public final class ToolCompat {
             *///?} else {
             @Override public int getLevel() { return level; }
             @Override public net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> getTag() {
-                if (name.equals("abyssalnite")) return null;
+                if (level < 5) return null;
                 return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
                     ACRef.id("requires_" + name + "_tool"));
             }
             //?}
         };
         //? if forge {
-        Object previous = switch (name) {
-            case "abyssalnite" -> net.minecraft.world.item.Tiers.NETHERITE;
-            case "refined_coralium" -> ACRef.id("abyssalnite");
-            case "dreadium" -> ACRef.id("refined_coralium");
-            case "ethaxium" -> ACRef.id("dreadium");
-            default -> throw new IllegalArgumentException("Unknown AbyssalCraft tool tier " + name);
-        };
-        return net.minecraftforge.common.TierSortingRegistry.registerTier(
-            tier, ACRef.id(name), List.of(previous), List.of());
+        List<Object> above = level == 1 ? List.of(net.minecraft.world.item.Tiers.IRON) : List.of();
+        return net.minecraftforge.common.TierSortingRegistry.registerTier(tier, ACRef.id(name), List.of(below), above);
         //?} else {
         /*return tier;
         *///?}

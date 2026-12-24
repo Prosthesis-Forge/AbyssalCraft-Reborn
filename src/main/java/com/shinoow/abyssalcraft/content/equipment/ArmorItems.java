@@ -15,7 +15,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/** The seven armor sets. */
+/** The eight armor sets. */
 public final class ArmorItems {
 
     private ArmorItems() {}
@@ -26,18 +26,20 @@ public final class ArmorItems {
     /** Every registered armor piece, in registration order (for datagen / creative fill). */
     public static final List<Supplier<Item>> ALL = new ArrayList<>();
 
-    // Materials: (name, durabilityMultiplier, defense{boots, legs, chest, helmet}, enchantValue, toughness,
-    // knockback, repair) -- AbyssalCraftAPI.
+    // Name, durability multiplier, defense of boots, leggings, chestplate and helmet, enchantment value, toughness,
+    // knockback resistance and repair item.
     private static final ArmorCompat.Material ABYSSALNITE = ArmorCompat.material("abyssalnite", 35, 3, 6, 8, 3, 13, 1.0F, 0.0F, repair("abyssalnite_ingot"));
+    private static final ArmorCompat.Material DREADED_ABYSSALNITE = ArmorCompat.material("dreaded_abyssalnite", 36, 3, 6, 8, 3, 15, 1.0F, 0.0F, repair("dreaded_shard_of_abyssalnite"));
     private static final ArmorCompat.Material REFINED_CORALIUM = ArmorCompat.material("refined_coralium", 37, 3, 6, 8, 3, 14, 1.0F, 0.0F, repair("refined_coralium_ingot"));
     private static final ArmorCompat.Material PLATED_CORALIUM = ArmorCompat.material("plated_coralium", 55, 4, 7, 9, 4, 14, 3.0F, 0.0F, repair("coralium_plate"));
-    private static final ArmorCompat.Material DEPTHS = ArmorCompat.material("depths", 33, 3, 6, 8, 3, 25, 1.5F, 0.0F, repair("refined_coralium_ingot"));
+    private static final ArmorCompat.Material DEPTHS = ArmorCompat.material("depths", 33, 3, 6, 8, 3, 25, 1.5F, 0.0F, repair("coralium_gem_cluster_9"));
     private static final ArmorCompat.Material DREADIUM = ArmorCompat.material("dreadium", 40, 3, 6, 8, 3, 15, 1.0F, 0.0F, repair("dreadium_ingot"));
-    private static final ArmorCompat.Material DREADIUM_SAMURAI = ArmorCompat.material("dreadium_samurai", 45, 3, 6, 8, 3, 20, 1.5F, 0.0F, repair("dreadium_ingot"));
+    private static final ArmorCompat.Material DREADIUM_SAMURAI = ArmorCompat.material("dreadium_samurai", 45, 3, 6, 8, 3, 20, 1.5F, 0.0F, repair("dreadium_plate"));
     private static final ArmorCompat.Material ETHAXIUM = ArmorCompat.material("ethaxium", 50, 3, 6, 8, 3, 25, 2.0F, 0.0F, repair("ethaxium_ingot"));
 
     static {
         registerSet("abyssalnite", ABYSSALNITE);
+        registerSet("dreaded_abyssalnite", DREADED_ABYSSALNITE);
         registerSet("refined_coralium", REFINED_CORALIUM);
         registerSet("plated_coralium", PLATED_CORALIUM);
         registerSet("depths", DEPTHS);

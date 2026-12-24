@@ -25,20 +25,15 @@ public final class RitualManifestSelfTest {
 
     public static void run() {
         List<RitualManifest> rituals = RitualManifestCatalog.entries();
-        require(rituals.size() == 62, "legacy ritual catalog size changed: " + rituals.size());
 
         Set<String> ids = new HashSet<>();
-        Set<String> legacyIds = new HashSet<>();
-        for (int index = 0; index < rituals.size(); index++) {
-            RitualManifest ritual = rituals.get(index);
-            require(ritual.order() == index + 1, "ritual registration order is not contiguous at " + ritual.id());
+        for (RitualManifest ritual : rituals) {
             require(ids.add(ritual.id()), "duplicate ritual id: " + ritual.id());
-            require(legacyIds.add(ritual.legacyId()), "duplicate legacy ritual id: " + ritual.legacyId());
             require(ritual.offeringLayout().size() == RitualManifest.PEDESTAL_COUNT,
                 "ritual does not preserve eight pedestal slots: " + ritual.id());
         }
 
-        require(count(rituals, RitualManifest.Kind.INFUSION) == 40, "expected 40 explicit infusion registrations");
+        require(count(rituals, RitualManifest.Kind.INFUSION) == 44, "expected 44 explicit infusion registrations");
         require(count(rituals, RitualManifest.Kind.CREATION) == 3, "expected 3 creation registrations");
         require(count(rituals, RitualManifest.Kind.TRANSFORMATION) == 1, "expected 1 transformation registration");
         require(rituals.stream().filter(RitualManifest::hidden).count() == 1, "expected one hidden ritual");
@@ -85,7 +80,7 @@ public final class RitualManifestSelfTest {
         require(missingTargets.isEmpty(), "unresolved ritual action targets: " + String.join(", ", missingTargets));
 
         List<Ritual> runtime = RitualRegistry.instance().getRituals();
-        require(runtime.size() == rituals.size(), "runtime ritual registry does not mirror the 62-entry manifest");
+        require(runtime.size() == rituals.size(), "runtime ritual registry does not mirror the manifest");
         for (int index = 0; index < rituals.size(); index++) {
             require(runtime.get(index) instanceof ManifestRitual mounted
                 && mounted.manifest() == rituals.get(index), "runtime ritual order diverged at index " + index);
@@ -107,7 +102,7 @@ public final class RitualManifestSelfTest {
         require(BiomeRitualTasks.chunkRadius(32) == 16,
             "legacy biome ritual range must remain configured-value times eight blocks");
 
-        System.out.println("RR_RITUAL_MANIFEST_SELF_TEST_OK rituals=62 infusion=40 creation=3 transformation=1 special=18 handlers=18");
+        System.out.println("RR_RITUAL_MANIFEST_SELF_TEST_OK rituals=" + rituals.size() + " infusion=44 creation=3 transformation=1 special=18 handlers=18");
     }
 
     private static long count(List<RitualManifest> rituals, RitualManifest.Kind kind) {

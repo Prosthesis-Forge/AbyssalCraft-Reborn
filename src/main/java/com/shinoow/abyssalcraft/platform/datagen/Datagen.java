@@ -317,6 +317,7 @@ public final class Datagen {
             "incorrect_for_abyssalnite_tool"}) {
             tags.accept(tier, new String[] {coralium, dreadium, ethaxium});
         }
+        tags.accept("incorrect_for_darkstone_tool", new String[] {"#minecraft:incorrect_for_stone_tool"});
         tags.accept("incorrect_for_refined_coralium_tool", new String[] {dreadium, ethaxium});
         tags.accept("incorrect_for_dreadium_tool", new String[] {ethaxium});
         tags.accept("incorrect_for_ethaxium_tool", new String[0]);

@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_shovel"
+    },
+    {
+      "item": "abyssalcraft:abyssalnite_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "abyssalcraft:abyssalnite_shovel"
+  },
+  "upgraded": {
+    "item": "minecraft:diamond_shovel"
+  }
+}

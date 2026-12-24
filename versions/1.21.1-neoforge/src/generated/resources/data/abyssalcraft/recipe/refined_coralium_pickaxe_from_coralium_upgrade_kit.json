@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:abyssalnite_pickaxe"
+    },
+    {
+      "item": "abyssalcraft:coralium_upgrade_kit"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:refined_coralium_pickaxe"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:abyssalnite_pickaxe"
+  }
+}

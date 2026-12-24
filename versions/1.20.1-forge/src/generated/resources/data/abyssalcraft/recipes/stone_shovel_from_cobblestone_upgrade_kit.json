@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:wooden_shovel"
+    },
+    {
+      "item": "abyssalcraft:cobblestone_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "minecraft:stone_shovel"
+  },
+  "upgraded": {
+    "item": "minecraft:wooden_shovel"
+  }
+}

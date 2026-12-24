@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "abyssalcraft:shaped_upgrade",
   "category": "misc",
   "key": {
     "#": {
@@ -19,5 +19,8 @@
   ],
   "result": {
     "id": "abyssalcraft:plated_coralium_chestplate"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:refined_coralium_chestplate"
   }
 }

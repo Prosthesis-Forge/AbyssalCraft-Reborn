@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:abyssalnite_hoe"
+    },
+    {
+      "item": "abyssalcraft:coralium_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "abyssalcraft:refined_coralium_hoe"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:abyssalnite_hoe"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "abyssalcraft:shaped_upgrade",
   "category": "misc",
   "key": {
     "#": {
@@ -16,5 +16,8 @@
   ],
   "result": {
     "item": "abyssalcraft:crystalbag_huge"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:crystalbag_large"
   }
 }

@@ -19,6 +19,7 @@ public final class Recipes {
 
     private final Datagen.Sink sink;
     private String source = "";
+    private String upgraded = "";
 
     public Recipes(Datagen.Sink sink) {
         this.sink = sink;
@@ -28,6 +29,19 @@ public final class Recipes {
     public Recipes from(String source) {
         this.source = source;
         return this;
+    }
+
+    /** Lets the result of the next crafting recipe keep the data of this ingredient, such as enchantments and energy. */
+    public Recipes upgrading(String ingredient) {
+        this.upgraded = ingredient;
+        return this;
+    }
+
+    private void craft(String shape, String result, JsonObject recipe) {
+        recipe.addProperty("type", upgraded.isEmpty() ? "minecraft:crafting_" + shape : Datagen.id(shape + "_upgrade"));
+        if (!upgraded.isEmpty()) recipe.add("upgraded", Datagen.ingredient(upgraded));
+        upgraded = "";
+        write(result, recipe);
     }
 
     private void write(String result, JsonObject recipe) {
@@ -52,8 +66,8 @@ public final class Recipes {
     public void shaped(String result, int count, Map<Character, String> keys, String... pattern) {
         JsonObject key = new JsonObject();
         keys.forEach((symbol, ingredient) -> key.add(String.valueOf(symbol), Datagen.ingredient(ingredient)));
-        write(result, Json.object("type", "minecraft:crafting_shaped", "category", "misc",
-            "key", key, "pattern", Json.strings(List.of(pattern)), "result", Datagen.result(result, count)));
+        craft("shaped", result, Json.object("category", "misc", "key", key,
+            "pattern", Json.strings(List.of(pattern)), "result", Datagen.result(result, count)));
     }
 
     /** Nine items for one. */
@@ -110,8 +124,8 @@ public final class Recipes {
     public void shapeless(String result, int count, String... ingredients) {
         JsonArray list = new JsonArray();
         for (String ingredient : ingredients) list.add(Datagen.ingredient(ingredient));
-        write(result, Json.object("type", "minecraft:crafting_shapeless", "category", "misc",
-            "ingredients", list, "result", Datagen.result(result, count)));
+        craft("shapeless", result, Json.object("category", "misc", "ingredients", list,
+            "result", Datagen.result(result, count)));
     }
 
     public void smelting(String ingredient, String result, float experience) {

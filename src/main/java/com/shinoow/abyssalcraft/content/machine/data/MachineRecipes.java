@@ -42,9 +42,13 @@ public final class MachineRecipes {
             '&', "#c:chests/wooden"), "###", "#%#", "#&#");
         recipes.shaped("crystalbag_small", keys('#', "minecraft:string", '%', "minecraft:leather",
             '&', "minecraft:gold_ingot"), "#%#", "%&%", "%%%");
-        recipes.around("crystalbag_medium", "skin_of_the_abyssal_wasteland", "crystalbag_small");
-        recipes.around("crystalbag_large", "skin_of_the_dreadlands", "crystalbag_medium");
-        recipes.around("crystalbag_huge", "skin_of_omothol", "crystalbag_large");
+        enlarged(recipes, "crystalbag_medium", "skin_of_the_abyssal_wasteland", "crystalbag_small");
+        enlarged(recipes, "crystalbag_large", "skin_of_the_dreadlands", "crystalbag_medium");
+        enlarged(recipes, "crystalbag_huge", "skin_of_omothol", "crystalbag_large");
+    }
+
+    private static void enlarged(Recipes recipes, String bag, String skin, String smaller) {
+        recipes.upgrading(smaller).around(bag, skin, smaller);
     }
 
     private static void transmutation(Datagen.Sink sink) {

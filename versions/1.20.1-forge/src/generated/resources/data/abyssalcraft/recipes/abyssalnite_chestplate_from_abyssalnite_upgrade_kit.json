@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_chestplate"
+    },
+    {
+      "item": "abyssalcraft:abyssalnite_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "abyssalcraft:abyssalnite_chestplate"
+  },
+  "upgraded": {
+    "item": "minecraft:diamond_chestplate"
+  }
+}

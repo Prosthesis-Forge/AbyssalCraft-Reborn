@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "abyssalcraft:shaped_upgrade",
   "category": "misc",
   "key": {
     "#": {
@@ -15,5 +15,8 @@
   ],
   "result": {
     "item": "abyssalcraft:dreadlands_necronomicon"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:abyssal_wasteland_necronomicon"
   }
 }

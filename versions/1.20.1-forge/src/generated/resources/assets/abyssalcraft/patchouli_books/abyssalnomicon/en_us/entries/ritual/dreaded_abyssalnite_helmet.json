@@ -1,0 +1,14 @@
+{
+  "category": "abyssalcraft:ritual",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "item.abyssalcraft.dreaded_abyssalnite_helmet",
+  "pages": [
+    {
+      "type": "abyssalcraft:manifest",
+      "id": "dreaded_abyssalnite_helmet",
+      "kind": "ritual",
+      "page": "abyssalcraft:ritual/dreaded_abyssalnite_helmet"
+    }
+  ],
+  "sortnum": 332
+}

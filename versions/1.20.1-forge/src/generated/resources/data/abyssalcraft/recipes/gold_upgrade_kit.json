@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "abyssalcraft:iron_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "abyssalcraft:gold_upgrade_kit"
+  }
+}

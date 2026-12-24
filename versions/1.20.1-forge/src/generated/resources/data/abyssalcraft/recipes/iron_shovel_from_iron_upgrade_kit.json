@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_shovel"
+    },
+    {
+      "item": "abyssalcraft:iron_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "minecraft:iron_shovel"
+  },
+  "upgraded": {
+    "item": "minecraft:stone_shovel"
+  }
+}

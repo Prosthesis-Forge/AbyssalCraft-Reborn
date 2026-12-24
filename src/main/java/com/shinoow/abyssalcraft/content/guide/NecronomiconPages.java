@@ -58,7 +58,7 @@ public final class NecronomiconPages {
         List<NecronomiconPage> pages = new ArrayList<>();
         for (Written page : written()) pages.add(page.toPage());
         for (RitualManifest ritual : RitualManifestCatalog.entries()) {
-            pages.add(entry(Category.RITUAL, Kind.RITUAL, ritual.id(), title(ritual), ritual.research(), ritual.bookType()));
+            pages.add(entry(Category.RITUAL, Kind.RITUAL, ritual.id(), title(ritual), null, ritual.bookType()));
         }
         SpellManifestCatalog.entries().forEach(spell -> pages.add(entry(Category.SPELL, Kind.SPELL, spell.id(),
             "ac.spell." + spell.id(), spell.research(), spell.bookType())));

@@ -5,9 +5,9 @@ import com.shinoow.abyssalcraft.core.datagen.Tags;
 /** The item tags of tools and armour, by which the game finds the enchantments that fit them. */
 public final class EquipmentTags {
 
-    private static final String[] TOOLS = {"abyssalnite", "refined_coralium", "dreadium", "ethaxium"};
-    private static final String[] ARMOR = {"abyssalnite", "refined_coralium", "plated_coralium", "depths", "dreadium",
-        "dreadium_samurai", "ethaxium"};
+    private static final String[] TOOLS = {"darkstone", "abyssalnite", "refined_coralium", "dreadium", "ethaxium"};
+    private static final String[] ARMOR = {"abyssalnite", "dreaded_abyssalnite", "refined_coralium", "plated_coralium",
+        "depths", "dreadium", "dreadium_samurai", "ethaxium"};
 
     private EquipmentTags() {}
 

@@ -8,6 +8,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.Optional;
 
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 
 /** Forges two items into one on an anvil, at a price in levels. */
@@ -33,6 +34,19 @@ public class AnvilForgingRecipe extends DataRecipeCompat {
 
     public boolean matches(ItemStack left, ItemStack right) {
         return input1.test(left) && input2.test(right);
+    }
+
+    /**
+     * What the anvil makes of a whole stack, each with one item from the right. It keeps the data of the left item. Empty
+     * if there is too little on the right, or if the result would not fit into one stack.
+     */
+    public ItemStack forge(ItemStack left, ItemStack right) {
+        int count = left.getCount() * result.getCount();
+        if (right.getCount() < left.getCount() || count > result.getMaxStackSize()) return ItemStack.EMPTY;
+        ItemStack forged = result.copy();
+        ItemDataCompat.upgrade(left, forged);
+        forged.setCount(count);
+        return forged;
     }
 
     public static Optional<AnvilForgingRecipe> find(Level level, ItemStack left, ItemStack right) {

@@ -19,7 +19,6 @@ public final class ManifestRitual extends Ritual {
             manifest.requiresSacrifice(), manifest.center(),
             manifest.offeringLayout().toArray(Requirement[]::new));
         this.manifest = manifest;
-        if (manifest.research() != null) setResearch(manifest.research());
     }
 
     public RitualManifest manifest() {
@@ -57,7 +56,7 @@ public final class ManifestRitual extends Ritual {
             throw new IllegalStateException("Missing ritual result item: " + manifest.id());
         }
         ItemStack result = new ItemStack(BuiltInRegistries.ITEM.get(manifest.result()));
-        if (manifest.copyCenterData() && !center.isEmpty()) ItemDataCompat.copy(center, result);
+        if (manifest.copyCenterData() && !center.isEmpty()) ItemDataCompat.upgrade(center, result);
         return result;
     }
 }

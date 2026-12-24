@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_axe"
+    },
+    {
+      "item": "abyssalcraft:iron_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "minecraft:iron_axe"
+  },
+  "upgraded": {
+    "item": "minecraft:stone_axe"
+  }
+}

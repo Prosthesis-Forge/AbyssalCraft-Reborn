@@ -13,9 +13,11 @@ import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 //? if forge {
@@ -66,15 +68,11 @@ public final class GameHooksCompat {
         EventBuses.game().addListener((AnvilUpdateEvent event) -> onAnvilUpdate(event));
         //? if forge {
         EventBuses.game().addListener((LivingHurtEvent event) -> {
-            EffectHooks.onLivingHurt(event.getEntity(), event.getSource());
-            event.setAmount(EnchantmentEffects
-                .modifyDamage(event.getEntity(), event.getSource(), event.getAmount()));
+            event.setAmount(onDamage(event.getEntity(), event.getSource(), event.getAmount()));
         });
         //?} else {
         /*EventBuses.game().addListener((LivingDamageEvent.Pre event) -> {
-            EffectHooks.onLivingHurt(event.getEntity(), event.getSource());
-            event.setNewDamage(EnchantmentEffects
-                .modifyDamage(event.getEntity(), event.getSource(), event.getNewDamage()));
+            event.setNewDamage(onDamage(event.getEntity(), event.getSource(), event.getNewDamage()));
         });
         *///?}
         EventBuses.game().addListener((LivingKnockBackEvent event) -> {
@@ -122,6 +120,14 @@ public final class GameHooksCompat {
         *///?}
     }
 
+    /** What is left of the damage. */
+    private static float onDamage(LivingEntity victim, DamageSource source, float amount) {
+        EffectHooks.onLivingHurt(victim, source);
+        float left = ArmorEffects.modifyDamage(victim, source, EnchantmentEffects.modifyDamage(victim, source, amount));
+        if (left > 0.0F) EnchantmentEffects.infect(victim, source);
+        return left;
+    }
+
     private static void onAdvancementEarned(AdvancementEvent.AdvancementEarnEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
@@ -134,13 +140,14 @@ public final class GameHooksCompat {
     }
 
     private static void onAnvilUpdate(AnvilUpdateEvent event) {
-        AnvilForgingRecipe
-            .find(event.getPlayer().level(), event.getLeft(), event.getRight())
-            .ifPresent(recipe -> {
-                event.setOutput(recipe.result().copy());
-                event.setMaterialCost(1);
-                event.setCost(recipe.price());
-            });
+        ItemStack left = event.getLeft();
+        AnvilForgingRecipe.find(event.getPlayer().level(), left, event.getRight()).ifPresent(recipe -> {
+            ItemStack forged = recipe.forge(left, event.getRight());
+            if (forged.isEmpty()) return;
+            event.setOutput(forged);
+            event.setMaterialCost(left.getCount());
+            event.setCost(recipe.price() * left.getCount());
+        });
     }
 
     private static void onLivingDeath(LivingDeathEvent event) {

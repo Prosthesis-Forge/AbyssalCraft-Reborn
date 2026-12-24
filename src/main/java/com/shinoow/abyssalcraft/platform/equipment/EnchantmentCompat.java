@@ -82,8 +82,12 @@ public final class EnchantmentCompat {
 
         @Override
         protected boolean checkCompatibility(Enchantment other) {
-            return super.checkCompatibility(other)
-                && !(definition.replacesDamage() && other instanceof DamageEnchantment);
+            return super.checkCompatibility(other) && switch (definition.group()) {
+                case NONE -> true;
+                case DAMAGE -> !(other instanceof DamageEnchantment);
+                case INFUSION -> !(other instanceof DefinedEnchantment defined
+                    && defined.definition.group() == ACEnchantments.Group.INFUSION);
+            };
         }
     }
     //?}

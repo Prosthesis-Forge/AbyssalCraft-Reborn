@@ -56,7 +56,7 @@ public final class MachineSelfTest {
         require(CrystalBagStorage.load(bag, registries).stream().allMatch(ItemStack::isEmpty), "bag did not consume across slots");
         require(!CrystalBagStorage.consume(bag, List.of(fiveShards), registries), "failed consume mutated empty bag");
         ItemStack upgradedBag = new ItemStack(CrystalBagItems.MEDIUM.get());
-        ItemDataCompat.copy(bag, upgradedBag);
+        ItemDataCompat.upgrade(bag, upgradedBag);
         require(CrystalBagStorage.load(upgradedBag, registries).size() == 36,
             "upgraded bag did not adopt its new capacity");
 

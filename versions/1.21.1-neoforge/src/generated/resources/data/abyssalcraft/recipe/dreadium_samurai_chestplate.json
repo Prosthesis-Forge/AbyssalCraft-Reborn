@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "abyssalcraft:shaped_upgrade",
   "category": "misc",
   "key": {
     "#": {
@@ -22,5 +22,8 @@
   ],
   "result": {
     "id": "abyssalcraft:dreadium_samurai_chestplate"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:dreadium_chestplate"
   }
 }
