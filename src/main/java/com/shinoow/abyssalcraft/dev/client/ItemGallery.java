@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.dev.client;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** The icons of all items of the mod with their ids. */
-final class ItemGallery extends Screen {
+final class ItemGallery extends ScreenCompat {
 
     private static final int COLUMNS = 16;
     private static final int ROWS = 14;
@@ -46,23 +45,18 @@ final class ItemGallery extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, width, height, 0xFF8090A0);
+    protected void drawContents(Canvas canvas) {
+        canvas.fill(0, 0, width, height, 0xFF8090A0);
         int cellWidth = width / COLUMNS;
         int cellHeight = height / ROWS;
-        PoseStack pose = graphics.pose();
         for (int index = 0; index < items.size(); index++) {
             int x = index % COLUMNS * cellWidth;
             int y = index / COLUMNS * cellHeight;
-            pose.pushPose();
-            pose.translate(x + (cellWidth - 16 * ICON) / 2, y + 4, 0.0F);
-            pose.scale(ICON, ICON, 1.0F);
-            graphics.renderItem(items.get(index), 0, 0);
-            pose.popPose();
-            String id = BuiltInRegistries.ITEM.getKey(items.get(index).getItem()).getPath();
+            ItemStack item = items.get(index);
+            canvas.at(x + (cellWidth - 16 * ICON) / 2, y + 4, ICON, () -> canvas.item(item, 0, 0));
+            String id = BuiltInRegistries.ITEM.getKey(item.getItem()).getPath();
             for (int line = 0; line * 16 < id.length() && line < 2; line++) {
-                graphics.drawString(font, id.substring(line * 16, Math.min(id.length(), line * 16 + 16)),
-                    x + 2, y + 47 + line * 9, 0xFFFFFFFF);
+                canvas.shadowed(Component.literal(id.substring(line * 16, Math.min(id.length(), line * 16 + 16))), x + 2, y + 47 + line * 9, 0xFFFFFFFF);
             }
         }
     }

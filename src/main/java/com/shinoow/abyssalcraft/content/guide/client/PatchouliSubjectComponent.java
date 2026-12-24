@@ -3,8 +3,8 @@ package com.shinoow.abyssalcraft.content.guide.client;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.guide.PageComponentCompat;
-import net.minecraft.client.gui.GuiGraphics;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
+import com.shinoow.abyssalcraft.platform.client.guide.PageComponentCompat;
 import vazkii.patchouli.api.IComponentRenderContext;
 
 import java.util.function.UnaryOperator;
@@ -27,8 +27,8 @@ public final class PatchouliSubjectComponent extends PageComponentCompat {
     }
 
     @Override
-    public void render(GuiGraphics graphics, IComponentRenderContext context, float partialTick, int mouseX, int mouseY) {
-        PagePen pen = new PagePen(graphics, x, y, (left, top, width, height) ->
+    protected void draw(Canvas canvas, IComponentRenderContext context, int mouseX, int mouseY) {
+        PagePen pen = new PagePen(canvas, x, y, (left, top, width, height) ->
             context.isAreaHovered(mouseX, mouseY, x + left, y + top, width, height), context::setHoverTooltipComponents);
         if (layout) SubjectPages.layout(kind, id, pen);
         else SubjectPages.facts(kind, id, pen);

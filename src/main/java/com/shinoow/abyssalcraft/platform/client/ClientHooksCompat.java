@@ -1,12 +1,9 @@
 package com.shinoow.abyssalcraft.platform.client;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.world.item.ItemStack;
 
@@ -36,10 +33,10 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
  */
 public final class ClientHooksCompat {
 
-    /** A version-neutral HUD overlay: draw onto the in-game gui at the given screen size. */
+    /** A version-neutral HUD overlay: draws over the game. */
     @FunctionalInterface
     public interface HudRenderer {
-        void render(GuiGraphics graphics, int width, int height);
+        void render(Canvas canvas);
     }
 
     private record Overlay(String id, HudRenderer renderer) {}
@@ -80,18 +77,6 @@ public final class ClientHooksCompat {
         KEY_MAPPINGS.add(mapping);
     }
 
-    /** Draw a full-screen textured HUD layer with a clamped alpha. */
-    public static void blitFullscreen(GuiGraphics graphics, ResourceLocation texture,
-                                      int width, int height, float alpha) {
-        float resolvedAlpha = Math.max(0.0F, Math.min(1.0F, alpha));
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        graphics.setColor(1.0F, 1.0F, 1.0F, resolvedAlpha);
-        graphics.blit(texture, 0, 0, 0.0F, 0.0F, width, height, width, height);
-        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.disableBlend();
-    }
-
     public static void attach(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent event) ->
             KEY_MAPPINGS.forEach(event::register));
@@ -110,13 +95,13 @@ public final class ClientHooksCompat {
         //? if forge {
         modBus.addListener((RegisterGuiOverlaysEvent event) -> {
             for (Overlay overlay : OVERLAYS) {
-                event.registerAboveAll(overlay.id(), (gui, graphics, partialTick, width, height) -> overlay.renderer().render(graphics, width, height));
+                event.registerAboveAll(overlay.id(), (gui, graphics, partialTick, width, height) -> overlay.renderer().render(new Canvas(graphics)));
             }
         });
         //?} else {
         /*modBus.addListener((RegisterGuiLayersEvent event) -> {
             for (Overlay overlay : OVERLAYS) {
-                event.registerAboveAll(ACRef.id(overlay.id()), (graphics, deltaTracker) -> overlay.renderer().render(graphics, graphics.guiWidth(), graphics.guiHeight()));
+                event.registerAboveAll(ACRef.id(overlay.id()), (graphics, deltaTracker) -> overlay.renderer().render(new Canvas(graphics)));
             }
         });
         *///?}

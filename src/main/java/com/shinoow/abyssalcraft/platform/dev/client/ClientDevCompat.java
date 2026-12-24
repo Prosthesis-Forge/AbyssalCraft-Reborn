@@ -1,8 +1,9 @@
-package com.shinoow.abyssalcraft.platform.dev;
+package com.shinoow.abyssalcraft.platform.dev.client;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
@@ -34,8 +35,8 @@ public final class ClientDevCompat {
     }
 
     /** Draws an entity on a screen with its feet at the given place. */
-    public static void draw(GuiGraphics graphics, Entity entity, int x, int y, float pixelsPerBlock, float pitch,
-                            float partialTick) {
+    public static void draw(Canvas canvas, Entity entity, int x, int y, float pixelsPerBlock, float pitch) {
+        GuiGraphics graphics = canvas.graphics();
         PoseStack poseStack = graphics.pose();
         poseStack.pushPose();
         poseStack.translate(x, y, 500.0F);
@@ -50,7 +51,7 @@ public final class ClientDevCompat {
         Lighting.setupForEntityInInventory();
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         dispatcher.setRenderShadow(false);
-        dispatcher.render(entity, 0.0D, 0.0D, 0.0D, 0.0F, partialTick, poseStack, graphics.bufferSource(),
+        dispatcher.render(entity, 0.0D, 0.0D, 0.0D, 0.0F, 1.0F, poseStack, graphics.bufferSource(),
             LightTexture.FULL_BRIGHT);
         graphics.flush();
         dispatcher.setRenderShadow(true);

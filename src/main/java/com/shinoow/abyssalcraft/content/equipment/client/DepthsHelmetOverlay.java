@@ -2,9 +2,9 @@ package com.shinoow.abyssalcraft.content.equipment.client;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -22,11 +22,11 @@ public final class DepthsHelmetOverlay {
         ClientHooksCompat.queueOverlay("depths_helmet", DepthsHelmetOverlay::render);
     }
 
-    private static void render(GuiGraphics graphics, int width, int height) {
+    private static void render(Canvas canvas) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || !minecraft.options.getCameraType().isFirstPerson()) return;
         Item helmet = minecraft.player.getItemBySlot(EquipmentSlot.HEAD).getItem();
         if (!HELMET.equals(BuiltInRegistries.ITEM.getKey(helmet))) return;
-        ClientHooksCompat.blitFullscreen(graphics, TEXTURE, width, height, ACConfig.depthsHelmetOverlayOpacity.get().floatValue());
+        canvas.cover(TEXTURE, ACConfig.depthsHelmetOverlayOpacity.get().floatValue());
     }
 }

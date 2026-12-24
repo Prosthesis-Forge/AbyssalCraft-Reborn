@@ -2,12 +2,10 @@ package com.shinoow.abyssalcraft.content.ritual.client;
 
 import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.ritual.item.BookOfManyFacesMenu;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -16,15 +14,14 @@ import java.util.List;
 
 public final class BookOfManyFacesScreen extends MenuScreenCompat<BookOfManyFacesMenu> {
 
-    private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/face_book.png");
+    private static final int INK = 0;
+
     private int page;
     private Button previous;
     private Button next;
 
     public BookOfManyFacesScreen(BookOfManyFacesMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title);
-        imageWidth = 176;
-        imageHeight = 160;
+        super(menu, inventory, title, "face_book", 160);
     }
 
     @Override
@@ -48,23 +45,19 @@ public final class BookOfManyFacesScreen extends MenuScreenCompat<BookOfManyFace
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
-    }
-
-    @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, Component.translatable("gui.abyssalcraft.facebook.name"), 20, 16, 0, false);
-        Component crystalHeader = Component.translatable("gui.abyssalcraft.facebook.crystal_size");
-        graphics.drawString(font, crystalHeader, imageWidth - 22 - font.width(crystalHeader), 16, 0, false);
+    protected void drawLabels(Canvas canvas) {
+        canvas.text(Component.translatable("gui.abyssalcraft.facebook.name"), 20, 16, INK);
+        Component size = Component.translatable("gui.abyssalcraft.facebook.crystal_size");
+        canvas.text(size, imageWidth - 22 - font.width(size), 16, INK);
         List<BookOfManyFacesMenu.FaceEntry> entries = menu.page(page);
         for (int index = 0; index < entries.size(); index++) {
             BookOfManyFacesMenu.FaceEntry entry = entries.get(index);
             int y = 28 + index * 20;
             List<FormattedCharSequence> lines = font.split(Component.literal(entry.name()), 90);
-            graphics.drawString(font, lines.get(0), 20, y, 0, false);
-            if (lines.size() > 1) graphics.drawString(font, lines.get(1), 20, y + 9, 0, false);
-            graphics.renderItem(crystalForSize(entry.crystalSize()), 115, y - 2);
+            for (int line = 0; line < Math.min(2, lines.size()); line++) {
+                canvas.text(lines.get(line), 20, y + line * 9, INK, false);
+            }
+            canvas.item(crystalForSize(entry.crystalSize()), 115, y - 2);
         }
     }
 

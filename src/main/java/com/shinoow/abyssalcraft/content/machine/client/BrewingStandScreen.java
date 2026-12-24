@@ -1,41 +1,28 @@
 package com.shinoow.abyssalcraft.content.machine.client;
 
 import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStandMenu;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Screen of the sequential brewing stand. */
 public class BrewingStandScreen extends MenuScreenCompat<BrewingStandMenu> {
 
-    private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/sequential_brewing_stand.png");
     private static final int[] BUBBLE_LENGTHS = {29, 24, 20, 16, 11, 6, 0};
 
     public BrewingStandScreen(BrewingStandMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title);
+        super(menu, inventory, title, "container/sequential_brewing_stand");
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
-        int fuelWidth = Math.min(18, Math.max(0, (18 * menu.fuel() + 19) / 20));
-        if (fuelWidth > 0) {
-            graphics.blit(TEXTURE, leftPos + 60, topPos + 44, 176, 29, fuelWidth, 4);
-        }
+    protected void drawBackground(Canvas canvas) {
+        super.drawBackground(canvas);
+        picture(canvas, 60, 44, 176, 29, Math.min(18, (18 * menu.fuel() + 19) / 20), 4);
         int remaining = menu.brewTime();
-        if (remaining > 0) {
-            int progressHeight = (int) (28.0F * menu.brewProgress());
-            if (progressHeight > 0) {
-                graphics.blit(TEXTURE, leftPos + 97, topPos + 16, 176, 0, 9, progressHeight);
-            }
-            int bubbleHeight = BUBBLE_LENGTHS[remaining / 2 % BUBBLE_LENGTHS.length];
-            if (bubbleHeight > 0) {
-                graphics.blit(TEXTURE, leftPos + 63, topPos + 43 - bubbleHeight,
-                    185, 29 - bubbleHeight, 12, bubbleHeight);
-            }
-        }
+        if (remaining == 0) return;
+        picture(canvas, 97, 16, 176, 0, 9, (int) (28.0F * menu.brewProgress()));
+        int bubbles = BUBBLE_LENGTHS[remaining / 2 % BUBBLE_LENGTHS.length];
+        picture(canvas, 63, 43 - bubbles, 185, 29 - bubbles, 12, bubbles);
     }
 }

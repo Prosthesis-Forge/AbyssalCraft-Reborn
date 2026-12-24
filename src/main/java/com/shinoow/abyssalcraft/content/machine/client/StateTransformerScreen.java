@@ -2,25 +2,18 @@ package com.shinoow.abyssalcraft.content.machine.client;
 
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformerBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformerMenu;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class StateTransformerScreen extends MenuScreenCompat<StateTransformerMenu> {
 
-    private static final ResourceLocation TEXTURE =
-        ACRef.id("textures/gui/container/state_transformer.png");
-
     private Button modeButton;
 
     public StateTransformerScreen(StateTransformerMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title);
-        imageHeight = 238;
-        inventoryLabelY = imageHeight - 94;
+        super(menu, inventory, title, "container/state_transformer", 238);
     }
 
     @Override
@@ -34,7 +27,7 @@ public final class StateTransformerScreen extends MenuScreenCompat<StateTransfor
         if (!menu.processing()) {
             int nextMode = menu.mode() == StateTransformerBlockEntity.MODE_INSERT
                 ? StateTransformerBlockEntity.MODE_EXTRACT : StateTransformerBlockEntity.MODE_INSERT;
-            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, nextMode);
+            press(nextMode);
         }
     }
 
@@ -53,17 +46,14 @@ public final class StateTransformerScreen extends MenuScreenCompat<StateTransfor
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
-        int progressWidth = Math.round(menu.progress() * 24.0F);
-        if (progressWidth > 0) {
-            graphics.blit(TEXTURE, leftPos + 6, topPos + 43, 176, 14, progressWidth + 1, 16);
-        }
+    protected void drawBackground(Canvas canvas) {
+        super.drawBackground(canvas);
+        int progress = Math.round(menu.progress() * 24.0F);
+        if (progress > 0) picture(canvas, 6, 43, 176, 14, progress + 1, 16);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, imageWidth / 2 - font.width(title) / 2, 6, 0x404040, false);
-        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
+    protected boolean isTitleCentered() {
+        return true;
     }
 }

@@ -2,8 +2,8 @@ package com.shinoow.abyssalcraft.core.config.client;
 
 import com.shinoow.abyssalcraft.core.config.ConfigEditorModel;
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -103,17 +103,17 @@ public final class ACConfigScreen extends ScreenCompat {
     }
 
     @Override
-    protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawCenteredString(font, title, width / 2, 16, 0xFFFFFF);
+    protected void drawContents(Canvas canvas) {
+        canvas.centered(title, width / 2, 16, 0xFFFFFF);
         List<ConfigCompat.Entry<?>> entries = model.entries();
         int start = page * ROWS_PER_PAGE;
         for (int row = 0; row < ROWS_PER_PAGE && start + row < entries.size(); row++) {
             ConfigCompat.Entry<?> entry = entries.get(start + row);
             String label = font.plainSubstrByWidth(entry.path(), Math.max(40, width / 2 - 36));
-            graphics.drawString(font, label, 18, 52 + row * 26, 0xD8D8D8, false);
+            canvas.text(label, 18, 52 + row * 26, 0xD8D8D8);
         }
         int pageCount = Math.max(1, (entries.size() + ROWS_PER_PAGE - 1) / ROWS_PER_PAGE);
-        graphics.drawCenteredString(font, Component.literal((page + 1) + " / " + pageCount), width / 2, height - 42, 0xA0A0A0);
-        if (!error.isEmpty()) graphics.drawCenteredString(font, Component.literal(error), width / 2, 31, 0xFF5555);
+        canvas.centered(Component.literal((page + 1) + " / " + pageCount), width / 2, height - 42, 0xA0A0A0);
+        if (!error.isEmpty()) canvas.centered(Component.literal(error), width / 2, 31, 0xFF5555);
     }
 }

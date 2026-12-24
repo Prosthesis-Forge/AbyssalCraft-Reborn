@@ -1,13 +1,11 @@
 package com.shinoow.abyssalcraft.content.guide.client;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.guide.PageComponentCompat;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
+import com.shinoow.abyssalcraft.platform.client.guide.PageComponentCompat;
 import net.minecraft.network.chat.Component;
 import vazkii.patchouli.api.IComponentRenderContext;
 
@@ -29,15 +27,12 @@ public final class PatchouliActionComponent extends PageComponentCompat {
     }
 
     @Override
-    public void render(GuiGraphics graphics, IComponentRenderContext context, float partialTick,
-                       int mouseX, int mouseY) {
+    protected void draw(Canvas canvas, IComponentRenderContext context, int mouseX, int mouseY) {
         if (!"spellbook".equals(action)) return;
         boolean hovered = context.isAreaHovered(mouseX, mouseY, x, y, 100, 18);
-        graphics.fill(x, y, x + 100, y + 18, hovered ? 0xB0705040 : 0x90604030);
-        graphics.drawCenteredString(Minecraft.getInstance().font,
-            Component.translatable("container.abyssalcraft.spellbook").withStyle(context.getFont()),
+        canvas.fill(x, y, x + 100, y + 18, hovered ? 0xB0705040 : 0x90604030);
+        canvas.centered(Component.translatable("container.abyssalcraft.spellbook").withStyle(context.getFont()),
             x + 50, y + 5, hovered ? 0xFFF2CF : 0xE8D8B0);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.platform.mixin.client.guide;
 
 import com.shinoow.abyssalcraft.content.guide.client.LockedPages;
 import com.shinoow.abyssalcraft.content.guide.client.PagePen;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -43,7 +44,7 @@ public abstract class EntryButtonMixin {
     @Redirect(method = "renderWidget", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)I"))
     private int abyssalcraft$fitName(GuiGraphics graphics, Font font, Component name, int x, int y, int color, boolean shadow) {
-        PagePen.line(graphics, name.getVisualOrderText(), x, y, GuiBook.PAGE_WIDTH - BESIDE, color, false);
+        PagePen.line(new Canvas(graphics), name.getVisualOrderText(), x, y, GuiBook.PAGE_WIDTH - BESIDE, color, false);
         return x;
     }
 }

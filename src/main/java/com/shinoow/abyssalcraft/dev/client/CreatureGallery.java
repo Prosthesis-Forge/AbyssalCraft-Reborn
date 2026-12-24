@@ -4,10 +4,10 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.shinoow.abyssalcraft.content.creature.boss.Dragon;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.dev.ClientDevCompat;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
+import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /** Every entity of the mod from several sides and in several moods. */
-final class CreatureGallery extends Screen {
+final class CreatureGallery extends ScreenCompat {
 
     private static final int COLUMNS = 2;
     private static final int ROWS = 3;
@@ -118,19 +118,18 @@ final class CreatureGallery extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, width, height, 0xFF8090A0);
+    protected void drawContents(Canvas canvas) {
+        canvas.fill(0, 0, width, height, 0xFF8090A0);
         int cellWidth = width / COLUMNS;
         int cellHeight = height / ROWS;
         for (int index = 0; index < exhibits.size(); index++) {
             Exhibit exhibit = exhibits.get(index);
             int x = index % COLUMNS * cellWidth;
             int y = index / COLUMNS * cellHeight;
-            graphics.renderOutline(x, y, cellWidth, cellHeight, 0xFF405060);
-            graphics.enableScissor(x + 1, y + 1, x + cellWidth - 1, y + cellHeight - 1);
-            exhibit.draw(graphics, x, y, cellWidth, cellHeight, partialTick);
-            graphics.disableScissor();
-            graphics.drawString(font, exhibit.label, x + 4, y + 4, 0xFFFFFFFF);
+            canvas.outline(x, y, cellWidth, cellHeight, 0xFF405060);
+            canvas.within(x + 1, y + 1, x + cellWidth - 1, y + cellHeight - 1,
+                () -> exhibit.draw(canvas, x, y, cellWidth, cellHeight));
+            canvas.shadowed(Component.literal(exhibit.label), x + 4, y + 4, 0xFFFFFFFF);
         }
     }
 
@@ -190,7 +189,7 @@ final class CreatureGallery extends Screen {
             }
         }
 
-        void draw(GuiGraphics graphics, int x, int y, int width, int height, float partialTick) {
+        void draw(Canvas canvas, int x, int y, int width, int height) {
             for (int view = 0; view < views.size(); view++) {
                 Entity entity = views.get(view);
                 float size = Math.max(entity.getBbHeight() * 1.25F, entity.getBbWidth() * 1.5F);
@@ -199,8 +198,8 @@ final class CreatureGallery extends Screen {
                 int feet = y + height * 9 / 10;
                 int boxWidth = Math.round(entity.getBbWidth() * scale);
                 int boxHeight = Math.round(entity.getBbHeight() * scale);
-                graphics.renderOutline(middle - boxWidth / 2, feet - boxHeight, boxWidth, boxHeight, 0xFFFFE060);
-                ClientDevCompat.draw(graphics, entity, middle, feet, scale, 10.0F, partialTick);
+                canvas.outline(middle - boxWidth / 2, feet - boxHeight, boxWidth, boxHeight, 0xFFFFE060);
+                ClientDevCompat.draw(canvas, entity, middle, feet, scale, 10.0F);
             }
         }
     }

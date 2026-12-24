@@ -11,14 +11,28 @@ public abstract class ScreenCompat extends Screen {
         super(title);
     }
 
-    protected abstract void renderContents(GuiGraphics graphics, int mouseX, int mouseY);
+    protected abstract void drawContents(Canvas canvas);
 
+    //? if >=26.4 {
+    /*@Override
+    public final void extractRenderState(GuiGraphics graphics) {
+        super.extractRenderState(graphics);
+        drawContents(new Canvas(graphics));
+    }
+    *///?} else if >=26.1 {
+    /*@Override
+    public final void extractRenderState(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        drawContents(new Canvas(graphics));
+    }
+    *///?} else {
     @Override
     public final void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         //? if <1.21 {
         renderBackground(graphics);
         //?}
         super.render(graphics, mouseX, mouseY, partialTick);
-        renderContents(graphics, mouseX, mouseY);
+        drawContents(new Canvas(graphics));
     }
+    //?}
 }

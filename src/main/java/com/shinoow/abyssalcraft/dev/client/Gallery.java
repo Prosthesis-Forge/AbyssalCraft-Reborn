@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.dev.client;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
-import com.shinoow.abyssalcraft.platform.dev.ClientDevCompat;
+import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;

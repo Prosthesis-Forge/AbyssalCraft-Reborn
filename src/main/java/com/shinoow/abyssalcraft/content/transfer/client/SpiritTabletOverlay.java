@@ -4,9 +4,9 @@ import com.shinoow.abyssalcraft.content.transfer.SpiritTabletItem;
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
 import com.shinoow.abyssalcraft.content.transfer.TransferRoute;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
@@ -37,9 +37,8 @@ public final class SpiritTabletOverlay {
         }
     }
 
-    private static void render(GuiGraphics graphics, int width, int height) {
-        Minecraft minecraft = Minecraft.getInstance();
-        Player player = minecraft.player;
+    private static void render(Canvas canvas) {
+        Player player = Minecraft.getInstance().player;
         if (player == null) return;
         ItemStack tablet = heldTablet(player);
         if (tablet == null) return;
@@ -54,11 +53,11 @@ public final class SpiritTabletOverlay {
         if (SpiritTabletStorage.ignoreSubtypes(tablet)) filter.append("  ").append(Component.translatable(TEXT + "subtypes"));
         if (SpiritTabletStorage.matchComponents(tablet)) filter.append("  ").append(Component.translatable(TEXT + "components"));
 
-        int y = height - 34; // below the chat
-        graphics.drawString(minecraft.font, Component.translatable("tooltip.abyssalcraft.spirit_tablet.mode",
+        int y = canvas.height() - 34; // below the chat
+        canvas.shadowed(Component.translatable("tooltip.abyssalcraft.spirit_tablet.mode",
             SpiritTabletStorage.modeName(tablet)), 6, y, GOOD);
-        graphics.drawString(minecraft.font, filter, 6, y + 10, PLAIN);
-        graphics.drawString(minecraft.font, route, 6, y + 20, usable || routeSize == 0 ? GOOD : BAD);
+        canvas.shadowed(filter, 6, y + 10, PLAIN);
+        canvas.shadowed(route, 6, y + 20, usable || routeSize == 0 ? GOOD : BAD);
     }
 
     private static ItemStack heldTablet(Player player) {
