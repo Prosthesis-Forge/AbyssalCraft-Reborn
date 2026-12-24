@@ -70,13 +70,8 @@ import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
 
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.util.GeckoLibUtil;
-//? if <1.21 {
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-//?} else {
-/*import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-*///?}
 
 /**
  * Shared base for the AbyssalCraft shoggoth family (owned by PD-5, Stage D2a).

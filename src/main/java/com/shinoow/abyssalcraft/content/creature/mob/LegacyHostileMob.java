@@ -51,13 +51,8 @@ import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
 
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.util.GeckoLibUtil;
-//? if <1.21 {
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-//?} else {
-/*import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-*///?}
 
 public final class LegacyHostileMob extends Monster implements RangedAttackMob, GeoEntity {
 

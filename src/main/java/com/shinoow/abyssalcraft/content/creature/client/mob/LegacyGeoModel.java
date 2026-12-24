@@ -9,11 +9,7 @@ import com.shinoow.abyssalcraft.content.creature.mob.LegacyHostileMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 import software.bernie.geckolib.model.GeoModel;
-//? if <1.21 {
 import software.bernie.geckolib.core.animation.AnimationState;
-//?} else {
-/*import software.bernie.geckolib.animation.AnimationState;
-*///?}
 
 public final class LegacyGeoModel extends GeoModel<LegacyHostileMob> {
 

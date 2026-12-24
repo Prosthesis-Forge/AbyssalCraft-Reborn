@@ -11,13 +11,8 @@ import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.util.GeckoLibUtil;
-//? if <1.21 {
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-//?} else {
-/*import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-*///?}
 
 /**
  * Compass tentacle (1.12.2 {@code compasstentacle}), a self-contained easter-egg entity: on its first

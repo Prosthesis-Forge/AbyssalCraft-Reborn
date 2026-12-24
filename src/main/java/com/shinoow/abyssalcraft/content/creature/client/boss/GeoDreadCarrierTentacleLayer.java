@@ -14,11 +14,7 @@ import net.minecraft.world.entity.LivingEntity;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
-//? if <1.21 {
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
-//?} else {
-/*import software.bernie.geckolib.animatable.GeoAnimatable;
-*///?}
 
 public final class GeoDreadCarrierTentacleLayer<T extends LivingEntity & GeoAnimatable>
         extends GeoRenderLayer<T> {

@@ -11,11 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
-//? if <1.21 {
 import software.bernie.geckolib.core.object.Color;
-//?} else {
-/*import software.bernie.geckolib.util.Color;
-*///?}
 
 public final class ShoggothGeoRenderer extends GeoEntityRenderer<AbstractShoggoth> {
 

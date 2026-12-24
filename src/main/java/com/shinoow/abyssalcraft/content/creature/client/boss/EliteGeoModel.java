@@ -10,11 +10,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 import software.bernie.geckolib.model.GeoModel;
-//? if <1.21 {
 import software.bernie.geckolib.core.animation.AnimationState;
-//?} else {
-/*import software.bernie.geckolib.animation.AnimationState;
-*///?}
 
 /**
  * GeckoLib model for seven elites (owned by PE-4b): Skeleton Goliath (id {@code gskeleton}), Remnant,

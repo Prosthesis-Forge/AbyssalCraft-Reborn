@@ -9,11 +9,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
 
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
-//? if <1.21 {
 import software.bernie.geckolib.core.object.Color;
-//?} else {
-/*import software.bernie.geckolib.util.Color;
-*///?}
 
 /**
  * GeckoLib renderer for the Jzahar / Sacthoth / Abyssal Dragon bar-bosses (owned by PE-4b), driven by

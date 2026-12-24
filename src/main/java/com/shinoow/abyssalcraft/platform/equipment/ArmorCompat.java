@@ -20,13 +20,10 @@ import net.minecraft.core.Holder;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.util.GeckoLibUtil;
-//? if <1.21 {
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-//?} else {
-/*import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.client.GeoRenderProvider;
-import software.bernie.geckolib.animation.AnimatableManager;
+//? if >=1.21 {
+/*import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 *///?}
 
 /**

@@ -9,11 +9,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 import software.bernie.geckolib.model.GeoModel;
-//? if <1.21 {
 import software.bernie.geckolib.core.animation.AnimationState;
-//?} else {
-/*import software.bernie.geckolib.animation.AnimationState;
-*///?}
 
 /**
  * GeckoLib model for the bar-bosses Jzahar and Sacthoth (id {@code shadowboss}) -- owned by PE-4b. Resolves

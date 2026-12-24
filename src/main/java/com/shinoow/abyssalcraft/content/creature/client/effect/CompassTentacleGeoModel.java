@@ -5,11 +5,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 
 import net.minecraft.resources.ResourceLocation;
 
-//? if <1.21 {
 import software.bernie.geckolib.core.animation.AnimationState;
-//?} else {
-/*import software.bernie.geckolib.animation.AnimationState;
-*///?}
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 
