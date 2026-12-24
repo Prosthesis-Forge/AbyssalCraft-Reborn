@@ -4,7 +4,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -48,7 +47,6 @@ public final class SacthothBoss extends BossMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        updateBossBarColor();
         regenerate();
         if (getACDeathTime() > 0) return;
         applyBlindnessAura();
@@ -128,14 +126,6 @@ public final class SacthothBoss extends BossMob {
         shadow.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
         MobSpawnCompat.finalizeSpawn(level, shadow, MobSpawnType.SPAWNER);
         level.addFreshEntity(shadow);
-    }
-
-    private void updateBossBarColor() {
-        float fraction = getHealth() / getMaxHealth();
-        setBossBarColor(fraction > 0.75F ? BossEvent.BossBarColor.BLUE
-            : fraction > 0.5F ? BossEvent.BossBarColor.GREEN
-            : fraction > 0.25F ? BossEvent.BossBarColor.YELLOW
-            : BossEvent.BossBarColor.RED);
     }
 
     private void regenerate() {

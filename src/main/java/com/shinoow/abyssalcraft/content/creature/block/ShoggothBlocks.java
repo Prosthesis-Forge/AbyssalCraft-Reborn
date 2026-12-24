@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -28,10 +29,10 @@ public final class ShoggothBlocks {
         TagKey.create(Registries.BLOCK, ACRef.id("shoggoth_worship_targets"));
 
     public static final Supplier<ShoggothOozeBlock> SHOGGOTH_OOZE = BLOCKS.register("shoggoth_ooze", () ->
-        new ShoggothOozeBlock(BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.SLIME_BLOCK)
+        new ShoggothOozeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.0F).sound(SoundType.SLIME_BLOCK)
             .randomTicks().noOcclusion()));
     public static final Supplier<ShoggothBiomassBlock> SHOGGOTH_BIOMASS = BLOCKS.register("shoggoth_biomass", () ->
-        new ShoggothBiomassBlock(BlockBehaviour.Properties.of().strength(1.0F, 18.0F).sound(SoundType.SAND)
+        new ShoggothBiomassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.0F, 18.0F).sound(SoundType.SAND)
             .lightLevel(state -> 8).noOcclusion()));
     public static final Supplier<BlockEntityType<ShoggothBiomassBlockEntity>> SHOGGOTH_BIOMASS_BE =
         BLOCK_ENTITIES.register("shoggoth_biomass", () -> BlockEntityType.Builder.of(

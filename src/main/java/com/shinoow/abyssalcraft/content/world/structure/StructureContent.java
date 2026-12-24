@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
@@ -28,14 +29,14 @@ public final class StructureContent {
         ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, ModInfo.MOD_ID);
 
     public static final Supplier<CrateBlock> CRATE = BLOCKS.register("crate", () ->
-        new CrateBlock(BlockBehaviour.Properties.of().strength(3.0F, 6.0F).sound(SoundType.WOOD)));
+        new CrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 6.0F).sound(SoundType.WOOD)));
     public static final Supplier<SealingLockBlock> SEALING_LOCK = BLOCKS.register("sealing_lock", () ->
-        new SealingLockBlock(BlockBehaviour.Properties.of().strength(2.5F, 20.0F).requiresCorrectToolForDrops()
+        new SealingLockBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5F, 20.0F).requiresCorrectToolForDrops()
             .sound(SoundType.STONE).noOcclusion()));
     public static final Supplier<DreadAltarBlock> DREAD_ALTAR_BOTTOM = dreadAltar("dread_altar_bottom", false);
     public static final Supplier<DreadAltarBlock> DREAD_ALTAR_TOP = dreadAltar("dread_altar_top", true);
     public static final Supplier<HouseBlock> HOUSE = BLOCKS.register("house", () ->
-        new HouseBlock(BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.WOOD).noOcclusion()));
+        new HouseBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion()));
 
     public static final Supplier<BlockEntityType<CrateBlockEntity>> CRATE_BE =
         BLOCK_ENTITIES.register("crate", () -> BlockEntityType.Builder
@@ -56,7 +57,7 @@ public final class StructureContent {
 
     private static Supplier<DreadAltarBlock> dreadAltar(String name, boolean top) {
         return BLOCKS.register(name, () -> {
-            BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(30.0F, 300.0F)
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(30.0F, 300.0F)
                 .requiresCorrectToolForDrops().sound(SoundType.STONE);
             return new DreadAltarBlock(top ? properties.noOcclusion() : properties, top);
         });

@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -102,7 +101,6 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        updateBossBarColor();
         regenerate();
         if (iframes > 0) iframes--;
         if (creativeDialogCooldown > 0) creativeDialogCooldown--;
@@ -260,14 +258,6 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
         player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 2400, 5));
         player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 2400, 5));
         player.addEffect(new MobEffectInstance(MobEffects.POISON, 2400, 5));
-    }
-
-    private void updateBossBarColor() {
-        float fraction = getHealth() / getMaxHealth();
-        setBossBarColor(fraction > 0.75F ? BossEvent.BossBarColor.BLUE
-            : fraction > 0.5F ? BossEvent.BossBarColor.GREEN
-            : fraction > 0.25F ? BossEvent.BossBarColor.YELLOW
-            : BossEvent.BossBarColor.RED);
     }
 
     private void updateCombatGoal(LivingEntity target) {

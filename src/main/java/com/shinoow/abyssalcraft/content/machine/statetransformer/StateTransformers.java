@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 public final class StateTransformers {
 
@@ -26,7 +27,7 @@ public final class StateTransformers {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> STATE_TRANSFORMER = BLOCKS.register("state_transformer", () ->
-        new StateTransformerBlock(BlockBehaviour.Properties.of().strength(6.0F, 12.0F).requiresCorrectToolForDrops()
+        new StateTransformerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops()
             .sound(SoundType.STONE).noOcclusion()));
     public static final Supplier<BlockItem> STATE_TRANSFORMER_ITEM = ITEMS.register("state_transformer", () ->
         new BlockItem(STATE_TRANSFORMER.get(), new Item.Properties()));

@@ -3,13 +3,11 @@ package com.shinoow.abyssalcraft.content.ritual;
 import java.util.List;
 import java.util.OptionalInt;
 
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Block;
 
 /** Turns a ring of material blocks into a ritual altar with its pedestals. */
 public final class RitualAltarFormation {
@@ -23,35 +21,31 @@ public final class RitualAltarFormation {
     private RitualAltarFormation() {}
 
     public static boolean canCreate(Level level, BlockPos center, int bookType) {
-        int requiredBookType = materialBookType(level.getBlockState(center));
-        if (requiredBookType < 0 || bookType < requiredBookType) return false;
+        AltarStone stone = AltarStone.of(level.getBlockState(center));
+        if (stone == null || bookType < stone.bookType()) return false;
         OptionalInt dimensionBookType = DimensionDataRegistry.instance().ritualBookType(level.dimension());
-        if (dimensionBookType.isEmpty() || dimensionBookType.getAsInt() != requiredBookType) return false;
-        for (BlockPos offset : PEDESTAL_OFFSETS) {
-            BlockPos pedestal = center.offset(offset);
-            if (materialBookType(level.getBlockState(pedestal)) != requiredBookType) {
-                return false;
-            }
-        }
-        return true;
+        if (dimensionBookType.isEmpty() || dimensionBookType.getAsInt() != stone.bookType()) return false;
+        return PEDESTAL_OFFSETS.stream().map(offset -> AltarStone.of(level.getBlockState(center.offset(offset))))
+            .allMatch(pedestal -> pedestal != null && pedestal.bookType() == stone.bookType());
     }
 
+    /** Shapes the nine blocks, each of which keeps its stone. */
     public static void create(Level level, BlockPos center) {
         if (level.isClientSide()) return;
-        level.setBlock(center, RitualBlocks.RITUAL_ALTAR.get().defaultBlockState(), 3);
+        shape(level, center, RitualBlocks.RITUAL_ALTAR.get(), AltarStone.of(level.getBlockState(center)));
         for (BlockPos offset : PEDESTAL_OFFSETS) {
-            level.setBlock(center.offset(offset), RitualBlocks.RITUAL_PEDESTAL.get().defaultBlockState(), 3);
+            BlockPos pedestal = center.offset(offset);
+            shape(level, pedestal, RitualBlocks.RITUAL_PEDESTAL.get(), AltarStone.of(level.getBlockState(pedestal)));
         }
     }
 
-    public static int materialBookType(BlockState state) {
-        if (state.is(Blocks.COBBLESTONE) || state.is(BaseBlocks.DARKSTONE_COBBLESTONE.get())) return 0;
-        if (state.is(BaseBlocks.ABYSSAL_COBBLESTONE.get())
-            || state.is(BaseBlocks.CORALIUM_COBBLESTONE.get())) return 1;
-        if (state.is(BaseBlocks.DREADSTONE_COBBLESTONE.get())
-            || state.is(BaseBlocks.ELYSIAN_COBBLESTONE.get())) return 2;
-        if (state.is(BaseBlocks.ETHAXIUM_BRICKS.get())
-            || state.is(BaseBlocks.DARK_ETHAXIUM_BRICK.get())) return 3;
-        return -1;
+    /** Puts a whole altar of one stone into the world, whatever is there. */
+    public static void place(Level level, BlockPos center, AltarStone stone) {
+        shape(level, center, RitualBlocks.RITUAL_ALTAR.get(), stone);
+        for (BlockPos offset : PEDESTAL_OFFSETS) shape(level, center.offset(offset), RitualBlocks.RITUAL_PEDESTAL.get(), stone);
+    }
+
+    private static void shape(Level level, BlockPos pos, Block block, AltarStone stone) {
+        level.setBlockAndUpdate(pos, block.defaultBlockState().setValue(AltarStone.PROPERTY, stone));
     }
 }

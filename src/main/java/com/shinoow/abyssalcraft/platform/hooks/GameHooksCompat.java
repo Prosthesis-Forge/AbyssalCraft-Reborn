@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
+import com.shinoow.abyssalcraft.content.material.FurnaceFuels;
 import com.shinoow.abyssalcraft.content.plague.DeathConversions;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
@@ -47,6 +48,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerSetSpawnEvent;
 import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
+import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 //?} else {
@@ -67,6 +69,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerSetSpawnEvent;
+import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 *///?}
@@ -94,6 +97,10 @@ public final class GameHooksCompat {
             event.setNewDamage(onDamage(event.getEntity(), event.getSource(), event.getNewDamage()));
         });
         *///?}
+        EventBuses.game().addListener((FurnaceFuelBurnTimeEvent event) -> {
+            int ticks = FurnaceFuels.ticks(event.getItemStack());
+            if (ticks > 0) event.setBurnTime(ticks);
+        });
         EventBuses.game().addListener((LivingKnockBackEvent event) -> {
             if (EnchantmentEffects.preventsKnockback(event.getEntity())) {
                 event.setCanceled(true);

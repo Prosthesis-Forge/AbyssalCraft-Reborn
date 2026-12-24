@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
@@ -25,7 +26,7 @@ public final class BrewingStands {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> BREWING_STAND = BLOCKS.register("sequential_brewing_stand", () ->
-        new BrewingStandBlock(BlockBehaviour.Properties.of().strength(0.5F).requiresCorrectToolForDrops().noOcclusion()));
+        new BrewingStandBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5F).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final Supplier<BlockItem> BREWING_STAND_ITEM = ITEMS.register("sequential_brewing_stand", () ->
         new BlockItem(BREWING_STAND.get(), new Item.Properties()));

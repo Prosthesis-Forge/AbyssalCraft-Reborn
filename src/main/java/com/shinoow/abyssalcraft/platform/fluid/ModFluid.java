@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.MapColor;
 //? if forge {
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidType;
@@ -56,14 +57,14 @@ public final class ModFluid {
     private final Supplier<Item> bucket;
 
     /** Registers the fluid under {@code name}; it flows like water and gives off {@code light}. */
-    public ModFluid(String name, int light, BiFunction<FlowingFluid, BlockBehaviour.Properties, LiquidBlock> block) {
+    public ModFluid(String name, MapColor color, int light, BiFunction<FlowingFluid, BlockBehaviour.Properties, LiquidBlock> block) {
         this.name = name;
         this.light = light;
         this.type = TYPES.register(name, this::createType);
         this.source = FLUIDS.register(name, () -> createFluid(true));
         this.flowing = FLUIDS.register("flowing_" + name, () -> createFluid(false));
         this.block = BLOCKS.register(name, () -> block.apply((FlowingFluid) source().get(),
-            BlockBehaviour.Properties.of().replaceable().noCollission().strength(100.0F).noLootTable().liquid()
+            BlockBehaviour.Properties.of().mapColor(color).replaceable().noCollission().strength(100.0F).noLootTable().liquid()
                 .lightLevel(state -> light)));
         this.bucket = ITEMS.register(name + "_bucket", () ->
             new BucketItem(source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));

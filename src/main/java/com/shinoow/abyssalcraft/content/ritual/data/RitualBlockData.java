@@ -1,5 +1,11 @@
 package com.shinoow.abyssalcraft.content.ritual.data;
 
+import java.util.Map;
+import java.util.TreeMap;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import com.shinoow.abyssalcraft.content.ritual.AltarStone;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
 
@@ -16,5 +22,11 @@ public final class RitualBlockData {
 
     public static void loot(BlockLoot loot) {
         loot.other("coralium_infused_stone", "coralium_pearl");
+        Map<String, String> stones = new TreeMap<>();
+        for (AltarStone stone : AltarStone.values()) {
+            stones.put(stone.getSerializedName(), BuiltInRegistries.BLOCK.getKey(stone.block()).toString());
+        }
+        loot.byValue("ritual_altar", AltarStone.PROPERTY.getName(), stones);
+        loot.byValue("ritual_pedestal", AltarStone.PROPERTY.getName(), stones);
     }
 }

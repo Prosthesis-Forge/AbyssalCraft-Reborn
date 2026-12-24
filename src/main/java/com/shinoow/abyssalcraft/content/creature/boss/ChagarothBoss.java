@@ -11,7 +11,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -66,7 +65,6 @@ public final class ChagarothBoss extends BossMob {
         super.customServerAiStep();
         setDeltaMovement(0.0D, Math.min(0.0D, getDeltaMovement().y), 0.0D);
         setSprinting(false);
-        updateBossBarColor();
         regenerate();
         tickBarf();
         tickSideHeads();
@@ -128,14 +126,6 @@ public final class ChagarothBoss extends BossMob {
 
     private void setBarfTimer(int timer) {
         entityData.set(BARF_TIMER, timer);
-    }
-
-    private void updateBossBarColor() {
-        float fraction = getHealth() / getMaxHealth();
-        setBossBarColor(fraction > 0.75F ? BossEvent.BossBarColor.BLUE
-            : fraction > 0.5F ? BossEvent.BossBarColor.GREEN
-            : fraction > 0.25F ? BossEvent.BossBarColor.YELLOW
-            : BossEvent.BossBarColor.RED);
     }
 
     private void regenerate() {

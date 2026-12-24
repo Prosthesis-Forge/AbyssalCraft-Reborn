@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 /** The tombstones, each raising the ghouls of the stone it is made of. */
 public final class TombstoneBlocks {
@@ -41,7 +42,7 @@ public final class TombstoneBlocks {
             BLOCKS.entries().stream().map(Supplier::get).toArray(Block[]::new)).build(null));
 
     private static Supplier<Block> tombstone(String id, Supplier<EntityType<? extends Mob>> ghoul) {
-        Supplier<Block> block = BLOCKS.register(id, () -> new TombstoneBlock(BlockBehaviour.Properties.of()
+        Supplier<Block> block = BLOCKS.register(id, () -> new TombstoneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
             .strength(2.5F, 20.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), ghoul));
         ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;

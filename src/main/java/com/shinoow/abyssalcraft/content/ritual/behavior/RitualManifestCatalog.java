@@ -170,11 +170,10 @@ public final class RitualManifestCatalog {
         add(entries, ritual("weather", WEATHER, 0, null, 100)
             .layout(repeat(mc("feather"), 8)));
 
-        Requirement spiritShard = acAny("spirit_tablet_shard_0", "spirit_tablet_shard_1",
-            "spirit_tablet_shard_2", "spirit_tablet_shard_3");
         add(entries, ritual("spirit_tablet", INFUSION, 1, null, 5000)
             .center(ac("shadow_gem")).result(acId("spirit_tablet"))
-            .layout(EMPTY, spiritShard, EMPTY, spiritShard, EMPTY, spiritShard, EMPTY, spiritShard));
+            .layout(EMPTY, ac("spirit_tablet_shard_0"), EMPTY, ac("spirit_tablet_shard_1"),
+                EMPTY, ac("spirit_tablet_shard_2"), EMPTY, ac("spirit_tablet_shard_3")));
         add(entries, ritual("spirit_altar", INFUSION, 1, null, 1000)
             .livingSacrifice().center(ac("shadow_gem")).result(acId("spirit_altar"))
             .layout(mc("gold_ingot"), mc("gold_ingot"), mc("gold_ingot"), ac("darkstone_cobblestone"),
@@ -199,13 +198,12 @@ public final class RitualManifestCatalog {
             .center(ac("coin")).result(acId("token_of_jzahar"))
             .layout(ac("transmutation_gem"), EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY));
 
-        add(entries, charm("cthulhu", "cyan"));
-        add(entries, charm("hastur", "yellow"));
-        add(entries, charm("jzahar", "gray"));
-        add(entries, charm("azathoth", "purple"));
-        add(entries, charm("nyarlathotep", "blue"));
-        add(entries, charm("yog_sothoth", "orange"));
-        add(entries, charm("shub_niggurath", "black"));
+
+        for (String deity : new String[] {"cthulhu", "hastur", "jzahar", "azathoth", "nyarlathotep", "yog_sothoth", "shub_niggurath"}) {
+            add(entries, ritual(deity + "_charm", INFUSION, 4, null, 2000)
+                .center(ac("charm")).result(acId(deity.replace("_", "") + "charm"))
+                .layout(repeat(ac(deity + "_coin"), 8)));
+        }
 
         add(entries, ritual("energy_container", INFUSION, 0, null, 100)
             .center(ac("energypedestal")).result(acId("energycontainer"))
@@ -213,20 +211,20 @@ public final class RitualManifestCatalog {
             .layout(ac("energycollector"), ac("shadow_shard"), ac("energycollector"), ac("shadow_shard"),
                 ac("energycollector"), ac("shadow_shard"), ac("energycollector"), ac("shadow_shard")));
         add(entries, ritual("overworld_ring", INFUSION, 0, null, 400)
-            .center(ac("ring")).result(acId("ring_overworld"))
+            .center(ac("ring")).result(acId("ring_overworld")).copyCenterData()
             .layout(ac("shadow_shard"), mc("cobblestone"), ac("coralium_gem"), mc("cobblestone"),
                 ac("shadow_shard"), mc("cobblestone"), ac("coralium_gem"), mc("cobblestone")));
         add(entries, ritual("abyssal_wasteland_ring", INFUSION, 1, null, 400)
-            .center(acAny("ring", "ring_overworld")).result(acId("ring_abyssal_wasteland"))
+            .center(acAny("ring", "ring_overworld")).result(acId("ring_abyssal_wasteland")).copyCenterData()
             .layout(ac("shadow_shard"), ac("abyssal_cobblestone"), ac("coralium_gem"), ac("coralium_cobblestone"),
                 ac("shadow_shard"), ac("abyssal_cobblestone"), ac("coralium_gem"), ac("coralium_cobblestone")));
         add(entries, ritual("dreadlands_ring", INFUSION, 2, null, 400)
-            .center(acAny("ring", "ring_overworld", "ring_abyssal_wasteland")).result(acId("ring_dreadlands"))
+            .center(acAny("ring", "ring_overworld", "ring_abyssal_wasteland")).result(acId("ring_dreadlands")).copyCenterData()
             .layout(ac("shadow_shard"), ac("dreadstone_cobblestone"), ac("coralium_gem"), ac("elysian_cobblestone"),
                 ac("shadow_shard"), ac("dreadstone_cobblestone"), ac("coralium_gem"), ac("elysian_cobblestone")));
         add(entries, ritual("omothol_ring", INFUSION, 3, null, 400)
             .center(acAny("ring", "ring_overworld", "ring_abyssal_wasteland", "ring_dreadlands"))
-            .result(acId("ring_omothol"))
+            .result(acId("ring_omothol")).copyCenterData()
             .layout(ac("shadow_shard"), ac("ethaxium_brick"), ac("coralium_gem"), ac("dark_ethaxium_brick"),
                 ac("shadow_shard"), ac("ethaxium_brick"), ac("coralium_gem"), ac("dark_ethaxium_brick")));
 
@@ -286,12 +284,6 @@ public final class RitualManifestCatalog {
         return ritual(deity + "_statue", INFUSION, 4, null, 20000)
             .livingSacrifice().center(ac("monolith_stone")).result(acId(deity + "_statue"))
             .layout(layout);
-    }
-
-    private static Definition charm(String deity, String dye) {
-        return ritual(deity + "_charm", INFUSION, 4, null, 2000)
-            .center(ac("charm")).result(acId(deity.replace("_", "") + "charm"))
-            .layout(repeat(tag("c:dyes/" + dye), 8));
     }
 
     private static Requirement crystal(String element) {

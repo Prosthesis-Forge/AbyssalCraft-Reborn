@@ -42,16 +42,16 @@ public final class BaseBlocks {
     public static final ModRegistrar<Block> BLOCKS = ModRegistrar.of(Registries.BLOCK, ModInfo.MOD_ID);
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
-    private static BlockBehaviour.Properties planks() {
-        return BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD);
+    private static BlockBehaviour.Properties planks(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(2.0F, 5.0F).sound(SoundType.WOOD);
     }
 
-    private static BlockBehaviour.Properties log(float resistance) {
-        return BlockBehaviour.Properties.of().strength(2.0F, resistance).sound(SoundType.WOOD);
+    private static BlockBehaviour.Properties log(MapColor color, float resistance) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(2.0F, resistance).sound(SoundType.WOOD);
     }
 
-    private static BlockBehaviour.Properties leaves() {
-        return BlockBehaviour.Properties.of().strength(0.2F, 1.0F).sound(SoundType.GRASS).randomTicks().noOcclusion();
+    private static BlockBehaviour.Properties leaves(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(0.2F, 1.0F).sound(SoundType.GRASS).randomTicks().noOcclusion();
     }
 
     /** Register a block + its {@link BlockItem} under the same name. */
@@ -201,43 +201,43 @@ public final class BaseBlocks {
     public static final Supplier<Block> MONOLITH_STONE = stone(Stone.MONOLITH, "monolith_stone");
 
     // Darklands oak (wood)
-    public static final Supplier<LeavesBlock> DARKLANDS_OAK_LEAVES = reg("darklands_oak_leaves", () -> new LeavesBlock(leaves()));
-    public static final Supplier<RotatedPillarBlock> DARKLANDS_OAK_LOG = reg("darklands_oak_log", () -> new RotatedPillarBlock(log(1.0F)));
-    public static final Supplier<Block> DARKLANDS_OAK_PLANKS = reg("darklands_oak_planks", () -> new Block(planks()));
-    public static final Supplier<SlabBlock> DARKLANDS_OAK_SLAB = reg("darklands_oak_slab", () -> new SlabBlock(planks()));
+    public static final Supplier<LeavesBlock> DARKLANDS_OAK_LEAVES = reg("darklands_oak_leaves", () -> new LeavesBlock(leaves(MapColor.COLOR_CYAN)));
+    public static final Supplier<RotatedPillarBlock> DARKLANDS_OAK_LOG = reg("darklands_oak_log", () -> new RotatedPillarBlock(log(MapColor.COLOR_BROWN, 1.0F)));
+    public static final Supplier<Block> DARKLANDS_OAK_PLANKS = reg("darklands_oak_planks", () -> new Block(planks(MapColor.COLOR_BROWN)));
+    public static final Supplier<SlabBlock> DARKLANDS_OAK_SLAB = reg("darklands_oak_slab", () -> new SlabBlock(planks(MapColor.COLOR_BROWN)));
     public static final Supplier<StairBlock> DARKLANDS_OAK_STAIRS =
-        reg("darklands_oak_stairs", () -> new StairBlock(DARKLANDS_OAK_PLANKS.get().defaultBlockState(), planks()));
-    public static final Supplier<FenceBlock> DARKLANDS_OAK_FENCE = reg("darklands_oak_fence", () -> new FenceBlock(planks()));
+        reg("darklands_oak_stairs", () -> new StairBlock(DARKLANDS_OAK_PLANKS.get().defaultBlockState(), planks(MapColor.COLOR_BROWN)));
+    public static final Supplier<FenceBlock> DARKLANDS_OAK_FENCE = reg("darklands_oak_fence", () -> new FenceBlock(planks(MapColor.COLOR_BROWN)));
 
     // Dreadwood
-    public static final Supplier<LeavesBlock> DREADWOOD_LEAVES = reg("dreadwood_leaves", () -> new LeavesBlock(leaves()));
-    public static final Supplier<RotatedPillarBlock> DREADWOOD_LOG = reg("dreadwood_log", () -> new RotatedPillarBlock(log(12.0F)));
-    public static final Supplier<Block> DREADWOOD_PLANKS = reg("dreadwood_planks", () -> new Block(planks()));
-    public static final Supplier<SlabBlock> DREADWOOD_SLAB = reg("dreadwood_slab", () -> new SlabBlock(planks()));
+    public static final Supplier<LeavesBlock> DREADWOOD_LEAVES = reg("dreadwood_leaves", () -> new LeavesBlock(leaves(MapColor.COLOR_RED)));
+    public static final Supplier<RotatedPillarBlock> DREADWOOD_LOG = reg("dreadwood_log", () -> new RotatedPillarBlock(log(MapColor.COLOR_RED, 12.0F)));
+    public static final Supplier<Block> DREADWOOD_PLANKS = reg("dreadwood_planks", () -> new Block(planks(MapColor.COLOR_RED)));
+    public static final Supplier<SlabBlock> DREADWOOD_SLAB = reg("dreadwood_slab", () -> new SlabBlock(planks(MapColor.COLOR_RED)));
     public static final Supplier<StairBlock> DREADWOOD_STAIRS =
-        reg("dreadwood_stairs", () -> new StairBlock(DREADWOOD_PLANKS.get().defaultBlockState(), planks()));
-    public static final Supplier<FenceBlock> DREADWOOD_FENCE = reg("dreadwood_fence", () -> new FenceBlock(planks()));
+        reg("dreadwood_stairs", () -> new StairBlock(DREADWOOD_PLANKS.get().defaultBlockState(), planks(MapColor.COLOR_RED)));
+    public static final Supplier<FenceBlock> DREADWOOD_FENCE = reg("dreadwood_fence", () -> new FenceBlock(planks(MapColor.COLOR_RED)));
 
     // Abyssal Swamp dead tree
     public static final Supplier<RotatedPillarBlock> DEAD_TREE_LOG =
-        reg("dead_tree_log", () -> new RotatedPillarBlock(log(1.0F)));
+        reg("dead_tree_log", () -> new RotatedPillarBlock(log(MapColor.COLOR_GREEN, 1.0F)));
 
     /** The properties of a button or a pressure plate of stone. */
     private static BlockBehaviour.Properties stonePart(float hardness) {
-        return BlockBehaviour.Properties.of().noCollission().strength(hardness, 12.0F).requiresCorrectToolForDrops().sound(SoundType.STONE);
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).noCollission().strength(hardness, 12.0F).requiresCorrectToolForDrops().sound(SoundType.STONE);
     }
 
     /** The properties of a button or a pressure plate of wood. */
-    private static BlockBehaviour.Properties woodPart() {
-        return BlockBehaviour.Properties.of().noCollission().strength(0.5F).sound(SoundType.WOOD);
+    private static BlockBehaviour.Properties woodPart(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).noCollission().strength(0.5F).sound(SoundType.WOOD);
     }
 
-    private static BlockBehaviour.Properties doorProps() {
-        return BlockBehaviour.Properties.of().strength(3.0F, 15.0F).sound(SoundType.WOOD).noOcclusion();
+    private static BlockBehaviour.Properties doorProps(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(3.0F, 15.0F).sound(SoundType.WOOD).noOcclusion();
     }
 
     private static BlockBehaviour.Properties saplingProps() {
-        return BlockBehaviour.Properties.of().noCollission().randomTicks().instabreak().sound(SoundType.GRASS);
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS);
     }
 
     // Buttons (stone: 20 ticks, arrows can't press; wood: 30 ticks, arrows can)
@@ -248,9 +248,9 @@ public final class BaseBlocks {
     public static final Supplier<ButtonBlock> CORALIUM_STONE_BUTTON =
         reg("coralium_stone_button", () -> BlockFactory.button(stonePart(0.6F), BlockSetType.STONE, 20, false));
     public static final Supplier<ButtonBlock> DARKLANDS_OAK_BUTTON =
-        reg("darklands_oak_button", () -> BlockFactory.button(woodPart(), BlockSetType.OAK, 30, true));
+        reg("darklands_oak_button", () -> BlockFactory.button(woodPart(MapColor.COLOR_BROWN), BlockSetType.OAK, 30, true));
     public static final Supplier<ButtonBlock> DREADWOOD_BUTTON =
-        reg("dreadwood_button", () -> BlockFactory.button(woodPart(), BlockSetType.OAK, 30, true));
+        reg("dreadwood_button", () -> BlockFactory.button(woodPart(MapColor.COLOR_RED), BlockSetType.OAK, 30, true));
 
     // Pressure plates
     public static final Supplier<PressurePlateBlock> DARKSTONE_PRESSURE_PLATE =
@@ -260,9 +260,9 @@ public final class BaseBlocks {
     public static final Supplier<PressurePlateBlock> CORALIUM_STONE_PRESSURE_PLATE =
         reg("coralium_stone_pressure_plate", () -> BlockFactory.pressurePlate(stonePart(0.6F), BlockSetType.STONE));
     public static final Supplier<PressurePlateBlock> DARKLANDS_OAK_PRESSURE_PLATE =
-        reg("darklands_oak_pressure_plate", () -> BlockFactory.pressurePlate(woodPart(), BlockSetType.OAK));
+        reg("darklands_oak_pressure_plate", () -> BlockFactory.pressurePlate(woodPart(MapColor.COLOR_BROWN), BlockSetType.OAK));
     public static final Supplier<PressurePlateBlock> DREADWOOD_PRESSURE_PLATE =
-        reg("dreadwood_pressure_plate", () -> BlockFactory.pressurePlate(woodPart(), BlockSetType.OAK));
+        reg("dreadwood_pressure_plate", () -> BlockFactory.pressurePlate(woodPart(MapColor.COLOR_RED), BlockSetType.OAK));
 
     // Saplings
     public static final Supplier<SaplingBlock> DARKLANDS_OAK_SAPLING =
@@ -272,15 +272,15 @@ public final class BaseBlocks {
 
     // Doors
     public static final Supplier<DoorBlock> DARKLANDS_OAK_DOOR =
-        reg("darklands_oak_door", () -> BlockFactory.door(doorProps(), BlockSetType.OAK));
+        reg("darklands_oak_door", () -> BlockFactory.door(doorProps(MapColor.COLOR_BROWN), BlockSetType.OAK));
     public static final Supplier<DoorBlock> DREADWOOD_DOOR =
-        reg("dreadwood_door", () -> BlockFactory.door(doorProps(), BlockSetType.OAK));
+        reg("dreadwood_door", () -> BlockFactory.door(doorProps(MapColor.COLOR_RED), BlockSetType.OAK));
 
     // Fence gates
     public static final Supplier<FenceGateBlock> DARKLANDS_OAK_FENCE_GATE =
-        reg("darklands_oak_fence_gate", () -> BlockFactory.fenceGate(planks(), WoodType.OAK));
+        reg("darklands_oak_fence_gate", () -> BlockFactory.fenceGate(planks(MapColor.COLOR_BROWN), WoodType.OAK));
     public static final Supplier<FenceGateBlock> DREADWOOD_FENCE_GATE =
-        reg("dreadwood_fence_gate", () -> BlockFactory.fenceGate(planks(), WoodType.OAK));
+        reg("dreadwood_fence_gate", () -> BlockFactory.fenceGate(planks(MapColor.COLOR_RED), WoodType.OAK));
 
     /** Lets fire spread to the wood and burn it. */
     public static void setFlammable() {

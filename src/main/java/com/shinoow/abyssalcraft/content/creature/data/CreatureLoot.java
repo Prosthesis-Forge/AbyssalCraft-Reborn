@@ -33,12 +33,12 @@ public final class CreatureLoot {
 
     private void bosses() {
         drops("dragonboss", exactly("chunk_of_coralium", 5), exactly("refined_coralium_ingot", 5),
-            exactly("coralium_plagued_flesh", 5), one("eye_of_the_abyss"));
+            exactly("coralium_plagued_flesh", 5), one("eye_of_the_abyss"), one("greater_scroll"));
         drops("chagaroth", exactly("dread_fragment", 20), exactly("dreaded_shard_of_abyssalnite", 5),
-            exactly("dreadium_ingot", 5), one("dreadkey"));
-        drops("jzahar", Loot.when(one("essence_of_the_gatekeeper"), Loot.killedByPlayer()));
+            exactly("dreadium_ingot", 5), one("dreadkey"), one("greater_scroll"));
+        drops("jzahar", Loot.when(one("essence_of_the_gatekeeper"), Loot.killedByPlayer()), one("greater_scroll"));
         drops("shadowboss", exactly("shadow_fragment", 20), exactly("shadow_shard", 10), exactly("shadow_gem", 5),
-            exactly("shard_of_oblivion", 5), one("soulreaper"));
+            exactly("shard_of_oblivion", 5), one("soulreaper"), one("greater_scroll"));
     }
 
     private void wasteland() {

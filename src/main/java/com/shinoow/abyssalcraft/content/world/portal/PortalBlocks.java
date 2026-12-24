@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -37,7 +38,7 @@ public final class PortalBlocks {
                 PORTAL_ANCHOR.get(), UNCHAINED_PORTAL_ANCHOR.get()).build(null));
 
     private static Supplier<PortalAnchorBlock> anchor(String id, boolean unchained) {
-        return BLOCKS.register(id, () -> new PortalAnchorBlock(BlockBehaviour.Properties.of()
+        return BLOCKS.register(id, () -> new PortalAnchorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
             .strength(10.0F, 24.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), unchained));
     }
 

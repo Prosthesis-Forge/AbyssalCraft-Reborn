@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
@@ -25,7 +26,7 @@ public final class Materializers {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> MATERIALIZER = BLOCKS.register("materializer", () ->
-        new MaterializerBlock(BlockBehaviour.Properties.of().strength(2.5F, 12.0F).requiresCorrectToolForDrops()));
+        new MaterializerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F, 12.0F).requiresCorrectToolForDrops()));
 
     public static final Supplier<BlockItem> MATERIALIZER_ITEM = ITEMS.register("materializer", () ->
         new BlockItem(MATERIALIZER.get(), new Item.Properties()));

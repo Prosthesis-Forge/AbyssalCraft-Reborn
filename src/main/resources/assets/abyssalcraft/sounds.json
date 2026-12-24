@@ -1,227 +1,497 @@
 {
   "dreadguard.death": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.death",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.dreadguard.death"
   },
   "dreadguard.idle": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.ambient",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.dreadguard.idle"
   },
   "dreadguard.hit": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.hurt",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.dreadguard.hit"
   },
   "ghoul.normal.idle": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.husk.ambient",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.ghoul.normal.idle"
   },
   "ghoul.hit": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.husk.hurt",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.ghoul.hit"
   },
   "ghoul.death": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.husk.death",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.ghoul.death"
   },
   "ghoul.pete.idle": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.ambient",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.ghoul.pete.idle"
   },
   "ghoul.wilson.idle": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.wandering_trader.ambient",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.ghoul.wilson.idle"
   },
   "ghoul.orange.idle": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.ambient",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.ghoul.orange.idle"
   },
   "sacthoth.death": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.death",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.sacthoth.death"
   },
   "shadow.death": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.death",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.shadow.death"
   },
   "shadow.hit": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.hurt",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.shadow.hit"
   },
   "remnant.scream": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.ambient",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.remnant.scream"
   },
   "remnant.yes": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.yes",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.remnant.yes"
   },
   "remnant.no": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.no",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.remnant.no"
   },
   "remnant.priest.chant": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.remnant.priest.chant"
   },
   "shoggoth.idle": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.ambient",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.shoggoth.idle"
   },
   "shoggoth.hit": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.shoggoth.hit"
   },
   "shoggoth.death": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.shoggoth.death"
   },
   "shoggoth.step": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.squish_small",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "shoggoth.shoot": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.llama.spit",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitles.entity.skeleton.shoot"
   },
   "shoggoth.consume": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.burp",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitles.entity.player.burp"
   },
   "shoggoth.birth": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.egg",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitles.entity.chicken.egg"
   },
   "jzahar.charge": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_attack",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.jzahar.charge"
   },
   "chant.cthulhu": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.ambient",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.chant.cthulhu"
   },
   "chant.yog_sothoth_1": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.prepare_mirror",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.chant.yog_sothoth"
   },
   "chant.yog_sothoth_2": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.prepare_blindness",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.chant.yog_sothoth"
   },
   "chant.hastur_1": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_wololo",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.chant.hastur"
   },
   "chant.hastur_2": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.chant.hastur"
   },
   "chant.sleeping": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:ambient.soul_sand_valley.mood",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.chant.sleeping"
   },
   "chant.cthugha": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.ambient",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.chant.cthugha"
   },
   "dreadspawn.idle": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.zoglin.ambient",
+        "type": "event",
+        "pitch": 1.3
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.dreadspawn.idle"
   },
   "dreadspawn.hit": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.zoglin.hurt",
+        "type": "event",
+        "pitch": 1.3
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.dreadspawn.hit"
   },
   "dreadspawn.death": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.zoglin.death",
+        "type": "event",
+        "pitch": 1.3
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.dreadspawn.death"
   },
   "abyssalzombie.idle": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.drowned.ambient",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.abyssalzombie.idle"
   },
   "abyssalzombie.hit": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.drowned.hurt",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.abyssalzombie.hit"
   },
   "abyssalzombie.death": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.drowned.death",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.abyssalzombie.death"
   },
   "antiplayer.hurt": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.antiplayer.hurt"
   },
   "dreadguard.barf": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.roar",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.dreadguard.barf"
   },
   "jzahar.blast": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.jzahar.blast"
   },
   "jzahar.shout": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.growl",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.jzahar.shouts"
   },
   "jzahar.earthquake": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.jzahar.earthquake"
   },
   "jzahar.implosion": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.jzahar.implosion"
   },
   "jzahar.black_hole": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:block.portal.trigger",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.jzahar.black_hole"
   },
   "misc.compass": {
     "category": "hostile",
-    "sounds": [],
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
     "subtitle": "subtitle.abyssalcraft.misc.compass"
   }
 }

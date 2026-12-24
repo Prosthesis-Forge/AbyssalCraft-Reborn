@@ -54,6 +54,15 @@
         }
       ],
       "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "abyssalcraft:greater_scroll"
+        }
+      ],
+      "rolls": 1
     }
   ]
 }

@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.ChatFormatting;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
@@ -29,7 +30,7 @@ public final class RitualBlocks {
         ModRegistrar.of(Registries.BLOCK_ENTITY_TYPE, ModInfo.MOD_ID);
 
     public static final Supplier<Block> RITUAL_ALTAR = BLOCKS.register("ritual_altar", () ->
-        new RitualAltarBlock(BlockBehaviour.Properties.of().strength(4.0F, 300.0F).requiresCorrectToolForDrops().noOcclusion()));
+        new RitualAltarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(4.0F, 300.0F).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final Supplier<BlockItem> RITUAL_ALTAR_ITEM = ITEMS.register("ritual_altar", () ->
         new BlockItem(RITUAL_ALTAR.get(), new Item.Properties()));
@@ -40,7 +41,7 @@ public final class RitualBlocks {
                 (pos, state) -> new RitualAltarBlockEntity(pos, state), RITUAL_ALTAR.get()).build(null));
 
     public static final Supplier<Block> RITUAL_PEDESTAL = BLOCKS.register("ritual_pedestal", () ->
-        new RitualPedestalBlock(BlockBehaviour.Properties.of().strength(4.0F, 300.0F).requiresCorrectToolForDrops().noOcclusion()));
+        new RitualPedestalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(4.0F, 300.0F).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final Supplier<BlockItem> RITUAL_PEDESTAL_ITEM = ITEMS.register("ritual_pedestal", () ->
         new BlockItem(RITUAL_PEDESTAL.get(), new Item.Properties()));
@@ -51,20 +52,20 @@ public final class RitualBlocks {
                 (pos, state) -> new RitualPedestalBlockEntity(pos, state), RITUAL_PEDESTAL.get()).build(null));
 
     public static final Supplier<Block> CORALIUM_INFUSED_STONE = block("coralium_infused_stone", () ->
-        BlockFactory.experienceBlock(BlockBehaviour.Properties.of()
+        BlockFactory.experienceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
             .strength(3.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops(), UniformInt.of(2, 5)));
 
     public static final Supplier<Block> DREADLANDS_INFUSED_POWERSTONE = block("dreadlands_infused_powerstone", () ->
-        new DreadlandsPowerstoneBlock(BlockBehaviour.Properties.of()
+        new DreadlandsPowerstoneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
             .strength(50.0F, 3000.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final Supplier<Block> ODB_CORE = block("odb_core", () ->
-        new OblivionDeathbombCoreBlock(BlockBehaviour.Properties.of()
+        new OblivionDeathbombCoreBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
             .strength(3.0F, 0.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()),
         ChatFormatting.DARK_RED);
 
     public static final Supplier<Block> OBLIVION_DEATHBOMB = block("oblivion_deathbomb", () ->
-        new TntBlock(BlockBehaviour.Properties.of()
+        new TntBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
             .strength(3.0F, 0.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()),
         ChatFormatting.DARK_RED);
 

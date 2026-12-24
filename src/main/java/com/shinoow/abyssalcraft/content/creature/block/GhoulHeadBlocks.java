@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -31,7 +32,7 @@ public final class GhoulHeadBlocks {
 
     private static Supplier<Block> register(String id) {
         Supplier<Block> block = BLOCKS.register(id, () -> new GhoulHeadBlock(
-            BlockBehaviour.Properties.of().strength(1.0F, 6.0F).sound(SoundType.STONE).noOcclusion()));
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).noOcclusion()));
         ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }

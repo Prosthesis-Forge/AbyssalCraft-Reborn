@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
@@ -37,7 +38,7 @@ public class MachineBlock extends InteractiveBlockCompat implements EntityBlock 
     private final Machine machine;
 
     public MachineBlock(Machine machine) {
-        super(BlockBehaviour.Properties.of().strength(2.5F, 12.0F).requiresCorrectToolForDrops()
+        super(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F, 12.0F).requiresCorrectToolForDrops()
             .lightLevel(state -> state.getValue(LIT) ? LIGHT : 0));
         this.machine = machine;
         registerDefaultState(getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(LIT, false));

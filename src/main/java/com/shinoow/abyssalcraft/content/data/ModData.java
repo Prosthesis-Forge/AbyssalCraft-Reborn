@@ -23,6 +23,7 @@ import com.shinoow.abyssalcraft.content.machine.data.MachineRecipes;
 import com.shinoow.abyssalcraft.content.material.data.MaterialBlockData;
 import com.shinoow.abyssalcraft.content.material.data.MaterialRecipes;
 import com.shinoow.abyssalcraft.content.ritual.data.RitualBlockData;
+import com.shinoow.abyssalcraft.content.ritual.data.RitualModels;
 import com.shinoow.abyssalcraft.content.ritual.data.RitualRecipes;
 import com.shinoow.abyssalcraft.content.tablet.data.TabletRecipes;
 import com.shinoow.abyssalcraft.content.transfer.data.TransferBlockData;
@@ -59,6 +60,7 @@ public final class ModData {
         BlockModels models = new BlockModels(sink);
         MaterialBlockData.models(models);
         WorldBlockData.models(models);
+        RitualModels.write(models);
         BuildingModels.generate(sink);
         EnergyModels.generate(sink);
         ItemModelData.write(sink);

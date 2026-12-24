@@ -11,6 +11,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -24,23 +25,23 @@ public final class OreBlocks {
 
     private static final List<Ore> ORES = new ArrayList<>();
 
-    public static final Supplier<Block> CORALIUM_ORE = ore("coralium_ore", 3.0F, 6.0F, 2, "coralium", Drop.CORALIUM);
-    public static final Supplier<Block> ABYSSALNITE_ORE = ore("abyssalnite_ore", 3.0F, 6.0F, 2, "abyssalnite", null);
+    public static final Supplier<Block> CORALIUM_ORE = ore("coralium_ore", MapColor.STONE, 3.0F, 6.0F, 2, "coralium", Drop.CORALIUM);
+    public static final Supplier<Block> ABYSSALNITE_ORE = ore("abyssalnite_ore", MapColor.STONE, 3.0F, 6.0F, 2, "abyssalnite", null);
 
     static {
-        ore("nitre_ore", 3.0F, 6.0F, 2, "saltpeter", Drop.NITRE);
-        ore("abyssal_abyssalnite_ore", 3.0F, 6.0F, 2, "abyssalnite", null);
-        ore("abyssal_iron_ore", 3.0F, 6.0F, 2, "iron", null);
-        ore("abyssal_copper_ore", 3.0F, 6.0F, 2, "copper", null);
-        ore("abyssal_tin_ore", 3.0F, 6.0F, 2, "tin", null);
-        ore("abyssal_nitre_ore", 3.0F, 6.0F, 2, "saltpeter", Drop.NITRE);
-        ore("abyssal_gold_ore", 5.0F, 10.0F, 2, "gold", null);
-        ore("abyssal_diamond_ore", 5.0F, 10.0F, 2, "diamond", Drop.DIAMOND);
-        ore("abyssal_coralium_ore", 3.0F, 6.0F, 3, "coralium", Drop.CORALIUM);
-        ore("dreadlands_abyssalnite_ore", 2.5F, 20.0F, 4, "abyssalnite", null);
-        ore("dreaded_abyssalnite_ore", 2.5F, 20.0F, 4, null, null);
-        ore("liquified_coralium_ore", 10.0F, 12.0F, 4, null, null);
-        ore("pearlescent_coralium_ore", 8.0F, 10.0F, 5, null, Drop.PEARL);
+        ore("nitre_ore", MapColor.STONE, 3.0F, 6.0F, 2, "saltpeter", Drop.NITRE);
+        ore("abyssal_abyssalnite_ore", MapColor.COLOR_GREEN, 3.0F, 6.0F, 2, "abyssalnite", null);
+        ore("abyssal_iron_ore", MapColor.COLOR_GREEN, 3.0F, 6.0F, 2, "iron", null);
+        ore("abyssal_copper_ore", MapColor.COLOR_GREEN, 3.0F, 6.0F, 2, "copper", null);
+        ore("abyssal_tin_ore", MapColor.COLOR_GREEN, 3.0F, 6.0F, 2, "tin", null);
+        ore("abyssal_nitre_ore", MapColor.COLOR_GREEN, 3.0F, 6.0F, 2, "saltpeter", Drop.NITRE);
+        ore("abyssal_gold_ore", MapColor.COLOR_GREEN, 5.0F, 10.0F, 2, "gold", null);
+        ore("abyssal_diamond_ore", MapColor.COLOR_GREEN, 5.0F, 10.0F, 2, "diamond", Drop.DIAMOND);
+        ore("abyssal_coralium_ore", MapColor.COLOR_GREEN, 3.0F, 6.0F, 3, "coralium", Drop.CORALIUM);
+        ore("dreadlands_abyssalnite_ore", MapColor.COLOR_RED, 2.5F, 20.0F, 4, "abyssalnite", null);
+        ore("dreaded_abyssalnite_ore", MapColor.COLOR_RED, 2.5F, 20.0F, 4, null, null);
+        ore("liquified_coralium_ore", MapColor.COLOR_GREEN, 10.0F, 12.0F, 4, null, null);
+        ore("pearlescent_coralium_ore", MapColor.COLOR_GREEN, 8.0F, 10.0F, 5, null, Drop.PEARL);
     }
 
     private OreBlocks() {}
@@ -81,10 +82,11 @@ public final class OreBlocks {
         return Collections.unmodifiableList(ORES);
     }
 
-    private static Supplier<Block> ore(String id, float hardness, float resistance, int toolLevel, String material, Drop drop) {
+    private static Supplier<Block> ore(String id, MapColor color, float hardness, float resistance, int toolLevel,
+                                       String material, Drop drop) {
         ORES.add(new Ore(id, toolLevel, material, drop));
         Supplier<Block> block = BLOCKS.register(id, () -> {
-            var properties = BlockBehaviour.Properties.of().strength(hardness, resistance).requiresCorrectToolForDrops();
+            var properties = BlockBehaviour.Properties.of().mapColor(color).strength(hardness, resistance).requiresCorrectToolForDrops();
             return drop == null ? new Block(properties) : BlockFactory.experienceBlock(properties, drop.experience);
         });
         ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));

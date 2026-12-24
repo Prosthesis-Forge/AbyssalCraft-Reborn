@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.world.structure.StructureLayout;
 import com.shinoow.abyssalcraft.content.world.structure.OmotholBuildings;
 import com.shinoow.abyssalcraft.content.world.structure.JzaharTemple;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
+import com.shinoow.abyssalcraft.content.ritual.AltarStone;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
 import com.shinoow.abyssalcraft.content.world.portal.GatewayKeyItem;
 import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
@@ -48,6 +49,7 @@ public final class WorldRituals {
             if (!(level instanceof ServerLevel server) || !(stack.getItem() instanceof GatewayKeyItem key)) return;
             DimensionData destination = key.destination(stack, level);
             if (destination == null) return;
+            host.setRitualCenter(ItemStack.EMPTY);
             for (BlockPos pedestal : host.ritualPedestalPositions()) {
                 server.setBlockAndUpdate(pedestal, EnergyBlocks.MONOLITH_PILLAR.get().defaultBlockState());
             }
@@ -68,8 +70,9 @@ public final class WorldRituals {
         public void complete(ManifestRitual ritual, Level level, BlockPos altar,
                              Player player, RitualHost host) {
             if (!(level instanceof ServerLevel server)) return;
+            AltarStone stone = AltarStone.of(server.getBlockState(altar));
             StructureLayout.build(server, JzaharTemple.ORIGIN, JzaharTemple::layout);
-            RitualAltarFormation.create(server, altar);
+            RitualAltarFormation.place(server, altar, stone);
         }
     }
 
@@ -79,8 +82,8 @@ public final class WorldRituals {
         public void complete(ManifestRitual ritual, Level level, BlockPos altar,
                              Player player, RitualHost host) {
             if (!(level instanceof ServerLevel server)) return;
-            StructureLayout.build(server, altar, OmotholBuildings::house);
             host.setRitualCenter(ItemStack.EMPTY);
+            StructureLayout.build(server, altar, OmotholBuildings::house);
         }
     }
 }

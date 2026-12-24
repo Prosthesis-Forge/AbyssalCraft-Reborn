@@ -34,30 +34,30 @@ public final class DecoBlocks {
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     // Decorative deity statues
-    public static final Supplier<Block> DECORATIVE_CTHULHU_STATUE = facing("decorative_cthulhu_statue", 6.0F, 12.0F, DecoFacingBlock.STATUE);
-    public static final Supplier<Block> DECORATIVE_HASTUR_STATUE = facing("decorative_hastur_statue", 6.0F, 12.0F, DecoFacingBlock.STATUE);
-    public static final Supplier<Block> DECORATIVE_JZAHAR_STATUE = facing("decorative_jzahar_statue", 6.0F, 12.0F, DecoFacingBlock.STATUE);
-    public static final Supplier<Block> DECORATIVE_AZATHOTH_STATUE = facing("decorative_azathoth_statue", 6.0F, 12.0F, DecoFacingBlock.STATUE);
-    public static final Supplier<Block> DECORATIVE_NYARLATHOTEP_STATUE = facing("decorative_nyarlathotep_statue", 6.0F, 12.0F, DecoFacingBlock.STATUE);
-    public static final Supplier<Block> DECORATIVE_YOG_SOTHOTH_STATUE = facing("decorative_yog_sothoth_statue", 6.0F, 12.0F, DecoFacingBlock.STATUE);
-    public static final Supplier<Block> DECORATIVE_SHUB_NIGGURATH_STATUE = facing("decorative_shub_niggurath_statue", 6.0F, 12.0F, DecoFacingBlock.STATUE);
+    public static final Supplier<Block> DECORATIVE_CTHULHU_STATUE = facing("decorative_cthulhu_statue", MapColor.STONE, 6.0F, 12.0F, DecoFacingBlock.STATUE);
+    public static final Supplier<Block> DECORATIVE_HASTUR_STATUE = facing("decorative_hastur_statue", MapColor.STONE, 6.0F, 12.0F, DecoFacingBlock.STATUE);
+    public static final Supplier<Block> DECORATIVE_JZAHAR_STATUE = facing("decorative_jzahar_statue", MapColor.STONE, 6.0F, 12.0F, DecoFacingBlock.STATUE);
+    public static final Supplier<Block> DECORATIVE_AZATHOTH_STATUE = facing("decorative_azathoth_statue", MapColor.STONE, 6.0F, 12.0F, DecoFacingBlock.STATUE);
+    public static final Supplier<Block> DECORATIVE_NYARLATHOTEP_STATUE = facing("decorative_nyarlathotep_statue", MapColor.STONE, 6.0F, 12.0F, DecoFacingBlock.STATUE);
+    public static final Supplier<Block> DECORATIVE_YOG_SOTHOTH_STATUE = facing("decorative_yog_sothoth_statue", MapColor.STONE, 6.0F, 12.0F, DecoFacingBlock.STATUE);
+    public static final Supplier<Block> DECORATIVE_SHUB_NIGGURATH_STATUE = facing("decorative_shub_niggurath_statue", MapColor.STONE, 6.0F, 12.0F, DecoFacingBlock.STATUE);
 
     // Mural (facing; 5.0 / 10.0)
-    public static final Supplier<Block> MURAL = facing("mural", 5.0F, 10.0F, DecoFacingBlock.MURAL);
+    public static final Supplier<Block> MURAL = facing("mural", MapColor.COLOR_BLACK, 5.0F, 10.0F, DecoFacingBlock.MURAL);
 
     // The old altar and the statue of three parts
-    public static final Supplier<Block> ALTAR = blocked("altar", () -> new ShapedBlock(BlockBehaviour.Properties.of()
+    public static final Supplier<Block> ALTAR = blocked("altar", () -> new ShapedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
         .strength(4.0F, 300.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(),
         Block.box(1.5D, 0.0D, 1.5D, 14.5D, 11.0D, 14.5D)));
     public static final Supplier<Block> SUMMONING_STATUE = blocked("summoning_statue", () -> new SummoningStatueBlock(
-        BlockBehaviour.Properties.of().strength(2.5F, 20.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)
+        BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F, 20.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)
             .noOcclusion().pushReaction(PushReaction.BLOCK)));
 
     // Nine ingots each
-    public static final Supplier<Block> BLOCK_OF_ABYSSALNITE = metal("block_of_abyssalnite");
-    public static final Supplier<Block> BLOCK_OF_REFINED_CORALIUM = metal("block_of_refined_coralium");
-    public static final Supplier<Block> BLOCK_OF_DREADIUM = metal("block_of_dreadium");
-    public static final Supplier<Block> BLOCK_OF_ETHAXIUM = metal("block_of_ethaxium");
+    public static final Supplier<Block> BLOCK_OF_ABYSSALNITE = metal("block_of_abyssalnite", MapColor.COLOR_PURPLE);
+    public static final Supplier<Block> BLOCK_OF_REFINED_CORALIUM = metal("block_of_refined_coralium", MapColor.COLOR_CYAN);
+    public static final Supplier<Block> BLOCK_OF_DREADIUM = metal("block_of_dreadium", MapColor.COLOR_RED);
+    public static final Supplier<Block> BLOCK_OF_ETHAXIUM = metal("block_of_ethaxium", MapColor.WOOL);
 
     // Ground blocks
     public static final Supplier<Block> DARKLANDS_GRASS = blocked("darklands_grass", () -> SpreadingGrassBlock.darklands(
@@ -84,20 +84,20 @@ public final class DecoBlocks {
     public static final Supplier<Block> WASTELANDS_THORN = plant("wastelands_thorn", true, 0);
 
     /** Register a horizontally-facing decorative block plus its item. */
-    private static Supplier<Block> facing(String name, float hardness, float resistance, FacingShape shape) {
+    private static Supplier<Block> facing(String name, MapColor color, float hardness, float resistance, FacingShape shape) {
         return blocked(name, () -> new DecoFacingBlock(
-            BlockBehaviour.Properties.of().strength(hardness, resistance).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), shape));
+            BlockBehaviour.Properties.of().mapColor(color).strength(hardness, resistance).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), shape));
     }
 
-    private static Supplier<Block> metal(String name) {
-        return blocked(name, () -> new Block(BlockBehaviour.Properties.of()
+    private static Supplier<Block> metal(String name, MapColor color) {
+        return blocked(name, () -> new Block(BlockBehaviour.Properties.of().mapColor(color)
             .strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
     }
 
     /** Register a decorative plant block plus its item. */
     private static Supplier<Block> plant(String name, boolean thorn, int light) {
         return blocked(name, () -> new WastelandPlantBlock(
-            BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.GRASS)
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS)
                 .lightLevel(state -> light), thorn));
     }
 

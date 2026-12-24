@@ -284,6 +284,11 @@ public final class BlockModels {
         item(block, model);
     }
 
+    /** A block that shows a model for each value of a property. */
+    public <T extends Comparable<T>> void byValue(Block block, Property<T> property, Function<T, String> model) {
+        variants(block, state -> new Placed(model.apply(state.getValue(property))));
+    }
+
     private void states(Block block, String model) {
         sink.json(Datagen.Kind.BLOCKSTATE, name(block), Json.object("variants", Json.object("", new Placed(model).json())));
     }

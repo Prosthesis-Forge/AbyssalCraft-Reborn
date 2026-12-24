@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
@@ -73,6 +74,8 @@ public final class ConversionFixture {
             creature.setCustomName(Component.literal("Abc"));
             if (effect != null) creature.addEffect(MobEffectCompat.effectInstance(effect, 600, 0));
             creature.hurt(source, Float.MAX_VALUE);
+            // The world only remembers a few named creatures, and another check needs its own.
+            NecromancyData.get(level).clearEntry("Abc");
             List<Mob> others = level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(3.0D), mob -> mob != creature);
             creature.discard();
             others.forEach(Entity::discard);

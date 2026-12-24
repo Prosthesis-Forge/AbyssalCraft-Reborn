@@ -24,13 +24,13 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 
 
 /** One of the four bosses with a health bar. */
-public class BossMob extends ACBossMob {
+public abstract class BossMob extends ACBossMob {
 
     private final BossKind kind;
     private int dialogPhase;
 
-    public BossMob(EntityType<? extends Monster> type, Level level, BossKind kind) {
-        super(type, level, kind.color());
+    protected BossMob(EntityType<? extends Monster> type, Level level, BossKind kind) {
+        super(type, level);
         this.kind = kind;
     }
 

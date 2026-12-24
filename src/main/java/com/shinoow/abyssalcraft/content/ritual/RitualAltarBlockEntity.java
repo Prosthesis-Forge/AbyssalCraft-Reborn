@@ -38,6 +38,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -207,6 +208,8 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
     }
 
     private void complete(ServerLevel level, BlockPos pos, ServerPlayer user, Ritual ritual) {
+        // Some rituals replace the altar, which is no failure.
+        phase = CeremonyPhase.IDLE;
         try {
             ritual.complete(level, pos, user);
             feedback(user, "message.abyssalcraft.ritual.success");
@@ -228,6 +231,14 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
         if (user != null) feedback(user, "message.abyssalcraft.ritual.failed");
         sendToLevel(level, new RitualMessage(failedRitual, "", pos, true));
         resetCeremony();
+    }
+
+    /** The altar is gone: its ritual fails, and what lies on it falls down. */
+    void onBroken(ServerLevel level, BlockPos pos) {
+        if (isPerformingRitual()) {
+            fail(level, pos, userUuid == null ? null : level.getServer().getPlayerList().getPlayer(userUuid), true);
+        }
+        Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), takeCenterItem());
     }
 
     private static void sendToLevel(ServerLevel level, NetworkChannel.ACPacket message) {

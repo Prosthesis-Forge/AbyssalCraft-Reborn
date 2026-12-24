@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 public final class RendingPedestals {
 
@@ -25,7 +26,7 @@ public final class RendingPedestals {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> RENDING_PEDESTAL = BLOCKS.register("rending_pedestal", () ->
-        new RendingPedestalBlock(BlockBehaviour.Properties.of().strength(6.0F, 12.0F).requiresCorrectToolForDrops()
+        new RendingPedestalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops()
             .sound(SoundType.STONE).noOcclusion()));
     public static final Supplier<RendingPedestalBlockItem> RENDING_PEDESTAL_ITEM =
         ITEMS.register("rending_pedestal", () ->

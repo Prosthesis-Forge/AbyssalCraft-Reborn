@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "stone=abyssal_cobblestone": {
+      "model": "abyssalcraft:block/ritual_altar_abyssal_cobblestone"
+    },
+    "stone=cobblestone": {
+      "model": "abyssalcraft:block/ritual_altar_cobblestone"
+    },
+    "stone=coralium_cobblestone": {
+      "model": "abyssalcraft:block/ritual_altar_coralium_cobblestone"
+    },
+    "stone=dark_ethaxium_brick": {
+      "model": "abyssalcraft:block/ritual_altar_dark_ethaxium_brick"
+    },
+    "stone=darkstone_cobblestone": {
+      "model": "abyssalcraft:block/ritual_altar_darkstone_cobblestone"
+    },
+    "stone=dreadstone_cobblestone": {
+      "model": "abyssalcraft:block/ritual_altar_dreadstone_cobblestone"
+    },
+    "stone=elysian_cobblestone": {
+      "model": "abyssalcraft:block/ritual_altar_elysian_cobblestone"
+    },
+    "stone=ethaxium_bricks": {
+      "model": "abyssalcraft:block/ritual_altar_ethaxium_bricks"
+    }
+  }
+}

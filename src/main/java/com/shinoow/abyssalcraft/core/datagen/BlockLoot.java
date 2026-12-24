@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.core.datagen;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.google.gson.JsonArray;
@@ -82,6 +83,16 @@ public final class BlockLoot {
     /** A block of several parts drops from one of them. */
     public void onlyIn(String block, String property, String value) {
         write(block, Loot.when(Loot.pool(Loot.item(block)), Loot.survivesExplosion(), state(block, property, value)));
+    }
+
+    /** The block drops another item for each value of a property. */
+    public void byValue(String block, String property, Map<String, String> drops) {
+        JsonObject[] entries = drops.entrySet().stream().map(drop -> {
+            JsonObject entry = Loot.item(drop.getValue());
+            entry.add("conditions", Json.array(state(block, property, drop.getKey())));
+            return entry;
+        }).toArray(JsonObject[]::new);
+        write(block, whole(alternatives(entries)));
     }
 
     /** Leaves drop a sapling now and then, or themselves to shears and Silk Touch. */

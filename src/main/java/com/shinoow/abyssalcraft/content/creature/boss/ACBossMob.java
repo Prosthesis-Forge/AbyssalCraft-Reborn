@@ -23,10 +23,10 @@ public abstract class ACBossMob extends ModeledMob {
 
     private final ServerBossEvent bossEvent;
 
-    protected ACBossMob(EntityType<? extends Monster> type, Level level, BossEvent.BossBarColor color) {
+    protected ACBossMob(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.bossEvent = (ServerBossEvent) new ServerBossEvent(
-                getDisplayName(), color, BossEvent.BossBarOverlay.PROGRESS).setDarkenScreen(true);
+                getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS).setDarkenScreen(true);
     }
 
     @Override
@@ -48,21 +48,15 @@ public abstract class ACBossMob extends ModeledMob {
         entityData.set(AC_DEATH_TIME, deathTime);
     }
 
-    protected final void setBossBarColor(BossEvent.BossBarColor color) {
-        if (bossEvent.getColor() != color) bossEvent.setColor(color);
-    }
-
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        float f = getMaxHealth() > 0.0F ? getHealth() / getMaxHealth() : 0.0F;
-        bossEvent.setProgress(f);
-        BossEvent.BossBarColor color = f > 0.66F ? BossEvent.BossBarColor.BLUE
-                : f > 0.33F ? BossEvent.BossBarColor.GREEN
-                : BossEvent.BossBarColor.RED;
-        if (bossEvent.getColor() != color) {
-            bossEvent.setColor(color);
-        }
+        float health = getHealth() / getMaxHealth();
+        bossEvent.setProgress(health);
+        bossEvent.setColor(health > 0.75F ? BossEvent.BossBarColor.BLUE
+            : health > 0.5F ? BossEvent.BossBarColor.GREEN
+            : health > 0.25F ? BossEvent.BossBarColor.YELLOW
+            : BossEvent.BossBarColor.RED);
     }
 
     /** The way through the mod leads past its bosses, in a peaceful world too. */

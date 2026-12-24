@@ -105,6 +105,9 @@ public final class MaterialRecipes {
         recipes.cross("coin", "minecraft:flint", "#c:ingots/iron");
         recipes.shaped("minecraft:gunpowder", 4,
             keys('#', "#c:dusts/saltpeter", '%', "#c:dusts/sulfur", '&', "minecraft:charcoal"), "#%#", "#&#", "###");
+        String iron = "#c:ingots/iron";
+        recipes.shapeless("liquid_antimatter_bucket", 1, "minecraft:lava_bucket", "minecraft:milk_bucket", "minecraft:water_bucket",
+            "liquid_coralium_bucket", iron, iron, iron, iron, iron);
     }
 
     private static void smelted(Recipes recipes) {

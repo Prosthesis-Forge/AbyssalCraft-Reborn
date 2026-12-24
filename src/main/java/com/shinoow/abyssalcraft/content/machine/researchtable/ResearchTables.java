@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
@@ -26,7 +27,7 @@ public final class ResearchTables {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> RESEARCH_TABLE = BLOCKS.register("research_table", () ->
-        new ResearchTableBlock(BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD)
+        new ResearchTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0F, 5.0F).sound(SoundType.WOOD)
             .lightLevel(state -> 6).noOcclusion()));
 
     public static final Supplier<BlockItem> RESEARCH_TABLE_ITEM = ITEMS.register("research_table", () ->
