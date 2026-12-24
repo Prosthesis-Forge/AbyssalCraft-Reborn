@@ -183,83 +183,83 @@ item/silver_key,16x16,1,物品-材料,2,已绘制待确认,,银钥匙,
 item/token_of_jzahar,16x16,1,物品-材料,2,已绘制待确认,,扎哈尔的铸币,
 item/transmutation_gem/container,16x128,8,物品-材料,2,已绘制待确认,,嬗变宝石,
 item/transmutation_gem/gem,16x128,8,物品-材料,2,已绘制待确认,,嬗变宝石,
-block/block_of_ethaxium,16x16,1,方块-魂素系列,3,占位,,魂素块,
-block/dark_ethaxium_brick,16x16,1,方块-魂素系列,3,占位,,暗黑魂素砖,
-block/dark_ethaxium_pillar,16x16,1,方块-魂素系列,3,占位,,暗黑魂素柱,
-block/dark_ethaxium_pillar_top,16x16,1,方块-魂素系列,3,占位,,暗黑魂素柱,
-block/ethaxium,16x16,1,方块-魂素系列,3,占位,,魂素,
-block/ethaxium_bricks/bricks_base,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/composite_1,16x16,1,方块-魂素系列,3,占位,,魂素砖台阶、魂素砖楼梯,
-block/ethaxium_bricks/composite_2,16x16,1,方块-魂素系列,3,占位,,魂素砖块,
-block/ethaxium_bricks/composite_3,16x16,1,方块-魂素系列,3,占位,,魂素砖块,
-block/ethaxium_bricks/cracks,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_bricks_base,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_composite_1,16x16,1,方块-魂素系列,3,占位,,暗黑魂素砖台阶、暗黑魂素砖楼梯,
-block/ethaxium_bricks/dark_composite_2,16x16,1,方块-魂素系列,3,占位,,魂素砖块,
-block/ethaxium_bricks/dark_composite_3,16x16,1,方块-魂素系列,3,占位,,魂素砖块,
-block/ethaxium_bricks/dark_cracks,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_faces_1,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_faces_2,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_faces_3,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/dark_sigil,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/faces_1,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/faces_2,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/faces_3,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_bricks/sigil,16x16,1,方块-魂素系列,3,占位,,魂素砖块,所用模型为占位，需先重做模型
-block/ethaxium_legacy_brick,16x16,1,方块-魂素系列,3,占位,,魂素,
-block/ethaxium_pillar,16x16,1,方块-魂素系列,3,占位,,魂素柱,
-block/ethaxium_pillar_top,16x16,1,方块-魂素系列,3,占位,,魂素柱,
-block/ore_overlay/abyssal_coralium,16x16,1,方块-矿石叠层,3,占位,,深渊珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/abyssalnite,16x16,1,方块-矿石叠层,3,占位,,渊素矿石、深渊渊素矿石、恐惧之地渊素矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/block_of_ethaxium,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素块,
+block/dark_ethaxium_brick,16x16,1,方块-魂素系列,3,已绘制待确认,,暗黑魂素砖,
+block/dark_ethaxium_pillar,16x16,1,方块-魂素系列,3,已绘制待确认,,暗黑魂素柱,
+block/dark_ethaxium_pillar_top,16x16,1,方块-魂素系列,3,已绘制待确认,,暗黑魂素柱,
+block/ethaxium,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素,
+block/ethaxium_bricks/bricks_base,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/composite_1,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖台阶、魂素砖楼梯,
+block/ethaxium_bricks/composite_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/composite_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/cracks,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/dark_bricks_base,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/dark_composite_1,16x16,1,方块-魂素系列,3,已绘制待确认,,暗黑魂素砖台阶、暗黑魂素砖楼梯,
+block/ethaxium_bricks/dark_composite_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/dark_composite_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,
+block/ethaxium_bricks/dark_cracks,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/dark_faces_1,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/dark_faces_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/dark_faces_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/dark_sigil,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/faces_1,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/faces_2,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/faces_3,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_bricks/sigil,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素砖块,所用模型为占位，需先重做模型
+block/ethaxium_legacy_brick,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素,
+block/ethaxium_pillar,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素柱,
+block/ethaxium_pillar_top,16x16,1,方块-魂素系列,3,已绘制待确认,,魂素柱,
+block/ore_overlay/abyssal_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/abyssalnite,16x16,1,方块-矿石叠层,3,已绘制待确认,,渊素矿石、深渊渊素矿石、恐惧之地渊素矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
 block/ore_overlay/coralium,16x16,1,方块-矿石叠层,3,其他（非占位）,,珊瑚矿石,
-block/ore_overlay/diamond,16x16,1,方块-矿石叠层,3,占位,,深渊钻石矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/dreaded_abyssalnite,16x16,1,方块-矿石叠层,3,占位,,恐惧渊素矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/gold,16x16,1,方块-矿石叠层,3,占位,,深渊金矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/infused_coralium,16x16,1,方块-矿石叠层,3,占位,,珊瑚注能石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/iron,16x16,1,方块-矿石叠层,3,占位,,深渊铁矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/liquified_coralium,16x16,1,方块-矿石叠层,3,占位,,液化珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/nitre,16x16,1,方块-矿石叠层,3,占位,,深渊硝石矿石、硝石矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/ore_overlay/pearlescent_coralium,16x16,1,方块-矿石叠层,3,占位,,珠光四射的珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
-block/abyssal_cobblestone,16x16,1,方块-石材,3,占位,,深渊圆石、深渊圆石台阶、深渊圆石楼梯,
-block/abyssal_sand,16x16,1,方块-石材,3,占位,,深渊沙子、深渊熔沙,
-block/abyssal_sand_glass,16x16,1,方块-石材,3,占位,,深渊沙玻璃,
-block/abyssal_stone_brick,16x16,1,方块-石材,3,占位,,深渊石砖、深渊石砖台阶、深渊石砖楼梯,
-block/abyssal_stone_brick_fence,16x16,1,方块-石材,3,占位,,深渊石砖栅栏,
-block/block_of_abyssalnite,16x16,1,方块-石材,3,占位,,渊素块,
-block/block_of_dreadium,16x16,1,方块-石材,3,占位,,恐惧素块,
-block/block_of_refined_coralium,16x16,1,方块-石材,3,占位,,精炼珊瑚块,
-block/chiseled_abyssal_stone_brick,16x16,1,方块-石材,3,占位,,錾制深渊石砖,
-block/chiseled_coralium_stone_brick,16x16,1,方块-石材,3,占位,,錾制珊瑚石砖,
-block/chiseled_darkstone_brick,16x16,1,方块-石材,3,占位,,錾制暗黑石砖,
-block/chiseled_dreadstone_brick,16x16,1,方块-石材,3,占位,,錾制恐惧石砖,
-block/chiseled_elysian_stone_brick,16x16,1,方块-石材,3,占位,,錾制乐土石砖,
-block/coralium_cobblestone,16x16,1,方块-石材,3,占位,,珊瑚圆石、珊瑚圆石台阶、珊瑚圆石楼梯,
-block/coralium_infused_stone,16x16,1,方块-石材,3,占位,,珊瑚注能石,
-block/coralium_stone_brick,16x16,1,方块-石材,3,占位,,珊瑚石砖、珊瑚石砖台阶、珊瑚石砖楼梯,
-block/cracked_abyssal_stone_brick,16x16,1,方块-石材,3,占位,,裂纹深渊石砖,
-block/cracked_coralium_stone_brick,16x16,1,方块-石材,3,占位,,裂纹珊瑚石砖,
-block/cracked_darkstone_brick,16x16,1,方块-石材,3,占位,,裂纹暗黑石砖,
-block/cracked_dreadstone_brick,16x16,1,方块-石材,3,占位,,裂纹恐惧石砖,
-block/cracked_elysian_stone_brick,16x16,1,方块-石材,3,占位,,裂纹乐土石砖,
+block/ore_overlay/diamond,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊钻石矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/dreaded_abyssalnite,16x16,1,方块-矿石叠层,3,已绘制待确认,,恐惧渊素矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/gold,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊金矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/infused_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,珊瑚注能石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/iron,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊铁矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/liquified_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,液化珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/nitre,16x16,1,方块-矿石叠层,3,已绘制待确认,,深渊硝石矿石、硝石矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/ore_overlay/pearlescent_coralium,16x16,1,方块-矿石叠层,3,已绘制待确认,,珠光四射的珊瑚矿石,可先绘制；layered_ore 模型仍为占位，暂不显示
+block/abyssal_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,深渊圆石、深渊圆石台阶、深渊圆石楼梯,
+block/abyssal_sand,16x16,1,方块-石材,3,已绘制待确认,,深渊沙子、深渊熔沙,
+block/abyssal_sand_glass,16x16,1,方块-石材,3,已绘制待确认,,深渊沙玻璃,
+block/abyssal_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,深渊石砖、深渊石砖台阶、深渊石砖楼梯,
+block/abyssal_stone_brick_fence,16x16,1,方块-石材,3,已绘制待确认,,深渊石砖栅栏,
+block/block_of_abyssalnite,16x16,1,方块-石材,3,已绘制待确认,,渊素块,
+block/block_of_dreadium,16x16,1,方块-石材,3,已绘制待确认,,恐惧素块,
+block/block_of_refined_coralium,16x16,1,方块-石材,3,已绘制待确认,,精炼珊瑚块,
+block/chiseled_abyssal_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,錾制深渊石砖,
+block/chiseled_coralium_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,錾制珊瑚石砖,
+block/chiseled_darkstone_brick,16x16,1,方块-石材,3,已绘制待确认,,錾制暗黑石砖,
+block/chiseled_dreadstone_brick,16x16,1,方块-石材,3,已绘制待确认,,錾制恐惧石砖,
+block/chiseled_elysian_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,錾制乐土石砖,
+block/coralium_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,珊瑚圆石、珊瑚圆石台阶、珊瑚圆石楼梯,
+block/coralium_infused_stone,16x16,1,方块-石材,3,已绘制待确认,,珊瑚注能石,
+block/coralium_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,珊瑚石砖、珊瑚石砖台阶、珊瑚石砖楼梯,
+block/cracked_abyssal_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,裂纹深渊石砖,
+block/cracked_coralium_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,裂纹珊瑚石砖,
+block/cracked_darkstone_brick,16x16,1,方块-石材,3,已绘制待确认,,裂纹暗黑石砖,
+block/cracked_dreadstone_brick,16x16,1,方块-石材,3,已绘制待确认,,裂纹恐惧石砖,
+block/cracked_elysian_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,裂纹乐土石砖,
 block/crystal_cluster,16x256,16,方块-石材,3,占位,,通用簇,动画，mcmeta 目前锁定首帧
-block/darkstone_brick,16x16,1,方块-石材,3,占位,,暗黑石砖、暗黑石砖台阶、暗黑石砖楼梯、发光暗黑石砖块,
-block/darkstone_cobblestone,16x16,1,方块-石材,3,占位,,暗黑石圆石、暗黑石圆石台阶、暗黑石圆石楼梯,
-block/darkstone_slab,16x16,1,方块-石材,3,占位,,暗黑石台阶,
-block/darkstone_slab_side,16x16,1,方块-石材,3,占位,,暗黑石台阶,
-block/dreadlands_infused_powerstone,16x16,1,方块-石材,3,占位,,恐惧之地注能石,
-block/dreadstone_brick,16x16,1,方块-石材,3,占位,,恐惧石砖、恐惧石砖台阶、恐惧石砖楼梯,
-block/dreadstone_cobblestone,16x16,1,方块-石材,3,占位,,恐惧石圆石、恐惧石圆石台阶、恐惧石圆石楼梯,
-block/elysian_cobblestone,16x16,1,方块-石材,3,占位,,乐土圆石、乐土圆石台阶、乐土圆石楼梯,
-block/elysian_stone,16x16,1,方块-石材,3,占位,,乐土石,
-block/elysian_stone_brick,16x16,1,方块-石材,3,占位,,乐土石砖、乐土石砖台阶、乐土石砖楼梯,
-block/fused_abyssal_sand_side,16x16,1,方块-石材,3,占位,,深渊熔沙,
-block/fused_abyssal_sand_top,16x16,1,方块-石材,3,占位,,深渊熔沙,
-block/glowing_darkstone_bricks,16x16,1,方块-石材,3,占位,,发光暗黑石砖块,
+block/darkstone_brick,16x16,1,方块-石材,3,已绘制待确认,,暗黑石砖、暗黑石砖台阶、暗黑石砖楼梯、发光暗黑石砖块,
+block/darkstone_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,暗黑石圆石、暗黑石圆石台阶、暗黑石圆石楼梯,
+block/darkstone_slab,16x16,1,方块-石材,3,已绘制待确认,,暗黑石台阶,
+block/darkstone_slab_side,16x16,1,方块-石材,3,已绘制待确认,,暗黑石台阶,
+block/dreadlands_infused_powerstone,16x16,1,方块-石材,3,已绘制待确认,,恐惧之地注能石,
+block/dreadstone_brick,16x16,1,方块-石材,3,已绘制待确认,,恐惧石砖、恐惧石砖台阶、恐惧石砖楼梯,
+block/dreadstone_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,恐惧石圆石、恐惧石圆石台阶、恐惧石圆石楼梯,
+block/elysian_cobblestone,16x16,1,方块-石材,3,已绘制待确认,,乐土圆石、乐土圆石台阶、乐土圆石楼梯,
+block/elysian_stone,16x16,1,方块-石材,3,已绘制待确认,,乐土石,
+block/elysian_stone_brick,16x16,1,方块-石材,3,已绘制待确认,,乐土石砖、乐土石砖台阶、乐土石砖楼梯,
+block/fused_abyssal_sand_side,16x16,1,方块-石材,3,已绘制待确认,,深渊熔沙,
+block/fused_abyssal_sand_top,16x16,1,方块-石材,3,已绘制待确认,,深渊熔沙,
+block/glowing_darkstone_bricks,16x16,1,方块-石材,3,已绘制待确认,,发光暗黑石砖块,
 block/monolith_pillar,16x16,1,方块-石材,3,占位,,巨石柱,所用模型为占位，需先重做模型
-block/monolith_stone,16x16,1,方块-石材,3,占位,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 18 项,
-block/omothol_stone,16x16,1,方块-石材,3,占位,,奥穆索PE收集器、奥穆索PE容器、奥穆索PE基座、奥穆索PE中继器 等 7 项,
-block/shoggoth_biomass,16x16,1,方块-石材,3,占位,,修格斯生物质,
-block/shoggoth_ooze,16x16,1,方块-石材,3,占位,,PE沉积器,
+block/monolith_stone,16x16,1,方块-石材,3,已绘制待确认,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 18 项,
+block/omothol_stone,16x16,1,方块-石材,3,已绘制待确认,,奥穆索PE收集器、奥穆索PE容器、奥穆索PE基座、奥穆索PE中继器 等 7 项,
+block/shoggoth_biomass,16x16,1,方块-石材,3,已绘制待确认,,修格斯生物质,
+block/shoggoth_ooze,16x16,1,方块-石材,3,已绘制待确认,,PE沉积器,
 item/coralium_longbow,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
 item/coralium_longbow_pulling_0,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
 item/coralium_longbow_pulling_1,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
