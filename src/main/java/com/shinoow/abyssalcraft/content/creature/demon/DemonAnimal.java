@@ -132,4 +132,9 @@ public class DemonAnimal extends ACMob {
     protected SoundEvent getHurtSound(DamageSource source) {
         return SoundEvents.GHAST_HURT;
     }
+
+    @Override
+    protected SoundEvent stepSound() {
+        return kind.step();
+    }
 }

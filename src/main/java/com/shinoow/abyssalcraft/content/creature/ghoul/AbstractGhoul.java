@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -55,5 +56,10 @@ public abstract class AbstractGhoul extends ModeledMob {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.event("ghoul.death");
+    }
+
+    @Override
+    protected SoundEvent stepSound() {
+        return SoundEvents.ZOMBIE_STEP;
     }
 }

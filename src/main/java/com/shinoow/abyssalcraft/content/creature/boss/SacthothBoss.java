@@ -1,11 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.Breath;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -22,20 +20,14 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 
-/** Sacthoth's climbing, blindness aura, tracking teleport and shadow-breath state machine. */
+/** Sacthoth, who climbs walls, blinds the players around, follows those who run away and breathes shadow. */
 public final class SacthothBoss extends BossMob {
-
-    private int breathTimer;
 
     public SacthothBoss(EntityType<? extends Monster> type, Level level) {
         super(type, level, BossKind.SACTHOTH);
+        breathes(Breath.Kind.SACTHOTH);
     }
 
     @Override
@@ -46,11 +38,9 @@ public final class SacthothBoss extends BossMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        regenerate();
-        if (getACDeathTime() > 0) return;
+        regenerate(ACConfig.sacthothHealingPace, ACConfig.sacthothHealingAmount);
         applyBlindnessAura();
         trackDistantPlayer();
-        tickShadowBreath();
     }
 
     @Override
@@ -81,18 +71,6 @@ public final class SacthothBoss extends BossMob {
         }
         if (amount > 30.0F) amount = 10.0F + getRandom().nextInt(10);
         return super.hurt(source, amount);
-    }
-
-    @Override
-    protected void saveData(DataWriter out) {
-        super.saveData(out);
-        out.putInt("BreathTimer", breathTimer);
-    }
-
-    @Override
-    protected void loadData(DataReader in) {
-        super.loadData(in);
-        breathTimer = in.getInt("BreathTimer");
     }
 
     @Override
@@ -127,12 +105,6 @@ public final class SacthothBoss extends BossMob {
         level.addFreshEntity(shadow);
     }
 
-    private void regenerate() {
-        int pace = ACConfig.sacthothHealingPace.get();
-        int amount = ACConfig.sacthothHealingAmount.get();
-        if (amount > 0 && pace > 0 && tickCount % pace == 0) heal(amount);
-    }
-
     private void applyBlindnessAura() {
         for (Player player : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(30.0D),
                 player -> player.isAlive() && !player.isCreative() && !player.isSpectator())) {
@@ -151,51 +123,6 @@ public final class SacthothBoss extends BossMob {
         else if (dz > 50.0D) attemptTeleport(player.getX(), player.getY(), player.getZ() - 30.0D);
         else if (dz < -50.0D) attemptTeleport(player.getX(), player.getY(), player.getZ() + 30.0D);
         else if (Math.abs(dy) > 50.0D) attemptTeleport(player.getX(), player.getY(), player.getZ());
-    }
-
-    private void tickShadowBreath() {
-        LivingEntity attackTarget = getTarget();
-        if (attackTarget != null && attackTarget.isAlive() && distanceToSqr(attackTarget) <= 64.0D
-                && breathTimer <= -300) {
-            breathTimer = 100;
-        }
-        if (breathTimer > 0) {
-            setDeltaMovement(getDeltaMovement().multiply(0.05D, 1.0D, 0.05D));
-            level().broadcastEntityEvent(this, (byte) 23);
-            if (tickCount % 5 == 0) {
-                playSound(SoundEvents.GHAST_SHOOT, 0.5F + getRandom().nextFloat(),
-                    0.3F + getRandom().nextFloat() * 0.7F);
-            }
-            LivingEntity target = findBreathTarget();
-            if (target != null) applyShadowBreath(target);
-        }
-        breathTimer--;
-    }
-
-    private LivingEntity findBreathTarget() {
-        double range = 4.0D + getRandom().nextDouble() * 8.0D;
-        Vec3 start = getEyePosition();
-        Vec3 intendedEnd = start.add(getLookAngle().scale(range));
-        HitResult blockHit = level().clip(new ClipContext(start, intendedEnd, ClipContext.Block.COLLIDER,
-            ClipContext.Fluid.NONE, this));
-        Vec3 end = blockHit.getType() == HitResult.Type.MISS ? intendedEnd : blockHit.getLocation();
-        EntityHitResult hit = ProjectileUtil.getEntityHitResult(this, start, end,
-            getBoundingBox().expandTowards(end.subtract(start)).inflate(4.0D),
-            entity -> entity instanceof LivingEntity living && living.isAlive() && living != this,
-            start.distanceToSqr(end));
-        return hit != null && hit.getEntity() instanceof LivingEntity living ? living : null;
-    }
-
-    private void applyShadowBreath(LivingEntity target) {
-        for (LivingEntity nearby : level().getEntitiesOfClass(LivingEntity.class,
-                target.getBoundingBox().inflate(2.0D), LivingEntity::isAlive)) {
-            if (nearby == this || nearby != target && getRandom().nextInt(3) != 0) continue;
-            float damage = Math.max(0.0F, (float) (7.5D - distanceTo(nearby)));
-            if (damage <= 0.0F || !nearby.hurt(ACDamageTypes.source(this, ACDamageTypes.SHADOW), damage)) continue;
-            nearby.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, nearby == target ? 200 : 100));
-            nearby.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
-                nearby == target ? 200 : 100, 1));
-        }
     }
 
     private boolean teleportRandomly() {

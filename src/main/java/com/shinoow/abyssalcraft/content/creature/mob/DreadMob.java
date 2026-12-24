@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -37,5 +38,10 @@ public class DreadMob extends ModeledMob {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.event("dreadspawn.death");
+    }
+
+    @Override
+    protected SoundEvent stepSound() {
+        return SoundEvents.ZOMBIE_STEP;
     }
 }

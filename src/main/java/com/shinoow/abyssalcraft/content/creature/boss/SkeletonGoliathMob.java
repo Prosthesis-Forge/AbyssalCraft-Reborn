@@ -59,4 +59,9 @@ public final class SkeletonGoliathMob extends EliteMob {
     protected SoundEvent getDeathSound() {
         return SoundEvents.SKELETON_DEATH;
     }
+
+    @Override
+    protected SoundEvent stepSound() {
+        return SoundEvents.SKELETON_STEP;
+    }
 }

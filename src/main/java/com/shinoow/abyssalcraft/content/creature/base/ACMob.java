@@ -1,6 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.base;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.Breath;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.MonsterCompat;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -15,9 +20,16 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+
+import javax.annotation.Nullable;
 
 /** The base of the hostile creatures. Unless told otherwise they walk up to players and hit them. */
 public class ACMob extends MonsterCompat {
+
+    /** The breath that the creature attacks with, or null. */
+    @Nullable
+    private Breath breath;
 
     public ACMob(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -39,10 +51,52 @@ public class ACMob extends MonsterCompat {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    /** Gives the creature a breath to attack with. */
+    protected final void breathes(Breath.Kind kind) {
+        breath = new Breath(this, kind);
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (breath != null) breath.tick();
+    }
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (event == Breath.EVENT && breath != null) breath.show();
+        else super.handleEntityEvent(event);
+    }
+
+    @Override
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        if (breath != null) out.putInt("Breath", breath.timer());
+    }
+
+    @Override
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        if (breath != null && in.has("Breath")) breath.setTimer(in.getInt("Breath"));
+    }
+
     @Override
     public boolean doHurtTarget(Entity target) {
         Hardcore.pierce(this, target, piercingDamage());
         return super.doHurtTarget(target);
+    }
+
+    /** What its steps sound like, or null for the sound of the ground. */
+    @Nullable
+    protected SoundEvent stepSound() {
+        return null;
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState ground) {
+        SoundEvent sound = stepSound();
+        if (sound == null) super.playStepSound(pos, ground);
+        else playSound(sound, 0.15F, 1.0F);
     }
 
     /** The damage that passes through armor in hardcore mode. */

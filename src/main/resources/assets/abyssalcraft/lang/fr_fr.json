@@ -533,6 +533,7 @@
   "entity.abyssalcraft.jzahar": "J'zahar, Gardien des Abysses",
   "message.abyssalcraft.jzahar.creative.1": "%s, tu crois que le mode Créatif te met hors de ma portée ?",
   "message.abyssalcraft.jzahar.creative.2": "Je vois les règles derrière lesquelles tu te caches.",
+  "message.abyssalcraft.jzahar.banish": "Il n'y a pas de place pour toi en ma présence, %s. Va-t'en !",
   "message.abyssalcraft.boss.engage": "%s entre dans le combat.",
   "message.abyssalcraft.boss.phase": "%s entre dans une phase plus dangereuse.",
   "message.abyssalcraft.boss.defeated": "%s a été vaincu.",

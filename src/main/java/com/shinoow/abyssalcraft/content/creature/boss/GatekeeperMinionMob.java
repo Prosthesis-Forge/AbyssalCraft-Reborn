@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.boss;
 
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -34,5 +35,10 @@ public final class GatekeeperMinionMob extends EliteMob {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.event("shadow.death");
+    }
+
+    @Override
+    protected SoundEvent stepSound() {
+        return SoundEvents.SPIDER_STEP;
     }
 }

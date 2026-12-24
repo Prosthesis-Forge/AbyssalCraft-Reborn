@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -39,5 +40,10 @@ public class AntiPlayer extends ACMob implements AntiEntity {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createAttributes(30.0D, 3.0D, 0.30D);
+    }
+
+    @Override
+    protected SoundEvent stepSound() {
+        return SoundEvents.ZOMBIE_STEP;
     }
 }

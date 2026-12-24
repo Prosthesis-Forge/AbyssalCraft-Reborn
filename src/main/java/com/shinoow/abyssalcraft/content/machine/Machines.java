@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.MenuType;
@@ -26,7 +27,7 @@ public final class Machines {
     private static final TagKey<Item> ENGRAVINGS = TagKey.create(Registries.ITEM, ACRef.id("engravings"));
 
     /** Breaks an item down to the crystals of its elements. */
-    public static final Machine CRYSTALLIZER = register(Machine.withFuel("crystallizer", ModRecipes.CRYSTALLIZATION, 2,
+    public static final Machine CRYSTALLIZER = register(Machine.withFuel("crystallizer", ModRecipes.CRYSTALLIZATION, 2, ParticleTypes.FLAME,
         new Fuels()
             .item("dense_carbon_cluster", 12800)
             .item("methane", 10000)
@@ -39,7 +40,7 @@ public final class Machines {
             .item("dread_fragment", 100)));
 
     /** Turns a substance into its counterpart. */
-    public static final Machine TRANSMUTATOR = register(Machine.withFuel("transmutator", ModRecipes.TRANSMUTATION, 1,
+    public static final Machine TRANSMUTATOR = register(Machine.withFuel("transmutator", ModRecipes.TRANSMUTATION, 1, ParticleTypes.GLOW,
         new Fuels()
             .item("chunk_of_coralium", 16200)
             .item("transmutation_gem", 10000)

@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,6 +24,9 @@ import java.util.UUID;
 
 /** Shared seven-part flight, collision and healing-circle controller for both AbyssalCraft dragons. */
 final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
+
+    /** The ticks that one beat of the wings takes in the flight animation. */
+    private static final int WINGBEAT = 32;
 
     private final T parent;
     private final boolean boss;
@@ -80,6 +84,10 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
 
     void tick() {
         recordMovement();
+        if (parent.level().isClientSide() && parent.isAlive() && parent.tickCount % WINGBEAT == 0) {
+            parent.level().playLocalSound(parent.getX(), parent.getY(), parent.getZ(), SoundEvents.ENDER_DRAGON_FLAP,
+                parent.getSoundSource(), 5.0F, 0.8F + parent.getRandom().nextFloat() * 0.3F, false);
+        }
         if (!parent.level().isClientSide() && parent.isAlive()) {
             updateFlight();
             updateHealingCircle();

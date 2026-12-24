@@ -1,10 +1,13 @@
 package com.shinoow.abyssalcraft.core.machine;
 
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -50,6 +53,18 @@ public class MachineBlock extends InteractiveBlockCompat implements EntityBlock 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (machine.spark() == null || !state.getValue(LIT) || !ACConfig.particleBlock.get()) return;
+        Direction front = state.getValue(FACING);
+        double side = random.nextDouble() * 0.6D - 0.3D;
+        double x = pos.getX() + 0.5D + front.getStepX() * 0.52D + front.getStepZ() * side;
+        double y = pos.getY() + random.nextDouble() * 0.375D;
+        double z = pos.getZ() + 0.5D + front.getStepZ() * 0.52D + front.getStepX() * side;
+        level.addParticle(ParticleTypes.SMOKE, x, y, z, 0.0D, 0.0D, 0.0D);
+        level.addParticle(machine.spark(), x, y, z, 0.0D, 0.0D, 0.0D);
     }
 
     @Override

@@ -533,6 +533,7 @@
   "entity.abyssalcraft.jzahar": "扎哈尔",
   "message.abyssalcraft.jzahar.creative.1": "%s，你以为创造模式能让你逃出我的掌控？",
   "message.abyssalcraft.jzahar.creative.2": "我看得见你藏身其后的规则。",
+  "message.abyssalcraft.jzahar.banish": "%s，我的面前没有你的位置。滚开！",
   "message.abyssalcraft.boss.engage": "%s 加入了战斗。",
   "message.abyssalcraft.boss.phase": "%s 进入了更危险的阶段。",
   "message.abyssalcraft.boss.defeated": "%s 已被击败。",

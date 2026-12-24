@@ -96,7 +96,7 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
             if (getContainedEnergy() < cost) continue;
             for (RendingRecipe energy : energies) {
                 if (!Rending.matches(energy, target)) continue;
-                if (target.hurt(target.damageSources().magic(), amount)) {
+                if (target.hurt(target.damageSources().generic(), amount)) {
                     consumeEnergy(cost);
                     store(energy.energy(), stored(energy.energy()) + amount);
                 }

@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.NaturalSpawns;
 import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -53,24 +54,45 @@ public class EliteMob extends ModeledMob {
             && getRandom().nextFloat() < NaturalSpawns.moonDarkness(actual) + 0.01F;
     }
 
-    // Per-kind elite sounds. Dreadguard keeps its full idle/hit/death set; the remnant's scream is its ambient. Kinds
-    // without a bespoke sound fall through to the vanilla mob defaults.
     @Override
     protected SoundEvent getAmbientSound() {
         return switch (kind) {
             case DREADGUARD -> ModSounds.event("dreadguard.idle");
-            case REMNANT -> ModSounds.event("remnant.scream");
+            case SHUB_OFFSPRING -> SoundEvents.SHEEP_AMBIENT;
             default -> super.getAmbientSound();
         };
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return kind == EliteKind.DREADGUARD ? ModSounds.event("dreadguard.hit") : super.getHurtSound(source);
+        return switch (kind) {
+            case DREADGUARD -> ModSounds.event("dreadguard.hit");
+            case SHUB_OFFSPRING -> SoundEvents.SHEEP_HURT;
+            default -> super.getHurtSound(source);
+        };
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return kind == EliteKind.DREADGUARD ? ModSounds.event("dreadguard.death") : super.getDeathSound();
+        return switch (kind) {
+            case DREADGUARD -> ModSounds.event("dreadguard.death");
+            case SHUB_OFFSPRING -> SoundEvents.SHEEP_DEATH;
+            default -> super.getDeathSound();
+        };
+    }
+
+    @Override
+    protected SoundEvent stepSound() {
+        return switch (kind) {
+            case DREADGUARD -> SoundEvents.ZOMBIE_STEP;
+            case CHAGAROTH_FIST -> SoundEvents.SPIDER_STEP;
+            case SHUB_OFFSPRING -> SoundEvents.SHEEP_STEP;
+            default -> super.stepSound();
+        };
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return kind == EliteKind.SHUB_OFFSPRING ? 3.0F : super.getSoundVolume();
     }
 }

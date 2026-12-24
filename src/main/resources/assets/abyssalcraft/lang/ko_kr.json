@@ -533,6 +533,7 @@
   "entity.abyssalcraft.jzahar": "자'하르, 심연의 문지기",
   "message.abyssalcraft.jzahar.creative.1": "%s, 크리에이티브 모드라면 내 손이 닿지 않을 거라 생각하나?",
   "message.abyssalcraft.jzahar.creative.2": "네가 숨은 규칙도 내 눈에는 보인다.",
+  "message.abyssalcraft.jzahar.banish": "%s, 내 앞에 네가 있을 자리는 없다. 사라져라!",
   "message.abyssalcraft.boss.engage": "%s이(가) 전투에 참여했습니다.",
   "message.abyssalcraft.boss.phase": "%s이(가) 더 위험한 단계로 돌입합니다.",
   "message.abyssalcraft.boss.defeated": "%s이(가) 쓰러졌습니다.",

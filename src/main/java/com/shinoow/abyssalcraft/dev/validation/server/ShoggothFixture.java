@@ -8,40 +8,26 @@ import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.stream.IntStream;
 
 /** Checks what shoggoths do besides fighting: eating, dissolving with acid and building. */
-public final class ShoggothFixture {
-
-    private static final int FLOOR = 14;
-
-    private final ServerLevel level;
-    /** The middle of a stone floor high above the ground. */
-    private final BlockPos pos;
-    private final List<Entity> guests = new ArrayList<>();
+public final class ShoggothFixture extends StageFixture {
 
     private ShoggothFixture(ServerLevel level) {
-        this.level = level;
-        pos = new BlockPos(360, LevelCompat.top(level) - 40, 328);
+        super(level);
     }
 
     public static void run(ServerLevel level) {
@@ -51,23 +37,6 @@ public final class ShoggothFixture {
         fixture.clean(fixture::spit);
         fixture.clean(fixture::monolith);
         System.out.println("RR_SHOGGOTH_OK");
-    }
-
-    private void clean(Runnable check) {
-        fill(-1, -1, Blocks.STONE);
-        try {
-            check.run();
-        } finally {
-            guests.forEach(Entity::discard);
-            shoggoths().forEach(Entity::discard);
-            guests.clear();
-            fill(-1, 16, Blocks.AIR);
-        }
-    }
-
-    private void fill(int from, int to, Block block) {
-        BlockPos.betweenClosed(pos.offset(-FLOOR, from, -FLOOR), pos.offset(FLOOR, to, FLOOR))
-            .forEach(place -> level.setBlock(place, block.defaultBlockState(), Block.UPDATE_CLIENTS));
     }
 
     private void food() {
@@ -126,7 +95,6 @@ public final class ShoggothFixture {
         acid.moveTo(pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D);
         acid.shoot(1.0D, 0.05D, 0.0D, 1.0F, 0.0F);
         level.addFreshEntity(acid);
-        guests.add(acid);
         tick(acid, 20);
         long left = IntStream.range(4, 8).filter(distance -> !level.isEmptyBlock(pos.above().east(distance))).count();
         require(acid.isRemoved() && left == 3, "a drop of acid left " + left + " of four blocks, gone: " + acid.isRemoved());
@@ -139,7 +107,8 @@ public final class ShoggothFixture {
             add(ShoggothEntities.LESSER_SHOGGOTH.get(), pos.south(3)));
         load(builders.get(0), tag -> tag.putInt("MonolithTimer", 1_000_000));
         for (int tick = 0; tick < 1200 && !hasMonolith(); tick++) for (Shoggoth builder : builders) tick(builder, 1);
-        require(hasMonolith(), "four shoggoths built no monolith");
+        require(hasMonolith(), "four shoggoths built no monolith: " + builders.stream()
+            .map(builder -> builder.position() + " after " + builder.getTarget()).toList());
         require(BlockPos.betweenClosedStream(pos.offset(-FLOOR, 0, -FLOOR), pos.offset(FLOOR, 0, FLOOR))
             .anyMatch(place -> level.getBlockState(place).is(ShoggothBlocks.SHOGGOTH_OOZE.get())), "four shoggoths left no ooze");
     }
@@ -149,34 +118,12 @@ public final class ShoggothFixture {
             .anyMatch(place -> level.getBlockState(place).is(BaseBlocks.MONOLITH_STONE.get()));
     }
 
-    private static void tick(Entity entity, int ticks) {
-        for (int tick = 0; tick < ticks && !entity.isRemoved(); tick++) {
-            entity.tickCount++;
-            entity.tick();
-        }
-    }
-
-    private static void load(Entity entity, Consumer<CompoundTag> change) {
-        CompoundTag tag = new CompoundTag();
-        entity.saveWithoutId(tag);
-        change.accept(tag);
-        entity.load(tag);
-    }
-
     private List<Shoggoth> shoggoths() {
         return level.getEntitiesOfClass(Shoggoth.class, new AABB(pos).inflate(24.0D), Entity::isAlive);
     }
 
     private long count(EntityType<Shoggoth> type) {
         return shoggoths().stream().filter(shoggoth -> shoggoth.getType() == type).count();
-    }
-
-    private <T extends Mob> T add(EntityType<T> type, BlockPos place) {
-        T creature = type.create(level);
-        creature.setPos(place.getX() + 0.5D, place.getY(), place.getZ() + 0.5D);
-        level.addFreshEntity(creature);
-        guests.add(creature);
-        return creature;
     }
 
     private static void require(boolean condition, String message) {

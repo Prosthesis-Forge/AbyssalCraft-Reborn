@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.behavior.Acid;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.platform.entity.ACThrowableProjectile;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,6 +23,11 @@ public class AcidProjectile extends ACThrowableProjectile {
     @Override
     protected boolean spares(Entity target) {
         return target instanceof Shoggoth;
+    }
+
+    @Override
+    protected void trail(double x, double y, double z) {
+        level().addParticle(ParticleTypes.ITEM_SLIME, x, y, z, 0.0D, 0.0D, 0.0D);
     }
 
     @Override

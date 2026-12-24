@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import net.minecraft.core.particles.ParticleOptions;
@@ -9,8 +8,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -18,6 +15,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
+
+import java.util.function.Supplier;
 
 /** One of the four bosses with a health bar. */
 public abstract class BossMob extends ACBossMob {
@@ -48,11 +47,11 @@ public abstract class BossMob extends ACBossMob {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide() || !ACConfig.showBossDialogs.get()) return;
+        if (level().isClientSide()) return;
         int phase = getTarget() == null ? 0 : getHealth() <= getMaxHealth() * 0.5F ? 2 : 1;
         if (phase > dialogPhase) {
             dialogPhase = phase;
-            broadcastDialog(phase == 1 ? "engage" : "phase");
+            announcePhase(phase == 1 ? "engage" : "phase");
         }
     }
 
@@ -71,7 +70,7 @@ public abstract class BossMob extends ACBossMob {
         tickDeathEffects((ServerLevel) level(), acDeathTime);
         tickACDeath(acDeathTime);
         if (acDeathTime >= duration && !isRemoved()) {
-            if (ACConfig.showBossDialogs.get()) broadcastDialog("defeated");
+            announcePhase("defeated");
             level().broadcastEntityEvent(this, (byte) 60);
             remove(Entity.RemovalReason.KILLED);
         }
@@ -150,10 +149,35 @@ public abstract class BossMob extends ACBossMob {
         dialogPhase = Math.max(0, in.getInt("DialogPhase"));
     }
 
-    private void broadcastDialog(String phase) {
-        Component message = Component.translatable("message.abyssalcraft.boss." + phase, getDisplayName());
-        for (ServerPlayer player : level().getEntitiesOfClass(ServerPlayer.class,
-                getBoundingBox().inflate(64.0D))) player.sendSystemMessage(message);
+    /** Lets the boss say something to the players around. */
+    protected final void say(Component line) {
+        announce(speech(line));
+    }
+
+    protected final Component speech(Component line) {
+        return Component.translatable("chat.type.text", getDisplayName(), line);
+    }
+
+    private void announcePhase(String phase) {
+        announce(Component.translatable("message.abyssalcraft.boss." + phase, getDisplayName()));
+    }
+
+    private void announce(Component message) {
+        if (!ACConfig.showBossDialogs.get()) return;
+        for (ServerPlayer player : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(64.0D))) {
+            player.sendSystemMessage(message);
+        }
+    }
+
+    /** @param pace the ticks between two times that the boss heals, both as the configuration says */
+    protected final void regenerate(Supplier<Integer> pace, Supplier<Integer> amount) {
+        if (amount.get() > 0 && pace.get() > 0 && tickCount % pace.get() == 0) heal(amount.get());
+    }
+
+    /** A boss is heard from far away. */
+    @Override
+    protected float getSoundVolume() {
+        return 5.0F;
     }
 
     public static AttributeSupplier.Builder createAttributes(BossKind kind) {
@@ -161,16 +185,5 @@ public abstract class BossMob extends ACBossMob {
             .add(Attributes.FOLLOW_RANGE, kind.followRange())
             .add(Attributes.ARMOR, kind.armor())
             .add(Attributes.KNOCKBACK_RESISTANCE, kind.knockbackResistance());
-    }
-
-    // Boss sounds. Sacthoth (the shadow boss) uses its shadow hurt cry + the dedicated sacthoth death stinger.
-    @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
-        return kind == BossKind.SACTHOTH ? ModSounds.event("shadow.hit") : super.getHurtSound(source);
-    }
-
-    @Override
-    protected SoundEvent getDeathSound() {
-        return kind == BossKind.SACTHOTH ? ModSounds.event("sacthoth.death") : super.getDeathSound();
     }
 }

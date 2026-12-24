@@ -1,0 +1,67 @@
+package com.shinoow.abyssalcraft.dev.validation.server;
+
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+
+import java.util.function.Consumer;
+
+/** A check of creatures that need ground under their feet. They act on a stone floor high above the world. */
+abstract class StageFixture {
+
+    static final int FLOOR = 14;
+
+    final ServerLevel level;
+    /** The middle of the floor, where the feet are. */
+    final BlockPos pos;
+
+    StageFixture(ServerLevel level) {
+        this.level = level;
+        pos = new BlockPos(360, LevelCompat.top(level) - 40, 328);
+    }
+
+    /** Runs a check on a new floor and removes everything afterwards. */
+    final void clean(Runnable check) {
+        fill(-1, -1, Blocks.STONE);
+        try {
+            check.run();
+        } finally {
+            level.getEntities((Entity) null, new AABB(pos).inflate(64.0D, 32.0D, 64.0D)).forEach(Entity::discard);
+            fill(-1, 16, Blocks.AIR);
+        }
+    }
+
+    private void fill(int from, int to, Block block) {
+        BlockPos.betweenClosed(pos.offset(-FLOOR, from, -FLOOR), pos.offset(FLOOR, to, FLOOR))
+            .forEach(place -> level.setBlock(place, block.defaultBlockState(), Block.UPDATE_CLIENTS));
+    }
+
+    final <T extends Mob> T add(EntityType<T> type, BlockPos place) {
+        T creature = type.create(level);
+        creature.setPos(place.getX() + 0.5D, place.getY(), place.getZ() + 0.5D);
+        level.addFreshEntity(creature);
+        return creature;
+    }
+
+    static void tick(Entity entity, int ticks) {
+        for (int tick = 0; tick < ticks && !entity.isRemoved(); tick++) {
+            entity.tickCount++;
+            entity.tick();
+        }
+    }
+
+    /** Changes something in the saved data of an entity. */
+    static void load(Entity entity, Consumer<CompoundTag> change) {
+        CompoundTag tag = new CompoundTag();
+        entity.saveWithoutId(tag);
+        change.accept(tag);
+        entity.load(tag);
+    }
+}

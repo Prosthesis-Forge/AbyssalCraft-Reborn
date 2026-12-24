@@ -308,4 +308,9 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     protected SoundEvent getDeathSound() {
         return ModSounds.event("shadow.death");
     }
+
+    @Override
+    protected SoundEvent stepSound() {
+        return SoundEvents.SPIDER_STEP;
+    }
 }

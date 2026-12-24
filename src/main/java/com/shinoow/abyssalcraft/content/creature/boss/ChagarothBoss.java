@@ -1,25 +1,16 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import com.shinoow.abyssalcraft.content.creature.behavior.BreathAttack;
+import com.shinoow.abyssalcraft.content.creature.behavior.Breath;
 import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.creature.projectile.DreadSlug;
 import com.shinoow.abyssalcraft.content.creature.projectile.DreadedCharge;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
-import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -38,26 +29,15 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Cha'garoth's persistent barf, side-head projectile and timed minion state machine. */
+/** Cha'garoth, who never leaves the lair, breathes dread, spits with two smaller heads and calls for servants. */
 public final class ChagarothBoss extends BossMob {
 
-    private static final EntityDataAccessor<Integer> BARF_TIMER =
-        SynchedEntityData.defineId(ChagarothBoss.class, EntityDataSerializers.INT);
-
-    private static final BreathAttack DREAD_BREATH = new BreathAttack(ACDamageTypes.DREAD, 8.0D, 20.0D, 7.5F, 2.0F,
-        EffectHooks::isDreadImmune,
-        (victim, aimedAt) -> victim.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, 200, 1)));
 
     private final int[] nextHeadUpdate = new int[2];
 
     public ChagarothBoss(EntityType<? extends Monster> type, Level level) {
         super(type, level, BossKind.CHAGAROTH);
-    }
-
-    @Override
-    protected void defineSyncedData(SyncedData data) {
-        super.defineSyncedData(data);
-        data.define(BARF_TIMER, 0);
+        breathes(Breath.Kind.CHAGAROTH);
     }
 
     /** Nobody but the carriers of the dread plague is safe from Cha'garoth. */
@@ -72,8 +52,7 @@ public final class ChagarothBoss extends BossMob {
         super.customServerAiStep();
         setDeltaMovement(0.0D, Math.min(0.0D, getDeltaMovement().y), 0.0D);
         setSprinting(false);
-        regenerate();
-        tickBarf();
+        regenerate(ACConfig.chagarothHealingPace, ACConfig.chagarothHealingAmount);
         tickSideHeads();
         tickSummons();
     }
@@ -101,18 +80,6 @@ public final class ChagarothBoss extends BossMob {
     }
 
     @Override
-    protected void saveData(DataWriter out) {
-        super.saveData(out);
-        out.putInt("BarfTimer", getBarfTimer());
-    }
-
-    @Override
-    protected void loadData(DataReader in) {
-        super.loadData(in);
-        setBarfTimer(in.getInt("BarfTimer"));
-    }
-
-    @Override
     protected SoundEvent getAmbientSound() {
         return ModSounds.event("dreadguard.idle");
     }
@@ -125,40 +92,6 @@ public final class ChagarothBoss extends BossMob {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.event("dreadguard.death");
-    }
-
-    private int getBarfTimer() {
-        return entityData.get(BARF_TIMER);
-    }
-
-    private void setBarfTimer(int timer) {
-        entityData.set(BARF_TIMER, timer);
-    }
-
-    private void regenerate() {
-        int pace = ACConfig.chagarothHealingPace.get();
-        int amount = ACConfig.chagarothHealingAmount.get();
-        if (amount > 0 && pace > 0 && tickCount % pace == 0) heal(amount);
-    }
-
-    private void tickBarf() {
-        int timer = getBarfTimer();
-        LivingEntity attackTarget = getTarget();
-        if (attackTarget != null && attackTarget.isAlive() && distanceToSqr(attackTarget) <= 256.0D
-                && timer <= -200) {
-            timer = 150;
-        }
-        if (timer > 0) {
-            level().broadcastEntityEvent(this, (byte) 23);
-            if (tickCount % 5 == 0 && timer > 30) {
-                for (int sound = 0; sound < 3; sound++) {
-                    playSound(ModSounds.event("dreadguard.barf"), 0.7F + getRandom().nextFloat(),
-                        0.2F + getRandom().nextFloat() * (0.6F - sound * 0.1F));
-                }
-            }
-            DREAD_BREATH.breathe(this);
-        }
-        setBarfTimer(timer - 1);
     }
 
     private void tickSideHeads() {

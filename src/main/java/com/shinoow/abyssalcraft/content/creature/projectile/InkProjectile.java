@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.projectile;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.platform.entity.ACThrowableProjectile;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -16,6 +17,12 @@ public class InkProjectile extends ACThrowableProjectile {
 
     public InkProjectile(EntityType<? extends ThrowableProjectile> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void trail(double x, double y, double z) {
+        level().addParticle(ParticleTypes.SPLASH, x, y, z, 0.0D, 0.0D, 0.0D);
+        level().addParticle(ParticleTypes.SQUID_INK, x, y, z, 0.0D, 0.0D, 0.0D);
     }
 
     @Override

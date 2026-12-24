@@ -533,6 +533,7 @@
   "entity.abyssalcraft.jzahar": "Дж'захар, Привратник бездны",
   "message.abyssalcraft.jzahar.creative.1": "%s, думаешь, Творческий режим спасёт тебя от меня?",
   "message.abyssalcraft.jzahar.creative.2": "Я вижу правила, за которыми ты прячешься.",
+  "message.abyssalcraft.jzahar.banish": "Тебе нет места рядом со мной, %s. Прочь!",
   "message.abyssalcraft.boss.engage": "%s вступает в бой.",
   "message.abyssalcraft.boss.phase": "%s переходит в более опасную фазу.",
   "message.abyssalcraft.boss.defeated": "%s повержен.",

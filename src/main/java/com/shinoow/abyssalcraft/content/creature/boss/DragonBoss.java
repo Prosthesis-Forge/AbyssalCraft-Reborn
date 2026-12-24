@@ -1,9 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -35,6 +37,10 @@ public final class DragonBoss extends BossMob implements EntityPartCompat.Parent
     public void aiStep() {
         super.aiStep();
         dragon.tick();
+        if (!level().isClientSide() || !ACConfig.particleEntity.get()) return;
+        for (int index = 0; index < 2; index++) {
+            level().addParticle(ParticleTypes.GLOW, getRandomX(0.5D), getRandomY(), getRandomZ(0.5D), 0.0D, 0.0D, 0.0D);
+        }
     }
 
     @Override

@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.menu.MachineMenu;
 import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
+import javax.annotation.Nullable;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -26,24 +28,29 @@ public final class Machine {
     private final int results;
     private final Fuels fuels;
     private final Predicate<ItemStack> helper;
+    @Nullable
+    private final ParticleOptions spark;
     private Supplier<MachineBlock> block;
     private Supplier<BlockEntityType<MachineBlockEntity>> blockEntity;
     private Supplier<MenuType<MachineMenu>> menu;
 
-    private Machine(String id, MachineRecipe.Kind recipes, int results, Fuels fuels, Predicate<ItemStack> helper) {
+    private Machine(String id, MachineRecipe.Kind recipes, int results, Fuels fuels, Predicate<ItemStack> helper,
+                    @Nullable ParticleOptions spark) {
         this.id = id;
         this.recipes = recipes;
         this.results = results;
         this.fuels = fuels;
         this.helper = helper;
+        this.spark = spark;
     }
 
-    public static Machine withFuel(String id, MachineRecipe.Kind recipes, int results, Fuels fuels) {
-        return new Machine(id, recipes, results, fuels, fuels::isFuel);
+    /** @param spark what comes out of the front of the machine while it works, besides smoke */
+    public static Machine withFuel(String id, MachineRecipe.Kind recipes, int results, ParticleOptions spark, Fuels fuels) {
+        return new Machine(id, recipes, results, fuels, fuels::isFuel, spark);
     }
 
     public static Machine withTool(String id, MachineRecipe.Kind recipes, int results, Predicate<ItemStack> tool) {
-        return new Machine(id, recipes, results, null, tool);
+        return new Machine(id, recipes, results, null, tool, null);
     }
 
     /** Registers the block, its item, its block entity and its menu, all under the id of the machine. */
@@ -82,6 +89,12 @@ public final class Machine {
     /** Whether the stack belongs in the second slot. */
     public boolean isHelper(ItemStack stack) {
         return helper.test(stack);
+    }
+
+    /** What comes out of the machine while it works, or {@code null} for nothing. */
+    @Nullable
+    public ParticleOptions spark() {
+        return spark;
     }
 
     public MachineBlock block() {

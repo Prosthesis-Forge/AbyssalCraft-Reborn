@@ -22,6 +22,7 @@ public final class CreatureBlockData {
         tags.entity("dread_plague_carriers", "dreadling", "dreadspawn", "greaterdreadspawn", "lesserdreadbeast",
             "dreaded_ghoul", "dreadguard", "chagaroth", "chagarothfist", "chagarothspawn",
             "demon_chicken", "demon_cow", "demon_pig", "demon_sheep", "dreaded_abyssalnite_golem");
+        tags.entity("rivals_of_jzahar", "#c:bosses", "dragonboss", "chagaroth", "jzahar", "shadowboss");
         tags.block(Acid.PROOF, "monolith_stone", "shoggoth_ooze", "shoggoth_biomass");
         tags.item(Acid.PROOF, "ethaxium_helmet", "ethaxium_chestplate", "ethaxium_leggings", "ethaxium_boots");
         counterparts(tags);

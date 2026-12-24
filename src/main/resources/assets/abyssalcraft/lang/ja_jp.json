@@ -533,6 +533,7 @@
   "entity.abyssalcraft.jzahar": "アビスの門番ジャ・ザール",
   "message.abyssalcraft.jzahar.creative.1": "%s、クリエイティブモードなら私の手が届かないと思うか？",
   "message.abyssalcraft.jzahar.creative.2": "お前が隠れた規則など見えている。",
+  "message.abyssalcraft.jzahar.banish": "%sよ、我が前にお前の居場所はない。去れ！",
   "message.abyssalcraft.boss.engage": "%sが戦闘に加わった。",
   "message.abyssalcraft.boss.phase": "%sはさらに危険な段階へ移行した。",
   "message.abyssalcraft.boss.defeated": "%sを倒した。",

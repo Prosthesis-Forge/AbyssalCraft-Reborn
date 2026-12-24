@@ -103,6 +103,11 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     }
 
     @Override
+    protected SoundEvent stepSound() {
+        return kind.step();
+    }
+
+    @Override
     protected SoundEvent getHurtSound(DamageSource source) {
         return SoundEvents.GHAST_HURT;
     }

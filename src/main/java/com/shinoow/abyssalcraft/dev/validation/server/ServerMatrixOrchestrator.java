@@ -47,6 +47,7 @@ public final class ServerMatrixOrchestrator {
         overworld("nature", NatureFixture::run),
         overworld("creatures", CreatureFixture::run),
         overworld("shoggoths", ShoggothFixture::run),
+        overworld("bosses", BossFixture::run),
         overworld("conversions", ConversionFixture::run),
         overworld("trades", TradeFixture::run),
         overworld("progress", ProgressFixture::run),
