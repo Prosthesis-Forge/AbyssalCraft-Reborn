@@ -35,13 +35,13 @@ public final class BossFixture extends StageFixture {
         System.out.println("RR_BOSS_OK");
     }
 
-    /** Whoever stands behind the creature, too far away to be hit, is soon hit by the breath. */
+    /** The breath follows the head, which turns towards a target that the body does not face. */
     private void breath(EntityType<? extends Mob> type, int distance, Predicate<LivingEntity> hit) {
         Mob owner = add(type, pos);
         owner.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
-        owner.setYRot(90.0F);
-        owner.setYHeadRot(90.0F);
-        owner.setYBodyRot(90.0F);
+        owner.setYRot(-30.0F);
+        owner.setYHeadRot(-30.0F);
+        owner.setYBodyRot(-30.0F);
         Mob victim = add(EntityType.COW, pos.east(distance));
         owner.setTarget(victim);
         for (int tick = 0; tick < 60 && !hit.test(victim); tick++) tick(owner, 1);
