@@ -1,7 +1,9 @@
 # Starts a dedicated server twice per version, in an isolated run directory: the first run creates a world with a
 # fixed seed and runs the fixtures, the second reloads that world and checks what was saved.
 param(
-    [string[]]$Node = @('1.20.1-forge', '1.21.1-neoforge')
+    [string[]]$Node = @('1.20.1-forge', '1.21.1-neoforge'),
+    # Names of single checks, separated by commas; the server is then not restarted.
+    [string]$Only = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,6 +22,15 @@ foreach ($version in $Node) {
         # All checks run in one tick, which the watchdog would take for a hang.
         'max-tick-time=-1'
     ) | Set-Content -Path (Join-Path $session.Directory 'server.properties') -Encoding ascii
+
+    if ($Only) {
+        $env:JAVA_TOOL_OPTIONS = "-Dabyssalcraft.rrServerMatrix.only=$Only"
+        $log = Invoke-Game $session ":${version}:runServer" 'abyssalcraft.rrServerMatrix' 'only'
+        $env:JAVA_TOOL_OPTIONS = ''
+        if (-not (Select-String -Quiet -Path $log -SimpleMatch 'RR_FIXTURES_OK')) { throw "A check failed: $version ($log)" }
+        Remove-GameSession $session
+        continue
+    }
 
     $created = Invoke-Game $session ":${version}:runServer" 'abyssalcraft.rrServerMatrix' 'phase1'
     if ((Select-String -Path $created -SimpleMatch "seed=$matrixSeed").Count -ne 2) {
@@ -44,4 +55,5 @@ foreach ($version in $Node) {
     Remove-GameSession $session
 }
 
+if ($Only) { Write-Output "RR_FIXTURES_RUNNER_OK $Only"; return }
 Write-Output "RR_SERVER_MATRIX_RUNNER_OK nodes=$($Node.Count) phases=$($Node.Count * 2)"

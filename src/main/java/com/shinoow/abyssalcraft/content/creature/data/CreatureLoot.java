@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.data;
 
+import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
 import com.google.gson.JsonObject;
 
 import com.shinoow.abyssalcraft.core.datagen.Loot;
@@ -105,15 +106,10 @@ public final class CreatureLoot {
         for (String kind : new String[] {"dreaded", "omothol", "shadow"}) {
             drops(kind + "_ghoul", some(kind + "_ghoul_flesh", 0, 2));
         }
-        depthsGhoul("depths_ghoul", "dghead");
-        depthsGhoul("depths_ghoul_pete", "phead");
-        depthsGhoul("depths_ghoul_wilson", "whead");
-        depthsGhoul("depths_ghoul_orange", "ohead");
-    }
-
-    private void depthsGhoul(String table, String head) {
-        drops(table, some("abyssal_ghoul_flesh", 0, 2), some("coralium_plagued_flesh_on_a_bone", 0, 1),
-            rare(one(head)));
+        for (DepthsGhoul.Face face : DepthsGhoul.Face.values()) {
+            drops(face.id, some("abyssal_ghoul_flesh", 0, 2), some("coralium_plagued_flesh_on_a_bone", 0, 1),
+                rare(one(face.head)));
+        }
     }
 
     private void shoggoths() {

@@ -17,8 +17,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -55,6 +53,7 @@ final class StructureGallery {
     static List<Gallery.Picture> pictures() {
         Minecraft minecraft = Minecraft.getInstance();
         minecraft.options.hideGui = true;
+        minecraft.options.gamma().set(1.0D);
         MinecraftServer server = minecraft.getSingleplayerServer();
         server.execute(() -> {
             GameRules rules = server.getGameRules();
@@ -64,7 +63,6 @@ final class StructureGallery {
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
             server.getPlayerList().getPlayers().forEach(player -> {
                 player.setGameMode(GameType.SPECTATOR);
-                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, Integer.MAX_VALUE));
             });
         });
         List<Gallery.Picture> pictures = new ArrayList<>();

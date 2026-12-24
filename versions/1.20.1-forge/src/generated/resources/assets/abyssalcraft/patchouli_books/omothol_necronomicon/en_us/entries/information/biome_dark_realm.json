@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:biome_dark_realm",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.biome.dark_realm",
       "title": "gui.abyssalcraft.necronomicon.entry.biome_dark_realm.title"
     },
     {

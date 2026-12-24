@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:material_lesser_scroll",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.materials.scroll.lesser",
       "title": "gui.abyssalcraft.necronomicon.entry.material_lesser_scroll.title"
     },
     {

@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:dark_structure",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.structure.dark_structure",
       "title": "gui.abyssalcraft.necronomicon.entry.dark_structure.title"
     },
     {

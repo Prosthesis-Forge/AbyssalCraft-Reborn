@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:material_antimatter_scroll",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.materials.scroll.antimatter",
       "title": "gui.abyssalcraft.necronomicon.entry.material_antimatter_scroll.title"
     },
     {

@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
+import java.util.Locale;
+import net.minecraft.util.Mth;
 import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.platform.entity.AttributeCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -23,8 +25,28 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
-/** Depths ghoul: four named variants, a rare baby form, breathes under water and spreads the coralium plague. */
+/** Depths ghoul: some have a face and a name, a few are babies. It breathes under water and spreads the coralium plague. */
 public class DepthsGhoul extends AbstractGhoul {
+
+    /** The people whom a depths ghoul may have been. The id stands for the skin and the loot table. */
+    public enum Face {
+        NOBODY("depths_ghoul", "ghoul.normal.idle", "dghead"),
+        PETE("depths_ghoul_pete", "ghoul.pete.idle", "phead"),
+        WILSON("depths_ghoul_wilson", "ghoul.wilson.idle", "whead"),
+        ORANGE("depths_ghoul_orange", "ghoul.orange.idle", "ohead");
+
+        private static final Face[] ALL = values();
+
+        public final String id;
+        public final String head;
+        private final String sound;
+
+        Face(String id, String sound, String head) {
+            this.id = id;
+            this.sound = sound;
+            this.head = head;
+        }
+    }
 
     private static final EntityDataAccessor<Integer> TYPE =
         SynchedEntityData.defineId(DepthsGhoul.class, EntityDataSerializers.INT);
@@ -39,16 +61,16 @@ public class DepthsGhoul extends AbstractGhoul {
     @Override
     protected void defineSyncedData(SyncedData data) {
         super.defineSyncedData(data);
-        data.define(TYPE, 0);
+        data.define(TYPE, Face.NOBODY.ordinal());
         data.define(BABY, false);
     }
 
-    public int getGhoulType() {
-        return entityData.get(TYPE);
+    public Face face() {
+        return Face.ALL[entityData.get(TYPE)];
     }
 
-    public void setGhoulType(int type) {
-        entityData.set(TYPE, Math.max(0, Math.min(3, type)));
+    private void setFace(int face) {
+        entityData.set(TYPE, Mth.clamp(face, 0, Face.ALL.length - 1));
     }
 
     @Override
@@ -70,43 +92,34 @@ public class DepthsGhoul extends AbstractGhoul {
     }
 
     @Override
-    public Component getName() {
-        return switch (getGhoulType()) {
-            case 1 -> Component.literal("Pete");
-            case 2 -> Component.literal("Mr. Wilson");
-            case 3 -> Component.literal("Dr. Orange");
-            default -> super.getName();
-        };
+    protected Component getTypeName() {
+        if (face() == Face.NOBODY) return super.getTypeName();
+        return Component.translatable("entity.abyssalcraft.depths_ghoul." + face().name().toLowerCase(Locale.ROOT));
     }
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return switch (getGhoulType()) {
-            case 1 -> ModSounds.event("ghoul.pete.idle");
-            case 2 -> ModSounds.event("ghoul.wilson.idle");
-            case 3 -> ModSounds.event("ghoul.orange.idle");
-            default -> super.getAmbientSound();
-        };
+        return ModSounds.event(face().sound);
     }
 
     @Override
     protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {
         super.onSpawn(level, difficulty);
-        if (getRandom().nextFloat() < 0.2F) setGhoulType(getRandom().nextInt(4));
+        if (getRandom().nextFloat() < 0.2F) setFace(getRandom().nextInt(Face.ALL.length));
         setBaby(getRandom().nextFloat() < 0.05F);
     }
 
     @Override
     protected void saveData(DataWriter out) {
         super.saveData(out);
-        out.putInt("GhoulType", getGhoulType());
+        out.putInt("GhoulType", face().ordinal());
         out.putBoolean("IsBaby", isBaby());
     }
 
     @Override
     protected void loadData(DataReader in) {
         super.loadData(in);
-        if (in.has("GhoulType")) setGhoulType(in.getInt("GhoulType"));
+        if (in.has("GhoulType")) setFace(in.getInt("GhoulType"));
         setBaby(in.getBoolean("IsBaby"));
     }
 
@@ -116,12 +129,7 @@ public class DepthsGhoul extends AbstractGhoul {
 
     @Override
     protected String lootTable() {
-        return switch (getGhoulType()) {
-            case 1 -> "depths_ghoul_pete";
-            case 2 -> "depths_ghoul_wilson";
-            case 3 -> "depths_ghoul_orange";
-            default -> "depths_ghoul";
-        };
+        return face().id;
     }
 
     @Override

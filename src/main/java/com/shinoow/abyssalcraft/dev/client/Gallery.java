@@ -15,7 +15,8 @@ import com.shinoow.abyssalcraft.platform.dev.ClientDevCompat;
 
 /**
  * Shows one thing after the other in a new world, saves a picture of each and closes the game. A show runs when the
- * game starts with {@code -Dabyssalcraft.gallery.<name>=true}.
+ * game starts with {@code -Dabyssalcraft.gallery.<name>=true}; {@code -Dabyssalcraft.gallery.only=<part of a name>}
+ * leaves the other pictures out.
  */
 public final class Gallery {
 
@@ -60,7 +61,10 @@ public final class Gallery {
         }
         if (minecraft.player == null || ++ticks < (pictures == null ? WORLD_START : pictures.get(picture).pause())) return;
         ticks = 0;
-        if (pictures == null) pictures = source.get();
+        if (pictures == null) {
+            String only = System.getProperty("abyssalcraft.gallery.only", "");
+            pictures = source.get().stream().filter(entry -> entry.name().contains(only)).toList();
+        }
         Picture current = pictures.get(picture);
         if (step < current.steps().size()) {
             current.steps().get(step++).run();

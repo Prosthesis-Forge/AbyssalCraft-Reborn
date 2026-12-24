@@ -11,16 +11,13 @@ public final class WorldgenFinalMatrix {
      * Runs all checks in the real dimensions. Terrain that is correct but too slow is marked {@code _SLOW}: the
      * script that started the server fails the test for it once all other checks have run.
      */
-    public static String executeServerMatrix(ServerLevel wasteland, ServerLevel dreadlands) {
+    public static void executeServerMatrix(ServerLevel wasteland, ServerLevel dreadlands) {
         String awPerformance = WorldgenPerformanceSampler.sampleAbyssalWasteland(wasteland);
         String dlPerformance = WorldgenPerformanceSampler.sampleDreadlands(dreadlands);
 
         System.out.println(awPerformance);
         System.out.println(dlPerformance);
 
-        boolean passed = !awPerformance.contains("_FAIL ") && !dlPerformance.contains("_FAIL ");
-        String result = "RR_WORLD_SERVER_MATRIX_" + (passed ? "PASS" : "FAIL") + " checks=2";
-        System.out.println(result);
-        return result;
+        if (awPerformance.contains("_FAIL ") || dlPerformance.contains("_FAIL ")) throw new IllegalStateException("wrong terrain");
     }
 }

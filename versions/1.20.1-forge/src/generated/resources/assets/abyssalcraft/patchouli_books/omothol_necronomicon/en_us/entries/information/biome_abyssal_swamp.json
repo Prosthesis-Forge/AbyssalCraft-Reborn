@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:biome_abyssal_swamp",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.biome.abyssal_swamp",
       "title": "gui.abyssalcraft.necronomicon.entry.biome_abyssal_swamp.title"
     },
     {

@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:biome_abyssal_plateau",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.biome.abyssal_plateau",
       "title": "gui.abyssalcraft.necronomicon.entry.biome_abyssal_plateau.title"
     },
     {

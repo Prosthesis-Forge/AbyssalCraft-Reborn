@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
@@ -10,6 +11,7 @@ import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
 import com.shinoow.abyssalcraft.content.ritual.AltarStone;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.block.Block;
@@ -21,30 +23,18 @@ public final class RitualAltarFormationFixture {
 
     private RitualAltarFormationFixture() {}
 
-    public static void run(ServerLevel level) {
-        run(level, Blocks.COBBLESTONE.defaultBlockState(), 0, "cobblestone", 520, false);
-        run(level, Blocks.COBBLESTONE.defaultBlockState(), 0, "cross_chunk_cobblestone", 527, false);
-        run(level, Blocks.COBBLESTONE.defaultBlockState(), 0, "obstructed_cobblestone", 536, true);
-    }
-
-    public static void runAbyssalWasteland(ServerLevel level) {
-        run(level, BaseBlocks.ABYSSAL_COBBLESTONE.get().defaultBlockState(), 1,
+    public static void run(MinecraftServer server) {
+        BlockState cobblestone = Blocks.COBBLESTONE.defaultBlockState();
+        run(server.overworld(), cobblestone, 0, "cobblestone", 520, false);
+        run(server.overworld(), cobblestone, 0, "cross_chunk_cobblestone", 527, false);
+        run(server.overworld(), cobblestone, 0, "obstructed_cobblestone", 536, true);
+        run(server.getLevel(ACDimensions.ABYSSAL_WASTELAND), BaseBlocks.ABYSSAL_COBBLESTONE.get().defaultBlockState(), 1,
             "abyssal_cobblestone", 520, false);
-    }
-
-    public static void runDreadlands(ServerLevel level) {
-        run(level, BaseBlocks.DREADSTONE_COBBLESTONE.get().defaultBlockState(), 2,
+        run(server.getLevel(ACDimensions.DREADLANDS), BaseBlocks.DREADSTONE_COBBLESTONE.get().defaultBlockState(), 2,
             "dreadstone_cobblestone", 520, false);
-    }
-
-    public static void runOmothol(ServerLevel level) {
-        run(level, BaseBlocks.ETHAXIUM_BRICKS.get().defaultBlockState(), 3,
+        run(server.getLevel(ACDimensions.OMOTHOL), BaseBlocks.ETHAXIUM_BRICKS.get().defaultBlockState(), 3,
             "ethaxium_bricks", 520, false);
-    }
-
-    public static void runDarkRealm(ServerLevel level) {
-        run(level, Blocks.COBBLESTONE.defaultBlockState(), 4,
-            "dark_realm_cobblestone", 520, false);
+        run(server.getLevel(ACDimensions.DARK_REALM), cobblestone, 4, "dark_realm_cobblestone", 520, false);
     }
 
     private static void run(ServerLevel level, BlockState material,

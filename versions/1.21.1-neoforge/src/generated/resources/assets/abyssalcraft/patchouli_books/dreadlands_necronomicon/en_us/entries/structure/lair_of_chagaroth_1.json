@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:lair_of_chagaroth_1",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.structure.lair_of_chagaroth",
       "title": "gui.abyssalcraft.necronomicon.entry.lair_of_chagaroth_1.title"
     },
     {

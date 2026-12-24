@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:biome_dreadlands_forest",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.biome.dreadlands_forest",
       "title": "gui.abyssalcraft.necronomicon.entry.biome_dreadlands_forest.title"
     },
     {

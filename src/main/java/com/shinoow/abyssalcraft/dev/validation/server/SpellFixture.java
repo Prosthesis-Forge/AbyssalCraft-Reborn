@@ -80,12 +80,13 @@ public final class SpellFixture {
         require(cast("undeathtodust") && zombie.isRemoved(), "the zombie is no dust");
 
         Wolf wolf = (Wolf) creature(EntityType.WOLF);
-        require(cast("sirenssong") && caster.getUUID().equals(wolf.getOwnerUUID())
-            && wolf.getHealth() == wolf.getMaxHealth(), "the wolf was not tamed");
+        require(cast("sirenssong"), "the song missed the wolf");
+        require(caster.getUUID().equals(wolf.getOwnerUUID()) && wolf.getHealth() == wolf.getMaxHealth(), "the wolf was not tamed");
         wolf.discard();
 
         Mob calf = creature(EntityType.COW);
         calf.setBaby(true);
+        aimAt(calf);
         require(cast("teleporthostiles") && calf.isDeadOrDying(), "the calf was not sacrificed");
         calf.discard();
     }
@@ -139,9 +140,14 @@ public final class SpellFixture {
         Mob mob = type.create(level);
         mob.setNoAi(true);
         mob.setNoGravity(true);
-        mob.moveTo(ahead.getX() + 0.5D, ahead.getY() - 0.5D, ahead.getZ() + 0.5D, 180.0F, 0.0F);
+        aimAt(mob);
         require(level.addFreshEntity(mob), "no place for " + type);
         return mob;
+    }
+
+    /** Lets a creature float where the caster looks, however small it is. */
+    private void aimAt(Mob mob) {
+        mob.moveTo(ahead.getX() + 0.5D, caster.getEyeY() - mob.getBbHeight() * 0.5D, ahead.getZ() + 0.5D, 180.0F, 0.0F);
     }
 
     private void setBlock(BlockPos pos, Block block) {

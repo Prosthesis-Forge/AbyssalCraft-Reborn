@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.client.look;
 
+import java.util.EnumMap;
+import java.util.Map;
 import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
 import com.shinoow.abyssalcraft.content.equipment.client.MonsterArmorVisuals;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -28,10 +30,9 @@ final class GhoulLooks {
 
     /** Some depths ghouls are people with a face of their own. */
     static CreatureLook<DepthsGhoul> depths() {
-        ResourceLocation[] skins = {
-            skin("depths_ghoul"), skin("depths_ghoul_pete"), skin("depths_ghoul_wilson"), skin("depths_ghoul_orange")
-        };
-        return GhoulLooks.<DepthsGhoul>look(ghoul -> skins[ghoul.getGhoulType()])
+        Map<DepthsGhoul.Face, ResourceLocation> skins = new EnumMap<>(DepthsGhoul.Face.class);
+        for (DepthsGhoul.Face face : DepthsGhoul.Face.values()) skins.put(face, skin(face.id));
+        return GhoulLooks.<DepthsGhoul>look(ghoul -> skins.get(ghoul.face()))
             .eyes(skin("depths_ghoul_eyes"))
             .scale((ghoul, partialTick) -> ghoul.isBaby() ? SIZE * 0.5F : SIZE);
     }

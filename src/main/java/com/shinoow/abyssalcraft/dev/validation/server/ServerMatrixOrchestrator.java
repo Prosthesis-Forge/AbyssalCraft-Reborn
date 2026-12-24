@@ -1,123 +1,116 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.dev.validation.ConfigSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.EntityBehaviorSelfTest;
+import com.shinoow.abyssalcraft.dev.validation.KnowledgeSystemSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.MachineSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.NetworkSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.KnowledgeSystemSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.PortalSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ResurrectionLiveFixture;
 import com.shinoow.abyssalcraft.dev.validation.RitualSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.SpellSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.world.StructureGenerationFixture;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenFinalMatrix;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Consumer;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
+/**
+ * Checks the mod on a running server, then stops it. A failed check does not keep the others from running. With
+ * {@code -Dabyssalcraft.rrServerMatrix.only=<name>,<name>} it runs these checks alone and forgets about the restart.
+ */
 public final class ServerMatrixOrchestrator {
 
-    public static final String ENABLE_PROPERTY = "abyssalcraft.rrServerMatrix";
-    public static final String RITUAL_ALTAR_FIXTURE_PROPERTY = "abyssalcraft.ritualAltarFixture";
-    public static final String DEITY_STATUE_FIXTURE_PROPERTY = "abyssalcraft.deityStatueFixture";
+    private static final String ENABLED = "abyssalcraft.rrServerMatrix";
+    private static final String ONLY = "abyssalcraft.rrServerMatrix.only";
+
+    private record Fixture(String name, Consumer<MinecraftServer> check) {}
+
+    private static final List<Fixture> FIXTURES = List.of(
+        new Fixture("terrain", server -> WorldgenFinalMatrix.executeServerMatrix(
+            server.getLevel(ACDimensions.ABYSSAL_WASTELAND), server.getLevel(ACDimensions.DREADLANDS))),
+        new Fixture("structures", StructureGenerationFixture::run),
+        new Fixture("portals", PortalFixture::run),
+        overworld("statues", DeityStatuePEFixture::run),
+        new Fixture("altars", RitualAltarFormationFixture::run),
+        new Fixture("entities", server -> EntityBehaviorSelfTest.run()),
+        new Fixture("spawning", NaturalSpawnFixture::run),
+        new Fixture("data", ServerRuntimeDataFixture::run),
+        new Fixture("structure_blocks", StructureBlockFixture::run),
+        overworld("nature", NatureFixture::run),
+        overworld("creatures", CreatureFixture::run),
+        overworld("conversions", ConversionFixture::run),
+        overworld("trades", TradeFixture::run),
+        overworld("progress", ProgressFixture::run),
+        overworld("machines", MachineFixture::run),
+        overworld("equipment", EquipmentFixture::run),
+        overworld("food", FoodInteractionFixture::run),
+        overworld("spells", SpellFixture::run),
+        new Fixture("rituals", RitualFixture::run),
+        overworld("transfer", TransferFixture::run),
+        new Fixture("self_tests", server -> {
+            MachineSelfTest.run(server.registryAccess());
+            RitualSelfTest.run();
+            SpellSelfTest.run();
+            PortalSelfTest.run();
+            NetworkSelfTest.run();
+            ConfigSelfTest.run();
+            KnowledgeSystemSelfTest.run();
+        }));
 
     private ServerMatrixOrchestrator() {}
 
+    private static Fixture overworld(String name, Consumer<ServerLevel> check) {
+        return new Fixture(name, server -> check.accept(server.overworld()));
+    }
+
     public static void run(MinecraftServer server) {
-        if (Boolean.getBoolean(DEITY_STATUE_FIXTURE_PROPERTY)) {
-            DeityStatuePEFixture.run(server.overworld());
-            System.out.println("RR_DEITY_STATUE_MATRIX_OK statues=7 deityMappings=7 amplifiers=14");
-            server.halt(false);
-            return;
-        }
-        if (Boolean.getBoolean(RITUAL_ALTAR_FIXTURE_PROPERTY)) {
-            runRitualAltarFixtures(server);
-            System.out.println("RR_RITUAL_ALTAR_MATRIX_OK dimensions=5 materials=5 formations=7"
-                + " pedestals=56 crossChunk=ok surroundingBlocks=ignored");
-            server.halt(false);
-            return;
-        }
-        if (!Boolean.getBoolean(ENABLE_PROPERTY)) return;
-
-        ServerLevel overworld = requireLevel(server.overworld(), "minecraft:overworld");
-        ServerMatrixState state = ServerMatrixState.get(overworld);
-        int phase = state.phase();
-        require(phase == 0 || phase == 1, "invalid persistent phase=" + phase);
-
-        runPermanentFixtures(server);
-        ResurrectionLiveFixture.Result resurrection = ResurrectionLiveFixture.run(server);
-        if (phase == 0) {
-            require(resurrection == ResurrectionLiveFixture.Result.PENDING_RESTART,
-                "resurrection fixture did not request restart");
-            state.setPhase(1);
-            server.saveEverything(true, true, true);
-            System.out.println("RR_SERVER_MATRIX_PENDING phase=new_world restart=automatic");
-            server.halt(false);
-            return;
-        }
-
-        require(resurrection == ResurrectionLiveFixture.Result.COMPLETE,
-            "resurrection fixture did not complete after restart");
-        state.setPhase(0);
-        server.saveEverything(true, true, true);
-        System.out.println("RR_SERVER_MATRIX_OK phases=2 entityLoot=69 resolvedLoot=97 network=22 config=145 knowledge=401 restart=ok");
+        if (!Boolean.getBoolean(ENABLED)) return;
+        String only = System.getProperty(ONLY, "");
+        if (only.isEmpty()) runWithRestart(server);
+        else runFixtures(server, Set.of(only.split(",")));
         server.halt(false);
     }
 
-    private static void runPermanentFixtures(MinecraftServer server) {
-        ServerLevel wasteland = requireLevel(server.getLevel(ACDimensions.ABYSSAL_WASTELAND),
-            "abyssalcraft:abyssal_wasteland");
-        ServerLevel dreadlands = requireLevel(server.getLevel(ACDimensions.DREADLANDS),
-            "abyssalcraft:dreadlands");
-        require(WorldgenFinalMatrix.executeServerMatrix(wasteland, dreadlands)
-            .startsWith("RR_WORLD_SERVER_MATRIX_PASS"), "world fixture failed");
-        StructureGenerationFixture.run(server);
-        PortalFixture.run(server);
-        DeityStatuePEFixture.run(server.overworld());
-        runRitualAltarFixtures(server);
-        EntityBehaviorSelfTest.run();
-        NaturalSpawnFixture.run(server);
-        ServerRuntimeDataFixture.run(server);
-        StructureBlockFixture.run(server);
-        NatureFixture.run(server.overworld());
-        CreatureFixture.run(server.overworld());
-        ConversionFixture.run(server.overworld());
-        TradeFixture.run(server.overworld());
-        ProgressFixture.run(server.overworld());
-        MachineFixture.run(server.overworld());
-        EquipmentFixture.run(server.overworld());
-        FoodInteractionFixture.run(server.overworld());
-        SpellFixture.run(server.overworld());
-        RitualFixture.run(server);
-        TransferFixture.run(server.overworld());
-        MachineSelfTest.run(server.registryAccess());
-        RitualSelfTest.run();
-        SpellSelfTest.run();
-        PortalSelfTest.run();
-        NetworkSelfTest.run();
-        ConfigSelfTest.run();
-        KnowledgeSystemSelfTest.run();
+    private static void runWithRestart(MinecraftServer server) {
+        ServerMatrixState state = ServerMatrixState.get(server.overworld());
+        boolean restarted = state.phase() == 1;
+        runFixtures(server, Set.of());
+        ResurrectionLiveFixture.Result resurrection = ResurrectionLiveFixture.run(server);
+        ResurrectionLiveFixture.Result expected = restarted
+            ? ResurrectionLiveFixture.Result.COMPLETE : ResurrectionLiveFixture.Result.PENDING_RESTART;
+        if (resurrection != expected) throw new IllegalStateException("RR_SERVER_MATRIX_FAIL resurrection is " + resurrection);
+        state.setPhase(restarted ? 0 : 1);
+        server.saveEverything(true, true, true);
+        System.out.println(restarted ? "RR_SERVER_MATRIX_OK fixtures=" + FIXTURES.size()
+            : "RR_SERVER_MATRIX_PENDING phase=new_world restart=automatic");
     }
 
-    private static void runRitualAltarFixtures(MinecraftServer server) {
-        RitualAltarFormationFixture.run(server.overworld());
-        RitualAltarFormationFixture.runAbyssalWasteland(requireLevel(
-            server.getLevel(ACDimensions.ABYSSAL_WASTELAND), "abyssalcraft:abyssal_wasteland"));
-        RitualAltarFormationFixture.runDreadlands(requireLevel(
-            server.getLevel(ACDimensions.DREADLANDS), "abyssalcraft:dreadlands"));
-        RitualAltarFormationFixture.runOmothol(requireLevel(
-            server.getLevel(ACDimensions.OMOTHOL), "abyssalcraft:omothol"));
-        RitualAltarFormationFixture.runDarkRealm(requireLevel(
-            server.getLevel(ACDimensions.DARK_REALM), "abyssalcraft:dark_realm"));
-    }
-
-    private static ServerLevel requireLevel(ServerLevel level, String id) {
-        if (level == null) throw new IllegalStateException("RR_SERVER_MATRIX_FAIL missing level " + id);
-        return level;
-    }
-
-    private static void require(boolean condition, String reason) {
-        if (!condition) throw new IllegalStateException("RR_SERVER_MATRIX_FAIL " + reason);
+    /** @param only the names of the checks to run, or nothing for all */
+    private static void runFixtures(MinecraftServer server, Set<String> only) {
+        List<Fixture> chosen = FIXTURES.stream().filter(fixture -> only.isEmpty() || only.contains(fixture.name())).toList();
+        if (chosen.size() < only.size()) throw new IllegalArgumentException("Unknown check in " + only);
+        List<RuntimeException> failures = new ArrayList<>();
+        for (Fixture fixture : chosen) {
+            try {
+                fixture.check().accept(server);
+            } catch (RuntimeException failure) {
+                System.out.println("RR_FIXTURE_FAIL " + fixture.name() + ": " + failure.getMessage());
+                failures.add(failure);
+            }
+        }
+        if (failures.isEmpty()) {
+            System.out.println("RR_FIXTURES_OK " + chosen.size());
+            return;
+        }
+        IllegalStateException all = new IllegalStateException("RR_SERVER_MATRIX_FAIL " + failures.size() + " of " + chosen.size() + " checks");
+        failures.forEach(all::addSuppressed);
+        throw all;
     }
 }

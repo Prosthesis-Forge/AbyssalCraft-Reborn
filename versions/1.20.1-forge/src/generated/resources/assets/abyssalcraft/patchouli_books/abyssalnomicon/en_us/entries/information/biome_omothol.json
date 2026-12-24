@@ -7,7 +7,7 @@
       "type": "abyssalcraft:action",
       "action": "study",
       "page": "abyssalcraft:biome_omothol",
-      "text": "necronomicon.text.wip",
+      "text": "necronomicon.text.biome.omothol",
       "title": "gui.abyssalcraft.necronomicon.entry.biome_omothol.title"
     },
     {
