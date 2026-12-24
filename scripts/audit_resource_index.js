@@ -158,6 +158,7 @@ function contentHash(name, bytes) {
   let normalized = bytes;
   if (name.endsWith('.json') || name === 'pack.mcmeta') {
     const json = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+    if (name === 'pack.mcmeta') delete json.pack.pack_format; // follows the Minecraft version
     if (/\/recipe\//.test(name)) normalizeRecipe(json);
     if (/\/advancement\//.test(name)) normalizeAdvancement(json);
     if (/\/loot_table\//.test(name)) normalizeLoot(json);

@@ -1,6 +1,6 @@
 {
   "pack": {
     "description": "AbyssalCraft",
-    "pack_format": 15
+    "pack_format": ${packFormat}
   }
 }

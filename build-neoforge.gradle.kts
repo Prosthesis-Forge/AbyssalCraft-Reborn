@@ -1,0 +1,157 @@
+// Shared script of the NeoForge nodes: ModStitch + ModDevGradle. The Forge node uses build.gradle.kts.
+buildscript {
+    // ModStitch 0.8.5 brings a ModDevGradle that does not know the libraries of Minecraft 26.4.
+    dependencies { classpath("net.neoforged:moddev-gradle:2.0.151") }
+}
+plugins {
+    id("dev.isxander.modstitch.base") version "0.8.5"
+}
+
+fun prop(name: String): String = project.property(name).toString()
+
+val modId = prop("mod.id")
+val mcVersion = prop("deps.minecraft")
+// The name must differ from the moddevgradle receiver property, or it resolves to itself.
+val targetNeoForgeVersion = prop("deps.neoforge")
+val nodeName = stonecutter.current.project
+// The game test scripts ask for an isolated run directory, relative to the repository root.
+val runDirectory = providers.gradleProperty("abyssalcraft.runDir").getOrElse("run/$nodeName")
+val targetJavaVersion = if (stonecutter.current.parsed >= "26.1") 25 else 21
+val artifactVersion = "${prop("mod.version")}+$mcVersion"
+// 1.21.4+ splits datagen into clientData / serverData run types.
+val splitDatagen = stonecutter.current.parsed >= "1.21.4"
+
+// Resources carry no Stonecutter conditions: every node reads them in place, only Java is preprocessed.
+val stonecutterResources = layout.buildDirectory.dir("generated/stonecutter/main/resources").get().asFile
+sourceSets.main {
+    resources.setSrcDirs(resources.srcDirs.map { if (it == stonecutterResources) rootProject.file("src/main/resources") else it } +
+        rootProject.file("src/main/generated"))
+}
+tasks.named<Sync>("stonecutterGenerate") { exclude("resources/**", "generated/**") }
+
+// Plain JUnit tests need the game classes; ModDevGradle only puts them on main.
+sourceSets.test {
+    compileClasspath += sourceSets.main.get().compileClasspath
+    runtimeClasspath += sourceSets.main.get().runtimeClasspath
+}
+
+modstitch {
+    minecraftVersion = mcVersion
+    javaVersion = targetJavaVersion
+
+    metadata {
+        modId = prop("mod.id")
+        modName = prop("mod.name")
+        modVersion = artifactVersion
+        modGroup = prop("mod.group")
+        modAuthor = prop("mod.authors")
+        modDescription = prop("mod.description")
+        modLicense = prop("mod.license")
+    }
+
+    moddevgradle {
+        neoForgeVersion = targetNeoForgeVersion
+        defaultRuns()
+
+        configureNeoForge {
+            runs {
+                register("data") {
+                    if (splitDatagen) clientData() else data()
+                    ideName = "Minecraft Data ($nodeName)"
+                    programArguments.addAll(
+                        "--all", "--mod", prop("mod.id"),
+                        "--output", rootProject.file("src/main/generated").absolutePath,
+                        "--existing", rootProject.file("src/main/resources").absolutePath,
+                    )
+                }
+                configureEach {
+                    gameDirectory = rootProject.file(runDirectory)
+                }
+            }
+        }
+    }
+}
+
+base.archivesName = "$modId-neoforge"
+
+repositories {
+    mavenCentral()
+    maven("https://maven.minecraftforge.net/")
+    maven("https://maven.blamejared.com/")
+    maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
+}
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:${prop("test.junit")}"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    // NeoForge mod jars are Mojang-named: plain configurations, no remapping.
+    implementation(prop("deps.terrablender"))
+    implementation(prop("deps.patchouli"))
+    implementation(prop("deps.geckolib"))
+
+    // JEI is optional: compile against the API, run the full mod in dev.
+    compileOnly("mezz.jei:jei-$mcVersion-common-api:${prop("deps.jei")}")
+    compileOnly("mezz.jei:jei-$mcVersion-neoforge-api:${prop("deps.jei")}")
+    runtimeOnly("mezz.jei:jei-$mcVersion-neoforge:${prop("deps.jei")}") { isTransitive = false }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+}
+
+apply(from = rootProject.file("scripts/audits.gradle.kts"))
+
+tasks {
+    withType<JavaCompile>().configureEach {
+        options.encoding = "UTF-8"
+        options.release = targetJavaVersion
+        dependsOn("stonecutterGenerate")
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+
+    processResources {
+        val props = mapOf(
+            "id" to modId,
+            "name" to prop("mod.name"),
+            "version" to artifactVersion,
+            "authors" to prop("mod.authors"),
+            "description" to prop("mod.description"),
+            "license" to prop("mod.license"),
+            "loaderRange" to prop("vers.loaderRange"),
+            "loaderDepRange" to prop("vers.loaderDepRange"),
+            "minecraftRange" to prop("vers.minecraftRange"),
+            "terrablenderRange" to prop("vers.terrablender"),
+            "patchouliRange" to prop("vers.patchouli"),
+            "geckolibRange" to prop("vers.geckolib"),
+            "packFormat" to prop("vers.packFormat"),
+        )
+        inputs.properties(props)
+        filteringCharset = "UTF-8"
+        filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta")) { expand(props) }
+        filesMatching("assets/$modId/models/item/*.json") {
+            filter { line -> line.replace("__LOADER__", "neoforge") }
+        }
+        exclude(".cache/**")
+        exclude("META-INF/mods.toml")
+        exclude("data/$modId/recipe/*_recycling.json", "data/$modId/recipes/*_recycling.json")
+        // 1.21 and later read the singular datapack folders; the plural ones belong to 1.20.1.
+        exclude("data/$modId/structures/**/*.nbt")
+    }
+
+    // ModStitch always rewrites the processed neoforge.mods.toml, which makes every build copy all resources
+    // again. The mixin config is listed in the file itself, so the task has nothing to add.
+    withType<dev.isxander.modstitch.base.AppendModMetadataTask>().configureEach {
+        onlyIf("ModStitch has mixin configs or class tweakers to append") {
+            mixins.get().isNotEmpty() || classTweakers.get().isNotEmpty()
+        }
+    }
+
+    jar {
+        from(rootProject.file("LICENSE")) { rename { "LICENSE_$modId" } }
+    }
+}

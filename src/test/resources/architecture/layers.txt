@@ -1,0 +1,74 @@
+# The layers and modules of ARCHITECTURE.md, section 2. Lower layers come first; code uses its own module and
+# lower layers. Modules of an open layer may also use each other, those of a closed layer may not.
+# A pattern is a package relative to com.shinoow.abyssalcraft: "pkg" is that package alone, "pkg.." its subtree,
+# "<root>" the root package. A class pattern wins over a package, a longer package over a shorter one.
+# The entry hands the data generation event to the generators; the runtime fixture compares loaded recipes with them.
+
+layer 0 open foundation
+  platform              platform
+  platform.item         platform.item
+  platform.block        platform.block
+  platform.entity       platform.entity
+  platform.player       platform.player
+  platform.data         platform.data
+  platform.network      platform.network
+  platform.datagen      platform.datagen
+  platform.client       platform.client..
+  platform.mixin        platform.mixin..
+  core                  core
+  core.block            core.block
+  core.item             core.item
+  core.config           core.config..
+  core.registry         core.registry
+  core.network          core.network
+  core.world            core.world
+  core.client           core.client..
+
+layer 1 open mechanics
+  energy                core.energy..
+  knowledge             core.knowledge.. platform.knowledge
+  api                   api
+
+layer 2 open recipe and casting framework
+  recipe                core.recipe platform.recipe
+  ritual                core.ritual
+  spell                 core.spell
+
+layer 3 open machine framework
+  machine               core.machine platform.machine
+  menu                  core.menu.. platform.menu
+
+layer 5a open building blocks
+  content.material      content.material..
+  content.building      content.building..
+
+layer 5b open living world
+  content.equipment     content.equipment.. platform.equipment..
+  content.creature      content.creature.. platform.creature
+  content.plague        content.plague.. platform.plague
+
+layer 5c closed content modules
+  content.food          content.food..
+  content.machine       content.machine.. platform.machine.content
+  content.transfer      content.transfer.. platform.transfer
+  content.energy        content.energy..
+  content.ritual        content.ritual.. platform.ritual
+  content.spell         content.spell..
+  content.knowledge     content.knowledge..
+  content.world         content.world.. platform.world..
+
+layer 5d open content catalogue
+  content.catalogue     content content.data content.network platform.hooks
+
+layer 6 open outer
+  client                client..
+  compat                compat.. platform.compat..
+  dev                   dev.. platform.dev..
+  entry                 <root> platform.ModBootstrapCompat
+
+not-data platform.data
+client-only compat.jei..
+
+# The entry hands the data generation event to the generators; the runtime fixture compares loaded recipes with them.
+data-wiring platform.ModBootstrapCompat
+data-wiring dev.validation.server.ServerRuntimeDataFixture

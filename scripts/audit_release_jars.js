@@ -11,15 +11,15 @@ const NODES = [
   {
     id: '1.20.1-forge', loader: 'forge', minecraft: '1.20.1', metadata: 'META-INF/mods.toml',
     otherMetadata: 'META-INF/neoforge.mods.toml', structure: 'data/abyssalcraft/structures/',
-    otherStructure: 'data/abyssalcraft/structure/', dependencies: ['forge', 'minecraft', 'terrablender'],
+    otherStructure: 'data/abyssalcraft/structure/', dependencies: ['forge', 'minecraft', 'terrablender', 'geckolib'],
   },
   {
     id: '1.21.1-neoforge', loader: 'neoforge', minecraft: '1.21.1', metadata: 'META-INF/neoforge.mods.toml',
     otherMetadata: 'META-INF/mods.toml', structure: 'data/abyssalcraft/structure/',
-    otherStructure: 'data/abyssalcraft/structures/', dependencies: ['neoforge', 'minecraft', 'terrablender'],
+    otherStructure: 'data/abyssalcraft/structures/', dependencies: ['neoforge', 'minecraft', 'terrablender', 'geckolib'],
   },
 ];
-const RELEASE_INPUTS = ['src/main/java', 'src/main/resources', 'src/main/generated', 'build.gradle.kts', 'gradle.properties'];
+const RELEASE_INPUTS = ['src/main/java', 'src/main/resources', 'src/main/generated', 'build.gradle.kts', 'build-neoforge.gradle.kts', 'gradle.properties'];
 const DEV_ONLY = [
   /^\.git(?:hub)?\//, /^\.idea\//, /^\.vscode\//, /^run\//, /^build\//, /^scripts\//, /^docs\//,
   /(?:^|\/)\.cache\//, /(?:^|\/)Thumbs\.db$/i, /(?:^|\/)desktop\.ini$/i, /(?:^|\/)\.DS_Store$/,
@@ -58,12 +58,20 @@ function tomlValue(text, key) {
   return match && match[1];
 }
 
+function artifactVersion(node) {
+  return `${PROPERTIES['mod.version']}+${node.minecraft}`;
+}
+
 function expectedMetadata(node) {
   const source = fs.readFileSync(path.join(ROOT, 'src', 'main', 'resources', node.metadata), 'utf8');
+  const nodeProperties = parseProperties(path.join(ROOT, 'versions', node.id, 'gradle.properties'));
   const values = {
-    id: PROPERTIES['mod.id'], name: PROPERTIES['mod.name'], version: PROPERTIES['mod.version'],
-    group: PROPERTIES['mod.group'], authors: PROPERTIES['mod.authors'],
+    id: PROPERTIES['mod.id'], name: PROPERTIES['mod.name'], version: artifactVersion(node),
+    authors: PROPERTIES['mod.authors'],
     description: PROPERTIES['mod.description'], license: PROPERTIES['mod.license'],
+    loaderRange: nodeProperties['vers.loaderRange'], loaderDepRange: nodeProperties['vers.loaderDepRange'],
+    minecraftRange: nodeProperties['vers.minecraftRange'], terrablenderRange: nodeProperties['vers.terrablender'],
+    patchouliRange: nodeProperties['vers.patchouli'], geckolibRange: nodeProperties['vers.geckolib'],
   };
   return source.replace(/\$\{([^}]+)\}/g, (placeholder, key) => key in values ? values[key] : placeholder)
     .replace(/\r\n/g, '\n');
@@ -104,7 +112,7 @@ for (const node of NODES) {
     const metadata = metadataBytes.toString('utf8').replace(/\r\n/g, '\n');
     if (/\$\{[^}]+\}/.test(metadata)) failures.push(`${node.id}: unexpanded metadata placeholder`);
     if (metadata !== expectedMetadata(node)) failures.push(`${node.id}: metadata differs from expanded source template`);
-    const expectedVersion = PROPERTIES['mod.version'];
+    const expectedVersion = artifactVersion(node);
     if (tomlValue(metadata, 'modId') !== PROPERTIES['mod.id']) failures.push(`${node.id}: metadata modId mismatch`);
     if (tomlValue(metadata, 'version') !== expectedVersion) failures.push(`${node.id}: metadata version expected=${expectedVersion} actual=${tomlValue(metadata, 'version')}`);
     if (tomlValue(metadata, 'license') !== licenseDeclaration) failures.push(`${node.id}: metadata license mismatch`);

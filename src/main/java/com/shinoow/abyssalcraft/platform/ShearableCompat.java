@@ -14,9 +14,9 @@ import net.minecraftforge.common.IForgeShearable;
 *///?}
 
 /** Loader-neutral name for the loader shearing contract. */
-//? if forge {
-public interface ShearableCompat extends IForgeShearable {
+public interface ShearableCompat extends /*? if forge {*/ IForgeShearable /*?} else {*/ /*IShearable *//*?}*/ {
 
+	//? if forge {
 	@Override
 	default boolean isShearable(ItemStack stack, Level level, BlockPos pos) {
 		return acIsShearable(null, stack, level, pos);
@@ -26,15 +26,8 @@ public interface ShearableCompat extends IForgeShearable {
 	default List<ItemStack> onSheared(Player player, ItemStack stack, Level level, BlockPos pos, int fortune) {
 		return acOnSheared(player, stack, level, pos);
 	}
-
-	boolean acIsShearable(Player player, ItemStack stack, Level level, BlockPos pos);
-
-	List<ItemStack> acOnSheared(Player player, ItemStack stack, Level level, BlockPos pos);
-}
-//?} else {
-/*public interface ShearableCompat extends IShearable {
-
-	@Override
+	//?} else {
+	/*@Override
 	default boolean isShearable(Player player, ItemStack stack, Level level, BlockPos pos) {
 		return acIsShearable(player, stack, level, pos);
 	}
@@ -43,9 +36,9 @@ public interface ShearableCompat extends IForgeShearable {
 	default List<ItemStack> onSheared(Player player, ItemStack stack, Level level, BlockPos pos) {
 		return acOnSheared(player, stack, level, pos);
 	}
+	*///?}
 
 	boolean acIsShearable(Player player, ItemStack stack, Level level, BlockPos pos);
 
 	List<ItemStack> acOnSheared(Player player, ItemStack stack, Level level, BlockPos pos);
 }
-*///?}
