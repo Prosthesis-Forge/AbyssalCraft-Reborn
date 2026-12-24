@@ -2,14 +2,17 @@ package com.shinoow.abyssalcraft.content.creature.client.look;
 
 import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
+import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades.Profession;
 import com.shinoow.abyssalcraft.content.equipment.client.MonsterArmorVisuals;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
 
-import java.util.List;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
-import java.util.stream.Stream;
+import java.util.stream.Collectors;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -17,9 +20,9 @@ import net.minecraft.util.Mth;
 /** The elites. */
 final class EliteLooks {
 
-    private static final List<ResourceLocation> REMNANTS = Stream.of("remnant", "remnant_librarian", "remnant_priest",
-            "remnant_blacksmith", "remnant_butcher", "remnant_banker", "remnant_master_blacksmith")
-        .map(name -> skin("remnant/" + name)).toList();
+    private static final Map<Profession, ResourceLocation> REMNANTS = Arrays.stream(Profession.values())
+        .collect(Collectors.toMap(profession -> profession, profession -> skin("remnant/" + (profession == Profession.FARMER
+            ? "remnant" : "remnant_" + profession.name().toLowerCase(Locale.ROOT)))));
 
     private EliteLooks() {}
 
@@ -41,7 +44,7 @@ final class EliteLooks {
 
     static CreatureLook<EliteMob> remnant() {
         return CreatureLook.<EliteMob>of("remnant", remnant ->
-                REMNANTS.get(Mth.clamp(((RemnantMob) remnant).getProfession(), 0, REMNANTS.size() - 1)))
+                REMNANTS.get(((RemnantMob) remnant).getProfession()))
             .pose((bones, remnant, partialTick) -> {
                 Motion motion = Motion.of(remnant, partialTick);
                 biped(bones, motion, "rightarm", "leftarm", "rightLegJoint", "leftLegJoint", 0.7F);

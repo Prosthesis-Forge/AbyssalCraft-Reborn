@@ -88,6 +88,8 @@
     "abyssalcraft:decorative_yog_sothoth_statue",
     "abyssalcraft:decorative_shub_niggurath_statue",
     "abyssalcraft:mural",
+    "abyssalcraft:summoning_statue",
+    "abyssalcraft:altar",
     "abyssalcraft:block_of_abyssalnite",
     "abyssalcraft:block_of_refined_coralium",
     "abyssalcraft:block_of_dreadium",
@@ -197,6 +199,8 @@
     "abyssalcraft:dreadlands_infused_powerstone",
     "abyssalcraft:portal_anchor",
     "abyssalcraft:unchained_portal_anchor",
-    "abyssalcraft:sealing_lock"
+    "abyssalcraft:sealing_lock",
+    "abyssalcraft:dread_altar_bottom",
+    "abyssalcraft:dread_altar_top"
   ]
 }

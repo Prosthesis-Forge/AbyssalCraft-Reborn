@@ -1,25 +1,25 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import com.shinoow.abyssalcraft.platform.ConfigCompat;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
-/** Changes an option for a check and puts the old value back afterwards. */
+/** Gives an option another value for a check, without touching the config file, and the old value back afterwards. */
 final class ConfigSwitch implements AutoCloseable {
 
-    private final ConfigCompat.Entry<?> option;
-    private final Object before;
+    private final Supplier<Boolean> before;
+    private final Consumer<Supplier<Boolean>> option;
 
-    ConfigSwitch(String path, Object value) {
-        option = ConfigCompat.entries().stream().filter(entry -> entry.path().equals(path)).findFirst().orElseThrow();
-        before = option.get();
-        set(value);
+    ConfigSwitch(Supplier<Boolean> before, Consumer<Supplier<Boolean>> option) {
+        this.before = before;
+        this.option = option;
     }
 
-    void set(Object value) {
-        option.setParsed(value);
+    void set(boolean value) {
+        option.accept(() -> value);
     }
 
     @Override
     public void close() {
-        option.setParsed(before);
+        option.accept(before);
     }
 }

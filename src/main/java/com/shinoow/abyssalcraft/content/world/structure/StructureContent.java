@@ -32,6 +32,10 @@ public final class StructureContent {
     public static final Supplier<SealingLockBlock> SEALING_LOCK = BLOCKS.register("sealing_lock", () ->
         new SealingLockBlock(BlockBehaviour.Properties.of().strength(2.5F, 20.0F).requiresCorrectToolForDrops()
             .sound(SoundType.STONE).noOcclusion()));
+    public static final Supplier<DreadAltarBlock> DREAD_ALTAR_BOTTOM = dreadAltar("dread_altar_bottom", false);
+    public static final Supplier<DreadAltarBlock> DREAD_ALTAR_TOP = dreadAltar("dread_altar_top", true);
+    public static final Supplier<HouseBlock> HOUSE = BLOCKS.register("house", () ->
+        new HouseBlock(BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.WOOD).noOcclusion()));
 
     public static final Supplier<BlockEntityType<CrateBlockEntity>> CRATE_BE =
         BLOCK_ENTITIES.register("crate", () -> BlockEntityType.Builder
@@ -45,6 +49,17 @@ public final class StructureContent {
     static {
         ITEMS.register("crate", () -> new BlockItem(CRATE.get(), new Item.Properties()));
         ITEMS.register("sealing_lock", () -> new BlockItem(SEALING_LOCK.get(), new Item.Properties()));
+        ITEMS.register("dread_altar_bottom", () -> new BlockItem(DREAD_ALTAR_BOTTOM.get(), new Item.Properties()));
+        ITEMS.register("dread_altar_top", () -> new BlockItem(DREAD_ALTAR_TOP.get(), new Item.Properties()));
+        ITEMS.register("house", () -> new BlockItem(HOUSE.get(), new Item.Properties()));
+    }
+
+    private static Supplier<DreadAltarBlock> dreadAltar(String name, boolean top) {
+        return BLOCKS.register(name, () -> {
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(30.0F, 300.0F)
+                .requiresCorrectToolForDrops().sound(SoundType.STONE);
+            return new DreadAltarBlock(top ? properties.noOcclusion() : properties, top);
+        });
     }
 
     private static Map<Encounter, Supplier<EncounterSpawnerBlock>> encounterSpawners() {

@@ -57,6 +57,7 @@ public final class ModData {
     private static void models(Datagen.Sink sink) {
         BlockModels models = new BlockModels(sink);
         MaterialBlockData.models(models);
+        WorldBlockData.models(models);
         BuildingModels.generate(sink);
         EnergyModels.generate(sink);
         ItemModelData.write(sink);

@@ -119,9 +119,14 @@ public final class BlockModels {
 
     /** A block that shows a model written by hand and faces the player who placed it. */
     public void sharedFacing(Block block, String model) {
-        variants(block, state -> new Placed(block(model), 0,
-            turn(state.getValue(BlockStateProperties.HORIZONTAL_FACING), 180)));
+        sharedFacing(block, state -> model);
         item(block, block(model));
+    }
+
+    /** The same for a block that shows several models, and whose item has a model of its own written by hand. */
+    public void sharedFacing(Block block, Function<BlockState, String> model) {
+        variants(block, state -> new Placed(block(model.apply(state)), 0,
+            turn(state.getValue(BlockStateProperties.HORIZONTAL_FACING), 180)));
     }
 
     /** A block with the shape of a model written by hand and the given textures. */

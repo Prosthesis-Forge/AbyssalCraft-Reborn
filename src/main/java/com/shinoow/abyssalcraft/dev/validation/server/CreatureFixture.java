@@ -10,6 +10,7 @@ import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.DreadSpawn;
 import com.shinoow.abyssalcraft.content.creature.mob.Golem;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
@@ -89,7 +90,7 @@ public final class CreatureFixture {
     /** The bonus is given once: neither unloading a creature nor switching the mode off changes it again. */
     private static void hardcore(ServerLevel level, BlockPos pos) {
         List<Mob> creatures = new ArrayList<>();
-        try (ConfigSwitch mode = new ConfigSwitch("general.hardcore_mode", true)) {
+        try (ConfigSwitch mode = new ConfigSwitch(ACConfig.hardcoreMode, option -> ACConfig.hardcoreMode = option)) {
             for (EntityType<? extends Mob> type : List.of(CommonEntities.ABYSSALNITE_GOLEM.get(),
                     GhoulEntities.GHOUL.get(), AntiEntities.ANTI_ZOMBIE.get(), BossEntities.DREADGUARD.get())) {
                 mode.set(false);
@@ -99,7 +100,8 @@ public final class CreatureFixture {
                 creatures.addAll(List.of(plain, tough));
                 float health = plain.getMaxHealth();
                 require(tough.getHealth() == health * 2.0F && attack(tough) == attack(plain) * 2.0D,
-                    EntityType.getKey(type) + " has " + tough.getHealth() + " health in hardcore mode");
+                    EntityType.getKey(type) + " has " + tough.getHealth() + " health and " + attack(tough)
+                        + " attack in hardcore mode, otherwise " + health + " and " + attack(plain));
                 CompoundTag saved = new CompoundTag();
                 tough.saveWithoutId(saved);
                 tough.discard();

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,part=lower": {
+      "model": "abyssalcraft:block/summoning_statue_lower",
+      "y": 90
+    },
+    "facing=east,part=middle": {
+      "model": "abyssalcraft:block/summoning_statue_middle",
+      "y": 90
+    },
+    "facing=east,part=upper": {
+      "model": "abyssalcraft:block/summoning_statue_upper",
+      "y": 90
+    },
+    "facing=north,part=lower": {
+      "model": "abyssalcraft:block/summoning_statue_lower"
+    },
+    "facing=north,part=middle": {
+      "model": "abyssalcraft:block/summoning_statue_middle"
+    },
+    "facing=north,part=upper": {
+      "model": "abyssalcraft:block/summoning_statue_upper"
+    },
+    "facing=south,part=lower": {
+      "model": "abyssalcraft:block/summoning_statue_lower",
+      "y": 180
+    },
+    "facing=south,part=middle": {
+      "model": "abyssalcraft:block/summoning_statue_middle",
+      "y": 180
+    },
+    "facing=south,part=upper": {
+      "model": "abyssalcraft:block/summoning_statue_upper",
+      "y": 180
+    },
+    "facing=west,part=lower": {
+      "model": "abyssalcraft:block/summoning_statue_lower",
+      "y": 270
+    },
+    "facing=west,part=middle": {
+      "model": "abyssalcraft:block/summoning_statue_middle",
+      "y": 270
+    },
+    "facing=west,part=upper": {
+      "model": "abyssalcraft:block/summoning_statue_upper",
+      "y": 270
+    }
+  }
+}

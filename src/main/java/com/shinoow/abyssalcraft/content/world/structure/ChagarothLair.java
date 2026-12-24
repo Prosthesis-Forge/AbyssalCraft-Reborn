@@ -25,7 +25,7 @@ public final class ChagarothLair {
     static Optional<Structure.GenerationStub> find(StructureSite site) {
         for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
             BlockPos ground = site.anywhere();
-            if (ground.getY() > DEPTH && site.isLevel(ground, 7, 3)) {
+            if (fitsBelow(ground) && site.isLevel(ground, 7, 3)) {
                 return site.build(ground.above(LOCK_HEIGHT), Rotation.NONE, layout -> {
                     halls(layout);
                     layout.add("chagaroth_lair/entrance", -6, -2, -11, Bedding.GROUND, 1);
@@ -33,6 +33,10 @@ public final class ChagarothLair {
             }
         }
         return Optional.empty();
+    }
+
+    static boolean fitsBelow(BlockPos ground) {
+        return ground.getY() > DEPTH;
     }
 
     private static void halls(StructureLayout layout) {

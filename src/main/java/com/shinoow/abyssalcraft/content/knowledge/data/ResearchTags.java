@@ -54,7 +54,7 @@ public final class ResearchTags {
             "block_of_refined_coralium", "depths_*", "dreadlands_infused_powerstone", "oblivion_deathbomb",
             "luminous_thistle", "wastelands_thorn", "transmutator", "spirit_tablet*", "ring_abyssal_wasteland",
             "skin_of_the_abyssal_wasteland");
-        reveals("dreadlands", "dreadlands_*", "dreaded_abyssalnite_*", "dreadium_*", "block_of_dreadium", "dread_cloth",
+        reveals("dreadlands", "dreadlands_*", "dreaded_abyssalnite_*", "dreadium_*", "block_of_dreadium", "dread_cloth", "dread_altar_*",
             "dreadkey", "dreadstone*", "chiseled_dreadstone_*", "cracked_dreadstone_*", "elysian_*", "chiseled_elysian_*",
             "cracked_elysian_*", "dreadwood_*", "sealing_key", "sealing_lock", "interdimensional_cage",
             "book_of_many_faces", "ring_dreadlands", "skin_of_the_dreadlands");

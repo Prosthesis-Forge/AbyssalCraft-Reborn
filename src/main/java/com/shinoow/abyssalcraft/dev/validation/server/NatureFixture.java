@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
@@ -80,7 +81,8 @@ public final class NatureFixture {
     }
 
     private static void coralium(ServerLevel level, BlockPos pos) {
-        try (ConfigSwitch spreading = new ConfigSwitch("general.should_spread", true)) {
+        try (ConfigSwitch spreading = new ConfigSwitch(ACConfig.shouldSpread, option -> ACConfig.shouldSpread = option)) {
+            spreading.set(true);
             for (BlockPos stone : square(pos)) set(level, stone, Blocks.STONE);
             level.setBlockAndUpdate(pos, ModFluids.CORALIUM.block().defaultBlockState());
             tick(level, pos);

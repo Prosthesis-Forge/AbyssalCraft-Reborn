@@ -66,7 +66,8 @@ public final class BuildingBlockData {
             tags.pickaxe(0, "decorative_" + deity + "_statue");
             tags.block("shoggoth_worship_targets", "decorative_" + deity + "_statue");
         }
-        tags.pickaxe(0, "mural");
+        tags.pickaxe(0, "mural", "summoning_statue");
+        tags.pickaxe(3, "altar");
         storage(tags, "abyssalnite", 2);
         storage(tags, "refined_coralium", 5);
         storage(tags, "dreadium", 6);
@@ -102,6 +103,7 @@ public final class BuildingBlockData {
             loot.door(wood + "_door");
             loot.leaves(wood + "_leaves", wood + "_sapling");
         }
+        loot.onlyIn("summoning_statue", "part", "lower");
         loot.silkTouch("darklands_grass", "minecraft:dirt");
         loot.silkTouch("dreadlands_grass", "dreadlands_dirt");
         loot.oneOf("calcified_stone", 3, "crystal_calcium", "crystal_shard_calcium");

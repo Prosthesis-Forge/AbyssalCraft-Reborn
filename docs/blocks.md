@@ -127,7 +127,7 @@
 | --- | --- |
 | 木制板条箱 `crate` | 3/6，27 格储物；用木板、木棍和箱子合成 2 个 |
 | 封印锁 `sealing_lock` | 2.5/20，挡住查伽洛斯巢穴入口；用封印钥匙打开后变为可通过的已开启状态，消耗钥匙 |
-| 恐惧祭坛 `dread_altar_bottom`、`dread_altar_top` | 30/300，等级 6；在恐惧之地山脉把顶部放在底部上，对顶部使用会在此处生成一座查伽洛斯巢穴并移除祭坛；触碰使人感染恐惧瘟疫 100t |
+| 恐惧祭坛 `dread_altar_bottom`、`dread_altar_top` | 30/300，等级 6；在恐惧之地山脉把顶部放在底部上，对顶部使用会在此处生成一座查伽洛斯巢穴并移除祭坛；触碰使人感染恐惧瘟疫 100t。底部由骨头 2、恐惧之布 1、恐惧素锭 2、恐惧之地蕴能门钥匙 1、恐惧石 2 和恐惧渊素碎片 1 合成，顶部由木棍 2、桶 1、恐惧之布 3 和恐惧素锭 3 合成 |
 | 首领与精英刷新点 `chagaroth_spawner`、`jzahar_spawner`、`dreadguard_spawner`、`gatekeeper_minion_spawner` | 不可见，不可获得；非创造玩家进入范围后生成一只对应生物并消失，见 [bosses.md](bosses.md) |
 | 湮灭死亡炸弹 `oblivion_deathbomb`、核心 `odb_core` | 3/0，点燃后 200t 与 40t 爆炸，规则见 [items.md](items.md) |
 | 修格斯软泥 `shoggoth_ooze` | 硬度 1，修格斯留下的可清除覆盖层，见 [entities.md](entities.md) |

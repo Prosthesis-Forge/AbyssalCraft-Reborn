@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:bone"
+    },
+    "$": {
+      "item": "abyssalcraft:dreaded_shard_of_abyssalnite"
+    },
+    "%": {
+      "item": "abyssalcraft:dread_cloth"
+    },
+    "&": {
+      "item": "abyssalcraft:dreadium_ingot"
+    },
+    "@": {
+      "item": "abyssalcraft:gatewaykeydl"
+    },
+    "T": {
+      "item": "abyssalcraft:dreadstone"
+    }
+  },
+  "pattern": [
+    "#%#",
+    "&@&",
+    "T$T"
+  ],
+  "result": {
+    "item": "abyssalcraft:dread_altar_bottom"
+  }
+}

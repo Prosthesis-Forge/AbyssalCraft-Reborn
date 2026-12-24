@@ -76,7 +76,12 @@ public final class BlockLoot {
 
     /** A door drops from its lower half. */
     public void door(String block) {
-        write(block, Loot.when(Loot.pool(Loot.item(block)), Loot.survivesExplosion(), state(block, "half", "lower")));
+        onlyIn(block, "half", "lower");
+    }
+
+    /** A block of several parts drops from one of them. */
+    public void onlyIn(String block, String property, String value) {
+        write(block, Loot.when(Loot.pool(Loot.item(block)), Loot.survivesExplosion(), state(block, property, value)));
     }
 
     /** Leaves drop a sapling now and then, or themselves to shears and Silk Touch. */

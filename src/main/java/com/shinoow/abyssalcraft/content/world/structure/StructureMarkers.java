@@ -20,6 +20,7 @@ import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
+import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades.Profession;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.IdolOfFadingBlockEntity;
 import com.shinoow.abyssalcraft.content.material.Crystals;
@@ -145,15 +146,15 @@ public final class StructureMarkers {
         spot.level.addFreshEntity(remnant);
     }
 
-    private static int profession(String building, RandomSource random) {
+    private static Profession profession(String building, RandomSource random) {
         return switch (building) {
-            case "omothol/bar" -> random.nextBoolean() ? RemnantMob.BUTCHER : RemnantMob.FARMER;
-            case "omothol/blacksmith" -> random.nextInt(3) == 0 ? RemnantMob.MASTER_BLACKSMITH : RemnantMob.BLACKSMITH;
-            case "omothol/church" -> RemnantMob.PRIEST;
-            case "omothol/farmhouse" -> RemnantMob.BUTCHER;
-            case "omothol/house" -> random.nextBoolean() ? RemnantMob.BANKER : RemnantMob.FARMER;
-            case "omothol/library" -> RemnantMob.LIBRARIAN;
-            default -> RemnantMob.FARMER;
+            case "omothol/bar" -> random.nextBoolean() ? Profession.BUTCHER : Profession.FARMER;
+            case "omothol/blacksmith" -> random.nextInt(3) == 0 ? Profession.MASTER_BLACKSMITH : Profession.BLACKSMITH;
+            case "omothol/church" -> Profession.PRIEST;
+            case "omothol/farmhouse" -> Profession.BUTCHER;
+            case "omothol/house" -> random.nextBoolean() ? Profession.BANKER : Profession.FARMER;
+            case "omothol/library" -> Profession.LIBRARIAN;
+            default -> Profession.FARMER;
         };
     }
 

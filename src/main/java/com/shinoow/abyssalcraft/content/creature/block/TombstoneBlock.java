@@ -20,7 +20,7 @@ public final class TombstoneBlock extends DecoFacingBlock implements EntityBlock
     private final Supplier<EntityType<? extends Mob>> ghoul;
 
     public TombstoneBlock(Properties properties, Supplier<EntityType<? extends Mob>> ghoul) {
-        super(properties, ShapeKind.TOMBSTONE);
+        super(properties, TOMBSTONE);
         this.ghoul = ghoul;
     }
 

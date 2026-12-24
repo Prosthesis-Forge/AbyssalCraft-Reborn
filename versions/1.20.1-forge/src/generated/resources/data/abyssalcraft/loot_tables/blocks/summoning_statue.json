@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "block": "abyssalcraft:summoning_statue",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "part": "lower"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "abyssalcraft:summoning_statue"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

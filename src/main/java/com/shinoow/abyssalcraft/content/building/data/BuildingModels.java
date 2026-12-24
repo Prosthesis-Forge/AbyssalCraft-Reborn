@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.building.data;
 
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.building.SummoningStatueBlock;
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
@@ -138,6 +139,9 @@ public final class BuildingModels {
         models.fenceGate(BaseBlocks.DREADWOOD_FENCE_GATE.get(), "dreadwood_planks");
 
         models.sharedFacing(DecoBlocks.MURAL.get(), "deco_mural");
+        models.shared(DecoBlocks.ALTAR.get(), "altar");
+        models.sharedFacing(DecoBlocks.SUMMONING_STATUE.get(),
+            state -> "summoning_statue_" + state.getValue(SummoningStatueBlock.PART).getSerializedName());
 
         models.cube(DecoBlocks.BLOCK_OF_ABYSSALNITE.get(), "block_of_abyssalnite");
         models.cube(DecoBlocks.BLOCK_OF_REFINED_CORALIUM.get(), "block_of_refined_coralium");
