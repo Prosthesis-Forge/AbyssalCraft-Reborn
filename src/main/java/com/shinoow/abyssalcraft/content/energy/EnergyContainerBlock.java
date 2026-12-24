@@ -5,10 +5,10 @@ import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.server.level.ServerPlayer;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -46,28 +46,7 @@ public class EnergyContainerBlock extends TieredEnergyBlock {
     }
 
     @Override
-    protected boolean handleEmptyHandUse(Level level, BlockPos pos, Player player) {
-        if (!(level.getBlockEntity(pos) instanceof EnergyContainerBlockEntity container)) {
-            return false;
-        }
-        if (!player.isShiftKeyDown()) {
-            if (player instanceof ServerPlayer serverPlayer) MenuCompat.open(serverPlayer, container, pos);
-            return true;
-        }
-        int slot = container.getItem(1).isEmpty() ? 0 : 1;
-        ItemStack stack = container.removeItemNoUpdate(slot);
-        if (stack.isEmpty()) {
-            return false;
-        }
-        container.setChanged();
-        if (!player.addItem(stack)) {
-            player.drop(stack, false);
-        }
-        return true;
-    }
-
-    @Override
-    protected boolean acceptsHeldItem() {
-        return true;
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return MenuCompat.openAt(level, pos, player);
     }
 }

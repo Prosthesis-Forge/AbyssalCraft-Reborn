@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.core.block.DisplayedItem;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 
@@ -10,7 +10,6 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -75,47 +74,8 @@ public class EnergyPedestalBlock extends TieredEnergyBlock {
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        return exchangeDisplayedItem(ItemStack.EMPTY, level, pos, player);
-    }
-
-    @Override
-    protected InteractionResult onUseAcceptedItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                                  Player player, InteractionHand hand) {
-        return exchangeDisplayedItem(stack, level, pos, player);
-    }
-
-    private InteractionResult exchangeDisplayedItem(ItemStack held, Level level, BlockPos pos, Player player) {
-        if (!(level.getBlockEntity(pos) instanceof EnergyPedestalBlockEntity pedestal)) {
-            return InteractionResult.PASS;
-        }
-        ItemStack stored = pedestal.getStoredItem();
-        return switch (displayedItemAction(!stored.isEmpty(), !held.isEmpty())) {
-            case TAKE -> {
-                if (!level.isClientSide()) {
-                    pedestal.setStoredItem(ItemStack.EMPTY);
-                    if (!player.addItem(stored)) player.drop(stored, false);
-                }
-                yield InteractionCompat.success(level);
-            }
-            case STORE -> {
-                if (!level.isClientSide()) {
-                    pedestal.setStoredItem(held.copyWithCount(1));
-                    if (!player.getAbilities().instabuild) held.shrink(1);
-                }
-                yield InteractionCompat.success(level);
-            }
-            case NONE -> InteractionResult.PASS;
-        };
-    }
-
-    @Override
-    protected boolean acceptsHeldItem() {
-        return true;
-    }
-
-    @Override
-    public boolean skipsInteractionWhileSneaking() {
-        return true;
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return level.getBlockEntity(pos) instanceof EnergyPedestalBlockEntity pedestal
+            ? DisplayedItem.exchange(player, hand, pedestal.getStoredItem(), pedestal::setStoredItem) : InteractionResult.PASS;
     }
 }

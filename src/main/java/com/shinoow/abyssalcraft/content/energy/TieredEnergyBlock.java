@@ -1,11 +1,10 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -30,18 +29,8 @@ public abstract class TieredEnergyBlock extends EnergyDropBlock implements Entit
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level,
-                                      BlockPos pos, Player player) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IEnergyContainer container) {
-            if (!handleEmptyHandUse(level, pos, player)) {
-                player.displayClientMessage(Component.translatable("message.abyssalcraft.energy.status",
-                    (int) container.getContainedEnergy(), container.getMaxEnergy()), true);
-            }
-        }
-        return InteractionCompat.success(level);
-    }
-
-    protected boolean handleEmptyHandUse(Level level, BlockPos pos, Player player) {
-        return false;
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return player.getItemInHand(hand).isEmpty() && level.getBlockEntity(pos) instanceof IEnergyContainer block
+            ? EnergyStatus.show(level, player, block) : InteractionResult.PASS;
     }
 }

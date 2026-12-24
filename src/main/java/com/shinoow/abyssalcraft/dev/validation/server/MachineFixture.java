@@ -1,5 +1,17 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Direction;
+import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -33,6 +45,7 @@ public final class MachineFixture {
         try {
             for (Machine machine : Machines.ALL) runMachine(level, pos, machine);
             runPedestal(level, pos);
+            clickBlocks(level, pos);
         } finally {
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
@@ -106,6 +119,26 @@ public final class MachineFixture {
             zombie.discard();
             pedestal.clearContent();
         }
+    }
+
+    /** Every block with a menu opens it, whatever the player holds. */
+    private static void clickBlocks(ServerLevel level, BlockPos pos) {
+        ServerPlayer player = PlayerDevCompat.player(level);
+        ItemStack stick = new ItemStack(Items.STICK);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stick);
+        int menus = 0;
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (!(block instanceof EntityBlock) || !BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(ModInfo.MOD_ID)) continue;
+            level.setBlockAndUpdate(pos, block.defaultBlockState());
+            if (!(level.getBlockEntity(pos) instanceof MenuProvider)) continue;
+            require(player.gameMode.useItemOn(player, level, stick, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)).consumesAction(), block + " stays closed");
+            menus++;
+        }
+        player.closeContainer();
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        require(menus >= Machines.ALL.size() + 8, "only " + menus + " blocks have a menu");
+        System.out.println("RR_MENUS_OK " + menus);
     }
 
     private static LivingEntity creature(ServerLevel level, BlockPos pos, EntityType<? extends LivingEntity> type) {

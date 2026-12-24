@@ -52,8 +52,8 @@ public final class OblivionDeathbombCoreBlock extends InteractiveBlockCompat {
     }
 
     @Override
-    protected InteractionResult onUseItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                          Player player, InteractionHand hand) {
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
         if (!stack.is(Items.FLINT_AND_STEEL) && !stack.is(Items.FIRE_CHARGE)) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             prime(level, pos, player);
@@ -64,11 +64,6 @@ public final class OblivionDeathbombCoreBlock extends InteractiveBlockCompat {
             }
         }
         return InteractionCompat.success(level);
-    }
-
-    @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        return InteractionResult.PASS;
     }
 
     @Override

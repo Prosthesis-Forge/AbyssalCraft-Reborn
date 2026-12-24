@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -27,13 +26,8 @@ public class EnergyDepositionerBlock extends EnergyDropBlock implements EntityBl
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos,
-                                                            Player player) {
-        if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer
-            && level.getBlockEntity(pos) instanceof EnergyDepositionerBlockEntity depositioner) {
-            MenuCompat.open(serverPlayer, depositioner, pos);
-        }
-        return InteractionCompat.success(level);
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return MenuCompat.openAt(level, pos, player);
     }
 
     @Override
@@ -57,10 +51,5 @@ public class EnergyDepositionerBlock extends EnergyDropBlock implements EntityBl
             Block.popResource(level, pos, depositioner.removeProcessingStack());
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
-    }
-
-    @Override
-    protected boolean acceptsHeldItem() {
-        return true;
     }
 }

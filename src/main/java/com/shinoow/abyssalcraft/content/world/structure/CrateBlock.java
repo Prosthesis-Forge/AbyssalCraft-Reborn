@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
@@ -12,7 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
@@ -29,12 +27,8 @@ public final class CrateBlock extends InteractiveBlockCompat implements EntityBl
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof MenuProvider provider
-            && player instanceof ServerPlayer serverPlayer) {
-            MenuCompat.open(serverPlayer, provider, pos);
-        }
-        return InteractionCompat.success(level);
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return MenuCompat.openAt(level, pos, player);
     }
 
     @Override

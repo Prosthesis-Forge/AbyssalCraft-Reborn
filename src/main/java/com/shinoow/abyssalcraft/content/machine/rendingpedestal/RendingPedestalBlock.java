@@ -3,9 +3,9 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 import java.util.List;
 
 import com.shinoow.abyssalcraft.content.equipment.Rending;
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -70,49 +70,8 @@ public final class RendingPedestalBlock extends EnergyDropBlock implements Entit
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        return exchangeDisplayedStaff(ItemStack.EMPTY, level, pos, player);
-    }
-
-    @Override
-    protected InteractionResult onUseAcceptedItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                                  Player player, InteractionHand hand) {
-        return exchangeDisplayedStaff(stack, level, pos, player);
-    }
-
-    private InteractionResult exchangeDisplayedStaff(ItemStack held, Level level, BlockPos pos, Player player) {
-        if (!(level.getBlockEntity(pos) instanceof RendingPedestalBlockEntity pedestal)) {
-            return InteractionResult.PASS;
-        }
-        ItemStack stored = pedestal.getItem(RendingPedestalBlockEntity.SLOT_STAFF);
-        return switch (displayedItemAction(!stored.isEmpty(), !held.isEmpty())) {
-            case TAKE -> {
-                if (!level.isClientSide()) {
-                    ItemStack removed = pedestal.removeItem(RendingPedestalBlockEntity.SLOT_STAFF,
-                        stored.getCount());
-                    if (!player.addItem(removed)) player.drop(removed, false);
-                }
-                yield InteractionCompat.success(level);
-            }
-            case STORE -> {
-                if (!level.isClientSide()) {
-                    pedestal.setItem(RendingPedestalBlockEntity.SLOT_STAFF, held.copyWithCount(1));
-                    if (!player.getAbilities().instabuild) held.shrink(1);
-                }
-                yield InteractionCompat.success(level);
-            }
-            case NONE -> InteractionResult.PASS;
-        };
-    }
-
-    @Override
-    protected boolean acceptsHeldItem() {
-        return true;
-    }
-
-    @Override
-    public boolean skipsInteractionWhileSneaking() {
-        return true;
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return MenuCompat.openAt(level, pos, player);
     }
 
     @Override

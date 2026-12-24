@@ -16,7 +16,6 @@ import com.shinoow.abyssalcraft.content.world.Omothol;
 import com.shinoow.abyssalcraft.content.world.darklands.DarklandsGloom;
 import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.EventBuses;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerLevel;
@@ -114,7 +113,6 @@ public final class GameHooksCompat {
         EventBuses.game().addListener((BabyEntitySpawnEvent event) -> onBabySpawn(event));
         EventBuses.game().addListener((AnimalTameEvent event) -> onAnimalTame(event));
         EventBuses.game().addListener((BonemealEvent event) -> onBonemeal(event));
-        EventBuses.game().addListener((PlayerInteractEvent.RightClickBlock event) -> onRightClickBlock(event));
         EventBuses.game().addListener((PlayerInteractEvent.EntityInteract event) -> {
             if (!(event.getTarget() instanceof AntiEntity) || !(event.getTarget() instanceof Mob creature)) return;
             InteractionResult named = AntiEntity.useNameTag(creature, event.getEntity(), event.getItemStack());
@@ -221,14 +219,6 @@ public final class GameHooksCompat {
         event.setCanceled(true);
     }
 
-    private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (!event.getEntity().isShiftKeyDown()) return;
-        if (event.getLevel().getBlockState(event.getPos()).getBlock() instanceof InteractiveBlockCompat block
-                && block.skipsInteractionWhileSneaking()) {
-            event.setCanceled(true);
-        }
-    }
-
     private static void onToolModification(BlockEvent.BlockToolModificationEvent event) {
         //? if forge {
         if (event.getToolAction() != ToolActions.HOE_TILL) return;
@@ -300,5 +290,4 @@ public final class GameHooksCompat {
             KnowledgeHooks.scheduleSync(player);
         }
     }
-
 }

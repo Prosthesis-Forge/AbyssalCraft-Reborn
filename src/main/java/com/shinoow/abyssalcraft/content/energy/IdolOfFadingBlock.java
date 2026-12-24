@@ -1,11 +1,11 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -29,13 +29,9 @@ public final class IdolOfFadingBlock extends EnergyDropBlock implements EntityBl
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos,
-                                                            Player player) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IdolOfFadingBlockEntity idol) {
-            player.displayClientMessage(Component.translatable(
-                "message.abyssalcraft.energy.status", (int) idol.getContainedEnergy(), idol.getMaxEnergy()), true);
-        }
-        return InteractionCompat.success(level);
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return player.getItemInHand(hand).isEmpty() && level.getBlockEntity(pos) instanceof IEnergyContainer block
+            ? EnergyStatus.show(level, player, block) : InteractionResult.PASS;
     }
 
     @Override

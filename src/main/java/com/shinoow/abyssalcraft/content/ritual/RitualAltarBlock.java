@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.ritual;
 
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
+import com.shinoow.abyssalcraft.core.block.DisplayedItem;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
 import net.minecraft.core.BlockPos;
@@ -10,7 +11,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -58,41 +58,15 @@ public class RitualAltarBlock extends InteractiveBlockCompat implements EntityBl
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar) {
-            if (altar.isPerformingRitual()) {
-                player.displayClientMessage(Component.translatable("message.abyssalcraft.ritual.busy"), true);
-            } else if (!altar.getCenterItem().isEmpty()) {
-                ItemStack returned = altar.takeCenterItem();
-                if (!player.addItem(returned)) {
-                    player.drop(returned, false);
-                }
-            }
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        if (!(level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar)) return InteractionResult.PASS;
+        if (player.getItemInHand(hand).getItem() instanceof NecronomiconItem) {
+            if (!level.isClientSide()) altar.tryRitual(player, hand);
+        } else if (altar.isPerformingRitual()) {
+            if (!level.isClientSide()) player.displayClientMessage(Component.translatable("message.abyssalcraft.ritual.busy"), true);
+        } else {
+            return DisplayedItem.exchange(player, hand, altar.getCenterItem(), altar::setCenterItem);
         }
         return InteractionCompat.success(level);
-    }
-
-    @Override
-    protected InteractionResult onUseAcceptedItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                                  Player player, InteractionHand hand) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar) {
-            if (stack.getItem() instanceof NecronomiconItem) {
-                altar.tryRitual(player, hand);
-            } else if (altar.isPerformingRitual()) {
-                player.displayClientMessage(Component.translatable("message.abyssalcraft.ritual.busy"), true);
-            } else if (altar.getCenterItem().isEmpty()) {
-                altar.setCenterItem(stack);
-                if (!player.getAbilities().instabuild) stack.shrink(1);
-            } else {
-                ItemStack returned = altar.takeCenterItem();
-                if (!player.addItem(returned)) player.drop(returned, false);
-            }
-        }
-        return InteractionCompat.success(level);
-    }
-
-    @Override
-    protected boolean acceptsHeldItem() {
-        return true;
     }
 }

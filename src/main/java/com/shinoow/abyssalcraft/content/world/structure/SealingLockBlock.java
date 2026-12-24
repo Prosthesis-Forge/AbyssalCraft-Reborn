@@ -54,15 +54,10 @@ public final class SealingLockBlock extends InteractiveBlockCompat {
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        return InteractionResult.PASS;
-    }
-
-    @Override
-    protected InteractionResult onUseItem(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                          InteractionHand hand) {
-        if (!state.getValue(LOCKED) || !stack.is(RitualItems.SEALING_KEY.get())) return InteractionResult.PASS;
-        if (level instanceof ServerLevel server) open(server, pos, player, stack);
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        ItemStack key = player.getItemInHand(hand);
+        if (!state.getValue(LOCKED) || !key.is(RitualItems.SEALING_KEY.get())) return InteractionResult.PASS;
+        if (level instanceof ServerLevel server) open(server, pos, player, key);
         return InteractionCompat.success(level);
     }
 

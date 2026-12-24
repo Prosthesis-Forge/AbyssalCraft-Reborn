@@ -1,14 +1,19 @@
 package com.shinoow.abyssalcraft.platform.menu;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+
 import java.util.function.Consumer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.Level;
 
 //? if forge {
 import net.minecraftforge.common.extensions.IForgeMenuType;
@@ -40,6 +45,12 @@ public final class MenuCompat {
         //?} else {
         /*return IMenuTypeExtension.create((windowId, inventory, data) -> factory.create(windowId, inventory, data));
         *///?}
+    }
+
+    /** Opens the menu of the block entity at a place for a player who clicked on it, on both sides. */
+    public static InteractionResult openAt(Level level, BlockPos pos, Player player) {
+        if (player instanceof ServerPlayer user && level.getBlockEntity(pos) instanceof MenuProvider provider) open(user, provider, pos);
+        return InteractionCompat.success(level);
     }
 
     /**

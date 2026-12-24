@@ -5,6 +5,7 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -56,12 +57,7 @@ public final class DreadAltarBlock extends InteractiveBlockCompat {
     }
 
     @Override
-    protected boolean acceptsHeldItem() {
-        return top;
-    }
-
-    @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
         BlockPos bottom = pos.below();
         if (!top || !level.getBlockState(bottom).is(StructureContent.DREAD_ALTAR_BOTTOM.get())) return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
