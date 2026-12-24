@@ -19,6 +19,8 @@ $failurePatterns = @(
 
 foreach ($version in $Node) {
     $session = New-GameSession "client-smoke-$version"
+    # Without this a first start asks about accessibility and never shows the title screen.
+    Set-Content (Join-Path $session.Directory 'options.txt') 'onboardAccessibility:false' -Encoding ascii
     $log = Invoke-Game $session ":${version}:runClient" 'abyssalcraft.rrClientSmoke' 'client'
     if ((Select-String -Path $log -SimpleMatch 'RR_CLIENT_TITLE_SMOKE_OK screen=title ticks=2').Count -ne 1) {
         throw "The client did not reach the title screen exactly once: $version ($log)"
