@@ -39,7 +39,7 @@ public final class InfusionRitual extends Ritual {
 
     @Override
     public void complete(Level level, BlockPos altar, Player player) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         ItemEntity drop = new ItemEntity(level, altar.getX() + 0.5, altar.getY() + 1.2, altar.getZ() + 0.5, result.get().copy());

@@ -5,16 +5,14 @@ import java.util.function.Supplier;
 
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 
+import net.minecraft.world.InteractionResult;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
@@ -22,7 +20,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 /** Ten-dose drink that clears one plague and grants its antidote effect. */
-public final class AntidoteItem extends TooltipCompat {
+public final class AntidoteItem extends ItemCompat {
 
     private static final String CONTENT = "AbyssalCraftAntidoteUses";
     private final Supplier<MobEffect> plague;
@@ -48,27 +46,20 @@ public final class AntidoteItem extends TooltipCompat {
         return UseAnim.DRINK;
     }
 
-    //? if >=1.21 {
-    /*@Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return 40;
-    }
-    *///?} else {
     @Override
-    public int getUseDuration(ItemStack stack) {
+    protected int useTicks(ItemStack stack) {
         return 40;
     }
-    //?}
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(player.getItemInHand(hand));
+        return InteractionResult.CONSUME;
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             MobEffectCompat.removeEffect(consumer, plague);
             consumer.addEffect(MobEffectCompat.effectInstance(antidote, 1200, 0));
         }

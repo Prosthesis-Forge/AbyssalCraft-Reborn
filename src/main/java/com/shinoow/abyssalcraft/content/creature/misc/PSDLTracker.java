@@ -58,7 +58,7 @@ public class PSDLTracker extends ACSimpleEntity {
         setYRot((float) (Mth.atan2(getDeltaMovement().x, getDeltaMovement().z) * 180.0D / Math.PI));
         setXRot((float) (Mth.atan2(getDeltaMovement().y, horizontalSpeed) * 180.0D / Math.PI));
 
-        if (!level().isClientSide && hasTarget) {
+        if (!level().isClientSide() && hasTarget) {
             double deltaX = targetX - getX();
             double deltaZ = targetZ - getZ();
             double distance = Math.sqrt(deltaX * deltaX + deltaZ * deltaZ);
@@ -81,7 +81,7 @@ public class PSDLTracker extends ACSimpleEntity {
                 getDeltaMovement().x, getDeltaMovement().y, getDeltaMovement().z);
         }
 
-        if (!level().isClientSide && ++despawnTimer > 80) {
+        if (!level().isClientSide() && ++despawnTimer > 80) {
             if (hasTarget && dropAtEnd) spawnAtLocation(MiscItems.POWERSTONE_TRACKER.get());
             else if (hasTarget) level().levelEvent(null, 2003, blockPosition(), 0);
             discard();

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.content.energy.DeityStatueBlockEntity;
 import com.shinoow.abyssalcraft.content.energy.DeityStatueBlock;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
@@ -23,7 +24,7 @@ public final class DeityStatuePEFixture {
     public static void run(ServerLevel level) {
         int x = 320;
         int z = 320;
-        int y = level.getMaxBuildHeight() - 2;
+        int y = LevelCompat.top(level) - 2;
         BlockPos statuePos = new BlockPos(x, y, z);
         BlockPos pedestalPos = statuePos.offset(3, 0, 0);
         level.setBlockAndUpdate(statuePos.below(), Blocks.STONE.defaultBlockState());

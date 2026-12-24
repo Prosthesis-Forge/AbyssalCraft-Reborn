@@ -5,6 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
@@ -269,7 +270,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         int baseZ = chunk.getPos().getMinBlockZ();
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
             if (!columns[x][z]) continue;
-            for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
+            for (int y = LevelCompat.bottom(level); y < LevelCompat.top(level); y++) {
                 pos.set(baseX + x, y, baseZ + z);
                 BlockState state = level.getBlockState(pos);
                 BlockState replacement = cleanse ? cleanse(state) : corrupt(state);
@@ -335,7 +336,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         int baseZ = chunk.getPos().getMinBlockZ();
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
             if (!columns[x][z]) continue;
-            for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
+            for (int y = LevelCompat.bottom(level); y < LevelCompat.top(level); y++) {
                 pos.set(baseX + x, y, baseZ + z);
                 BlockState state = level.getBlockState(pos);
                 if (state.isAir() || state.hasBlockEntity() || state.getDestroySpeed(level, pos) < 0) continue;
@@ -351,8 +352,8 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         if (level.random.nextInt(12) != 0) return;
         int x = chunk.getPos().getMinBlockX() + 4 + level.random.nextInt(8);
         int z = chunk.getPos().getMinBlockZ() + 4 + level.random.nextInt(8);
-        int y = Math.max(level.getMinBuildHeight() + 4,
-            Math.min(level.getMaxBuildHeight() - 5, 40 + level.random.nextInt(40)));
+        int y = Math.max(LevelCompat.bottom(level) + 4,
+            Math.min(LevelCompat.top(level) - 5, 40 + level.random.nextInt(40)));
         BlockPos center = new BlockPos(x, y, z);
         for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
             if (dx * dx + dz * dz > 5) continue;
@@ -366,8 +367,8 @@ public final class BiomeRitualTasks extends SavedDataCompat {
     private static AABB chunkArea(ServerLevel level, LevelChunk chunk) {
         int minX = chunk.getPos().getMinBlockX();
         int minZ = chunk.getPos().getMinBlockZ();
-        return new AABB(minX, level.getMinBuildHeight(), minZ,
-            minX + 16, level.getMaxBuildHeight(), minZ + 16);
+        return new AABB(minX, LevelCompat.bottom(level), minZ,
+            minX + 16, LevelCompat.top(level), minZ + 16);
     }
 
     private static BlockState copy(BlockState source, Block target) {

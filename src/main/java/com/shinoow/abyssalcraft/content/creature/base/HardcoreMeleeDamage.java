@@ -12,7 +12,7 @@ public final class HardcoreMeleeDamage {
     private HardcoreMeleeDamage() {}
 
     public static void applyChip(Mob attacker, Entity target, float baseDamage) {
-        if (baseDamage <= 0.0F || attacker.level().isClientSide || !ACConfig.hardcoreMode.get()
+        if (baseDamage <= 0.0F || attacker.level().isClientSide() || !ACConfig.hardcoreMode.get()
             || !(target instanceof Player)) return;
         target.hurt(ACDamageTypes.attributedSource(attacker, ACDamageTypes.DREAD),
             scaledDamage(baseDamage, ACConfig.damageAmpl.get()));

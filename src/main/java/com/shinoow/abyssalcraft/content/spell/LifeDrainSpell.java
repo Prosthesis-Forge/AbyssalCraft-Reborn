@@ -30,7 +30,7 @@ public final class LifeDrainSpell extends EntityTargetSpell {
 
     @Override
     public void castSpellOnTarget(Level level, BlockPos pos, Player player, ScrollType scrollType, LivingEntity target) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         float amount = amount(scrollType);

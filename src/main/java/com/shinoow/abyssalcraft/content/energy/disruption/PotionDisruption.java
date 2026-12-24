@@ -31,7 +31,7 @@ public final class PotionDisruption extends Disruption {
 
     @Override
     public void disrupt(Level level, BlockPos pos, List<Player> players) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         AABB area = new AABB(pos).inflate(16);

@@ -18,7 +18,7 @@ public final class FireDisruption extends Disruption {
 
     @Override
     public void disrupt(Level level, BlockPos pos, List<Player> players) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             players.forEach(player -> IgniteCompat.ignite(player, 20));
         }
     }

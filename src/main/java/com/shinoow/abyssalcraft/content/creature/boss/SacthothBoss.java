@@ -75,7 +75,7 @@ public final class SacthothBoss extends BossMob {
         }
         if (source.is(DamageTypes.EXPLOSION) || source.is(DamageTypes.PLAYER_EXPLOSION)
                 || source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile) return false;
-        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide) {
+        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide()) {
             discard();
             return false;
         }

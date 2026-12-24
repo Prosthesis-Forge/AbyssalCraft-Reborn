@@ -4,17 +4,15 @@ import java.util.List;
 
 import com.shinoow.abyssalcraft.content.knowledge.client.PatchouliNecronomicon;
 import com.shinoow.abyssalcraft.platform.Platform;
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.energy.IEnergyTransporterItem;
 import com.shinoow.abyssalcraft.core.energy.EnergyItemInteractions;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -26,7 +24,7 @@ import net.minecraft.world.level.Level;
  * sneaking, it runs a {@link NecronomiconActions Necronomicon action}. It stores Potential Energy, more the higher
  * its tier.
  */
-public class NecronomiconItem extends TooltipCompat implements IEnergyTransporterItem {
+public class NecronomiconItem extends ItemCompat implements IEnergyTransporterItem {
 
     /** Faithful PE capacity per book tier (1.12.2 {@code ItemNecronomicon.getMaxEnergy}). */
     private static final int[] MAX_ENERGY = {5000, 10000, 20000, 40000, 100000};
@@ -49,19 +47,19 @@ public class NecronomiconItem extends TooltipCompat implements IEnergyTransporte
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isShiftKeyDown()) {
-            return InteractionResultHolder.pass(stack);
+            return InteractionResult.PASS;
         }
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             if (Platform.isPhysicalClient()) {
                 PatchouliNecronomicon.open(bookType);
             }
         } else if (player instanceof ServerPlayer serverPlayer) {
             com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks.onBookOpened(serverPlayer, bookType);
         }
-        return InteractionResultHolder.success(stack);
+        return InteractionResult.SUCCESS;
     }
 
     @Override

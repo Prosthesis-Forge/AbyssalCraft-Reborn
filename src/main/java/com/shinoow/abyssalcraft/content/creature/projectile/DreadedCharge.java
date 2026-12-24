@@ -41,14 +41,14 @@ public class DreadedCharge extends AbstractHurtingProjectile {
     @Override
     protected void onHit(HitResult result) {
         if (tickCount <= 5) return;
-        if (!level().isClientSide) createImpact();
+        if (!level().isClientSide()) createImpact();
         super.onHit(result);
     }
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             result.getEntity().hurt(ACDamageTypes.projectile(this, ACDamageTypes.DREAD), 4.0F);
             result.getEntity().invulnerableTime = 0;
         }

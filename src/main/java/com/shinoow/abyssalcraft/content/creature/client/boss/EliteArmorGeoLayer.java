@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.client.boss;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.equipment.client.ArmorRenderCompat;
@@ -50,12 +51,12 @@ public final class EliteArmorGeoLayer extends GeoRenderLayer<EliteMob> {
         poseStack.scale(scale, scale, scale);
         RenderType baseType = RenderType.armorCutoutNoCull(texture);
         VertexConsumer base = ArmorRenderCompat.armorBuffer(buffers, baseType, foil);
-        ArmorRenderCompat.renderGeoCubes(getRenderer(), poseStack, bone, base,
-            packedLight, packedOverlay, color);
+        ModelRenderCompat.render(getRenderer(), bone, poseStack, base,
+            packedLight, packedOverlay, ModelRenderCompat.opaque(color));
         if (overlay != null) {
             VertexConsumer overlayBuffer = buffers.getBuffer(RenderType.armorCutoutNoCull(overlay));
-            ArmorRenderCompat.renderGeoCubes(getRenderer(), poseStack, bone, overlayBuffer,
-                packedLight, packedOverlay, 0xFFFFFF);
+            ModelRenderCompat.render(getRenderer(), bone, poseStack, overlayBuffer,
+                packedLight, packedOverlay, ModelRenderCompat.WHITE);
         }
         poseStack.popPose();
     }

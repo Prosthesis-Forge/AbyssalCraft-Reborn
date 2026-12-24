@@ -7,7 +7,7 @@ import com.shinoow.abyssalcraft.content.creature.client.model.DragonModel;
 import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
 import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.equipment.client.ArmorRenderCompat;
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -37,10 +37,10 @@ public final class DragonBossDeathLayer<T extends Mob> extends RenderLayer<T, Dr
 
         VertexConsumer exploding = buffers.getBuffer(RenderType.dragonExplosionAlpha(EXPLODING));
         float progress = (boss.getACDeathTime() + partialTick) / 200.0F;
-        ArmorRenderCompat.render(getParentModel(), poseStack, exploding,
-            packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFF, progress);
+        ModelRenderCompat.render(getParentModel(), poseStack, exploding,
+            packedLight, OverlayTexture.NO_OVERLAY, ModelRenderCompat.white(progress));
         VertexConsumer decal = buffers.getBuffer(RenderType.entityDecal(BODY));
-        ArmorRenderCompat.render(getParentModel(), poseStack, decal,
-            packedLight, OverlayTexture.pack(0.0F, false), 0xFFFFFF);
+        ModelRenderCompat.render(getParentModel(), poseStack, decal,
+            packedLight, OverlayTexture.pack(0.0F, false), ModelRenderCompat.WHITE);
     }
 }

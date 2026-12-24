@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
@@ -45,7 +46,7 @@ public final class RitualAltarFormationFixture {
 
     private static void run(ServerLevel level, net.minecraft.world.level.block.state.BlockState material,
                             int bookType, String label, int coordinate, boolean obstructed) {
-        int y = level.getMaxBuildHeight() - 2;
+        int y = LevelCompat.top(level) - 2;
         BlockPos center = new BlockPos(coordinate, y, coordinate);
         BlockPos obstruction = center.offset(RitualAltarFormation.PEDESTAL_OFFSETS.get(0)).east();
         level.setBlockAndUpdate(center, material);

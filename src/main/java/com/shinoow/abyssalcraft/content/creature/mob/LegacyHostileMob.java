@@ -145,7 +145,7 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
         super.aiStep();
         if (isShadow()) ShadowEntityEffects.tickParticles(this);
         if (kind == LegacyMobKind.SHADOW_BEAST) tickShadowBreath();
-        if (level().isClientSide || !(level() instanceof ServerLevel server)) return;
+        if (level().isClientSide() || !(level() instanceof ServerLevel server)) return;
 
         if (kind == LegacyMobKind.GREATER_DREAD_SPAWN || kind == LegacyMobKind.LESSER_DREADBEAST) {
             updateDreadCombatGoal();
@@ -292,16 +292,16 @@ public final class LegacyHostileMob extends MonsterCompat implements RangedAttac
 
     private void tickShadowBreath() {
         LivingEntity target = getTarget();
-        if (!level().isClientSide && target != null && distanceToSqr(target) <= 64.0D && breathTimer <= -300) {
+        if (!level().isClientSide() && target != null && distanceToSqr(target) <= 64.0D && breathTimer <= -300) {
             breathTimer = 100;
         }
         if (breathTimer > 0) {
             setDeltaMovement(getDeltaMovement().multiply(0.05D, 1.0D, 0.05D));
-            if (!level().isClientSide && tickCount % 5 == 0) {
+            if (!level().isClientSide() && tickCount % 5 == 0) {
                 playSound(SoundEvents.GHAST_SHOOT, 0.5F + getRandom().nextFloat(),
                     getRandom().nextFloat() * 0.7F + 0.3F);
             }
-            if (!level().isClientSide) damageShadowBreath();
+            if (!level().isClientSide()) damageShadowBreath();
         }
         breathTimer--;
     }

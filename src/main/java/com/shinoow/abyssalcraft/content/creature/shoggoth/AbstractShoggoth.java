@@ -182,7 +182,7 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
             Vec3 look = getLookAngle();
             setDeltaMovement(getDeltaMovement().add(look.x * 0.005D, look.y * 0.005D, look.z * 0.005D));
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             monolithTimer++;
             spreadOoze();
             if (tickCount % 20 == 0 && getFoodLevel() >= 8) {

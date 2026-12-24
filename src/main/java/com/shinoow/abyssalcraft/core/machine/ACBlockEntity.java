@@ -27,7 +27,7 @@ public abstract class ACBlockEntity extends BlockEntityCompat {
      */
     protected void markUpdated() {
         setChanged();
-        if (level != null && !level.isClientSide) {
+        if (level != null && !level.isClientSide()) {
             BlockState state = getBlockState();
             level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
         }

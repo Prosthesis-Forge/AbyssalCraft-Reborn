@@ -52,7 +52,7 @@ public final class PortalAnchorBlock extends Block implements EntityBlock {
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        if (level.isClientSide || type != PortalBlocks.PORTAL_ANCHOR_BE.get()) return null;
+        if (level.isClientSide() || type != PortalBlocks.PORTAL_ANCHOR_BE.get()) return null;
         return (BlockEntityTicker<T>) (BlockEntityTicker<PortalAnchorBlockEntity>)
             PortalAnchorBlockEntity::serverTick;
     }

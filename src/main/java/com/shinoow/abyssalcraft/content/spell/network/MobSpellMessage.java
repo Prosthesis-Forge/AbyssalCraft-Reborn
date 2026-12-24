@@ -48,7 +48,7 @@ public class MobSpellMessage implements NetworkChannel.ACPacket {
         if (!(stack.getItem() instanceof ScrollItem scroll)) return;
         Spell registered = SpellRegistry.instance().getSpell(ScrollItem.spellId(stack));
         if (!(registered instanceof ManifestSpell spell) || !spell.requiresCharging()
-            || player.getTicksUsingItem() + 1 < scroll.requiredUseTicks(stack)) return;
+            || player.getTicksUsingItem() + 1 < scroll.useTicks(stack)) return;
         if (!(player.level().getEntity(id) instanceof LivingEntity target)) return;
         if (SpellUtils.castManifest(player.level(), player, spell, stack, scroll.getScrollType(stack), target)) {
             ScrollItem.consumeScroll(player, stack);

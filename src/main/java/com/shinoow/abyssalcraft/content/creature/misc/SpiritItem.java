@@ -51,7 +51,7 @@ public class SpiritItem extends ItemEntityCompat {
     public void tick() {
         super.tick();
         setNoGravity(true);
-        if (level().isClientSide || route.isEmpty() || getItem().isEmpty()) return;
+        if (level().isClientSide() || route.isEmpty() || getItem().isEmpty()) return;
         if (!ACConfig.spirit_items.get()) {
             dropAndDiscard();
             return;

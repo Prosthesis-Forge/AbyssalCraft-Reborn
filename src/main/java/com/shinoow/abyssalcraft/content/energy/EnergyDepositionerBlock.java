@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 
@@ -26,11 +27,11 @@ public class EnergyDepositionerBlock extends EnergyDropBlock implements EntityBl
     @Override
     protected net.minecraft.world.InteractionResult onUse(BlockState state, Level level, BlockPos pos,
                                                             net.minecraft.world.entity.player.Player player) {
-        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+        if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer
             && level.getBlockEntity(pos) instanceof EnergyDepositionerBlockEntity depositioner) {
             MenuCompat.open(serverPlayer, depositioner, pos);
         }
-        return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override
@@ -41,7 +42,7 @@ public class EnergyDepositionerBlock extends EnergyDropBlock implements EntityBl
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide || type != EnergyBlocks.ENERGY_DEPOSITIONER_BE.get()
+        return level.isClientSide() || type != EnergyBlocks.ENERGY_DEPOSITIONER_BE.get()
             ? null
             : TickingBlockEntity.serverTicker();
     }

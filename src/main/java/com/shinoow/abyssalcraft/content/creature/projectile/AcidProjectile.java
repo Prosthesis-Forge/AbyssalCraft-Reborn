@@ -4,7 +4,7 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.ACThrowableProjectile;
-import com.shinoow.abyssalcraft.platform.item.ArmorDurabilityCompat;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 
@@ -35,11 +35,11 @@ public class AcidProjectile extends ACThrowableProjectile {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
-        if (level().isClientSide || !(result.getEntity() instanceof LivingEntity living)
+        if (level().isClientSide() || !(result.getEntity() instanceof LivingEntity living)
                 || living instanceof AbstractShoggoth) return;
         var source = ACDamageTypes.projectile(this, ACDamageTypes.ACID);
         if (ACConfig.shieldsBlockAcid.get() && living.isBlocking() && living.isDamageSourceBlocked(source)) {
-            ArmorDurabilityCompat.damageHeld(living.getUseItem(), 12, living, living.getUsedItemHand());
+            DurabilityCompat.damageHeld(living.getUseItem(), 12, living, living.getUsedItemHand());
             return;
         }
         int damage = getOwner() instanceof LivingEntity owner && owner.isBaby() ? 3 : 6;
@@ -60,12 +60,12 @@ public class AcidProjectile extends ACThrowableProjectile {
                 EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack armor = target.getItemBySlot(slot);
             String id = BuiltInRegistries.ITEM.getKey(armor.getItem()).getPath();
-            if (!id.startsWith("ethaxium_")) ArmorDurabilityCompat.damage(armor, amount, target, slot);
+            if (!id.startsWith("ethaxium_")) DurabilityCompat.damage(armor, amount, target, slot);
         }
     }
 
     private void melt(BlockPos pos) {
-        if (level().isClientSide || ACConfig.no_acid_breaking_blocks.get()
+        if (level().isClientSide() || ACConfig.no_acid_breaking_blocks.get()
                 || !level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return;
         BlockState state = level().getBlockState(pos);
         float hardness = state.getDestroySpeed(level(), pos);

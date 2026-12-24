@@ -61,7 +61,7 @@ layer 5c closed content modules
 
 layer 5d closed worlds and guide book
   content.world         content.world.. platform.world.content.. platform.mixin.world
-  content.guide         content.guide..
+  content.guide         content.guide.. platform.guide
 
 layer 5e open content catalogue
   content.catalogue     content content.data content.network platform.hooks

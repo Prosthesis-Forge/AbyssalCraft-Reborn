@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
+import com.shinoow.abyssalcraft.platform.entity.AttributeCompat;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
@@ -9,8 +11,8 @@ import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
-import java.util.UUID;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -20,8 +22,6 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
@@ -40,16 +40,7 @@ public class DepthsGhoul extends AbstractGhoul {
         SynchedEntityData.defineId(DepthsGhoul.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> BABY =
         SynchedEntityData.defineId(DepthsGhoul.class, EntityDataSerializers.BOOLEAN);
-    //? if <1.21 {
-    private static final UUID BABY_SPEED_ID = UUID.fromString("B9766B59-9566-4402-BC1F-2EE2A276D836");
-    private static final AttributeModifier BABY_SPEED = new AttributeModifier(
-        BABY_SPEED_ID, "Depths Ghoul baby speed boost", 0.5D, AttributeModifier.Operation.MULTIPLY_BASE);
-    //?} else {
-    /*private static final net.minecraft.resources.ResourceLocation BABY_SPEED_ID =
-        com.shinoow.abyssalcraft.platform.ACRef.id("depths_ghoul_baby_speed");
-    private static final AttributeModifier BABY_SPEED = new AttributeModifier(
-        BABY_SPEED_ID, 0.5D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-    *///?}
+    private static final ResourceLocation BABY_SPEED = ACRef.id("depths_ghoul_baby_speed");
 
     public DepthsGhoul(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -78,15 +69,7 @@ public class DepthsGhoul extends AbstractGhoul {
     @Override
     public void setBaby(boolean baby) {
         entityData.set(BABY, baby);
-        AttributeInstance speed = getAttribute(Attributes.MOVEMENT_SPEED);
-        if (speed != null) {
-            //? if <1.21 {
-            speed.removeModifier(BABY_SPEED_ID);
-            //?} else {
-            /*speed.removeModifier(BABY_SPEED_ID);
-            *///?}
-            if (baby) speed.addTransientModifier(BABY_SPEED);
-        }
+        AttributeCompat.setBonus(getAttribute(Attributes.MOVEMENT_SPEED), BABY_SPEED, 0.5D, baby);
         refreshDimensions();
     }
 

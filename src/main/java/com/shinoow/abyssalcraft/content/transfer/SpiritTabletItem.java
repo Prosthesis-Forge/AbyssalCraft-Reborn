@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -20,26 +19,27 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 import com.shinoow.abyssalcraft.platform.transfer.ItemTransferAttachmentCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 
-public final class SpiritTabletItem extends TooltipCompat implements PortableContainerItem {
+public final class SpiritTabletItem extends ItemCompat implements PortableContainerItem {
 
     public SpiritTabletItem() {
         super(new Item.Properties().stacksTo(1));
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
         ItemStack tablet = player.getItemInHand(hand);
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             if (player.isShiftKeyDown() && player.isSprinting()) {
                 ACNetwork.sendToServer(new SpiritTabletMessage(-1, -1, false, true));
             } else if (player.isShiftKeyDown()) {
@@ -54,7 +54,7 @@ public final class SpiritTabletItem extends TooltipCompat implements PortableCon
                 ACNetwork.sendToServer(new SpiritTabletMessage(-1, -1, true, false));
             }
         }
-        return InteractionResultHolder.sidedSuccess(tablet, level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     public static void openMenu(ServerPlayer player, InteractionHand hand, ItemStack tablet) {
@@ -74,14 +74,14 @@ public final class SpiritTabletItem extends TooltipCompat implements PortableCon
         Player player = context.getPlayer();
         ItemStack tablet = context.getItemInHand();
         if (player == null) {
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionCompat.success(level);
         }
         BlockPos pos = context.getClickedPos();
         if (player.isShiftKeyDown()) {
-            if (level.isClientSide) ACNetwork.sendToServer(new ToggleStateMessage(pos));
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            if (level.isClientSide()) ACNetwork.sendToServer(new ToggleStateMessage(pos));
+            return InteractionCompat.success(level);
         }
-        if (level.isClientSide) return InteractionResult.sidedSuccess(true);
+        if (level.isClientSide()) return InteractionResult.sidedSuccess(true);
         if (!player.mayUseItemAt(pos.relative(context.getClickedFace()), context.getClickedFace(), tablet)) {
             return InteractionResult.FAIL;
         }

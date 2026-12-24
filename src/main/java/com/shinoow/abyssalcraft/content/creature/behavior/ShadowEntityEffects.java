@@ -16,7 +16,7 @@ public final class ShadowEntityEffects {
     private ShadowEntityEffects() {}
 
     public static void tickParticles(LivingEntity entity) {
-        if (!entity.level().isClientSide || !ACConfig.particleEntity.get()) return;
+        if (!entity.level().isClientSide() || !ACConfig.particleEntity.get()) return;
         int count = Math.max(1, (int) (2.0F * Math.max(0.0F, entity.getLightLevelDependentMagicValue())));
         for (int index = 0; index < count; index++) {
             entity.level().addParticle(ParticleTypes.SMOKE,

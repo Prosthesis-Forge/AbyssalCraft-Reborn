@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.platform.world;
 
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
+
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
@@ -20,7 +22,7 @@ public final class BiomeMutationCompat {
 
     public static boolean rewriteChunk(ServerLevel level, LevelChunk chunk,
                                        Function<ResourceKey<Biome>, ResourceKey<Biome>> mapping) {
-        Registry<Biome> registry = level.registryAccess().registryOrThrow(Registries.BIOME);
+        Registry<Biome> registry = RegistryCompat.registry(level, Registries.BIOME);
         boolean[] changed = {false};
         chunk.fillBiomesFromNoise((quartX, quartY, quartZ, sampler) -> {
             Holder<Biome> current = chunk.getNoiseBiome(quartX, quartY, quartZ);
@@ -47,7 +49,7 @@ public final class BiomeMutationCompat {
                                               Set<Long> columns, Predicate<ResourceKey<Biome>> canReplace,
                                               ResourceKey<Biome> target) {
         if (columns.isEmpty()) return false;
-        Registry<Biome> registry = level.registryAccess().registryOrThrow(Registries.BIOME);
+        Registry<Biome> registry = RegistryCompat.registry(level, Registries.BIOME);
         Holder<Biome> replacement = registry.getHolderOrThrow(target);
         boolean[] changed = {false};
         chunk.fillBiomesFromNoise((quartX, quartY, quartZ, sampler) -> {

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
@@ -39,14 +40,14 @@ public class RitualAltarBlock extends InteractiveBlockCompat implements EntityBl
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        if (level.isClientSide || type != RitualBlocks.RITUAL_ALTAR_BE.get()) return null;
+        if (level.isClientSide() || type != RitualBlocks.RITUAL_ALTAR_BE.get()) return null;
         return (BlockEntityTicker<T>) (BlockEntityTicker<RitualAltarBlockEntity>)
             RitualAltarBlockEntity::serverTick;
     }
 
     @Override
     protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar) {
             if (altar.isPerformingRitual()) {
                 player.displayClientMessage(Component.translatable("message.abyssalcraft.ritual.busy"), true);
             } else if (!altar.getCenterItem().isEmpty()) {
@@ -56,13 +57,13 @@ public class RitualAltarBlock extends InteractiveBlockCompat implements EntityBl
                 }
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override
     protected InteractionResult onUseAcceptedItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                                   Player player, InteractionHand hand) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RitualAltarBlockEntity altar) {
             if (stack.getItem() instanceof NecronomiconItem) {
                 altar.tryRitual(level, pos, player, hand);
             } else if (altar.isPerformingRitual()) {
@@ -75,7 +76,7 @@ public class RitualAltarBlock extends InteractiveBlockCompat implements EntityBl
                 if (!player.addItem(returned)) player.drop(returned, false);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override

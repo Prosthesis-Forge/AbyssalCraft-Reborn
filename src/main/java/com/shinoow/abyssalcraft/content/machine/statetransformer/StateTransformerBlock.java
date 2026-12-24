@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
@@ -63,17 +64,17 @@ public final class StateTransformerBlock extends InteractiveBlockCompat implemen
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide || type != StateTransformers.STATE_TRANSFORMER_BE.get()
+        return level.isClientSide() || type != StateTransformers.STATE_TRANSFORMER_BE.get()
             ? null : TickingBlockEntity.serverTicker();
     }
 
     @Override
     protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+        if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer
             && level.getBlockEntity(pos) instanceof MenuProvider provider) {
             MenuCompat.open(serverPlayer, provider, pos);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override

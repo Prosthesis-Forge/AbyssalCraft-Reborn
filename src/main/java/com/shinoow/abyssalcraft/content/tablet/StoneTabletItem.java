@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.tablet;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /** Portable inventory payload consumed by the State Transformer. */
-public final class StoneTabletItem extends TooltipCompat {
+public final class StoneTabletItem extends ItemCompat {
 
     public StoneTabletItem() {
         super(new Item.Properties().stacksTo(1));

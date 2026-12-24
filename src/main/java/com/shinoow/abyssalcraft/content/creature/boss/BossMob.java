@@ -86,7 +86,7 @@ public class BossMob extends ACBossMob implements GeoEntity {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide || !ContentConfigMatrix.showBossDialogs()) return;
+        if (level().isClientSide() || !ContentConfigMatrix.showBossDialogs()) return;
         int phase = getTarget() == null ? 0 : getHealth() <= getMaxHealth() * 0.5F ? 2 : 1;
         if (phase > dialogPhase) {
             dialogPhase = phase;
@@ -97,7 +97,7 @@ public class BossMob extends ACBossMob implements GeoEntity {
     @Override
     protected void tickDeath() {
         int duration = getACDeathDuration();
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             deathTime = getACDeathTime();
             setDeltaMovement(0.0D, 0.0D, 0.0D);
             return;

@@ -1,8 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.client.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
+import com.shinoow.abyssalcraft.platform.equipment.client.ArmorRenderCompat;
 import com.shinoow.abyssalcraft.content.equipment.client.ACArmorVisuals;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
@@ -13,7 +14,6 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -93,16 +93,7 @@ public final class DepthsArmorOuterLayer<T extends LivingEntity, M extends Human
         ACArmorVisuals.setVisible(model, slot);
         ResourceLocation texture = slot == EquipmentSlot.LEGS ? LAYER_2 : LAYER_1;
         RenderType renderType = RenderType.armorCutoutNoCull(texture);
-        //? if >=1.21 {
-        /*VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(buffer, renderType, stack.hasFoil());
-        *///?} else {
-        VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(buffer, renderType, false, stack.hasFoil());
-        //?}
-        //? if >=1.21 {
-        /*model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, -1);
-        *///?} else {
-        model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY,
-            1.0F, 1.0F, 1.0F, 1.0F);
-        //?}
+        ModelRenderCompat.render(model, poseStack, ArmorRenderCompat.armorBuffer(buffer, renderType, stack.hasFoil()),
+            packedLight, OverlayTexture.NO_OVERLAY, ModelRenderCompat.WHITE);
     }
 }

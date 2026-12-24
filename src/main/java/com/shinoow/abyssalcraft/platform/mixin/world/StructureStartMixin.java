@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.content.world.structure.LegacyStructurePlacementContext;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
@@ -31,8 +32,7 @@ public abstract class StructureStartMixin {
     private void abyssalcraft$beginPalette(WorldGenLevel level, StructureManager structureManager,
                                             ChunkGenerator chunkGenerator, RandomSource random,
                                             BoundingBox chunkBox, ChunkPos chunkPos, CallbackInfo callback) {
-        ResourceLocation structureId = level.registryAccess()
-            .registryOrThrow(Registries.STRUCTURE)
+        ResourceLocation structureId = RegistryCompat.registry(level, Registries.STRUCTURE)
             .getKey(structure);
         if (structureId != null && ModInfo.MOD_ID.equals(structureId.getNamespace())
                 && ComplexConfig.structureGenerationDimensionBlacklist().contains(

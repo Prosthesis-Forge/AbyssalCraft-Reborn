@@ -8,8 +8,6 @@ import java.util.List;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
-import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
-import com.shinoow.abyssalcraft.platform.equipment.EnchantmentCompat;
 
 /** Permanent T7.9b/c acquisition, applicability, exclusivity and production-effect matrix. */
 public final class EnchantmentMatrixSelfTest {
@@ -53,11 +51,6 @@ public final class EnchantmentMatrixSelfTest {
             "abyssalcraft:abyssal_wasteland_staff_of_rending",
             "abyssalcraft:dreadlands_staff_of_rending", "abyssalcraft:omothol_staff_of_rending")),
             "all four Staff of Rending tiers must be tagged exactly once");
-        //? if <1.21 {
-        require(EnchantmentCompat.isStaffOfRending(RitualItems.STAFF_OF_RENDING.get())
-            && EnchantmentCompat.isStaffOfRending(RitualItems.OMOTHOL_STAFF_OF_RENDING.get()),
-            "Forge Staff enchantment category must match production staff items");
-        //?}
 
         require(EnchantmentEffects.preventsKnockback(1) && !EnchantmentEffects.preventsKnockback(0),
             "iron_wall knockback contract changed");

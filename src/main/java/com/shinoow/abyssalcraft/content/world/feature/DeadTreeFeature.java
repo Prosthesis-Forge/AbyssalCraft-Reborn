@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.feature;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+
 import static java.lang.Math.PI;
 import static java.lang.Math.cos;
 import static java.lang.Math.sin;
@@ -42,7 +44,7 @@ public class DeadTreeFeature extends Feature<BlockStateConfiguration> {
 
     private boolean place(WorldGenLevel level, BlockPos origin, RandomSource random, BlockState log,
                           boolean fixed) {
-        if (!fixed && origin.getY() <= 54 || origin.getY() >= level.getMaxBuildHeight() - 10) return false;
+        if (!fixed && origin.getY() <= 54 || origin.getY() >= LevelCompat.top(level) - 10) return false;
         BlockState soil = level.getBlockState(origin.below());
         if (!soil.is(com.shinoow.abyssalcraft.content.building.DecoBlocks.ABYSSAL_SAND.get())
                 && !soil.is(com.shinoow.abyssalcraft.content.building.DecoBlocks.FUSED_ABYSSAL_SAND.get())) {

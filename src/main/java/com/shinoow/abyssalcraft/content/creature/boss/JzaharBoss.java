@@ -148,7 +148,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide) {
+        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide()) {
             discard();
             return false;
         }

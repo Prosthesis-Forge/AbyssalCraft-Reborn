@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.mixin.client;
 
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.core.client.ClientVarsConsumers;
 
 import net.minecraft.client.Minecraft;
@@ -19,7 +20,7 @@ public abstract class MobEffectClientVarsMixin {
     private void abyssalcraft$color(CallbackInfoReturnable<Integer> callback) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null) return;
-        ResourceLocation id = minecraft.level.registryAccess().registryOrThrow(Registries.MOB_EFFECT)
+        ResourceLocation id = RegistryCompat.registry(minecraft.level, Registries.MOB_EFFECT)
             .getKey((MobEffect) (Object) this);
         callback.setReturnValue(ClientVarsConsumers.effectColor(id, callback.getReturnValue()));
     }

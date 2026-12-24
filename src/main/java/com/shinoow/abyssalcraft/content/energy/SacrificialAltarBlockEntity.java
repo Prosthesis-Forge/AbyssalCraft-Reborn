@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.energy;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
@@ -18,11 +19,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
-//? if <1.21 {
-import net.minecraft.world.entity.MobType;
-//?} else {
-/*import net.minecraft.tags.EntityTypeTags;
-*///?}
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -85,11 +81,7 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
 
     static boolean validTarget(Mob mob) {
         if (!mob.isAlive() || mob.isBaby() || CreatureKinds.isShadow(mob)) return false;
-        //? if <1.21 {
-        return mob.getMobType() != MobType.UNDEAD;
-        //?} else {
-        /*return !mob.getType().is(EntityTypeTags.UNDEAD);
-        *///?}
+        return !CreatureTraits.isUndead(mob);
     }
 
     public static int capacity(EnergyTier tier) {

@@ -48,7 +48,7 @@ public final class SpiritAltarBlock extends InteractiveBlockCompat implements En
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        if (level.isClientSide || type != com.shinoow.abyssalcraft.content.transfer.TransferContent.SPIRIT_ALTAR_BE.get()) {
+        if (level.isClientSide() || type != com.shinoow.abyssalcraft.content.transfer.TransferContent.SPIRIT_ALTAR_BE.get()) {
             return null;
         }
         return TickingBlockEntity.serverTicker();

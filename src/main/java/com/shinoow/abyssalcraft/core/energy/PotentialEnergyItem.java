@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.core.energy;
 
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 
 import java.util.List;
@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /** Minimal faithful PE storage shared by the cage and tiered Staff of Rending items. */
-public class PotentialEnergyItem extends TooltipCompat implements IEnergyContainerItem {
+public class PotentialEnergyItem extends ItemCompat implements IEnergyContainerItem {
 
     private final int maxEnergy;
 

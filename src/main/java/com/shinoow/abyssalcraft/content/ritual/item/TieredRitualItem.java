@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.ritual.item;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /** A plain ritual progression item carrying the legacy tier tooltip. */
-public class TieredRitualItem extends TooltipCompat {
+public class TieredRitualItem extends ItemCompat {
 
     private final int tier;
 

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 
 import net.minecraft.server.level.ServerLevel;
@@ -47,7 +48,7 @@ public class AntiCow extends Cow implements AntiEntity {
             player.playSound(SoundEvents.COW_MILK, 1.0F, 1.0F);
             ItemStack filled = new ItemStack(ModFluids.ANTIMATTER.bucket());
             player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, filled));
-            return InteractionResult.sidedSuccess(level().isClientSide);
+            return InteractionCompat.success(level());
         }
         return super.mobInteract(player, hand);
     }

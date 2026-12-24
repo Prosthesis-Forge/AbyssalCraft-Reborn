@@ -66,7 +66,7 @@ public final class StructureHandler {
 
     /** Form the first eligible Place of Power here (server-side). */
     public void formStructure(Level level, BlockPos pos, int bookType, Player player) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         for (IPlaceOfPower place : structures) {

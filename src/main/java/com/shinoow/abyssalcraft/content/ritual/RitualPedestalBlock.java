@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
 import net.minecraft.core.BlockPos;
@@ -48,18 +49,18 @@ public class RitualPedestalBlock extends InteractiveBlockCompat implements Entit
         ItemStack current = pedestal.getOffering();
         return switch (displayedItemAction(!current.isEmpty(), !held.isEmpty())) {
             case TAKE -> {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     ItemStack removed = pedestal.removeOffering();
                     if (!player.addItem(removed)) player.drop(removed, false);
                 }
-                yield InteractionResult.sidedSuccess(level.isClientSide);
+                yield InteractionCompat.success(level);
             }
             case STORE -> {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     pedestal.setOffering(held.copyWithCount(1));
                     if (!player.getAbilities().instabuild) held.shrink(1);
                 }
-                yield InteractionResult.sidedSuccess(level.isClientSide);
+                yield InteractionCompat.success(level);
             }
             case NONE -> InteractionResult.PASS;
         };

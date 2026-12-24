@@ -28,7 +28,7 @@ public final class PlayerDisruption extends Disruption {
 
     @Override
     public void disrupt(Level level, BlockPos pos, List<Player> players) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         for (Player player : players) {

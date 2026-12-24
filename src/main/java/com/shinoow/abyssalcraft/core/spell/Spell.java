@@ -185,7 +185,7 @@ public abstract class Spell {
 
     /** Dispatches to {@link #castSpellServer}/{@link #castSpellClient} by side. */
     public void castSpell(Level level, BlockPos pos, Player player, ScrollType scrollType) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             castSpellServer(level, pos, player, scrollType);
         } else {
             castSpellClient(level, pos, player, scrollType);

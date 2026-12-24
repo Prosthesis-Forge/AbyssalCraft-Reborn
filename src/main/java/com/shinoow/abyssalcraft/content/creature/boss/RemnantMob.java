@@ -35,6 +35,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
@@ -43,7 +44,7 @@ import com.shinoow.abyssalcraft.content.creature.ai.WorshipGoal;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.item.ArmorDurabilityCompat;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MerchantOfferCompat;
 import com.shinoow.abyssalcraft.platform.entity.ShearableCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
@@ -176,7 +177,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (!level().isClientSide && source.getEntity() instanceof LivingEntity attacker) {
+        if (!level().isClientSide() && source.getEntity() instanceof LivingEntity attacker) {
             enrage(true, attacker);
         }
         return super.hurt(source, amount);
@@ -192,13 +193,13 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
         if (!isAlive() || isAngry() || player.isSecondaryUseActive()) return super.mobInteract(player, hand);
         if (!hasNecronomicon(player)) {
             playSound(ModSounds.event("remnant.no"), 1.0F, 1.0F);
-            return InteractionResult.sidedSuccess(level().isClientSide);
+            return InteractionCompat.success(level());
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             setTradingPlayer(player);
             openTradingScreen(player, getDisplayName(), 1);
         }
-        return InteractionResult.sidedSuccess(level().isClientSide);
+        return InteractionCompat.success(level());
     }
 
     @Override
@@ -304,7 +305,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
 
     @Override
     public boolean isClientSide() {
-        return level().isClientSide;
+        return level().isClientSide();
     }
 
     @Override
@@ -329,7 +330,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
         playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
         playSound(SoundEvents.ITEM_BREAK, 1.0F, 1.0F);
         InteractionHand hand = player.getMainHandItem() == shears ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
-        ArmorDurabilityCompat.damageHeld(shears, 5, player, hand);
+        DurabilityCompat.damageHeld(shears, 5, player, hand);
         sheared = true;
         return drops;
     }

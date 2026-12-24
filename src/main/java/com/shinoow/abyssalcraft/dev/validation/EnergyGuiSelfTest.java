@@ -19,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -63,11 +62,11 @@ public final class EnergyGuiSelfTest {
         TestEnergyPedestal serverPedestal = new TestEnergyPedestal();
         TestEnergyPedestal clientPedestal = new TestEnergyPedestal();
         serverPedestal.setStoredItem(input.copy());
-        applyUpdateTag(clientPedestal, updateTag(serverPedestal, registries), registries);
+        clientPedestal.read(serverPedestal.write(registries));
         require(!clientPedestal.getStoredItem().isEmpty(),
             "Energy Pedestal update tag did not populate the client slot");
         serverPedestal.setStoredItem(ItemStack.EMPTY);
-        applyUpdateTag(clientPedestal, updateTag(serverPedestal, registries), registries);
+        clientPedestal.read(serverPedestal.write(registries));
         require(clientPedestal.getStoredItem().isEmpty(),
             "Energy Pedestal empty update tag retained the stale client item");
 
@@ -121,23 +120,6 @@ public final class EnergyGuiSelfTest {
         if (!condition) throw new IllegalStateException(message);
     }
 
-    private static CompoundTag updateTag(TestEnergyPedestal pedestal, HolderLookup.Provider registries) {
-        //? if >=1.21 {
-        /*return pedestal.getUpdateTag(registries);
-        *///?} else {
-        return pedestal.getUpdateTag();
-        //?}
-    }
-
-    private static void applyUpdateTag(TestEnergyPedestal pedestal, CompoundTag tag,
-                                       HolderLookup.Provider registries) {
-        //? if >=1.21 {
-        /*pedestal.handleUpdateTag(tag, registries);
-        *///?} else {
-        pedestal.handleUpdateTag(tag);
-        //?}
-    }
-
     private static final class TestEnergyContainer extends EnergyContainerBlockEntity {
         private TestEnergyContainer() {
             super(BlockPos.ZERO, EnergyBlocks.ENERGY_CONTAINERS.get(0).get().defaultBlockState());
@@ -158,6 +140,14 @@ public final class EnergyGuiSelfTest {
 
         private int renderUpdates() {
             return renderUpdates;
+        }
+
+        private DataReader write(HolderLookup.Provider registries) {
+            return DataCompat.written(registries, this::saveData);
+        }
+
+        private void read(DataReader saved) {
+            loadData(saved);
         }
     }
 

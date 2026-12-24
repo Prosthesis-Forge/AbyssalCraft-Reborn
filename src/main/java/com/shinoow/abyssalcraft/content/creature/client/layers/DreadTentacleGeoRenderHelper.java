@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.client.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.content.creature.client.effect.DreadTentacleAnimations;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
@@ -31,15 +31,10 @@ public final class DreadTentacleGeoRenderHelper {
                        float anchorX, float anchorY, float anchorZ, boolean flipHorizontal) {
         state.update(ageInTicks, limbSwing, limbSwingAmount, anchorX, anchorY, anchorZ);
         RenderType renderType = RenderType.entityCutoutNoCull(TEXTURE);
-        VertexConsumer buffer = buffers.getBuffer(renderType);
         poseStack.pushPose();
         if (flipHorizontal) poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
         poseStack.translate(-0.5F, -0.51F, -0.5F);
-        //? if >=1.21 {
-        /*renderer.render(poseStack, state, buffers, renderType, buffer, packedLight, partialTick);
-        *///?} else {
-        renderer.render(poseStack, state, buffers, renderType, buffer, packedLight);
-        //?}
+        ModelRenderCompat.render(renderer, state, poseStack, buffers, renderType, packedLight, partialTick);
         poseStack.popPose();
     }
 

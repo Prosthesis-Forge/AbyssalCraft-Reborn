@@ -23,7 +23,7 @@ public final class EnergyBlockItem extends BlockItem {
     protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, Player player,
                                                    ItemStack stack, BlockState state) {
         boolean updated = super.updateCustomBlockEntityTag(pos, level, player, stack, state);
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof IEnergyContainer container) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IEnergyContainer container) {
             container.setEnergy(ItemDataCompat.getFloat(stack, EnergyDropBlock.ENERGY_KEY));
             return true;
         }

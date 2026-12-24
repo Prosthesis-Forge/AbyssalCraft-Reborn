@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.knowledge;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.energy.place.StructureHandler;
 
 import net.minecraft.core.BlockPos;
@@ -45,11 +46,11 @@ public final class NecronomiconActions {
 
     private static InteractionResult run(Action action, Player player, Level level, BlockPos pos, int bookType,
                                          InteractionHand hand) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             action.executor().execute(player, level, pos, bookType, hand);
             if (player instanceof ServerPlayer serverPlayer) KnowledgeHooks.onAction(serverPlayer, action.id());
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     /** The ids in the order the actions are tried. */

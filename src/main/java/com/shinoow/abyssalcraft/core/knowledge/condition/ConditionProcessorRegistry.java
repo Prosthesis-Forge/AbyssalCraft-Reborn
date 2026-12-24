@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.core.knowledge.condition;
 
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import java.util.HashMap;
 import java.util.Map;
@@ -87,7 +88,7 @@ public final class ConditionProcessorRegistry {
                 return false;
             }
             KnowledgePredicate predicate = (KnowledgePredicate) c.getConditionObject();
-            Registry<Biome> biomes = p.level().registryAccess().registryOrThrow(Registries.BIOME);
+            Registry<Biome> biomes = RegistryCompat.registry(p.level(), Registries.BIOME);
             for (String trigger : d.learned(KnowledgeTopic.BIOME)) {
                 if (matchesRegistered(predicate, trigger, biomes)) {
                     return true;

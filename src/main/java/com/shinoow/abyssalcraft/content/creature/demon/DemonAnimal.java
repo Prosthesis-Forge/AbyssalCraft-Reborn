@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.demon;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
@@ -61,7 +63,7 @@ public class DemonAnimal extends ACMob {
         super.tick();
         if (isOnFire() && fireEnabled()) canBurn = true;
         if (canBurn && isInWaterRainOrBubble()) canBurn = false;
-        if (!level().isClientSide && fireEnabled()) {
+        if (!level().isClientSide() && fireEnabled()) {
             if (!canBurn && hasFlammableBlock()) canBurn = true;
             if (canBurn) spreadFire();
         }
@@ -73,17 +75,8 @@ public class DemonAnimal extends ACMob {
         if (fireEnabled() && held.is(Items.FLINT_AND_STEEL) && !canBurn) {
             player.playSound(SoundEvents.FLINTANDSTEEL_USE, 1.0F, getRandom().nextFloat() * 0.4F + 0.8F);
             canBurn = true;
-            if (!level().isClientSide) {
-                //? if <1.21 {
-                held.hurtAndBreak(1, player, entity -> entity.broadcastBreakEvent(hand));
-                //?} else {
-                /*held.hurtAndBreak(1, (net.minecraft.server.level.ServerLevel) level(), player,
-                    item -> player.onEquippedItemBroken(item, hand == InteractionHand.MAIN_HAND
-                        ? net.minecraft.world.entity.EquipmentSlot.MAINHAND
-                        : net.minecraft.world.entity.EquipmentSlot.OFFHAND));
-                *///?}
-            }
-            return InteractionResult.sidedSuccess(level().isClientSide);
+            if (!level().isClientSide()) DurabilityCompat.damageHeld(held, 1, player, hand);
+            return InteractionCompat.success(level());
         }
         return super.mobInteract(player, hand);
     }

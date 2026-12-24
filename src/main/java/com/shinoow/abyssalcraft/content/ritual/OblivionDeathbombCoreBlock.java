@@ -1,9 +1,10 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.content.creature.misc.PrimedODB;
-import com.shinoow.abyssalcraft.platform.item.ArmorDurabilityCompat;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
 import net.minecraft.core.BlockPos;
@@ -54,15 +55,15 @@ public final class OblivionDeathbombCoreBlock extends InteractiveBlockCompat {
     protected InteractionResult onUseItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand) {
         if (!stack.is(Items.FLINT_AND_STEEL) && !stack.is(Items.FIRE_CHARGE)) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             prime(level, pos, player);
             if (stack.is(Items.FLINT_AND_STEEL)) {
-                ArmorDurabilityCompat.damageHeld(stack, 1, player, hand);
+                DurabilityCompat.damageHeld(stack, 1, player, hand);
             } else if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override
@@ -72,13 +73,13 @@ public final class OblivionDeathbombCoreBlock extends InteractiveBlockCompat {
 
     @Override
     public void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
-        if (!level.isClientSide && projectile.isOnFire()) {
+        if (!level.isClientSide() && projectile.isOnFire()) {
             prime(level, hit.getBlockPos(), projectile.getOwner() instanceof LivingEntity owner ? owner : null);
         }
     }
 
     private static void prime(Level level, BlockPos pos, LivingEntity owner) {
-        if (level.isClientSide || ACConfig.no_odb_explosions.get() || !level.getBlockState(pos).is(RitualBlocks.ODB_CORE.get())) {
+        if (level.isClientSide() || ACConfig.no_odb_explosions.get() || !level.getBlockState(pos).is(RitualBlocks.ODB_CORE.get())) {
             return;
         }
         PrimedODB primed = MiscEntities.PRIMED_ODB_CORE.get().create(level);

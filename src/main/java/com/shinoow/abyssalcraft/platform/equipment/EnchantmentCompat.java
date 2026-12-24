@@ -36,7 +36,7 @@ public final class EnchantmentCompat {
 
         /** Custom category matching the production Staff of Rending item family. */
     private static final EnchantmentCategory STAFF_OF_RENDING =
-                EnchantmentCategory.create("abyssalcraft_staff_of_rending", EnchantmentCompat::isStaffOfRending);
+                EnchantmentCategory.create("abyssalcraft_staff_of_rending", StaffOfRendingItem.class::isInstance);
 
     static {
         // (rarity, category, slot, minCostBase, minCostPerLevel, costRange, maxLevel) -- faithful 1.12.2.
@@ -57,11 +57,7 @@ public final class EnchantmentCompat {
         ENCHANTMENTS.register((IEventBus) modBus);
     }
 
-    public static boolean isStaffOfRending(net.minecraft.world.item.Item item) {
-        return item instanceof StaffOfRendingItem;
-    }
-
-        public static ItemStack enchantedBook(net.minecraft.core.HolderLookup.Provider registries,
+    public static ItemStack enchantedBook(net.minecraft.core.HolderLookup.Provider registries,
             net.minecraft.resources.ResourceKey<Enchantment> key, int level) {
         Enchantment enchantment = net.minecraft.core.registries.BuiltInRegistries.ENCHANTMENT.get(key.location());
         if (enchantment == null) {

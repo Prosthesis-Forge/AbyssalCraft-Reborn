@@ -1,17 +1,12 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.platform.block.PickBlockCompat;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
-//? if >=1.21 {
-/*import net.minecraft.world.level.LevelReader;
-*///?} else {
-import net.minecraft.world.level.BlockGetter;
-//?}
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -22,7 +17,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import java.util.List;
 
 /** Internal master block formed from monolith stone when a Place of Power activates. */
-public final class PlaceOfPowerBaseBlock extends Block implements EntityBlock {
+public final class PlaceOfPowerBaseBlock extends PickBlockCompat implements EntityBlock {
 
     public PlaceOfPowerBaseBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -36,18 +31,13 @@ public final class PlaceOfPowerBaseBlock extends Block implements EntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide || type != EnergyBlocks.PLACE_OF_POWER_BASE_BE.get()
+        return level.isClientSide() || type != EnergyBlocks.PLACE_OF_POWER_BASE_BE.get()
             ? null
             : TickingBlockEntity.serverTicker();
     }
 
-    //? if >=1.21 {
-    /*@Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-    *///?} else {
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
-    //?}
+    protected ItemStack pickedItem() {
         return new ItemStack(BaseBlocks.MONOLITH_STONE.get());
     }
 

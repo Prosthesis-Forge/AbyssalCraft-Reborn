@@ -79,7 +79,7 @@ public final class DisruptionHandler {
      * (PS-1 {@code DisruptionMessage}, handler currently a stub) is deferred to that message's wiring.
      */
     public void generate(DeityType deity, Level level, BlockPos pos, List<Player> players) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         Disruption disruption = getRandom(deity, level.random);

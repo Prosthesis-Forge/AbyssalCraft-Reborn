@@ -57,7 +57,7 @@ public class DeityStatueBlock extends Block implements EntityBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide || type != EnergyBlocks.DEITY_STATUE_BE.get()) {
+        if (level.isClientSide() || type != EnergyBlocks.DEITY_STATUE_BE.get()) {
             return null;
         }
         return TickingBlockEntity.serverTicker();

@@ -4,8 +4,8 @@ import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 import net.minecraft.client.model.PlayerModel;
@@ -48,19 +48,14 @@ public final class StarSpawnTentacleLayer
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
         if (player.isInvisible() || !isStarSpawn(player)) return;
 
-                    state.ageInTicks = player.tickCount + partialTick;
+        state.ageInTicks = player.tickCount + partialTick;
         poseStack.pushPose();
         if (player.isCrouching()) poseStack.translate(0.0F, 0.24F, 0.0F);
         getParentModel().head.translateAndRotate(poseStack);
         poseStack.translate(0.0F, -0.22F, 0.0F);
-                    poseStack.translate(-0.5F, -0.51F, -0.5F);
-                    RenderType renderType = RenderType.entityCutoutNoCull(TEXTURE);
-        VertexConsumer consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-                    //? if >=1.21 {
-                    /*renderer.render(poseStack, state, buffer, renderType, consumer, packedLight, partialTick);
-                    *///?} else {
-                    renderer.render(poseStack, state, buffer, renderType, consumer, packedLight);
-                    //?}
+        poseStack.translate(-0.5F, -0.51F, -0.5F);
+        ModelRenderCompat.render(renderer, state, poseStack, buffer, RenderType.entityCutoutNoCull(TEXTURE),
+            packedLight, partialTick);
         poseStack.popPose();
     }
 

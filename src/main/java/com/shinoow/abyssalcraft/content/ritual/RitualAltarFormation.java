@@ -37,7 +37,7 @@ public final class RitualAltarFormation {
     }
 
     public static void create(Level level, BlockPos center) {
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
         level.setBlock(center, RitualBlocks.RITUAL_ALTAR.get().defaultBlockState(), 3);
         for (BlockPos offset : PEDESTAL_OFFSETS) {
             level.setBlock(center.offset(offset), RitualBlocks.RITUAL_PEDESTAL.get().defaultBlockState(), 3);

@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.guide.client;
 import java.util.function.UnaryOperator;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.shinoow.abyssalcraft.platform.guide.PageComponentCompat;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
@@ -12,11 +13,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import vazkii.patchouli.api.IComponentRenderContext;
-import vazkii.patchouli.api.ICustomComponent;
-import vazkii.patchouli.api.IVariable;
 
 /** Patchouli template component for server-validated page study and Spellbook actions. */
-public final class PatchouliActionComponent implements ICustomComponent {
+public final class PatchouliActionComponent extends PageComponentCompat {
 
     private String action = "";
     private String page = "";
@@ -61,20 +60,10 @@ public final class PatchouliActionComponent implements ICustomComponent {
         return false;
     }
 
-    //? if >=1.21 {
-    /*@Override
-    public void onVariablesAvailable(UnaryOperator<IVariable> lookup,
-                                     net.minecraft.core.HolderLookup.Provider registries) {
-        action = lookup.apply(IVariable.wrap(action, registries)).asString();
-        page = lookup.apply(IVariable.wrap(page, registries)).asString();
-        dispatched = false;
-    }
-    *///?} else {
     @Override
-    public void onVariablesAvailable(UnaryOperator<IVariable> lookup) {
-        action = lookup.apply(IVariable.wrap(action)).asString();
-        page = lookup.apply(IVariable.wrap(page)).asString();
+    protected void resolve(UnaryOperator<String> lookup) {
+        action = lookup.apply(action);
+        page = lookup.apply(page);
         dispatched = false;
     }
-    //?}
 }

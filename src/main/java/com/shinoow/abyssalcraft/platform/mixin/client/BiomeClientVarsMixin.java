@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.mixin.client;
 
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.core.client.ClientVarsConsumers;
 
 import net.minecraft.client.Minecraft;
@@ -38,7 +39,7 @@ public abstract class BiomeClientVarsMixin {
     private int color(String channel, int fallback) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null) return fallback;
-        ResourceLocation id = minecraft.level.registryAccess().registryOrThrow(Registries.BIOME)
+        ResourceLocation id = RegistryCompat.registry(minecraft.level, Registries.BIOME)
             .getKey((Biome) (Object) this);
         return ClientVarsConsumers.biomeColor(id, channel, fallback);
     }

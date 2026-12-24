@@ -21,7 +21,7 @@ public final class RendingPedestalBlockItem extends BlockItem {
     protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, Player player,
                                                    ItemStack stack, BlockState state) {
         boolean updated = super.updateCustomBlockEntityTag(pos, level, player, stack, state);
-        if (!level.isClientSide
+        if (!level.isClientSide()
             && level.getBlockEntity(pos) instanceof RendingPedestalBlockEntity pedestal) {
             pedestal.setEnergy(ItemDataCompat.getFloat(stack, "PotEnergy"));
             for (RendingEnergyType type : RendingEnergyType.values()) {

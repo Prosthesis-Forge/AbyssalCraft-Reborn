@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.spell;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.spell.ManifestSpell;
 import com.shinoow.abyssalcraft.core.spell.ScrollType;
@@ -33,11 +34,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
-//? if <1.21 {
-import net.minecraft.world.entity.MobType;
-//?} else {
-/*import net.minecraft.tags.EntityTypeTags;
-*///?}
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
@@ -134,13 +130,7 @@ public final class SpellBehaviors {
     }
 
     private static boolean undeathToDust(ManifestSpell spell, SpellCastContext context, LivingEntity target) {
-        return
-            //? if <1.21 {
-            target.getMobType() == MobType.UNDEAD
-            //?} else {
-            /*target.getType().is(EntityTypeTags.UNDEAD)
-            *///?}
-            && !CreatureKinds.isBoss(target);
+        return CreatureTraits.isUndead(target) && !CreatureKinds.isBoss(target);
     }
 
     private static boolean teleportHostiles(ManifestSpell spell, SpellCastContext context, LivingEntity target) {

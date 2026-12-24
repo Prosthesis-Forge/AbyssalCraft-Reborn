@@ -45,12 +45,12 @@ public abstract class InteractiveBlockCompat extends Block {
             return ItemInteractionResult.CONSUME;
         }
         InteractionResult itemResult = onUseItem(stack, state, level, pos, player, hand);
-        if (itemResult.consumesAction()) return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        if (itemResult.consumesAction()) return ItemInteractionResult.sidedSuccess(level.isClientSide());
         if (!invokesBlockForHeldItem(false, acceptsHeldItem())) {
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
         return onUseAcceptedItem(stack, state, level, pos, player, hand).consumesAction()
-            ? ItemInteractionResult.sidedSuccess(level.isClientSide)
+            ? ItemInteractionResult.sidedSuccess(level.isClientSide())
             : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
     *///?} else {

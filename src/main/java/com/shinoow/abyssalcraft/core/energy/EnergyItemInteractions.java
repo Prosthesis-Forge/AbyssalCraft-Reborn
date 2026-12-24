@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.core.energy;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +18,7 @@ public final class EnergyItemInteractions {
         }
         int slot = context.getPlayer() != null && context.getPlayer().isShiftKeyDown() ? 1 : 0;
         if (!container.getItem(slot).isEmpty()) return InteractionResult.PASS;
-        if (!context.getLevel().isClientSide) {
+        if (!context.getLevel().isClientSide()) {
             ItemStack held = context.getItemInHand();
             ItemStack placed = held.copyWithCount(1);
             container.setItem(slot, placed);
@@ -25,6 +27,6 @@ public final class EnergyItemInteractions {
                 held.shrink(1);
             }
         }
-        return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+        return InteractionCompat.success(context.getLevel());
     }
 }

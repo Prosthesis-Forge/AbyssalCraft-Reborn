@@ -39,7 +39,7 @@ public final class ManifestRitual extends Ritual {
 
     @Override
     public void complete(Level level, BlockPos altar, Player player) {
-        if (level.isClientSide || !(level.getBlockEntity(altar) instanceof RitualHost host)) return;
+        if (level.isClientSide() || !(level.getBlockEntity(altar) instanceof RitualHost host)) return;
         switch (manifest.kind()) {
             case INFUSION, CREATION -> host.setRitualCenter(result(host.ritualCenter()));
             case TRANSFORMATION -> host.fillRitualPedestals(result(ItemStack.EMPTY));

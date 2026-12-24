@@ -104,7 +104,7 @@ public final class MaterializerMenu extends AbstractContainerMenu {
 
     private void refreshResults() {
         if (!(machine instanceof MaterializerBlockEntity blockEntity) || blockEntity.getLevel() == null) return;
-        if (blockEntity.getLevel().isClientSide) return;
+        if (blockEntity.getLevel().isClientSide()) return;
         List<DataRecipeCompat.Entry<MaterializationRecipe>> available = blockEntity.availableRecipes();
         int maxPage = Math.max(0, (available.size() - 1) / RESULT_COUNT);
         pages.set(1, maxPage);

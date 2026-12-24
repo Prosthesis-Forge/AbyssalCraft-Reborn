@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
@@ -37,7 +38,7 @@ public final class SacrificialAltarBlock extends TieredEnergyBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide || type != EnergyBlocks.SACRIFICIAL_ALTAR_BE.get()
+        return level.isClientSide() || type != EnergyBlocks.SACRIFICIAL_ALTAR_BE.get()
             ? null
             : TickingBlockEntity.serverTicker();
     }
@@ -73,24 +74,24 @@ public final class SacrificialAltarBlock extends TieredEnergyBlock {
         }
         ItemStack stored = altar.getStoredItem();
         if (!stored.isEmpty()) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 altar.setStoredItem(ItemStack.EMPTY);
                 if (!player.addItem(stored)) player.drop(stored, false);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionCompat.success(level);
         }
         if (held.getItem() instanceof IEnergyContainerItem) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 altar.setStoredItem(held.copyWithCount(1));
                 if (!player.getAbilities().instabuild) held.shrink(1);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionCompat.success(level);
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                 "message.abyssalcraft.energy.status", (int) altar.getContainedEnergy(), altar.getMaxEnergy()), true);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override

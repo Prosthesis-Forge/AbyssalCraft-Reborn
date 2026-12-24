@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
-import com.shinoow.abyssalcraft.platform.item.ArmorDurabilityCompat;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
@@ -29,12 +29,12 @@ public final class ShoggothOozeBlock extends SnowLayerBlock {
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (entity instanceof AbstractShoggoth) return;
         entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.4D, 1.0D, 0.4D));
-        if (!level.isClientSide && entity instanceof LivingEntity living) {
+        if (!level.isClientSide() && entity instanceof LivingEntity living) {
             if (living.tickCount % 60 == 0) {
-                ArmorDurabilityCompat.damage(living.getItemBySlot(EquipmentSlot.LEGS), 1, living, EquipmentSlot.LEGS);
+                DurabilityCompat.damage(living.getItemBySlot(EquipmentSlot.LEGS), 1, living, EquipmentSlot.LEGS);
             }
             if (living.tickCount % 40 == 0) {
-                ArmorDurabilityCompat.damage(living.getItemBySlot(EquipmentSlot.FEET), 1, living, EquipmentSlot.FEET);
+                DurabilityCompat.damage(living.getItemBySlot(EquipmentSlot.FEET), 1, living, EquipmentSlot.FEET);
             }
         }
     }

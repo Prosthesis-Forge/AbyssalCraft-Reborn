@@ -33,7 +33,7 @@ public final class CoraliumSquid extends Squid implements RangedAttackMob {
 
     @Override
     public void push(Entity entity) {
-        if (!level().isClientSide && entity instanceof LivingEntity living && !EffectHooks.isCoraliumImmune(living)) {
+        if (!level().isClientSide() && entity instanceof LivingEntity living && !EffectHooks.isCoraliumImmune(living)) {
             living.addEffect(MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, 100, 0));
         }
         super.push(entity);
@@ -42,7 +42,7 @@ public final class CoraliumSquid extends Squid implements RangedAttackMob {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level().isClientSide) return;
+        if (level().isClientSide()) return;
         LivingEntity target = getTarget();
         if (target == null) {
             Player player = level().getNearestPlayer(this, 7.0D);

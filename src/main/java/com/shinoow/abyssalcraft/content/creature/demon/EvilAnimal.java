@@ -76,7 +76,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide && kind == AnimalKind.SHEEP && killedPlayerId != null && tickCount % 100 == 0) {
+        if (!level().isClientSide() && kind == AnimalKind.SHEEP && killedPlayerId != null && tickCount % 100 == 0) {
             syncKilledPlayer();
         }
     }

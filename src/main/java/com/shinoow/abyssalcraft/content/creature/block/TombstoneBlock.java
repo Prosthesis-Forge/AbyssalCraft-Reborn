@@ -37,7 +37,7 @@ public final class TombstoneBlock extends DecoFacingBlock implements EntityBlock
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        if (level.isClientSide || type != TombstoneBlocks.BLOCK_ENTITY.get()) return null;
+        if (level.isClientSide() || type != TombstoneBlocks.BLOCK_ENTITY.get()) return null;
         return (BlockEntityTicker<T>) (BlockEntityTicker<TombstoneBlockEntity>)
             (tickerLevel, pos, tickerState, tombstone) ->
                 TombstoneBlockEntity.serverTick((ServerLevel) tickerLevel, pos, tickerState, tombstone);

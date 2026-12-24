@@ -46,7 +46,7 @@ public final class ShoggothBiomassBlock extends Block implements EntityBlock {
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        if (level.isClientSide || type != ShoggothBlocks.SHOGGOTH_BIOMASS_BE.get()) return null;
+        if (level.isClientSide() || type != ShoggothBlocks.SHOGGOTH_BIOMASS_BE.get()) return null;
         return (BlockEntityTicker<T>) (BlockEntityTicker<ShoggothBiomassBlockEntity>)
             (tickerLevel, pos, tickerState, biomass) ->
                 ShoggothBiomassBlockEntity.serverTick((ServerLevel) tickerLevel, pos, tickerState, biomass);

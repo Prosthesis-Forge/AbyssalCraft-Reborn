@@ -4,10 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
 import com.shinoow.abyssalcraft.core.client.hud.ClientVarsManager;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.equipment.client.ArmorRenderCompat;
 import com.shinoow.abyssalcraft.core.client.ModModelLayers;
 
 import net.minecraft.client.model.geom.ModelPart;
@@ -42,8 +42,8 @@ public final class ImplosionRenderer extends EntityRenderer<Implosion> {
             poseStack.mulPose(Axis.YP.rotationDegrees(index * 60.0F));
             poseStack.mulPose(Axis.ZP.rotationDegrees(index * 37.0F + age));
             poseStack.scale(scale, scale, scale);
-            ArmorRenderCompat.renderPart(quad, poseStack, consumer, 15728880, OverlayTexture.NO_OVERLAY,
-                ClientVarsManager.get().implosionColor());
+            ModelRenderCompat.render(quad, poseStack, consumer, 15728880, OverlayTexture.NO_OVERLAY,
+                ModelRenderCompat.opaque(ClientVarsManager.get().implosionColor()));
             poseStack.popPose();
         }
         poseStack.popPose();

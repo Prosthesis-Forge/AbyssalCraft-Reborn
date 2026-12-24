@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
@@ -50,11 +51,11 @@ public final class SealingLockBlock extends InteractiveBlockCompat implements En
         if (!state.getValue(LOCKED)) return InteractionResult.PASS;
         ItemStack held = player.getMainHandItem();
         if (!held.is(RitualItems.SEALING_KEY.get())) return InteractionResult.PASS;
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof SealingLockBlockEntity lock) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof SealingLockBlockEntity lock) {
             lock.unlock();
             level.setBlock(pos, state.setValue(LOCKED, false), 3);
             if (!player.getAbilities().instabuild) held.shrink(1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 }

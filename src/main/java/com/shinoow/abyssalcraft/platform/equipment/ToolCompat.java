@@ -14,7 +14,6 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
-import com.shinoow.abyssalcraft.content.equipment.SoulReaperItem;
 
 /**
  * Compat: tool tiers + tool items (vanilla axis).
@@ -81,11 +80,6 @@ public final class ToolCompat {
         //?}
     }
 
-    public static Item soulReaper(Item.Properties props) {
-        return new SoulReaperItem(weaponTier(2000, 26.0F, 0,
-            () -> Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ACRef.id("shadow_gem")))), props);
-    }
-
     public static Tier weaponTier(int uses, float attackBonus, int enchantValue, Supplier<Ingredient> repair) {
         return new Tier() {
             @Override public int getUses() { return uses; }
@@ -106,21 +100,7 @@ public final class ToolCompat {
 
     /** The legacy Cudgel: 1500 durability, +19 attack, -2.4 speed, bone repair and no enchanting. */
     public static Item cudgel(Item.Properties props) {
-        Tier tier = new Tier() {
-            @Override public int getUses() { return 1500; }
-            @Override public float getSpeed() { return 1.0F; }
-            @Override public float getAttackDamageBonus() { return 0.0F; }
-            @Override public int getEnchantmentValue() { return 0; }
-            @Override public Ingredient getRepairIngredient() { return Ingredient.of(net.minecraft.world.item.Items.BONE); }
-            //? if >=1.21 {
-            /*@Override public net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> getIncorrectBlocksForDrops() {
-                return net.minecraft.tags.BlockTags.INCORRECT_FOR_WOODEN_TOOL;
-            }
-            *///?} else {
-            @Override public int getLevel() { return 0; }
-            @Override public net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> getTag() { return null; }
-            //?}
-        };
+        Tier tier = weaponTier(1500, 0.0F, 0, () -> Ingredient.of(net.minecraft.world.item.Items.BONE));
         //? if >=1.21 {
         /*return new SwordItem(tier, props.attributes(SwordItem.createAttributes(tier, 19, -2.4F))) {
             @Override public boolean isEnchantable(ItemStack stack) { return false; }

@@ -8,7 +8,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -16,15 +15,16 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
 /** Tiered Gateway Key with a persistent, server-validated target dimension. */
-public final class GatewayKeyItem extends TooltipCompat {
+public final class GatewayKeyItem extends ItemCompat {
 
     private static final String DESTINATION_KEY = "GatewayDestination";
 
@@ -43,11 +43,11 @@ public final class GatewayKeyItem extends TooltipCompat {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
         ItemStack key = player.getItemInHand(hand);
-        if (!player.isShiftKeyDown()) return InteractionResultHolder.pass(key);
-        if (!level.isClientSide) cycleAndNotify(key, player);
-        return InteractionResultHolder.sidedSuccess(key, level.isClientSide);
+        if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!level.isClientSide()) cycleAndNotify(key, player);
+        return InteractionCompat.success(level);
     }
 
     @Override
@@ -55,8 +55,8 @@ public final class GatewayKeyItem extends TooltipCompat {
         Player player = context.getPlayer();
         if (player == null) return InteractionResult.PASS;
         if (player.isShiftKeyDown()) {
-            if (!context.getLevel().isClientSide) cycleAndNotify(context.getItemInHand(), player);
-            return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+            if (!context.getLevel().isClientSide()) cycleAndNotify(context.getItemInHand(), player);
+            return InteractionCompat.success(context.getLevel());
         }
         if (!(context.getLevel() instanceof ServerLevel server)) {
             return InteractionResult.sidedSuccess(true);

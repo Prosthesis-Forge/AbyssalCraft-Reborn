@@ -18,7 +18,7 @@ public final class DisplaceEntitiesDisruption extends Disruption {
 
     @Override
     public void disrupt(Level level, BlockPos pos, List<Player> players) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(16.0));

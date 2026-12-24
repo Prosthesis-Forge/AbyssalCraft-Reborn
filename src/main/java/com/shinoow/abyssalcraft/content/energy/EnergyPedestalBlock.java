@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 
@@ -53,7 +54,7 @@ public class EnergyPedestalBlock extends TieredEnergyBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide || type != EnergyBlocks.ENERGY_PEDESTAL_BE.get()
+        return level.isClientSide() || type != EnergyBlocks.ENERGY_PEDESTAL_BE.get()
             ? null
             : TickingBlockEntity.serverTicker();
     }
@@ -90,18 +91,18 @@ public class EnergyPedestalBlock extends TieredEnergyBlock {
         ItemStack stored = pedestal.getStoredItem();
         return switch (displayedItemAction(!stored.isEmpty(), !held.isEmpty())) {
             case TAKE -> {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     pedestal.setStoredItem(ItemStack.EMPTY);
                     if (!player.addItem(stored)) player.drop(stored, false);
                 }
-                yield InteractionResult.sidedSuccess(level.isClientSide);
+                yield InteractionCompat.success(level);
             }
             case STORE -> {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     pedestal.setStoredItem(held.copyWithCount(1));
                     if (!player.getAbilities().instabuild) held.shrink(1);
                 }
-                yield InteractionResult.sidedSuccess(level.isClientSide);
+                yield InteractionCompat.success(level);
             }
             case NONE -> InteractionResult.PASS;
         };

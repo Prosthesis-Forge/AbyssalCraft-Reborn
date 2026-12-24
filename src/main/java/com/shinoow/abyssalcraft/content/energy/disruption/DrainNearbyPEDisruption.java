@@ -25,7 +25,7 @@ public final class DrainNearbyPEDisruption extends Disruption {
 
     @Override
     public void disrupt(Level level, BlockPos pos, List<Player> players) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         int drainedCollectors = level.getBlockEntity(pos) instanceof IEnergyManipulator manipulator

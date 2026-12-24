@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.dev.validation.world;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+
 import java.lang.management.ManagementFactory;
 import java.util.ArrayList;
 import java.util.List;
@@ -113,7 +115,7 @@ public final class WorldgenPerformanceSampler {
                         minimumSurface = Math.min(minimumSurface, surface);
                         maximumSurface = Math.max(maximumSurface, surface);
                         if ("DL".equals(dimName)
-                            && level.getBlockState(new BlockPos(worldX, level.getMinBuildHeight(), worldZ)).isAir()) {
+                            && level.getBlockState(new BlockPos(worldX, LevelCompat.bottom(level), worldZ)).isAir()) {
                             floorAir++;
                         }
                     }
@@ -143,7 +145,7 @@ public final class WorldgenPerformanceSampler {
         long p50Ms = p50 / 1_000_000;
         long p95Ms = p95 / 1_000_000;
         int maximumAllowedSurface = "AW".equals(dimName) ? 160 : 192;
-        boolean terrainPassed = minimumSurface > level.getMinBuildHeight()
+        boolean terrainPassed = minimumSurface > LevelCompat.bottom(level)
             && maximumSurface < maximumAllowedSurface
             && (!"DL".equals(dimName) || minimumSurface >= 56 && floorAir == 0);
         boolean correct = warnings == 0 && sorted.length == route.length && terrainPassed;
@@ -166,7 +168,7 @@ public final class WorldgenPerformanceSampler {
 
     private static int stableSurfaceHeight(ServerLevel level, int x, int z) {
         int height = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-        for (int y = height - 1; y >= level.getMinBuildHeight() + 3; y--) {
+        for (int y = height - 1; y >= LevelCompat.bottom(level) + 3; y--) {
             boolean continuous = true;
             for (int depth = 0; depth < 4; depth++) {
                 if (level.getBlockState(new BlockPos(x, y - depth, z)).isAir()) {
@@ -176,7 +178,7 @@ public final class WorldgenPerformanceSampler {
             }
             if (continuous) return y + 1;
         }
-        return level.getMinBuildHeight();
+        return LevelCompat.bottom(level);
     }
 
     @Name("abyssalcraft.WorldgenChunkSample")

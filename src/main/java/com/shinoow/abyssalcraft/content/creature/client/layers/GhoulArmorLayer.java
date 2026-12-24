@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.client.layers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.content.creature.client.model.GhoulArmorModel;
 import com.shinoow.abyssalcraft.content.creature.client.model.GhoulModel;
 import com.shinoow.abyssalcraft.content.equipment.client.MonsterArmorVisuals;
@@ -59,10 +60,12 @@ public final class GhoulArmorLayer<T extends Mob> extends RenderLayer<T, GhoulMo
         MonsterArmorVisuals.LayerData visual = MonsterArmorVisuals.resolve("ghoul", stack, slot);
         RenderType baseType = RenderType.armorCutoutNoCull(visual.texture());
         VertexConsumer base = ArmorRenderCompat.armorBuffer(buffers, baseType, stack.hasFoil());
-        ArmorRenderCompat.render(model, poseStack, base, packedLight, OverlayTexture.NO_OVERLAY, visual.color());
+        ModelRenderCompat.render(model, poseStack, base, packedLight, OverlayTexture.NO_OVERLAY,
+            ModelRenderCompat.opaque(visual.color()));
         if (visual.overlay() != null) {
             VertexConsumer overlay = buffers.getBuffer(RenderType.armorCutoutNoCull(visual.overlay()));
-            ArmorRenderCompat.render(model, poseStack, overlay, packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFF);
+            ModelRenderCompat.render(model, poseStack, overlay, packedLight, OverlayTexture.NO_OVERLAY,
+                ModelRenderCompat.WHITE);
         }
     }
 }

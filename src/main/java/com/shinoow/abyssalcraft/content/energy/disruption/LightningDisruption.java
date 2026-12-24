@@ -26,7 +26,7 @@ public final class LightningDisruption extends Disruption {
 
     @Override
     public void disrupt(Level level, BlockPos pos, List<Player> players) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);

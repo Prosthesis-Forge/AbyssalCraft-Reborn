@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.UnaryOperator;
 
+import com.shinoow.abyssalcraft.platform.guide.PageComponentCompat;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -31,11 +32,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import vazkii.patchouli.api.IComponentRenderContext;
-import vazkii.patchouli.api.ICustomComponent;
-import vazkii.patchouli.api.IVariable;
 
 /** Renders authoritative ritual, spell, and Place of Power manifests inside Patchouli. */
-public final class PatchouliManifestComponent implements ICustomComponent {
+public final class PatchouliManifestComponent extends PageComponentCompat {
 
     private String kind = "";
     private String id = "";
@@ -279,22 +278,11 @@ public final class PatchouliManifestComponent implements ICustomComponent {
         return value == (int) value ? Integer.toString((int) value) : Float.toString(value);
     }
 
-    //? if >=1.21 {
-    /*@Override
-    public void onVariablesAvailable(UnaryOperator<IVariable> lookup,
-                                     net.minecraft.core.HolderLookup.Provider registries) {
-        kind = lookup.apply(IVariable.wrap(kind, registries)).asString();
-        id = lookup.apply(IVariable.wrap(id, registries)).asString();
-        page = lookup.apply(IVariable.wrap(page, registries)).asString();
-        dispatched = false;
-    }
-    *///?} else {
     @Override
-    public void onVariablesAvailable(UnaryOperator<IVariable> lookup) {
-        kind = lookup.apply(IVariable.wrap(kind)).asString();
-        id = lookup.apply(IVariable.wrap(id)).asString();
-        page = lookup.apply(IVariable.wrap(page)).asString();
+    protected void resolve(UnaryOperator<String> lookup) {
+        kind = lookup.apply(kind);
+        id = lookup.apply(id);
+        page = lookup.apply(page);
         dispatched = false;
     }
-    //?}
 }

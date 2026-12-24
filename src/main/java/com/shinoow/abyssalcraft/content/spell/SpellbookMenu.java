@@ -220,7 +220,7 @@ public final class SpellbookMenu extends AbstractContainerMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
-        if (!player.level().isClientSide) clearContainer(player, inputs);
+        if (!player.level().isClientSide()) clearContainer(player, inputs);
     }
 
     private final class ResultSlot extends Slot {

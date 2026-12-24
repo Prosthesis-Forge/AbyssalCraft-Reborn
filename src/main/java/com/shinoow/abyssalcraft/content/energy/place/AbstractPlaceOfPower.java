@@ -49,7 +49,7 @@ abstract class AbstractPlaceOfPower implements IPlaceOfPower {
 
     @Override
     public final void construct(Level level, BlockPos pos) {
-        if (level.isClientSide || !isValid(level, pos, false)) {
+        if (level.isClientSide() || !isValid(level, pos, false)) {
             return;
         }
         level.setBlock(pos, EnergyBlocks.PLACE_OF_POWER_BASE.get().defaultBlockState(), 3);

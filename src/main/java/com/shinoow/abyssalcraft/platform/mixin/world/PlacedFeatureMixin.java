@@ -13,6 +13,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.content.world.WorldgenConfigGate;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 
@@ -23,7 +24,7 @@ public abstract class PlacedFeatureMixin {
     private void abyssalcraft$applyConfigGate(WorldGenLevel level, ChunkGenerator chunkGenerator,
                                                RandomSource random, BlockPos origin,
                                                CallbackInfoReturnable<Boolean> callback) {
-        ResourceLocation id = level.registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+        ResourceLocation id = RegistryCompat.registry(level, Registries.PLACED_FEATURE)
             .getKey((PlacedFeature) (Object) this);
         boolean configuredOre = id != null && "abyssalcraft".equals(id.getNamespace())
             && (id.getPath().startsWith("ore_") || id.getPath().equals("coralium_swamp_ores"));

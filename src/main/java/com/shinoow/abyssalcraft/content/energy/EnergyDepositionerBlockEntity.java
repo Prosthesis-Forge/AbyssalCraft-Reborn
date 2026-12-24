@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
@@ -165,7 +166,7 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
         for (BlockPos column : candidates) {
             if (server.random.nextInt(289) > affected) continue;
             affected++;
-            for (int y = server.getMinBuildHeight(); y < server.getMaxBuildHeight(); y++) {
+            for (int y = LevelCompat.bottom(server); y < LevelCompat.top(server); y++) {
                 cursor.set(column.getX(), y, column.getZ());
                 BlockState replacement = corrupt(server.getBlockState(cursor));
                 if (replacement != null) server.setBlock(cursor, replacement, 2);

@@ -14,7 +14,7 @@ public interface AntiEntity {
 
 	default boolean annihilateOnContact(Entity other) {
 		Entity self = (Entity) this;
-		if (self.level().isClientSide || !self.isAlive() || !isNormalCounterpart(self, other)) return false;
+		if (self.level().isClientSide() || !self.isAlive() || !isNormalCounterpart(self, other)) return false;
 
 		float strength = ACConfig.nuclearAntimatterExplosions.get()
 			? ACConfig.antimatterExplosionSize.get()

@@ -20,7 +20,7 @@ public interface TickingBlockEntity {
     /**
      * A {@link BlockEntityTicker} that forwards to {@link #serverTick()} for any block entity
      * implementing this interface. Blocks should only return it on the logical server
-     * ({@code level.isClientSide == false}).
+     * ({@code level.isClientSide() == false}).
      */
     static <T extends BlockEntity> BlockEntityTicker<T> serverTicker() {
         return (level, pos, state, be) -> {

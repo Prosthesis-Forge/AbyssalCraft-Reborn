@@ -21,7 +21,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.AreaEffectCloud;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -48,7 +47,7 @@ public final class EffectHooks {
     private EffectHooks() {}
 
     public static void coraliumTick(LivingEntity entity, int amplifier) {
-        if (entity.level().isClientSide) return;
+        if (entity.level().isClientSide()) return;
         if (entity instanceof ServerPlayer player && entity.tickCount % 200 == 0) {
             KnowledgeHooks.onPlagueTick(player, "coralium_plague");
         }
@@ -61,7 +60,7 @@ public final class EffectHooks {
     }
 
     public static void dreadTick(LivingEntity entity, int amplifier) {
-        if (entity.level().isClientSide) return;
+        if (entity.level().isClientSide()) return;
         DreadPlagueSpread.tick((ServerLevel) entity.level(), entity.blockPosition(), amplifier, entity.tickCount);
         if (entity instanceof ServerPlayer player) {
             if (entity.tickCount % 200 == 0) KnowledgeHooks.onPlagueTick(player, "dread_plague");
@@ -76,7 +75,7 @@ public final class EffectHooks {
     }
 
     public static void antimatterTick(LivingEntity entity, int amplifier) {
-        if (!entity.level().isClientSide && !isAntimatterImmune(entity)) {
+        if (!entity.level().isClientSide() && !isAntimatterImmune(entity)) {
             entity.hurt(ACDamageTypes.source(entity, ACDamageTypes.ANTIMATTER), 5.0F);
         }
     }
@@ -90,7 +89,7 @@ public final class EffectHooks {
     }
 
     public static void onLivingHurt(LivingEntity victim, net.minecraft.world.damagesource.DamageSource source) {
-        if (victim.level().isClientSide || isPurged(victim) || !(source.getEntity() instanceof LivingEntity attacker)) return;
+        if (victim.level().isClientSide() || isPurged(victim) || !(source.getEntity() instanceof LivingEntity attacker)) return;
         if (MobEffectCompat.hasEffect(attacker, ACEffects.CORALIUM_PLAGUE)
                 && !isCoraliumImmune(victim) && victim.getRandom().nextFloat() > 0.5F) {
             copyEffect(attacker, victim, ACEffects.CORALIUM_PLAGUE);

@@ -6,9 +6,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
 /** Compat: damage equipped armor across the 1.20/1.21 ItemStack durability API split. */
-public final class ArmorDurabilityCompat {
+public final class DurabilityCompat {
 
-    private ArmorDurabilityCompat() {}
+    private DurabilityCompat() {}
 
     public static void damage(ItemStack stack, int amount, LivingEntity wearer, EquipmentSlot slot) {
         if (stack.isEmpty() || amount <= 0) return;

@@ -172,7 +172,7 @@ public final class GameHooksCompat {
 
     private static void onBonemeal(BonemealEvent event) {
         if (!PurgeHooks.isPurged(event.getLevel(), event.getPos())) return;
-        if (!event.getLevel().isClientSide) {
+        if (!event.getLevel().isClientSide()) {
             //? if forge {
             if (event.getBlock().getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock) {
             //?} else {
@@ -199,7 +199,7 @@ public final class GameHooksCompat {
         /*if (event.getItemAbility() != ItemAbilities.HOE_TILL) return;
         *///?}
         if (!PurgeHooks.isPurged(event.getLevel(), event.getPos())) return;
-        if (!event.isSimulated() && !event.getContext().getLevel().isClientSide && event.getPlayer() != null) {
+        if (!event.isSimulated() && !event.getContext().getLevel().isClientSide() && event.getPlayer() != null) {
             //? if <1.21 {
             event.getHeldItemStack().hurtAndBreak(1, event.getPlayer(),
                 player -> player.broadcastBreakEvent(event.getContext().getHand()));

@@ -20,7 +20,7 @@ public final class EffectFoodItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
         ItemStack result = super.finishUsingItem(stack, level, consumer);
-        if (!level.isClientSide) effects.accept(level, consumer);
+        if (!level.isClientSide()) effects.accept(level, consumer);
         return result;
     }
 }

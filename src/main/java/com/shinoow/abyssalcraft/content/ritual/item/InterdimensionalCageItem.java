@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.ritual.item;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
@@ -9,13 +10,13 @@ import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.spell.SpellUtils;
 
+import net.minecraft.world.InteractionResult;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -49,15 +50,15 @@ public final class InterdimensionalCageItem extends PotentialEnergyItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (hasCreature(stack)) {
             if (level instanceof ServerLevel server) release(server, player, stack);
-        } else if (level.isClientSide) {
+        } else if (level.isClientSide()) {
             LivingEntity target = SpellUtils.rayTraceTarget(player, 3.0F);
             if (target != null) ACNetwork.sendToServer(new InterdimensionalCageMessage(target.getId(), hand));
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     private static void release(ServerLevel level, Player player, ItemStack stack) {

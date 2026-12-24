@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.equipment;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
@@ -9,16 +10,14 @@ import com.shinoow.abyssalcraft.content.equipment.network.StaffOfRendingMessage;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.core.spell.SpellUtils;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -44,9 +43,9 @@ public final class StaffOfRendingItem extends PotentialEnergyItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             LivingEntity target = SpellUtils.rayTraceTarget(player, 50.0F);
             if (target instanceof Mob) {
                 ACNetwork.sendToServer(new StaffOfRendingMessage(target.getId(), hand));
@@ -54,7 +53,7 @@ public final class StaffOfRendingItem extends PotentialEnergyItem {
         } else if (player instanceof ServerPlayer serverPlayer) {
             redeem(serverPlayer, stack);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     public boolean rend(ServerPlayer player, LivingEntity target, ItemStack stack) {

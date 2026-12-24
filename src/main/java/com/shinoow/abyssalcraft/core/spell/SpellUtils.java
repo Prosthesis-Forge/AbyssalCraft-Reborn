@@ -40,7 +40,7 @@ public final class SpellUtils {
     * spell was cast.
      */
     public static boolean castOnTarget(Level level, Player player, EntityTargetSpell spell, ItemStack energyItem) {
-        if (level.isClientSide || !SpellAvailability.isEnabled(spell)
+        if (level.isClientSide() || !SpellAvailability.isEnabled(spell)
             || !(energyItem.getItem() instanceof IEnergyContainerItem energy)) {
             return false;
         }

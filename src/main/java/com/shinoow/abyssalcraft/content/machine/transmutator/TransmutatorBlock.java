@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
@@ -63,7 +64,7 @@ public class TransmutatorBlock extends InteractiveBlockCompat implements EntityB
     @Override
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide || type != Transmutators.TRANSMUTATOR_BE.get()) {
+        if (level.isClientSide() || type != Transmutators.TRANSMUTATOR_BE.get()) {
             return null;
         }
         return (BlockEntityTicker<T>) (BlockEntityTicker<MachineBlockEntity>) MachineBlockEntity::serverTick;
@@ -71,12 +72,12 @@ public class TransmutatorBlock extends InteractiveBlockCompat implements EntityB
 
     @Override
     protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (level.getBlockEntity(pos) instanceof MenuProvider provider && player instanceof ServerPlayer serverPlayer) {
                 MenuCompat.open(serverPlayer, provider, pos);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override

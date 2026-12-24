@@ -2,7 +2,8 @@ package com.shinoow.abyssalcraft.content.energy;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
@@ -19,7 +20,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 /** One of the legacy ritual charms that activates or clears a PE manipulator amplifier. */
-public final class AmplifierCharmItem extends TooltipCompat {
+public final class AmplifierCharmItem extends ItemCompat {
 
     private final AmplifierType amplifier;
     private final DeityType deity;
@@ -69,7 +70,7 @@ public final class AmplifierCharmItem extends TooltipCompat {
         if (!(level.getBlockEntity(context.getClickedPos()) instanceof IEnergyManipulator manipulator)) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide && applyTo(manipulator)) {
+        if (!level.isClientSide() && applyTo(manipulator)) {
             if (amplifier != null && context.getPlayer() != null
                 && !context.getPlayer().getAbilities().instabuild) {
                 context.getItemInHand().shrink(1);
@@ -77,7 +78,7 @@ public final class AmplifierCharmItem extends TooltipCompat {
             level.playSound(null, context.getClickedPos(), SoundEvents.ITEM_PICKUP,
                 SoundSource.PLAYERS, 0.2F, 1.0F);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override

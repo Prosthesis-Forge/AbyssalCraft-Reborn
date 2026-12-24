@@ -42,7 +42,7 @@ public class EnergyRelayBlock extends TieredEnergyBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide || type != EnergyBlocks.ENERGY_RELAY_BE.get()
+        return level.isClientSide() || type != EnergyBlocks.ENERGY_RELAY_BE.get()
             ? null
             : TickingBlockEntity.serverTicker();
     }

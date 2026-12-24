@@ -72,7 +72,7 @@ public class PrimedODB extends ACSimpleEntity {
     public void tick() {
         super.tick();
         if (detonating) {
-            if (!level().isClientSide) processCrater();
+            if (!level().isClientSide()) processCrater();
             return;
         }
 
@@ -83,7 +83,7 @@ public class PrimedODB extends ACSimpleEntity {
         setDeltaMovement(velocity);
 
         if (--fuse <= 0) {
-            if (level().isClientSide || ACConfig.no_odb_explosions.get()) {
+            if (level().isClientSide() || ACConfig.no_odb_explosions.get()) {
                 discard();
                 return;
             }

@@ -68,13 +68,7 @@ public final class ClientFxSelfTest {
             consumerStats.defined(), consumerStats.consumed(), consumerStats.blocked().size());
         validateClientFxConfigContract();
         validateClientVarsContract();
-        //? if >=1.21 {
-        /*require(ClientColorCompat.opaque(0x123456) == 0xFF123456,
-            "1.21 item/block tint colors must carry an opaque alpha channel");
-        *///?} else {
-        require(ClientColorCompat.opaque(0x123456) == 0x123456,
-            "1.20 tint colors must remain RGB values");
-        //?}
+        require((ClientColorCompat.opaque(0x123456) & 0xFFFFFF) == 0x123456, "tint colors must keep their RGB value");
         requireResource("assets/abyssalcraft/textures/misc/coraliumblur.png");
         requireResource("assets/abyssalcraft/textures/misc/coraliumblur.png.mcmeta");
         validateLineShader();

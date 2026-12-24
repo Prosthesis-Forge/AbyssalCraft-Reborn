@@ -29,7 +29,7 @@ public final class LiquidAntimatterBlock extends LiquidBlock {
 
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
         if (entity instanceof ItemEntity && ACConfig.antiItemDisintegration.get()) {
             entity.discard();
             return;
@@ -46,14 +46,14 @@ public final class LiquidAntimatterBlock extends LiquidBlock {
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
-        if (!level.isClientSide && solidifyNeighbors(level, pos)) return;
+        if (!level.isClientSide() && solidifyNeighbors(level, pos)) return;
         super.onPlace(state, level, pos, oldState, moved);
     }
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
                                   LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (level instanceof Level actualLevel && !actualLevel.isClientSide && solidify(actualLevel, neighborPos)) {
+        if (level instanceof Level actualLevel && !actualLevel.isClientSide() && solidify(actualLevel, neighborPos)) {
             return state;
         }
         return super.updateShape(state, direction, neighbor, level, pos, neighborPos);

@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
@@ -78,12 +79,12 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
 
     void tick() {
         recordMovement();
-        if (!parent.level().isClientSide && parent.isAlive()) {
+        if (!parent.level().isClientSide() && parent.isAlive()) {
             updateFlight();
             updateHealingCircle();
         }
         updateParts();
-        if (!parent.level().isClientSide && parent.isAlive() && parent.hurtTime == 0) attackWithParts();
+        if (!parent.level().isClientSide() && parent.isAlive() && parent.hurtTime == 0) attackWithParts();
     }
 
     void save(DataWriter out) {
@@ -181,7 +182,7 @@ final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
             }
         }
         targetX = parent.getX() + parent.getRandom().nextFloat() * 120.0F - 60.0F;
-        targetY = Math.max(parent.level().getMinBuildHeight() + 10,
+        targetY = Math.max(LevelCompat.bottom(parent.level()) + 10,
             parent.getY() + parent.getRandom().nextFloat() * 50.0F - 25.0F);
         targetZ = parent.getZ() + parent.getRandom().nextFloat() * 120.0F - 60.0F;
     }

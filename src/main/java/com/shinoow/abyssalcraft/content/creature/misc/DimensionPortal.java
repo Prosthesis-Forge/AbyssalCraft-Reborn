@@ -136,12 +136,12 @@ public class DimensionPortal extends ACSimpleEntity {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide && anchorPos == null && --remainingLifetime <= 0) {
+        if (!level().isClientSide() && anchorPos == null && --remainingLifetime <= 0) {
             discard();
             return;
         }
         ResourceKey<Level> destination = getDestination();
-        if (level().isClientSide || destination == null) return;
+        if (level().isClientSide() || destination == null) return;
 
         tickPortalSpawn(destination);
 

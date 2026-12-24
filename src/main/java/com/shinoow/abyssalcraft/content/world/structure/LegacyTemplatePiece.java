@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraft.world.level.WorldGenLevel;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
@@ -348,7 +349,7 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
         boolean validSoil = soil.is(Blocks.DIRT) || soil.is(Blocks.GRASS_BLOCK)
             || soil.is(DecoBlocks.DREADLANDS_DIRT.get()) || soil.is(DecoBlocks.DREADLANDS_GRASS.get())
             || dreadwood && soil.is(BaseBlocks.DREADSTONE.get());
-        if (!validSoil || origin.getY() >= level.getMaxBuildHeight() - height - 1) return false;
+        if (!validSoil || origin.getY() >= LevelCompat.top(level) - height - 1) return false;
 
         BlockState log = (dreadwood ? BaseBlocks.DREADWOOD_LOG : BaseBlocks.DARKLANDS_OAK_LOG)
             .get().defaultBlockState();

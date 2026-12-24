@@ -60,11 +60,11 @@ public class GhoulRenderer<T extends Mob> extends MobRenderer<T, GhoulModel<T>> 
     @Override
     public void render(T entity, float entityYaw, float partialTick,
                        PoseStack poseStack, MultiBufferSource buffers, int packedLight) {
-        model.setRenderAlpha(brightnessAlpha ? entity.getLightLevelDependentMagicValue() : 1.0F);
+        model.setAlpha(brightnessAlpha ? entity.getLightLevelDependentMagicValue() : 1.0F);
         try {
             super.render(entity, entityYaw, partialTick, poseStack, buffers, packedLight);
         } finally {
-            model.setRenderAlpha(1.0F);
+            model.setAlpha(1.0F);
         }
     }
 }

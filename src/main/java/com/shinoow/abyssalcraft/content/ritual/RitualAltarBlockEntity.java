@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.UUID;
 
 import com.mojang.logging.LogUtils;
+import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
@@ -39,11 +40,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
-//? if <1.21 {
-import net.minecraft.world.entity.MobType;
-//?} else {
-/*import net.minecraft.tags.EntityTypeTags;
-*///?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -163,7 +159,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, RitualAltarBlockEntity altar) {
-        if (!level.isClientSide && level instanceof ServerLevel server) altar.tickCeremony(server, pos);
+        if (!level.isClientSide() && level instanceof ServerLevel server) altar.tickCeremony(server, pos);
     }
 
     private void tickCeremony(ServerLevel level, BlockPos pos) {
@@ -306,12 +302,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
     private static Mob findSacrifice(Level level, BlockPos pos) {
         for (Mob mob : level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(4.0D))) {
             if (CorruptionRegistry.isSacrifice(mob) && mob.isAlive() && !mob.isBaby()
-                //? if <1.21 {
-                && mob.getMobType() != MobType.UNDEAD
-                //?} else {
-                /*&& !mob.getType().is(EntityTypeTags.UNDEAD)
-                *///?}
-            ) return mob;
+                && !CreatureTraits.isUndead(mob)) return mob;
         }
         return null;
     }

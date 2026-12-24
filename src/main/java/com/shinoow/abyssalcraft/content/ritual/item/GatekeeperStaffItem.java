@@ -2,12 +2,13 @@ package com.shinoow.abyssalcraft.content.ritual.item;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.item.TooltipCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
@@ -16,7 +17,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +25,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 /** The legacy Gatekeeper Staff: cycles any registered destination and places one-use portals. */
-public final class GatekeeperStaffItem extends TooltipCompat {
+public final class GatekeeperStaffItem extends ItemCompat {
 
     private static final String DESTINATION = "Destination";
     private static final String MODE = "Mode";
@@ -35,11 +35,11 @@ public final class GatekeeperStaffItem extends TooltipCompat {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide && !player.isShiftKeyDown()) {
+        if (level.isClientSide() && !player.isShiftKeyDown()) {
             ACNetwork.sendToServer(new StaffModeMessage());
-        } else if (!level.isClientSide && player.isShiftKeyDown()) {
+        } else if (!level.isClientSide() && player.isShiftKeyDown()) {
             List<DimensionData> choices = DimensionDataRegistry.instance().availableForGatewayTier(3, true);
             if (!choices.isEmpty()) {
                 int index = selectedIndex(stack, choices);
@@ -48,13 +48,13 @@ public final class GatekeeperStaffItem extends TooltipCompat {
                 player.displayClientMessage(Component.translatable(next.displayKey()), true);
             }
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getLevel() instanceof ServerLevel level) || context.getPlayer() == null) {
-            return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+            return InteractionCompat.success(context.getLevel());
         }
         ResourceKey<Level> target = DimensionDataRegistry.instance()
             .parseRegisteredDimension(ItemDataCompat.getString(context.getItemInHand(), DESTINATION))

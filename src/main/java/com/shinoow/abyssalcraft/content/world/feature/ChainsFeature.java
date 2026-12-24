@@ -9,6 +9,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 
 /** Vertical Coralium chain with Abyssal-stone anchors at both ends. */
@@ -23,7 +24,7 @@ public final class ChainsFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos origin = context.origin();
-        int top = level.getMaxBuildHeight() - 1;
+        int top = LevelCompat.top(level) - 1;
         int links = 5 + random.nextInt(35);
         int bottomY = top - links * 6;
         while (bottomY < top - 1 && !level.isEmptyBlock(new BlockPos(origin.getX(), bottomY + 1, origin.getZ()))) {
@@ -66,7 +67,7 @@ public final class ChainsFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     private static void set(WorldGenLevel level, int x, int y, int z) {
-        if (y >= level.getMinBuildHeight() && y < level.getMaxBuildHeight()) {
+        if (y >= LevelCompat.bottom(level) && y < LevelCompat.top(level)) {
             level.setBlock(new BlockPos(x, y, z), BaseBlocks.CORALIUM_COBBLESTONE.get().defaultBlockState(), 2);
         }
     }

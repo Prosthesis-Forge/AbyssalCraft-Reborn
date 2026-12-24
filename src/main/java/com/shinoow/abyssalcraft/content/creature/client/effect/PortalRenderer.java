@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.ModelPartRenderCompat;
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.core.client.ModModelLayers;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 
@@ -51,13 +51,13 @@ public final class PortalRenderer extends EntityRenderer<DimensionPortal> {
         poseStack.scale(xScale, yScale, xScale);
 
         VertexConsumer base = buffer.getBuffer(RenderType.entityTranslucentEmissive(BASE_TEXTURE));
-        ModelPartRenderCompat.render(quad, poseStack, base, FULL_BRIGHT,
+        ModelRenderCompat.render(quad, poseStack, base, FULL_BRIGHT,
             OverlayTexture.NO_OVERLAY, color);
         if (data != null && data.overlay().isPresent()) {
             VertexConsumer overlay = buffer.getBuffer(
                 RenderType.entityTranslucentEmissive(data.overlay().get()));
-            ModelPartRenderCompat.render(quad, poseStack, overlay, FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+            ModelRenderCompat.render(quad, poseStack, overlay, FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY, ModelRenderCompat.WHITE);
         }
         poseStack.popPose();
         super.render(portal, entityYaw, partialTick, poseStack, buffer, packedLight);

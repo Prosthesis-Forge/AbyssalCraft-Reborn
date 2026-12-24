@@ -24,19 +24,19 @@ public final class LiquidCoraliumBlock extends LiquidBlock {
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
-        if (!level.isClientSide && level.getBiome(pos).is(BiomeTags.IS_OCEAN)
+        if (!level.isClientSide() && level.getBiome(pos).is(BiomeTags.IS_OCEAN)
             && !ACConfig.destroyOcean.get()) {
             level.setBlockAndUpdate(pos, Blocks.COBBLESTONE.defaultBlockState());
             return;
         }
-        if (!level.isClientSide) transmuteNeighbors(level, pos);
+        if (!level.isClientSide()) transmuteNeighbors(level, pos);
         super.onPlace(state, level, pos, oldState, moved);
     }
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
                                   LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (level instanceof Level actualLevel && !actualLevel.isClientSide
+        if (level instanceof Level actualLevel && !actualLevel.isClientSide()
             && (direction != Direction.UP || ACConfig.breakLogic.get())) {
             transmute(actualLevel, neighborPos);
         }

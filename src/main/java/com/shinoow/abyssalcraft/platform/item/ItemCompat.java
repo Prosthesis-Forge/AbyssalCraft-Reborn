@@ -1,0 +1,66 @@
+package com.shinoow.abyssalcraft.platform.item;
+
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+/** An item whose right click, use time and tooltip are written the same way on every Minecraft version. */
+public class ItemCompat extends Item {
+
+    protected ItemCompat(Properties properties) {
+        super(properties);
+    }
+
+    /** Right click that is not used on a block, on both sides. {@code null} leaves it to the vanilla item. */
+    protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
+        return null;
+    }
+
+    /** How long the button is held until the use is finished, or 0 to leave it to the vanilla item. */
+    protected int useTicks(ItemStack stack) {
+        return 0;
+    }
+
+    protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {}
+
+    @Override
+    public final InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        InteractionResult result = onUse(level, player, hand);
+        return result == null ? super.use(level, player, hand)
+            : new InteractionResultHolder<>(result, player.getItemInHand(hand));
+    }
+
+    //? if >=1.21 {
+    /*@Override
+    public final int getUseDuration(ItemStack stack, LivingEntity entity) {
+        int ticks = useTicks(stack);
+        return ticks > 0 ? ticks : super.getUseDuration(stack, entity);
+    }
+
+    @Override
+    public final void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
+                                      TooltipFlag flag) {
+        appendTooltip(stack, tooltip, flag);
+    }
+    *///?} else {
+    @Override
+    public final int getUseDuration(ItemStack stack) {
+        int ticks = useTicks(stack);
+        return ticks > 0 ? ticks : super.getUseDuration(stack);
+    }
+
+    @Override
+    public final void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+        appendTooltip(stack, tooltip, flag);
+    }
+    //?}
+}

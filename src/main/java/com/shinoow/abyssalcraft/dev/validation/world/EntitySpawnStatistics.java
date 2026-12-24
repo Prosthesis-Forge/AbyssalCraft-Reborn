@@ -11,6 +11,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
 
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
 
@@ -25,7 +26,7 @@ public final class EntitySpawnStatistics {
     private EntitySpawnStatistics() {}
 
     public static String sampleSpawnData(ServerLevel level) {
-        Registry<Biome> biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
+        Registry<Biome> biomes = RegistryCompat.registry(level, Registries.BIOME);
         int registrySpawners = 0;
 
         for (String path : TARGET_BIOMES) {

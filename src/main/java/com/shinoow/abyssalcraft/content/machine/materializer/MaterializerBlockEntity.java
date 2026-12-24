@@ -45,7 +45,7 @@ public class MaterializerBlockEntity extends BlockEntityCompat implements Contai
     }
 
     public ItemStack craft(ResourceLocation recipeId) {
-        if (level == null || level.isClientSide || !hasRequiredItems()) return ItemStack.EMPTY;
+        if (level == null || level.isClientSide() || !hasRequiredItems()) return ItemStack.EMPTY;
         MaterializationRecipe recipe = recipes().stream()
             .filter(entry -> entry.id().equals(recipeId)).map(DataRecipeCompat.Entry::value).findFirst().orElse(null);
         if (recipe == null || !CrystalBagStorage.consume(items.get(SLOT_BAG), recipe.inputs(), level.registryAccess())) {

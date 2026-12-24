@@ -2,9 +2,12 @@ package com.shinoow.abyssalcraft.content.creature.client.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.content.creature.client.model.DemonSheepModel;
 
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
@@ -27,13 +30,10 @@ public final class DemonSheepWoolLayer<T extends Mob> extends RenderLayer<T, Dem
                        float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
                        float netHeadYaw, float headPitch) {
         if (entity.isInvisible()) return;
-        //? if <1.21 {
-        coloredCutoutModelCopyLayerRender(getParentModel(), wool, texture, poseStack, buffer, packedLight,
-            entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, partialTick,
-            1.0F, 1.0F, 1.0F);
-        //?} else {
-        /*coloredCutoutModelCopyLayerRender(getParentModel(), wool, texture, poseStack, buffer, packedLight,
-            entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, partialTick, -1);
-        *///?}
+        getParentModel().copyPropertiesTo(wool);
+        wool.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTick);
+        wool.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        ModelRenderCompat.render(wool, poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(texture)), packedLight,
+            LivingEntityRenderer.getOverlayCoords(entity, 0.0F), ModelRenderCompat.WHITE);
     }
 }

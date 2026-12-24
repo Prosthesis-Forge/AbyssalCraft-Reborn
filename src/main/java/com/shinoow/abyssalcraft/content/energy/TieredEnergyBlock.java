@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
@@ -30,13 +31,13 @@ public abstract class TieredEnergyBlock extends EnergyDropBlock implements Entit
     @Override
     protected InteractionResult onUse(BlockState state, net.minecraft.world.level.Level level,
                                       BlockPos pos, Player player) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof IEnergyContainer container) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IEnergyContainer container) {
             if (!handleEmptyHandUse(level, pos, player)) {
                 player.displayClientMessage(Component.translatable("message.abyssalcraft.energy.status",
                     (int) container.getContainedEnergy(), container.getMaxEnergy()), true);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionCompat.success(level);
     }
 
     protected boolean handleEmptyHandUse(net.minecraft.world.level.Level level, BlockPos pos, Player player) {

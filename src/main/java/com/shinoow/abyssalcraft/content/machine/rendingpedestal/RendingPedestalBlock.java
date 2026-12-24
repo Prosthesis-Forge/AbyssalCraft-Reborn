@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
@@ -65,7 +66,7 @@ public final class RendingPedestalBlock extends EnergyDropBlock implements Entit
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide || type != RendingPedestals.RENDING_PEDESTAL_BE.get()
+        return level.isClientSide() || type != RendingPedestals.RENDING_PEDESTAL_BE.get()
             ? null : TickingBlockEntity.serverTicker();
     }
 
@@ -87,19 +88,19 @@ public final class RendingPedestalBlock extends EnergyDropBlock implements Entit
         ItemStack stored = pedestal.getItem(RendingPedestalBlockEntity.SLOT_STAFF);
         return switch (displayedItemAction(!stored.isEmpty(), !held.isEmpty())) {
             case TAKE -> {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     ItemStack removed = pedestal.removeItem(RendingPedestalBlockEntity.SLOT_STAFF,
                         stored.getCount());
                     if (!player.addItem(removed)) player.drop(removed, false);
                 }
-                yield InteractionResult.sidedSuccess(level.isClientSide);
+                yield InteractionCompat.success(level);
             }
             case STORE -> {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     pedestal.setItem(RendingPedestalBlockEntity.SLOT_STAFF, held.copyWithCount(1));
                     if (!player.getAbilities().instabuild) held.shrink(1);
                 }
-                yield InteractionResult.sidedSuccess(level.isClientSide);
+                yield InteractionCompat.success(level);
             }
             case NONE -> InteractionResult.PASS;
         };

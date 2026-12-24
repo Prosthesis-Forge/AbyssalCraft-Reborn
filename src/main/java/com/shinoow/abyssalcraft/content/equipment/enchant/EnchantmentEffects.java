@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.equipment.enchant;
 
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.item.ArmorDurabilityCompat;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 
@@ -33,7 +33,7 @@ public final class EnchantmentEffects {
             ItemStack shield = victim.getUseItem();
             if (absorbsShadowDamage(level(shield, "blinding_light"), victim.isBlocking(),
                     victim.isDamageSourceBlocked(source))) {
-                ArmorDurabilityCompat.damageHeld(shield, shieldDamage(amount), victim, victim.getUsedItemHand());
+                DurabilityCompat.damageHeld(shield, shieldDamage(amount), victim, victim.getUsedItemHand());
                 return 0.0F;
             }
         }

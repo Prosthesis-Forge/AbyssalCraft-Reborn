@@ -81,7 +81,7 @@ public final class ToolItems {
     }
 
     /** Lazy repair ingredient resolved by registry id (the material ingots are registered by PB-1). */
-    private static Supplier<Ingredient> repair(String ingotId) {
+    static Supplier<Ingredient> repair(String ingotId) {
         return () -> Ingredient.of(BuiltInRegistries.ITEM.get(ACRef.id(ingotId)));
     }
 }
