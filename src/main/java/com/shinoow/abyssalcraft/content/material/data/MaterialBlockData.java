@@ -34,6 +34,7 @@ public final class MaterialBlockData {
             material(tags, "ingots", metal, metal + "_ingot");
             material(tags, "nuggets", metal, metal + "_nugget");
         }
+        material(tags, "ingots", "tin", "tin_ingot");
         tags.item("minecraft:beacon_payment_items", "#c:ingots/abyssalnite", "#c:ingots/refined_coralium",
             "#c:ingots/dreadium", "#c:ingots/ethaxium");
         material(tags, "gems", "coralium", "coralium_gem");

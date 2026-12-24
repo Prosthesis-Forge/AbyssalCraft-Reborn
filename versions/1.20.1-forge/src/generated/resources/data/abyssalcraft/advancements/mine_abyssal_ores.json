@@ -1,6 +1,18 @@
 {
   "parent": "abyssalcraft:mine_abyssal_coralium",
   "criteria": {
+    "abyssal_copper_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_copper_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "abyssal_diamond_ore": {
       "conditions": {
         "items": [
@@ -48,6 +60,18 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_tin_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_tin_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -66,6 +90,8 @@
       "abyssal_diamond_ore",
       "abyssal_gold_ore",
       "abyssal_iron_ore",
+      "abyssal_copper_ore",
+      "abyssal_tin_ore",
       "abyssal_nitre_ore"
     ]
   ]

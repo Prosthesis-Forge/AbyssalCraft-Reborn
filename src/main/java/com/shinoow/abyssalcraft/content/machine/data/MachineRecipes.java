@@ -78,6 +78,7 @@ public final class MachineRecipes {
         restored(sink, "iron", "minecraft:iron_ingot");
         restored(sink, "gold", "minecraft:gold_ingot");
         restored(sink, "copper", "minecraft:copper_ingot");
+        restored(sink, "tin", "tin_ingot");
         restored(sink, "redstone", "minecraft:redstone");
         restored(sink, "blaze", "minecraft:blaze_powder");
         restored(sink, "sulfur", "sulfur");
@@ -113,6 +114,8 @@ public final class MachineRecipes {
         materialized(sink, "minecraft:diamond", "64 carbon");
         materialized(sink, "minecraft:iron_ingot", "1 iron");
         materialized(sink, "minecraft:gold_ingot", "1 gold");
+        materialized(sink, "minecraft:copper_ingot", "1 copper");
+        materialized(sink, "tin_ingot", "1 tin");
         materialized(sink, "minecraft:redstone", "1 redstone");
         materialized(sink, "minecraft:redstone_block", "9 redstone");
         materialized(sink, "minecraft:lapis_lazuli", "6 silica", "4 sulfur");

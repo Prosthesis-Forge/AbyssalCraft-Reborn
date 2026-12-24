@@ -114,9 +114,13 @@ public final class MaterialRecipes {
         recipes.from("ore").smelting("pearlescent_coralium_ore", "coralium_pearl", 3.0F);
         recipes.from("infused_stone").smelting("coralium_infused_stone", "coralium_pearl", 3.0F);
         recipes.from("ore").smelting("liquified_coralium_ore", "refined_coralium_ingot", 3.0F);
+        recipes.from("chunk").smelting("chunk_of_abyssalnite", "abyssalnite_ingot", 3.0F);
+        recipes.from("dreaded_chunk").smelting("dreaded_chunk_of_abyssalnite", "abyssalnite_ingot", 3.0F);
         recipes.from("chunk").smelting("chunk_of_coralium", "refined_coralium_ingot", 2, 3.0F);
         recipes.from("ore").smelting("#c:ores/saltpeter", "nitre", 1.0F);
         recipes.from("abyssal_ore").smelting("abyssal_iron_ore", "minecraft:iron_ingot", 0.7F);
+        recipes.from("abyssal_ore").smelting("abyssal_copper_ore", "minecraft:copper_ingot", 0.7F);
+        recipes.from("ore").smelting("abyssal_tin_ore", "tin_ingot", 0.7F);
         recipes.from("abyssal_ore").smelting("abyssal_gold_ore", "minecraft:gold_ingot", 1.0F);
         recipes.from("abyssal_ore").smelting("abyssal_diamond_ore", "minecraft:diamond", 1.0F);
         recipes.from("coin").smelting("#coins", "minecraft:iron_nugget", 4, 0.5F);

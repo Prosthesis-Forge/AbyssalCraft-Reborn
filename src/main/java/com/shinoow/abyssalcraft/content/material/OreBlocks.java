@@ -31,6 +31,8 @@ public final class OreBlocks {
         ore("nitre_ore", 3.0F, 6.0F, 2, "saltpeter", Drop.NITRE);
         ore("abyssal_abyssalnite_ore", 3.0F, 6.0F, 2, "abyssalnite", null);
         ore("abyssal_iron_ore", 3.0F, 6.0F, 2, "iron", null);
+        ore("abyssal_copper_ore", 3.0F, 6.0F, 2, "copper", null);
+        ore("abyssal_tin_ore", 3.0F, 6.0F, 2, "tin", null);
         ore("abyssal_nitre_ore", 3.0F, 6.0F, 2, "saltpeter", Drop.NITRE);
         ore("abyssal_gold_ore", 5.0F, 10.0F, 2, "gold", null);
         ore("abyssal_diamond_ore", 5.0F, 10.0F, 2, "diamond", Drop.DIAMOND);

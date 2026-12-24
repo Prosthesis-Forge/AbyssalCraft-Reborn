@@ -37,6 +37,7 @@ public final class ConfigSelfTest {
                 }
             }
         }
+        ACConfig.FEATURES.forEach((option, supplier) -> suppliers.put(supplier, option));
         Set<String> paths = new HashSet<>();
         Map<Supplier<?>, ConfigCompat.Entry<?>> entriesByIdentity = new IdentityHashMap<>();
         for (ConfigCompat.Entry<?> entry : ConfigCompat.entries()) {

@@ -42,6 +42,7 @@ public final class KnowledgeAdvancements {
         story("minecor", "abyssal_coralium_ore", "abyssal_coralium_ore", "pearlescent_coralium_ore", "liquified_coralium_ore")
             .parent("shadow_gems").write(sink, "mine_abyssal_coralium");
         story("mineabyores", "abyssal_diamond_ore", "abyssal_diamond_ore", "abyssal_gold_ore", "abyssal_iron_ore",
+            "abyssal_copper_ore", "abyssal_tin_ore",
             "abyssal_nitre_ore").parent("mine_abyssal_coralium").write(sink, "mine_abyssal_ores");
         story("minedread", "dreaded_abyssalnite_ore", "dreadlands_abyssalnite_ore", "dreaded_abyssalnite_ore")
             .parent("mine_abyssal_ores").write(sink, "mine_dreadlands_ores");

@@ -22,9 +22,10 @@ public final class MaterialItems {
     public static final List<Supplier<Item>> ALL = new ArrayList<>();
 
     private static final String[] NAMES = {
-        "abyssalnite_ingot", "refined_coralium_ingot", "dreadium_ingot", "ethaxium_ingot",
+        "abyssalnite_ingot", "refined_coralium_ingot", "dreadium_ingot", "ethaxium_ingot", "tin_ingot",
         "abyssalnite_nugget", "refined_coralium_nugget", "dreadium_nugget", "ethaxium_nugget",
-        "coralium_gem", "coralium_pearl", "chunk_of_coralium", "dreaded_shard_of_abyssalnite",
+        "coralium_gem", "coralium_pearl", "chunk_of_coralium", "chunk_of_abyssalnite", "dreaded_chunk_of_abyssalnite",
+        "dreaded_shard_of_abyssalnite",
         "coralium_brick", "ethaxium_brick", "methane", "nitre", "sulfur",
         "coralium_plate", "dreadium_plate", "shadow_fragment", "shadow_shard", "shadow_gem",
         "shard_of_oblivion", "dread_fragment", "carbon_cluster", "dense_carbon_cluster",

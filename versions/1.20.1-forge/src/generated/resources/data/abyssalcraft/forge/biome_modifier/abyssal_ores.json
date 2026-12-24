@@ -9,6 +9,8 @@
   "features": [
     "abyssalcraft:ore_abyssal_coralium",
     "abyssalcraft:ore_abyssal_iron",
+    "abyssalcraft:ore_abyssal_copper",
+    "abyssalcraft:ore_abyssal_tin",
     "abyssalcraft:ore_abyssal_gold",
     "abyssalcraft:ore_abyssal_diamond",
     "abyssalcraft:ore_abyssal_nitre",

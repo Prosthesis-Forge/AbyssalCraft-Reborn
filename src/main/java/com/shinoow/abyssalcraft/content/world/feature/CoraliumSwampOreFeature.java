@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
-import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
 
@@ -24,9 +23,6 @@ public final class CoraliumSwampOreFeature extends Feature<CoraliumOreConfigurat
 
     @Override
     public boolean place(FeaturePlaceContext<CoraliumOreConfiguration> context) {
-        if (!ACConfig.generateCoraliumOre.get()) {
-            return false;
-        }
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos origin = context.origin();

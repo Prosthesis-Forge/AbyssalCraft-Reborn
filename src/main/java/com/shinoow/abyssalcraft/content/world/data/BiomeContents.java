@@ -43,7 +43,7 @@ public final class BiomeContents {
         }
         features("coralium_infested_swamp_ores", biomes("coralium_infested_swamp"), ORES, "coralium_swamp_ores");
         features("abyssal_ores", biomes(WASTELAND_AND_SWAMP), ORES, "ore_abyssal_coralium", "ore_abyssal_iron",
-            "ore_abyssal_gold", "ore_abyssal_diamond", "ore_abyssal_nitre", "ore_pearlescent_coralium",
+            "ore_abyssal_copper", "ore_abyssal_tin", "ore_abyssal_gold", "ore_abyssal_diamond", "ore_abyssal_nitre", "ore_pearlescent_coralium",
             "ore_liquified_coralium");
         features("dreadlands_ores", biomes(DREADLANDS_AND_OCEAN), ORES, "ore_dreadlands_abyssalnite",
             "ore_dreaded_abyssalnite", "ore_elysian_stone");

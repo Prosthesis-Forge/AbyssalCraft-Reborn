@@ -1,12 +1,21 @@
 package com.shinoow.abyssalcraft.core.config;
 
 import java.util.function.Supplier;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
 
 /** The options of the mod. */
 public final class ACConfig {
+
+    /** The options that switch features of the world off, by their names. */
+    public static final Map<String, Supplier<Boolean>> FEATURES = new LinkedHashMap<>();
+
+    private static final List<String> ORES = List.of("coralium", "nitre", "abyssalnite", "abyssal_coralium",
+        "abyssal_iron", "abyssal_copper", "abyssal_tin", "abyssal_gold", "abyssal_diamond", "abyssal_nitre",
+        "pearlescent_coralium", "liquified_coralium", "dreadlands_abyssalnite", "dreaded_abyssalnite");
 
     private ACConfig() {}
 
@@ -91,27 +100,11 @@ public final class ACConfig {
     public static Supplier<Integer> darklandsRegionWeight;
     public static Supplier<Boolean> generateDarklandsStructures;
     public static Supplier<Boolean> generateShoggothLairs;
-    public static Supplier<Boolean> generateAbyssalWastelandPillars;
     public static Supplier<Boolean> generateAbyssalWastelandRuins;
-    public static Supplier<Boolean> generateAntimatterLake;
-    public static Supplier<Boolean> generateCoraliumLake;
-    public static Supplier<Boolean> generateDreadlandsStalagmite;
     public static Supplier<Boolean> generateStatuesInLairs;
     public static Supplier<Boolean> generateGraveyards;
     public static Supplier<Boolean> generateOmotholStructures;
     public static Supplier<Boolean> useAmplifiedWorldType;
-    public static Supplier<Boolean> generateCoraliumOre;
-    public static Supplier<Boolean> generateNitreOre;
-    public static Supplier<Boolean> generateAbyssalniteOre;
-    public static Supplier<Boolean> generateAbyssalCoraliumOre;
-    public static Supplier<Boolean> generateDreadlandsAbyssalniteOre;
-    public static Supplier<Boolean> generateDreadedAbyssalniteOre;
-    public static Supplier<Boolean> generateAbyssalIronOre;
-    public static Supplier<Boolean> generateAbyssalGoldOre;
-    public static Supplier<Boolean> generateAbyssalDiamondOre;
-    public static Supplier<Boolean> generateAbyssalNitreOre;
-    public static Supplier<Boolean> generatePearlescentCoraliumOre;
-    public static Supplier<Boolean> generateLiquifiedCoraliumOre;
     public static Supplier<Integer> shoggothLairSpawnRate;
     public static Supplier<Integer> shoggothLairSpawnRateRivers;
     public static Supplier<Integer> shoggothLairGenerationDistance;
@@ -352,16 +345,12 @@ public final class ACConfig {
                 .defineBool("generate_darklands_structures", true);
         generateShoggothLairs = b.comment("Toggles whether or not to generate Shoggoth Lairs (however, they will still generate in Omothol).")
                 .defineBool("generate_shoggoth_lairs", true);
-        generateAbyssalWastelandPillars = b.comment("Toggles whether or not to generate Tall Obsidian Pillars in the Abyssal Wasteland.")
-                .defineBool("generate_abyssal_wasteland_pillars", true);
+        feature(b, "generate_abyssal_wasteland_pillars", "Toggles whether or not to generate Tall Obsidian Pillars in the Abyssal Wasteland.");
         generateAbyssalWastelandRuins = b.comment("Toggles whether or not to generate small ruins in the Abyssal Wasteland.")
                 .defineBool("generate_abyssal_wasteland_ruins", true);
-        generateAntimatterLake = b.comment("Toggles whether or not to generate Liquid Antimatter Lakes in Coralium Infested Swamps.")
-                .defineBool("generate_antimatter_lake", true);
-        generateCoraliumLake = b.comment("Toggles whether or not to generate Liquid Coralium Lakes in the Abyssal Wasteland.")
-                .defineBool("generate_coralium_lake", true);
-        generateDreadlandsStalagmite = b.comment("Toggles whether or not to generate Stalagmites in Dreadlands and Purified Dreadlands biomes.")
-                .defineBool("generate_dreadlands_stalagmite", true);
+        feature(b, "generate_antimatter_lake", "Toggles whether or not to generate Liquid Antimatter Lakes in Coralium Infested Swamps.");
+        feature(b, "generate_coralium_lake", "Toggles whether or not to generate Liquid Coralium Lakes in the Abyssal Wasteland.");
+        feature(b, "generate_dreadlands_stalagmite", "Toggles whether or not to generate Stalagmites in Dreadlands and Purified Dreadlands biomes.");
         generateStatuesInLairs = b.comment("Toggles whether or not statues have a chance of generating inside a Shoggoth Lair.")
                 .defineBool("generate_statues_in_lairs", true);
         generateGraveyards = b.comment("Toggles whether or not Graveyards should generate.")
@@ -370,30 +359,9 @@ public final class ACConfig {
                 .defineBool("generate_omothol_structures", true);
         useAmplifiedWorldType = b.comment("Applies an amplified terrain offset to the AbyssalCraft dimensions.")
                 .defineBool("use_amplified_world_type", false);
-        generateCoraliumOre = b.comment("Toggles whether or not to generate Coralium Ore in the Overworld.")
-                .defineBool("generate_coralium_ore", true);
-        generateNitreOre = b.comment("Toggles whether or not to generate Nitre Ore in the Overworld.")
-                .defineBool("generate_nitre_ore", true);
-        generateAbyssalniteOre = b.comment("Toggles wheter or not to generate Abyssalnite Ore in Darklands Biomes.")
-                .defineBool("generate_abyssalnite_ore", true);
-        generateAbyssalCoraliumOre = b.comment("Toggles whether or not to generate Coralium Ore in the Abyssal Wasteland.")
-                .defineBool("generate_abyssal_coralium_ore", true);
-        generateDreadlandsAbyssalniteOre = b.comment("Toggles whether or not to generate Abyssalnite Ore in the Dreadlands.")
-                .defineBool("generate_dreadlands_abyssalnite_ore", true);
-        generateDreadedAbyssalniteOre = b.comment("Toggles whether or not to generate Dreaded Abyssalnite Ore in the Dreadlands.")
-                .defineBool("generate_dreaded_abyssalnite_ore", true);
-        generateAbyssalIronOre = b.comment("Toggles whether or not to generate Iron Ore in the Abyssal Wasteland.")
-                .defineBool("generate_abyssal_iron_ore", true);
-        generateAbyssalGoldOre = b.comment("Toggles whether or not to generate Gold Ore in the Abyssal Wasteland.")
-                .defineBool("generate_abyssal_gold_ore", true);
-        generateAbyssalDiamondOre = b.comment("Toggles whether or not to generate Diamond Ore in the Abyssal Wasteland")
-                .defineBool("generate_abyssal_diamond_ore", true);
-        generateAbyssalNitreOre = b.comment("Toggles whether or not to generate Nitre Ore in the Abyssal Wasteland.")
-                .defineBool("generate_abyssal_nitre_ore", true);
-        generatePearlescentCoraliumOre = b.comment("Toggles whether or not to generate Pearlescent Coralium Ore in the Abyssal Wasteland.")
-                .defineBool("generate_pearlescent_coralium_ore", true);
-        generateLiquifiedCoraliumOre = b.comment("Toggles whether or not to generate Liquified Coralium Ore in the Abyssal Wasteland.")
-                .defineBool("generate_liquified_coralium_ore", true);
+        for (String ore : ORES) {
+            feature(b, "generate_" + ore + "_ore", "Whether " + ore.replace('_', ' ') + " ore generates.");
+        }
         shoggothLairSpawnRate = b.comment("Target chunk density for Shoggoth Lairs in swamp biomes. Higher numbers increase spacing; 0 disables this branch. Combined with the minimum-distance setting.\n[range: 0 ~ 1000, default: 35]")
                 .defineInt("shoggoth_lair_spawn_rate", 35, 0, 1000);
         shoggothLairSpawnRateRivers = b.comment("Target chunk density for Shoggoth Lairs in river biomes. Higher numbers increase spacing; 0 disables this branch. Combined with the minimum-distance setting.\n[range: 0 ~ 1000, default: 30]")
@@ -530,5 +498,9 @@ public final class ACConfig {
     /** Brings what is derived from the common configuration up to date after a configuration file was read. */
     public static void onRead(Object spec) {
         if (common != null && common.matches(spec)) ComplexConfig.reload();
+    }
+
+    private static void feature(ConfigCompat.Builder builder, String option, String comment) {
+        FEATURES.put(option, builder.comment(comment).defineBool(option, true));
     }
 }

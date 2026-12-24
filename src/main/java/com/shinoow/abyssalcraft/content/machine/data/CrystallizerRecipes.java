@@ -51,6 +51,8 @@ final class CrystallizerRecipes {
         split("#c:ores/abyssalnite", 0.1F, "2 crystal_abyssalnite");
         split("#c:ores/coralium", 0.1F, "2 crystal_coralium");
         split("dreaded_abyssalnite_ore", 0.2F, "2 crystal_abyssalnite", "2 crystal_dreadium");
+        split("chunk_of_abyssalnite", 0.1F, "4 crystal_shard_abyssalnite");
+        split("dreaded_chunk_of_abyssalnite", 0.2F, "4 crystal_shard_abyssalnite", "4 crystal_shard_dreadium");
         split("dreaded_shard_of_abyssalnite", 0.2F, "1 crystal_shard_abyssalnite", "4 crystal_shard_dreadium");
         split("liquified_coralium_ore", 0.1F, "1 crystal_coralium");
         split("chunk_of_coralium", 0.1F, "1 crystal_coralium");
