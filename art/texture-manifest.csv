@@ -260,19 +260,19 @@ block/monolith_stone,16x16,1,方块-石材,3,占位,,深渊荒原PE收集器、�
 block/omothol_stone,16x16,1,方块-石材,3,占位,,奥穆索PE收集器、奥穆索PE容器、奥穆索PE基座、奥穆索PE中继器 等 7 项,
 block/shoggoth_biomass,16x16,1,方块-石材,3,占位,,修格斯生物质,
 block/shoggoth_ooze,16x16,1,方块-石材,3,占位,,PE沉积器,
-item/coralium_longbow,16x16,1,物品-工具武器,4,占位,,珊瑚长弓,
-item/coralium_longbow_pulling_0,16x16,1,物品-工具武器,4,占位,,珊瑚长弓,
-item/coralium_longbow_pulling_1,16x16,1,物品-工具武器,4,占位,,珊瑚长弓,
-item/coralium_longbow_pulling_2,16x16,1,物品-工具武器,4,占位,,珊瑚长弓,
-item/cudgel,16x16,1,物品-工具武器,4,占位,,棍棒,
-item/dreadium_katana_blade,16x16,1,物品-工具武器,4,占位,,恐惧素武士刀刀刃,
-item/dreadium_katana_hilt,16x16,1,物品-工具武器,4,占位,,恐惧素武士刀刀柄,
-item/soulreaper_5,16x16,1,物品-工具武器,4,占位,,萨托斯的灵魂收割之刃,
-item/staff_of_the_gatekeeper,16x16,1,物品-工具武器,4,占位,,守门人之杖,
-item/dreadium_samurai_boots,16x16,1,物品-护甲,4,占位,,恐惧素武士靴子,
-item/dreadium_samurai_chestplate,16x16,1,物品-护甲,4,占位,,恐惧素武士胸甲,
-item/dreadium_samurai_helmet,16x16,1,物品-护甲,4,占位,,恐惧素武士头盔,
-item/dreadium_samurai_leggings,16x16,1,物品-护甲,4,占位,,恐惧素武士护腿,
+item/coralium_longbow,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
+item/coralium_longbow_pulling_0,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
+item/coralium_longbow_pulling_1,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
+item/coralium_longbow_pulling_2,16x16,1,物品-工具武器,4,已绘制待确认,,珊瑚长弓,
+item/cudgel,16x16,1,物品-工具武器,4,已绘制待确认,,棍棒,对应物品模型仍为占位，重做模型后才会显示
+item/dreadium_katana_blade,16x16,1,物品-工具武器,4,已绘制待确认,,恐惧素武士刀刀刃,
+item/dreadium_katana_hilt,16x16,1,物品-工具武器,4,已绘制待确认,,恐惧素武士刀刀柄,对应物品模型仍为占位，重做模型后才会显示
+item/soulreaper_5,16x16,1,物品-工具武器,4,已绘制待确认,,萨托斯的灵魂收割之刃,图形沿用 DTFuel 的 soulreaper_4，只换发光颜色
+item/staff_of_the_gatekeeper,16x16,1,物品-工具武器,4,已绘制待确认,,守门人之杖,对应物品模型仍为占位，重做模型后才会显示
+item/dreadium_samurai_boots,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士靴子,
+item/dreadium_samurai_chestplate,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士胸甲,
+item/dreadium_samurai_helmet,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士头盔,
+item/dreadium_samurai_leggings,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士护腿,
 block/liquid_antimatter_flow,32x512,16,方块-流体,5,占位,,液态反物质（流动）,动画，mcmeta 目前锁定首帧
 block/liquid_antimatter_still,16x320,20,方块-流体,5,占位,,液态反物质,动画，mcmeta 目前锁定首帧
 block/liquid_coralium_flow,32x1024,32,方块-流体,5,占位,,液态珊瑚（流动）,动画，mcmeta 目前锁定首帧
@@ -303,48 +303,48 @@ block/luminous_thistle,16x16,1,方块-植被木材地表,5,占位,,发光蓟,
 block/wastelands_thorn,16x16,1,方块-植被木材地表,5,占位,,荒原之刺,
 item/darklands_oak_door,16x16,1,物品-材料,5,占位,,黑暗之地橡木门,
 item/dreadwood_door,16x16,1,物品-材料,5,占位,,恐惧之地木门,
-item/spell_overlay,16x16,1,物品-材料,6,占位,,法术覆盖层物品纹理,
+item/spell_overlay,16x16,1,物品-材料,6,已绘制待确认,,法术覆盖层物品纹理,
 item/abyssal_wasteland_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,深渊荒原死灵之书,所用模型为占位，需先重做模型
 item/abyssalnomicon_back,16x16,1,物品-典籍符咒,6,占位,,深渊之书,所用模型为占位，需先重做模型
-item/book_of_many_faces,16x128,8,物品-典籍符咒,6,占位,,千面之书,动画，mcmeta 目前锁定首帧
-item/charms/azathoth,32x32,1,物品-典籍符咒,6,占位,,阿撒托斯护符,
-item/charms/charm,16x16,1,物品-典籍符咒,6,占位,,阿撒托斯护符、克苏鲁护符、哈斯塔护符、扎哈尔护符 等 7 项,
-item/charms/cthulhu,32x32,1,物品-典籍符咒,6,占位,,克苏鲁护符,
-item/charms/duration,16x16,1,物品-典籍符咒,6,占位,,仪式护符,
+item/book_of_many_faces,16x128,8,物品-典籍符咒,6,已绘制待确认,,千面之书,
+item/charms/azathoth,32x32,1,物品-典籍符咒,6,已绘制待确认,,阿撒托斯护符,
+item/charms/charm,16x16,1,物品-典籍符咒,6,已绘制待确认,,阿撒托斯护符、克苏鲁护符、哈斯塔护符、扎哈尔护符 等 7 项,
+item/charms/cthulhu,32x32,1,物品-典籍符咒,6,已绘制待确认,,克苏鲁护符,
+item/charms/duration,16x16,1,物品-典籍符咒,6,已绘制待确认,,仪式护符,
 item/charms/duration_alt,32x32,1,物品-典籍符咒,6,占位,,仪式护符,未找到引用，需确认是否仍在使用
-item/charms/hastur,32x32,1,物品-典籍符咒,6,占位,,哈斯塔护符,
-item/charms/jzahar,32x32,1,物品-典籍符咒,6,占位,,扎哈尔护符,
-item/charms/nyarlathotep,32x32,1,物品-典籍符咒,6,占位,,奈亚拉托提普护符,
-item/charms/power,16x16,1,物品-典籍符咒,6,占位,,仪式护符,
+item/charms/hastur,32x32,1,物品-典籍符咒,6,已绘制待确认,,哈斯塔护符,
+item/charms/jzahar,32x32,1,物品-典籍符咒,6,已绘制待确认,,扎哈尔护符,
+item/charms/nyarlathotep,32x32,1,物品-典籍符咒,6,已绘制待确认,,奈亚拉托提普护符,
+item/charms/power,16x16,1,物品-典籍符咒,6,已绘制待确认,,仪式护符,
 item/charms/power_alt,32x32,1,物品-典籍符咒,6,占位,,仪式护符,未找到引用，需确认是否仍在使用
-item/charms/range,16x16,1,物品-典籍符咒,6,占位,,仪式护符,
+item/charms/range,16x16,1,物品-典籍符咒,6,已绘制待确认,,仪式护符,
 item/charms/range_alt,32x32,1,物品-典籍符咒,6,占位,,仪式护符,未找到引用，需确认是否仍在使用
-item/charms/ritualcharm,16x16,1,物品-典籍符咒,6,占位,,仪式护符,
-item/charms/shubniggurath,32x32,1,物品-典籍符咒,6,占位,,莎布·尼古拉丝护符,
-item/charms/yogsothoth,32x32,1,物品-典籍符咒,6,占位,,犹格·索托斯护符,
+item/charms/ritualcharm,16x16,1,物品-典籍符咒,6,已绘制待确认,,仪式护符,
+item/charms/shubniggurath,32x32,1,物品-典籍符咒,6,已绘制待确认,,莎布·尼古拉丝护符,
+item/charms/yogsothoth,32x32,1,物品-典籍符咒,6,已绘制待确认,,犹格·索托斯护符,
 item/dreadlands_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,恐惧之地死灵之书,所用模型为占位，需先重做模型
 item/necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,死灵之书,未找到引用，需确认是否仍在使用
-item/oblivion_scroll,16x16,1,物品-典籍符咒,6,占位,,湮灭卷轴,
+item/oblivion_scroll,16x16,1,物品-典籍符咒,6,已绘制待确认,,湮灭卷轴,图形沿用 Moolpools 的 basic_scroll，换成湮灭催化剂的配色
 item/omothol_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,奥穆索死灵之书,所用模型为占位，需先重做模型
-item/spirit_tablet,16x16,1,物品-典籍符咒,6,占位,,灵魂石板,
-item/spirit_tablet/glyph_0,16x16,1,物品-典籍符咒,6,占位,,灵魂石板,
-item/spirit_tablet/glyph_1,16x16,1,物品-典籍符咒,6,占位,,灵魂石板,
-item/spirit_tablet/glyph_2,16x16,1,物品-典籍符咒,6,占位,,灵魂石板,
-item/spirit_tablet/spirit_tablet_shard_0,16x16,1,物品-典籍符咒,6,占位,,灵魂石板碎片 #1,
-item/spirit_tablet/spirit_tablet_shard_1,16x16,1,物品-典籍符咒,6,占位,,灵魂石板碎片 #2,
-item/spirit_tablet/spirit_tablet_shard_2,16x16,1,物品-典籍符咒,6,占位,,灵魂石板碎片 #3,
-item/spirit_tablet/spirit_tablet_shard_3,16x16,1,物品-典籍符咒,6,占位,,灵魂石板碎片 #4,
-item/cooked_generic_meat,16x16,1,物品-食物药剂,6,占位,,熟泛制肉,
-item/dreaded_ghoul_flesh,16x16,1,物品-食物药剂,6,占位,,恐惧食尸鬼肉,
-item/dreaded_shoggoth_flesh,16x16,1,物品-食物药剂,6,占位,,恐惧修格斯腐肉,
-item/generic_meat,16x16,1,物品-食物药剂,6,占位,,泛制肉,
-item/omothol_ghoul_flesh,16x16,1,物品-食物药剂,6,占位,,奥穆索食尸鬼腐肉,
-item/omothol_shoggoth_flesh,16x16,1,物品-食物药剂,6,占位,,奥穆索修格斯腐肉,
-mob_effect/antimatter,18x18,1,状态效果图标,6,占位,,反物质,
-mob_effect/coralium_antidote,18x18,1,状态效果图标,6,占位,,珊瑚瘟疫解药,
-mob_effect/coralium_plague,18x18,1,状态效果图标,6,占位,,珊瑚瘟疫,
-mob_effect/dread_antidote,18x18,1,状态效果图标,6,占位,,恐惧瘟疫解药,
-mob_effect/dread_plague,18x18,1,状态效果图标,6,占位,,恐惧瘟疫,
+item/spirit_tablet,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板,
+item/spirit_tablet/glyph_0,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板,
+item/spirit_tablet/glyph_1,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板,
+item/spirit_tablet/glyph_2,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板,
+item/spirit_tablet/spirit_tablet_shard_0,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板碎片 #1,
+item/spirit_tablet/spirit_tablet_shard_1,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板碎片 #2,
+item/spirit_tablet/spirit_tablet_shard_2,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板碎片 #3,
+item/spirit_tablet/spirit_tablet_shard_3,16x16,1,物品-典籍符咒,6,已绘制待确认,,灵魂石板碎片 #4,
+item/cooked_generic_meat,16x16,1,物品-食物药剂,6,已绘制待确认,,熟泛制肉,
+item/dreaded_ghoul_flesh,16x16,1,物品-食物药剂,6,已绘制待确认,,恐惧食尸鬼肉,轮廓沿用 Moolpools 的 ghoul_flesh，只换配色
+item/dreaded_shoggoth_flesh,16x16,1,物品-食物药剂,6,已绘制待确认,,恐惧修格斯腐肉,轮廓沿用 Moolpools 的 overworld_shoggoth_flesh，只换配色与斑块
+item/generic_meat,16x16,1,物品-食物药剂,6,已绘制待确认,,泛制肉,
+item/omothol_ghoul_flesh,16x16,1,物品-食物药剂,6,已绘制待确认,,奥穆索食尸鬼腐肉,轮廓沿用 Moolpools 的 ghoul_flesh，只换配色
+item/omothol_shoggoth_flesh,16x16,1,物品-食物药剂,6,已绘制待确认,,奥穆索修格斯腐肉,轮廓沿用 Moolpools 的 overworld_shoggoth_flesh，只换配色与斑块
+mob_effect/antimatter,18x18,1,状态效果图标,6,已绘制待确认,,反物质,
+mob_effect/coralium_antidote,18x18,1,状态效果图标,6,已绘制待确认,,珊瑚瘟疫解药,
+mob_effect/coralium_plague,18x18,1,状态效果图标,6,已绘制待确认,,珊瑚瘟疫,
+mob_effect/dread_antidote,18x18,1,状态效果图标,6,已绘制待确认,,恐惧瘟疫解药,
+mob_effect/dread_plague,18x18,1,状态效果图标,6,已绘制待确认,,恐惧瘟疫,
 block/dghead,16x16,1,方块-雕像头颅,7,占位,,深渊食尸鬼头颅,
 block/ghoul_head/depths_ghoul,128x128,1,方块-雕像头颅,7,占位,,深渊食尸鬼头颅,所用模型为占位，需先重做模型
 block/ghoul_head/depths_ghoul_orange,128x128,1,方块-雕像头颅,7,占位,,奥兰治医生的头颅,所用模型为占位，需先重做模型
