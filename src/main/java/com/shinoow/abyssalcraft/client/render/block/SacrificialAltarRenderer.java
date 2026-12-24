@@ -13,7 +13,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** Renders the Sacrificial Altar's singleton energy item in the legacy top pose. */
+/** Shows the item that a sacrificial altar charges. */
 public final class SacrificialAltarRenderer implements BlockEntityRenderer<SacrificialAltarBlockEntity> {
 
     private final ItemRenderer itemRenderer;

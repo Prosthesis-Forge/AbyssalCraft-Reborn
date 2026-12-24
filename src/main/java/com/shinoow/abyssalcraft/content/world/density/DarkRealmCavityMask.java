@@ -5,14 +5,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
 
-/**
- * World-seed-independent Dark Realm cavity mask.
- *
- * <p>The legacy generator constructed a second noise stack from the fixed seed {@code 1251393890}
- * and carved its positive region between Y 30 and 157. This modern density function preserves that
- * contract without retaining server/world references. Four per-thread chunk masks bound memory and
- * make repeated interpolation queries deterministic and inexpensive.
- */
+/** The caves of the Dark Realm, which are the same in every world: 1 where there is a cave, 0 elsewhere. */
 public final class DarkRealmCavityMask implements DensityFunction.SimpleFunction {
 
     public static final long FIXED_SEED = 1_251_393_890L;
@@ -28,7 +21,7 @@ public final class DarkRealmCavityMask implements DensityFunction.SimpleFunction
     public double compute(FunctionContext context) {
         int y = context.blockY();
         if (y < MIN_Y || y > MAX_Y) return 0.0D;
-        return LegacyDarkRealmNoise.INSTANCE.carves(context.blockX(), y, context.blockZ()) ? 1.0D : 0.0D;
+        return DarkRealmNoise.INSTANCE.carves(context.blockX(), y, context.blockZ()) ? 1.0D : 0.0D;
     }
 
     @Override
@@ -48,6 +41,6 @@ public final class DarkRealmCavityMask implements DensityFunction.SimpleFunction
 
     /** Exposed for deterministic validation without constructing a world. */
     public static boolean carves(int blockX, int blockY, int blockZ) {
-        return LegacyDarkRealmNoise.INSTANCE.carves(blockX, blockY, blockZ);
+        return DarkRealmNoise.INSTANCE.carves(blockX, blockY, blockZ);
     }
 }

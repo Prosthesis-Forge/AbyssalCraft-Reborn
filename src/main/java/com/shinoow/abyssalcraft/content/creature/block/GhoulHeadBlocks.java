@@ -14,7 +14,7 @@ import net.minecraft.world.level.material.MapColor;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/** The four legacy Depths Ghoul head drops, kept under their original registry ids. */
+/** The heads that the four kinds of depths ghouls drop. */
 public final class GhoulHeadBlocks {
 
     private GhoulHeadBlocks() {}

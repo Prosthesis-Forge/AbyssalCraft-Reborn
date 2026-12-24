@@ -4,10 +4,10 @@ import java.util.Arrays;
 import java.util.Random;
 
 /** The noise that carves the Dark Realm. */
-public final class LegacyDarkRealmNoise {
+public final class DarkRealmNoise {
 
     public static final long FIXED_SEED = 1_251_393_890L;
-    public static final LegacyDarkRealmNoise INSTANCE = new LegacyDarkRealmNoise();
+    public static final DarkRealmNoise INSTANCE = new DarkRealmNoise();
 
     private static final int CACHE_SLOTS = 4;
 
@@ -16,7 +16,7 @@ public final class LegacyDarkRealmNoise {
     private final Octaves noise3;
     private final ThreadLocal<Cache> cache = ThreadLocal.withInitial(Cache::new);
 
-    private LegacyDarkRealmNoise() {
+    private DarkRealmNoise() {
         Random random = new Random(FIXED_SEED);
         noise1 = new Octaves(random, 16);
         noise2 = new Octaves(random, 16);

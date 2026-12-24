@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/** The four legacy Gateway Key tiers. */
+/** The gateway keys. */
 public final class PortalItems {
 
     private PortalItems() {}

@@ -35,7 +35,7 @@ public final class ResurrectionMatrixSelfTest {
         }
         require(ResurrectionBehavior.degradationChance(3) == 0.0F
             && ResurrectionBehavior.degradationChance(11) == 0.0F,
-            "degradation must only apply to legacy reanimations 4-10");
+            "degradation must only apply to reanimations 4-10");
 
         ResurrectionBehavior.clearSnapshotAfterSpawn(reloaded, "Fixture", false);
         require(reloaded.find("Fixture") != null, "failed completion must retain the snapshot");

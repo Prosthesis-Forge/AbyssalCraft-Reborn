@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Shared formation and component-membership behavior for the three legacy Places of Power. */
+/** What the three places of power share: how they form, and which blocks belong to them. */
 abstract class AbstractPlaceOfPower implements IPlaceOfPower {
 
     private final String identifier;

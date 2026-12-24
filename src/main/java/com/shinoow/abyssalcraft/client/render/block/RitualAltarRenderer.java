@@ -14,7 +14,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** Renders the ritual's center item using the legacy altar display pose. */
+/** Shows the item on a ritual altar. */
 public final class RitualAltarRenderer implements BlockEntityRenderer<RitualAltarBlockEntity> {
 
     private final ItemRenderer itemRenderer;

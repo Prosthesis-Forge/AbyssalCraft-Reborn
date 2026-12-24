@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.platform.compat;
 
 //? if forge {
-import java.util.Set;
+import java.util.Map;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -19,6 +19,7 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 *///?}
 
 import com.shinoow.abyssalcraft.api.ACPluginRegistry;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 
 /** Starts the plugin interface; on Forge other mods may also send messages with the names of its registrations. */
@@ -35,9 +36,12 @@ public final class IMCCompat {
     }
 
     //? if forge {
-    private static final Set<String> KEYS = Set.of(
-        "shoggothFood", "addDreadPlagueImmunity", "addDreadPlagueCarrier",
-        "addCoraliumPlagueImmunity", "addCoraliumPlagueCarrier");
+    private static final Map<String, Role> KEYS = Map.of(
+        "shoggothFood", Role.SHOGGOTH_FOOD,
+        "addDreadPlagueImmunity", Role.DREAD_PLAGUE_IMMUNITY,
+        "addDreadPlagueCarrier", Role.DREAD_PLAGUE_CARRIER,
+        "addCoraliumPlagueImmunity", Role.CORALIUM_PLAGUE_IMMUNITY,
+        "addCoraliumPlagueCarrier", Role.CORALIUM_PLAGUE_CARRIER);
 
     private static void process(InterModProcessEvent event) {
         event.getIMCStream().forEach(IMCCompat::accept);
@@ -45,13 +49,13 @@ public final class IMCCompat {
 
     private static void accept(InterModComms.IMCMessage message) {
         String key = message.method();
-        if (!KEYS.contains(key)) {
+        Role role = KEYS.get(key);
+        if (role == null) {
             ModInfo.LOGGER.warn("Ignoring unknown message '{}' from {}", key, message.senderModId());
             return;
         }
         try {
-            ResourceLocation id = entityId(message.messageSupplier().get());
-            ACPluginRegistry.registerLegacy(key, id);
+            ACPluginRegistry.register(role, entityId(message.messageSupplier().get()));
         } catch (RuntimeException error) {
             ModInfo.LOGGER.error("Invalid message '{}' from {}", key, message.senderModId(), error);
         }

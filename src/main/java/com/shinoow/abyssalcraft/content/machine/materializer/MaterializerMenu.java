@@ -31,9 +31,8 @@ public final class MaterializerMenu extends AbstractContainerMenu {
     private final SimpleContainer results = new SimpleContainer(RESULT_COUNT);
     private final ContainerData pages;
     private List<DataRecipeCompat.Entry<MaterializationRecipe>> visible = List.of();
-    private int lastMachineFingerprint = Integer.MIN_VALUE;
-    private int lastPage = -1;
-    private int refreshTicks;
+    private int lastContents;
+    private Object lastRecipes;
 
     public MaterializerMenu(int windowId, Inventory inventory, MaterializerBlockEntity machine) {
         this(windowId, inventory, machine, new ContainerData() {
@@ -94,8 +93,7 @@ public final class MaterializerMenu extends AbstractContainerMenu {
     @Override
     public void broadcastChanges() {
         if (machine instanceof MaterializerBlockEntity blockEntity) {
-            int fingerprint = machineFingerprint(blockEntity);
-            if (fingerprint != lastMachineFingerprint || page() != lastPage || ++refreshTicks >= 20) {
+            if (contents(blockEntity) != lastContents || DataRecipeCompat.source(blockEntity.getLevel()) != lastRecipes) {
                 refreshResults();
             }
         }
@@ -116,12 +114,11 @@ public final class MaterializerMenu extends AbstractContainerMenu {
             ItemStack display = index < visible.size() ? visible.get(index).value().result().copy() : ItemStack.EMPTY;
             if (!ItemStack.matches(results.getItem(index), display)) results.setItem(index, display);
         }
-        lastMachineFingerprint = machineFingerprint(blockEntity);
-        lastPage = page();
-        refreshTicks = 0;
+        lastContents = contents(blockEntity);
+        lastRecipes = DataRecipeCompat.source(blockEntity.getLevel());
     }
 
-    private int machineFingerprint(MaterializerBlockEntity blockEntity) {
+    private static int contents(MaterializerBlockEntity blockEntity) {
         ItemStack bag = blockEntity.getItem(MaterializerBlockEntity.SLOT_BAG);
         ItemStack book = blockEntity.getItem(MaterializerBlockEntity.SLOT_BOOK);
         int hash = 31 * BuiltInRegistries.ITEM.getId(bag.getItem()) + ItemDataCompat.hash(bag);

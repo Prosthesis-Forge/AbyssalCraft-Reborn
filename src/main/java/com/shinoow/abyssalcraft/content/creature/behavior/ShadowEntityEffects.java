@@ -11,7 +11,7 @@ import net.minecraft.world.item.Items;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 
-/** Shared legacy shadow particles and Halloween head equipment. */
+/** What all shadow creatures share: their particles, and the pumpkins that they wear at Halloween. */
 public final class ShadowEntityEffects {
 
     private ShadowEntityEffects() {}

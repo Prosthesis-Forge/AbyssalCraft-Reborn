@@ -82,7 +82,7 @@ public final class ToolCompat {
         };
     }
 
-    /** The legacy Cudgel: 1500 durability, +19 attack, -2.4 speed, bone repair and no enchanting. */
+    /** The cudgel: 1500 durability, 19 attack damage and -2.4 speed; bones repair it, and it takes no enchantments. */
     public static Item cudgel(Item.Properties props) {
         Tier tier = weaponTier(1500, 0.0F, 0, () -> Ingredient.of(Items.BONE));
         //? if >=1.21 {

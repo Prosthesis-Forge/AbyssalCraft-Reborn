@@ -44,7 +44,7 @@ public final class KnowledgeSystemSelfTest {
         for (IResearchItem research : KnowledgeContent.researches()) {
             require(researchIds.add(research.getID().toString()), "duplicate research " + research.getID());
             require(research.getRequiredLevel() == 0 && research.getPointsCost() == 0,
-                "legacy research economy changed for " + research.getID());
+                "research economy changed for " + research.getID());
             require(research.getUnlockConditions().length == 1,
                 "research must have one catalog condition " + research.getID());
         }

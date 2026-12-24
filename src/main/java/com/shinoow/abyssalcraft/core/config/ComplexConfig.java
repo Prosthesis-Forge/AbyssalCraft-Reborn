@@ -13,7 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 
-/** Validated views over the legacy non-scalar config entries. */
+/** Checked views of the options that hold lists and tables. */
 public final class ComplexConfig {
 
     public record DemonTransformation(int demonType, float chance) {}

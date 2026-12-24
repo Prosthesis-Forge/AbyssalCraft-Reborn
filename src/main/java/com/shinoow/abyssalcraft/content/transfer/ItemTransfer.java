@@ -4,9 +4,7 @@ import java.util.function.Predicate;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
@@ -80,22 +78,5 @@ public final class ItemTransfer {
                 host.transferRate(), config.asFilter());
         }
         return total;
-    }
-
-    /**
-     * Dev self-check exercising the engine over two {@link SimpleContainer}s (no capability needed): fill a source
-     * slot with 64 cobblestone, move 40, and verify source/destination counts. Returns a single-line PASS/FAIL result
-     * for logging.
-     */
-    public static String selfTest() {
-        SimpleContainer source = new SimpleContainer(3);
-        SimpleContainer dest = new SimpleContainer(3);
-        source.setItem(0, new ItemStack(Items.COBBLESTONE, 64));
-        int moved = move(new ContainerItemView(source), new ContainerItemView(dest), 40, stack -> true);
-        int srcCount = source.getItem(0).getCount();
-        int dstCount = dest.getItem(0).getCount();
-        boolean pass = moved == 40 && srcCount == 24 && dstCount == 40;
-        return "ItemTransfer self-test: moved=" + moved + " src=" + srcCount + " dst=" + dstCount
-            + " -> " + (pass ? "PASS" : "FAIL");
     }
 }

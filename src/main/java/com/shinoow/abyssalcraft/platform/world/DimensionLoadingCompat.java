@@ -17,7 +17,7 @@ import net.minecraftforge.event.server.ServerStartedEvent;
 /*import net.neoforged.neoforge.event.server.ServerStartedEvent;
 *///?}
 
-/** Synchronizes the legacy keep-loaded dimension options with a center-chunk ticket. */
+/** Keeps the middle of a dimension loaded while its option is on. */
 public final class DimensionLoadingCompat {
 
     private DimensionLoadingCompat() {}

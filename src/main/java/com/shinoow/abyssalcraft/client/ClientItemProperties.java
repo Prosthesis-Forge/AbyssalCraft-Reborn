@@ -17,7 +17,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 
 import net.minecraft.client.renderer.item.ItemProperties;
 
-/** Client item-model predicates retained from the legacy scroll renderer. */
+/** The properties that item models choose between. */
 public final class ClientItemProperties {
 
     private ClientItemProperties() {}

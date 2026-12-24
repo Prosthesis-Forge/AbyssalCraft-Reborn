@@ -44,7 +44,7 @@ public final class RitualManifestSelfTest {
 
         RitualManifest portal = required("portal");
         require(portal.requiredEnergy() == 1000F && portal.offerings().size() == 4,
-            "portal ritual legacy contract changed");
+            "portal ritual changed");
         RitualManifest respawn = required("respawn_jzahar");
         require(respawn.requiredEnergy() == 20000F && respawn.dimension() == ACDimensions.OMOTHOL,
             "Jzahar respawn must cost 20000 PE in Omothol");
@@ -100,7 +100,7 @@ public final class RitualManifestSelfTest {
             && RitualBehaviorRegistry.instance().ids().equals(implementedBehaviors),
             "specialized ritual behavior coverage changed");
         require(BiomeRitualTasks.chunkRadius(32) == 16,
-            "legacy biome ritual range must remain configured-value times eight blocks");
+            "biome ritual range must remain configured-value times eight blocks");
 
         System.out.println("RR_RITUAL_MANIFEST_SELF_TEST_OK rituals=" + rituals.size() + " infusion=44 creation=3 transformation=1 special=18 handlers=18");
     }

@@ -66,7 +66,7 @@ public final class DeityStatuePEFixture {
                 pedestal.setItem(0, ItemStack.EMPTY);
                 PEUtils.locateCollectors(level, statuePos, statue);
                 require(statue.getEnergyCollectors().contains(pedestalPos),
-                    deity + " statue did not discover the PE pedestal at the legacy three-block radius");
+                    deity + " statue did not discover the PE pedestal three blocks away");
                 int attempts = 0;
                 while (pedestal.getContainedEnergy() == 0.0F && attempts++ < 2_000) {
                     PEUtils.transferToCollectors(level, statue);

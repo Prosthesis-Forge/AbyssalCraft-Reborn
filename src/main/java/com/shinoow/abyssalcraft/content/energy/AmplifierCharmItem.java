@@ -19,7 +19,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-/** One of the legacy ritual charms that activates or clears a PE manipulator amplifier. */
+/** A ritual charm, which amplifies a statue or takes its amplifier away. */
 public final class AmplifierCharmItem extends ItemCompat {
 
     private final AmplifierType amplifier;

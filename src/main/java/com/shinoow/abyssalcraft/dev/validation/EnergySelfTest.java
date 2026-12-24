@@ -192,7 +192,7 @@ public final class EnergySelfTest {
         require(restored.tolerance() == 73 && restored.activeDeity() == DeityType.HASTUR
             && restored.activeAmplifier() == AmplifierType.RANGE
             && restored.collectors().equals(state.collectors()),
-            "manipulator legacy-state round-trip changed");
+            "the state of a statue changed on the way through its saved data");
 
         System.out.println("RR_ENERGY_SELF_TEST_OK blocks=26 statues=7 charms=32 idol=1 pop=3 disruptions=27 blocked=0");
     }

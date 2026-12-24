@@ -17,7 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-/** Replace every legacy sacrifice target in range with a Depths Ghoul. */
+/** Turns every animal in range that could be sacrificed into a depths ghoul. */
 public final class SacrificeCorruptionDisruption extends Disruption {
 
     public SacrificeCorruptionDisruption(String name, DeityType deity) {

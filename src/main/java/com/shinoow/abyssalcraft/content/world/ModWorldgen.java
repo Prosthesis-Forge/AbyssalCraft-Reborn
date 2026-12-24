@@ -23,7 +23,6 @@ import com.shinoow.abyssalcraft.content.world.feature.DeadTreeFeature;
 import com.shinoow.abyssalcraft.content.world.feature.CoraliumOreConfiguration;
 import com.shinoow.abyssalcraft.content.world.feature.CoraliumSwampOreFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ChainsFeature;
-import com.shinoow.abyssalcraft.content.world.feature.MiniPillarFeature;
 import com.shinoow.abyssalcraft.content.world.feature.MonolithFeature;
 import com.shinoow.abyssalcraft.content.world.feature.StalagmiteFeature;
 import com.shinoow.abyssalcraft.content.world.structure.ACStructure;
@@ -46,9 +45,6 @@ public final class ModWorldgen {
             "dark_realm_cavity_mask", DarkRealmCavityMask.CODEC,
             "configurable_amplified_offset", ConfigurableAmplifiedOffset.CODEC));
 
-    public static final Supplier<MiniPillarFeature> MINI_PILLAR =
-        FEATURES.register("mini_pillar", () -> new MiniPillarFeature(NoneFeatureConfiguration.CODEC));
-
     /** Tapering stone spire ({@code WorldGenAbyssalStalagmite}/{@code WorldGenDreadlandsStalagmite}). */
     public static final Supplier<StalagmiteFeature> STALAGMITE =
         FEATURES.register("stalagmite", () -> new StalagmiteFeature(BlockStateConfiguration.CODEC));
@@ -58,7 +54,7 @@ public final class ModWorldgen {
     /** Bare dead tree / snag ({@code WorldGenDeadTree}, Abyssal Swamp). */
     public static final Supplier<DeadTreeFeature> DEAD_TREE =
         FEATURES.register("dead_tree", () -> new DeadTreeFeature(NoneFeatureConfiguration.CODEC));
-    /** Coralium Infested Swamp's two legacy ore passes, executed once per generated chunk. */
+    /** The two kinds of ore of the coralium infested swamp, once for each chunk. */
     public static final Supplier<CoraliumSwampOreFeature> CORALIUM_SWAMP_ORES =
         FEATURES.register("coralium_swamp_ores", () -> new CoraliumSwampOreFeature(CoraliumOreConfiguration.CODEC));
     public static final Supplier<AbyssalWastelandPlantsFeature> ABYSSAL_WASTELAND_PLANTS =

@@ -14,7 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Spawns two-to-five Endermen with the legacy hidden 12000-tick invisibility effect. */
+/** Calls two to five endermen, invisible for ten minutes. */
 public final class InvisibleSwarmDisruption extends Disruption {
 
     public InvisibleSwarmDisruption(String name, DeityType deity) {

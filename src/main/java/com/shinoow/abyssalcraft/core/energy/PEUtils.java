@@ -128,7 +128,7 @@ public final class PEUtils {
         return transferred;
     }
 
-    /** Rescan the legacy horizontal collector ring, retaining at most twenty collectors. */
+    /** Looks for the collectors around a statue, at most twenty. */
     public static void locateCollectors(Level level, BlockPos origin, IEnergyManipulator manipulator) {
         var collectors = manipulator.getEnergyCollectors();
         collectors.clear();
@@ -155,7 +155,7 @@ public final class PEUtils {
         }
     }
 
-    /** Legacy gate: manipulators cannot operate beside another manipulator, including two blocks vertically. */
+    /** Whether another statue is too close: beside this one, or up to two blocks above or below. */
     public static boolean hasNoAdjacentManipulators(Level level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (level.getBlockEntity(pos.relative(direction)) instanceof IEnergyManipulator) {
@@ -166,7 +166,7 @@ public final class PEUtils {
             && !(level.getBlockEntity(pos.below(2)) instanceof IEnergyManipulator);
     }
 
-    /** Legacy gate: a collector adjacent to another collector is not fed by a manipulator. */
+    /** Whether a collector touches another one, in which case no statue feeds it. */
     public static boolean hasNoAdjacentCollectors(Level level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (level.getBlockEntity(pos.relative(direction)) instanceof IEnergyCollector) {
@@ -218,7 +218,7 @@ public final class PEUtils {
         return transferred;
     }
 
-    /** Preserve the legacy random dropped-item charging cadence around a manipulator. */
+    /** Charges the items that lie around a statue, now and then. */
     public static int transferToDroppedItems(Level level, BlockPos origin, IEnergyManipulator manipulator,
                                              int range) {
         int interval = Math.max(1, 120 - (int) (20 * manipulator.getAmplifier(AmplifierType.DURATION)));
@@ -263,7 +263,7 @@ public final class PEUtils {
         return fed;
     }
 
-    /** Broadcast the legacy PE stream to clients within thirty blocks of its source. */
+    /** Shows a stream of energy to the players within thirty blocks. */
     public static void broadcastPEStream(Level level, BlockPos origin, BlockPos target) {
         if (!(level instanceof ServerLevel server)) return;
         for (ServerPlayer player : server.players()) {

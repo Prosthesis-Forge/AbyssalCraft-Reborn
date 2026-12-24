@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
-/** A plain ritual progression item carrying the legacy tier tooltip. */
+/** An item for rituals that names its tier. */
 public class TieredRitualItem extends ItemCompat {
 
     private final int tier;

@@ -72,7 +72,7 @@ public abstract class BossMob extends ACBossMob {
         setSyncedDeathTime(acDeathTime);
         deathTime = acDeathTime;
         setDeltaMovement(0.0D, 0.0D, 0.0D);
-        tickLegacyDeathEffects((ServerLevel) level(), acDeathTime);
+        tickDeathEffects((ServerLevel) level(), acDeathTime);
         tickACDeath(acDeathTime);
         if (acDeathTime >= duration && !isRemoved()) {
             if (ACConfig.showBossDialogs.get()) broadcastDialog("defeated");
@@ -83,8 +83,8 @@ public abstract class BossMob extends ACBossMob {
 
     protected void tickACDeath(int deathTick) {}
 
-    private void tickLegacyDeathEffects(ServerLevel server, int deathTick) {
-        if (awardsLegacyExperience(deathTick)) {
+    private void tickDeathEffects(ServerLevel server, int deathTick) {
+        if (awardsExperience(deathTick)) {
             ExperienceOrb.award(server, position(), 500);
         }
         if (!ACConfig.particleEntity.get()) return;
@@ -100,7 +100,7 @@ public abstract class BossMob extends ACBossMob {
         }
     }
 
-    private boolean awardsLegacyExperience(int deathTick) {
+    private boolean awardsExperience(int deathTick) {
         return (kind == BossKind.JZAHAR ? deathTick > 750 : deathTick > 150)
             && deathTick % 5 == 0;
     }

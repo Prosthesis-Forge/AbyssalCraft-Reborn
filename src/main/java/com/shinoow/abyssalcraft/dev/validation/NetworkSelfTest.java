@@ -78,7 +78,7 @@ public final class NetworkSelfTest {
             new ToggleStateMessage(from),
             new RendMessage(42, InteractionHand.OFF_HAND),
             new StaffModeMessage(),
-            new SpiritTabletMessage(1, 2, true, false),
+            new SpiritTabletMessage(SpiritTabletMessage.Action.CLEAR_ROUTE),
             new OpenSpellbookMessage(),
             new MobSpellMessage(42, "abyssalcraft:life_drain", 3),
             new InterdimensionalCageMessage(42, InteractionHand.MAIN_HAND),
@@ -99,7 +99,7 @@ public final class NetworkSelfTest {
             new DisplayRouteMessage(List.of(from, to)));
         samples = new ArrayList<>(samples);
         samples.add(new NecronomiconPageActionMessage(
-            ACRef.id("legacy/information_abyssalcraft_page_1")));
+            ACRef.id("information_abyssalcraft_page_1")));
 
         for (NetworkChannel.ACPacket sample : samples) {
             byte[] first = encode(sample);

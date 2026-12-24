@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Faster-spreading legacy demon fire, kept distinct so players can extinguish it remotely. */
+/** The fire of the demon animals, which spreads faster and can be put out from afar. */
 public final class MimicFireBlock extends FireBlockCompat {
 
     public MimicFireBlock(Properties properties) {

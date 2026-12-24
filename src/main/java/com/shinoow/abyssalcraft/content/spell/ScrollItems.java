@@ -10,7 +10,7 @@ import com.shinoow.abyssalcraft.core.spell.ScrollType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
-/** The five legacy scroll quality tiers plus the two named unique scroll variants. */
+/** The scrolls of five qualities and the two unique ones. */
 public final class ScrollItems {
 
     private ScrollItems() {}

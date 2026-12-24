@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Legacy wooden crate inventory and structure-loot host. */
+/** The contents of a wooden crate, which structures fill with loot. */
 public final class CrateBlockEntity extends RandomizableContainerBlockEntity {
 
     public static final int SLOT_COUNT = 27;

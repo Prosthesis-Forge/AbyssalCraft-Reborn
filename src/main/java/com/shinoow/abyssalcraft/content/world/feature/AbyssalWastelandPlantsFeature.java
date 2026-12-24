@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 
-/** Legacy Luminous Thistle and Wasteland's Thorn decorator passes. */
+/** Scatters luminous thistles and wastelands thorns. */
 public final class AbyssalWastelandPlantsFeature extends Feature<NoneFeatureConfiguration> {
 
     public AbyssalWastelandPlantsFeature(Codec<NoneFeatureConfiguration> codec) {

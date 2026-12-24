@@ -11,7 +11,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/** Shared legacy two-slot PE menu layout at x=44/116, y=38. */
+/** The slots of a block that takes energy out of one item and puts it into another. */
 public abstract class EnergyStorageMenu extends ContainerMenuBase {
 
     protected final Container storage;

@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.energy.client;
 
+import java.util.Locale;
+
 import com.shinoow.abyssalcraft.content.energy.EnergyDepositionerMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
@@ -35,8 +37,9 @@ public final class EnergyDepositionerScreen extends MenuScreenCompat<EnergyDepos
         String state = Component.translatable("gui.abyssalcraft.energy_depositioner.state",
             menu.tolerance(), menu.collectorCount(), menu.activeAmplifier() == null
                 ? Component.translatable("gui.abyssalcraft.none")
-                : Component.literal(menu.activeAmplifier().name())).getString();
-        graphics.drawString(font, state, imageWidth / 2 - font.width(state) / 2, 69, 0x404040, false);
+                : Component.translatable("gui.abyssalcraft.necronomicon.patchouli.amplifier."
+                    + menu.activeAmplifier().name().toLowerCase(Locale.ROOT))).getString();
+        graphics.drawString(font, state, imageWidth / 2 - font.width(state) / 2, 60, 0x404040, false);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
     }
 }

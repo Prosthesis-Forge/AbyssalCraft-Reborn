@@ -11,7 +11,7 @@ import net.minecraft.world.entity.projectile.LargeFireball;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** Rain large fireballs from the eight legacy offsets around the disrupted manipulator. */
+/** Lets large fireballs rain from eight points around the statue. */
 public final class FireRainDisruption extends Disruption {
 
     private static final double[][] OFFSETS = {

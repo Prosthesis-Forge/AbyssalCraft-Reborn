@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/** Compact spell-inscription surface matching the legacy seven-slot layout. */
+/** The page of the book on which spells are inscribed. */
 public final class SpellbookScreen extends MenuScreenCompat<SpellbookMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/spellbook.png");

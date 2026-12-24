@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.api.ACPluginRegistry;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
@@ -167,13 +168,13 @@ public final class EffectHooks {
     public static boolean isCoraliumImmune(LivingEntity entity) {
         ResourceLocation id = entityId(entity);
         return isCoraliumCarrier(entity) || ComplexConfig.coraliumImmunity().contains(id)
-            || ACPluginRegistry.isCoraliumImmune(id);
+            || ACPluginRegistry.has(Role.CORALIUM_PLAGUE_IMMUNITY, entity.getType());
     }
 
     public static boolean isDreadImmune(LivingEntity entity) {
         ResourceLocation id = entityId(entity);
         return isDreadCarrier(entity) || ComplexConfig.dreadImmunity().contains(id)
-            || ACPluginRegistry.isDreadImmune(id);
+            || ACPluginRegistry.has(Role.DREAD_PLAGUE_IMMUNITY, entity.getType());
     }
 
     public static boolean isAntimatterImmune(LivingEntity entity) {

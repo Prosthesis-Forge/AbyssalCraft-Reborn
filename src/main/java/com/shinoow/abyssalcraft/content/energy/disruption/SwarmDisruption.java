@@ -14,7 +14,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Spawn four members of every configured mob type, matching the legacy swarm contract. */
+/** Calls four of every kind of creature that it is given. */
 public final class SwarmDisruption extends Disruption {
 
     private static final int PER_TYPE = 4;

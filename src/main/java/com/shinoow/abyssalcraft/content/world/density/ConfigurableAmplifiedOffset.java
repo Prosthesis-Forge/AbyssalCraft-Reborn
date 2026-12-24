@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.DensityFunction;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 
-/** Optional deterministic terrain offset controlled by the legacy amplified-world config. */
+/** Raises the terrain when the option for amplified worlds is on. */
 public final class ConfigurableAmplifiedOffset implements DensityFunction.SimpleFunction {
 
     public static final ConfigurableAmplifiedOffset INSTANCE = new ConfigurableAmplifiedOffset();

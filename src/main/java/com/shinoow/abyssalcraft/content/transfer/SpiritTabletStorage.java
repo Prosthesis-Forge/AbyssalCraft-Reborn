@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -16,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 public final class SpiritTabletStorage {
 
     public static final int FILTER_SIZE = 5;
-    private static final int MODES = 3;
+    private static final List<String> MODES = List.of("record", "apply", "clear");
     private static final String MODE = "Mode";
     private static final String ROUTE = "Route";
     private static final String ROUTE_DIMENSION = "RouteDimension";
@@ -28,11 +29,19 @@ public final class SpiritTabletStorage {
     private SpiritTabletStorage() {}
 
     public static int mode(ItemStack tablet) {
-        return Math.floorMod(ItemDataCompat.getInt(tablet, MODE, 0), MODES);
+        return Math.floorMod(ItemDataCompat.getInt(tablet, MODE, 0), MODES.size());
+    }
+
+    public static Component modeName(ItemStack tablet) {
+        return Component.translatable("gui.abyssalcraft.spirit_tablet.mode." + MODES.get(mode(tablet)));
+    }
+
+    public static void nextMode(ItemStack tablet) {
+        setMode(tablet, mode(tablet) + 1);
     }
 
     public static void setMode(ItemStack tablet, int mode) {
-        ItemDataCompat.putInt(tablet, MODE, Math.floorMod(mode, MODES));
+        ItemDataCompat.putInt(tablet, MODE, Math.floorMod(mode, MODES.size()));
     }
 
     public static List<BlockPos> route(ItemStack tablet) {

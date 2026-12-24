@@ -53,11 +53,11 @@ public final class SpellManifestSelfTest {
 
         SpellManifest lifeDrain = required("lifedrain");
         require(lifeDrain.requiredEnergy() == 100F && lifeDrain.requiresCharging()
-            && lifeDrain.reagents().size() == 1, "Life Drain legacy parameters changed");
+            && lifeDrain.reagents().size() == 1, "Life Drain parameters changed");
         require(required("life_drain") == lifeDrain, "Life Drain transitional alias is missing");
         SpellManifest teleportHome = required("teleportHome");
         require(teleportHome.bookType() == 0 && teleportHome.scrollType() == ScrollType.MODERATE
-            && required("teleport_home") == teleportHome, "Teleport Home legacy id/quality changed");
+            && required("teleport_home") == teleportHome, "Teleport Home id or quality changed");
         require(required("floating").bookType() == 3 && required("floating").requiredEnergy() == 15F,
             "Floating spell book tier/PE changed");
 

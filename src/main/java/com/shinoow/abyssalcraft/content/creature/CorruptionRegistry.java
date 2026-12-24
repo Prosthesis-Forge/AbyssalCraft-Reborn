@@ -17,7 +17,7 @@ import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.npc.Villager;
 
-/** Frozen corruption mappings and legacy sacrifice-target predicate. */
+/** What animals become when they are corrupted, and which of them can be sacrificed. */
 public final class CorruptionRegistry {
 
     private static final Map<EntityType<?>, Supplier<? extends EntityType<? extends Mob>>> ANIMALS =

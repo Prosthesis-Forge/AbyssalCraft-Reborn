@@ -43,7 +43,7 @@ public final class SpellRegistry {
         spells.add(spell);
     }
 
-    /** Register a legacy or transitional id that resolves to a canonical spell id. */
+    /** Lets another id stand for a spell. */
     public void registerAlias(String alias, String canonicalId) {
         if (alias.equals(canonicalId) || getSpellExact(canonicalId) == null) {
             throw new IllegalArgumentException("Invalid spell alias " + alias + " -> " + canonicalId);
@@ -59,7 +59,7 @@ public final class SpellRegistry {
         return getSpellExact(canonicalId(id));
     }
 
-    /** The id a legacy or transitional id stands for, or {@code id} itself. */
+    /** The id that {@code id} stands for, or {@code id} itself. */
     public String canonicalId(String id) {
         return aliases.getOrDefault(id, id);
     }

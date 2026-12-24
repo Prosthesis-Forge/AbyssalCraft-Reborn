@@ -11,8 +11,6 @@ public final class ACDimensions {
 
     private ACDimensions() {}
 
-    public static final ResourceKey<Level> MINI = key("mini");
-
     /** The Abyssal Wasteland. */
     public static final ResourceKey<Level> ABYSSAL_WASTELAND = key("abyssal_wasteland");
     /** The Dreadlands. */

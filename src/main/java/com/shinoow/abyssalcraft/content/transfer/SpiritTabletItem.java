@@ -28,6 +28,7 @@ import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
+import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage.Action;
 import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 
 public final class SpiritTabletItem extends ItemCompat implements PortableContainerItem {
@@ -38,21 +39,9 @@ public final class SpiritTabletItem extends ItemCompat implements PortableContai
 
     @Override
     protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
-        ItemStack tablet = player.getItemInHand(hand);
         if (level.isClientSide()) {
-            if (player.isShiftKeyDown() && player.isSprinting()) {
-                ACNetwork.sendToServer(new SpiritTabletMessage(-1, -1, false, true));
-            } else if (player.isShiftKeyDown()) {
-                int mainMode = player.getMainHandItem().getItem() instanceof SpiritTabletItem
-                    ? SpiritTabletStorage.mode(player.getMainHandItem()) : -1;
-                int offMode = player.getOffhandItem().getItem() instanceof SpiritTabletItem
-                    ? SpiritTabletStorage.mode(player.getOffhandItem()) : -1;
-                if (hand == InteractionHand.MAIN_HAND) mainMode = (mainMode + 1) % 3;
-                else offMode = (offMode + 1) % 3;
-                ACNetwork.sendToServer(new SpiritTabletMessage(mainMode, offMode, false, false));
-            } else {
-                ACNetwork.sendToServer(new SpiritTabletMessage(-1, -1, true, false));
-            }
+            ACNetwork.sendToServer(new SpiritTabletMessage(!player.isShiftKeyDown() ? Action.OPEN_FILTER
+                : player.isSprinting() ? Action.CLEAR_ROUTE : Action.NEXT_MODE));
         }
         return InteractionCompat.success(level);
     }
@@ -144,7 +133,7 @@ public final class SpiritTabletItem extends ItemCompat implements PortableContai
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.abyssalcraft.spirit_tablet.mode",
-            SpiritTabletStorage.mode(stack)).withStyle(ChatFormatting.GOLD));
+            SpiritTabletStorage.modeName(stack)).withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.translatable("tooltip.abyssalcraft.spirit_tablet.route",
             SpiritTabletStorage.route(stack).size()).withStyle(ChatFormatting.GRAY));
     }

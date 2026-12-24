@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
 
-/** Weighted spawn-list disruption used by the legacy random spawn and random swarm entries. */
+/** Calls one or several creatures from a weighted list. */
 public final class RandomMobDisruption extends Disruption {
 
     private final int count;

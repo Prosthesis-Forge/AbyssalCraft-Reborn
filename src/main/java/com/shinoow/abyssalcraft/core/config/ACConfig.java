@@ -160,7 +160,7 @@ public final class ACConfig {
     public static Supplier<Integer> tombstoneCooldown;
     public static Supplier<Integer> tombstoneGhoulDistance;
 
-        // non-scalar legacy configuration
+        // lists and tables
     public static Supplier<List<? extends Integer>> startDimensionColors;
     public static Supplier<List<? extends String>> interdimensionalCageBlacklist;
     public static Supplier<List<? extends String>> itemTransportBlacklist;

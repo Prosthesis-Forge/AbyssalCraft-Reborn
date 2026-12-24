@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.core.energy;
 
-/** Canonical PE capacities and relay rates for the five legacy energy-network tiers. */
+/** The five tiers of the energy blocks with their capacities and rates. */
 public enum EnergyTier {
     BASIC("", 1000, 10000, 5000, 500, 4, 10, 20),
     OVERWORLD("overworld_", 1500, 20000, 7500, 600, 6, 20, 30),

@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.core.knowledge.condition;
 
 import java.util.Set;
 
-/** Stable predicate keys used by the legacy type 5/6 unlock processors. */
+/** The groups of creatures and biomes that research can ask for. */
 public enum KnowledgePredicate {
     DARKLANDS_BIOMES(false, Set.of(
         "abyssalcraft:darklands", "abyssalcraft:darklands_forest",

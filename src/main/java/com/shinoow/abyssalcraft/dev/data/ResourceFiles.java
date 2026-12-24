@@ -56,6 +56,13 @@ public final class ResourceFiles {
         return files;
     }
 
+    /** The hand-written files in a folder of the mod's data, by their names. */
+    Map<String, JsonObject> data(String folder) {
+        Map<String, JsonObject> files = new TreeMap<>();
+        collect(Datagen.resources().resolve("data/" + ModInfo.MOD_ID + "/" + folder), files);
+        return files;
+    }
+
     /** The structure templates, by their names. */
     Map<String, CompoundTag> templates() {
         Path folder = Datagen.resources().resolve(Datagen.Kind.STRUCTURE.sourcePath("any")).getParent();

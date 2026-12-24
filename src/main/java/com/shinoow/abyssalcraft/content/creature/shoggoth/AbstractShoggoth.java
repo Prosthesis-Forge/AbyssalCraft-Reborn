@@ -41,6 +41,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.api.ACPluginRegistry;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothOozeBlock;
@@ -455,7 +456,7 @@ public abstract class AbstractShoggoth extends ModeledMob implements EntityPartC
     private static boolean isShoggothFood(LivingEntity entity) {
         return entity instanceof Animal || entity instanceof AmbientCreature || entity instanceof WaterAnimal
             || entity instanceof DemonAnimal || entity instanceof EvilAnimal || entity instanceof Spider
-            || ACPluginRegistry.isShoggothFood(entity.getType());
+            || ACPluginRegistry.has(Role.SHOGGOTH_FOOD, entity.getType());
     }
 
     // Shoggoth sounds.

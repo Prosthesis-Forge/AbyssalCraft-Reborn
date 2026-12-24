@@ -45,7 +45,7 @@ public final class DisruptionAudit {
         require(registered.size() == MIGRATED.size(), "registered disruption count changed");
         require(names.equals(MIGRATED), "registered disruption catalog differs from MIGRATED audit");
         require(MIGRATED.stream().noneMatch(BLOCKED::contains), "disruption audit states overlap");
-        require(MIGRATED.size() + BLOCKED.size() == 27, "legacy disruption audit is not closed");
+        require(MIGRATED.size() + BLOCKED.size() == 27, "disruption audit is not closed");
         for (Disruption disruption : registered) {
             require(disruption.deity() == DEITY_LIMITS.get(disruption.name()),
                 "disruption deity mapping changed: " + disruption.name());

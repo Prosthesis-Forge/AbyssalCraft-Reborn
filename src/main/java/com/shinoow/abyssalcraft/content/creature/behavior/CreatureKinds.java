@@ -12,6 +12,7 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 
 import com.shinoow.abyssalcraft.api.ACPluginRegistry;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
 import com.shinoow.abyssalcraft.content.creature.boss.ACBossMob;
 import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
@@ -39,7 +40,7 @@ public final class CreatureKinds {
         boolean coralium = kind == CORALIUM_CARRIERS;
         Set<ResourceLocation> configured = coralium ? ComplexConfig.coraliumCarriers() : ComplexConfig.dreadCarriers();
         return configured.contains(id)
-            || (coralium ? ACPluginRegistry.isCoraliumCarrier(id) : ACPluginRegistry.isDreadCarrier(id));
+            || ACPluginRegistry.has(coralium ? Role.CORALIUM_PLAGUE_CARRIER : Role.DREAD_PLAGUE_CARRIER, entity.getType());
     }
 
     /** The creatures that most magic of the mod cannot hurt. */

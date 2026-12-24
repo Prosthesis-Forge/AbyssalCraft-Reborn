@@ -5,8 +5,10 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -22,21 +24,25 @@ import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
-/** Checks that every language has the same texts, and that no name or page lacks one. */
+/** Checks that every language has the same texts, that no name or page lacks one, and that no name is left over. */
 final class LanguageCheck {
 
     private static final Pattern PLACEHOLDER = Pattern.compile("%(?:\\d+\\$)?[-#+ 0,(<]*\\d*(?:\\.\\d+)?[a-zA-Z%]");
 
+    /** The texts that must be the name of something. */
+    private static final Pattern NAME = Pattern.compile("(item|block|entity|effect|biome|dimension)\\.abyssalcraft\\.[^.]+");
+
     private final List<String> languages = languages();
     private final JsonObject reference = ResourceFiles.assetJson("lang/en_us.json");
     private final Problems problems = new Problems();
+    private final Set<String> names = new HashSet<>();
 
     private LanguageCheck() {}
 
     static void run(ResourceFiles files) {
         LanguageCheck check = new LanguageCheck();
         check.languages.forEach(check::language);
-        check.names();
+        check.names(files);
         check.pages();
         check.titles(files);
         files.all(Datagen.Kind.ADVANCEMENT).values().forEach(check::translations);
@@ -70,18 +76,37 @@ final class LanguageCheck {
         return PLACEHOLDER.matcher(text).results().map(MatchResult::group).toList();
     }
 
-    private void names() {
+    private void names(ResourceFiles files) {
         BuiltInRegistries.BLOCK.entrySet().forEach(entry ->
             name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
         BuiltInRegistries.ITEM.entrySet().forEach(entry ->
             name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
         BuiltInRegistries.ENTITY_TYPE.entrySet().forEach(entry ->
             name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
+        BuiltInRegistries.MOB_EFFECT.entrySet().forEach(entry ->
+            name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
         SpellManifestCatalog.entries().forEach(spell -> text("ac.spell." + spell.id()));
+        for (String potion : List.of("cplague", "dplague", "antimatter")) {
+            for (String item : List.of("potion", "splash_potion", "lingering_potion", "tipped_arrow")) {
+                name(ModInfo.MOD_ID, "item.minecraft." + item + ".effect." + potion);
+            }
+        }
+        files.data("worldgen/biome").keySet().forEach(biome -> name(ModInfo.MOD_ID, "biome.abyssalcraft." + biome));
+        files.data("dimension").keySet().forEach(world -> name(ModInfo.MOD_ID, "dimension.abyssalcraft." + world));
+        files.data("damage_type").values().forEach(type -> {
+            String death = "death.attack." + type.get("message_id").getAsString();
+            text(death);
+            text(death + ".player");
+        });
+        for (String key : reference.keySet()) {
+            if (NAME.matcher(key).matches()) problems.require(names.contains(key), "Nothing is called " + key);
+        }
     }
 
     private void name(String namespace, String key) {
-        if (namespace.equals(ModInfo.MOD_ID)) text(key);
+        if (!namespace.equals(ModInfo.MOD_ID)) return;
+        names.add(key);
+        text(key);
     }
 
     private void pages() {
