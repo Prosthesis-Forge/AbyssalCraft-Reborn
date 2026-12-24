@@ -37,7 +37,7 @@ public record BranchedTree(Block log, @Nullable Block leaves, List<Supplier<? ex
 
     public static BranchedTree darklandsOak() {
         return new BranchedTree(BaseBlocks.DARKLANDS_OAK_LOG.get(), BaseBlocks.DARKLANDS_OAK_LEAVES.get(),
-            List.of(() -> Blocks.DIRT, () -> Blocks.GRASS_BLOCK), 9, 3, 4, 8, 6);
+            List.of(() -> Blocks.DIRT, DecoBlocks.DARKLANDS_GRASS, () -> Blocks.GRASS_BLOCK), 9, 3, 4, 8, 6);
     }
 
     public static BranchedTree dreadwood() {

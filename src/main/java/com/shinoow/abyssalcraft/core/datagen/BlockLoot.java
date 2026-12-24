@@ -1,6 +1,8 @@
 package com.shinoow.abyssalcraft.core.datagen;
 
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.google.gson.JsonArray;
@@ -42,6 +44,15 @@ public final class BlockLoot {
         self.add("conditions", Json.array(Datagen.silkTouch()));
         JsonObject other = Loot.item(drop);
         other.add("conditions", Json.array(Loot.survivesExplosion()));
+        write(block, Loot.pool(alternatives(self, other)));
+    }
+
+    /** The block drops one to {@code max} of any of the items, or itself to Silk Touch. */
+    public void oneOf(String block, int max, String... drops) {
+        JsonObject self = Loot.item(block);
+        self.add("conditions", Json.array(Datagen.silkTouch()));
+        List<JsonObject> others = Arrays.stream(drops).map(drop -> Loot.item(drop, Loot.count(1, max))).toList();
+        JsonObject other = Json.object("type", "minecraft:group", "children", Json.array(others.toArray(JsonObject[]::new)));
         write(block, Loot.pool(alternatives(self, other)));
     }
 

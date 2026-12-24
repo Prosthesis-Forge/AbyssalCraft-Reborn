@@ -13,6 +13,8 @@ import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 /** What grows, lies and spawns in the biomes. */
 public final class BiomeContents {
 
+    private static final String[] DARKLANDS =
+        {"darklands", "darklands_forest", "darklands_plains", "darklands_hills", "darklands_mountains"};
     private static final String[] WASTELAND = {"abyssal_wastelands", "abyssal_desert", "abyssal_plateau"};
     private static final String[] WASTELAND_AND_SWAMP = {"abyssal_wastelands", "abyssal_desert", "abyssal_plateau", "abyssal_swamp"};
     private static final String[] DREADLANDS = {"dreadlands", "dreadlands_forest", "dreadlands_mountains"};
@@ -42,6 +44,7 @@ public final class BiomeContents {
             features("coralium_ore_" + place, biomes("#has_coralium_ore_" + place), ORES, "ore_coralium_" + place);
         }
         features("coralium_infested_swamp_ores", biomes("coralium_infested_swamp"), ORES, "coralium_swamp_ores");
+        features("darkstone", biomes(DARKLANDS), ORES, "ore_darkstone");
         features("abyssal_ores", biomes(WASTELAND_AND_SWAMP), ORES, "ore_abyssal_coralium", "ore_abyssal_iron",
             "ore_abyssal_copper", "ore_abyssal_tin", "ore_abyssal_gold", "ore_abyssal_diamond", "ore_abyssal_nitre", "ore_pearlescent_coralium",
             "ore_liquified_coralium");

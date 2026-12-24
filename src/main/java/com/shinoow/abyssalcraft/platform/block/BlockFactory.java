@@ -18,6 +18,15 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
+//? if >=1.21 {
+/*import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.level.block.ColoredFallingBlock;
+import net.minecraft.world.level.block.TransparentBlock;
+*///?} else {
+import net.minecraft.world.level.block.GlassBlock;
+import net.minecraft.world.level.block.SandBlock;
+//?}
+
 /** Makes vanilla blocks, whose constructors differ between versions, and sets how they burn. */
 public final class BlockFactory {
 
@@ -56,6 +65,26 @@ public final class BlockFactory {
         /*return new FenceGateBlock(wood, props);
         *///?} else {
         return new FenceGateBlock(props, wood);
+        //?}
+    }
+
+    /** Sand that falls, with the dust of the given colour. */
+    public static Block sand(BlockBehaviour.Properties props, int dust) {
+        //? if >=1.21 {
+        /*return new ColoredFallingBlock(new ColorRGBA(0xFF000000 | dust), props);
+        *///?} else {
+        return new SandBlock(dust, props);
+        //?}
+    }
+
+    /** Glass, which hides the faces towards its own kind and lets nothing spawn or suffocate. */
+    public static Block glass(BlockBehaviour.Properties props) {
+        props.noOcclusion().isValidSpawn((state, level, pos, type) -> false).isRedstoneConductor((state, level, pos) -> false)
+            .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false);
+        //? if >=1.21 {
+        /*return new TransparentBlock(props) {};
+        *///?} else {
+        return new GlassBlock(props);
         //?}
     }
 

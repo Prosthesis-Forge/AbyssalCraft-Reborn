@@ -1,11 +1,17 @@
 package com.shinoow.abyssalcraft.content.ritual.behavior;
 
+import javax.annotation.Nullable;
+
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
+import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.save.DataReader;
@@ -31,8 +37,8 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.AABB;
 
 /** Persistent, bounded-work queue for the five large biome rituals. */
@@ -207,8 +213,8 @@ public final class BiomeRitualTasks extends SavedDataCompat {
                 key -> applies(kind, key) ? target(this, key) : key);
             if (changed) {
                 switch (kind) {
-                    case CLEANSING -> transformColumns(level, chunk, columns, true);
-                    case CORRUPTION -> transformColumns(level, chunk, columns, false);
+                    case CLEANSING -> change(level, chunk, columns, (state, pos) -> swap(DarklandsBlocks.CLEANSED, state));
+                    case CORRUPTION -> change(level, chunk, columns, (state, pos) -> swap(DarklandsBlocks.CORRUPTED, state));
                     case INFESTING -> maybeGenerateAntimatter(level, chunk);
                     case CURING -> clearDreadCarriers(level, chunk);
                     case PURGING -> purge(level, chunk, columns);
@@ -264,62 +270,77 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         }
     }
 
-    private static void transformColumns(ServerLevel level, LevelChunk chunk,
-                                         boolean[][] columns, boolean cleanse) {
+    /** What becomes of a block of the affected land; {@code null} leaves it. */
+    private interface Change {
+
+        @Nullable
+        BlockState apply(BlockState state, BlockPos pos);
+    }
+
+    private static void change(ServerLevel level, LevelChunk chunk, boolean[][] columns, Change change) {
+        LevelChunkSection[] sections = chunk.getSections();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        int baseX = chunk.getPos().getMinBlockX();
-        int baseZ = chunk.getPos().getMinBlockZ();
-        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
-            if (!columns[x][z]) continue;
-            for (int y = LevelCompat.bottom(level); y < LevelCompat.top(level); y++) {
-                pos.set(baseX + x, y, baseZ + z);
-                BlockState state = level.getBlockState(pos);
-                BlockState replacement = cleanse ? cleanse(state) : corrupt(state);
-                if (replacement != null) level.setBlock(pos, replacement, 2);
+        for (int index = 0; index < sections.length; index++) {
+            LevelChunkSection section = sections[index];
+            if (section.hasOnlyAir()) continue;
+            pos.set(chunk.getPos().getMinBlockX(), LevelCompat.bottom(level) + index * 16, chunk.getPos().getMinBlockZ());
+            BlockPos corner = pos.immutable();
+            for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) {
+                if (!columns[x][z]) continue;
+                pos.setWithOffset(corner, x, y, z);
+                BlockState changed = change.apply(section.getBlockState(x, y, z), pos);
+                // Without a word to the neighbours, or half a door would remove the other half.
+                if (changed != null) level.setBlock(pos, changed, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             }
         }
     }
 
-    private static BlockState cleanse(BlockState state) {
-        if (state.is(BaseBlocks.DARKSTONE.get())) return Blocks.STONE.defaultBlockState();
-        if (state.is(BaseBlocks.DARKSTONE_COBBLESTONE.get())) return Blocks.COBBLESTONE.defaultBlockState();
-        if (state.is(BaseBlocks.DARKSTONE_BRICK.get())) return Blocks.STONE_BRICKS.defaultBlockState();
-        if (state.is(BaseBlocks.CHISELED_DARKSTONE_BRICK.get())) return Blocks.CHISELED_STONE_BRICKS.defaultBlockState();
-        if (state.is(BaseBlocks.CRACKED_DARKSTONE_BRICK.get())) return Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
-        if (state.is(BaseBlocks.GLOWING_DARKSTONE_BRICKS.get())) return Blocks.CHISELED_STONE_BRICKS.defaultBlockState();
-        if (state.is(BaseBlocks.DARKSTONE_COBBLESTONE_WALL.get())) return copy(state, Blocks.COBBLESTONE_WALL);
-        if (state.is(BaseBlocks.DARKSTONE_BRICK_STAIRS.get())) return copy(state, Blocks.STONE_BRICK_STAIRS);
-        if (state.is(BaseBlocks.DARKSTONE_COBBLESTONE_STAIRS.get())) return copy(state, Blocks.COBBLESTONE_STAIRS);
-        if (state.is(BaseBlocks.DARKSTONE_BRICK_SLAB.get())) return copy(state, Blocks.STONE_BRICK_SLAB);
-        if (state.is(BaseBlocks.DARKSTONE_COBBLESTONE_SLAB.get())) return copy(state, Blocks.COBBLESTONE_SLAB);
-        if (state.is(BaseBlocks.DARKLANDS_OAK_LEAVES.get())) return copy(state, Blocks.OAK_LEAVES);
-        if (state.is(BaseBlocks.DARKLANDS_OAK_LOG.get())) return copy(state, Blocks.OAK_LOG);
-        if (state.is(BaseBlocks.DARKLANDS_OAK_PLANKS.get())) return Blocks.OAK_PLANKS.defaultBlockState();
-        if (state.is(BaseBlocks.DARKLANDS_OAK_STAIRS.get())) return copy(state, Blocks.OAK_STAIRS);
-        if (state.is(BaseBlocks.DARKLANDS_OAK_SLAB.get())) return copy(state, Blocks.OAK_SLAB);
-        if (state.is(BaseBlocks.DARKLANDS_OAK_FENCE.get())) return copy(state, Blocks.OAK_FENCE);
-        if (state.is(OreBlocks.ABYSSALNITE_ORE.get())) return Blocks.IRON_ORE.defaultBlockState();
-        return null;
+    /** The blocks of the Darklands and what they are elsewhere. */
+    private static final class DarklandsBlocks {
+
+        private static final Map<Block, Block> CLEANSED = new IdentityHashMap<>();
+        private static final Map<Block, Block> CORRUPTED = new IdentityHashMap<>();
+
+        static {
+            pair(DecoBlocks.DARKLANDS_GRASS, Blocks.GRASS_BLOCK);
+            pair(BaseBlocks.DARKSTONE, Blocks.STONE);
+            pair(BaseBlocks.DARKSTONE_SLAB, Blocks.STONE_SLAB);
+            pair(BaseBlocks.DARKSTONE_BUTTON, Blocks.STONE_BUTTON);
+            pair(BaseBlocks.DARKSTONE_PRESSURE_PLATE, Blocks.STONE_PRESSURE_PLATE);
+            pair(BaseBlocks.DARKSTONE_COBBLESTONE, Blocks.COBBLESTONE);
+            pair(BaseBlocks.DARKSTONE_COBBLESTONE_SLAB, Blocks.COBBLESTONE_SLAB);
+            pair(BaseBlocks.DARKSTONE_COBBLESTONE_STAIRS, Blocks.COBBLESTONE_STAIRS);
+            pair(BaseBlocks.DARKSTONE_COBBLESTONE_WALL, Blocks.COBBLESTONE_WALL);
+            pair(BaseBlocks.DARKSTONE_BRICK, Blocks.STONE_BRICKS);
+            pair(BaseBlocks.CHISELED_DARKSTONE_BRICK, Blocks.CHISELED_STONE_BRICKS);
+            pair(BaseBlocks.CRACKED_DARKSTONE_BRICK, Blocks.CRACKED_STONE_BRICKS);
+            pair(BaseBlocks.DARKSTONE_BRICK_SLAB, Blocks.STONE_BRICK_SLAB);
+            pair(BaseBlocks.DARKSTONE_BRICK_STAIRS, Blocks.STONE_BRICK_STAIRS);
+            pair(BaseBlocks.DARKLANDS_OAK_LOG, Blocks.OAK_LOG);
+            pair(BaseBlocks.DARKLANDS_OAK_LEAVES, Blocks.OAK_LEAVES);
+            pair(BaseBlocks.DARKLANDS_OAK_SAPLING, Blocks.OAK_SAPLING);
+            pair(BaseBlocks.DARKLANDS_OAK_PLANKS, Blocks.OAK_PLANKS);
+            pair(BaseBlocks.DARKLANDS_OAK_SLAB, Blocks.OAK_SLAB);
+            pair(BaseBlocks.DARKLANDS_OAK_STAIRS, Blocks.OAK_STAIRS);
+            pair(BaseBlocks.DARKLANDS_OAK_FENCE, Blocks.OAK_FENCE);
+            pair(BaseBlocks.DARKLANDS_OAK_FENCE_GATE, Blocks.OAK_FENCE_GATE);
+            pair(BaseBlocks.DARKLANDS_OAK_DOOR, Blocks.OAK_DOOR);
+            pair(BaseBlocks.DARKLANDS_OAK_BUTTON, Blocks.OAK_BUTTON);
+            pair(BaseBlocks.DARKLANDS_OAK_PRESSURE_PLATE, Blocks.OAK_PRESSURE_PLATE);
+            CLEANSED.put(BaseBlocks.GLOWING_DARKSTONE_BRICKS.get(), Blocks.CHISELED_STONE_BRICKS);
+            CLEANSED.put(OreBlocks.ABYSSALNITE_ORE.get(), Blocks.IRON_ORE);
+        }
+
+        private static void pair(Supplier<? extends Block> dark, Block plain) {
+            CLEANSED.put(dark.get(), plain);
+            CORRUPTED.put(plain, dark.get());
+        }
     }
 
-    private static BlockState corrupt(BlockState state) {
-        if (state.is(Blocks.STONE)) return BaseBlocks.DARKSTONE.get().defaultBlockState();
-        if (state.is(Blocks.COBBLESTONE)) return BaseBlocks.DARKSTONE_COBBLESTONE.get().defaultBlockState();
-        if (state.is(Blocks.STONE_BRICKS)) return BaseBlocks.DARKSTONE_BRICK.get().defaultBlockState();
-        if (state.is(Blocks.CHISELED_STONE_BRICKS)) return BaseBlocks.CHISELED_DARKSTONE_BRICK.get().defaultBlockState();
-        if (state.is(Blocks.CRACKED_STONE_BRICKS)) return BaseBlocks.CRACKED_DARKSTONE_BRICK.get().defaultBlockState();
-        if (state.is(Blocks.COBBLESTONE_WALL)) return copy(state, BaseBlocks.DARKSTONE_COBBLESTONE_WALL.get());
-        if (state.is(Blocks.STONE_BRICK_STAIRS)) return copy(state, BaseBlocks.DARKSTONE_BRICK_STAIRS.get());
-        if (state.is(Blocks.COBBLESTONE_STAIRS)) return copy(state, BaseBlocks.DARKSTONE_COBBLESTONE_STAIRS.get());
-        if (state.is(Blocks.STONE_BRICK_SLAB)) return copy(state, BaseBlocks.DARKSTONE_BRICK_SLAB.get());
-        if (state.is(Blocks.COBBLESTONE_SLAB)) return copy(state, BaseBlocks.DARKSTONE_COBBLESTONE_SLAB.get());
-        if (state.is(Blocks.OAK_LEAVES)) return copy(state, BaseBlocks.DARKLANDS_OAK_LEAVES.get());
-        if (state.is(Blocks.OAK_LOG)) return copy(state, BaseBlocks.DARKLANDS_OAK_LOG.get());
-        if (state.is(Blocks.OAK_PLANKS)) return BaseBlocks.DARKLANDS_OAK_PLANKS.get().defaultBlockState();
-        if (state.is(Blocks.OAK_STAIRS)) return copy(state, BaseBlocks.DARKLANDS_OAK_STAIRS.get());
-        if (state.is(Blocks.OAK_SLAB)) return copy(state, BaseBlocks.DARKLANDS_OAK_SLAB.get());
-        if (state.is(Blocks.OAK_FENCE)) return copy(state, BaseBlocks.DARKLANDS_OAK_FENCE.get());
-        return null;
+    @Nullable
+    private static BlockState swap(Map<Block, Block> blocks, BlockState state) {
+        Block target = blocks.get(state.getBlock());
+        return target == null ? null : target.withPropertiesOf(state);
     }
 
     private static void clearDreadCarriers(ServerLevel level, LevelChunk chunk) {
@@ -332,21 +353,11 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         AABB area = chunkArea(level, chunk);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area,
                 entity -> entity.isAlive() && !(entity instanceof Player))) entity.kill();
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        int baseX = chunk.getPos().getMinBlockX();
-        int baseZ = chunk.getPos().getMinBlockZ();
-        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
-            if (!columns[x][z]) continue;
-            for (int y = LevelCompat.bottom(level); y < LevelCompat.top(level); y++) {
-                pos.set(baseX + x, y, baseZ + z);
-                BlockState state = level.getBlockState(pos);
-                if (state.isAir() || state.hasBlockEntity() || state.getDestroySpeed(level, pos) < 0) continue;
-                boolean solid = Block.isShapeFullBlock(state.getCollisionShape(level, pos))
-                    && state.getFluidState().isEmpty();
-                level.setBlock(pos, solid ? BaseBlocks.OMOTHOL_STONE.get().defaultBlockState()
-                    : Blocks.AIR.defaultBlockState(), 2);
-            }
-        }
+        BlockState stone = DecoBlocks.CALCIFIED_STONE.get().defaultBlockState();
+        change(level, chunk, columns, (state, pos) -> {
+            if (state.isAir() || state.hasBlockEntity() || state.getDestroySpeed(level, pos) < 0) return null;
+            return state.getFluidState().isEmpty() && state.isCollisionShapeFullBlock(level, pos) ? stone : Blocks.AIR.defaultBlockState();
+        });
     }
 
     private static void maybeGenerateAntimatter(ServerLevel level, LevelChunk chunk) {
@@ -370,18 +381,5 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         int minZ = chunk.getPos().getMinBlockZ();
         return new AABB(minX, LevelCompat.bottom(level), minZ,
             minX + 16, LevelCompat.top(level), minZ + 16);
-    }
-
-    private static BlockState copy(BlockState source, Block target) {
-        BlockState replacement = target.defaultBlockState();
-        for (Property<?> property : source.getProperties()) {
-            if (replacement.hasProperty(property)) replacement = copy(source, replacement, property);
-        }
-        return replacement;
-    }
-
-    private static <T extends Comparable<T>> BlockState copy(BlockState source, BlockState replacement,
-                                                               Property<T> property) {
-        return replacement.setValue(property, source.getValue(property));
     }
 }

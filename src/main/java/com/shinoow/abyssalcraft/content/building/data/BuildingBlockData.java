@@ -71,8 +71,11 @@ public final class BuildingBlockData {
         storage(tags, "refined_coralium", 5);
         storage(tags, "dreadium", 6);
         storage(tags, "ethaxium", 8);
-        tags.block("minecraft:mineable/shovel", "dreadlands_dirt", "dreadlands_grass", "dreadlands_muck", "abyssal_sand", "fused_abyssal_sand");
-        tags.block("minecraft:dirt", "dreadlands_dirt", "dreadlands_grass");
+        tags.block("minecraft:mineable/shovel", "darklands_grass", "dreadlands_dirt",
+            "dreadlands_grass", "dreadlands_muck", "abyssal_sand", "fused_abyssal_sand");
+        tags.block("minecraft:dirt", "darklands_grass", "dreadlands_dirt", "dreadlands_grass");
+        tags.block("minecraft:animals_spawnable_on", "darklands_grass");
+        tags.pickaxe(3, "calcified_stone");
         tags.both("minecraft:sand", "abyssal_sand");
         tags.both("c:glass_blocks/colorless", "abyssal_sand_glass");
     }
@@ -99,7 +102,9 @@ public final class BuildingBlockData {
             loot.door(wood + "_door");
             loot.leaves(wood + "_leaves", wood + "_sapling");
         }
+        loot.silkTouch("darklands_grass", "minecraft:dirt");
         loot.silkTouch("dreadlands_grass", "dreadlands_dirt");
+        loot.oneOf("calcified_stone", 3, "crystal_calcium", "crystal_shard_calcium");
         loot.other("fused_abyssal_sand", "abyssal_sand");
     }
 }

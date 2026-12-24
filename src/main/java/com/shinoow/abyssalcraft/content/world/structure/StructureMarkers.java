@@ -13,6 +13,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.SnowyDirtBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
@@ -117,7 +118,7 @@ public final class StructureMarkers {
     /** The ground around the scion rises by one block where it is covered with grass. */
     private static void scionGrass(Spot spot, String value) {
         BlockState ground = spot.level.getBlockState(spot.pos.below());
-        if (ground.is(Blocks.GRASS_BLOCK) || ground.is(DecoBlocks.DREADLANDS_GRASS.get())) spot.set(ground.getBlock());
+        if (ground.getBlock() instanceof SnowyDirtBlock) spot.set(ground.getBlock());
     }
 
     private static void scionTree(Spot spot, String value) {

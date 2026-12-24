@@ -2,9 +2,10 @@ package com.shinoow.abyssalcraft.content.building;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -15,12 +16,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class DecoPlantBlock extends Block {
+/** A plant that also grows on the sand of the wasteland. A thorn pricks bare feet. */
+public final class WastelandPlantBlock extends Block {
 
     private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0);
     private final boolean thorn;
 
-    public DecoPlantBlock(Properties properties, boolean thorn) {
+    public WastelandPlantBlock(Properties properties, boolean thorn) {
         super(properties);
         this.thorn = thorn;
     }
@@ -33,13 +35,8 @@ public final class DecoPlantBlock extends Block {
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState ground = level.getBlockState(pos.below());
-        return ground.is(DecoBlocks.ABYSSAL_SAND.get())
-            || ground.is(DecoBlocks.FUSED_ABYSSAL_SAND.get())
-            || ground.is(Blocks.GRASS_BLOCK)
-            || ground.is(Blocks.DIRT)
-            || ground.is(Blocks.COARSE_DIRT)
-            || ground.is(Blocks.PODZOL)
-            || ground.is(Blocks.FARMLAND);
+        return ground.is(DecoBlocks.ABYSSAL_SAND.get()) || ground.is(DecoBlocks.FUSED_ABYSSAL_SAND.get())
+            || ground.is(BlockTags.DIRT) || ground.is(Blocks.FARMLAND);
     }
 
     @Override
@@ -52,14 +49,9 @@ public final class DecoPlantBlock extends Block {
 
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (thorn && entity instanceof Player player
-                && shouldDamage(true, player.getItemBySlot(EquipmentSlot.FEET).isEmpty(),
-                    player.getItemBySlot(EquipmentSlot.LEGS).isEmpty())) {
-            player.hurt(level.damageSources().cactus(), 1.0F);
+        if (thorn && entity instanceof LivingEntity victim && victim.getItemBySlot(EquipmentSlot.FEET).isEmpty()
+            && victim.getItemBySlot(EquipmentSlot.LEGS).isEmpty()) {
+            victim.hurt(level.damageSources().cactus(), 1.0F);
         }
-    }
-
-    public static boolean shouldDamage(boolean thorn, boolean feetEmpty, boolean legsEmpty) {
-        return thorn && feetEmpty && legsEmpty;
     }
 }

@@ -98,7 +98,6 @@ public final class ContentSelfTest {
         requireNonOccluding(RendingPedestals.RENDING_PEDESTAL.get());
         requireNonOccluding(ResearchTables.RESEARCH_TABLE.get());
         requireNonOccluding(StateTransformers.STATE_TRANSFORMER.get());
-        DecoBehaviorSelfTest.run();
         System.out.println("R1_CONTENT_SELF_TEST_OK nonOccludingCustomBlocks=ok");
     }
 

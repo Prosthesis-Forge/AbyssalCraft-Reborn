@@ -143,6 +143,7 @@ public final class BuildingModels {
         models.cube(DecoBlocks.BLOCK_OF_REFINED_CORALIUM.get(), "block_of_refined_coralium");
         models.cube(DecoBlocks.BLOCK_OF_DREADIUM.get(), "block_of_dreadium");
         models.cube(DecoBlocks.BLOCK_OF_ETHAXIUM.get(), "block_of_ethaxium");
+        models.cube(DecoBlocks.CALCIFIED_STONE.get(), "calcified_stone");
         models.cube(DecoBlocks.DREADLANDS_DIRT.get(), "dreadlands_dirt");
         models.cube(DecoBlocks.DREADLANDS_MUCK.get(), "dreadlands_muck");
         models.cube(DecoBlocks.ABYSSAL_SAND.get(), "abyssal_sand");

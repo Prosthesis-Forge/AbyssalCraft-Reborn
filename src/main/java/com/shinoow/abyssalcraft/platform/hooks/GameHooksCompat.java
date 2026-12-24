@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.hooks;
 
+import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.ShadowConversion;
@@ -21,6 +22,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 //? if forge {
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.TickEvent;
@@ -210,7 +214,12 @@ public final class GameHooksCompat {
         //?} else {
         /*if (event.getItemAbility() != ItemAbilities.HOE_TILL) return;
         *///?}
-        if (!PurgeHooks.isPurged(event.getLevel(), event.getPos())) return;
+        if (!PurgeHooks.isPurged(event.getLevel(), event.getPos())) {
+            BlockState ground = event.getState();
+            if ((ground.is(DecoBlocks.DREADLANDS_DIRT.get()) || ground.is(DecoBlocks.DREADLANDS_GRASS.get()))
+                && HoeItem.onlyIfAirAbove(event.getContext())) event.setFinalState(Blocks.FARMLAND.defaultBlockState());
+            return;
+        }
         if (!event.isSimulated() && !event.getContext().getLevel().isClientSide() && event.getPlayer() != null) {
             //? if <1.21 {
             event.getHeldItemStack().hurtAndBreak(1, event.getPlayer(),

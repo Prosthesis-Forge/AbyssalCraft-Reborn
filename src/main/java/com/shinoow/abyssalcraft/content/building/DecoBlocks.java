@@ -9,14 +9,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.ChatFormatting;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.MapColor;
 
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
 
 /**
- * Statues, murals, tombstones, metal blocks, Dreadlands ground, abyssal sand and glass, and the plants of the
- * wasteland.
+ * Statues, murals, tombstones, metal blocks, the ground of the Darklands, the Dreadlands and the purged land, abyssal
+ * sand and glass, and the plants of the wasteland.
  */
 public final class DecoBlocks {
 
@@ -47,17 +50,24 @@ public final class DecoBlocks {
     public static final Supplier<Block> BLOCK_OF_ETHAXIUM = metal("block_of_ethaxium");
 
     // Ground blocks
-    public static final Supplier<Block> DREADLANDS_DIRT = blocked("dreadlands_dirt", () -> new DreadlandsGroundBlock(
-        BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GRAVEL).randomTicks(), false));
-    public static final Supplier<Block> DREADLANDS_GRASS = blocked("dreadlands_grass", () -> new DreadlandsGroundBlock(
-        BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.GRASS).randomTicks(), true));
-    public static final Supplier<Block> DREADLANDS_MUCK = blocked("dreadlands_muck", () -> new DreadlandsMuckBlock(
-        BlockBehaviour.Properties.of().strength(0.5F, 2.5F).sound(SoundType.SLIME_BLOCK)));
-    public static final Supplier<Block> ABYSSAL_SAND = sand("abyssal_sand", SoundType.SAND);
-    public static final Supplier<Block> FUSED_ABYSSAL_SAND = sand("fused_abyssal_sand", SoundType.STONE);
+    public static final Supplier<Block> DARKLANDS_GRASS = blocked("darklands_grass", () -> SpreadingGrassBlock.darklands(
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(0.4F).sound(SoundType.GRASS), () -> Blocks.DIRT));
+    public static final Supplier<Block> DREADLANDS_DIRT = blocked("dreadlands_dirt", () -> new Block(
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F).sound(SoundType.GRAVEL)));
+    public static final Supplier<Block> DREADLANDS_GRASS = blocked("dreadlands_grass", () -> SpreadingGrassBlock.dreadlands(
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.4F).sound(SoundType.GRASS), DREADLANDS_DIRT));
+    public static final Supplier<Block> DREADLANDS_MUCK = blocked("dreadlands_muck", () -> new MuckBlock(
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F, 2.5F).sound(SoundType.SLIME_BLOCK)));
+    public static final Supplier<Block> CALCIFIED_STONE = blocked("calcified_stone", () -> new Block(
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(12.0F, 30.0F).requiresCorrectToolForDrops()));
+    public static final Supplier<Block> ABYSSAL_SAND = blocked("abyssal_sand", () -> BlockFactory.sand(
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.SAND), 0x6F845D));
+    public static final Supplier<Block> FUSED_ABYSSAL_SAND = blocked("fused_abyssal_sand", () -> new Block(
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.STONE)));
 
     // Glass
-    public static final Supplier<Block> ABYSSAL_SAND_GLASS = glass("abyssal_sand_glass");
+    public static final Supplier<Block> ABYSSAL_SAND_GLASS = blocked("abyssal_sand_glass", () -> BlockFactory.glass(
+        BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS)));
 
     // Plants (bush: no collision, instant break, needs soil)
     public static final Supplier<Block> LUMINOUS_THISTLE = plant("luminous_thistle", false, 8);
@@ -74,19 +84,9 @@ public final class DecoBlocks {
             .strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
     }
 
-    private static Supplier<Block> sand(String name, SoundType sound) {
-        return blocked(name, () -> new Block(BlockBehaviour.Properties.of().strength(0.5F).sound(sound)));
-    }
-
-    /** Register a non-occluding glass-like block plus its item. */
-    private static Supplier<Block> glass(String name) {
-        return blocked(name, () -> new Block(
-            BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
-    }
-
     /** Register a decorative plant block plus its item. */
     private static Supplier<Block> plant(String name, boolean thorn, int light) {
-        return blocked(name, () -> new DecoPlantBlock(
+        return blocked(name, () -> new WastelandPlantBlock(
             BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.GRASS)
                 .lightLevel(state -> light), thorn));
     }
