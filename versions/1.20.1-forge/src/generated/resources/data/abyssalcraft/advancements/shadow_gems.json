@@ -15,14 +15,20 @@
     }
   },
   "display": {
+    "announce_to_chat": false,
     "description": {
-      "translate": "advancements.abyssalcraft.shadowgems.description"
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.shadow_gem"
+        }
+      ]
     },
     "icon": {
       "item": "abyssalcraft:shadow_gem"
     },
     "title": {
-      "translate": "advancements.abyssalcraft.shadowgems.title"
+      "translate": "advancements.abyssalcraft.shadow_gems"
     }
   },
   "requirements": [

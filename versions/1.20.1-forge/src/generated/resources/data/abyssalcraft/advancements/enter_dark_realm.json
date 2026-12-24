@@ -1,0 +1,28 @@
+{
+  "parent": "abyssalcraft:enter_omothol",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "to": "abyssalcraft:dark_realm"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.enter",
+      "with": [
+        {
+          "translate": "dimension.abyssalcraft.dark_realm"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:darkstone"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.enter_dark_realm"
+    }
+  }
+}

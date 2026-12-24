@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import java.util.Map;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -21,6 +23,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
@@ -71,5 +74,6 @@ public final class SealingLockBlock extends InteractiveBlockCompat {
         level.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
         player.displayClientMessage(Component.translatable("message.abyssalcraft.chagaroth.visitor"), false);
         if (!player.getAbilities().instabuild) key.shrink(1);
+        Milestones.LAIR_OPENED.trigger(player, Map.of());
     }
 }

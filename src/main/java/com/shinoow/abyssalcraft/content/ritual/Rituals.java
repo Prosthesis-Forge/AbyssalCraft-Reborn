@@ -1,8 +1,11 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
+import java.util.Map;
+
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualBehaviors;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.ritual.ManifestRitual;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehaviorRegistry;
@@ -29,6 +32,7 @@ public final class Rituals {
             (player, level, pos, bookType) -> RitualAltarFormation.canCreate(level, pos, bookType),
             (player, level, pos, bookType, hand) -> {
                 RitualAltarFormation.create(level, pos);
+                Milestones.ALTAR_BUILT.trigger(player, Map.of());
                 level.playSound(null, pos, ModSounds.event("remnant.scream"), SoundSource.PLAYERS, 3.0F, 1.0F);
             });
         NecronomiconActions.register("ritual",

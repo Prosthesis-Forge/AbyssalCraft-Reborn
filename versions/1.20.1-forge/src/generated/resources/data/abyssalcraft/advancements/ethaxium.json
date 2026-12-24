@@ -16,13 +16,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.abyssalcraft.ethaxium.description"
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.ethaxium_ingot"
+        }
+      ]
     },
+    "frame": "challenge",
     "icon": {
       "item": "abyssalcraft:ethaxium_ingot"
     },
     "title": {
-      "translate": "advancements.abyssalcraft.ethaxium.title"
+      "translate": "advancements.abyssalcraft.ethaxium"
     }
   },
   "requirements": [

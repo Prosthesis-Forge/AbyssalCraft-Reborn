@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:transmutator",
+  "criteria": {
+    "crystallizer": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:crystallizer"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.crystallizer"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:crystallizer"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.crystallizer"
+    }
+  },
+  "requirements": [
+    [
+      "crystallizer"
+    ]
+  ]
+}

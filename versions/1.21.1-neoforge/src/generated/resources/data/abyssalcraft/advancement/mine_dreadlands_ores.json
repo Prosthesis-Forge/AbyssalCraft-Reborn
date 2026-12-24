@@ -27,20 +27,26 @@
     }
   },
   "display": {
+    "announce_to_chat": false,
     "description": {
-      "translate": "advancements.abyssalcraft.minedread.description"
+      "translate": "advancements.abyssalcraft.description.obtain_ore",
+      "with": [
+        {
+          "translate": "dimension.abyssalcraft.dreadlands"
+        }
+      ]
     },
     "icon": {
       "id": "abyssalcraft:dreaded_abyssalnite_ore"
     },
     "title": {
-      "translate": "advancements.abyssalcraft.minedread.title"
+      "translate": "advancements.abyssalcraft.mine_dreadlands_ores"
     }
   },
   "requirements": [
     [
-      "dreadlands_abyssalnite_ore",
-      "dreaded_abyssalnite_ore"
+      "dreaded_abyssalnite_ore",
+      "dreadlands_abyssalnite_ore"
     ]
   ]
 }

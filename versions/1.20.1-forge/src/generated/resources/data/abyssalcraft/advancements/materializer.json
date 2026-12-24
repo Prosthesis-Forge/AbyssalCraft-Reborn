@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:crystallizer",
+  "criteria": {
+    "materializer": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:materializer"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.materializer"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:materializer"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.materializer"
+    }
+  },
+  "requirements": [
+    [
+      "materializer"
+    ]
+  ]
+}

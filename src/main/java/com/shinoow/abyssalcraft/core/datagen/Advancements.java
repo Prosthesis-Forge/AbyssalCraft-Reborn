@@ -32,6 +32,18 @@ public final class Advancements {
         return this;
     }
 
+    /** Harder to reach than others, and announced to everyone. */
+    public Advancements challenge() {
+        display.addProperty("frame", "challenge");
+        return this;
+    }
+
+    /** Only the player hears of it. */
+    public Advancements personal() {
+        display.addProperty("announce_to_chat", false);
+        return this;
+    }
+
     public Advancements goal() {
         display.addProperty("frame", "goal");
         return this;
@@ -60,6 +72,12 @@ public final class Advancements {
             names.add(item);
         }
         json.add("requirements", Json.array(names));
+        return this;
+    }
+
+    /** Reached when the trigger fires under the conditions. */
+    public Advancements when(String trigger, JsonObject conditions) {
+        criteria.add("done", Json.object("trigger", trigger, "conditions", conditions));
         return this;
     }
 

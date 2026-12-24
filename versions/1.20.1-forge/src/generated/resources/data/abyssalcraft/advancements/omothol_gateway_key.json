@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:dreadlands_gateway_key",
+  "criteria": {
+    "gatewaykeyjzh": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:gatewaykeyjzh"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.gatewaykeyjzh"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:gatewaykeyjzh"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.omothol_gateway_key"
+    }
+  },
+  "requirements": [
+    [
+      "gatewaykeyjzh"
+    ]
+  ]
+}

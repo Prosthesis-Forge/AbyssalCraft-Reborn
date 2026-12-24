@@ -14,15 +14,21 @@
     }
   },
   "display": {
+    "announce_to_chat": false,
     "background": "abyssalcraft:textures/block/darkstone.png",
     "description": {
-      "translate": "advancements.abyssalcraft.necro.description"
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.necronomicon"
+        }
+      ]
     },
     "icon": {
       "item": "abyssalcraft:necronomicon"
     },
     "title": {
-      "translate": "advancements.abyssalcraft.necro.title"
+      "translate": "advancements.abyssalcraft.root"
     }
   },
   "requirements": [

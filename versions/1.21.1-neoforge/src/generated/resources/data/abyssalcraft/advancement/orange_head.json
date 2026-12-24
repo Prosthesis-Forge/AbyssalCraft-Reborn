@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:wilson_head",
+  "criteria": {
+    "ohead": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:ohead"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.ohead"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:ohead"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.orange_head"
+    }
+  },
+  "requirements": [
+    [
+      "ohead"
+    ]
+  ]
+}

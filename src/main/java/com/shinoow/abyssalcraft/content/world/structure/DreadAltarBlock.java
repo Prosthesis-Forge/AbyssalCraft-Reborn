@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import java.util.Map;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +17,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.shinoow.abyssalcraft.content.plague.Infection;
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
@@ -62,13 +65,13 @@ public final class DreadAltarBlock extends InteractiveBlockCompat {
         BlockPos bottom = pos.below();
         if (!top || !level.getBlockState(bottom).is(StructureContent.DREAD_ALTAR_BOTTOM.get())) return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
-            player.displayClientMessage(Component.translatable(raiseLair(server, bottom)), false);
+            player.displayClientMessage(Component.translatable(raiseLair(server, bottom, player)), false);
         }
         return InteractionCompat.success(level);
     }
 
     /** Answers with the message for the player. */
-    private static String raiseLair(ServerLevel level, BlockPos bottom) {
+    private static String raiseLair(ServerLevel level, BlockPos bottom, Player player) {
         if (level.dimension() != ACDimensions.DREADLANDS || !level.getBiome(bottom).is(ACBiomes.DREADLANDS_MOUNTAINS)) {
             return "message.abyssalcraft.dread_altar.wrong_place";
         }
@@ -77,6 +80,7 @@ public final class DreadAltarBlock extends InteractiveBlockCompat {
         level.removeBlock(bottom.above(), false);
         level.removeBlock(bottom, false);
         ChagarothLair.build(level, ground);
+        Milestones.LAIR_OPENED.trigger(player, Map.of());
         return "message.abyssalcraft.chagaroth.visitor";
     }
 }

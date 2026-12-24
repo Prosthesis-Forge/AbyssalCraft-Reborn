@@ -83,6 +83,7 @@ public final class ServerMatrixOrchestrator {
         NatureFixture.run(server.overworld());
         CreatureFixture.run(server.overworld());
         TradeFixture.run(server.overworld());
+        ProgressFixture.run(server.overworld());
         MachineFixture.run(server.overworld());
         EquipmentFixture.run(server.overworld());
         FoodInteractionFixture.run(server.overworld());

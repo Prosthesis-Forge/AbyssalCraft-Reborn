@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:kill_depths_ghoul",
+  "criteria": {
+    "dghead": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:dghead"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.dghead"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:dghead"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.depths_ghoul_head"
+    }
+  },
+  "requirements": [
+    [
+      "dghead"
+    ]
+  ]
+}

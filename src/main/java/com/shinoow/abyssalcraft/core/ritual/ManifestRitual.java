@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.core.ritual;
 
+import java.util.Map;
+
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
@@ -49,6 +52,7 @@ public final class ManifestRitual extends Ritual {
                 behavior.complete(this, level, altar, player, host);
             }
         }
+        Milestones.RITUAL_PERFORMED.trigger(player, Map.of("ritual", manifest.id(), "kind", manifest.kind().id()));
     }
 
     private ItemStack result(ItemStack center) {

@@ -16,7 +16,7 @@ import com.shinoow.abyssalcraft.content.equipment.data.EnchantmentData;
 import com.shinoow.abyssalcraft.content.equipment.data.EquipmentTags;
 import com.shinoow.abyssalcraft.content.food.data.FoodData;
 import com.shinoow.abyssalcraft.content.guide.data.BookData;
-import com.shinoow.abyssalcraft.content.knowledge.data.KnowledgeAdvancements;
+import com.shinoow.abyssalcraft.content.knowledge.data.ResearchAdvancementData;
 import com.shinoow.abyssalcraft.content.knowledge.data.KnowledgeRecipes;
 import com.shinoow.abyssalcraft.content.machine.data.MachineBlockData;
 import com.shinoow.abyssalcraft.content.machine.data.MachineRecipes;
@@ -50,7 +50,8 @@ public final class ModData {
         Datagen.add("Chest loot", VanillaChestLoot::write);
         Datagen.add("Recipes", ModData::recipes);
         Datagen.add("Biome contents", BiomeContents::write);
-        Datagen.add("Advancements", KnowledgeAdvancements::write);
+        Datagen.add("Progress tree", ProgressTree::write);
+        Datagen.add("Research", ResearchAdvancementData::write);
         Datagen.add("Necronomicon", BookData::write);
     }
 

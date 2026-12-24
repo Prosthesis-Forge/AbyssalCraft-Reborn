@@ -47,7 +47,8 @@ public final class StructureBlockFixture {
     public static void run(MinecraftServer server) {
         ServerLevel overworld = server.overworld();
         BlockPos pos = new BlockPos(376, LevelCompat.top(overworld) - 40, 328);
-        statue(overworld, pos);
+        // Only the chunks around the spawn are sure to show the dropped items at once.
+        statue(overworld, overworld.getSharedSpawnPos().atY(pos.getY()));
         house(overworld, pos.offset(64, 0, 0));
         dreadAltar(overworld, server.getLevel(ACDimensions.DREADLANDS), pos);
         System.out.println("RR_STRUCTURE_BLOCK_OK");

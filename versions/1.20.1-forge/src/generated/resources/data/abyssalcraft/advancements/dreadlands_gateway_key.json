@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:gateway_key",
+  "criteria": {
+    "gatewaykeydl": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:gatewaykeydl"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.gatewaykeydl"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:gatewaykeydl"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.dreadlands_gateway_key"
+    }
+  },
+  "requirements": [
+    [
+      "gatewaykeydl"
+    ]
+  ]
+}

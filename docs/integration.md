@@ -59,12 +59,14 @@
 
 ### 进度触发器
 
-| 触发器 | 可用条件 |
-| --- | --- |
-| 建成祭坛 | — |
-| 完成仪式 | 仪式 ID、仪式类型 |
-| 打开巢穴 | — |
-| 唤醒首领 | 首领 ID |
+| 触发器 | ID | 可用条件 |
+| --- | --- | --- |
+| 建成祭坛 | `abyssalcraft:altar_built` | — |
+| 完成仪式 | `abyssalcraft:ritual_performed` | `ritual` 仪式 ID、`kind` 仪式类型 |
+| 打开巢穴 | `abyssalcraft:lair_opened` | — |
+| 唤醒首领 | `abyssalcraft:boss_awakened` | `boss` 首领的实体 ID，精英刷新点同样触发 |
+
+条件写在 `event` 里，不写的条件不作要求，例如 `"conditions": { "event": { "kind": "summon" } }`。召唤仪式召来的生物另外触发原版的 `minecraft:summoned_entity`。
 
 ## 插件接口
 

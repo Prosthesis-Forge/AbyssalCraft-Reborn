@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:pete_head",
+  "criteria": {
+    "whead": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:whead"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.whead"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:whead"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.wilson_head"
+    }
+  },
+  "requirements": [
+    [
+      "whead"
+    ]
+  ]
+}

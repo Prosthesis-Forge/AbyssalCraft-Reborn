@@ -2,6 +2,9 @@ package com.shinoow.abyssalcraft.platform.dev;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+
+import com.mojang.authlib.GameProfile;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,7 +16,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraftforge.common.util.FakePlayerFactory;
 //?} else {
-/*import net.minecraft.world.item.crafting.CraftingInput;
+/*import net.minecraft.server.level.ClientInformation;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 *///?}
 
@@ -26,6 +30,16 @@ public final class PlayerDevCompat {
 
     public static ServerPlayer player(ServerLevel level) {
         return FakePlayerFactory.getMinecraft(level);
+    }
+
+    /** A player without a connection who, unlike {@link #player}, earns advancements. */
+    public static ServerPlayer climber(ServerLevel level) {
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "Climber");
+        //? if >=1.21 {
+        /*return new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault());
+        *///?} else {
+        return new ServerPlayer(level.getServer(), level, profile);
+        //?}
     }
 
     /** What the crafting table makes of the items, or nothing. They are laid out row by row. */

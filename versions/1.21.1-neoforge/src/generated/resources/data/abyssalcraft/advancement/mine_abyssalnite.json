@@ -15,14 +15,20 @@
     }
   },
   "display": {
+    "announce_to_chat": false,
     "description": {
-      "translate": "advancements.abyssalcraft.mineaby.description"
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.abyssalnite_ore"
+        }
+      ]
     },
     "icon": {
       "id": "abyssalcraft:abyssalnite_ore"
     },
     "title": {
-      "translate": "advancements.abyssalcraft.mineaby.title"
+      "translate": "advancements.abyssalcraft.mine_abyssalnite"
     }
   },
   "requirements": [

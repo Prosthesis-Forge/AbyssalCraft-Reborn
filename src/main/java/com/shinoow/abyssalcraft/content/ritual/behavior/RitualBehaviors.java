@@ -10,6 +10,7 @@ import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import net.minecraft.world.entity.MobSpawnType;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.core.ritual.ManifestRitual;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehavior;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehaviorRegistry;
@@ -100,6 +101,9 @@ public final class RitualBehaviors {
 
     private static final class BreedingBehavior implements RitualBehavior {
 
+        /** One in this many newborn animals has a young shoggoth for company. */
+        private static final int SHOGGOTH_CHANCE = 4;
+
         @Override
         public boolean canStart(ManifestRitual ritual, Level level, BlockPos altar,
                                 Player player, RitualHost host) {
@@ -122,9 +126,20 @@ public final class RitualBehaviors {
                     child.setAge(-24000);
                     child.moveTo(parent.getX(), parent.getY(), parent.getZ(), parent.getYRot(), parent.getXRot());
                     server.addFreshEntity(child);
+                    if (server.random.nextInt(SHOGGOTH_CHANCE) == 0) attractShoggoth(server, parent, player);
                 }
                 applyDensityRisk(server, group);
             }
+        }
+
+        private static void attractShoggoth(ServerLevel level, Animal parent, Player player) {
+            Mob shoggoth = ShoggothEntities.LESSER_SHOGGOTH.get().create(level);
+            if (shoggoth == null) return;
+            shoggoth.moveTo(parent.getX(), parent.getY(), parent.getZ(), parent.getYRot(), parent.getXRot());
+            MobSpawnCompat.finalizeSpawn(level, shoggoth, MobSpawnType.TRIGGERED);
+            shoggoth.setBaby(true);
+            level.addFreshEntity(shoggoth);
+            if (player instanceof ServerPlayer server) CriteriaTriggers.SUMMONED_ENTITY.trigger(server, shoggoth);
         }
 
         private static List<Animal> animals(Level level, BlockPos altar) {

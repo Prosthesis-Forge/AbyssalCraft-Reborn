@@ -108,35 +108,28 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
-    },
-    "coralium_ore": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "abyssalcraft:coralium_ore"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
+    "announce_to_chat": false,
     "description": {
-      "translate": "advancements.abyssalcraft.minecorgem.description"
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.coralium_gem"
+        }
+      ]
     },
     "icon": {
       "id": "abyssalcraft:coralium_gem"
     },
     "title": {
-      "translate": "advancements.abyssalcraft.minecorgem.title"
+      "translate": "advancements.abyssalcraft.mine_coralium"
     }
   },
   "requirements": [
     [
       "coralium_gem",
-      "coralium_ore",
       "coralium_gem_cluster_2",
       "coralium_gem_cluster_3",
       "coralium_gem_cluster_4",

@@ -1,13 +1,18 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import java.util.Map;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
@@ -53,7 +58,15 @@ public final class EncounterSpawnerBlockEntity extends BlockEntityCompat impleme
             server.random.nextFloat() * 360.0F, 0.0F);
         MobSpawnCompat.finalizeSpawn(server, creature, MobSpawnType.SPAWNER);
         creature.setPersistenceRequired();
-        if (server.addFreshEntity(creature)) server.removeBlock(worldPosition, false);
+        if (!server.addFreshEntity(creature)) return;
+        server.removeBlock(worldPosition, false);
+        Map<String, String> event = Map.of("boss", EntityType.getKey(creature.getType()).toString());
+        for (Player player : server.players()) {
+            if (encounter.wakesFor(player, worldPosition)
+                && player.distanceToSqr(Vec3.atCenterOf(worldPosition)) < encounter.range() * encounter.range()) {
+                Milestones.BOSS_AWAKENED.trigger(player, event);
+            }
+        }
     }
 
     @Override

@@ -14,6 +14,10 @@ public final class AdvancementCompat {
 
     private AdvancementCompat() {}
 
+    public static boolean exists(ServerPlayer player, ResourceLocation id) {
+        return find(player, id) != null;
+    }
+
     public static boolean isDone(ServerPlayer player, ResourceLocation id) {
         var advancement = find(player, id);
         return advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone();
