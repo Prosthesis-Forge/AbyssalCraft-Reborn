@@ -15,7 +15,6 @@ import com.shinoow.abyssalcraft.content.ritual.Ritual;
 import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
-import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.ritual.RitualPedestalBlockEntity;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.ritual.behavior.BiomeRitualTasks;
@@ -227,7 +226,7 @@ public final class RitualFixture {
 
     private void places() {
         hold("house");
-        require(!level.getBlockState(pos).is(RitualBlocks.RITUAL_ALTAR.get()) && !level.isEmptyBlock(pos.below()), "no house was built");
+        require(level.isEmptyBlock(pos) && !level.isEmptyBlock(pos.north()), "no house stands behind the altar");
         hold("portal");
         require(level.getBlockEntity(pos) instanceof PortalAnchorBlockEntity, "no portal opened");
         require(level.getBlockState(pos.offset(RitualAltarFormation.PEDESTAL_OFFSETS.get(0))).is(EnergyBlocks.MONOLITH_PILLAR.get()),
