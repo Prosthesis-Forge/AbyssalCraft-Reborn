@@ -30,7 +30,7 @@ import com.shinoow.abyssalcraft.registry.ModSounds;
 // GeckoLib animatable integration (E-stage / PE-4 GeckoLib verification). GeckoLib 4.9 (1.21) dropped the
 // `.core.` segment from these two packages that 4.8 (1.20.1) still uses, and they appear in GeoEntity's
 // mandated @Override signatures -> the fork is unavoidable here (cannot be hidden in platform/). This is the
-// documented GeckoLib exception to the "//? only in platform/ + main class" rule; see docs/spec/geckolib-model-porting.md.
+// documented GeckoLib exception to the "//? only in platform/ + main class" rule.
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.util.GeckoLibUtil;
 //? if <1.21 {

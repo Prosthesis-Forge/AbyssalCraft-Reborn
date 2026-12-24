@@ -74,7 +74,7 @@ public final class CookingRecipeData implements DataProvider {
                 "abyssalcraft:" + entry.modernId(), ""));
         }
 
-        writeAudit(projectRoot.resolve("docs/spec/rr-data-smelting-audit.csv"), audits);
+        writeAudit(projectRoot.resolve("build/reports/data/smelting-audit.csv"), audits);
         EnumMap<Status, Integer> counts = new EnumMap<>(Status.class);
         for (Status status : Status.values()) counts.put(status, 0);
         for (Audit audit : audits) counts.merge(audit.status(), 1, Integer::sum);
@@ -228,6 +228,7 @@ public final class CookingRecipeData implements DataProvider {
                 .append(csv(audit.modernRecipe())).append(',').append(csv(audit.reason())).append('\n');
         }
         try {
+            Files.createDirectories(path.getParent());
             Files.writeString(path, csv.toString(), StandardCharsets.UTF_8);
         } catch (IOException exception) {
             throw new IllegalStateException("Unable to write smelting audit", exception);

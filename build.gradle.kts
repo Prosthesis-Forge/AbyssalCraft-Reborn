@@ -79,8 +79,7 @@ dependencies {
         "modLocalRuntime"("mezz.jei:jei-$mcVersion-forge:$jei")
     }
 
-    // GeckoLib: bone-model rendering for faithful arbitrary-rotation 1.12.2 models (see
-    // docs/spec/geckolib-model-porting.md). No common artifact for 1.20.1, so per-loader builds.
+    // GeckoLib: bone-model rendering for entities and armor. No common artifact for 1.20.1, so per-loader builds.
     if (loader == "neoforge") {
         // 4.9.x internalised its math into software.bernie.geckolib.loading.math (no external mclib).
         "modImplementation"("software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.2")

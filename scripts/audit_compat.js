@@ -109,22 +109,22 @@ for (const fork of platformForks) {
     }
 }
 
-const compatSpec = fs.readFileSync(path.join(root, 'docs', 'spec', 'compat-audit.md'), 'utf8');
-const documentedForks = new Set([...compatSpec.matchAll(/^\| `([^`]+)` \|/gm)].map(match => match[1]));
+const compatInventory = JSON.parse(fs.readFileSync(path.join(root, 'docs', 'validation', 'COMPAT-FORKS.json'), 'utf8'));
+const documentedForks = new Set(Object.keys(compatInventory.forks));
 for (const fork of platformForks) {
-    if (!documentedForks.has(fork.symbol)) errors.push(`platform fork ${fork.symbol} is missing from compat-audit.md`);
+    if (!documentedForks.has(fork.symbol)) errors.push(`platform fork ${fork.symbol} is missing from COMPAT-FORKS.json`);
 }
 for (const symbol of documentedForks) {
-    if (!forkSymbols.has(symbol)) errors.push(`compat-audit.md documents stale platform fork ${symbol}`);
+    if (!forkSymbols.has(symbol)) errors.push(`COMPAT-FORKS.json documents stale platform fork ${symbol}`);
 }
-const documentedMixinExceptions = new Set([...compatSpec.matchAll(/^\| MIXIN `([^`]+)` \|/gm)].map(match => match[1]));
+const documentedMixinExceptions = new Set(Object.keys(compatInventory.mixinExceptions));
 for (const [symbol, file] of mixinVersionExceptions) {
     if (!fs.existsSync(file)) errors.push(`missing mixin version exception source ${symbol}`);
     if (!configuredMixins.has(symbol)) errors.push(`mixin version exception ${symbol} is not configured`);
     if (!documentedMixinExceptions.has(symbol)) errors.push(`mixin version exception ${symbol} is undocumented`);
 }
 for (const symbol of documentedMixinExceptions) {
-    if (!mixinVersionExceptions.has(symbol)) errors.push(`compat-audit.md documents stale mixin exception ${symbol}`);
+    if (!mixinVersionExceptions.has(symbol)) errors.push(`COMPAT-FORKS.json documents stale mixin exception ${symbol}`);
 }
 
 if (errors.length) {

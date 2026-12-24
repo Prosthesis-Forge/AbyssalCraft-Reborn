@@ -272,9 +272,7 @@
       "source": "armor/default.png",
       "sha256": "16cc6d96c18723a5028677ff95e400d62d86c152b50e8b09950ca69055c98844",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -4850,9 +4848,7 @@
       "source": "blocks/altar.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -4860,9 +4856,7 @@
       "source": "blocks/altar/basebot.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -4870,9 +4864,7 @@
       "source": "blocks/altar/basetop.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -4880,9 +4872,7 @@
       "source": "blocks/altar/parts.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -8132,9 +8122,7 @@
       "source": "blocks/calcifiedstone.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -23936,9 +23924,7 @@
       "source": "blocks/dsbf.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -43278,9 +43264,7 @@
       "source": "blocks/ritualaltar/cloth2.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -43288,9 +43272,7 @@
       "source": "blocks/ritualaltar/cloth3.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -43298,9 +43280,7 @@
       "source": "blocks/ritualaltar/cloth4.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -43666,9 +43646,7 @@
       "source": "blocks/ritualaltar/parts2.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -45108,9 +45086,7 @@
       "source": "blocks/ritualpedestal/overlay_1.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -45118,9 +45094,7 @@
       "source": "blocks/ritualpedestal/overlay_2.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -45128,9 +45102,7 @@
       "source": "blocks/ritualpedestal/overlay_3.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -45138,9 +45110,7 @@
       "source": "blocks/ritualpedestal/overlay_4.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -45148,9 +45118,7 @@
       "source": "blocks/ritualpedestal/overlay_5.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -45158,9 +45126,7 @@
       "source": "blocks/ritualpedestal/overlay_6.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -45168,9 +45134,7 @@
       "source": "blocks/ritualpedestal/overlay_7.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -46968,9 +46932,7 @@
       "source": "blocks/summoning_statue/masonry.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -46978,9 +46940,7 @@
       "source": "blocks/summoning_statue/misc.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -46988,9 +46948,7 @@
       "source": "blocks/summoning_statue/robe_front.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -46998,9 +46956,7 @@
       "source": "blocks/summoning_statue/robe_sides.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -47008,9 +46964,7 @@
       "source": "blocks/summoning_statue/robe_top.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -51918,9 +51872,7 @@
       "source": "gui/necronomicon/crafting.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -51928,9 +51880,7 @@
       "source": "gui/necronomicon/crystallization.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -52572,9 +52522,7 @@
       "source": "gui/necronomicon/item.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -52785,9 +52733,7 @@
       "source": "gui/necronomicon/materialization.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -52871,9 +52817,7 @@
       "source": "gui/necronomicon/missing.png",
       "sha256": "6c32085c0e6adacca3721c9d926348c56af834a6d43172bbaf3f6557db992517",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -52881,9 +52825,7 @@
       "source": "gui/necronomicon/missing_item.png",
       "sha256": "6c32085c0e6adacca3721c9d926348c56af834a6d43172bbaf3f6557db992517",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -52891,9 +52833,7 @@
       "source": "gui/necronomicon/missing_recipe.png",
       "sha256": "6c32085c0e6adacca3721c9d926348c56af834a6d43172bbaf3f6557db992517",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -54244,9 +54184,7 @@
       "source": "gui/necronomicon/placeofpower.png",
       "sha256": "6c32085c0e6adacca3721c9d926348c56af834a6d43172bbaf3f6557db992517",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -54330,9 +54268,7 @@
       "source": "gui/necronomicon/ritual.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -54568,9 +54504,7 @@
       "source": "gui/necronomicon/ritual_creation.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -54578,9 +54512,7 @@
       "source": "gui/necronomicon/ritual_infusion.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -55247,9 +55179,7 @@
       "source": "gui/necronomicon/spell.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -55713,9 +55643,7 @@
       "source": "gui/necronomicon/template.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -55723,9 +55651,7 @@
       "source": "gui/necronomicon/template1024.png",
       "sha256": "6c32085c0e6adacca3721c9d926348c56af834a6d43172bbaf3f6557db992517",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -55733,9 +55659,7 @@
       "source": "gui/necronomicon/template512.png",
       "sha256": "e9d02be64c35db511bea456fe8f079129d4f7a4739a57b0b25d3b1414e5ed414",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -55743,9 +55667,7 @@
       "source": "gui/necronomicon/transmutation.png",
       "sha256": "18bb5759f22798edf0d42eb740aded29f2d9af20712ff7f401766051d2d83879",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -92345,9 +92267,7 @@
       "source": "items/deprecated.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -92355,9 +92275,7 @@
       "source": "items/devsword.png",
       "sha256": "5b75609c06a3cf5e34dc2b623d6fe742677d774b2c10a0f82800bd8eddb8434f",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -104565,9 +104483,7 @@
       "source": "items/hilt.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -106379,9 +106295,7 @@
       "source": "items/necronahicon.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -114643,9 +114557,7 @@
       "source": "items/scriptures_omniscience.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -114653,9 +114565,7 @@
       "source": "items/scrolls/scroll_alt.png",
       "sha256": "966457561a5bcffb0de834949fb071846d5b7f7574bd0797d1fa5f1480561b10",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -127937,9 +127847,7 @@
       "source": "logo.png",
       "sha256": "b18a24239581c76da64496e4a769780890e31ca8c891193dc6d5ef2a4c53692f",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -128137,9 +128045,7 @@
       "source": "model/abyssal_zombie_old.png",
       "sha256": "16cc6d96c18723a5028677ff95e400d62d86c152b50e8b09950ca69055c98844",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -128147,9 +128053,7 @@
       "source": "model/abyssal_zombie_old_eyes.png",
       "sha256": "16cc6d96c18723a5028677ff95e400d62d86c152b50e8b09950ca69055c98844",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -133428,9 +133332,7 @@
       "source": "model/remnant/trader/villager.png",
       "sha256": "682da2765d32bd0fde8f485804d455a79e8e33503c369557468758fdd5076356",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },
@@ -134082,9 +133984,7 @@
       "source": "model/staff2.png",
       "sha256": "eeb0682c2b6a9b96375317aae38e8782619c150b453002b3ac7ae3f6b95cb886",
       "status": "RETIRED",
-      "targets": [
-        "docs/spec/legacy-texture-audit.md"
-      ],
+      "targets": [],
       "reason": "The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.",
       "owner": "RR-ASSET/PK-1b"
     },

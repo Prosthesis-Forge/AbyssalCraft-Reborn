@@ -24,7 +24,7 @@ import com.shinoow.abyssalcraft.registry.ModSounds;
 // GeckoLib animatable integration (PE-4b faithful meshes). Same `.core`-package fork as BossMob: GeckoLib
 // 4.9 (1.21) dropped the `.core.` segment that 4.8 (1.20.1) uses, and these two appear in GeoEntity's
 // mandated @Override signatures -> the fork is unavoidable here (documented GeckoLib exception to the
-// "//? only in platform/ + main class" rule; see docs/spec/geckolib-model-porting.md).
+// "//? only in platform/ + main class" rule).
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.util.GeckoLibUtil;
 //? if <1.21 {

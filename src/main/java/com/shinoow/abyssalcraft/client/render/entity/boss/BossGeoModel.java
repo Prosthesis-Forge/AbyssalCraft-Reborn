@@ -19,8 +19,7 @@ import software.bernie.geckolib.core.animation.AnimationState;
  * GeckoLib model for the bar-bosses Jzahar and Sacthoth (id {@code shadowboss}) -- owned by PE-4b. Resolves
  * the converter-generated mesh ({@code geo/entity/<id>.geo.json}) and the faithful 1.12.2 texture per entity
  * id, so one model instance serves both. Chagaroth keeps its dedicated {@link ChagarothGeoModel} (the first,
- * user-verified mesh); the Abyssal Dragon uses a Java model ({@code DragonRenderer}), not GeckoLib. See
- * {@code docs/spec/geckolib-model-porting.md}.
+ * user-verified mesh); the Abyssal Dragon uses a Java model ({@code DragonRenderer}), not GeckoLib.
  */
 public class BossGeoModel extends GeoModel<BossMob> {
 

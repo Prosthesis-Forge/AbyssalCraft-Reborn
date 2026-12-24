@@ -162,7 +162,7 @@ function legacyTextureDisposition(source, modernByHash, sourceHash) {
     if (RETIRED_LEGACY_TEXTURES.has(source)) {
         return {
             status: 'RETIRED',
-            targets: ['docs/spec/legacy-texture-audit.md'],
+            targets: [],
             reason: 'The legacy-only, test, deprecated, old-variant, or removed content owner is absent from the frozen modern production contract.',
             owner: 'RR-ASSET/PK-1b',
         };

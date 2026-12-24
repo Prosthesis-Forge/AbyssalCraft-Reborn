@@ -30,7 +30,6 @@ import com.shinoow.abyssalcraft.platform.EntityRendererCompat;
  * <p>The two ender-dragon-derived bosses (Abyssal Dragon / Dragon Minion) instead use {@link DragonRenderer}
  * with a Java {@code HierarchicalModel} ({@link com.shinoow.abyssalcraft.client.model.entity.DragonModel}):
  * their 1.12.2 model is procedural (neck/tail splines) and cannot be a static mesh.
- * See {@code docs/spec/geckolib-model-porting.md}.
  */
 public final class BossRenderers {
 

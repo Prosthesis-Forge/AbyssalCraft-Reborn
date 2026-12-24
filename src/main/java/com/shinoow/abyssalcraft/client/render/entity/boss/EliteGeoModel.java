@@ -22,8 +22,7 @@ import software.bernie.geckolib.core.animation.AnimationState;
  * {@code chagarothspawn}) and the Dreadguard. Resolves the mesh + faithful 1.12.2 texture per entity id,
  * so one model serves all seven. Six use converter-generated meshes; the Dreadguard uses a hand-written
  * standard-biped geo ({@code dreadguard.geo.json}, 64x32 UVs) because its 1.12.2 render reused a vanilla
- * {@code ModelZombie}. The Dragon Minion uses a Java model ({@code DragonRenderer}), not GeckoLib. See
- * {@code docs/spec/geckolib-model-porting.md}.
+ * {@code ModelZombie}. The Dragon Minion uses a Java model ({@code DragonRenderer}), not GeckoLib.
  */
 public class EliteGeoModel extends GeoModel<EliteMob> {
 

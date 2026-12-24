@@ -19,7 +19,7 @@ import software.bernie.geckolib.core.animation.AnimationState;
  *
  * <p>The {@link GeoModel} resource API is identical across the two GeckoLib builds (4.8.4 forge / 4.9.2
  * neoforge -- javap-verified), so this business class is fork-free; the version divergence is confined
- * to {@link BossMob}'s two GeckoLib imports. See {@code docs/spec/geckolib-model-porting.md}.
+ * to {@link BossMob}'s two GeckoLib imports.
  */
 public class ChagarothGeoModel extends GeoModel<BossMob> {
 

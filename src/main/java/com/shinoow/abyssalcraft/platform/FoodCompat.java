@@ -16,7 +16,6 @@ import net.minecraft.world.item.ItemStack;
  *
  * <p>Food EFFECTS (the 1.12.2 {@code onFoodEaten} potion effects, including the custom coralium/dread
  * plague) are intentionally not modelled here yet -- they are re-added with the effect system (T7.10).
- * See {@code docs/spec/item-content.md}.
  */
 public final class FoodCompat {
 
