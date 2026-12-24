@@ -45,7 +45,8 @@ public final class BossFixture extends StageFixture {
         Mob victim = add(EntityType.COW, pos.east(distance));
         owner.setTarget(victim);
         for (int tick = 0; tick < 60 && !hit.test(victim); tick++) tick(owner, 1);
-        require(hit.test(victim), "the breath of a " + EntityType.getKey(type) + " misses");
+        require(hit.test(victim), "the breath of a " + EntityType.getKey(type) + " misses: it looks from " + owner.getEyePosition()
+            + " towards " + owner.getViewVector(1.0F) + " and leaves " + victim.getHealth() + " health to a cow at " + victim.position());
     }
 
     private void gatekeeper() {
