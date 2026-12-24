@@ -43,8 +43,13 @@ abstract class StageFixture {
             .forEach(place -> level.setBlock(place, block.defaultBlockState(), Block.UPDATE_CLIENTS));
     }
 
+    /**
+     * Minecraft 1.20.1 looks for new goals only when the ticks of the server and the id of the creature add up to an even
+     * number. During the checks the server stands still, so only a creature with a fitting id would ever act.
+     */
     final <T extends Mob> T add(EntityType<T> type, BlockPos place) {
         T creature = type.create(level);
+        if ((level.getServer().getTickCount() + creature.getId()) % 2 != 0) creature = type.create(level);
         creature.setPos(place.getX() + 0.5D, place.getY(), place.getZ() + 0.5D);
         level.addFreshEntity(creature);
         return creature;
