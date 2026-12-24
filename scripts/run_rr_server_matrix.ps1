@@ -34,6 +34,11 @@ foreach ($version in $Node) {
     if (-not (Select-String -Quiet -Path $reloaded -SimpleMatch 'RR_SERVER_MATRIX_OK')) {
         throw "The second server run did not complete the matrix: $version ($reloaded)"
     }
+    $slow = @($created, $reloaded | ForEach-Object { Select-String -Path $_ -Pattern 'RR_WORLD_PERF_\w+_SLOW p50=\w+ p95=\w+' } |
+        ForEach-Object { $_.Matches[0].Value })
+    if ($slow) {
+        throw "Everything else passed, but world generation is slower than its limit: $version ($($slow -join '; '))"
+    }
     Remove-GameSession $session
 }
 

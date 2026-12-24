@@ -146,15 +146,15 @@ public final class WorldgenPerformanceSampler {
         boolean terrainPassed = minimumSurface > level.getMinBuildHeight()
             && maximumSurface < maximumAllowedSurface
             && (!"DL".equals(dimName) || minimumSurface >= 56 && floorAir == 0);
-        boolean passed = warnings == 0 && sorted.length == route.length && terrainPassed
-            && p50Ms <= MAX_P50_MS && p95Ms <= MAX_P95_MS;
+        boolean correct = warnings == 0 && sorted.length == route.length && terrainPassed;
+        boolean fastEnough = p50Ms <= MAX_P50_MS && p95Ms <= MAX_P95_MS;
         String routeMs = latencies.stream()
             .map(duration -> Long.toString(duration / 1_000_000))
             .collect(java.util.stream.Collectors.joining(","));
         String routeGcMs = gcPauses.stream().map(Object::toString)
             .collect(java.util.stream.Collectors.joining(","));
         return String.format("RR_WORLD_PERF_%s_%s p50=%dms p95=%dms samples=%d routeMs=%s routeGcMs=%s warnings=%d seed=%d minSurface=%d maxSurface=%d floorAir=%d terrain=%s",
-            dimName, passed ? "OK" : "FAIL", p50Ms, p95Ms, sorted.length, routeMs, routeGcMs,
+            dimName, !correct ? "FAIL" : fastEnough ? "OK" : "SLOW", p50Ms, p95Ms, sorted.length, routeMs, routeGcMs,
             warnings, level.getSeed(), minimumSurface, maximumSurface, floorAir,
             terrainPassed ? "bounded" : "invalid");
     }

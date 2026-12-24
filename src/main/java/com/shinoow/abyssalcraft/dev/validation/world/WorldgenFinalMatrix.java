@@ -2,33 +2,8 @@ package com.shinoow.abyssalcraft.dev.validation.world;
 
 import net.minecraft.server.level.ServerLevel;
 
-/**
- * Final worldgen auto-validation matrix for T5.9b (RR-WORLD-FIDELITY-AUTO).
- * <p>
- * Aggregates the offline oracle/fixture gate and the real-server performance/ecology gate. This is
- * the automatic component of worldgen verification;
- * manual terrain/structure observation belongs to U-WORLD user tasks.
- * </p>
- * <p>
- * <strong>GATE CRITERIA:</strong>
- * <ul>
- * <li>T5.2c/T5.3c: Performance p50/p95 within acceptable bounds</li>
- * <li>T5.4c: Dark Realm oracle matches the reconstructed 1.12.2 baseline</li>
- * <li>T5.6c: Structure fixtures pass integrity audit</li>
- * <li>T5.8d: Spawn data structures present (not live spawning)</li>
- * <li>Cross-cutting: No crashes or warnings during validation</li>
- * </ul>
- * </p>
- */
+/** Checks world generation: its terrain, speed, spawns and structures. */
 public final class WorldgenFinalMatrix {
-
-    /** Maximum acceptable p95 chunk generation time (milliseconds) - reserved for threshold checks. */
-    @SuppressWarnings("unused")
-    private static final long MAX_P95_MS = 500;
-
-    /** Maximum acceptable p50 chunk generation time (milliseconds) - reserved for threshold checks. */
-    @SuppressWarnings("unused")
-    private static final long MAX_P50_MS = 100;
 
     private WorldgenFinalMatrix() {}
 
@@ -73,7 +48,10 @@ public final class WorldgenFinalMatrix {
         return summary;
     }
 
-    /** Execute the complete matrix against real dimension levels at server startup. */
+    /**
+     * Runs all checks in the real dimensions. Terrain that is correct but too slow is marked {@code _SLOW}: the
+     * script that started the server fails the test for it once all other checks have run.
+     */
     public static String executeServerMatrix(ServerLevel wasteland, ServerLevel dreadlands) {
         String awPerformance = WorldgenPerformanceSampler.sampleAbyssalWasteland(wasteland);
         String dlPerformance = WorldgenPerformanceSampler.sampleDreadlands(dreadlands);
@@ -89,48 +67,12 @@ public final class WorldgenFinalMatrix {
         System.out.println(fixtures);
         System.out.println(oracle);
 
-        boolean passed = awPerformance.contains("_OK ") && dlPerformance.contains("_OK ")
+        boolean passed = !awPerformance.contains("_FAIL ") && !dlPerformance.contains("_FAIL ")
             && awSpawns.contains("_OK ") && dlSpawns.contains("_OK ")
             && fixtures.startsWith("RR_WORLD_FIXTURE_OK")
             && oracle.startsWith("RR_WORLD_ORACLE_DARK_REALM_OK") && oracle.contains("mismatches=0");
         String result = "RR_WORLD_SERVER_MATRIX_" + (passed ? "PASS" : "FAIL") + " checks=6";
         System.out.println(result);
         return result;
-    }
-
-    /**
-     * Generate integration checklist for Gate Integrator.
-     * @return CR requirements and suggested validation sequence
-     */
-    public static String generateIntegrationChecklist() {
-        StringBuilder checklist = new StringBuilder();
-        checklist.append("# RR-WORLD-FIDELITY-AUTO Integration Checklist\n\n");
-
-        checklist.append("## Automatic Gate Components (T5.9b)\n\n");
-        checklist.append("### Datagen Phase (Current)\n");
-        checklist.append("- [x] WorldgenInvariant (Dark Realm cavity hash)\n");
-        checklist.append("- [x] StructureFixtureValidator (template/marker audit)\n");
-        checklist.append("- [x] DarkRealmNoiseOracle (offline reconstruction from repository legacy source)\n\n");
-
-        checklist.append("### Server Startup Phase\n");
-        checklist.append("- [x] WorldgenPerformanceSampler (AW + DL real ServerLevel p50/p95)\n");
-        checklist.append("- [x] EntitySpawnStatistics (real ServerLevel biome spawn tables)\n\n");
-
-        checklist.append("## Gate Integrator Actions\n\n");
-        checklist.append("1. Add WorldgenFinalMatrix.executeMatrix() to datagen phase\n");
-        checklist.append("2. Keep ServerMatrixOrchestrator wired to executeServerMatrix with real levels\n");
-        checklist.append("3. Schedule U-WORLD user validation after CODE-GATE pass\n\n");
-
-        checklist.append("## Suggested Dual-Node Verification\n\n");
-        checklist.append("```powershell\n");
-        checklist.append("# Forge node\n");
-        checklist.append("./gradlew :1.20.1-forge:runData  # Matrix in logs\n");
-        checklist.append("./gradlew :1.20.1-forge:runServer # Performance/spawn validation\n\n");
-        checklist.append("# NeoForge node\n");
-        checklist.append("./gradlew :1.21.1-neoforge:runData\n");
-        checklist.append("./gradlew :1.21.1-neoforge:runServer\n");
-        checklist.append("```\n");
-
-        return checklist.toString();
     }
 }
