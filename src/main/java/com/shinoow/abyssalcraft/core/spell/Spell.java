@@ -1,11 +1,12 @@
 package com.shinoow.abyssalcraft.core.spell;
 
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +19,7 @@ public abstract class Spell {
     private final String id;
     private final int bookType;
     private final float requiredEnergy;
-    private final List<SpellIngredient> reagentLayout;
+    private final List<Requirement> reagentLayout;
     private int color;
     private boolean nbtSensitive;
     private boolean requiresCharging;
@@ -30,12 +31,10 @@ public abstract class Spell {
 
     protected Spell(String id, int bookType, float requiredEnergy, ItemStack... reagents) {
         this(id, bookType, requiredEnergy, Arrays.stream(reagents)
-            .map(stack -> SpellIngredient.item(BuiltInRegistries.ITEM
-                .getKey(stack.getItem()).toString(), stack.getCount()))
-            .toList());
+            .map(Requirement::of).toList());
     }
 
-    protected Spell(String id, int bookType, float requiredEnergy, List<SpellIngredient> reagents) {
+    protected Spell(String id, int bookType, float requiredEnergy, List<Requirement> reagents) {
         this.id = id;
         this.bookType = bookType;
         this.requiredEnergy = requiredEnergy;
@@ -106,10 +105,10 @@ public abstract class Spell {
     /** The reagents consumed to inscribe this spell. */
     public List<ItemStack> reagents() {
         return reagentLayout.stream().filter(reagent -> !reagent.isEmpty())
-            .map(SpellIngredient::example).toList();
+            .map(Requirement::example).toList();
     }
 
-    public List<SpellIngredient> reagentLayout() {
+    public List<Requirement> reagentLayout() {
         return reagentLayout;
     }
 
@@ -152,12 +151,12 @@ public abstract class Spell {
 
     /** Whether {@code provided} reagents satisfy this spell's reagents (item match, order-free). */
     public boolean matches(List<ItemStack> provided) {
-        List<SpellIngredient> reagents = reagentLayout.stream().filter(reagent -> !reagent.isEmpty()).toList();
+        List<Requirement> reagents = reagentLayout.stream().filter(reagent -> !reagent.isEmpty()).toList();
         if (provided.size() != reagents.size()) {
             return false;
         }
         List<ItemStack> remaining = new ArrayList<>(provided);
-        for (SpellIngredient needed : reagents) {
+        for (Requirement needed : reagents) {
             boolean found = false;
             for (int i = 0; i < remaining.size(); i++) {
                 if (needed.matches(remaining.get(i))) {

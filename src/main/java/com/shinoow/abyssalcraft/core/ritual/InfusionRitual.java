@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.core.ritual;
 
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+
 import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
@@ -21,8 +23,8 @@ public final class InfusionRitual extends Ritual {
     }
 
     public InfusionRitual(String name, int bookType, ResourceKey<Level> dimension, float requiredEnergy,
-                          boolean requiresSacrifice, RitualIngredient center, Supplier<ItemStack> result,
-                          RitualIngredient... offerings) {
+                          boolean requiresSacrifice, Requirement center, Supplier<ItemStack> result,
+                          Requirement... offerings) {
         super(name, bookType, dimension, requiredEnergy, requiresSacrifice, center, offerings);
         this.result = result;
     }

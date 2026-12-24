@@ -32,6 +32,11 @@ public class ItemCompat extends Item {
 
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {}
 
+    /** For a tooltip that depends on the data packs. {@code level} may be null. */
+    protected void appendTooltip(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+        appendTooltip(stack, tooltip, flag);
+    }
+
     @Override
     public final InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         InteractionResult result = onUse(level, player, hand);
@@ -49,7 +54,7 @@ public class ItemCompat extends Item {
     @Override
     public final void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
                                       TooltipFlag flag) {
-        appendTooltip(stack, tooltip, flag);
+        appendTooltip(stack, context.level(), tooltip, flag);
     }
     *///?} else {
     @Override
@@ -60,7 +65,7 @@ public class ItemCompat extends Item {
 
     @Override
     public final void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        appendTooltip(stack, tooltip, flag);
+        appendTooltip(stack, level, tooltip, flag);
     }
     //?}
 }

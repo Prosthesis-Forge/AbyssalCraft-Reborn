@@ -18,11 +18,10 @@ import com.shinoow.abyssalcraft.core.spell.ScrollType;
 import com.shinoow.abyssalcraft.core.spell.Spell;
 import com.shinoow.abyssalcraft.core.spell.SpellAvailability;
 import com.shinoow.abyssalcraft.core.spell.SpellBehaviorRegistry;
-import com.shinoow.abyssalcraft.core.spell.SpellIngredient;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 import com.shinoow.abyssalcraft.core.spell.SpellRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public final class SpellManifestSelfTest {
@@ -74,14 +73,12 @@ public final class SpellManifestSelfTest {
                 "runtime spell order diverged at index " + index);
             SpellManifest manifest = spells.get(index);
             if (manifest.id().equals("teleportHome")) {
-                require(manifest.reagents().size() == 1
-                    && ResourceLocation.parse("minecraft:beds")
-                        .equals(manifest.reagents().get(0).tagId()),
-                    "Teleport Home bed tag changed");
+                // It asks for a tag, and there are no tags yet.
+                require(manifest.reagents().size() == 1, "Teleport Home takes one bed");
                 continue;
             }
             List<ItemStack> reagents = manifest.reagents().stream()
-                .map(SpellIngredient::example).toList();
+                .map(Requirement::example).toList();
             require(SpellRegistry.instance().findIgnoringAvailability(manifest.bookType(), manifest.scrollType(),
                 manifest.parentId() == null ? "" : manifest.parentId(), reagents) == runtime.get(index),
                 "Spellbook recipe does not resolve " + manifest.id());

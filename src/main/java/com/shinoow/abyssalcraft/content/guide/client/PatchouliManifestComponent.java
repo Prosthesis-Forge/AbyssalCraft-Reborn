@@ -18,10 +18,10 @@ import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.core.ritual.RitualIngredient;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
-import com.shinoow.abyssalcraft.core.spell.SpellIngredient;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
 
@@ -84,8 +84,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
         lineY += 14;
         List<Component> details = new ArrayList<>();
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.ritual.kind",
-                Component.translatable("jei.abyssalcraft.ritual_kind."
-                    + ritual.kind().name().toLowerCase(Locale.ROOT))));
+                Component.translatable("jei.abyssalcraft.ritual_kind." + ritual.kind().id())));
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.energy",
             format(ritual.requiredEnergy())));
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.book_tier", ritual.bookType()));
@@ -143,7 +142,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
             x, lineY, 0x333333, false);
         lineY += 12;
         int itemX = x;
-        for (SpellIngredient reagent : spell.reagentLayout()) {
+        for (Requirement reagent : spell.reagentLayout()) {
             if (!reagent.isEmpty()) {
                 ItemStack stack = reagent.example();
                 if (!stack.isEmpty()) context.renderItemStack(graphics, itemX, lineY, mouseX, mouseY, stack);
@@ -233,7 +232,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
     }
 
     private static void renderIngredient(GuiGraphics graphics, IComponentRenderContext context,
-                                         RitualIngredient ingredient, int x, int y,
+                                         Requirement ingredient, int x, int y,
                                          int mouseX, int mouseY) {
         if (ingredient.isEmpty()) return;
         ItemStack stack = ingredient.example();

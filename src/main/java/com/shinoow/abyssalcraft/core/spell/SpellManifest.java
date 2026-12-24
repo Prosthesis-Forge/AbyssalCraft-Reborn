@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.core.spell;
 
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
@@ -18,7 +20,7 @@ public record SpellManifest(
     boolean requiresCharging,
     boolean canOthersCast,
     int color,
-    List<SpellIngredient> reagentLayout,
+    List<Requirement> reagentLayout,
     String parentId,
     ResourceLocation research,
     ResourceLocation glyph
@@ -41,13 +43,13 @@ public record SpellManifest(
         }
     }
 
-    public List<SpellIngredient> reagents() {
+    public List<Requirement> reagents() {
         return reagentLayout.stream().filter(reagent -> !reagent.isEmpty()).toList();
     }
 
     public Set<ResourceLocation> referencedItems() {
         Set<ResourceLocation> result = new LinkedHashSet<>();
-        for (SpellIngredient reagent : reagentLayout) result.addAll(reagent.referencedItems());
+        for (Requirement reagent : reagentLayout) result.addAll(reagent.items());
         return Set.copyOf(result);
     }
 

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.core.ritual;
 
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 import net.minecraft.core.BlockPos;
@@ -16,7 +17,7 @@ public final class ManifestRitual extends Ritual {
     public ManifestRitual(RitualManifest manifest) {
         super(manifest.id(), manifest.bookType(), manifest.dimension(), manifest.requiredEnergy(),
             manifest.requiresSacrifice(), manifest.center(),
-            manifest.offeringLayout().toArray(RitualIngredient[]::new));
+            manifest.offeringLayout().toArray(Requirement[]::new));
         this.manifest = manifest;
         if (manifest.research() != null) setResearch(manifest.research());
     }
@@ -56,8 +57,7 @@ public final class ManifestRitual extends Ritual {
             throw new IllegalStateException("Missing ritual result item: " + manifest.id());
         }
         ItemStack result = new ItemStack(BuiltInRegistries.ITEM.get(manifest.result()));
-        if (!manifest.copyCenterData() || center.isEmpty()) return result;
-        ItemDataCompat.copy(center, result, manifest.copiedDataKeys());
+        if (manifest.copyCenterData() && !center.isEmpty()) ItemDataCompat.copy(center, result);
         return result;
     }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:elder_engraving"
+    },
+    "%": {
+      "item": "abyssalcraft:abyssal_shoggoth_flesh"
+    }
+  },
+  "pattern": [
+    "%#%",
+    "%%%"
+  ],
+  "result": {
+    "item": "abyssalcraft:hastur_engraving"
+  }
+}

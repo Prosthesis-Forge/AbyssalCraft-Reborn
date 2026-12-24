@@ -1,9 +1,9 @@
 {
   "type": "abyssalcraft:rending",
-  "dimension": 51,
-  "entity": "#abyssalcraft:dread_plague_carriers",
-  "max_energy": 100,
-  "name": "Dread",
+  "amount": 100,
+  "creatures": "abyssalcraft:dread_plague_carriers",
+  "dimension": "abyssalcraft:dreadlands",
+  "energy": "dread",
   "result": {
     "id": "abyssalcraft:dreadlands_essence"
   }

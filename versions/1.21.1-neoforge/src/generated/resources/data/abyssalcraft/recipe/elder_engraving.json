@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:blank_engraving"
+    },
+    "%": {
+      "tag": "c:ingots/ethaxium"
+    }
+  },
+  "pattern": [
+    "#",
+    "%"
+  ],
+  "result": {
+    "id": "abyssalcraft:elder_engraving"
+  }
+}

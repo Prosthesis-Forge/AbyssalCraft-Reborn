@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.machine.client;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTableMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 
 /** Screen of the research table. */
-public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMenu> {
+public class ResearchTableScreen extends MenuScreenCompat<ResearchTableMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/research_table.png");
 
@@ -31,12 +30,5 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, titleLabelX, titleLabelY, 0xFFE6D5A7, false);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFF404040, false);
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ClientScreenCompat.background(this, graphics, mouseX, mouseY, partialTick);
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
     }
 }

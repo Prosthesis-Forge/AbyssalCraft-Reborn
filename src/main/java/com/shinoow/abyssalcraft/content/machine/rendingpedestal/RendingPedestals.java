@@ -34,5 +34,5 @@ public final class RendingPedestals {
         BLOCK_ENTITIES.register("rending_pedestal", () -> BlockEntityType.Builder
             .of(RendingPedestalBlockEntity::new, RENDING_PEDESTAL.get()).build(null));
     public static final Supplier<MenuType<RendingPedestalMenu>> RENDING_PEDESTAL_MENU =
-        MENUS.register("rending_pedestal", () -> MenuCompat.create(RendingPedestalMenu::new));
+        MENUS.register("rending_pedestal", () -> MenuCompat.create((window, inventory, data) -> new RendingPedestalMenu(window, inventory)));
 }

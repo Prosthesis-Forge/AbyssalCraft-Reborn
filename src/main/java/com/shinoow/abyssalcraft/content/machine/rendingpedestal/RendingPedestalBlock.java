@@ -2,11 +2,10 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -124,14 +123,8 @@ public final class RendingPedestalBlock extends EnergyDropBlock implements Entit
     }
 
     public static ItemStack stackWithState(BlockState state, RendingPedestalBlockEntity pedestal) {
-        ItemStack stack = new ItemStack(state.getBlock());
-        if (pedestal.getContainedEnergy() > 0) {
-            ItemDataCompat.putFloat(stack, "PotEnergy", pedestal.getContainedEnergy());
-        }
-        for (RendingEnergyType type : RendingEnergyType.values()) {
-            int stored = pedestal.getRendingEnergy(type);
-            if (stored > 0) ItemDataCompat.putInt(stack, type.dataKey(), stored);
-        }
+        ItemStack stack = stackWithEnergy(state, pedestal.getContainedEnergy());
+        pedestal.stored().forEach((energy, amount) -> Rending.store(stack, energy, amount));
         return stack;
     }
 

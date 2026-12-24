@@ -3,17 +3,16 @@ package com.shinoow.abyssalcraft.content.machine.client;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
-import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** Screen of the materializer. */
-public class MaterializerScreen extends AbstractContainerScreen<MaterializerMenu> {
+public class MaterializerScreen extends MenuScreenCompat<MaterializerMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/materializer.png");
 
@@ -41,12 +40,5 @@ public class MaterializerScreen extends AbstractContainerScreen<MaterializerMenu
         graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         graphics.drawString(font, (menu.page() + 1) + "/" + (menu.maxPage() + 1),
             leftPos + 104, topPos + 61, 0xFF404040, false);
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ClientScreenCompat.background(this, graphics, mouseX, mouseY, partialTick);
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
     }
 }

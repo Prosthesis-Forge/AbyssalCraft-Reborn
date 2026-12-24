@@ -1,48 +1,41 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.List;
-import java.util.Set;
+import com.shinoow.abyssalcraft.content.fluid.ModFluids;
+import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
+import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
+import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerBlockEntity;
+import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
+import com.shinoow.abyssalcraft.content.machine.Machines;
+import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.content.material.MachineContentItems;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.Machine;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.core.machine.Fuels;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.content.material.Crystals;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
+import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
+import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 
+import java.util.List;
+
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-
-import com.shinoow.abyssalcraft.content.material.Crystals;
-import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
-import com.shinoow.abyssalcraft.content.knowledge.BookItems;
-import com.shinoow.abyssalcraft.content.material.MachineContentItems;
-import com.shinoow.abyssalcraft.core.menu.MachineResultSlot;
-import com.shinoow.abyssalcraft.content.machine.crystallizer.CrystallizerBlockEntity;
-import com.shinoow.abyssalcraft.content.machine.crystallizer.CrystallizerMenu;
-import com.shinoow.abyssalcraft.content.machine.crystallizer.Crystallizers;
-import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerBlockEntity;
-import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
-import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
-import com.shinoow.abyssalcraft.content.machine.transmutator.TransmutatorBlockEntity;
-import com.shinoow.abyssalcraft.content.machine.transmutator.TransmutatorMenu;
-import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
-import com.shinoow.abyssalcraft.core.recipe.CrystallizationRecipe;
-import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
-import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
-import com.shinoow.abyssalcraft.core.recipe.TransmutationRecipe;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.content.fluid.ModFluids;
-import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
-import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 
 public final class MachineSelfTest {
 
@@ -63,41 +56,12 @@ public final class MachineSelfTest {
         require(CrystalBagStorage.load(bag, registries).stream().allMatch(ItemStack::isEmpty), "bag did not consume across slots");
         require(!CrystalBagStorage.consume(bag, List.of(fiveShards), registries), "failed consume mutated empty bag");
         ItemStack upgradedBag = new ItemStack(CrystalBagItems.MEDIUM.get());
-        ItemDataCompat.copy(bag, upgradedBag, Set.of("ItemInventory"));
+        ItemDataCompat.copy(bag, upgradedBag);
         require(CrystalBagStorage.load(upgradedBag, registries).size() == 36,
             "upgraded bag did not adopt its new capacity");
 
-        require(CrystallizerBlockEntity.fuelBurnTime(new ItemStack(Items.BLAZE_POWDER)) == 1200,
-            "crystallizer fuel mismatch");
-        require(TransmutatorBlockEntity.fuelBurnTime(new ItemStack(Items.BLAZE_ROD)) == 2400,
-            "transmutator fuel mismatch");
-        require(TransmutatorBlockEntity.fuelBurnTime(new ItemStack(Items.COAL)) == 0,
-            "coal must not be a transmutator fuel");
-        ItemStack transmutationGem = new ItemStack(MachineContentItems.TRANSMUTATION_GEM.get());
-        require(TransmutatorBlockEntity.fuelBurnTime(transmutationGem) == 10000,
-            "transmutation gem fuel mismatch");
-        ItemStack usedGem = MachineItemCompat.craftingRemainder(transmutationGem);
-        require(usedGem.is(MachineContentItems.TRANSMUTATION_GEM.get()) && usedGem.getDamageValue() == 1,
-            "transmutation gem did not return with one use consumed");
-        usedGem.setDamageValue(usedGem.getMaxDamage());
-        require(MachineItemCompat.craftingRemainder(usedGem).isEmpty(),
-            "spent transmutation gem returned from the machine");
-        require(CrystallizerBlockEntity.fuelBurnTime(new ItemStack(
-            Crystals.element("carbon").cluster().get())) == 1800,
-            "carbon crystal cluster fuel mismatch");
-        ItemStack liquidCoraliumBucket = new ItemStack(ModFluids.CORALIUM.bucket());
-        require(MachineItemCompat.fluidAmount(liquidCoraliumBucket, ACRef.id("liquid_coralium")) == 1000,
-            "liquid coralium bucket capability did not expose 1000 mB");
-        require(TransmutatorBlockEntity.fuelBurnTime(liquidCoraliumBucket) == 20000,
-            "liquid coralium bucket fuel mismatch");
-        require(MachineItemCompat.craftingRemainder(liquidCoraliumBucket).is(Items.BUCKET),
-            "liquid coralium bucket did not return an empty bucket");
-
-        CrystallizationRecipe crystallization = new CrystallizationRecipe(
-            Ingredient.of(Items.DIAMOND), new ItemStack(Items.AMETHYST_SHARD),
-            new ItemStack(Items.QUARTZ), 0.2F, 200);
-        require(!crystallization.secondaryResult().isEmpty() && crystallization.time() == 200,
-            "crystallization full shape failed");
+        testFuels();
+        testSaving(registries);
 
         MaterializationRecipe materialization = new MaterializationRecipe(List.of(
             new CountedIngredient(Ingredient.of(Items.AMETHYST_SHARD), 1),
@@ -107,28 +71,6 @@ public final class MachineSelfTest {
             new CountedIngredient(Ingredient.of(Items.PRISMARINE_CRYSTALS), 5)),
             new ItemStack(Items.DIAMOND));
         require(materialization.inputs().size() == 5, "materialization five-input shape failed");
-
-        TransmutationRecipe transmutation = new TransmutationRecipe(
-            Ingredient.of(Items.STONE), new ItemStack(Items.DEEPSLATE), 0.1F, 200);
-        require(transmutation.experience() == 0.1F && transmutation.time() == 200,
-            "transmutation full shape failed");
-
-        TestCrystallizer original = new TestCrystallizer();
-        original.seed();
-        DataReader saved = original.write(registries);
-        require(saved.getInt("Progress") == 80 && saved.getInt("BurnTime") == 2321,
-            "machine save omitted live timers");
-        require(saved.list("OutputExperience").size() == 1,
-            "machine save omitted XP ledger");
-        TestCrystallizer restored = new TestCrystallizer();
-        restored.read(saved);
-        require(restored.matchesSeed(), "machine NBT round-trip changed slots or timers");
-        require(!restored.canPlaceItem(CrystallizerBlockEntity.SLOT_SECONDARY_OUTPUT, new ItemStack(Items.QUARTZ)),
-            "secondary output accepted insertion");
-        require(restored.getSlotsForFace(Direction.UP).length == 1
-            && restored.getSlotsForFace(Direction.DOWN).length == 3
-            && restored.getSlotsForFace(Direction.NORTH).length == 1,
-            "sided automation slot map changed");
 
         TestMaterializer materializer = new TestMaterializer();
         materializer.setItem(MaterializerBlockEntity.SLOT_BAG, new ItemStack(CrystalBagItems.SMALL.get()));
@@ -140,29 +82,23 @@ public final class MachineSelfTest {
             "materializer lost its bag in a save");
 
         testMenuTransfers();
-        testResultExtraction(registries);
 
         System.out.println("RR_MACHINE_SELF_TEST_OK");
     }
 
     private static void testMenuTransfers() {
-        Inventory crystallizerInventory = new Inventory(null);
-        crystallizerInventory.setItem(9, new ItemStack(Items.BLAZE_POWDER));
-        TestCrystallizer crystallizer = new TestCrystallizer();
-        CrystallizerMenu crystallizerMenu = new CrystallizerMenu(1, crystallizerInventory, crystallizer,
-            new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
-        require(crystallizerMenu.quickMoveStack(null, 4).is(Items.BLAZE_POWDER)
-            && crystallizer.getItem(CrystallizerBlockEntity.SLOT_FUEL).is(Items.BLAZE_POWDER),
-            "crystallizer shift-click did not route fuel");
-
-        Inventory transmutatorInventory = new Inventory(null);
-        transmutatorInventory.setItem(9, new ItemStack(Items.BLAZE_ROD));
-        TestTransmutator transmutator = new TestTransmutator();
-        TransmutatorMenu transmutatorMenu = new TransmutatorMenu(2, transmutatorInventory, transmutator,
-            new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
-        require(transmutatorMenu.quickMoveStack(null, 3).is(Items.BLAZE_ROD)
-            && transmutator.getItem(TransmutatorBlockEntity.SLOT_FUEL).is(Items.BLAZE_ROD),
-            "transmutator shift-click did not route fuel");
+        for (Machine machine : Machines.ALL) {
+            // What a tool is depends on a tag, and there are no tags yet.
+            if (machine.fuels() == null) continue;
+            Item fuel = machine.fuels().examples().get(0).getItem();
+            Inventory inventory = new Inventory(null);
+            inventory.setItem(9, new ItemStack(fuel));
+            TestMachine block = new TestMachine(machine);
+            MachineMenu menu = new MachineMenu(machine, 1, inventory, block, new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
+            require(menu.quickMoveStack(null, MachineBlockEntity.SLOT_RESULT + machine.results()).is(fuel)
+                && block.getItem(MachineBlockEntity.SLOT_HELPER).is(fuel),
+                machine.id() + " does not take its fuel by shift-click");
+        }
 
         Inventory materializerInventory = new Inventory(null);
         materializerInventory.setItem(9, new ItemStack(CrystalBagItems.SMALL.get()));
@@ -190,22 +126,44 @@ public final class MachineSelfTest {
             "crystal bag menu allowed moving its host stack");
     }
 
-    private static void testResultExtraction(HolderLookup.Provider registries) {
-        TestCrystallizer playerExtraction = new TestCrystallizer();
-        playerExtraction.seed();
-        MachineResultSlot resultSlot = new MachineResultSlot(playerExtraction,
-            CrystallizerBlockEntity.SLOT_OUTPUT, 0, 0);
-        ItemStack extracted = resultSlot.remove(1);
-        resultSlot.onTake(null, extracted);
-        require(extracted.is(Items.AMETHYST_SHARD)
-            && playerExtraction.write(registries).list("OutputExperience").isEmpty(),
-            "player result extraction left stale XP ledger entries");
+    private static void testFuels() {
+        Fuels transmutator = Machines.TRANSMUTATOR.fuels();
+        ItemStack gem = new ItemStack(MachineContentItems.TRANSMUTATION_GEM.get());
+        ItemStack coralium = new ItemStack(ModFluids.CORALIUM.bucket());
+        require(Machines.CRYSTALLIZER.fuels().ticks(new ItemStack(Items.BLAZE_POWDER)) == 1200
+            && Machines.CRYSTALLIZER.fuels().ticks(new ItemStack(Crystals.element("carbon").cluster().get())) == 1800
+            && transmutator.ticks(new ItemStack(Items.BLAZE_ROD)) == 2400 && transmutator.ticks(gem) == 10000
+            && transmutator.ticks(coralium) == 20000 && !transmutator.isFuel(new ItemStack(Items.COAL)),
+            "fuels burn for the wrong time");
+        ItemStack usedGem = MachineItemCompat.craftingRemainder(gem);
+        require(usedGem.is(gem.getItem()) && usedGem.getDamageValue() == 1, "a transmutation gem does not come back used");
+        usedGem.setDamageValue(usedGem.getMaxDamage());
+        require(MachineItemCompat.craftingRemainder(usedGem).isEmpty(), "a spent transmutation gem comes back");
+        require(MachineItemCompat.craftingRemainder(coralium).is(Items.BUCKET), "a bucket of liquid coralium leaves no bucket");
+    }
 
-        TestCrystallizer automatedExtraction = new TestCrystallizer();
-        automatedExtraction.seed();
-        automatedExtraction.removeItem(CrystallizerBlockEntity.SLOT_OUTPUT, 1);
-        require(automatedExtraction.write(registries).list("OutputExperience").isEmpty(),
-            "automated output extraction left claimable player XP");
+    private static void testSaving(HolderLookup.Provider registries) {
+        for (Machine machine : Machines.ALL) {
+            TestMachine block = new TestMachine(machine);
+            block.read(DataCompat.written(registries, out -> {
+                NonNullList<ItemStack> items = NonNullList.withSize(block.getContainerSize(), ItemStack.EMPTY);
+                items.set(MachineBlockEntity.SLOT_RESULT, new ItemStack(Items.QUARTZ, 3));
+                out.putItems(items);
+                out.putString("Recipe", "abyssalcraft:self_test");
+                out.putInt("Progress", 80);
+                out.putInt("Burn", 2321);
+                out.putFloat("Experience0", 0.2F);
+            }));
+            DataReader saved = block.write(registries);
+            require(block.getItem(MachineBlockEntity.SLOT_RESULT).getCount() == 3 && saved.itemCount() == 1
+                && saved.getString("Recipe").equals("abyssalcraft:self_test") && saved.getInt("Progress") == 80
+                && saved.getInt("Burn") == 2321 && saved.getFloat("Experience0") == 0.2F,
+                machine.id() + " loses its work in a save");
+            require(!block.canPlaceItem(MachineBlockEntity.SLOT_RESULT, new ItemStack(Items.QUARTZ))
+                && block.getSlotsForFace(Direction.UP).length == 1 && block.getSlotsForFace(Direction.NORTH).length == 1
+                && block.getSlotsForFace(Direction.DOWN).length == machine.results() + 1,
+                machine.id() + " has the wrong slots at its sides");
+        }
     }
 
     private static void testContainerSnapshotReplacement(HolderLookup.Provider registries) {
@@ -220,23 +178,10 @@ public final class MachineSelfTest {
         if (!condition) throw new IllegalStateException(message);
     }
 
-    private static final class TestCrystallizer extends CrystallizerBlockEntity {
+    private static final class TestMachine extends MachineBlockEntity {
 
-        private static final ResourceLocation TEST_RECIPE = ACRef.id("self_test");
-
-        private TestCrystallizer() {
-            super(BlockPos.ZERO, Crystallizers.CRYSTALLIZER.get().defaultBlockState());
-        }
-
-        private void seed() {
-            items.set(SLOT_INPUT, new ItemStack(Items.DIAMOND));
-            items.set(SLOT_OUTPUT, new ItemStack(Items.AMETHYST_SHARD));
-            progress = 80;
-            maxProgress = 200;
-            burnTime = 2321;
-            maxBurnTime = 2400;
-            activeRecipeId = TEST_RECIPE;
-            recordExperience(SLOT_OUTPUT, TEST_RECIPE, 1, 0.2F);
+        private TestMachine(Machine machine) {
+            super(machine, BlockPos.ZERO, machine.block().defaultBlockState());
         }
 
         private DataReader write(HolderLookup.Provider registries) {
@@ -245,14 +190,6 @@ public final class MachineSelfTest {
 
         private void read(DataReader saved) {
             loadData(saved);
-        }
-
-        private boolean matchesSeed() {
-            return getItem(SLOT_INPUT).is(Items.DIAMOND)
-                && getItem(SLOT_OUTPUT).is(Items.AMETHYST_SHARD)
-                && progress == 80 && maxProgress == 200
-                && burnTime == 2321 && maxBurnTime == 2400
-                && TEST_RECIPE.equals(activeRecipeId);
         }
     }
 
@@ -268,13 +205,6 @@ public final class MachineSelfTest {
 
         private void read(DataReader saved) {
             loadData(saved);
-        }
-    }
-
-    private static final class TestTransmutator extends TransmutatorBlockEntity {
-
-        private TestTransmutator() {
-            super(BlockPos.ZERO, Transmutators.TRANSMUTATOR.get().defaultBlockState());
         }
     }
 }

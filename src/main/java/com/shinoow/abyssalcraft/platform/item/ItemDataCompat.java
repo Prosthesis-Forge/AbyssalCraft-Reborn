@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.platform.item;
 
-import java.util.Set;
 import java.util.function.Consumer;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
@@ -8,7 +7,6 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 //? if >=1.21 {
 /*import net.minecraft.core.component.DataComponents;
@@ -45,15 +43,13 @@ public final class ItemDataCompat {
         });
     }
 
-    /** Copies the values under {@code keys} that {@code from} has to {@code to}. */
-    public static void copy(ItemStack from, ItemStack to, Set<String> keys) {
-        CompoundTag source = view(from);
-        edit(to, tag -> {
-            for (String key : keys) {
-                Tag value = source.get(key);
-                if (value != null) tag.put(key, value.copy());
-            }
-        });
+    /** Gives {@code to} everything that sets {@code from} apart from a new item: data, name, enchantments, wear. */
+    public static void copy(ItemStack from, ItemStack to) {
+        //? if >=1.21 {
+        /*to.applyComponents(from.getComponentsPatch());
+        *///?} else {
+        if (from.hasTag()) to.setTag(from.getTag().copy());
+        //?}
     }
 
     /** A number that changes when the data of the stack does. */

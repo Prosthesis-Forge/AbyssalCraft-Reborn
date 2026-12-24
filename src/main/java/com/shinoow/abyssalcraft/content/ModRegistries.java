@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content;
 
 import java.util.List;
 
+import com.shinoow.abyssalcraft.content.machine.Engravings;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
@@ -15,7 +16,6 @@ import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.world.structure.StructureContent;
-import com.shinoow.abyssalcraft.core.machine.MachineBlockEntities;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
@@ -39,17 +39,13 @@ import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.content.equipment.ToolItems;
 import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
 import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStands;
-import com.shinoow.abyssalcraft.content.machine.crystallizer.Crystallizers;
+import com.shinoow.abyssalcraft.content.machine.Machines;
 import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
 import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
-import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
-import com.shinoow.abyssalcraft.core.machine.ModBlockEntities;
-import com.shinoow.abyssalcraft.core.menu.MachineMenus;
 import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
-import com.shinoow.abyssalcraft.core.recipe.ProcessingRecipes;
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
@@ -66,22 +62,15 @@ public final class ModRegistries {
     public static final List<ModRegistrar<?>> ALL = List.of(
         ModCreativeTabs.TABS,
         ContentLootCompat.MODIFIERS,
-        MachineBlockEntities.BLOCK_ENTITIES,
-        MachineMenus.MENUS,
-        ProcessingRecipes.RECIPE_TYPES,
-        ProcessingRecipes.RECIPE_SERIALIZERS,
         Materializers.BLOCKS,
         Materializers.ITEMS,
         Materializers.BLOCK_ENTITIES,
         Materializers.MENUS,
-        Crystallizers.BLOCKS,
-        Crystallizers.ITEMS,
-        Crystallizers.BLOCK_ENTITIES,
-        Crystallizers.MENUS,
-        Transmutators.BLOCKS,
-        Transmutators.ITEMS,
-        Transmutators.BLOCK_ENTITIES,
-        Transmutators.MENUS,
+        Machines.BLOCKS,
+        Machines.ITEMS,
+        Machines.BLOCK_ENTITIES,
+        Machines.MENUS,
+        Engravings.ITEMS,
         ModFluid.TYPES,
         ModFluid.FLUIDS,
         ModFluid.BLOCKS,
@@ -108,7 +97,6 @@ public final class ModRegistries {
         CrystalBagItems.MENUS,
         Spells.MENUS,
         RitualItems.MENUS,
-        ModBlockEntities.BLOCK_ENTITIES,
         ModRecipes.RECIPE_TYPES,
         ModRecipes.RECIPE_SERIALIZERS,
         ResearchTables.BLOCKS,

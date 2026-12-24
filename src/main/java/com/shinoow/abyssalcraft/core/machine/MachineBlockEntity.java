@@ -1,84 +1,74 @@
 package com.shinoow.abyssalcraft.core.machine;
 
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
+import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
+import com.shinoow.abyssalcraft.core.recipe.RecipeFinder;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.menu.MachineMenu;
-import com.shinoow.abyssalcraft.core.menu.MachineMenus;
-import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 
-/** A machine with one input, one fuel and one output slot. */
-public class MachineBlockEntity extends BlockEntityCompat implements Container, MenuProvider {
+/**
+ * The work of a {@link Machine}. Pipes and hoppers put the input in from above and the helper from the sides, and take
+ * the results and what is left of the fuel from below.
+ */
+public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyContainer, MenuProvider {
 
     public static final int SLOT_INPUT = 0;
-    public static final int SLOT_FUEL = 1;
-    public static final int SLOT_OUTPUT = 2;
-    public static final int SLOT_COUNT = 3;
+    public static final int SLOT_HELPER = 1;
+    /** The first of the results. */
+    public static final int SLOT_RESULT = 2;
 
+    /** How much of the work is done, and how much of the fuel is left, in parts of {@link #WHOLE}. */
     public static final int DATA_PROGRESS = 0;
-    public static final int DATA_MAX_PROGRESS = 1;
-    public static final int DATA_BURN = 2;
-    public static final int DATA_MAX_BURN = 3;
-    public static final int DATA_COUNT = 4;
+    public static final int DATA_BURN = 1;
+    public static final int DATA_COUNT = 2;
+    public static final int WHOLE = 100;
 
-    private static final int DATA_VERSION = 2;
-    private static final String EXPERIENCE_LEDGER_KEY = "OutputExperience";
+    private static final int[] TOP_SLOTS = {SLOT_INPUT};
+    private static final int[] SIDE_SLOTS = {SLOT_HELPER};
 
-    protected final NonNullList<ItemStack> items;
-    private final int defaultMaxProgress;
-    private final Map<Integer, ArrayDeque<ExperienceBatch>> experienceLedger = new HashMap<>();
-    private int playerExtractionDepth;
-    protected int progress;
-    protected int maxProgress;
-    protected int burnTime;
-    protected int maxBurnTime;
-    protected ResourceLocation activeRecipeId;
+    private final Machine machine;
+    private final RecipeFinder recipes;
+    private final int[] bottomSlots;
+    /** The experience for each item in a result slot: the average, if it holds the results of several recipes. */
+    private final float[] experience;
+    private ResourceLocation recipe;
+    private int progress;
+    private int time = MachineRecipe.USUAL_TIME;
+    private int burn;
+    private int fuel;
 
-    protected final ContainerData dataAccess = new ContainerData() {
+    private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
-            return switch (index) {
-                case DATA_PROGRESS -> progress;
-                case DATA_MAX_PROGRESS -> maxProgress;
-                case DATA_BURN -> burnTime;
-                case DATA_MAX_BURN -> maxBurnTime;
-                default -> 0;
-            };
+            return index == DATA_PROGRESS ? share(progress, time) : share(burn, fuel);
         }
 
         @Override
-        public void set(int index, int value) {
-            switch (index) {
-                case DATA_PROGRESS -> progress = value;
-                case DATA_MAX_PROGRESS -> maxProgress = value;
-                case DATA_BURN -> burnTime = value;
-                case DATA_MAX_BURN -> maxBurnTime = value;
-                default -> { }
-            }
-        }
+        public void set(int index, int value) {}
 
         @Override
         public int getCount() {
@@ -86,224 +76,182 @@ public class MachineBlockEntity extends BlockEntityCompat implements Container, 
         }
     };
 
-    public MachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        this(type, pos, state, SLOT_COUNT, 200);
+    public MachineBlockEntity(Machine machine, BlockPos pos, BlockState state) {
+        super(machine.blockEntity(), pos, state, SLOT_RESULT + machine.results());
+        this.machine = machine;
+        this.recipes = new RecipeFinder(machine.recipes());
+        this.experience = new float[machine.results()];
+        this.bottomSlots = new int[machine.results() + 1];
+        for (int result = 0; result < machine.results(); result++) bottomSlots[result] = SLOT_RESULT + result;
+        bottomSlots[machine.results()] = SLOT_HELPER;
     }
 
-    protected MachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state,
-                                 int slotCount, int defaultMaxProgress) {
-        super(type, pos, state);
-        if (slotCount <= 0 || defaultMaxProgress <= 0) {
-            throw new IllegalArgumentException("Machine inventory size and default progress must be positive");
+    void tick() {
+        boolean moved = false;
+        boolean counted = burn > 0;
+        if (burn > 0) burn--;
+
+        DataRecipeCompat.Entry<MachineRecipe> entry = recipes.find(level, items.get(SLOT_INPUT), items.get(SLOT_HELPER));
+        ResourceLocation id = entry == null ? null : entry.id();
+        if (!Objects.equals(id, recipe)) {
+            recipe = id;
+            counted |= progress > 0;
+            progress = 0;
         }
-        this.items = NonNullList.withSize(slotCount, ItemStack.EMPTY);
-        this.defaultMaxProgress = defaultMaxProgress;
-        this.maxProgress = defaultMaxProgress;
-    }
 
-    /** Ticker entry wired by the machine block; default processing is a no-op until P2 overrides. */
-    public static void serverTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity be) {
-        be.serverTick();
-    }
-
-    protected void serverTick() { }
-
-    /** Select the recipe currently being processed, resetting progress when the recipe changes. */
-    protected boolean selectRecipe(ResourceLocation recipeId) {
-        if (Objects.equals(activeRecipeId, recipeId)) {
-            return false;
-        }
-        activeRecipeId = recipeId;
-        progress = 0;
-        return true;
-    }
-
-    // Container
-    @Override
-    public int getContainerSize() {
-        return items.size();
-    }
-
-    @Override
-    public boolean isEmpty() {
-        for (ItemStack stack : items) if (!stack.isEmpty()) return false;
-        return true;
-    }
-
-    @Override
-    public ItemStack getItem(int slot) {
-        return items.get(slot);
-    }
-
-    @Override
-    public ItemStack removeItem(int slot, int count) {
-        ItemStack removed = ContainerHelper.removeItem(items, slot, count);
-        if (!removed.isEmpty()) {
-            if (playerExtractionDepth == 0) {
-                consumeExperience(slot, removed.getCount(), false, null);
+        boolean working = false;
+        // Without room for the results the work stops where it is.
+        if (entry != null && hasRoom(entry.value())) {
+            time = entry.value().time();
+            if (machine.fuels() != null && burn == 0) moved = burnFuel();
+            working = machine.fuels() == null || burn > 0;
+            counted |= working || progress > 0;
+            progress = working ? progress + 1 : 0;
+            if (progress >= time) {
+                progress = 0;
+                finish(entry.value());
+                moved = true;
             }
+        }
+
+        showLight(machine.fuels() == null ? working : burn > 0);
+        if (moved) {
             setChanged();
+        } else if (counted) {
+            level.blockEntityChanged(worldPosition);
         }
-        return removed;
     }
 
-    @Override
-    public ItemStack removeItemNoUpdate(int slot) {
-        ItemStack removed = ContainerHelper.takeItem(items, slot);
-        if (!removed.isEmpty()) {
-            consumeExperience(slot, removed.getCount(), false, null);
-        }
-        return removed;
+    /** Rounded up, so that anything at all shows. */
+    private static int share(int part, int whole) {
+        return whole == 0 ? 0 : Mth.ceil((float) part * WHOLE / whole);
     }
 
-    @Override
-    public void setItem(int slot, ItemStack stack) {
-        if (!stack.isEmpty() && !canPlaceItem(slot, stack)) {
-            return;
+    private void showLight(boolean lit) {
+        if (getBlockState().getValue(MachineBlock.LIT) != lit) {
+            level.setBlockAndUpdate(worldPosition, getBlockState().setValue(MachineBlock.LIT, lit));
         }
-        items.set(slot, stack);
-        if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
-        setChanged();
     }
 
-    @Override
-    public boolean stillValid(Player player) {
-        return level != null && level.getBlockEntity(worldPosition) == this
-            && player.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) <= 64.0;
+    private boolean burnFuel() {
+        int ticks = machine.fuels().ticks(items.get(SLOT_HELPER));
+        if (ticks == 0) return false;
+        burn = ticks;
+        fuel = ticks;
+        useUp(SLOT_HELPER);
+        return true;
     }
 
-    @Override
-    public void clearContent() {
-        items.clear();
-        experienceLedger.clear();
-        setChanged();
+    private boolean hasRoom(MachineRecipe recipe) {
+        return hasRoom(SLOT_RESULT, recipe.result())
+            && (machine.results() == 1 || hasRoom(SLOT_RESULT + 1, recipe.secondaryResult()));
     }
 
-    public void beginPlayerExtraction() {
-        playerExtractionDepth++;
+    private boolean hasRoom(int slot, ItemStack made) {
+        ItemStack stack = items.get(slot);
+        return made.isEmpty() || stack.isEmpty()
+            || ItemDataCompat.isSame(stack, made) && stack.getCount() + made.getCount() <= stack.getMaxStackSize();
     }
 
-    public void endPlayerExtraction() {
-        playerExtractionDepth = Math.max(0, playerExtractionDepth - 1);
+    private void finish(MachineRecipe recipe) {
+        add(0, recipe.result(), recipe.experience());
+        if (machine.results() > 1) add(1, recipe.secondaryResult(), recipe.experience());
+        useUp(SLOT_INPUT);
+        if (machine.fuels() == null) DurabilityCompat.wear(items.get(SLOT_HELPER), 1, (ServerLevel) level);
     }
 
-    protected void recordExperience(int slot, ResourceLocation recipeId, int outputCount, float experiencePerItem) {
-        if (outputCount <= 0) {
-            return;
-        }
-        ArrayDeque<ExperienceBatch> batches = experienceLedger.computeIfAbsent(slot, ignored -> new ArrayDeque<>());
-        int tracked = batches.stream().mapToInt(batch -> batch.remaining).sum();
-        int existingBeforeProduction = Math.max(0, items.get(slot).getCount() - outputCount);
-        if (tracked < existingBeforeProduction) {
-            batches.addLast(new ExperienceBatch(ACRef.id("untracked"), existingBeforeProduction - tracked, 0F));
-        }
-        batches
-            .addLast(new ExperienceBatch(recipeId, outputCount, experiencePerItem));
+    private void add(int result, ItemStack made, float experienceForEach) {
+        if (made.isEmpty()) return;
+        ItemStack stack = items.get(SLOT_RESULT + result);
+        int before = stack.getCount();
+        int after = before + made.getCount();
+        experience[result] = (experience[result] * before + experienceForEach * made.getCount()) / after;
+        items.set(SLOT_RESULT + result, made.copyWithCount(after));
     }
 
-    public void awardPlayerExperience(Player player, int slot, int amount) {
-        consumeExperience(slot, amount, true, player);
+    /** Takes one item from the slot and leaves what remains of it, such as an empty bucket. */
+    private void useUp(int slot) {
+        ItemStack stack = items.get(slot);
+        ItemStack remainder = MachineItemCompat.craftingRemainder(stack);
+        stack.shrink(1);
+        if (stack.isEmpty()) items.set(slot, remainder);
     }
 
-    private void consumeExperience(int slot, int amount, boolean award, Player player) {
-        if (amount <= 0) {
-            return;
+    /** Gives the player the experience for results that they took. */
+    public void giveExperience(Player player, int slot, int count) {
+        if (level instanceof ServerLevel serverLevel) {
+            award(serverLevel, player.position(), experience[slot - SLOT_RESULT] * count);
         }
-        ArrayDeque<ExperienceBatch> batches = experienceLedger.get(slot);
-        if (batches == null) {
-            return;
-        }
-        int remaining = amount;
-        float totalExperience = 0F;
-        while (remaining > 0 && !batches.isEmpty()) {
-            ExperienceBatch batch = batches.peekFirst();
-            int consumed = Math.min(remaining, batch.remaining);
-            if (award) {
-                totalExperience += consumed * batch.experiencePerItem;
-            }
-            batch.remaining -= consumed;
-            remaining -= consumed;
-            if (batch.remaining == 0) {
-                batches.removeFirst();
-            }
-        }
-        if (batches.isEmpty()) {
-            experienceLedger.remove(slot);
-        }
-        if (award && totalExperience > 0F && player != null && player.level() instanceof ServerLevel serverLevel) {
-            int whole = (int) totalExperience;
-            if (serverLevel.random.nextFloat() < totalExperience - whole) {
-                whole++;
-            }
-            if (whole > 0) {
-                ExperienceOrb.award(serverLevel, player.position(), whole);
-            }
-        }
-        setChanged();
     }
 
-    // MenuProvider
+    void dropExperience(ServerLevel level) {
+        float total = 0.0F;
+        for (int result = 0; result < experience.length; result++) {
+            total += experience[result] * items.get(SLOT_RESULT + result).getCount();
+        }
+        award(level, Vec3.atCenterOf(worldPosition), total);
+    }
+
+    /** A fraction of a point is a chance for a whole one. */
+    private static void award(ServerLevel level, Vec3 place, float amount) {
+        int points = Mth.floor(amount);
+        if (level.random.nextFloat() < amount - points) points++;
+        if (points > 0) ExperienceOrb.award(level, place, points);
+    }
+
     @Override
     public Component getDisplayName() {
-        return Component.translatable("container.abyssalcraft.machine");
+        return machine.title();
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int windowId, Inventory playerInv, Player player) {
-        return new MachineMenu(MachineMenus.MACHINE.get(), windowId, playerInv, this, dataAccess);
+    public AbstractContainerMenu createMenu(int windowId, Inventory inventory, Player player) {
+        return new MachineMenu(machine, windowId, inventory, this, data);
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return slot == SLOT_INPUT || slot == SLOT_HELPER && machine.isHelper(stack);
+    }
+
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return switch (side) {
+            case UP -> TOP_SLOTS;
+            case DOWN -> bottomSlots;
+            default -> SIDE_SLOTS;
+        };
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return canPlaceItem(slot, stack);
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return slot >= SLOT_RESULT || slot == SLOT_HELPER && !machine.isHelper(stack);
     }
 
     @Override
     protected void saveData(DataWriter out) {
+        super.saveData(out);
+        if (recipe != null) out.putString("Recipe", recipe.toString());
         out.putInt("Progress", progress);
-        out.putInt("MaxProgress", maxProgress);
-        out.putInt("BurnTime", burnTime);
-        out.putInt("MaxBurnTime", maxBurnTime);
-        if (activeRecipeId != null) {
-            out.putString("ActiveRecipe", activeRecipeId.toString());
-        }
-        out.putItems(items);
-        DataWriter.ListWriter ledger = out.list(EXPERIENCE_LEDGER_KEY);
-        experienceLedger.forEach((slot, batches) -> batches.forEach(batch -> {
-            DataWriter entry = ledger.add();
-            entry.putInt("Slot", slot);
-            entry.putString("Recipe", batch.recipeId.toString());
-            entry.putInt("Count", batch.remaining);
-            entry.putFloat("Experience", batch.experiencePerItem);
-        }));
+        out.putInt("Time", time);
+        out.putInt("Burn", burn);
+        out.putInt("Fuel", fuel);
+        for (int result = 0; result < experience.length; result++) out.putFloat("Experience" + result, experience[result]);
     }
 
     @Override
     protected void loadData(DataReader in) {
+        super.loadData(in);
+        recipe = in.has("Recipe") ? ACRef.parse(in.getString("Recipe")) : null;
         progress = in.getInt("Progress");
-        maxProgress = in.getInt("MaxProgress");
-        if (maxProgress <= 0) maxProgress = defaultMaxProgress;
-        burnTime = in.getInt("BurnTime");
-        maxBurnTime = in.getInt("MaxBurnTime");
-        activeRecipeId = in.has("ActiveRecipe") ? ACRef.parse(in.getString("ActiveRecipe")) : null;
-        in.getItems(items);
-        experienceLedger.clear();
-        for (DataReader batch : in.list(EXPERIENCE_LEDGER_KEY)) {
-            int slot = batch.getInt("Slot");
-            int count = batch.getInt("Count");
-            float experience = batch.getFloat("Experience");
-            if (slot >= 0 && slot < items.size() && count > 0 && experience >= 0F) {
-                ResourceLocation recipeId = ACRef.parse(batch.getString("Recipe"));
-                experienceLedger.computeIfAbsent(slot, ignored -> new ArrayDeque<>())
-                    .addLast(new ExperienceBatch(recipeId, count, experience));
-            }
-        }
-    }
-
-    private static final class ExperienceBatch {
-        private final ResourceLocation recipeId;
-        private int remaining;
-        private final float experiencePerItem;
-
-        private ExperienceBatch(ResourceLocation recipeId, int remaining, float experiencePerItem) {
-            this.recipeId = recipeId;
-            this.remaining = remaining;
-            this.experiencePerItem = experiencePerItem;
-        }
+        time = in.getInt("Time", MachineRecipe.USUAL_TIME);
+        burn = in.getInt("Burn");
+        fuel = in.getInt("Fuel");
+        for (int result = 0; result < experience.length; result++) experience[result] = in.getFloat("Experience" + result);
     }
 }

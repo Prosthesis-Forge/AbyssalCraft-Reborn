@@ -81,10 +81,10 @@ public final class GatekeeperStaffItem extends ItemCompat implements Rending.Too
     }
 
     @Override
-    protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
+    protected void appendTooltip(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(modeName(stack));
         if (rending(stack) != null) {
-            Rending.describe(stack, tooltip);
+            Rending.describe(stack, level, tooltip);
         } else {
             DimensionChoice.stored(stack).ifPresent(destination ->
                 tooltip.add(Component.translatable(destination.displayKey()).withStyle(ChatFormatting.AQUA)));

@@ -1,7 +1,8 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -24,8 +25,8 @@ public final class RendingPedestalBlockItem extends BlockItem {
         if (!level.isClientSide()
             && level.getBlockEntity(pos) instanceof RendingPedestalBlockEntity pedestal) {
             pedestal.setEnergy(ItemDataCompat.getFloat(stack, "PotEnergy"));
-            for (RendingEnergyType type : RendingEnergyType.values()) {
-                pedestal.setRendingEnergy(type, ItemDataCompat.getInt(stack, type.dataKey(), 0));
+            for (RendingRecipe energy : RendingRecipe.all(level)) {
+                pedestal.store(energy.energy(), Rending.stored(stack, energy.energy()));
             }
             return true;
         }

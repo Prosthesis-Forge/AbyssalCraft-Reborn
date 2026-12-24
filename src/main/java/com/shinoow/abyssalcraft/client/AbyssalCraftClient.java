@@ -6,12 +6,11 @@ import com.shinoow.abyssalcraft.content.energy.client.EnergyContainerScreen;
 import com.shinoow.abyssalcraft.content.energy.client.EnergyDepositionerScreen;
 import com.shinoow.abyssalcraft.core.client.particle.BlueFlameParticle;
 import com.shinoow.abyssalcraft.content.machine.client.BrewingStandScreen;
-import com.shinoow.abyssalcraft.content.machine.client.CrystallizerScreen;
+import com.shinoow.abyssalcraft.content.machine.client.MachineScreen;
 import com.shinoow.abyssalcraft.content.machine.client.MaterializerScreen;
 import com.shinoow.abyssalcraft.content.machine.client.ResearchTableScreen;
 import com.shinoow.abyssalcraft.content.machine.client.RendingPedestalScreen;
 import com.shinoow.abyssalcraft.content.machine.client.StateTransformerScreen;
-import com.shinoow.abyssalcraft.content.machine.client.TransmutatorScreen;
 import com.shinoow.abyssalcraft.content.machine.client.CrystalBagScreen;
 import com.shinoow.abyssalcraft.content.ritual.client.BookOfManyFacesScreen;
 import com.shinoow.abyssalcraft.content.transfer.client.SpiritTabletScreen;
@@ -26,12 +25,12 @@ import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlockEntity;
 import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStands;
-import com.shinoow.abyssalcraft.content.machine.crystallizer.Crystallizers;
+import com.shinoow.abyssalcraft.content.machine.Machines;
+import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
 import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
-import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.dev.client.ClientTitleScreenSmoke;
 import com.shinoow.abyssalcraft.dev.client.CreatureGallery;
@@ -72,8 +71,7 @@ public final class AbyssalCraftClient {
 
     private static void registerScreens() {
         ClientScreenCompat.queue(Materializers.MATERIALIZER_MENU, MaterializerScreen::new);
-        ClientScreenCompat.queue(Crystallizers.CRYSTALLIZER_MENU, CrystallizerScreen::new);
-        ClientScreenCompat.queue(Transmutators.TRANSMUTATOR_MENU, TransmutatorScreen::new);
+        for (Machine machine : Machines.ALL) ClientScreenCompat.queue(machine.menu(), MachineScreen::new);
         ClientScreenCompat.queue(ResearchTables.RESEARCH_TABLE_MENU, ResearchTableScreen::new);
         ClientScreenCompat.queue(BrewingStands.BREWING_STAND_MENU, BrewingStandScreen::new);
         ClientScreenCompat.queue(StateTransformers.STATE_TRANSFORMER_MENU, StateTransformerScreen::new);

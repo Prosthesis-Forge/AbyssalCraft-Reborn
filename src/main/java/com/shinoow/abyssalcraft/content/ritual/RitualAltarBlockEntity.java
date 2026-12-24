@@ -26,7 +26,7 @@ import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 import com.shinoow.abyssalcraft.core.ritual.Ritual;
 import com.shinoow.abyssalcraft.core.ritual.RitualHost;
-import com.shinoow.abyssalcraft.core.ritual.RitualIngredient;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.ritual.RitualRegistry;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 
@@ -258,7 +258,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost 
             offeringSnapshot.set(index, stack.copy());
             if (!stack.isEmpty()) available.add(index);
         }
-        for (RitualIngredient ingredient : ritual.offerings()) {
+        for (Requirement ingredient : ritual.offerings()) {
             int matched = -1;
             for (int index : available) {
                 if (ingredient.matches(pedestals.get(index).getOffering())) {

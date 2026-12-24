@@ -10,25 +10,25 @@
     "firstperson_lefthand": {
       "parent": "minecraft:item/handheld",
       "textures": {
-        "layer0": "abyssalcraft:item/soulreaper_4_in_hand"
+        "layer0": "abyssalcraft:item/soulreaper_5_in_hand"
       }
     },
     "firstperson_righthand": {
       "parent": "minecraft:item/handheld",
       "textures": {
-        "layer0": "abyssalcraft:item/soulreaper_4_in_hand"
+        "layer0": "abyssalcraft:item/soulreaper_5_in_hand"
       }
     },
     "thirdperson_lefthand": {
       "parent": "minecraft:item/handheld",
       "textures": {
-        "layer0": "abyssalcraft:item/soulreaper_4_in_hand"
+        "layer0": "abyssalcraft:item/soulreaper_5_in_hand"
       }
     },
     "thirdperson_righthand": {
       "parent": "minecraft:item/handheld",
       "textures": {
-        "layer0": "abyssalcraft:item/soulreaper_4_in_hand"
+        "layer0": "abyssalcraft:item/soulreaper_5_in_hand"
       }
     }
   }

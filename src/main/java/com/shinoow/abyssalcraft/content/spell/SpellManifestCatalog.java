@@ -6,7 +6,7 @@ import static com.shinoow.abyssalcraft.core.spell.SpellManifest.TargetType.ENTIT
 import static com.shinoow.abyssalcraft.core.spell.SpellManifest.TargetType.SELF;
 
 import com.shinoow.abyssalcraft.core.spell.ScrollType;
-import com.shinoow.abyssalcraft.core.spell.SpellIngredient;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 
 import java.util.ArrayList;
@@ -17,7 +17,7 @@ import java.util.Set;
 
 public final class SpellManifestCatalog {
 
-    private static final SpellIngredient EMPTY = SpellIngredient.empty();
+    private static final Requirement EMPTY = Requirement.NOTHING;
     private static final List<SpellManifest> ENTRIES = build();
     private static final Map<String, SpellManifest> BY_ID = index();
 
@@ -58,7 +58,7 @@ public final class SpellManifestCatalog {
         spells.add(spell(12, "floating", Set.of(), 3, 15, ScrollType.BASIC, SELF, false, 0xffffff,
             mc("feather"), mc("feather")));
         spells.add(spell(13, "teleportHome", Set.of("teleport_home"), 0, 1000, ScrollType.MODERATE, SELF, true, 0x0565ff,
-            SpellIngredient.tag("minecraft:beds")));
+            Requirement.tag("minecraft:beds")));
         spells.add(spell(14, "compass", Set.of(), 0, 1000, ScrollType.BASIC, SELF, true, 0xa9b598,
             mc("compass")));
         return List.copyOf(spells);
@@ -66,19 +66,19 @@ public final class SpellManifestCatalog {
 
     private static SpellManifest spell(int order, String id, Set<String> aliases, int bookType,
                                        float energy, ScrollType scroll, SpellManifest.TargetType target,
-                                       boolean charging, int color, SpellIngredient... reagents) {
-        List<SpellIngredient> layout = new ArrayList<>(List.of(reagents));
+                                       boolean charging, int color, Requirement... reagents) {
+        List<Requirement> layout = new ArrayList<>(List.of(reagents));
         while (layout.size() < SpellManifest.REAGENT_SLOTS) layout.add(EMPTY);
         return new SpellManifest(order, id, aliases, bookType, energy, scroll, target,
             charging, false, color, layout, null, null, null);
     }
 
-    private static SpellIngredient mc(String id) {
-        return SpellIngredient.item("minecraft:" + id);
+    private static Requirement mc(String id) {
+        return Requirement.item("minecraft:" + id);
     }
 
-    private static SpellIngredient ac(String id) {
-        return SpellIngredient.item("abyssalcraft:" + id);
+    private static Requirement ac(String id) {
+        return Requirement.item("abyssalcraft:" + id);
     }
 
     private static Map<String, SpellManifest> index() {

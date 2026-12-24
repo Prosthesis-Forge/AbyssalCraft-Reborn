@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.client.layers;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -28,7 +28,7 @@ public final class DreadCarrierTentacleLayer<T extends LivingEntity, M extends E
     public void render(PoseStack poseStack, MultiBufferSource buffers, int packedLight, T carrier, float limbSwing,
                        float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw,
                        float headPitch) {
-        if (carrier.isInvisible() || !LegacyEntities.isDread(carrier)) return;
+        if (carrier.isInvisible() || !carrier.getType().is(CreatureKinds.DREAD_CARRIERS)) return;
         poseStack.pushPose();
         poseStack.translate(0.0F, y, z);
         DreadTentacle.CARRIED.drawOnPart(poseStack, buffers, packedLight, carrier, partialTick);

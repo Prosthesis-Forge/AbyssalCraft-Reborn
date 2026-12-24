@@ -7,16 +7,13 @@ import net.minecraft.world.item.ItemStack;
 
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 
-public final class MachineResultSlot extends Slot {
+/** A slot that only gives, and gives the player the experience for what they take. */
+final class MachineResultSlot extends Slot {
 
-    private final MachineBlockEntity machine;
-    private final int machineSlot;
-    private int removeCount;
+    private int taken;
 
-    public MachineResultSlot(Container container, int machineSlot, int x, int y) {
-        super(container, machineSlot, x, y);
-        this.machine = container instanceof MachineBlockEntity blockEntity ? blockEntity : null;
-        this.machineSlot = machineSlot;
+    MachineResultSlot(Container container, int index, int x, int y) {
+        super(container, index, x, y);
     }
 
     @Override
@@ -26,29 +23,20 @@ public final class MachineResultSlot extends Slot {
 
     @Override
     public ItemStack remove(int amount) {
-        if (machine == null) {
-            return super.remove(amount);
-        }
-        machine.beginPlayerExtraction();
-        try {
-            ItemStack removed = super.remove(amount);
-            removeCount += removed.getCount();
-            return removed;
-        } finally {
-            machine.endPlayerExtraction();
-        }
+        ItemStack removed = super.remove(amount);
+        taken += removed.getCount();
+        return removed;
     }
 
-    public void recordQuickTake(int amount) {
-        removeCount += Math.max(0, amount);
+    @Override
+    protected void onQuickCraft(ItemStack stack, int amount) {
+        taken += amount;
     }
 
     @Override
     public void onTake(Player player, ItemStack stack) {
-        if (machine != null) {
-            machine.awardPlayerExperience(player, machineSlot, removeCount);
-        }
-        removeCount = 0;
+        if (container instanceof MachineBlockEntity machine) machine.giveExperience(player, getContainerSlot(), taken);
+        taken = 0;
         super.onTake(player, stack);
     }
 }

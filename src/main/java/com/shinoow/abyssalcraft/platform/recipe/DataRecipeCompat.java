@@ -41,22 +41,12 @@ public abstract class DataRecipeCompat implements Recipe<
 
     public record Entry<T extends DataRecipeCompat>(ResourceLocation id, T value) {}
 
-    /**
-     * All recipes of {@code type} in the level's recipe manager, as plain recipe values (mirrors {@link
-     * RecipeCompat#allOfType} for the data-recipe base). Absorbs the 1.21 change where {@code getAllRecipesFor}
-     * returns {@code List<RecipeHolder<T>>} rather than {@code List<T>}. Used by the JEI integration to enumerate
-     * anvil forging / rending recipes.
-     */
-    public static <T extends DataRecipeCompat> List<T> allOfType(Level level, RecipeType<T> type) {
-        //? if forge {
-        return level.getRecipeManager().getAllRecipesFor(type);
-        //?} else {
-        /*return level.getRecipeManager().getAllRecipesFor(type).stream()
-            .map(net.minecraft.world.item.crafting.RecipeHolder::value).toList();
-        *///?}
+    /** Changes when the recipes are loaded again, so whoever remembers a recipe can tell that it is out of date. */
+    public static Object source(Level level) {
+        return level.getRecipeManager();
     }
 
-    /** Enumerate recipes while retaining their stable datapack ids on both supported versions. */
+    /** All recipes of the type, with their ids. */
     public static <T extends DataRecipeCompat> List<Entry<T>> entriesOfType(Level level, RecipeType<T> type) {
         //? if forge {
         return level.getRecipeManager().getAllRecipesFor(type).stream()
@@ -67,10 +57,14 @@ public abstract class DataRecipeCompat implements Recipe<
         *///?}
     }
 
-    /** First recipe entry matching a machine-owned predicate. */
+    public static <T extends DataRecipeCompat> List<T> allOfType(Level level, RecipeType<T> type) {
+        return entriesOfType(level, type).stream().map(Entry::value).toList();
+    }
+
+    /** The first recipe of the type that passes the test. */
     public static <T extends DataRecipeCompat> Optional<Entry<T>> findEntry(
-            Level level, RecipeType<T> type, Predicate<T> predicate) {
-        return entriesOfType(level, type).stream().filter(entry -> predicate.test(entry.value())).findFirst();
+            Level level, RecipeType<T> type, Predicate<T> test) {
+        return entriesOfType(level, type).stream().filter(entry -> test.test(entry.value())).findFirst();
     }
 
     @Override

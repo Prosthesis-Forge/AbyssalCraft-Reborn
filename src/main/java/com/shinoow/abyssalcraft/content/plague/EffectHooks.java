@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.plague;
 
 import java.util.function.Supplier;
-import java.util.UUID;
 import java.util.function.Predicate;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
@@ -44,14 +44,10 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 
 /** Server-side plague, antidote, antimatter and death-conversion behavior. */
 public final class EffectHooks {
-
-    private static final UUID CORALIUM_PLAYER_1 = UUID.fromString("a5d8abca-0979-4bb0-825a-f1ccda0b350b");
-    private static final UUID CORALIUM_PLAYER_2 = UUID.fromString("08f3211c-d425-47fd-afd8-f0e7f94152c4");
 
     private EffectHooks() {}
 
@@ -197,21 +193,14 @@ public final class EffectHooks {
 
     public static boolean isCoraliumImmune(LivingEntity entity) {
         ResourceLocation id = entityId(entity);
-        return isCoraliumPlayer(entity) || LegacyEntities.isCoralium(entity)
-            || ComplexConfig.coraliumImmunity().contains(id)
-            || ComplexConfig.coraliumCarriers().contains(id)
+        return isCoraliumCarrier(entity) || ComplexConfig.coraliumImmunity().contains(id)
             || ACPluginRegistry.isCoraliumImmune(id);
-    }
-
-    private static boolean isCoraliumPlayer(LivingEntity entity) {
-        return entity instanceof Player
-            && (CORALIUM_PLAYER_1.equals(entity.getUUID()) || CORALIUM_PLAYER_2.equals(entity.getUUID()));
     }
 
     public static boolean isDreadImmune(LivingEntity entity) {
         ResourceLocation id = entityId(entity);
-        return LegacyEntities.isDread(entity) || ComplexConfig.dreadImmunity().contains(id)
-            || ComplexConfig.dreadCarriers().contains(id) || ACPluginRegistry.isDreadImmune(id);
+        return isDreadCarrier(entity) || ComplexConfig.dreadImmunity().contains(id)
+            || ACPluginRegistry.isDreadImmune(id);
     }
 
     public static boolean isAntimatterImmune(LivingEntity entity) {
@@ -221,15 +210,11 @@ public final class EffectHooks {
     }
 
     public static boolean isCoraliumCarrier(LivingEntity entity) {
-        ResourceLocation id = entityId(entity);
-        return LegacyEntities.isCoralium(entity) || ComplexConfig.coraliumCarriers().contains(id)
-            || ACPluginRegistry.isCoraliumCarrier(id);
+        return CreatureKinds.is(entity, CreatureKinds.CORALIUM_CARRIERS);
     }
 
     public static boolean isDreadCarrier(LivingEntity entity) {
-        ResourceLocation id = entityId(entity);
-        return LegacyEntities.isDread(entity) || ComplexConfig.dreadCarriers().contains(id)
-            || ACPluginRegistry.isDreadCarrier(id);
+        return CreatureKinds.is(entity, CreatureKinds.DREAD_CARRIERS);
     }
 
     private static ResourceLocation entityId(LivingEntity entity) {

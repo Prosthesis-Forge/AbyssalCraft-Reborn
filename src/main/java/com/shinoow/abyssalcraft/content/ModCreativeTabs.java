@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.shinoow.abyssalcraft.content.machine.Engravings;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -38,11 +39,10 @@ import com.shinoow.abyssalcraft.content.equipment.ToolItems;
 import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
-import com.shinoow.abyssalcraft.content.machine.crystallizer.Crystallizers;
+import com.shinoow.abyssalcraft.content.machine.Machines;
 import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
-import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -80,8 +80,7 @@ public final class ModCreativeTabs {
                 acceptAll(output, BaseBlocks.BLOCKS.entries());
                 acceptAll(output, OreBlocks.BLOCKS.entries());
                 acceptAll(output, Materializers.BLOCKS.entries());
-                acceptAll(output, Crystallizers.BLOCKS.entries());
-                acceptAll(output, Transmutators.BLOCKS.entries());
+                acceptAll(output, Machines.BLOCKS.entries());
                 acceptAll(output, StateTransformers.BLOCKS.entries());
                 acceptAll(output, RendingPedestals.BLOCKS.entries());
                 acceptAll(output, EnergyBlocks.BLOCKS.entries());
@@ -99,6 +98,7 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(MaterialItems.ALL.get(0).get()))
             .displayItems((params, output) -> {
                 acceptAll(output, MaterialItems.ALL);
+                acceptAll(output, Engravings.ALL);
                 acceptAll(output, CrystalBagItems.ALL);
                 output.accept(ModFluids.CORALIUM.bucket());
                 output.accept(ModFluids.ANTIMATTER.bucket());

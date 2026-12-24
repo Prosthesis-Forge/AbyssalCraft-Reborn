@@ -12,16 +12,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.core.spell.SpellUtils;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 
 /** Draws energy out of creatures into a staff, and turns full stores into essences. The four tiers differ in strength. */
 public enum Rending {
@@ -68,13 +68,28 @@ public enum Rending {
     public boolean rend(ServerPlayer player, LivingEntity target, ItemStack stack) {
         if (!(target instanceof Mob) || !target.isAlive() || player.distanceToSqr(target) > RANGE * RANGE
             || !player.hasLineOfSight(target)) return false;
-        List<RendingEnergyType> energies = DataRecipeCompat.allOfType(player.level(), ModRecipes.RENDING.get()).stream()
-            .flatMap(recipe -> RendingEnergyType.fromRecipe(recipe).filter(type -> type.validates(recipe)).stream())
-            .filter(type -> type.matches(target)).toList();
+        List<RendingRecipe> energies = RendingRecipe.all(player.level()).stream()
+            .filter(energy -> matches(energy, target)).toList();
         int amount = drainAmount(stack);
         if (energies.isEmpty() || !target.hurt(player.damageSources().playerAttack(player), amount)) return false;
-        energies.forEach(energy -> energy.add(stack, amount));
+        for (RendingRecipe energy : energies) store(stack, energy.energy(), stored(stack, energy.energy()) + amount);
         return true;
+    }
+
+    /** Whether the creature gives the energy where it is. */
+    public static boolean matches(RendingRecipe energy, LivingEntity target) {
+        return target.isAlive() && CreatureKinds.is(target, energy.creatures()) && !CreatureKinds.isBoss(target)
+            && energy.dimension().filter(dimension -> dimension != target.level().dimension()).isEmpty();
+    }
+
+    /** How much of an energy the item holds. */
+    public static int stored(ItemStack stack, String energy) {
+        return ItemDataCompat.getInt(stack, "rending_" + energy, 0);
+    }
+
+    public static void store(ItemStack stack, String energy, int amount) {
+        if (amount > 0) ItemDataCompat.putInt(stack, "rending_" + energy, amount);
+        else ItemDataCompat.remove(stack, "rending_" + energy);
     }
 
     public int drainAmount(ItemStack stack) {
@@ -83,22 +98,21 @@ public enum Rending {
     }
 
     private static void redeem(ServerPlayer player, ItemStack stack) {
-        for (RendingRecipe recipe : DataRecipeCompat.allOfType(player.level(), ModRecipes.RENDING.get())) {
-            RendingEnergyType energy = RendingEnergyType.fromRecipe(recipe).orElse(null);
-            if (energy == null || !energy.validates(recipe)) continue;
-            int stored = energy.get(stack);
-            for (; stored >= recipe.maxEnergy(); stored -= recipe.maxEnergy()) {
-                ItemStack essence = recipe.result().copy();
+        for (RendingRecipe energy : RendingRecipe.all(player.level())) {
+            int stored = stored(stack, energy.energy());
+            for (; stored >= energy.amount(); stored -= energy.amount()) {
+                ItemStack essence = energy.result().copy();
                 if (!player.getInventory().add(essence)) player.drop(essence, false);
             }
-            energy.set(stack, stored);
+            store(stack, energy.energy(), stored);
         }
     }
 
-    public static void describe(ItemStack stack, List<Component> tooltip) {
-        for (RendingEnergyType energy : RendingEnergyType.values()) {
-            tooltip.add(Component.translatable("tooltip.abyssalcraft.rending_energy",
-                Component.translatable(energy.translationKey()), energy.get(stack), energy.threshold()));
+    public static void describe(ItemStack stack, Level level, List<Component> tooltip) {
+        if (level == null) return;
+        for (RendingRecipe energy : RendingRecipe.all(level)) {
+            tooltip.add(Component.translatable("tooltip.abyssalcraft.rending_energy", energy.energyName(),
+                stored(stack, energy.energy()), energy.amount()));
         }
     }
 }

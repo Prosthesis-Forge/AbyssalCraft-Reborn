@@ -12,6 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,8 +24,9 @@ public final class ServerRuntimeDataFixture {
 
     public static void run(MinecraftServer server) {
         ServerLevel level = server.overworld();
-        for (var type : List.of(ModRecipes.CRYSTALLIZATION, ModRecipes.MATERIALIZATION, ModRecipes.TRANSMUTATION, ModRecipes.RENDING)) {
-            require(!DataRecipeCompat.entriesOfType(level, type.get()).isEmpty(), "no recipes of the type " + type.get());
+        for (RecipeType<? extends DataRecipeCompat> type : List.of(ModRecipes.CRYSTALLIZATION.type(), ModRecipes.TRANSMUTATION.type(),
+                ModRecipes.ENGRAVING.type(), ModRecipes.MATERIALIZATION.get(), ModRecipes.RENDING.get())) {
+            require(!DataRecipeCompat.entriesOfType(level, type).isEmpty(), "no recipes of the type " + type);
         }
         runAnvilForging(level);
         for (String creature : new String[] {"ghoul", "chagaroth", "jzahar", "abyssalzombie"}) {

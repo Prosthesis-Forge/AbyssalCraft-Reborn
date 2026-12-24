@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
@@ -18,7 +17,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 *///?}
 
-/** Registers the screens of menus and draws the background behind a screen. */
+/** Registers the screens of menus. */
 public final class ClientScreenCompat {
 
     private ClientScreenCompat() {}
@@ -65,13 +64,4 @@ public final class ClientScreenCompat {
         event.register(entry.type().get(), entry.factory());
     }
     *///?}
-
-    /** Draw the standard screen background, absorbing the 1.21 {@code renderBackground} signature change. */
-    public static void background(Screen screen, GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        //? if >=1.21 {
-        /*screen.renderBackground(graphics, mouseX, mouseY, partialTick);
-        *///?} else {
-        screen.renderBackground(graphics);
-        //?}
-    }
 }

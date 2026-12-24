@@ -33,8 +33,7 @@ final class ItemModelData {
 
         // The blade glows brighter with the souls in it.
         models.held("soulreaper_0", "soulreaper", "soulreaper_in_hand");
-        for (String state : numbered("soulreaper_", 1, 4)) models.held(state, state, state + "_in_hand");
-        models.held("soulreaper_5", "soulreaper_5", "soulreaper_4_in_hand");
+        for (String state : numbered("soulreaper_", 1, 5)) models.held(state, state, state + "_in_hand");
         models.changing("soulreaper", "level", 0.0F, 0.2F, numbered("soulreaper_", 0, 5));
         models.remaining();
     }

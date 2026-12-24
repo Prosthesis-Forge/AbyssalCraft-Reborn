@@ -4,7 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
 
-/** The tags and the drops of the heads, the tombstones and what shoggoths leave behind. */
+/** The kinds of creatures, and the tags and drops of heads, tombstones and what shoggoths leave behind. */
 public final class CreatureBlockData {
 
     private CreatureBlockData() {}
@@ -12,6 +12,13 @@ public final class CreatureBlockData {
     public static void tags(Tags tags) {
         tags.pickaxe(0, TombstoneBlocks.BLOCKS.names());
         tags.block("minecraft:mineable/shovel", "shoggoth_ooze", "shoggoth_biomass");
+        tags.entity("shadow_creatures", "shadowcreature", "shadowmonster", "shadowbeast", "shadow_ghoul", "shadowboss");
+        tags.entity("omothol_dwellers", "lesser_shoggoth", "shoggoth", "greater_shoggoth", "omothol_ghoul", "remnant",
+            "jzaharminion", "jzahar");
+        tags.entity("coralium_plague_carriers", "abyssalzombie", "coraliumsquid", "depths_ghoul", "dragonminion");
+        tags.entity("dread_plague_carriers", "dreadling", "dreadspawn", "greaterdreadspawn", "lesserdreadbeast",
+            "dreaded_ghoul", "dreadguard", "chagaroth", "chagarothfist", "chagarothspawn",
+            "demon_chicken", "demon_cow", "demon_pig", "demon_sheep");
     }
 
     public static void loot(BlockLoot loot) {

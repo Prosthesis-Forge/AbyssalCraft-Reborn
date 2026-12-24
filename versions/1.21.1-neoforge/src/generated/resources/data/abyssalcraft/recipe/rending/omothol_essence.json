@@ -1,9 +1,9 @@
 {
   "type": "abyssalcraft:rending",
-  "dimension": 52,
-  "entity": "#abyssalcraft:omothol_entities",
-  "max_energy": 100,
-  "name": "Omothol",
+  "amount": 100,
+  "creatures": "abyssalcraft:omothol_dwellers",
+  "dimension": "abyssalcraft:omothol",
+  "energy": "omothol",
   "result": {
     "id": "abyssalcraft:omothol_essence"
   }

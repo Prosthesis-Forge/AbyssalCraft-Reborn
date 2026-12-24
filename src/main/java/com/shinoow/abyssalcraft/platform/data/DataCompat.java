@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.platform.data;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 
 import com.mojang.serialization.Codec;
@@ -173,6 +174,11 @@ public final class DataCompat {
         @Override
         public boolean has(String key) {
             return tag.contains(key);
+        }
+
+        @Override
+        public Set<String> keys() {
+            return tag.getAllKeys();
         }
     }
 

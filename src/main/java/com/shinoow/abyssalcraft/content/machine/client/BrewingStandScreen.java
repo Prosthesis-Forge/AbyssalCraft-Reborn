@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.machine.client;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStandMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 
 /** Screen of the sequential brewing stand. */
-public class BrewingStandScreen extends AbstractContainerScreen<BrewingStandMenu> {
+public class BrewingStandScreen extends MenuScreenCompat<BrewingStandMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/sequential_brewing_stand.png");
     private static final int[] BUBBLE_LENGTHS = {29, 24, 20, 16, 11, 6, 0};
@@ -39,12 +38,5 @@ public class BrewingStandScreen extends AbstractContainerScreen<BrewingStandMenu
                     185, 29 - bubbleHeight, 12, bubbleHeight);
             }
         }
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ClientScreenCompat.background(this, graphics, mouseX, mouseY, partialTick);
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
     }
 }

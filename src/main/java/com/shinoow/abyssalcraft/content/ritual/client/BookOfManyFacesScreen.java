@@ -5,18 +5,17 @@ import java.util.List;
 import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.ritual.item.BookOfManyFacesMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-public final class BookOfManyFacesScreen extends AbstractContainerScreen<BookOfManyFacesMenu> {
+public final class BookOfManyFacesScreen extends MenuScreenCompat<BookOfManyFacesMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/face_book.png");
     private int page;
@@ -77,13 +76,6 @@ public final class BookOfManyFacesScreen extends AbstractContainerScreen<BookOfM
             case 2 -> new ItemStack(iron.cluster().get());
             default -> new ItemStack(iron.shard().get());
         };
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ClientScreenCompat.background(this, graphics, mouseX, mouseY, partialTick);
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override

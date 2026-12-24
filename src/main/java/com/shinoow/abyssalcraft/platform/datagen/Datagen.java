@@ -64,6 +64,7 @@ public final class Datagen {
         LOOT_TABLE("data", "loot_tables", "loot_table"),
         BLOCK_TAG("data", "tags/blocks", "tags/block"),
         ITEM_TAG("data", "tags/items", "tags/item"),
+        ENTITY_TAG("data", "tags/entity_types", "tags/entity_type"),
         ENCHANTMENT("data", "enchantment", "enchantment"),
         ENCHANTMENT_TAG("data", "tags/enchantment", "tags/enchantment"),
         BIOME_MODIFIER("data", "forge/biome_modifier", "neoforge/biome_modifier"),

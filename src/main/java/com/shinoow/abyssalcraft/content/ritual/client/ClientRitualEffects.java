@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
-import com.shinoow.abyssalcraft.core.ritual.RitualIngredient;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
 
@@ -139,7 +139,7 @@ public final class ClientRitualEffects {
         if (manifest == null) {
             return stacks;
         }
-        for (RitualIngredient ingredient : manifest.offeringLayout()) {
+        for (Requirement ingredient : manifest.offeringLayout()) {
             stacks.add(ingredient.isEmpty() ? ItemStack.EMPTY : ingredient.example());
         }
         return stacks;

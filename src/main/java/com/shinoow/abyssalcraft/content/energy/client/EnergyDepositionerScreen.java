@@ -2,15 +2,14 @@ package com.shinoow.abyssalcraft.content.energy.client;
 
 import com.shinoow.abyssalcraft.content.energy.EnergyDepositionerMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class EnergyDepositionerScreen extends AbstractContainerScreen<EnergyDepositionerMenu> {
+public final class EnergyDepositionerScreen extends MenuScreenCompat<EnergyDepositionerMenu> {
 
     private static final ResourceLocation TEXTURE =
         ACRef.id("textures/gui/container/energy_depositioner.png");
@@ -39,12 +38,5 @@ public final class EnergyDepositionerScreen extends AbstractContainerScreen<Ener
                 : Component.literal(menu.activeAmplifier().name())).getString();
         graphics.drawString(font, state, imageWidth / 2 - font.width(state) / 2, 69, 0x404040, false);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ClientScreenCompat.background(this, graphics, mouseX, mouseY, partialTick);
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
     }
 }

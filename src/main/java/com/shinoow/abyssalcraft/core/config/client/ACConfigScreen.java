@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.core.config.client;
 import java.util.List;
 
 import com.shinoow.abyssalcraft.core.config.ConfigEditorModel;
-import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /** Mods-list editor for every registered AbyssalCraft COMMON and CLIENT config value. */
-public final class ACConfigScreen extends Screen {
+public final class ACConfigScreen extends ScreenCompat {
 
     private static final int ROWS_PER_PAGE = 7;
 
@@ -104,8 +104,7 @@ public final class ACConfigScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ClientScreenCompat.background(this, graphics, mouseX, mouseY, partialTick);
+    protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawCenteredString(font, title, width / 2, 16, 0xFFFFFF);
         List<ConfigCompat.Entry<?>> entries = model.entries();
         int start = page * ROWS_PER_PAGE;
@@ -117,6 +116,5 @@ public final class ACConfigScreen extends Screen {
         int pageCount = Math.max(1, (entries.size() + ROWS_PER_PAGE - 1) / ROWS_PER_PAGE);
         graphics.drawCenteredString(font, Component.literal((page + 1) + " / " + pageCount), width / 2, height - 42, 0xA0A0A0);
         if (!error.isEmpty()) graphics.drawCenteredString(font, Component.literal(error), width / 2, 31, 0xFF5555);
-        super.render(graphics, mouseX, mouseY, partialTick);
     }
 }

@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.core.ritual;
 
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -19,20 +21,20 @@ public abstract class Ritual {
     private final ResourceKey<Level> dimension; // null = any dimension
     private final float requiredEnergy;
     private final boolean requiresSacrifice;
-    private final RitualIngredient center;
-    private final List<RitualIngredient> offeringLayout;
-    private final List<RitualIngredient> offerings;
+    private final Requirement center;
+    private final List<Requirement> offeringLayout;
+    private final List<Requirement> offerings;
     private ResourceLocation researchId;
 
     protected Ritual(String name, int bookType, ResourceKey<Level> dimension, float requiredEnergy,
                      boolean requiresSacrifice, ItemStack... offerings) {
-        this(name, bookType, dimension, requiredEnergy, requiresSacrifice, RitualIngredient.empty(),
-            Arrays.stream(offerings).map(stack -> RitualIngredient.stack(stack, false))
-                .toArray(RitualIngredient[]::new));
+        this(name, bookType, dimension, requiredEnergy, requiresSacrifice, Requirement.NOTHING,
+            Arrays.stream(offerings).map(Requirement::of)
+                .toArray(Requirement[]::new));
     }
 
     protected Ritual(String name, int bookType, ResourceKey<Level> dimension, float requiredEnergy,
-                     boolean requiresSacrifice, RitualIngredient center, RitualIngredient... offerings) {
+                     boolean requiresSacrifice, Requirement center, Requirement... offerings) {
         this.name = name;
         this.bookType = bookType;
         this.dimension = dimension;
@@ -72,17 +74,17 @@ public abstract class Ritual {
     }
 
     /** The non-empty offerings consumed by this ritual (matched as an order-free multiset). */
-    public List<RitualIngredient> offerings() {
+    public List<Requirement> offerings() {
         return offerings;
     }
 
     /** The original eight-position visual layout, including empty slots used only by the book UI. */
-    public List<RitualIngredient> offeringLayout() {
+    public List<Requirement> offeringLayout() {
         return offeringLayout;
     }
 
     /** The item placed on the altar, or an empty ingredient when no center item is required. */
-    public RitualIngredient center() {
+    public Requirement center() {
         return center;
     }
 
@@ -115,7 +117,7 @@ public abstract class Ritual {
         if (remaining.size() != offerings.size()) {
             return false;
         }
-        for (RitualIngredient needed : offerings) {
+        for (Requirement needed : offerings) {
             boolean found = false;
             for (int i = 0; i < remaining.size(); i++) {
                 if (needed.matches(remaining.get(i))) {

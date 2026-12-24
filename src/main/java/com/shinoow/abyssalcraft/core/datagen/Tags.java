@@ -10,13 +10,14 @@ import java.util.Set;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /**
- * Collects the tags of blocks and items. Several modules may add to one tag, so the files are written at the end. An
+ * Collects the tags of blocks, items and creatures. Several modules may add to one tag, so the files are written at the end. An
  * entry is an id or a {@code #tag}.
  */
 public final class Tags {
 
     private final Map<String, Set<String>> blocks = new LinkedHashMap<>();
     private final Map<String, Set<String>> items = new LinkedHashMap<>();
+    private final Map<String, Set<String>> entities = new LinkedHashMap<>();
 
     public void block(String tag, String... entries) {
         add(blocks, tag, List.of(entries));
@@ -24,6 +25,10 @@ public final class Tags {
 
     public void item(String tag, String... entries) {
         add(items, tag, List.of(entries));
+    }
+
+    public void entity(String tag, String... entries) {
+        add(entities, tag, List.of(entries));
     }
 
     /** The same entries for the blocks and for their items. */
@@ -53,6 +58,7 @@ public final class Tags {
         Datagen.toolTierTags(this::block);
         blocks.forEach((tag, values) -> write(sink, Datagen.Kind.BLOCK_TAG, tag, values));
         items.forEach((tag, values) -> write(sink, Datagen.Kind.ITEM_TAG, tag, values));
+        entities.forEach((tag, values) -> write(sink, Datagen.Kind.ENTITY_TAG, tag, values));
     }
 
     private static void write(Datagen.Sink sink, Datagen.Kind kind, String tag, Set<String> values) {

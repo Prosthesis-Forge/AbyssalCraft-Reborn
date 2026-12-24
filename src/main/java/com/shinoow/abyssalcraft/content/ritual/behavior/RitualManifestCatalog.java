@@ -24,9 +24,8 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
-import com.shinoow.abyssalcraft.core.ritual.RitualIngredient;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.CommonTags;
@@ -38,7 +37,7 @@ import net.minecraft.world.level.Level;
 
 public final class RitualManifestCatalog {
 
-    private static final RitualIngredient EMPTY = RitualIngredient.empty();
+    private static final Requirement EMPTY = Requirement.NOTHING;
     private static final List<RitualManifest> ENTRIES = build();
     private static final Map<String, RitualManifest> BY_ID = index();
 
@@ -139,11 +138,11 @@ public final class RitualManifestCatalog {
             .center(ac("portal_anchor")).result(acId("unchained_portal_anchor"))
             .layout(ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY));
 
-        RitualIngredient decorativeStatue = acAny(
+        Requirement decorativeStatue = acAny(
             "decorative_jzahar_statue", "decorative_cthulhu_statue", "decorative_hastur_statue",
             "decorative_azathoth_statue", "decorative_nyarlathotep_statue",
             "decorative_yog_sothoth_statue", "decorative_shub_niggurath_statue");
-        RitualIngredient functionalStatue = acAny(
+        Requirement functionalStatue = acAny(
             "jzahar_statue", "cthulhu_statue", "hastur_statue", "azathoth_statue",
             "nyarlathotep_statue", "yog_sothoth_statue", "shub_niggurath_statue");
         add(entries, ritual(25, "cleansing", "cleansing", CLEANSING, 1, Level.OVERWORLD, 10000)
@@ -161,11 +160,11 @@ public final class RitualManifestCatalog {
             .layout(ac("calcium_crystal_cluster"), EMPTY, ac("calcium_crystal_cluster"), EMPTY,
                 ac("calcium_crystal_cluster"), EMPTY, ac("calcium_crystal_cluster"), EMPTY));
         add(entries, ritual(30, "mass_enchanting", "massEnchantment", MASS_ENCHANTING, 4, null, 50000)
-            .center(RitualIngredient.anyItem()).layout(repeat(mc("enchanted_book"), 8)));
+            .center(Requirement.ANYTHING).layout(repeat(mc("enchanted_book"), 8)));
         add(entries, ritual(31, "weather", "weather", WEATHER, 0, null, 100)
             .layout(repeat(mc("feather"), 8)));
 
-        RitualIngredient spiritShard = acAny("spirit_tablet_shard_0", "spirit_tablet_shard_1",
+        Requirement spiritShard = acAny("spirit_tablet_shard_0", "spirit_tablet_shard_1",
             "spirit_tablet_shard_2", "spirit_tablet_shard_3");
         add(entries, ritual(32, "spirit_tablet", "spiritTablet", INFUSION, 1, null, 5000)
             .center(ac("shadow_gem")).result(acId("spirit_tablet"))
@@ -204,7 +203,7 @@ public final class RitualManifestCatalog {
 
         add(entries, ritual(51, "energy_container", "energyContainer", INFUSION, 0, null, 100)
             .center(ac("energypedestal")).result(acId("energycontainer"))
-            .copyCenterData("PotEnergy")
+            .copyCenterData()
             .layout(ac("energycollector"), ac("shadow_shard"), ac("energycollector"), ac("shadow_shard"),
                 ac("energycollector"), ac("shadow_shard"), ac("energycollector"), ac("shadow_shard")));
         add(entries, ritual(52, "overworld_ring", "overworld_ring", INFUSION, 0, null, 400)
@@ -225,23 +224,22 @@ public final class RitualManifestCatalog {
             .layout(ac("shadow_shard"), ac("ethaxium_brick"), ac("coralium_gem"), ac("dark_ethaxium_brick"),
                 ac("shadow_shard"), ac("ethaxium_brick"), ac("coralium_gem"), ac("dark_ethaxium_brick")));
 
-        Set<String> rendingData = Set.of("energyShadow", "energyAbyssal", "energyDread", "energyOmothol", "ench");
         add(entries, ritual(56, "abyssal_wasteland_staff_of_rending", "sorAWupgrade", INFUSION, 1,
                 ACDimensions.ABYSSAL_WASTELAND, 1000)
             .center(ac("staff_of_rending")).result(acId("abyssal_wasteland_staff_of_rending"))
-            .copyCenterData(rendingData)
+            .copyCenterData()
             .layout(ac("shadow_gem"), ac("abyssal_stone"), ac("coralium_plagued_flesh"), ac("abyssal_stone"),
                 ac("coralium_plagued_flesh"), ac("abyssal_stone"), ac("coralium_plagued_flesh"), ac("abyssal_stone")));
         add(entries, ritual(57, "dreadlands_staff_of_rending", "sorDLupgrade", INFUSION, 2,
                 ACDimensions.DREADLANDS, 2000)
             .center(ac("abyssal_wasteland_staff_of_rending")).result(acId("dreadlands_staff_of_rending"))
-            .copyCenterData(rendingData)
+            .copyCenterData()
             .layout(ac("shadow_gem"), ac("dreadstone"), ac("dread_fragment"), ac("dreadstone"),
                 ac("dread_fragment"), ac("dreadstone"), ac("dread_fragment"), ac("dreadstone")));
         add(entries, ritual(58, "omothol_staff_of_rending", "sorOMTupgrade", INFUSION, 3,
                 ACDimensions.OMOTHOL, 3000)
             .center(ac("dreadlands_staff_of_rending")).result(acId("omothol_staff_of_rending"))
-            .copyCenterData(rendingData)
+            .copyCenterData()
             .layout(ac("shadow_gem"), ac("omothol_stone"), ac("omothol_ghoul_flesh"), ac("omothol_stone"),
                 ac("omothol_ghoul_flesh"), ac("omothol_stone"), ac("omothol_ghoul_flesh"), ac("omothol_stone")));
         add(entries, ritual(59, "house", "house", HOUSE, 0, null, 0)
@@ -282,13 +280,13 @@ public final class RitualManifestCatalog {
                 ac(reagent), mc("potion"), ac(reagent), mc("gunpowder"));
     }
 
-    private static Definition statue(int order, String deity, RitualIngredient... firstFive) {
+    private static Definition statue(int order, String deity, Requirement... firstFive) {
         String legacy = switch (deity) {
             case "yog_sothoth" -> "yogsothothStatue";
             case "shub_niggurath" -> "shubniggurathStatue";
             default -> deity + "Statue";
         };
-        RitualIngredient[] layout = new RitualIngredient[8];
+        Requirement[] layout = new Requirement[8];
         System.arraycopy(firstFive, 0, layout, 0, 5);
         layout[5] = ac("abyssal_wasteland_essence");
         layout[6] = ac("dreadlands_essence");
@@ -306,7 +304,7 @@ public final class RitualManifestCatalog {
             .layout(repeat(tag("c:dyes/" + dye), 8));
     }
 
-    private static RitualIngredient crystal(String element) {
+    private static Requirement crystal(String element) {
         return acAny("crystal_shard_" + element, "crystal_" + element, element + "_crystal_cluster");
     }
 
@@ -319,26 +317,26 @@ public final class RitualManifestCatalog {
         entries.add(definition.build());
     }
 
-    private static RitualIngredient ac(String id) {
-        return RitualIngredient.item(id.contains(":") ? id : "abyssalcraft:" + id);
+    private static Requirement ac(String id) {
+        return Requirement.item(id.contains(":") ? id : "abyssalcraft:" + id);
     }
 
-    private static RitualIngredient mc(String id) {
-        return RitualIngredient.item("minecraft:" + id);
+    private static Requirement mc(String id) {
+        return Requirement.item("minecraft:" + id);
     }
 
-    private static RitualIngredient acAny(String... ids) {
-        return RitualIngredient.anyOf(Arrays.stream(ids)
+    private static Requirement acAny(String... ids) {
+        return Requirement.anyOf(Arrays.stream(ids)
             .map(id -> id.contains(":") ? id : "abyssalcraft:" + id)
             .toArray(String[]::new));
     }
 
-    private static RitualIngredient tag(String id) {
-        return RitualIngredient.tag(CommonTags.resolve(id));
+    private static Requirement tag(String id) {
+        return Requirement.tag(CommonTags.resolve(id));
     }
 
-    private static RitualIngredient[] repeat(RitualIngredient ingredient, int count) {
-        RitualIngredient[] result = new RitualIngredient[count];
+    private static Requirement[] repeat(Requirement ingredient, int count) {
+        Requirement[] result = new Requirement[count];
         Arrays.fill(result, ingredient);
         return result;
     }
@@ -363,14 +361,13 @@ public final class RitualManifestCatalog {
         private final ResourceKey<Level> dimension;
         private final float energy;
         private boolean livingSacrifice;
-        private RitualIngredient center = EMPTY;
-        private List<RitualIngredient> layout = List.of();
+        private Requirement center = EMPTY;
+        private List<Requirement> layout = List.of();
         private ResourceLocation result;
         private List<ResourceLocation> targets = List.of();
         private boolean strictOfferings;
         private boolean strictCenterData;
         private boolean copyCenterData;
-        private Set<String> copiedDataKeys = Set.of();
         private ResourceLocation research;
         private boolean hidden;
 
@@ -390,7 +387,7 @@ public final class RitualManifestCatalog {
             return this;
         }
 
-        private Definition center(RitualIngredient ingredient) {
+        private Definition center(Requirement ingredient) {
             center = ingredient;
             return this;
         }
@@ -416,13 +413,8 @@ public final class RitualManifestCatalog {
             return this;
         }
 
-        private Definition copyCenterData(String... keys) {
-            return copyCenterData(Set.of(keys));
-        }
-
-        private Definition copyCenterData(Set<String> keys) {
+        private Definition copyCenterData() {
             copyCenterData = true;
-            copiedDataKeys = Set.copyOf(keys);
             return this;
         }
 
@@ -437,7 +429,7 @@ public final class RitualManifestCatalog {
             return this;
         }
 
-        private Definition layout(RitualIngredient... ingredients) {
+        private Definition layout(Requirement... ingredients) {
             layout = List.of(ingredients);
             return this;
         }
@@ -445,7 +437,7 @@ public final class RitualManifestCatalog {
         private RitualManifest build() {
             return new RitualManifest(order, id, legacyId, kind, bookType, dimension, energy,
                 livingSacrifice, center, layout, result, targets, strictOfferings, strictCenterData,
-                copyCenterData, copiedDataKeys, research, hidden);
+                copyCenterData, research, hidden);
         }
     }
 }

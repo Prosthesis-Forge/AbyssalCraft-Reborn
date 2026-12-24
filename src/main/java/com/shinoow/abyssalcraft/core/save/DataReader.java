@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.core.save;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.serialization.Codec;
@@ -49,6 +50,8 @@ public interface DataReader {
     List<DataReader> list(String key);
 
     boolean has(String key);
+
+    Set<String> keys();
 
     default boolean getBoolean(String key) {
         return getBoolean(key, false);

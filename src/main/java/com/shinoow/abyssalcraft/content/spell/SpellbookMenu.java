@@ -10,7 +10,7 @@ import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 import com.shinoow.abyssalcraft.core.spell.IScroll;
 import com.shinoow.abyssalcraft.core.spell.Spell;
-import com.shinoow.abyssalcraft.core.spell.SpellIngredient;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.spell.SpellRegistry;
 
 import net.minecraft.network.FriendlyByteBuf;
@@ -152,7 +152,7 @@ public final class SpellbookMenu extends AbstractContainerMenu {
     private List<ReagentUse> planReagents(Spell spell) {
         List<Integer> available = new ArrayList<>(List.of(1, 2, 3, 4, 5));
         List<ReagentUse> planned = new ArrayList<>();
-        for (SpellIngredient ingredient : spell.reagentLayout()) {
+        for (Requirement ingredient : spell.reagentLayout()) {
             if (ingredient.isEmpty()) continue;
             int matched = -1;
             for (int slot : available) {

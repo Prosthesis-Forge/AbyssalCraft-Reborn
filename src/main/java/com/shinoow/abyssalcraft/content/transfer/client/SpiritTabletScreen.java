@@ -3,16 +3,15 @@ package com.shinoow.abyssalcraft.content.transfer.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletMenu;
-import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-public final class SpiritTabletScreen extends AbstractContainerScreen<SpiritTabletMenu> {
+public final class SpiritTabletScreen extends MenuScreenCompat<SpiritTabletMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/spirit_tablet.png");
 
@@ -67,12 +66,5 @@ public final class SpiritTabletScreen extends AbstractContainerScreen<SpiritTabl
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, titleLabelX, titleLabelY, 0xFF404040, false);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFF404040, false);
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ClientScreenCompat.background(this, graphics, mouseX, mouseY, partialTick);
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
     }
 }

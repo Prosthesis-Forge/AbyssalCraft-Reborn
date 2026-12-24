@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
 import com.shinoow.abyssalcraft.content.ritual.behavior.BiomeRitualTasks;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
@@ -53,13 +54,13 @@ public final class RitualManifestSelfTest {
         require(respawn.requiredEnergy() == 20000F && respawn.dimension() == ACDimensions.OMOTHOL,
             "Jzahar respawn must cost 20000 PE in Omothol");
         RitualManifest resurrection = required("resurrection");
-        require(resurrection.requiresSacrifice() && resurrection.center().referencedItems().contains(ACRef.vanilla("name_tag"))
+        require(resurrection.requiresSacrifice() && resurrection.center().items().contains(ACRef.vanilla("name_tag"))
             && resurrection.offerings().size() == 6, "resurrection sacrifice/crystal contract changed");
         RitualManifest cleansing = required("cleansing");
         require(cleansing.requiredEnergy() == 10000F && cleansing.requiresSacrifice(),
             "cleansing ritual must cost the Abyssal Wasteland book capacity and require a living sacrifice");
         RitualManifest massEnchanting = required("mass_enchanting");
-        require(massEnchanting.center().isAnyItem() && massEnchanting.requiredEnergy() == 50000F,
+        require(massEnchanting.center() == Requirement.ANYTHING && massEnchanting.requiredEnergy() == 50000F,
             "mass enchanting center/PE contract changed");
         require(required("house").hidden(), "house ritual must remain hidden");
 

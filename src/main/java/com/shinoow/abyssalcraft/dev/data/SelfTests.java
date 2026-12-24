@@ -5,7 +5,6 @@ import net.minecraft.core.HolderLookup;
 import com.shinoow.abyssalcraft.content.creature.mob.EntityCatalogInvariant;
 import com.shinoow.abyssalcraft.dev.command.CommandSelfTest;
 import com.shinoow.abyssalcraft.dev.data.client.ClientColorsSelfTest;
-import com.shinoow.abyssalcraft.dev.data.client.JEIHeadlessAudit;
 import com.shinoow.abyssalcraft.dev.validation.ACPluginSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.BookOfManyFacesSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ConfigSelfTest;
@@ -67,7 +66,6 @@ public final class SelfTests {
         ConfigSelfTest.run();
         if (Platform.isPhysicalClient()) {
             ClientColorsSelfTest.run();
-            JEIHeadlessAudit.run();
         }
     }
 

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.machine.data;
 
+import com.google.gson.JsonObject;
 import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 import com.google.gson.JsonArray;
@@ -18,6 +19,7 @@ public final class MachineRecipes {
     public static void write(Datagen.Sink sink) {
         crafted(new Recipes(sink));
         CrystallizerRecipes.write(sink);
+        EngraverRecipes.write(sink);
         transmutation(sink);
         materialization(sink);
         rending(sink);
@@ -177,15 +179,17 @@ public final class MachineRecipes {
     }
 
     private static void rending(Datagen.Sink sink) {
-        rended(sink, "Abyssal", "#abyssalcraft:coralium_plague_carriers", 50, 100, "abyssal_wasteland_essence");
-        rended(sink, "Dread", "#abyssalcraft:dread_plague_carriers", 51, 100, "dreadlands_essence");
-        rended(sink, "Omothol", "#abyssalcraft:omothol_entities", 52, 100, "omothol_essence");
-        rended(sink, "Shadow", "#abyssalcraft:shadow", -1, 200, "shadow_gem");
+        rended(sink, "abyssal", "coralium_plague_carriers", "abyssal_wasteland", 100, "abyssal_wasteland_essence");
+        rended(sink, "dread", "dread_plague_carriers", "dreadlands", 100, "dreadlands_essence");
+        rended(sink, "omothol", "omothol_dwellers", "omothol", 100, "omothol_essence");
+        rended(sink, "shadow", "shadow_creatures", null, 200, "shadow_gem");
     }
 
-    private static void rended(Datagen.Sink sink, String energy, String entities, int dimension, int amount, String result) {
-        sink.json(Datagen.Kind.RECIPE, "rending/" + result, Json.object("type", "abyssalcraft:rending", "name", energy,
-            "entity", entities, "dimension", dimension, "max_energy", amount, "result", Datagen.result(result, 1)));
+    private static void rended(Datagen.Sink sink, String energy, String creatures, String dimension, int amount, String result) {
+        JsonObject recipe = Json.object("type", "abyssalcraft:rending", "energy", energy,
+            "creatures", Datagen.id(creatures), "amount", amount, "result", Datagen.result(result, 1));
+        if (dimension != null) recipe.addProperty("dimension", Datagen.id(dimension));
+        sink.json(Datagen.Kind.RECIPE, "rending/" + result, recipe);
     }
 
     static String path(String id) {

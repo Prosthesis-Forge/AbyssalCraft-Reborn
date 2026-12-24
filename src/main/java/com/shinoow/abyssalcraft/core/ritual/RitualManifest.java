@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.core.ritual;
 
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+
+import java.util.Locale;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
@@ -19,14 +22,13 @@ public record RitualManifest(
     ResourceKey<Level> dimension,
     float requiredEnergy,
     boolean requiresSacrifice,
-    RitualIngredient center,
-    List<RitualIngredient> offeringLayout,
+    Requirement center,
+    List<Requirement> offeringLayout,
     ResourceLocation result,
     List<ResourceLocation> actionTargets,
     boolean strictOfferings,
     boolean strictCenterData,
     boolean copyCenterData,
-    Set<String> copiedDataKeys,
     ResourceLocation research,
     boolean hidden
 ) {
@@ -58,22 +60,18 @@ public record RitualManifest(
         if (actionTargets.stream().anyMatch(Objects::isNull)) {
             throw new IllegalArgumentException("Ritual " + id + " has a null action target");
         }
-        copiedDataKeys = Set.copyOf(new LinkedHashSet<>(copiedDataKeys));
-        if (!copyCenterData && !copiedDataKeys.isEmpty()) {
-            throw new IllegalArgumentException("Ritual " + id + " declares copied data without center copying");
-        }
         if (hidden && kind != Kind.HOUSE) {
             throw new IllegalArgumentException("Only the legacy house ritual may be hidden");
         }
     }
 
-    public List<RitualIngredient> offerings() {
+    public List<Requirement> offerings() {
         return offeringLayout.stream().filter(ingredient -> !ingredient.isEmpty()).toList();
     }
 
     public Set<ResourceLocation> referencedItems() {
-        Set<ResourceLocation> references = new LinkedHashSet<>(center.referencedItems());
-        for (RitualIngredient ingredient : offeringLayout) references.addAll(ingredient.referencedItems());
+        Set<ResourceLocation> references = new LinkedHashSet<>(center.items());
+        for (Requirement ingredient : offeringLayout) references.addAll(ingredient.items());
         if (result != null) references.add(result);
         return Set.copyOf(references);
     }
@@ -96,6 +94,10 @@ public record RitualManifest(
         PURGING,
         MASS_ENCHANTING,
         WEATHER,
-        HOUSE
+        HOUSE;
+
+        public String id() {
+            return name().toLowerCase(Locale.ROOT);
+        }
     }
 }

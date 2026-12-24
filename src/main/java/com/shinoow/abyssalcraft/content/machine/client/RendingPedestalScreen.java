@@ -1,23 +1,35 @@
 package com.shinoow.abyssalcraft.content.machine.client;
 
-import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalMenu;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
-import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
+import java.util.List;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class RendingPedestalScreen extends AbstractContainerScreen<RendingPedestalMenu> {
+import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlockEntity;
+import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalMenu;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 
-    private static final ResourceLocation TEXTURE =
-        ACRef.id("textures/gui/container/rending_pedestal.png");
+/** Shows the energies of the pedestal, each with the first letter of its name, in the order of the results below. */
+public final class RendingPedestalScreen extends MenuScreenCompat<RendingPedestalMenu> {
+
+    private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/rending_pedestal.png");
+    private static final int COLOR = 0x404040;
+
+    private final List<RendingRecipe> energies;
 
     public RendingPedestalScreen(RendingPedestalMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
+        this.energies = RendingRecipe.all(inventory.player.level());
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        titleLabelX = (imageWidth - font.width(title)) / 2;
     }
 
     @Override
@@ -27,25 +39,14 @@ public final class RendingPedestalScreen extends AbstractContainerScreen<Rending
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, imageWidth / 2 - font.width(title) / 2, 6, 0x404040, false);
-        String pe = menu.potentialEnergy() + "/" + menu.maxPotentialEnergy() + " PE";
-        graphics.drawString(font, pe, imageWidth / 2 - font.width(pe) / 2, 20, 0x404040, false);
-        drawLedger(graphics, RendingEnergyType.ABYSSAL, "A", 55, 29);
-        drawLedger(graphics, RendingEnergyType.DREAD, "D", 108, 29);
-        drawLedger(graphics, RendingEnergyType.OMOTHOL, "O", 55, 37);
-        drawLedger(graphics, RendingEnergyType.SHADOW, "S", 108, 37);
-        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
-    }
-
-    private void drawLedger(GuiGraphics graphics, RendingEnergyType type, String prefix, int x, int y) {
-        graphics.drawString(font, prefix + ": " + menu.rendingEnergy(type) + "/" + type.threshold(),
-            x, y, 0x404040, false);
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        ClientScreenCompat.background(this, graphics, mouseX, mouseY, partialTick);
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
+        super.renderLabels(graphics, mouseX, mouseY);
+        String energy = menu.potentialEnergy() + "/" + RendingPedestalBlockEntity.MAX_ENERGY + " PE";
+        graphics.drawString(font, energy, (imageWidth - font.width(energy)) / 2, 18, COLOR, false);
+        for (int index = 0; index < Math.min(RendingPedestalBlockEntity.RESULTS, energies.size()); index++) {
+            RendingRecipe recipe = energies.get(index);
+            String letter = recipe.energyName().getString().substring(0, 1);
+            graphics.drawString(font, letter + ": " + menu.stored(index) + "/" + recipe.amount(),
+                55 + index % 2 * 53, 29 + index / 2 * 10, COLOR, false);
+        }
     }
 }

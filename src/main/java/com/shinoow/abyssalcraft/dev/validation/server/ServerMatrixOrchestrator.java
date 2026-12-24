@@ -79,6 +79,7 @@ public final class ServerMatrixOrchestrator {
         EntityBehaviorSelfTest.run();
         NaturalSpawnServerFixture.run(server);
         ServerRuntimeDataFixture.run(server);
+        MachineFixture.run(server.overworld());
         FoodInteractionFixture.run(server.overworld());
         MachineSelfTest.run(server.registryAccess());
         RitualManifestSelfTest.run();

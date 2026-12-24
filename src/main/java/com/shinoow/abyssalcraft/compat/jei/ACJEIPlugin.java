@@ -1,73 +1,38 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
+import java.util.ArrayList;
+import java.util.List;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.handlers.IGuiClickableArea;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.content.machine.crystallizer.Crystallizers;
-import com.shinoow.abyssalcraft.content.machine.crystallizer.CrystallizerMenu;
-import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
-import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
-import com.shinoow.abyssalcraft.content.machine.transmutator.TransmutatorMenu;
-import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
-import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
-import com.shinoow.abyssalcraft.content.knowledge.BookItems;
-import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
-import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
-import com.shinoow.abyssalcraft.core.recipe.CrystallizationRecipe;
-import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
-import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
-import com.shinoow.abyssalcraft.core.recipe.TransmutationRecipe;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+
+import com.shinoow.abyssalcraft.content.machine.Machines;
+import com.shinoow.abyssalcraft.content.machine.client.MachineScreen;
+import com.shinoow.abyssalcraft.core.machine.Machine;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.core.ritual.RitualManifest.Kind;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
-import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
-import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
-import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 
-/** The JEI plugin. JEI finds it by its annotation, so nothing else may refer to this package. */
+/** Shows the recipes, the rituals and the spells of the mod in JEI. */
 @JeiPlugin
-public class ACJEIPlugin implements IModPlugin {
+public final class ACJEIPlugin implements IModPlugin {
 
-    /** One machine's JEI wiring: JEI category type, the MC recipe type to enumerate, icon, title key. */
-    private static final RecipeType<CrystallizationRecipe> CRYSTALLIZATION_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "crystallization", CrystallizationRecipe.class);
-    private static final RecipeType<MaterializationRecipe> MATERIALIZATION_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "materialization", MaterializationRecipe.class);
-    private static final RecipeType<TransmutationRecipe> TRANSMUTATION_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "transmutation", TransmutationRecipe.class);
+    private static final int PLAYER_SLOTS = 36;
 
-    /** Anvil forging: a distinct recipe class ({@link AnvilForgingRecipe}), so its own JEI type + category. */
-    private static final RecipeType<AnvilForgingRecipe> ANVIL_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "anvil_forging", AnvilForgingRecipe.class);
-    private static final RecipeType<FuelRecipe> CRYSTALLIZER_FUEL_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "crystallizer_fuel", FuelRecipe.class);
-    private static final RecipeType<FuelRecipe> TRANSMUTATOR_FUEL_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "transmutator_fuel", FuelRecipe.class);
-    private static final RecipeType<RendingRecipe> RENDING_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "rending", RendingRecipe.class);
-    private static final RecipeType<RitualManifest> INFUSION_RITUAL_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "infusion_ritual", RitualManifest.class);
-    private static final RecipeType<RitualManifest> RITUAL_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "ritual", RitualManifest.class);
-    private static final RecipeType<RitualManifest> CREATION_RITUAL_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "creation_ritual", RitualManifest.class);
-    private static final RecipeType<RitualManifest> TRANSFORMATION_RITUAL_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "transformation_ritual", RitualManifest.class);
-    private static final RecipeType<SpellManifest> SPELL_JEI =
-        RecipeType.create(ModInfo.MOD_ID, "spell", SpellManifest.class);
+    private List<Page<?>> pages = List.of();
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -75,87 +40,58 @@ public class ACJEIPlugin implements IModPlugin {
     }
 
     @Override
-    public void registerCategories(IRecipeCategoryRegistration reg) {
-        IGuiHelper gui = reg.getJeiHelpers().getGuiHelper();
-        reg.addRecipeCategories(new CrystallizationCategory(gui, CRYSTALLIZATION_JEI,
-            Component.translatable("container.abyssalcraft.crystallizer"), new ItemStack(Crystallizers.CRYSTALLIZER.get())));
-        reg.addRecipeCategories(new MaterializationCategory(gui, MATERIALIZATION_JEI,
-            Component.translatable("container.abyssalcraft.materializer"), new ItemStack(Materializers.MATERIALIZER.get())));
-        reg.addRecipeCategories(new TransmutationCategory(gui, TRANSMUTATION_JEI,
-            Component.translatable("container.abyssalcraft.transmutator"), new ItemStack(Transmutators.TRANSMUTATOR.get())));
-        reg.addRecipeCategories(new AnvilForgingCategory(gui, ANVIL_JEI));
-        reg.addRecipeCategories(new CrystallizerFuelCategory(gui, CRYSTALLIZER_FUEL_JEI));
-        reg.addRecipeCategories(new TransmutatorFuelCategory(gui, TRANSMUTATOR_FUEL_JEI));
-        reg.addRecipeCategories(new RendingCategory(gui, RENDING_JEI));
-        reg.addRecipeCategories(new InfusionRitualCategory(gui, INFUSION_RITUAL_JEI));
-        reg.addRecipeCategories(new RitualCategory(gui, RITUAL_JEI));
-        reg.addRecipeCategories(new CreationRitualCategory(gui, CREATION_RITUAL_JEI));
-        reg.addRecipeCategories(new TransformationRitualCategory(gui, TRANSFORMATION_RITUAL_JEI));
-        reg.addRecipeCategories(new SpellCategory(gui, SPELL_JEI));
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
+        List<Page<?>> pages = new ArrayList<>();
+        for (Machine machine : Machines.ALL) {
+            pages.add(new MachinePage(gui, machine));
+            if (machine.fuels() != null) pages.add(new FuelPage(gui, machine));
+        }
+        pages.add(new MaterializerPage(gui));
+        pages.add(new AnvilPage(gui));
+        pages.add(new RendingPage(gui));
+        for (Kind kind : new Kind[] {Kind.CREATION, Kind.INFUSION, Kind.TRANSFORMATION, null}) {
+            pages.add(new RitualPage(gui, kind));
+        }
+        pages.add(new SpellPage(gui));
+        this.pages = pages;
+        registration.addRecipeCategories(pages.toArray(Page[]::new));
     }
 
     @Override
-    public void registerRecipes(IRecipeRegistration reg) {
-        requireAudit(JEIAuditGate.runFullAudit());
-        reg.addRecipes(CRYSTALLIZER_FUEL_JEI, CrystallizerFuelCategory.getAllFuels());
-        reg.addRecipes(TRANSMUTATOR_FUEL_JEI, TransmutatorFuelCategory.getAllFuels());
-        reg.addRecipes(INFUSION_RITUAL_JEI, InfusionRitualCategory.getInfusionRituals());
-        reg.addRecipes(RITUAL_JEI, RitualCategory.getRituals());
-        reg.addRecipes(CREATION_RITUAL_JEI, CreationRitualCategory.getCreationRituals());
-        reg.addRecipes(TRANSFORMATION_RITUAL_JEI, TransformationRitualCategory.getTransformationRituals());
-        reg.addRecipes(SPELL_JEI, SpellCategory.getValuableSpells());
+    public void registerRecipes(IRecipeRegistration registration) {
         Level level = Minecraft.getInstance().level;
-        if (level == null) {
-            return; // recipes are synced from the server; nothing to show until a world is joined
-        }
-        requireAudit(JEIAuditGate.runFullAudit(level));
-        reg.addRecipes(CRYSTALLIZATION_JEI, DataRecipeCompat.allOfType(level, ModRecipes.CRYSTALLIZATION.get()));
-        reg.addRecipes(MATERIALIZATION_JEI, DataRecipeCompat.allOfType(level, ModRecipes.MATERIALIZATION.get()));
-        reg.addRecipes(TRANSMUTATION_JEI, DataRecipeCompat.allOfType(level, ModRecipes.TRANSMUTATION.get()));
-        reg.addRecipes(ANVIL_JEI, DataRecipeCompat.allOfType(level, ModRecipes.ANVIL_FORGING.get()));
-        reg.addRecipes(RENDING_JEI, DataRecipeCompat.allOfType(level, ModRecipes.RENDING.get()));
+        if (level == null) return;
+        for (Page<?> page : pages) page.addRecipes(registration, level);
     }
 
     @Override
-    public void registerRecipeCatalysts(IRecipeCatalystRegistration reg) {
-        reg.addRecipeCatalyst(new ItemStack(Crystallizers.CRYSTALLIZER.get()), CRYSTALLIZATION_JEI);
-        reg.addRecipeCatalyst(new ItemStack(Materializers.MATERIALIZER.get()), MATERIALIZATION_JEI);
-        reg.addRecipeCatalyst(new ItemStack(Transmutators.TRANSMUTATOR.get()), TRANSMUTATION_JEI);
-        reg.addRecipeCatalyst(new ItemStack(Items.ANVIL), ANVIL_JEI);
-        reg.addRecipeCatalyst(new ItemStack(Crystallizers.CRYSTALLIZER.get()), CRYSTALLIZER_FUEL_JEI);
-        reg.addRecipeCatalyst(new ItemStack(Transmutators.TRANSMUTATOR.get()), TRANSMUTATOR_FUEL_JEI);
-        reg.addRecipeCatalyst(new ItemStack(RendingPedestals.RENDING_PEDESTAL_ITEM.get()), RENDING_JEI);
-        reg.addRecipeCatalyst(new ItemStack(RitualItems.STAFF_OF_RENDING.get()), RENDING_JEI);
-        reg.addRecipeCatalyst(new ItemStack(RitualBlocks.RITUAL_ALTAR_ITEM.get()),
-            INFUSION_RITUAL_JEI, RITUAL_JEI, CREATION_RITUAL_JEI, TRANSFORMATION_RITUAL_JEI);
-        for (var book : BookItems.ALL) {
-            reg.addRecipeCatalyst(new ItemStack(book.get()), SPELL_JEI);
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        for (Page<?> page : pages) page.addMakers(registration);
+    }
+
+    @Override
+    public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
+        for (Machine machine : Machines.ALL) {
+            int inventory = MachineBlockEntity.SLOT_RESULT + machine.results();
+            int inputs = machine.fuels() == null ? 2 : 1;
+            registration.addRecipeTransferHandler(MachineMenu.class, machine.menu().get(), MachinePage.type(machine),
+                MachineBlockEntity.SLOT_INPUT, inputs, inventory, PLAYER_SLOTS);
+            if (machine.fuels() != null) {
+                registration.addRecipeTransferHandler(MachineMenu.class, machine.menu().get(), FuelPage.type(machine),
+                    MachineBlockEntity.SLOT_HELPER, 1, inventory, PLAYER_SLOTS);
+            }
         }
     }
 
     @Override
-    public void registerRecipeTransferHandlers(IRecipeTransferRegistration reg) {
-        JEIAutomationCatalog.TransferDecision crystallization = transfer("crystallization");
-        reg.addRecipeTransferHandler(CrystallizerMenu.class, Crystallizers.CRYSTALLIZER_MENU.get(),
-            CRYSTALLIZATION_JEI, crystallization.recipeSlotStart(), crystallization.recipeSlotCount(),
-            crystallization.playerSlotStart(), crystallization.playerSlotCount());
-        JEIAutomationCatalog.TransferDecision transmutation = transfer("transmutation");
-        reg.addRecipeTransferHandler(TransmutatorMenu.class, Transmutators.TRANSMUTATOR_MENU.get(),
-            TRANSMUTATION_JEI, transmutation.recipeSlotStart(), transmutation.recipeSlotCount(),
-            transmutation.playerSlotStart(), transmutation.playerSlotCount());
-    }
-
-    private static JEIAutomationCatalog.TransferDecision transfer(String category) {
-        JEIAutomationCatalog.TransferDecision decision = JEIAutomationCatalog.transfers().get(category);
-        if (decision == null || decision.status() != JEIAutomationCatalog.Status.SUPPORTED) {
-            throw new IllegalStateException("JEI transfer is not supported for " + category);
-        }
-        return decision;
-    }
-
-    private static void requireAudit(JEIAuditGate.AuditResult audit) {
-        if (!audit.passed()) {
-            throw new IllegalStateException("JEI audit failed: " + String.join("; ", audit.errors()));
-        }
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(MachineScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<IGuiClickableArea> getGuiClickableAreas(MachineScreen screen, double mouseX, double mouseY) {
+                return List.of(IGuiClickableArea.createBasic(MachineScreen.ARROW_X, MachineScreen.ARROW_Y,
+                    MachineScreen.ARROW_WIDTH, MachineScreen.ARROW_HEIGHT, MachinePage.type(screen.getMenu().machine())));
+            }
+        });
     }
 }

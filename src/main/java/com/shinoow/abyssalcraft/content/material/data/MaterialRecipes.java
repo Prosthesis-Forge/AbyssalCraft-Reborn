@@ -119,7 +119,7 @@ public final class MaterialRecipes {
         recipes.from("abyssal_ore").smelting("abyssal_iron_ore", "minecraft:iron_ingot", 0.7F);
         recipes.from("abyssal_ore").smelting("abyssal_gold_ore", "minecraft:gold_ingot", 1.0F);
         recipes.from("abyssal_ore").smelting("abyssal_diamond_ore", "minecraft:diamond", 1.0F);
-        recipes.from("coin").smelting("coin", "minecraft:iron_nugget", 4, 0.5F);
+        recipes.from("coin").smelting("#coins", "minecraft:iron_nugget", 4, 0.5F);
         for (String log : new String[] {"darklands_oak_log", "dreadwood_log", "dead_tree_log"}) {
             recipes.from(log).smelting(log, "minecraft:charcoal", 1.0F);
         }
