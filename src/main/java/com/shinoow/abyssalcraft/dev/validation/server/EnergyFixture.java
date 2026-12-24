@@ -37,7 +37,9 @@ import java.util.stream.Collectors;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -60,6 +62,7 @@ import net.minecraft.world.inventory.ContainerSynchronizer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -240,6 +243,11 @@ public final class EnergyFixture {
         }
     }
 
+    /** The biome of the 4 x 4 x 4 blocks around a place. {@code getBiome} blurs the borders between them. */
+    private Holder<Biome> cellBiome(BlockPos at) {
+        return level.getNoiseBiome(QuartPos.fromBlock(at.getX()), QuartPos.fromBlock(at.getY()), QuartPos.fromBlock(at.getZ()));
+    }
+
     private void depositioner() {
         ChunkPos.rangeClosed(new ChunkPos(pos), 1).forEach(chunk ->
             BiomeMutationCompat.rewriteChunk(level, level.getChunk(chunk.x, chunk.z), biome -> Biomes.PLAINS));
@@ -264,7 +272,7 @@ public final class EnergyFixture {
             depositioner.removeItemNoUpdate(EnergyDepositionerBlockEntity.SLOT_EMPTIED);
         }
         List<BlockPos> dark = ground.stream().filter(at -> level.getBlockState(at).is(BaseBlocks.DARKSTONE.get())).toList();
-        require(!dark.isEmpty() && dark.stream().allMatch(at -> level.getBiome(at).is(ACBiomes.IS_DARKLANDS)),
+        require(!dark.isEmpty() && dark.stream().allMatch(at -> cellBiome(at).is(ACBiomes.IS_DARKLANDS)),
             "300 tablets corrupted " + dark.size() + " columns");
 
         depositioner.setItem(EnergyDepositionerBlockEntity.SLOT_TABLET, tablet());

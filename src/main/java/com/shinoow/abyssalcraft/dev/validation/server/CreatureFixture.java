@@ -60,7 +60,7 @@ public final class CreatureFixture {
     private static void hunting(ServerLevel level, BlockPos pos) {
         List<TagKey<EntityType<?>>> tags = BuiltInRegistries.ENTITY_TYPE.getTagNames().filter(tag ->
             tag.location().getNamespace().equals(ModInfo.MOD_ID) && tag.location().getPath().startsWith("prey/")).toList();
-        require(tags.size() == 14, "there are " + tags.size() + " tags of prey");
+        require(tags.size() == 15, "there are " + tags.size() + " tags of prey");
         for (TagKey<EntityType<?>> tag : tags) {
             ResourceLocation id = ACRef.id(tag.location().getPath().substring("prey/".length()));
             require(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "there is prey for the unknown creature " + id);
