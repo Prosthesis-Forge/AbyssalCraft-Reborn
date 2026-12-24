@@ -85,9 +85,9 @@ public final class EffectHooks {
         if (MobEffectCompat.hasEffect(attacker, ACEffects.DREAD_PLAGUE)
                 && !isDreadImmune(victim) && victim.getRandom().nextFloat() > 0.5F) {
             copyEffect(attacker, victim, ACEffects.DREAD_PLAGUE);
-            } else if (isDreadCarrier(attacker) && !isDreadImmune(victim)
+        } else if (isDreadCarrier(attacker) && !isDreadImmune(victim)
                 && victim.getRandom().nextFloat() > 0.5F) {
-                victim.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, 600, 0));
+            victim.addEffect(MobEffectCompat.effectInstance(ACEffects.DREAD_PLAGUE, 600, 0));
         }
     }
 
@@ -167,18 +167,18 @@ public final class EffectHooks {
 
     public static boolean isCoraliumImmune(LivingEntity entity) {
         ResourceLocation id = entityId(entity);
-        return isCoraliumCarrier(entity) || ComplexConfig.coraliumImmunity().contains(id)
+        return isCoraliumCarrier(entity) || CreatureKinds.isEldritch(entity) || ComplexConfig.coraliumImmunity().contains(id)
             || ACPluginRegistry.has(Role.CORALIUM_PLAGUE_IMMUNITY, entity.getType());
     }
 
     public static boolean isDreadImmune(LivingEntity entity) {
         ResourceLocation id = entityId(entity);
-        return isDreadCarrier(entity) || ComplexConfig.dreadImmunity().contains(id)
+        return isDreadCarrier(entity) || CreatureKinds.isEldritch(entity) || ComplexConfig.dreadImmunity().contains(id)
             || ACPluginRegistry.has(Role.DREAD_PLAGUE_IMMUNITY, entity.getType());
     }
 
     public static boolean isAntimatterImmune(LivingEntity entity) {
-        return entity instanceof AntiEntity
+        return entity instanceof AntiEntity || CreatureKinds.isEldritch(entity)
             || entity.getItemBySlot(EquipmentSlot.CHEST)
                 .is(BuiltInRegistries.ITEM.get(ACRef.id("ethaxium_chestplate")));
     }

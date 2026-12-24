@@ -17,7 +17,7 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
-import com.shinoow.abyssalcraft.content.creature.ai.ACWallClimberNavigation;
+import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import com.shinoow.abyssalcraft.content.creature.projectile.DreadSlug;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
@@ -75,7 +75,7 @@ public final class DreadSpawn extends DreadMob implements RangedAttackMob {
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new ACWallClimberNavigation(this, level);
+        return new WallClimberNavigation(this, level);
     }
 
     @Override

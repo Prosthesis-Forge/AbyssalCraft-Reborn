@@ -37,6 +37,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -95,14 +96,15 @@ public final class ConversionFixture {
 
     /** The dread plague changes the land under an infected creature, and none farther away. */
     private static void land(ServerLevel level, BlockPos pos) {
-        BlockPos far = pos.offset(0, 0, 8);
-        for (BlockPos place : List.of(pos, far)) BiomeMutationCompat.rewriteChunk(level, level.getChunkAt(place), biome -> Biomes.PLAINS);
+        BlockPos far = pos.offset(0, 0, 12);
+        List<ChunkPos> around = ChunkPos.rangeClosed(new ChunkPos(pos), 2).toList();
+        around.forEach(chunk -> BiomeMutationCompat.rewriteChunk(level, level.getChunk(chunk.x, chunk.z), biome -> Biomes.PLAINS));
         DreadPlagueSpread.tick(level, pos, 1, 99);
         require(level.getBiome(pos).is(Biomes.PLAINS), "the dread plague spreads at the wrong time");
         DreadPlagueSpread.tick(level, pos, 1, 100);
         require(level.getBiome(pos).is(ACBiomes.DREADLANDS) && level.getBiome(far).is(Biomes.PLAINS),
             "the dread plague left " + level.getBiome(pos) + " and " + level.getBiome(far));
-        BiomeMutationCompat.rewriteChunk(level, level.getChunkAt(pos), biome -> Biomes.PLAINS);
+        around.forEach(chunk -> BiomeMutationCompat.rewriteChunk(level, level.getChunk(chunk.x, chunk.z), biome -> Biomes.PLAINS));
     }
 
     private static void loot(ServerLevel level, BlockPos pos, DamageSource source) {

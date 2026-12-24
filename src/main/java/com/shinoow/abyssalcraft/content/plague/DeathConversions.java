@@ -44,7 +44,7 @@ import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.AbyssalZombie;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.ShadowMob;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
@@ -100,7 +100,7 @@ public final class DeathConversions {
 
     private static EntityType<? extends Mob> evilAnimal(ServerLevel level, LivingEntity victim, DamageSource source) {
         return victim instanceof EvilAnimal animal && ACConfig.demonAnimalsSpawnOnDeath.get()
-            && !(source.getEntity() instanceof AbstractShoggoth) ? DemonEntities.demonType(animal.kind()).get() : null;
+            && !(source.getEntity() instanceof Shoggoth) ? DemonEntities.demonType(animal.kind()).get() : null;
     }
 
     private static EntityType<? extends Mob> antiGhoul(ServerLevel level, LivingEntity victim, DamageSource source) {

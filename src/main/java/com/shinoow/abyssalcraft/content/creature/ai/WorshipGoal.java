@@ -2,107 +2,54 @@ package com.shinoow.abyssalcraft.content.creature.ai;
 
 import java.util.EnumSet;
 
-import javax.annotation.Nullable;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 
-/**
- * Reusable "worship" goal.
- *
- * <p>A mob occasionally scans a cube around itself for a worship-target block -- identified by a {@link TagKey} of
- * blocks (e.g. the AbyssalCraft decorative statues) so this goal never hard-references a specific block -- and, when
- * one is found, walks up next to it, faces it, and (optionally) plays a chant {@link SoundEvent}. Everything is
- * parameterised (mob, target tag, speed, radius, sound), so any {@link PathfinderMob} can reuse it; there is no
- * vanilla equivalent.
- */
-public class WorshipGoal extends Goal {
+import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+
+/** Now and then a creature walks up to a statue nearby, looks at it for a while and chants. */
+public final class WorshipGoal extends Goal {
+
+    private static final int SIGHT = 8;
+    private static final double SPEED = 1.2D;
 
     private final PathfinderMob mob;
-    private final TagKey<Block> worshipTargets;
-    private final double speed;
-    private final int searchRadius;
-    @Nullable
-    private final SoundEvent chant;
+    private BlockPos statue;
+    private int ticksLeft;
 
-    @Nullable
-    private BlockPos targetPos;
-    private int worshipTime;
-
-    public WorshipGoal(PathfinderMob mob, TagKey<Block> worshipTargets, double speed, int searchRadius, @Nullable SoundEvent chant) {
+    public WorshipGoal(PathfinderMob mob) {
         this.mob = mob;
-        this.worshipTargets = worshipTargets;
-        this.speed = speed;
-        this.searchRadius = searchRadius;
-        this.chant = chant;
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
     @Override
     public boolean canUse() {
-        if (mob.getRandom().nextFloat() >= 0.01F) {
-            return false;
-        }
-        BlockPos found = findWorshipTarget();
-        if (found == null) {
-            return false;
-        }
-        this.targetPos = found;
-        return true;
-    }
-
-    @Nullable
-    private BlockPos findWorshipTarget() {
-        Level level = mob.level();
-        BlockPos origin = mob.blockPosition();
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        for (int x = -searchRadius; x <= searchRadius; x++) {
-            for (int y = -searchRadius; y <= searchRadius; y++) {
-                for (int z = -searchRadius; z <= searchRadius; z++) {
-                    cursor.set(origin.getX() + x, origin.getY() + y, origin.getZ() + z);
-                    if (level.getBlockState(cursor).is(worshipTargets)) {
-                        return cursor.immutable();
-                    }
-                }
-            }
-        }
-        return null;
+        if (mob.getRandom().nextInt(reducedTickDelay(100)) != 0) return false;
+        statue = BlockPos.findClosestMatch(mob.blockPosition(), SIGHT, SIGHT,
+            pos -> mob.level().getBlockState(pos).is(ShoggothBlocks.WORSHIP_TARGETS)).orElse(null);
+        return statue != null;
     }
 
     @Override
     public boolean canContinueToUse() {
-        return worshipTime >= 0 && targetPos != null;
+        return ticksLeft > 0;
     }
 
     @Override
     public void start() {
-        worshipTime = 20 + mob.getRandom().nextInt(20);
-        if (targetPos != null) {
-            int dx = mob.getRandom().nextBoolean() ? 1 : -1;
-            int dz = mob.getRandom().nextBoolean() ? 1 : -1;
-            mob.getNavigation().moveTo(targetPos.getX() + dx, targetPos.getY(), targetPos.getZ() + dz, speed);
-            if (chant != null && !mob.level().isClientSide()) {
-                mob.playSound(chant, 1.0F, (mob.getRandom().nextFloat() - mob.getRandom().nextFloat()) * 0.2F + 1.0F);
-            }
-        }
-    }
-
-    @Override
-    public void stop() {
-        targetPos = null;
+        RandomSource random = mob.getRandom();
+        ticksLeft = adjustedTickDelay(20 + random.nextInt(20));
+        mob.getNavigation().moveTo(statue.getX() + (random.nextBoolean() ? 1 : -1), statue.getY(),
+            statue.getZ() + (random.nextBoolean() ? 1 : -1), SPEED);
+        mob.playSound(ModSounds.event("remnant.priest.chant"), 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F);
     }
 
     @Override
     public void tick() {
-        --worshipTime;
-        if (targetPos != null) {
-            mob.getLookControl().setLookAt(targetPos.getX(), targetPos.getY(), targetPos.getZ(),
-                mob.getMaxHeadYRot(), mob.getMaxHeadXRot());
-        }
+        ticksLeft--;
+        mob.getLookControl().setLookAt(statue.getX(), statue.getY(), statue.getZ(), mob.getMaxHeadYRot(), mob.getMaxHeadXRot());
     }
 }

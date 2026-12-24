@@ -9,7 +9,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.creature.ai.ACWallClimberNavigation;
+import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
 /** Wall-climbing Spawn of Cha'garoth with Dread Plague melee. */
@@ -21,7 +21,7 @@ public final class ChagarothSpawnMob extends EliteMob {
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new ACWallClimberNavigation(this, level);
+        return new WallClimberNavigation(this, level);
     }
 
     @Override

@@ -21,6 +21,11 @@ public final class EntityPartCompat {
 
     private EntityPartCompat() {}
 
+    /** The entity that something is a part of, or the entity itself. */
+    public static Entity whole(Entity entity) {
+        return entity instanceof PartEntity<?> part ? part.getParent() : entity;
+    }
+
     public interface Parent {
         boolean hurtPart(Part<?> part, DamageSource source, float amount);
     }

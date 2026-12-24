@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.creature.boss;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 import javax.annotation.Nullable;
 
@@ -22,9 +21,9 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -40,8 +39,8 @@ import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.ai.WorshipGoal;
+import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades.Profession;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -53,14 +52,16 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 /** A citizen of Omothol who trades with the owner of a necronomicon, and fights back together with its neighbours. */
 public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
 
+    private static final int ANGER = 600;
     private static final int RESTOCK_DELAY = 40;
     private static final int RESTOCK_REGEN_DURATION = 200;
 
     private static final EntityDataAccessor<Integer> PROFESSION =
         SynchedEntityData.defineId(RemnantMob.class, EntityDataSerializers.INT);
 
+    /** What the remnant is angry at. It attacks everything of that type until it calms down. */
     @Nullable
-    private UUID angerTarget;
+    private EntityType<?> enemy;
     private int angerTime;
     @Nullable
     private Player tradingPlayer;
@@ -83,21 +84,22 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     protected void registerGoals() {
         super.registerGoals();
         goalSelector.addGoal(4, new OpenDoorGoal(this, true));
-        goalSelector.addGoal(8, new WorshipGoal(this, ShoggothBlocks.WORSHIP_TARGETS, 0.5D, 8,
-            ModSounds.event("remnant.priest.chant")));
+        goalSelector.addGoal(8, new WorshipGoal(this));
     }
 
-    public void enrage(boolean alertNearby, LivingEntity enemy) {
-        if (enemy == null || !enemy.isAlive()) return;
-        angerTarget = enemy.getUUID();
-        angerTime = 600;
-        setTarget(enemy);
-        if (alertNearby) {
-            for (RemnantMob remnant : level().getEntitiesOfClass(RemnantMob.class,
-                    getBoundingBox().inflate(16.0D), Entity::isAlive)) {
-                if (remnant != this) remnant.enrage(false, enemy);
-            }
+    @Override
+    protected void registerPrey() {
+        Hunting.hunt(this, 20, other -> other.getType() == enemy);
+    }
+
+    /** The victim of an attack screams, and all remnants that hear it turn against the attacker. */
+    static void callForHelp(Mob victim, LivingEntity attacker) {
+        for (RemnantMob remnant : victim.level().getEntitiesOfClass(RemnantMob.class, victim.getBoundingBox().inflate(16.0D))) {
+            remnant.enemy = attacker.getType();
+            remnant.angerTime = ANGER;
+            remnant.setTarget(attacker);
         }
+        victim.playSound(ModSounds.event("remnant.scream"), 3.0F, 1.0F);
     }
 
     public boolean isAngry() {
@@ -117,13 +119,9 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     protected void customServerAiStep() {
         super.customServerAiStep();
         tickRestock();
-        if (angerTime > 0) angerTime--;
-        if (angerTime == 0) {
-            angerTarget = null;
-            if (getTarget() != null && !getTarget().isAlive()) setTarget(null);
-        } else if (getTarget() == null && angerTarget != null && level() instanceof ServerLevel server
-                && server.getEntity(angerTarget) instanceof LivingEntity living && living.isAlive()) {
-            setTarget(living);
+        if (angerTime > 0 && --angerTime == 0) {
+            enemy = null;
+            setTarget(null);
         }
     }
 
@@ -149,9 +147,8 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (!level().isClientSide() && source.getEntity() instanceof LivingEntity attacker) {
-            enrage(true, attacker);
-        }
+        if (!level().isClientSide() && source.getEntity() instanceof LivingEntity attacker && attacker != this
+            && (attacker != getTarget() || getRandom().nextInt(10) == 0)) callForHelp(this, attacker);
         return super.hurt(source, amount);
     }
 
@@ -184,7 +181,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     protected void saveData(DataWriter out) {
         super.saveData(out);
         out.putInt("AngerTime", angerTime);
-        out.putUuid("AngerTarget", angerTarget);
+        if (enemy != null) out.putString("Enemy", EntityType.getKey(enemy).toString());
         out.putString("Profession", getProfession().name());
         out.putInt("RestockTime", restockTime);
         out.putBoolean("Sheared", sheared);
@@ -195,7 +192,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     protected void loadData(DataReader in) {
         super.loadData(in);
         angerTime = Math.max(0, in.getInt("AngerTime"));
-        angerTarget = in.getUuid("AngerTarget");
+        enemy = EntityType.byString(in.getString("Enemy")).orElse(null);
         String profession = in.getString("Profession");
         for (Profession candidate : Profession.values()) if (candidate.name().equals(profession)) setProfession(candidate);
         restockTime = Math.max(0, in.getInt("RestockTime"));

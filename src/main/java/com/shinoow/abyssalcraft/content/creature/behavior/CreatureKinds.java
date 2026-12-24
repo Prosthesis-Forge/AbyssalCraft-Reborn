@@ -58,7 +58,7 @@ public final class CreatureKinds {
             || entity instanceof EnderDragon || entity instanceof WitherBoss;
     }
 
-    private static TagKey<EntityType<?>> tag(String path) {
+    public static TagKey<EntityType<?>> tag(String path) {
         return TagKey.create(Registries.ENTITY_TYPE, ACRef.id(path));
     }
 }

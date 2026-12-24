@@ -16,12 +16,12 @@ import net.minecraft.world.phys.AABB;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 
 /** Persistent implementation of the original Shoggoth biomass spawning cycle. */
 public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
@@ -48,10 +48,10 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
         if (level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(),
                 ACConfig.biomassPlayerDistance.get(), false) == null) return;
         double range = ACConfig.biomassShoggothDistance.get();
-        if (level.getEntitiesOfClass(AbstractShoggoth.class, new AABB(pos).inflate(range)).size()
+        if (level.getEntitiesOfClass(Shoggoth.class, new AABB(pos).inflate(range)).size()
                 >= ACConfig.biomassMaxSpawn.get()) return;
 
-        AbstractShoggoth shoggoth = biomass.createShoggoth(level);
+        Shoggoth shoggoth = biomass.createShoggoth(level);
         if (shoggoth == null) return;
         biomass.setPosition(level, shoggoth);
         MobSpawnCompat.finalizeSpawn(level, shoggoth, MobSpawnType.SPAWNER);
@@ -80,21 +80,14 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
         }
     }
 
-    private AbstractShoggoth createShoggoth(ServerLevel level) {
-        EntityType<? extends AbstractShoggoth> type = ShoggothEntities.LESSER_SHOGGOTH.get();
-        if (level.random.nextBoolean() && isAbyssalDimension(level)) {
+    private Shoggoth createShoggoth(ServerLevel level) {
+        EntityType<Shoggoth> type = ShoggothEntities.LESSER_SHOGGOTH.get();
+        if (level.random.nextBoolean() && ShoggothKind.of(level) != ShoggothKind.OVERWORLD) {
             type = level.random.nextInt(100) == 0
                 ? ShoggothEntities.GREATER_SHOGGOTH.get()
                 : ShoggothEntities.SHOGGOTH.get();
         }
         return type.create(level);
-    }
-
-    private static boolean isAbyssalDimension(ServerLevel level) {
-        return level.dimension() == ACDimensions.ABYSSAL_WASTELAND
-            || level.dimension() == ACDimensions.DREADLANDS
-            || level.dimension() == ACDimensions.OMOTHOL
-            || level.dimension() == ACDimensions.DARK_REALM;
     }
 
     private void setPosition(ServerLevel level, LivingEntity entity) {

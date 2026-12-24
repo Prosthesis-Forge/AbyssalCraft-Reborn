@@ -5,6 +5,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FleeSunGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
@@ -27,6 +28,12 @@ public abstract class AbstractGhoul extends ModeledMob {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         CreatureAnimations.walker(this, controllers);
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        goalSelector.addGoal(3, new FleeSunGoal(this, 1.0D));
     }
 
     protected static AttributeSupplier.Builder ghoulAttributes(double health, double damage) {

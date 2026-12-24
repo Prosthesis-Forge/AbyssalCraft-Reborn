@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
+import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
@@ -18,6 +19,13 @@ public class AntiPlayer extends ACMob implements AntiEntity {
     public AntiPlayer(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         setCanPickUpLoot(ACConfig.antiPlayersPickupLoot.get());
+    }
+
+    /** Sooner or later it turns against everything that is made of matter. */
+    @Override
+    protected void registerPrey() {
+        super.registerPrey();
+        Hunting.hunt(this, 100, other -> !(other instanceof AntiEntity));
     }
 
     @Override

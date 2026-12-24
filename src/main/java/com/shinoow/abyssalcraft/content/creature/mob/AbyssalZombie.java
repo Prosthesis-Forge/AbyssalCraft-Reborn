@@ -20,6 +20,7 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.ai.goal.FleeSunGoal;
 
 public final class AbyssalZombie extends ZombieCompat {
 
@@ -34,6 +35,12 @@ public final class AbyssalZombie extends ZombieCompat {
             .add(Attributes.MOVEMENT_SPEED, 0.23D)
             .add(Attributes.FOLLOW_RANGE, 42.0D)
             .add(Attributes.ARMOR, 2.0D);
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        goalSelector.addGoal(4, new FleeSunGoal(this, 1.0D));
     }
 
     @Override

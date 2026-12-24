@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.client.look;
 
-import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
@@ -15,31 +16,27 @@ import net.minecraft.util.Mth;
 /** The shoggoths, whose skin depends on the dimension they come from. */
 final class ShoggothLooks {
 
-    private static final int SHADOW = 4;
     private static final List<ResourceLocation> SKINS = skins("");
     private static final List<ResourceLocation> EYES = skins("_eyes");
 
     private ShoggothLooks() {}
 
-    static CreatureLook<AbstractShoggoth> shoggoth(float scale) {
-        return CreatureLook.<AbstractShoggoth>of("shoggoth", shoggoth -> SKINS.get(kind(shoggoth)))
+    static CreatureLook<Shoggoth> shoggoth(float scale) {
+        return CreatureLook.<Shoggoth>of("shoggoth", shoggoth -> SKINS.get(shoggoth.kind().ordinal()))
             .pose(ShoggothLooks::pose)
             .scale(scale)
             .shadow(0.7F * scale)
-            .opacity((shoggoth, partialTick) -> kind(shoggoth) == SHADOW ? Shade.opacity(shoggoth, partialTick) : 1.0F)
-            .eyes(shoggoth -> ACConfig.shoggothGlowingEyes.get() ? EYES.get(kind(shoggoth)) : null);
+            .opacity((shoggoth, partialTick) -> shoggoth.kind() == ShoggothKind.SHADOW ? Shade.opacity(shoggoth, partialTick) : 1.0F)
+            .eyes(shoggoth -> ACConfig.shoggothGlowingEyes.get() ? EYES.get(shoggoth.kind().ordinal()) : null);
     }
 
+    /** In the order of the kinds. */
     private static List<ResourceLocation> skins(String part) {
         return Stream.of("lesser", "abyssal", "dreaded", "omothol", "shadow")
             .map(kind -> ACRef.id("textures/model/shoggoth/" + kind + "shoggoth" + part + ".png")).toList();
     }
 
-    private static int kind(AbstractShoggoth shoggoth) {
-        return Mth.clamp(shoggoth.getShoggothType(), 0, SKINS.size() - 1);
-    }
-
-    private static void pose(Bones bones, AbstractShoggoth shoggoth, float partialTick) {
+    private static void pose(Bones bones, Shoggoth shoggoth, float partialTick) {
         Motion motion = Motion.of(shoggoth, partialTick);
         float shake = Mth.sin((motion.steps() * 0.4F + 2.0F) * 1.5F) * 0.09F * motion.stride();
         float flap = Mth.sin(motion.age() * 0.2F) * 0.3F;

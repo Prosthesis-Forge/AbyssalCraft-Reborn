@@ -32,6 +32,11 @@ public class ACMob extends MonsterCompat {
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        registerPrey();
+    }
+
+    /** Whom the creature attacks without a reason. What it hunts besides players is a matter of {@code Hunting}. */
+    protected void registerPrey() {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 

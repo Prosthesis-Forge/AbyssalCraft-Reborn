@@ -22,11 +22,7 @@ public final class GatekeeperMinionMob extends EliteMob {
     public boolean hurt(DamageSource source, float amount) {
         if (!level().isClientSide() && source.getEntity() instanceof LivingEntity attacker
                 && getRandom().nextInt(10) == 0) {
-            for (RemnantMob remnant : level().getEntitiesOfClass(RemnantMob.class,
-                    getBoundingBox().inflate(16.0D), LivingEntity::isAlive)) {
-                remnant.enrage(false, attacker);
-            }
-            playSound(ModSounds.event("remnant.scream"), 3.0F, 1.0F);
+            RemnantMob.callForHelp(this, attacker);
         }
         return super.hurt(source, amount);
     }

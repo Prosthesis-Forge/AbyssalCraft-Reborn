@@ -5,23 +5,36 @@ import java.util.List;
 
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
+import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.DreadSpawn;
 import com.shinoow.abyssalcraft.content.creature.mob.Golem;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 
 /** Checks how the common creatures fight, merge and fall apart, and what the hardcore mode does to them. */
@@ -33,10 +46,117 @@ public final class CreatureFixture {
 
     public static void run(ServerLevel level) {
         BlockPos pos = new BlockPos(360, LevelCompat.top(level) - 8, 328);
+        hunting(level, pos);
+        factions(level, pos);
+        annihilation(level, pos);
+        remnants(level, pos);
         golems(level, pos);
         dreadSpawn(level, pos);
         hardcore(level, pos);
         System.out.println("RR_CREATURE_OK");
+    }
+
+    /** Every creature with a tag of prey attacks each kind in it. */
+    private static void hunting(ServerLevel level, BlockPos pos) {
+        List<TagKey<EntityType<?>>> tags = BuiltInRegistries.ENTITY_TYPE.getTagNames().filter(tag ->
+            tag.location().getNamespace().equals(ModInfo.MOD_ID) && tag.location().getPath().startsWith("prey/")).toList();
+        require(tags.size() == 14, "there are " + tags.size() + " tags of prey");
+        for (TagKey<EntityType<?>> tag : tags) {
+            ResourceLocation id = ACRef.id(tag.location().getPath().substring("prey/".length()));
+            require(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "there is prey for the unknown creature " + id);
+            for (var kind : BuiltInRegistries.ENTITY_TYPE.getTagOrEmpty(tag)) {
+                Mob hunter = add(level, pos, mob(BuiltInRegistries.ENTITY_TYPE.get(id)));
+                Mob prey = add(level, pos.east(4), mob(kind.value()));
+                try {
+                    require(target(hunter) == prey, id + " spares " + EntityType.getKey(kind.value()));
+                } finally {
+                    hunter.discard();
+                    prey.discard();
+                }
+            }
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static EntityType<? extends Mob> mob(EntityType<?> type) {
+        return (EntityType<? extends Mob>) type;
+    }
+
+    /** Nobody is hurt by the own kind, nor by the damage that the own kind deals. */
+    private static void factions(ServerLevel level, BlockPos pos) {
+        Mob zombie = add(level, pos, EntityType.ZOMBIE);
+        try {
+            unhurt(level, pos, CommonEntities.ABYSSAL_ZOMBIE.get(), GhoulEntities.DEPTHS_GHOUL.get(), zombie, ACDamageTypes.CORALIUM);
+            unhurt(level, pos, CommonEntities.DREADLING.get(), BossEntities.DREADGUARD.get(), zombie, ACDamageTypes.DREAD);
+            unhurt(level, pos, AntiEntities.ANTI_ZOMBIE.get(), AntiEntities.ANTI_GHOUL.get(), zombie, ACDamageTypes.ANTIMATTER);
+            unhurt(level, pos, GhoulEntities.SHADOW_GHOUL.get(), CommonEntities.SHADOW_CREATURE.get(), zombie, ACDamageTypes.SHADOW);
+            for (var damage : List.of(ACDamageTypes.CORALIUM, ACDamageTypes.DREAD, ACDamageTypes.ANTIMATTER, ACDamageTypes.ACID,
+                    DamageTypes.MAGIC)) {
+                unhurt(level, pos, GhoulEntities.OMOTHOL_GHOUL.get(), ShoggothEntities.SHOGGOTH.get(), zombie, damage);
+            }
+        } finally {
+            zombie.discard();
+        }
+    }
+
+    private static void unhurt(ServerLevel level, BlockPos pos, EntityType<? extends Mob> type, EntityType<? extends Mob> friend,
+                               Mob stranger, ResourceKey<DamageType> damage) {
+        Mob victim = add(level, pos.south(6), type);
+        Mob ally = add(level, pos.south(9), friend);
+        try {
+            require(!victim.hurt(level.damageSources().mobAttack(ally), 1.0F), "a " + EntityType.getKey(friend) + " hurts its own kind");
+            require(!victim.hurt(ACDamageTypes.source(level, damage), 1.0F), EntityType.getKey(type) + " is hurt by " + damage.location());
+            require(victim.hurt(level.damageSources().mobAttack(stranger), 1.0F), "a zombie cannot hurt a " + EntityType.getKey(type));
+            stranger.invulnerableTime = 0;
+            require(stranger.hurt(ACDamageTypes.source(level, damage), 0.5F), "a zombie is not hurt by " + damage.location());
+        } finally {
+            victim.discard();
+            ally.discard();
+        }
+    }
+
+    private static void annihilation(ServerLevel level, BlockPos pos) {
+        Mob anti = add(level, pos, AntiEntities.ANTI_ZOMBIE.get());
+        Mob spider = add(level, pos, EntityType.SPIDER);
+        Mob husk = add(level, pos, EntityType.HUSK);
+        try {
+            anti.push(spider);
+            require(!anti.isRemoved(), "an anti zombie annihilates itself with a spider");
+            anti.push(husk);
+            require(anti.isRemoved() && husk.getHealth() < husk.getMaxHealth(), "an anti zombie and a husk do not annihilate each other");
+        } finally {
+            List.of(anti, spider, husk).forEach(Entity::discard);
+        }
+        Mob twin = add(level, pos, AntiEntities.ANTI_PLAYER.get());
+        try (ConfigSwitch mode = new ConfigSwitch(ACConfig.hardcoreMode, option -> ACConfig.hardcoreMode = option)) {
+            Player player = PlayerDevCompat.player(level);
+            mode.set(false);
+            twin.push(player);
+            require(!twin.isRemoved(), "an anti player annihilates itself with a player");
+            mode.set(true);
+            twin.push(player);
+            require(twin.isRemoved(), "an anti player spares a player in hardcore mode");
+        } finally {
+            twin.discard();
+        }
+    }
+
+    /** Remnants stay calm until one of them is hurt, and calm down again. */
+    private static void remnants(ServerLevel level, BlockPos pos) {
+        RemnantMob victim = (RemnantMob) add(level, pos, BossEntities.REMNANT.get());
+        RemnantMob neighbour = (RemnantMob) add(level, pos.east(10), BossEntities.REMNANT.get());
+        Mob zombie = add(level, pos.south(5), EntityType.ZOMBIE);
+        try {
+            for (int tick = 0; tick < PATIENCE; tick++) victim.targetSelector.tick();
+            require(victim.getTarget() == null, "a remnant attacks a zombie that did nothing");
+            victim.hurt(level.damageSources().mobAttack(zombie), 1.0F);
+            require(victim.isAngry() && neighbour.isAngry() && neighbour.getTarget() == zombie, "remnants do not help each other");
+            zombie.discard();
+            for (int tick = 0; tick < 601; tick++) neighbour.tick();
+            require(!neighbour.isAngry() && neighbour.getTarget() == null, "a remnant stays angry");
+        } finally {
+            List.of(victim, neighbour, zombie).forEach(Entity::discard);
+        }
     }
 
     private static void golems(ServerLevel level, BlockPos pos) {

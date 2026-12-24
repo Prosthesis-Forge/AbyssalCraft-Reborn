@@ -5,7 +5,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
@@ -25,13 +24,6 @@ public class Golem extends ModeledMob {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         CreatureAnimations.walker(this, controllers);
-    }
-
-    @Override
-    protected void registerGoals() {
-        super.registerGoals();
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Golem.class, 10, true, false,
-            other -> other.getType() != getType()));
     }
 
     @Override

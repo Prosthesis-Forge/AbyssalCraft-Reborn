@@ -5,12 +5,14 @@ import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
+import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.content.material.FurnaceFuels;
 import com.shinoow.abyssalcraft.content.plague.DeathConversions;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.content.plague.Faction;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.content.world.Omothol;
 import com.shinoow.abyssalcraft.content.world.darklands.DarklandsGloom;
@@ -34,6 +36,7 @@ import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.AnimalTameEvent;
 import net.minecraftforge.event.entity.living.BabyEntitySpawnEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
@@ -60,6 +63,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
@@ -82,8 +86,19 @@ public final class GameHooksCompat {
     public static void attach() {
         EventBuses.game().addListener(EventPriority.LOWEST, (LivingDeathEvent event) -> onLivingDeath(event));
         EventBuses.game().addListener((EntityJoinLevelEvent event) -> {
-            if (!event.getLevel().isClientSide()) Hardcore.toughen(event.getEntity());
+            if (event.getLevel().isClientSide()) return;
+            Hardcore.toughen(event.getEntity());
+            Hunting.begin(event.getEntity());
         });
+        //? if forge {
+        EventBuses.game().addListener((LivingAttackEvent event) -> {
+            if (Faction.protects(event.getEntity(), event.getSource())) event.setCanceled(true);
+        });
+        //?} else {
+        /*EventBuses.game().addListener((LivingIncomingDamageEvent event) -> {
+            if (Faction.protects(event.getEntity(), event.getSource())) event.setCanceled(true);
+        });
+        *///?}
         EventBuses.game().addListener((AdvancementEvent.AdvancementEarnEvent event) -> onAdvancementEarned(event));
         EventBuses.game().addListener((RegisterCommandsEvent event) -> KnowledgeCommand.register(event.getDispatcher()));
         EventBuses.game().addListener((AnvilUpdateEvent event) -> onAnvilUpdate(event));

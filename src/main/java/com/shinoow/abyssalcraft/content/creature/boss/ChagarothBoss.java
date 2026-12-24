@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
 import com.shinoow.abyssalcraft.content.creature.behavior.BreathAttack;
+import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
 import com.shinoow.abyssalcraft.content.plague.Infection;
 import java.util.List;
 
@@ -58,6 +59,13 @@ public final class ChagarothBoss extends BossMob {
     protected void defineSyncedData(SyncedData data) {
         super.defineSyncedData(data);
         data.define(BARF_TIMER, 0);
+    }
+
+    /** Nobody but the carriers of the dread plague is safe from Cha'garoth. */
+    @Override
+    protected void registerPrey() {
+        super.registerPrey();
+        Hunting.hunt(this, 10, other -> !EffectHooks.isDreadCarrier(other));
     }
 
     @Override

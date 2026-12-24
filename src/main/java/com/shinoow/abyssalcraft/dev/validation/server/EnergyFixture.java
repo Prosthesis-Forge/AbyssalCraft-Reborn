@@ -150,11 +150,12 @@ public final class EnergyFixture {
                 "the statue of " + deity + " gave the collector " + collector.getContainedEnergy() + " and the book " + energy(book.getItem()));
             clear();
         }
-        DeityStatueBlockEntity statue = statue(pos, DeityType.CTHULHU);
-        require(statue.canWork(), "a statue alone does not work");
-        level.setBlockAndUpdate(pos.above(3), Blocks.STONE.defaultBlockState());
-        require(!statue.canWork(), "a statue works without the sky");
+        require(statue(pos, DeityType.CTHULHU).canWork(), "a statue alone does not work");
         clear();
+        BlockPos deep = pos.atY(LevelCompat.bottom(level) + 8);
+        BlockState ground = level.getBlockState(deep);
+        require(!statue(deep, DeityType.CTHULHU).canWork(), "a statue works without the sky");
+        level.setBlockAndUpdate(deep, ground);
     }
 
     private void charms() {

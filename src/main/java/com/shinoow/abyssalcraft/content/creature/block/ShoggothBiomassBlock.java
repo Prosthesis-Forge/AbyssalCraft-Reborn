@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.shinoow.abyssalcraft.content.creature.shoggoth.AbstractShoggoth;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 
 /** Persistent Shoggoth biomass that produces five Shoggoths before hardening into monolith stone. */
 public final class ShoggothBiomassBlock extends Block implements EntityBlock {
@@ -33,7 +33,7 @@ public final class ShoggothBiomassBlock extends Block implements EntityBlock {
 
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (!(entity instanceof AbstractShoggoth)) {
+        if (!(entity instanceof Shoggoth)) {
             entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.4D, 1.0D, 0.4D));
         }
     }
