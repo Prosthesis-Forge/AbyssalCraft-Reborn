@@ -17,6 +17,8 @@ foreach ($version in $Node) {
         'online-mode=false'
         'enable-query=false'
         'enable-rcon=false'
+        # All checks run in one tick, which the watchdog would take for a hang.
+        'max-tick-time=-1'
     ) | Set-Content -Path (Join-Path $session.Directory 'server.properties') -Encoding ascii
 
     $created = Invoke-Game $session ":${version}:runServer" 'abyssalcraft.rrServerMatrix' 'phase1'
