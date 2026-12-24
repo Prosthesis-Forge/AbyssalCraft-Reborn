@@ -153,6 +153,7 @@ public final class Breath {
         if (owner.tickCount % 5 == 0 && timer > kind.element.silentEnd) {
             owner.playSound(kind.element.sound.get(), 0.5F + random.nextFloat(), 0.3F + random.nextFloat() * 0.6F);
         }
+        if (owner.getTarget() != null) owner.getLookControl().setLookAt(owner.getTarget(), 30.0F, 30.0F);
         LivingEntity target = lookedAt();
         if (target == null) return;
         DamageSource source = ACDamageTypes.source(owner, kind.element.damage);
