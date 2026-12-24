@@ -26,7 +26,7 @@ public final class StructureContent {
     public static final Supplier<CrateBlock> CRATE = BLOCKS.register("crate", () ->
         new CrateBlock(BlockBehaviour.Properties.of().strength(3.0F, 6.0F).sound(SoundType.WOOD)));
     public static final Supplier<SealingLockBlock> SEALING_LOCK = BLOCKS.register("sealing_lock", () ->
-        new SealingLockBlock(BlockBehaviour.Properties.of().strength(2.5F, 20.0F)
+        new SealingLockBlock(BlockBehaviour.Properties.of().strength(2.5F, 20.0F).requiresCorrectToolForDrops()
             .sound(SoundType.STONE).noOcclusion()));
 
     public static final Supplier<BlockEntityType<CrateBlockEntity>> CRATE_BE =

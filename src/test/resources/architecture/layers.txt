@@ -15,7 +15,7 @@ layer 0 open foundation
   platform.datagen      platform.datagen
   core.datagen          core.datagen
   platform.client       platform.client..
-  platform.mixin        platform.mixin platform.mixin.client
+  platform.mixin        platform.mixin platform.mixin.block platform.mixin.client
   core                  core
   core.save             core.save
   core.block            core.block

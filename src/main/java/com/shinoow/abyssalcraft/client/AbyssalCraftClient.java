@@ -18,7 +18,8 @@ import com.shinoow.abyssalcraft.content.transfer.client.SpiritTabletScreen;
 import com.shinoow.abyssalcraft.content.spell.client.SpellbookScreen;
 import com.shinoow.abyssalcraft.core.config.client.ACConfigScreen;
 import com.shinoow.abyssalcraft.content.ritual.client.ClientRitualEffects;
-import com.shinoow.abyssalcraft.core.client.hud.ClientVarsManager;
+import com.shinoow.abyssalcraft.core.client.ClientColors;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.material.Crystals;
@@ -38,7 +39,8 @@ import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import com.shinoow.abyssalcraft.platform.client.ParticleCompat;
 import com.shinoow.abyssalcraft.platform.client.ConfigScreenCompat;
-import com.shinoow.abyssalcraft.client.input.ClientInputHandler;
+import com.shinoow.abyssalcraft.content.ritual.client.RitualKeys;
+import com.shinoow.abyssalcraft.content.transfer.client.SpiritTabletKeys;
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
@@ -59,7 +61,8 @@ public final class AbyssalCraftClient {
         registerScreens();
         registerColors();
         registerOverlays();
-        ClientInputHandler.register();
+        RitualKeys.register();
+        SpiritTabletKeys.register();
         ClientHooksCompat.queueClientTick(ClientRitualEffects::tick);
         DarkRealmSmoke.register();
         ClientTitleScreenSmoke.register();
@@ -83,12 +86,12 @@ public final class AbyssalCraftClient {
 
     /** Crystals share one grey texture; each element colours it. */
     private static void registerColors() {
-        for (int index = 0; index < Crystals.ELEMENTS.size(); index++) {
-            Crystals.Element element = Crystals.ELEMENTS.get(index);
-            int colorIndex = index;
-            ClientColorCompat.queueDynamic(() -> ClientVarsManager.get().crystalColor(colorIndex),
+        ClientHooksCompat.queueReloadListener((ResourceManagerReloadListener) ClientColors::load);
+        for (Crystals.Element element : Crystals.ELEMENTS) {
+            String color = "crystals/" + element.name();
+            ClientColorCompat.queueDynamic(() -> ClientColors.current().get(color),
                 element.crystal(), element.shard(), element.fragment(), element.cluster());
-            ClientColorCompat.queueDynamicBlocks(() -> ClientVarsManager.get().crystalColor(colorIndex), element.cluster());
+            ClientColorCompat.queueDynamicBlocks(() -> ClientColors.current().get(color), element.cluster());
         }
         ClientColorCompat.queue(0x910000, DecoBlocks.DREADLANDS_GRASS);
         ClientColorCompat.queueBlocks(0x910000, DecoBlocks.DREADLANDS_GRASS);
@@ -107,7 +110,6 @@ public final class AbyssalCraftClient {
 
     /** What is drawn over the game, in this order. */
     private static void registerOverlays() {
-        ClientHooksCompat.queueReloadListener(ClientVarsManager.instance());
         EnergyMeter.register();
         SpiritTabletOverlay.register();
         DepthsHelmetOverlay.register();

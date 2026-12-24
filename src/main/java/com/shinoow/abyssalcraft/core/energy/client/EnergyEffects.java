@@ -58,7 +58,7 @@ public final class EnergyEffects {
         }
     }
 
-    public static int peStreamSampleCount(BlockPos from, BlockPos to, int increment) {
+    private static int peStreamSampleCount(BlockPos from, BlockPos to, int increment) {
         if (increment < 1) return 0;
         double distance = Math.sqrt(to.distSqr(from));
         int samples = 0;

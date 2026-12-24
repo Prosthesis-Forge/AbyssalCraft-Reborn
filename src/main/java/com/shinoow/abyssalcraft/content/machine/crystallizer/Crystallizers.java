@@ -25,7 +25,7 @@ public final class Crystallizers {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> CRYSTALLIZER = BLOCKS.register("crystallizer", () ->
-        new CrystallizerBlock(BlockBehaviour.Properties.of().strength(3.5F)));
+        new CrystallizerBlock(BlockBehaviour.Properties.of().strength(2.5F, 12.0F).requiresCorrectToolForDrops()));
 
     public static final Supplier<BlockItem> CRYSTALLIZER_ITEM = ITEMS.register("crystallizer", () ->
         new BlockItem(CRYSTALLIZER.get(), new Item.Properties()));

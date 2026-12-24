@@ -7,7 +7,7 @@ import com.shinoow.abyssalcraft.client.render.ACEntityRenderers;
 import com.shinoow.abyssalcraft.content.data.ModData;
 import com.shinoow.abyssalcraft.content.ModRegistries;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
-import com.shinoow.abyssalcraft.content.world.client.ACDimensionSkies;
+import com.shinoow.abyssalcraft.content.world.client.ACDimensionEffects;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
@@ -99,7 +99,7 @@ public final class ModEntrypoint {
             ArmorClientCompat.attach(modBus);
             EntityRendererCompat.attach(modBus, ACEntityRenderers::registerRenderers,
                 ACEntityRenderers::registerLayers, ACEntityRenderers::registerPlayerLayers);
-            DimensionEffectsCompat.attach(modBus, ACDimensionSkies::register);
+            DimensionEffectsCompat.attach(modBus, ACDimensionEffects::register);
             ParticleCompat.attach(modBus, AbyssalCraftClient::registerParticles);
             LineRenderCompat.attach(modBus);
             ClientHooksCompat.attach(modBus);

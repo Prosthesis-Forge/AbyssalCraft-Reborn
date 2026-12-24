@@ -25,7 +25,7 @@ public final class RendingPedestals {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> RENDING_PEDESTAL = BLOCKS.register("rending_pedestal", () ->
-        new RendingPedestalBlock(BlockBehaviour.Properties.of().strength(6.0F, 12.0F)
+        new RendingPedestalBlock(BlockBehaviour.Properties.of().strength(6.0F, 12.0F).requiresCorrectToolForDrops()
             .sound(SoundType.STONE).noOcclusion()));
     public static final Supplier<RendingPedestalBlockItem> RENDING_PEDESTAL_ITEM =
         ITEMS.register("rending_pedestal", () ->

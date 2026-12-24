@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
 import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
-import com.shinoow.abyssalcraft.core.client.hud.ClientVarsManager;
+import com.shinoow.abyssalcraft.core.client.ClientColors;
 import com.shinoow.abyssalcraft.platform.client.DeathRayRenderCompat;
 
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -30,7 +30,7 @@ public final class BossDeathRayGeoLayer extends GeoRenderLayer<BossMob> {
         float progress = (boss.getACDeathTime() + partialTick) / 400.0F;
         poseStack.pushPose();
         poseStack.scale(0.25F, 0.25F, 0.25F);
-        int color = ClientVarsManager.get().jzaharDeathColor();
+        int color = ClientColors.current().get("lights/jzahar_death");
         DeathRayRenderCompat.render(poseStack, buffers, progress, 30,
             color >> 16 & 255, color >> 8 & 255, color & 255, 1.0F, 1.0F, false);
         poseStack.popPose();

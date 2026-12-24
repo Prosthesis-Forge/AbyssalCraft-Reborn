@@ -27,7 +27,7 @@ public final class TransferContent {
 
     public static final Supplier<SpiritTabletItem> SPIRIT_TABLET = ITEMS.register("spirit_tablet", SpiritTabletItem::new);
     public static final Supplier<Block> SPIRIT_ALTAR = BLOCKS.register("spirit_altar", () ->
-        new SpiritAltarBlock(BlockBehaviour.Properties.of().strength(2.5F, 20.0F).sound(SoundType.METAL).noOcclusion()));
+        new SpiritAltarBlock(BlockBehaviour.Properties.of().strength(2.5F, 20.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
     public static final Supplier<BlockItem> SPIRIT_ALTAR_ITEM = ITEMS.register("spirit_altar", () ->
         new BlockItem(SPIRIT_ALTAR.get(), new Item.Properties()));
     public static final Supplier<BlockEntityType<SpiritAltarBlockEntity>> SPIRIT_ALTAR_BE =

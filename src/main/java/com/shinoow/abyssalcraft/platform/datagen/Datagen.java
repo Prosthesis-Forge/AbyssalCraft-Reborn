@@ -39,7 +39,6 @@ import com.shinoow.abyssalcraft.platform.data.CommonTags;
  */
 public final class Datagen {
 
-    /** The folder of the hand-written resources, given by the build. */
     /** Whether enchantments are data files; on 1.20.1 they are registered in code. */
     //? if >=1.21 {
     /*public static final boolean HAS_ENCHANTMENT_FILES = true;
@@ -47,6 +46,7 @@ public final class Datagen {
     public static final boolean HAS_ENCHANTMENT_FILES = false;
     //?}
 
+    /** The folder of the hand-written resources, given by the build. */
     private static final String RESOURCES_PROPERTY = "abyssalcraft.resources";
     private static final List<Generator> GENERATORS = new ArrayList<>();
     /** The files written so far, because two generators must not write the same one. */
@@ -138,9 +138,14 @@ public final class Datagen {
         return Files.isRegularFile(resources().resolve(path));
     }
 
+    /** Whether this run has written the file. The output folder may still hold files of an earlier run. */
+    public static boolean isWritten(String path) {
+        return WRITTEN.contains(path);
+    }
+
     /** Whether the mod already has the file, by hand or from an earlier generator. */
     public static boolean exists(Kind kind, String id) {
-        return isHandWritten(kind.sourcePath(id)) || WRITTEN.contains(kind.path(id));
+        return isHandWritten(kind.sourcePath(id)) || isWritten(kind.path(id));
     }
 
     /** The full id: the namespace of the mod is the default, and {@code c:} becomes the one of the loader. */

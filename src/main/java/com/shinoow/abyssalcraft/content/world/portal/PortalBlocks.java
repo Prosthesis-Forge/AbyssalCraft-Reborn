@@ -38,7 +38,7 @@ public final class PortalBlocks {
 
     private static Supplier<PortalAnchorBlock> anchor(String id, boolean unchained) {
         return BLOCKS.register(id, () -> new PortalAnchorBlock(BlockBehaviour.Properties.of()
-            .strength(10.0F, 24.0F).sound(SoundType.STONE).noOcclusion(), unchained));
+            .strength(10.0F, 24.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), unchained));
     }
 
     private static Supplier<BlockItem> item(String id, Supplier<? extends Block> block) {

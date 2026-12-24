@@ -12,6 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
@@ -44,6 +45,7 @@ final class DataCheck {
             check.tag("the item tag " + name, tag, Datagen.Kind.ITEM_TAG, BuiltInRegistries.ITEM));
         files.all(Datagen.Kind.BIOME_MODIFIER).forEach(check::biomeModifier);
         check.blockDrops();
+        check.tools();
         NecronomiconPages.all().forEach(check::page);
         check.problems.finish("The data check");
     }
@@ -95,6 +97,14 @@ final class DataCheck {
             if (!id.getNamespace().equals(ModInfo.MOD_ID) || entry.getValue().asItem() == Items.AIR) return;
             problems.require(files.exists(Datagen.Kind.LOOT_TABLE, "blocks/" + id.getPath()), "No drops for the block " + id);
         });
+    }
+
+    /** The level of a tool only matters for blocks that drop nothing without the right tool. */
+    private void tools() {
+        for (JsonElement entry : files.json(Datagen.Kind.BLOCK_TAG, "minecraft:mineable/pickaxe").getAsJsonArray("values")) {
+            Block block = BuiltInRegistries.BLOCK.get(ACRef.parse(entry.getAsString()));
+            problems.require(block.defaultBlockState().requiresCorrectToolForDrops(), entry.getAsString() + " drops without a pickaxe");
+        }
     }
 
     private void advancement(String name, JsonObject advancement) {

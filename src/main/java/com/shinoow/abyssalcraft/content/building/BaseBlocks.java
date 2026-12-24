@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.building;
 
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -223,7 +224,7 @@ public final class BaseBlocks {
 
     /** The properties of a button or a pressure plate of stone. */
     private static BlockBehaviour.Properties stonePart(float hardness) {
-        return BlockBehaviour.Properties.of().noCollission().strength(hardness, 12.0F).sound(SoundType.STONE);
+        return BlockBehaviour.Properties.of().noCollission().strength(hardness, 12.0F).requiresCorrectToolForDrops().sound(SoundType.STONE);
     }
 
     /** The properties of a button or a pressure plate of wood. */
@@ -280,4 +281,13 @@ public final class BaseBlocks {
         reg("darklands_oak_fence_gate", () -> BlockFactory.fenceGate(planks(), WoodType.OAK));
     public static final Supplier<FenceGateBlock> DREADWOOD_FENCE_GATE =
         reg("dreadwood_fence_gate", () -> BlockFactory.fenceGate(planks(), WoodType.OAK));
+
+    /** Lets fire spread to the wood and burn it. */
+    public static void setFlammable() {
+        Stream.of(DARKLANDS_OAK_PLANKS, DARKLANDS_OAK_SLAB, DARKLANDS_OAK_STAIRS, DARKLANDS_OAK_FENCE, DARKLANDS_OAK_FENCE_GATE,
+                DREADWOOD_PLANKS, DREADWOOD_SLAB, DREADWOOD_STAIRS, DREADWOOD_FENCE, DREADWOOD_FENCE_GATE)
+            .forEach(block -> BlockFactory.setFlammable(block.get(), 5, 20));
+        Stream.of(DARKLANDS_OAK_LOG, DREADWOOD_LOG, DEAD_TREE_LOG).forEach(block -> BlockFactory.setFlammable(block.get(), 5, 5));
+        Stream.of(DARKLANDS_OAK_LEAVES, DREADWOOD_LEAVES).forEach(block -> BlockFactory.setFlammable(block.get(), 30, 60));
+    }
 }

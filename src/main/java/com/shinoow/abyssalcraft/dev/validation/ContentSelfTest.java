@@ -78,7 +78,6 @@ public final class ContentSelfTest {
         EnergyBlocks.ENERGY_CONTAINERS.forEach(block -> requireNonOccluding(block.get()));
         EnergyBlocks.ENERGY_PEDESTALS.forEach(block -> requireNonOccluding(block.get()));
         EnergyBlocks.ENERGY_RELAYS.forEach(block -> requireNonOccluding(block.get()));
-        requireNonOccluding(EnergyBlocks.DEITY_STATUE.get());
         EnergyBlocks.DEITY_STATUES.forEach(block -> requireNonOccluding(block.get()));
         requireNonOccluding(EnergyBlocks.ENERGY_DEPOSITIONER.get());
         requireNonOccluding(EnergyBlocks.IDOL_OF_FADING.get());

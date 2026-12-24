@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.client;
 
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
-import com.shinoow.abyssalcraft.core.client.ClientFxConfig;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 
@@ -22,8 +22,8 @@ public final class DarkRealmSmoke {
     private static void tick() {
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
-        if (player == null || player.level().dimension() != ACDimensions.DARK_REALM
-                || !ClientFxConfig.darkRealmSmokeParticles()) return;
+        if (player == null || minecraft.isPaused() || player.level().dimension() != ACDimensions.DARK_REALM
+            || !ACConfig.darkRealmSmokeParticles.get() || !ACConfig.particleEntity.get()) return;
         for (LivingEntity entity : player.level().getEntitiesOfClass(
                 LivingEntity.class, player.getBoundingBox().inflate(32.0D), LivingEntity::isAlive)) {
             if (entity instanceof Player || CreatureKinds.isShadow(entity)) continue;

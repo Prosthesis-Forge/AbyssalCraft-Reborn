@@ -6,7 +6,7 @@ import com.mojang.math.Axis;
 
 import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
-import com.shinoow.abyssalcraft.core.client.hud.ClientVarsManager;
+import com.shinoow.abyssalcraft.core.client.ClientColors;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.client.ModModelLayers;
 
@@ -43,7 +43,7 @@ public final class ImplosionRenderer extends EntityRenderer<Implosion> {
             poseStack.mulPose(Axis.ZP.rotationDegrees(index * 37.0F + age));
             poseStack.scale(scale, scale, scale);
             ModelRenderCompat.render(quad, poseStack, consumer, 15728880, OverlayTexture.NO_OVERLAY,
-                ModelRenderCompat.opaque(ClientVarsManager.get().implosionColor()));
+                ModelRenderCompat.opaque(ClientColors.current().get("lights/implosion")));
             poseStack.popPose();
         }
         poseStack.popPose();

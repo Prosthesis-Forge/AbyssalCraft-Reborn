@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.client.layers;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import com.shinoow.abyssalcraft.content.creature.client.model.DragonModel;
-import com.shinoow.abyssalcraft.core.client.hud.ClientVarsManager;
+import com.shinoow.abyssalcraft.core.client.ClientColors;
 import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
 import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.platform.client.DeathRayRenderCompat;
@@ -29,7 +29,7 @@ public final class DragonBossDeathRayLayer<T extends Mob> extends RenderLayer<T,
         float progress = (boss.getACDeathTime() + partialTick) / 200.0F;
         poseStack.pushPose();
         poseStack.translate(0.0F, -1.0F, -2.0F);
-        int color = ClientVarsManager.get().asorahDeathColor();
+        int color = ClientColors.current().get("lights/asorah_death");
         DeathRayRenderCompat.render(poseStack, buffers, progress, 60,
             color >> 16 & 255, color >> 8 & 255, color & 255, 10.0F, 2.0F, true);
         poseStack.popPose();

@@ -42,7 +42,7 @@ public final class TombstoneBlocks {
 
     private static Supplier<Block> tombstone(String id, Supplier<EntityType<? extends Mob>> ghoul) {
         Supplier<Block> block = BLOCKS.register(id, () -> new TombstoneBlock(BlockBehaviour.Properties.of()
-            .strength(2.5F, 20.0F).sound(SoundType.STONE).noOcclusion(), ghoul));
+            .strength(2.5F, 20.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), ghoul));
         ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }

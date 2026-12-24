@@ -31,7 +31,7 @@ public final class GhoulHeadBlocks {
 
     private static Supplier<Block> register(String id) {
         Supplier<Block> block = BLOCKS.register(id, () -> new GhoulHeadBlock(
-            BlockBehaviour.Properties.of().strength(2.0F, 8.0F).sound(SoundType.STONE).noOcclusion()));
+            BlockBehaviour.Properties.of().strength(1.0F, 6.0F).sound(SoundType.STONE).noOcclusion()));
         ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }

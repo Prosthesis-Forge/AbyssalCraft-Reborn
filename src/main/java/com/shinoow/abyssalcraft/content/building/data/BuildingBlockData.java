@@ -66,12 +66,12 @@ public final class BuildingBlockData {
             tags.pickaxe(0, "decorative_" + deity + "_statue");
             tags.block("shoggoth_worship_targets", "decorative_" + deity + "_statue");
         }
-        tags.pickaxe(0, "mural", "abyssal_sand_glass", "fused_abyssal_sand");
+        tags.pickaxe(0, "mural");
         storage(tags, "abyssalnite", 2);
         storage(tags, "refined_coralium", 5);
         storage(tags, "dreadium", 6);
         storage(tags, "ethaxium", 8);
-        tags.block("minecraft:mineable/shovel", "dreadlands_dirt", "dreadlands_grass", "dreadlands_muck", "abyssal_sand");
+        tags.block("minecraft:mineable/shovel", "dreadlands_dirt", "dreadlands_grass", "dreadlands_muck", "abyssal_sand", "fused_abyssal_sand");
         tags.block("minecraft:dirt", "dreadlands_dirt", "dreadlands_grass");
         tags.both("minecraft:sand", "abyssal_sand");
         tags.both("c:glass_blocks/colorless", "abyssal_sand_glass");

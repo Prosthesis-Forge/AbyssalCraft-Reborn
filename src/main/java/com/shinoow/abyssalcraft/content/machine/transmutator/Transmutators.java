@@ -25,7 +25,7 @@ public final class Transmutators {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> TRANSMUTATOR = BLOCKS.register("transmutator", () ->
-        new TransmutatorBlock(BlockBehaviour.Properties.of().strength(3.5F)));
+        new TransmutatorBlock(BlockBehaviour.Properties.of().strength(2.5F, 12.0F).requiresCorrectToolForDrops()));
 
     public static final Supplier<BlockItem> TRANSMUTATOR_ITEM = ITEMS.register("transmutator", () ->
         new BlockItem(TRANSMUTATOR.get(), new Item.Properties()));

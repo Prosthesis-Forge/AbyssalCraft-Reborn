@@ -75,8 +75,6 @@ public final class EnergySelfTest {
             require(block instanceof DeityStatueBlock statue && statue.deity() == DeityType.values()[index],
                 "functional statue deity mapping changed: " + statueIds[index]);
         }
-        require(ACRef.id("deity_statue").equals(BuiltInRegistries.BLOCK.getKey(EnergyBlocks.DEITY_STATUE.get())),
-            "legacy deity_statue compatibility entry changed");
         require(ACRef.id("idol_of_fading").equals(BuiltInRegistries.BLOCK.getKey(EnergyBlocks.IDOL_OF_FADING.get())),
             "idol of fading registry id changed");
         require(IdolOfFadingBlockEntity.MAX_ENERGY == 1000

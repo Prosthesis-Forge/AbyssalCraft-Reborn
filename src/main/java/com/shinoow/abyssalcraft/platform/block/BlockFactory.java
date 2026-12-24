@@ -1,6 +1,9 @@
 package com.shinoow.abyssalcraft.platform.block;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.mixin.block.FireBlockInvoker;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -12,7 +15,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.util.valueproviders.IntProvider;
 
-/** Vanilla block classes whose constructors changed between versions. */
+/** Makes vanilla blocks, whose constructors differ between versions, and sets how they burn. */
 public final class BlockFactory {
 
     private BlockFactory() {}
@@ -81,5 +84,10 @@ public final class BlockFactory {
             }
         }, props);
         //?}
+    }
+
+    /** Lets fire spread to a block, and says how likely it catches and how fast it burns away. */
+    public static void setFlammable(Block block, int igniteOdds, int burnOdds) {
+        ((FireBlockInvoker) Blocks.FIRE).abyssalcraft$setFlammable(block, igniteOdds, burnOdds);
     }
 }

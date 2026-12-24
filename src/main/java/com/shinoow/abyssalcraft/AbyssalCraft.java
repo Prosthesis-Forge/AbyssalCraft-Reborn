@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft;
 
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.energy.disruption.Disruptions;
 import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
@@ -28,6 +29,7 @@ public final class AbyssalCraft {
     /** Runs once the items and blocks of all mods exist. */
     public static void setup() {
         ComplexConfig.reload();
+        BaseBlocks.setFlammable();
         KnowledgeContent.bootstrapOfferings();
     }
 }

@@ -1,101 +1,80 @@
 package com.shinoow.abyssalcraft.content.world.client;
 
-import com.shinoow.abyssalcraft.platform.world.content.client.DimensionSkyCompat;
-import com.shinoow.abyssalcraft.core.client.ClientFxConfig;
+import java.util.function.Supplier;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
+import com.shinoow.abyssalcraft.core.client.ClientColors;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.Platform;
+import com.shinoow.abyssalcraft.platform.world.content.client.DimensionEffectsCompat;
+import com.shinoow.abyssalcraft.platform.world.content.client.DimensionSkyCompat;
+
 /** Fog and sky of one of the mod's dimensions. */
-public class ACDimensionEffects extends DimensionSkyCompat {
+public final class ACDimensionEffects extends DimensionSkyCompat {
 
-    /** Dark Realm / Omothol fog: {@code 0xA080A0} scaled by {@code 0.15} (brightness term was zeroed). */
-    public static final Vec3 DARK_FOG = fromPacked(10518688, 0.15F);
-    /** Dreadlands fog. */
-    public static final Vec3 DREADLANDS_FOG = new Vec3(0.20000000298023224D, 0.029999999329447746D, 0.029999999329447746D);
+    private static final String DARKNESS_MOD = "hardcoredarkness";
 
-    /** A live tint source (0-255 per channel), read every frame so a {@code clientvars.json} reload retints. */
-    public interface SkyTint {
-        int red();
-
-        int green();
-
-        int blue();
-    }
-
-    private final Vec3 fog;
-    private final boolean foggy;
-    private final ResourceLocation skyTexture;
-    private final SkyTint tint;
-    private final ClientFxConfig.Dimension dimension;
+    private final String sky;
+    private final String fog;
+    private final ResourceLocation texture;
+    private final boolean thickFog;
+    private final float darkness;
+    private final Supplier<Boolean> darkened;
 
     /**
-     * @param fog   constant fog colour, or {@code null} for fog that darkens at night as in the overworld
-     * @param foggy whether thick fog surrounds the player
+     * @param texture  the sky, one picture on all six sides
+     * @param thickFog whether the fog begins close to the player
+     * @param darkness how much light is left when Hardcore Darkness is installed and may darken the dimension
      */
-    public ACDimensionEffects(Vec3 fog, boolean foggy) {
-        this(fog, foggy, null, null, null);
-    }
-
-    /**
-     * @param skyTexture the tinted skybox texture, or {@code null} for a plain void sky
-     * @param tint       the live skybox tint (ignored when {@code skyTexture} is {@code null})
-     */
-    public ACDimensionEffects(Vec3 fog, boolean foggy, ResourceLocation skyTexture, SkyTint tint,
-                              ClientFxConfig.Dimension dimension) {
-        // No clouds (Float.NaN); no solid ground; void sky base (custom skybox on top); default lightmap/ambient.
+    private ACDimensionEffects(String dimension, String texture, boolean thickFog, float darkness, Supplier<Boolean> darkened) {
         super(Float.NaN, false, SkyType.NONE, false, false);
-        this.fog = fog;
-        this.foggy = foggy;
-        this.skyTexture = skyTexture;
-        this.tint = tint;
-        this.dimension = dimension;
+        this.sky = "skies/" + dimension;
+        this.fog = "fogs/" + dimension;
+        this.texture = ACRef.id("textures/environment/" + texture + ".png");
+        this.thickFog = thickFog;
+        this.darkness = darkness;
+        this.darkened = darkened;
     }
 
+    public static void register(DimensionEffectsCompat.Effects sink) {
+        sink.register(ACRef.id("abyssal_wasteland"),
+            new ACDimensionEffects("abyssal_wasteland", "abyssal_wasteland_sky", false, 0.25F, ACConfig.hcdarkness_aw));
+        sink.register(ACRef.id("dreadlands"),
+            new ACDimensionEffects("dreadlands", "dreadlands_sky", true, 0.35F, ACConfig.hcdarkness_dl));
+        sink.register(ACRef.id("omothol"),
+            new ACDimensionEffects("omothol", "omothol_sky", true, 0.25F, ACConfig.hcdarkness_omt));
+        sink.register(ACRef.id("dark_realm"),
+            new ACDimensionEffects("dark_realm", "omothol_sky", false, 0.10F, ACConfig.hcdarkness_dr));
+    }
+
+    /** A dimension without a fog colour of its own has the fog of its biomes, which darkens at night. */
     @Override
-    public Vec3 getBrightnessDependentFogColor(Vec3 color, float sunHeight) {
-        // AC dims used a constant fog; null keeps the vanilla overworld scaling for the Abyssal Wasteland.
-        Vec3 resolved = fog != null ? fog : color.scale(sunHeight * 0.94F + 0.06F);
-        return isHardcoreDarkness() ? resolved.scale(dimension.legacyMinimumLight()) : resolved;
+    public Vec3 getBrightnessDependentFogColor(Vec3 biomeFog, float sunHeight) {
+        int color = ClientColors.current().find(fog);
+        Vec3 result = color == ClientColors.NONE ? biomeFog.scale(sunHeight * 0.94F + 0.06F) : Vec3.fromRGB24(color);
+        return result.scale(skyBrightness());
     }
 
     @Override
     public boolean isFoggyAt(int x, int y) {
-        return foggy;
+        return thickFog;
     }
 
     @Override
     protected ResourceLocation skyTexture() {
-        return skyTexture;
+        return texture;
     }
 
     @Override
-    protected int skyRed() {
-        return tint.red();
-    }
-
-    @Override
-    protected int skyGreen() {
-        return tint.green();
-    }
-
-    @Override
-    protected int skyBlue() {
-        return tint.blue();
+    protected int skyColor() {
+        return ClientColors.current().get(sky);
     }
 
     @Override
     protected float skyBrightness() {
-        return isHardcoreDarkness() ? dimension.legacyMinimumLight() : 1.0F;
-    }
-
-    private boolean isHardcoreDarkness() {
-        return dimension != null && ClientFxConfig.hardcoreDarkness(dimension);
-    }
-
-    private static Vec3 fromPacked(int rgb, float mul) {
-        return new Vec3((rgb >> 16 & 255) / 255.0F * mul,
-                        (rgb >> 8 & 255) / 255.0F * mul,
-                        (rgb & 255) / 255.0F * mul);
+        return Platform.isModLoaded(DARKNESS_MOD) && darkened.get() ? darkness : 1.0F;
     }
 }

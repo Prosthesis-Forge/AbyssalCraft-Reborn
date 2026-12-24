@@ -25,7 +25,7 @@ public final class BrewingStands {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> BREWING_STAND = BLOCKS.register("sequential_brewing_stand", () ->
-        new BrewingStandBlock(BlockBehaviour.Properties.of().strength(0.5F).noOcclusion()));
+        new BrewingStandBlock(BlockBehaviour.Properties.of().strength(0.5F).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final Supplier<BlockItem> BREWING_STAND_ITEM = ITEMS.register("sequential_brewing_stand", () ->
         new BlockItem(BREWING_STAND.get(), new Item.Properties()));

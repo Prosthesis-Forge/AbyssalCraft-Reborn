@@ -40,21 +40,21 @@ public final class DecoBlocks {
     // Mural (facing; 5.0 / 10.0)
     public static final Supplier<Block> MURAL = facing("mural", 5.0F, 10.0F, DecoFacingBlock.ShapeKind.MURAL);
 
-    // Ingot / storage blocks (metal; 5.0 / 6.0)
-    public static final Supplier<Block> BLOCK_OF_ABYSSALNITE = solid("block_of_abyssalnite", 5.0F, 6.0F, SoundType.METAL);
-    public static final Supplier<Block> BLOCK_OF_REFINED_CORALIUM = solid("block_of_refined_coralium", 5.0F, 6.0F, SoundType.METAL);
-    public static final Supplier<Block> BLOCK_OF_DREADIUM = solid("block_of_dreadium", 5.0F, 6.0F, SoundType.METAL);
-    public static final Supplier<Block> BLOCK_OF_ETHAXIUM = solid("block_of_ethaxium", 5.0F, 6.0F, SoundType.METAL);
+    // Nine ingots each
+    public static final Supplier<Block> BLOCK_OF_ABYSSALNITE = metal("block_of_abyssalnite");
+    public static final Supplier<Block> BLOCK_OF_REFINED_CORALIUM = metal("block_of_refined_coralium");
+    public static final Supplier<Block> BLOCK_OF_DREADIUM = metal("block_of_dreadium");
+    public static final Supplier<Block> BLOCK_OF_ETHAXIUM = metal("block_of_ethaxium");
 
     // Ground blocks
     public static final Supplier<Block> DREADLANDS_DIRT = blocked("dreadlands_dirt", () -> new DreadlandsGroundBlock(
         BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GRAVEL).randomTicks(), false));
     public static final Supplier<Block> DREADLANDS_GRASS = blocked("dreadlands_grass", () -> new DreadlandsGroundBlock(
-        BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRASS).randomTicks(), true));
+        BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.GRASS).randomTicks(), true));
     public static final Supplier<Block> DREADLANDS_MUCK = blocked("dreadlands_muck", () -> new DreadlandsMuckBlock(
         BlockBehaviour.Properties.of().strength(0.5F, 2.5F).sound(SoundType.SLIME_BLOCK)));
-    public static final Supplier<Block> ABYSSAL_SAND = solid("abyssal_sand", 0.5F, 0.5F, SoundType.SAND);
-    public static final Supplier<Block> FUSED_ABYSSAL_SAND = solid("fused_abyssal_sand", 0.5F, 0.5F, SoundType.STONE);
+    public static final Supplier<Block> ABYSSAL_SAND = sand("abyssal_sand", SoundType.SAND);
+    public static final Supplier<Block> FUSED_ABYSSAL_SAND = sand("fused_abyssal_sand", SoundType.STONE);
 
     // Glass
     public static final Supplier<Block> ABYSSAL_SAND_GLASS = glass("abyssal_sand_glass");
@@ -66,13 +66,16 @@ public final class DecoBlocks {
     /** Register a horizontally-facing decorative block plus its item. */
     private static Supplier<Block> facing(String name, float hardness, float resistance, DecoFacingBlock.ShapeKind shape) {
         return blocked(name, () -> new DecoFacingBlock(
-            BlockBehaviour.Properties.of().strength(hardness, resistance).sound(SoundType.STONE).noOcclusion(), shape));
+            BlockBehaviour.Properties.of().strength(hardness, resistance).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), shape));
     }
 
-    /** Register a plain full-cube block plus its item. */
-    private static Supplier<Block> solid(String name, float hardness, float resistance, SoundType sound) {
-        return blocked(name, () -> new Block(
-            BlockBehaviour.Properties.of().strength(hardness, resistance).sound(sound)));
+    private static Supplier<Block> metal(String name) {
+        return blocked(name, () -> new Block(BlockBehaviour.Properties.of()
+            .strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    }
+
+    private static Supplier<Block> sand(String name, SoundType sound) {
+        return blocked(name, () -> new Block(BlockBehaviour.Properties.of().strength(0.5F).sound(sound)));
     }
 
     /** Register a non-occluding glass-like block plus its item. */

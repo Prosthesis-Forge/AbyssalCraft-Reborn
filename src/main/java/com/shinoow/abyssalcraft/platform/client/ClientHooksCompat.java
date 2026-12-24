@@ -68,10 +68,6 @@ public final class ClientHooksCompat {
         KEY_MAPPINGS.add(mapping);
     }
 
-    public static int queuedKeyMappingCount() {
-        return KEY_MAPPINGS.size();
-    }
-
     /** Draw a full-screen textured HUD layer with a clamped alpha. */
     public static void blitFullscreen(GuiGraphics graphics, ResourceLocation texture,
                                       int width, int height, float alpha) {

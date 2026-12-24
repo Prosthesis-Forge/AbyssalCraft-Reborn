@@ -17,7 +17,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /** The hand-written resources of the mod together with the generated ones. */
-final class ResourceFiles {
+public final class ResourceFiles {
 
     private static final String JSON = ".json";
 
@@ -40,8 +40,7 @@ final class ResourceFiles {
     }
 
     private Path find(Datagen.Kind kind, String id) {
-        Path written = generated.resolve(kind.path(id));
-        if (Files.isRegularFile(written)) return written;
+        if (Datagen.isWritten(kind.path(id))) return generated.resolve(kind.path(id));
         Path source = Datagen.resources().resolve(kind.sourcePath(id));
         return Files.isRegularFile(source) ? source : null;
     }
@@ -67,11 +66,11 @@ final class ResourceFiles {
         return entries;
     }
 
-    private static void collect(Path folder, Map<String, JsonObject> files) {
+    private void collect(Path folder, Map<String, JsonObject> files) {
         if (!Files.isDirectory(folder)) return;
         try (Stream<Path> paths = Files.walk(folder)) {
-            paths.filter(path -> path.toString().endsWith(JSON)).forEach(path -> {
-                String name = folder.relativize(path).toString().replace('\\', '/');
+            paths.filter(path -> path.toString().endsWith(JSON) && !isLeftOver(path)).forEach(path -> {
+                String name = name(folder, path);
                 files.put(name.substring(0, name.length() - JSON.length()), read(path));
             });
         } catch (IOException exception) {
@@ -79,12 +78,21 @@ final class ResourceFiles {
         }
     }
 
+    /** Whether an earlier run wrote the file and this one did not; the game deletes it at the end. */
+    private boolean isLeftOver(Path file) {
+        return file.startsWith(generated) && !Datagen.isWritten(name(generated, file));
+    }
+
+    private static String name(Path folder, Path file) {
+        return folder.relativize(file).toString().replace('\\', '/');
+    }
+
     /** A hand-written file in the assets of the mod. */
     static Path asset(String path) {
         return Datagen.resources().resolve("assets/" + ModInfo.MOD_ID + "/" + path);
     }
 
-    static JsonObject assetJson(String path) {
+    public static JsonObject assetJson(String path) {
         return read(asset(path));
     }
 

@@ -21,8 +21,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 //?}
 
 /**
- * Draws a textured sky: a tinted cube around the camera, instead of the sun, moon and stars. Subclasses give the
- * texture and colour; without a texture the game draws its own sky.
+ * Draws a textured sky: a tinted cube around the camera, instead of the sun, moon and stars.
  */
 public abstract class DimensionSkyCompat extends DimensionSpecialEffects {
 
@@ -31,20 +30,14 @@ public abstract class DimensionSkyCompat extends DimensionSpecialEffects {
         super(cloudLevel, hasGround, skyType, forceBrightLightmap, constantAmbientLight);
     }
 
-    /** The skybox cube texture, or {@code null} to leave vanilla's void sky ({@code SkyType}) untouched. */
+    /** The picture on all six sides of the sky. */
     protected abstract ResourceLocation skyTexture();
 
-    /** Per-channel skybox tint (0-255), read each frame so a {@code clientvars.json} reload retints live. */
-    protected abstract int skyRed();
+    /** The tint of the sky as {@code 0xRRGGBB}; the game asks for it every frame. */
+    protected abstract int skyColor();
 
-    protected abstract int skyGreen();
-
-    protected abstract int skyBlue();
-
-    /** Live skybox brightness multiplier used by dimension-specific render policy. */
-    protected float skyBrightness() {
-        return 1.0F;
-    }
+    /** How bright the sky is, from 0 to 1. */
+    protected abstract float skyBrightness();
 
     //? if forge {
     @Override
@@ -61,14 +54,10 @@ public abstract class DimensionSkyCompat extends DimensionSpecialEffects {
     *///?}
 
     private boolean renderCustomSky(Matrix4f frustumMatrix, Runnable setupFog) {
-        ResourceLocation texture = skyTexture();
-        if (texture == null) {
-            return false;
-        }
         setupFog.run();
-        float brightness = Math.max(0.0F, Math.min(1.0F, skyBrightness()));
-        drawSkyBox(frustumMatrix, texture, skyRed() / 255.0F * brightness,
-            skyGreen() / 255.0F * brightness, skyBlue() / 255.0F * brightness);
+        int color = skyColor();
+        float scale = skyBrightness() / 255.0F;
+        drawSkyBox(frustumMatrix, skyTexture(), (color >> 16 & 255) * scale, (color >> 8 & 255) * scale, (color & 255) * scale);
         return true;
     }
 
