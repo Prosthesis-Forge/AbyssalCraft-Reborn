@@ -3,159 +3,83 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.abyssalcraft.placeholder",
+        "identifier": "geometry.abyssalcraft.shadow_creature",
         "texture_width": 32,
         "texture_height": 32,
         "visible_bounds_width": 2,
-        "visible_bounds_height": 2,
-        "visible_bounds_offset": [
-          0,
-          1,
-          0
-        ]
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
       },
       "bones": [
         {
-          "name": "placeholder_root",
-          "pivot": [
-            0,
-            8,
-            0
-          ],
+          "name": "Body",
+          "pivot": [0, 10, 0],
           "cubes": [
             {
-              "origin": [
-                -4,
-                4,
-                -4
-              ],
-              "size": [
-                8,
-                8,
-                8
-              ],
-              "uv": [
-                0,
-                0
-              ]
+              "origin": [-3, 5, -2],
+              "size": [6, 6, 4],
+              "uv": [0, 10]
             }
           ]
         },
         {
-          "name": "Body",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "Head1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
           "name": "Tail1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "Body",
+          "pivot": [0, 5, 0],
+          "rotation": [16, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, 1, -1],
+              "size": [4, 4, 3],
+              "uv": [0, 20]
+            }
           ]
         },
         {
           "name": "Tail2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "Tail1",
+          "pivot": [0, 2, 0],
+          "rotation": [34, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, -2, -1],
+              "size": [2, 4, 2],
+              "uv": [22, 0]
+            }
           ]
         },
         {
-          "name": "Tail3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "Tail4",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "Tail5",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "Tail6",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "Tail7",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "LeftArm1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "RightArm1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "LeftArm2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "Head1",
+          "pivot": [0, 11, 0],
+          "cubes": [
+            {
+              "origin": [-3, 11, -4],
+              "size": [6, 5, 5],
+              "uv": [0, 0]
+            }
           ]
         },
         {
           "name": "RightArm2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "pivot": [-3, 10, 0],
+          "cubes": [
+            {
+              "origin": [-5, 2, -1],
+              "size": [2, 9, 2],
+              "uv": [22, 6]
+            }
+          ]
+        },
+        {
+          "name": "LeftArm2",
+          "pivot": [3, 10, 0],
+          "cubes": [
+            {
+              "origin": [3, 2, -1],
+              "size": [2, 9, 2],
+              "uv": [22, 6],
+              "mirror": true
+            }
           ]
         }
       ]
