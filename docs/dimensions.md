@@ -107,7 +107,7 @@
 | 黑暗之地森林 | `darklands_forest` | 黑暗之地橡木密集，深渊食尸鬼较多 |
 | 黑暗之地平原 | `darklands_plains` | 树木稀少 |
 | 黑暗之地丘陵 | `darklands_hills` | 草地与裸露的暗黑石相间 |
-| 黑暗之地山脉 | `darklands_mountains` | 暗黑石山体，暗影生物最多 |
+| 黑暗之地山脉 | `darklands_mountains` | Y 64 及以上的石头和深渊石全部是暗黑石，暗影生物最多 |
 | 珊瑚侵染沼泽 | `coralium_infested_swamp` | 珊瑚矿石富集，有液态反物质湖和反物质生物 |
 
 - 地表是黑暗之地草方块，山脉是暗黑石。
