@@ -357,7 +357,7 @@ public final class ACConfig {
                 .defineBool("generate_graveyards", true);
         generateOmotholStructures = b.comment("Toggles whether or not to generate the 'Temple City of Omothol' (Except the Temple of J'zahar).")
                 .defineBool("generate_omothol_structures", true);
-        useAmplifiedWorldType = b.comment("Applies an amplified terrain offset to the AbyssalCraft dimensions.")
+        useAmplifiedWorldType = b.comment("Applies an amplified terrain offset to the AbyssalCraft dimensions, except Omothol.")
                 .defineBool("use_amplified_world_type", false);
         for (String ore : ORES) {
             feature(b, "generate_" + ore + "_ore", "Whether " + ore.replace('_', ' ') + " ore generates.");

@@ -30,26 +30,26 @@
     "ridges": 0,
     "initial_density_without_jaggedness": 0,
     "final_density": {
-      "type": "minecraft:add",
-      "argument1": {
+      "type": "minecraft:range_choice",
+      "input": "abyssalcraft:dark_realm/cavity_mask",
+      "min_inclusive": 0.5,
+      "max_exclusive": 1.5,
+      "when_in_range": -1.0,
+      "when_out_of_range": {
         "type": "minecraft:range_choice",
-        "input": "abyssalcraft:dark_realm/cavity_mask",
+        "input": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_y": 62,
+          "to_y": 63,
+          "from_value": 1.0,
+          "to_value": 0.0
+        },
         "min_inclusive": 0.5,
-        "max_exclusive": 1.5,
-        "when_in_range": -1.0,
+        "max_exclusive": 2.0,
+        "when_in_range": 2.0,
         "when_out_of_range": {
-          "type": "minecraft:range_choice",
-          "input": {
-            "type": "minecraft:y_clamped_gradient",
-            "from_y": 62,
-            "to_y": 63,
-            "from_value": 1.0,
-            "to_value": 0.0
-          },
-          "min_inclusive": 0.5,
-          "max_exclusive": 2.0,
-          "when_in_range": 2.0,
-          "when_out_of_range": {
+          "type": "minecraft:add",
+          "argument1": {
             "type": "minecraft:add",
             "argument1": {
               "type": "minecraft:y_clamped_gradient",
@@ -58,11 +58,13 @@
               "from_value": 1.5,
               "to_value": -1.5
             },
-            "argument2": "minecraft:overworld/base_3d_noise"
-          }
+            "argument2": {
+              "type": "abyssalcraft:configurable_amplified_offset"
+            }
+          },
+          "argument2": "minecraft:overworld/base_3d_noise"
         }
-      },
-      "argument2": { "type": "abyssalcraft:configurable_amplified_offset" }
+      }
     },
     "vein_toggle": 0,
     "vein_ridged": 0,

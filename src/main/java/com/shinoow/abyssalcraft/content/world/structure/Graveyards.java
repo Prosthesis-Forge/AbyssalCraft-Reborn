@@ -12,6 +12,9 @@ import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 /** Graveyards of three sizes. {@link GraveyardTheme} gives them the materials of their dimension. */
 final class Graveyards {
 
+    /** How often a graveyard looks for level ground in its chunk. */
+    private static final int ATTEMPTS = 8;
+
     private Graveyards() {}
 
     static Optional<Structure.GenerationStub> find(StructureSite site) {
@@ -24,9 +27,12 @@ final class Graveyards {
     }
 
     private static Optional<Structure.GenerationStub> find(StructureSite site, String template, int halfWidth, int halfLength) {
-        BlockPos ground = site.anywhere();
-        if (!site.isLevel(ground, halfLength, 3)) return Optional.empty();
-        return site.build(ground, Rotation.NONE, layout ->
-            layout.add(template, -halfWidth, -1, -halfLength, Bedding.GROUND, 2));
+        for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
+            BlockPos ground = site.anywhere();
+            if (!site.isLevel(ground, halfWidth, halfLength, 3)) continue;
+            return site.build(ground, Rotation.NONE, layout ->
+                layout.add(template, -halfWidth, -1, -halfLength, Bedding.GROUND, 2));
+        }
+        return Optional.empty();
     }
 }

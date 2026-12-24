@@ -48,6 +48,12 @@ record StructureSite(Structure.GenerationContext context) {
         return ground(chunk().getBlockX(random().nextInt(16)), chunk().getBlockZ(random().nextInt(16)));
     }
 
+    /** The ground at most {@code reach} blocks from the middle of the chunk. */
+    BlockPos nearMiddle(int reach) {
+        return ground(chunk().getMiddleBlockX() + random().nextInt(2 * reach + 1) - reach,
+            chunk().getMiddleBlockZ() + random().nextInt(2 * reach + 1) - reach);
+    }
+
     /** The highest block of a column. Below the bottom of the level, there is no ground. */
     BlockPos ground(int x, int z) {
         return new BlockPos(x, height(x, z, Heightmap.Types.WORLD_SURFACE_WG), z);
@@ -61,9 +67,13 @@ record StructureSite(Structure.GenerationContext context) {
 
     /** Whether the ground is solid here and to all four sides, and differs in height by {@code tolerance} at most. */
     boolean isLevel(BlockPos ground, int radius, int tolerance) {
+        return isLevel(ground, radius, radius, tolerance);
+    }
+
+    boolean isLevel(BlockPos ground, int halfWidth, int halfLength, int tolerance) {
         return isSolid(ground)
-            && matches(ground, radius, 0, tolerance) && matches(ground, -radius, 0, tolerance)
-            && matches(ground, 0, radius, tolerance) && matches(ground, 0, -radius, tolerance);
+            && matches(ground, halfWidth, 0, tolerance) && matches(ground, -halfWidth, 0, tolerance)
+            && matches(ground, 0, halfLength, tolerance) && matches(ground, 0, -halfLength, tolerance);
     }
 
     private boolean matches(BlockPos centre, int x, int z, int tolerance) {

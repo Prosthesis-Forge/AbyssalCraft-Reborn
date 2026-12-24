@@ -106,7 +106,7 @@
 | 键 | 默认 | 作用 |
 | --- | --- | --- |
 | `darklands_region_weight` | 1（1–20） | 黑暗之地在主世界的权重（重启） |
-| `use_amplified_world_type` | 关 | 本模组维度使用放大地形 |
+| `use_amplified_world_type` | 关 | 深渊荒原、恐惧之地和黑暗领域使用放大地形 |
 | `generate_darklands_structures`、`generate_shoggoth_lairs`、`generate_graveyards`、`generate_abyssal_wasteland_ruins`、`generate_omothol_structures` | 开 | 各类结构的开关。扎哈尔神殿和查伽洛斯巢穴属于主线，不能关闭 |
 | `generate_abyssal_wasteland_pillars`、`generate_dreadlands_stalagmite`、`generate_antimatter_lake`、`generate_coralium_lake` | 开 | 地物开关 |
 | `generate_statues_in_lairs` | 开 | 修格斯巢穴中出现可工作的神像 |
