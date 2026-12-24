@@ -27,6 +27,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.Vec3;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
 /** Every structure and every template of the mod, whole and cut open. */
 final class StructureGallery {
@@ -52,7 +54,7 @@ final class StructureGallery {
             server.getPlayerList().getPlayers().forEach(player -> player.setGameMode(GameType.SPECTATOR));
         });
         List<Gallery.Picture> pictures = new ArrayList<>();
-        level.registryAccess().registryOrThrow(Registries.STRUCTURE).entrySet().stream()
+        RegistryCompat.registry(level, Registries.STRUCTURE).entrySet().stream()
             .filter(entry -> entry.getKey().location().getNamespace().equals(ModInfo.MOD_ID))
             .sorted(Comparator.comparing(entry -> entry.getKey().location()))
             .forEach(entry -> add(pictures, entry.getKey().location(), (world, site) -> generate(world, entry.getValue(), site)));
@@ -98,8 +100,8 @@ final class StructureGallery {
             .forEach(chunk -> {
                 level.getChunk(chunk.x, chunk.z);
                 start.placeInChunk(level, level.structureManager(), generator, level.getRandom(),
-                    new BoundingBox(chunk.getMinBlockX(), level.getMinBuildHeight(), chunk.getMinBlockZ(),
-                        chunk.getMaxBlockX(), level.getMaxBuildHeight(), chunk.getMaxBlockZ()), chunk);
+                    new BoundingBox(chunk.getMinBlockX(), LevelCompat.bottom(level), chunk.getMinBlockZ(),
+                        chunk.getMaxBlockX(), LevelCompat.top(level), chunk.getMaxBlockZ()), chunk);
             });
         return box;
     }
