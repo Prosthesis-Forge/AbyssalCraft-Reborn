@@ -18,7 +18,6 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 
-/** Permanent invariants for the source-derived 62-entry ritual catalog. */
 public final class RitualManifestSelfTest {
 
     private RitualManifestSelfTest() {}

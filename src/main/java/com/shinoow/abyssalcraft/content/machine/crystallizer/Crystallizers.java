@@ -14,11 +14,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Crystallizer registration (owned by PP-2): block + block-item + BE type + menu type + the
- * {@code crystallization} recipe type/serializer. Reuses the PP-1 {@link MachineMenu} and
- * {@link ProcessingRecipe}; all registrars are attached to the MOD bus via {@code ModRegistries.ALL}.
- */
+/** Block, block entity, menu and recipes of the crystallizer. */
 public final class Crystallizers {
 
     private Crystallizers() {}

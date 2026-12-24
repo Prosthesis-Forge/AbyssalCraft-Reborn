@@ -7,12 +7,11 @@ import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
 /**
- * Adapts a vanilla {@link Container} (a block-entity inventory, a menu backing store, or a plain
- * {@link net.minecraft.world.SimpleContainer}) to the neutral {@link CapabilityAccess.ItemView}, so the
- * {@link ItemTransfer} engine can move items in and out of {@code Container}-based inventories fork-free
- * -- without needing a loader item-handler capability. Slot semantics follow the {@code IItemHandler}
- * contract: {@link #insert}/{@link #extract} honour stack limits and item compatibility and respect
- * {@code simulate} (owned by PC-4).
+ * Adapts a vanilla {@link Container} (a block-entity inventory, a menu backing store, or a plain {@link
+ * net.minecraft.world.SimpleContainer}) to the neutral {@link CapabilityAccess.ItemView}, so the {@link ItemTransfer}
+ * engine can move items in and out of {@code Container}-based inventories -- without needing a loader item-handler
+ * capability. Slot semantics follow the {@code IItemHandler} contract: {@link #insert}/{@link #extract} honour stack
+ * limits and item compatibility and respect {@code simulate}.
  */
 public final class ContainerItemView implements CapabilityAccess.ItemView {
 

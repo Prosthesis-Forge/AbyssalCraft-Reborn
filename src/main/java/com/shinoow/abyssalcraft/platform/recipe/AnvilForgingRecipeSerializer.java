@@ -20,12 +20,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 *///?}
 
-/**
- * Forked {@link RecipeSerializer} for {@link AnvilForgingRecipe} -- {@code input1 + input2 -> result}
- * with an int {@code price} and a {@code forging_type} string. Absorbs the 1.21 serializer rework
- * ({@code fromJson}/{@code fromNetwork}/{@code toNetwork} -&gt; {@code MapCodec} + {@code StreamCodec}).
- * JSON: {@code {"input1":<ing>,"input2":<ing>,"result":<item>,"price":<int>,"forging_type":<str>}}.
- */
+/** Reads and writes anvil forging recipes. */
 public final class AnvilForgingRecipeSerializer implements RecipeSerializer<AnvilForgingRecipe> {
 
     //? if >=1.21 {

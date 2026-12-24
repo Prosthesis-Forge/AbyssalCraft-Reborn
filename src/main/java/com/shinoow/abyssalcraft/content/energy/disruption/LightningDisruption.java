@@ -12,12 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * A lightning disruption (pilot, owned by PS-9): strikes lightning at the manipulator. Faithful to the
- * 1.12.2 {@code LIGHTNING} disruption, a representative of the "spawn an entity" disruption family
- * ({@code DisruptionSpawn}/{@code DisruptionSwarm} for unported mobs). Fork-free
- * ({@code EntityType.LIGHTNING_BOLT.create(Level)} + {@code addFreshEntity}).
- */
+/** Strikes lightning at the source of the energy. */
 public final class LightningDisruption extends Disruption {
 
     public LightningDisruption(String name, DeityType deity) {

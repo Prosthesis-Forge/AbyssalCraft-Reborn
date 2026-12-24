@@ -26,16 +26,7 @@ import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 
-/**
- * Sequential Brewing Stand block entity (owned by PC-8, Stage C2a).
- *
- * <p>Ports the 1.12.2 {@code TileEntitySequentialBrewingStand}: 8 slots -- three potion slots (0,1,2),
- * an ingredient (3) and fuel (4) driving vanilla brewing, plus three transfer-out slots (5,6,7). The
- * distinctive "sequential" behaviour: once per second the transfer-out slots are pushed into the input
- * slots of the neighbouring stand this one faces, so brewed potions flow down a chain of stands. Built
- * on the PC-1 {@link InventoryBlockEntity} (the 8-slot container) + {@link TickingBlockEntity}; the
- * vanilla-brewing version fork lives in {@link PotionBrewingCompat}, so this class is {@code //?}-free.
- */
+/** A brewing stand that passes finished potions on to the next stand once per second. */
 public class BrewingStandBlockEntity extends InventoryBlockEntity
         implements MenuProvider, TickingBlockEntity, WorldlyContainer {
 
@@ -220,8 +211,7 @@ public class BrewingStandBlockEntity extends InventoryBlockEntity
             || side == Direction.DOWN && slot >= 5 && slot <= 7;
     }
 
-    // --- MenuProvider ---
-
+    // MenuProvider
     @Override
     public Component getDisplayName() {
         return Component.translatable("container.abyssalcraft.sequential_brewing_stand");
@@ -232,8 +222,7 @@ public class BrewingStandBlockEntity extends InventoryBlockEntity
         return new BrewingStandMenu(BrewingStands.BREWING_STAND_MENU.get(), windowId, playerInv, this, dataAccess);
     }
 
-    // --- persistence (super handles the 8 item stacks) ---
-
+    // persistence (super handles the 8 item stacks)
     @Override
     protected void saveData(DataWriter out) {
         super.saveData(out);

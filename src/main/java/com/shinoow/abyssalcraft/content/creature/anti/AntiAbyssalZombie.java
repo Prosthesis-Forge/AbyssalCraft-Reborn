@@ -10,11 +10,11 @@ import net.minecraft.world.level.Level;
 import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
 
 /**
- * Anti-matter Abyssal Zombie (owned by PD-3, Stage D2a).
+ * Anti-matter Abyssal Zombie.
  *
- * <p>Anti counterpart of the Abyssal Zombie (a coralium-plagued zombie). Extends vanilla {@link Zombie}
- * for faithful zombie behaviour; drops {@code anti_plagued_flesh} (loot table {@code entities/antiabyssalzombie}).
- * Attribute values track the 1.12.2 non-hardcore tuning.
+ * <p>Anti counterpart of the Abyssal Zombie (a coralium-plagued zombie). Extends vanilla {@link Zombie} for zombie
+ * behaviour; drops {@code anti_plagued_flesh} (loot table {@code entities/antiabyssalzombie}). Attribute values track
+ * non-hardcore tuning.
  */
 public class AntiAbyssalZombie extends Zombie implements AntiEntity {
 

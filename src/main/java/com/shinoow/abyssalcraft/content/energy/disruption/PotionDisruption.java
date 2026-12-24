@@ -13,13 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-/**
- * A potion disruption (pilot, owned by PS-9): applies an effect to every living entity within ~16 blocks.
- * Faithful to the 1.12.2 {@code DisruptionPotion}. The effect is supplied by a factory so a fresh
- * {@link MobEffectInstance} is applied per entity; a vanilla effect factory
- * ({@code () -> new MobEffectInstance(MobEffects.POISON, 600)}) is fork-free (the constant and the constructor
- * parameter co-vary between 1.20.1 and 1.21.1).
- */
+/** A disruption that gives an effect to every creature in reach. */
 public final class PotionDisruption extends Disruption {
 
     private final Supplier<MobEffectInstance> effect;

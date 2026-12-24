@@ -8,10 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 
 /**
- * Server &rarr; client: report the outcome of the ritual {@code id} at {@code pos} (with the caused
- * {@code disruption} deity and a {@code failed} flag) for client feedback (owned by PS-1). Serialization
- * is faithful; the client feedback (particles/sound/messages) is deferred until the ritual system is
- * ported (PS-6).
+ * Server &rarr; client: report the outcome of the ritual {@code id} at {@code pos} (with the caused {@code
+ * disruption} deity and a {@code failed} flag) for client feedback.
  */
 public class RitualMessage implements NetworkChannel.ACPacket {
 

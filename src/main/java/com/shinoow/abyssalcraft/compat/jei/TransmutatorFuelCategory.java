@@ -22,13 +22,7 @@ import com.shinoow.abyssalcraft.content.machine.transmutator.TransmutatorBlockEn
 import com.shinoow.abyssalcraft.content.machine.transmutator.Transmutators;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/**
- * JEI fuel category for the Transmutator (RR-JEI-AUTO / TP.5b / T8.1b).
- * Shows which items can be used as fuel in the Transmutator, with burn times.
- *
- * <p>Fuel items are discovered from {@link TransmutatorBlockEntity#fuelBurnTime}, the single
- * authoritative source. No copy-drift data.
- */
+/** JEI page for the transmutator fuels and how long they burn. */
 public final class TransmutatorFuelCategory implements IRecipeCategory<FuelRecipe> {
 
     private final RecipeType<FuelRecipe> type;

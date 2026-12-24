@@ -28,13 +28,7 @@ import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
-/**
- * Crystallizer machine block (owned by PP-2).
- *
- * <p>Holds a {@link CrystallizerBlockEntity}, ticks it server-side, and opens its menu on an empty-hand
- * right click. Interaction and menu-opening loader forks live in {@link InteractiveBlockCompat} /
- * {@link MenuCompat}; {@code EntityBlock} is vanilla-shared, so this block carries no {@code //?}.
- */
+/** The crystallizer. */
 public class CrystallizerBlock extends InteractiveBlockCompat implements EntityBlock {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;

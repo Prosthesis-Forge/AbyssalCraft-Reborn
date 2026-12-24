@@ -7,7 +7,6 @@ import com.shinoow.abyssalcraft.dev.validation.KnowledgeSystemSelfTest;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Datagen entry point for permanent RR-KNOWLEDGE invariants. */
 public final class KnowledgeValidationData implements DataProvider {
 
     private final java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> lookup;

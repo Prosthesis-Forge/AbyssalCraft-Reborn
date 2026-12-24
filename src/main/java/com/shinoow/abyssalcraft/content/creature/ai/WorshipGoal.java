@@ -13,16 +13,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Reusable "worship" goal (ported from 1.12.2 {@code EntityAIWorship}, Stage D1 / PD-2).
+ * Reusable "worship" goal.
  *
- * <p>A mob occasionally scans a cube around itself for a worship-target block -- identified by a
- * {@link TagKey} of blocks (e.g. the AbyssalCraft decorative statues) so this goal never hard-references
- * a specific block -- and, when one is found, walks up next to it, faces it, and (optionally) plays a
- * chant {@link SoundEvent}. Everything is parameterised (mob, target tag, speed, radius, sound), so any
- * {@link PathfinderMob} can reuse it; there is no vanilla equivalent.
- *
- * <p>Fork-free: every method used is identical across 1.20.1 and 1.21 (the loader/version split, if a
- * consumer ever needs one, would live in {@code platform/}).
+ * <p>A mob occasionally scans a cube around itself for a worship-target block -- identified by a {@link TagKey} of
+ * blocks (e.g. the AbyssalCraft decorative statues) so this goal never hard-references a specific block -- and, when
+ * one is found, walks up next to it, faces it, and (optionally) plays a chant {@link SoundEvent}. Everything is
+ * parameterised (mob, target tag, speed, radius, sound), so any {@link PathfinderMob} can reuse it; there is no
+ * vanilla equivalent.
  */
 public class WorshipGoal extends Goal {
 

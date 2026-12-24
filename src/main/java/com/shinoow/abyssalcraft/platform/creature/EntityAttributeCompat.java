@@ -16,20 +16,7 @@ import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 *///?}
 
-/**
- * Compat: registering per-{@link EntityType} attribute suppliers (loader axis).
- *
- * <p>Both loaders fire a MOD-bus event during setup that collects the base {@link AttributeSupplier}
- * for every living entity type: Forge {@code net.minecraftforge.event.entity.EntityAttributeCreationEvent}
- * vs NeoForge {@code net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent}. Only the import
- * differs; both expose {@code put(EntityType, AttributeSupplier)}. Business code (registry/ModEntities)
- * stays fork-free by funnelling through here.
- *
- * <p>Usage: modules call {@link #register} (typically from their registrar's static init, guaranteed
- * loaded via {@code ModRegistries.ALL}); the main class calls {@link #attach} once to hook the event.
- * A living entity {@code /summon}ed without a registered attribute supplier crashes on spawn, so this
- * is mandatory framework wiring, not an optional extra.
- */
+/** Registers the attributes of the mod's creatures. */
 public final class EntityAttributeCompat {
 
     private EntityAttributeCompat() {}

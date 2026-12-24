@@ -14,10 +14,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Registry of Necronomicon research entries and Crystallizer offerings (owned by PS-8), faithful to the
- * 1.12.2 {@code api.knowledge.ResearchRegistry}. Content registers its {@link IResearchItem}s here; the
- * Necronomicon book (deferred GUI) reads them, gating each entry through {@link KnowledgeGate}. Offerings are
- * the items that grant knowledge points of a given {@link KnowledgeType} when crystallized.
+ * Content registers its {@link IResearchItem}s here; the Necronomicon book reads them, gating each entry through
+ * {@link KnowledgeGate}. Offerings are the items that grant knowledge points of a given {@link KnowledgeType} when
+ * crystallized.
  */
 public final class ResearchRegistry {
 

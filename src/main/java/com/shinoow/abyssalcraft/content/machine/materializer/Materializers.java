@@ -14,11 +14,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Materializer registration (owned by PP-3): block + block-item + BE type + menu type + the
- * {@code materialization} recipe type/serializer. Reuses the PP-1 {@link MachineMenu} and
- * {@link ProcessingRecipe}; all registrars are attached to the MOD bus via {@code ModRegistries.ALL}.
- */
+/** Block, block entity, menu and recipes of the materializer. */
 public final class Materializers {
 
     private Materializers() {}

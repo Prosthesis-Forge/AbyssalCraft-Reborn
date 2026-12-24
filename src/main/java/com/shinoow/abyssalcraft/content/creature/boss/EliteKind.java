@@ -1,16 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-/**
- * The eight AbyssalCraft "elite" bosses / boss minions that do NOT carry a health bar (owned by PD-7,
- * Stage D2b): collapsed to data, faithful 1.12.2 registry ids + attribute values (non-hardcore) +
- * spawn-egg colours. These extend {@link com.shinoow.abyssalcraft.content.creature.base.ACMob} directly.
- *
- * <p>Simplifications: the Chagaroth spawn's wall-climbing and the Dragon Minion's flight +
- * {@code MultiPartEntityPart} hitboxes are deferred (dragon minion shrunk from 1.12.2 8x3); the
- * Remnant's villager-style trading ({@code IMerchant}) + shearing ({@code IShearable}), and each
- * minion's summon-by-boss behaviour, are deferred until their subsystems land. Armor toughness (only
- * the Dreadguard had 4) is omitted as a trivial stat.
- */
+/** The eight elites without a health bar: their ids, attributes and spawn egg colours. */
 public enum EliteKind {
 
     DREADGUARD("dreadguard", 60.0D, 10.0D, 0.23D, 42.0D, 20.0D, 0.0D, 1.0F, 3.0F, true, 0xE60000, 0xCC0000),

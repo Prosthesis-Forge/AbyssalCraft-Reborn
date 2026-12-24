@@ -18,14 +18,7 @@ import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 
-/**
- * Crystallizer block entity (owned by PP-2) -- a functional furnace-style machine on the PP-1
- * {@link MachineBlockEntity} base.
- *
- * <p>Input + fuel -&gt; crystallized output over time, driven by {@code abyssalcraft:crystallization}
- * recipes. Recipe lookup and the Recipe-interface differences are absorbed by {@link RecipeCompat}, so
- * this class carries no loader fork.
- */
+/** Turns materials into crystals, using fuel. */
 public class CrystallizerBlockEntity extends MachineBlockEntity implements WorldlyContainer {
 
     public static final int SLOT_SECONDARY_OUTPUT = 3;

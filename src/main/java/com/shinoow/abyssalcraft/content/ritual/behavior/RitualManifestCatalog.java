@@ -35,7 +35,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
-/** Ordered, source-faithful catalog of the 62 rituals registered by AbyssalCraft 1.12.2. */
 public final class RitualManifestCatalog {
 
     private static final RitualIngredient EMPTY = RitualIngredient.empty();

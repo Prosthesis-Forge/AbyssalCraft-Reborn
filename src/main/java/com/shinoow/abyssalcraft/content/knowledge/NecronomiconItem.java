@@ -26,7 +26,7 @@ import net.minecraft.world.level.Level;
  */
 public class NecronomiconItem extends ItemCompat implements IEnergyTransporterItem {
 
-    /** Faithful PE capacity per book tier (1.12.2 {@code ItemNecronomicon.getMaxEnergy}). */
+    /** PE capacity per book tier. */
     private static final int[] MAX_ENERGY = {5000, 10000, 20000, 40000, 100000};
 
     private final int bookType;
@@ -36,7 +36,7 @@ public class NecronomiconItem extends ItemCompat implements IEnergyTransporterIt
         this.bookType = bookType;
     }
 
-    /** The book tier (0 = Necronomicon .. 4 = Abyssalnomicon); gates which entries show (PS-8b). */
+    /** The book tier (0 = Necronomicon.. 4 = Abyssalnomicon); gates which entries show. */
     public int bookType() {
         return bookType;
     }

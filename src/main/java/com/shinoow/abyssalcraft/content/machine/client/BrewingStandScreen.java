@@ -10,14 +10,7 @@ import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStandMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 
-/**
- * Sequential Brewing Stand screen (owned by PC-8, Stage C2a).
- *
- * <p>Reuses the vanilla brewing-stand GUI texture -- the ported slot layout matches vanilla for the
- * standard slots (the three sequential transfer-out slots sit to the right). The GUI opens (the DoD's
- * "interface opens"); the bubble/fuel progress overlay and a bespoke texture are deferred to PK.
- * {@code renderBackground} forks and is routed through {@link ClientScreenCompat}.
- */
+/** Screen of the sequential brewing stand. */
 public class BrewingStandScreen extends AbstractContainerScreen<BrewingStandMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/sequential_brewing_stand.png");

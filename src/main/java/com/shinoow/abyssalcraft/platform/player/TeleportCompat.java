@@ -13,20 +13,7 @@ import net.minecraftforge.common.util.ITeleporter;
 /*import net.minecraft.world.level.portal.DimensionTransition;
 *///?}
 
-/**
- * Compat: cross-dimension entity travel (vanilla axis, owned by PG-6 / Stage G2).
- *
- * <p>This is the single deep 1.20.1 &harr; 1.21 divergence of the portal subsystem, so the business
- * {@code world/portal/**} and portal entity stay fork-free. Mojang rewrote teleportation in 1.21:
- * <ul>
- *   <li><b>1.20.1 (Forge)</b> &mdash; {@code Entity.changeDimension(ServerLevel, ITeleporter)} where the
- *       Forge {@code ITeleporter} supplies a {@code PortalInfo(pos, speed, yRot, xRot)} landing spot.</li>
- *   <li><b>1.21 (NeoForge)</b> &mdash; {@code Entity.changeDimension(DimensionTransition)}, a record that
- *       carries the destination level, landing pos/speed/rotation and a post-transition hook.</li>
- * </ul>
- * Both place the entity at an explicit target position (the caller computes it), so no portal-frame
- * search is needed. Works for both mobs and players (the loader patches {@code ServerPlayer} too).
- */
+/** Moves an entity to a given place in another dimension. */
 public final class TeleportCompat {
 
     private TeleportCompat() {}

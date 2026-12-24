@@ -18,19 +18,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 
-/**
- * Boss family renderers (owned by PE-4 / PE-4b, Stage E2), following the E2 dispatch idiom (register
- * faithful renderers, mark their {@code EntityType}s handled so the E1 placeholder skips them).
- *
- * <p>Ten bosses render via GeckoLib meshes ({@code geo/entity/<id>.geo.json}): Chagaroth via
- * {@link ChagarothGeoRenderer}, two bar-bosses (Jzahar / Sacthoth) via {@link BossGeoRenderer}, and seven
- * elites via {@link EliteGeoRenderer}. Nine meshes are converter-generated; the Dreadguard uses a
- * hand-written standard-biped geo (its 1.12.2 render reused a vanilla {@code ModelZombie}).
- *
- * <p>The two ender-dragon-derived bosses (Abyssal Dragon / Dragon Minion) instead use {@link DragonRenderer}
- * with a Java {@code HierarchicalModel} ({@link com.shinoow.abyssalcraft.content.creature.client.model.DragonModel}):
- * their 1.12.2 model is procedural (neck/tail splines) and cannot be a static mesh.
- */
+/** Renderers of the bosses and elites. */
 public final class BossRenderers {
 
     private BossRenderers() {}
@@ -41,8 +29,8 @@ public final class BossRenderers {
         boss(renderers, handled, BossEntities.JZAHAR.get(), BossGeoRenderer::new);
         boss(renderers, handled, BossEntities.SACTHOTH.get(), BossGeoRenderer::new);
 
-        // Seven elites (EliteMob) -> GeckoLib meshes (resolved per id by EliteGeoModel). Six converter-
-        // generated; the Dreadguard via a hand-written standard-biped geo (1.12.2 reused a vanilla ModelZombie).
+        // Seven elites (EliteMob) -> GeckoLib meshes (resolved per id by EliteGeoModel). Six converter- generated;
+        // the Dreadguard via a hand-written standard-biped geo.
         elite(renderers, handled, BossEntities.SKELETON_GOLIATH.get(), false,
             EliteArmorGeoLayer.Mode.NONE, false, 0.0F);
         elite(renderers, handled, BossEntities.REMNANT.get(), false, EliteArmorGeoLayer.Mode.NONE, false, 0.0F);
@@ -52,9 +40,8 @@ public final class BossRenderers {
         elite(renderers, handled, BossEntities.CHAGAROTH_SPAWN.get(), false, EliteArmorGeoLayer.Mode.NONE, false, 0.0F);
         elite(renderers, handled, BossEntities.DREADGUARD.get(), false, EliteArmorGeoLayer.Mode.DREADGUARD, true, 32.0F);
 
-        // The two ender-dragon-derived bosses use a Java HierarchicalModel (DragonModel), NOT GeckoLib:
-        // their 1.12.2 model is procedural (neck/tail rendered as multi-segment splines) and does not
-        // export as a coherent static mesh.
+        // The two ender-dragon-derived bosses use a Java HierarchicalModel (DragonModel), NOT GeckoLib: their model
+        // is procedural (neck/tail rendered as multi-segment splines) and does not export as a coherent static mesh.
         dragon(renderers, handled, BossEntities.DRAGON_BOSS.get(), "textures/model/boss/dragonboss.png",
             "textures/model/boss/dragonboss_eyes.png");
         dragon(renderers, handled, BossEntities.DRAGON_MINION.get(), "textures/model/elite/dragonminion.png",

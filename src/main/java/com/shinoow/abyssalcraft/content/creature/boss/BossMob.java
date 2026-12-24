@@ -28,10 +28,6 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
-// GeckoLib animatable integration (E-stage / PE-4 GeckoLib verification). GeckoLib 4.9 (1.21) dropped the
-// `.core.` segment from these two packages that 4.8 (1.20.1) still uses, and they appear in GeoEntity's
-// mandated @Override signatures -> the fork is unavoidable here (cannot be hidden in platform/). This is the
-// documented GeckoLib exception to the "//? only in platform/ + main class" rule.
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -40,12 +36,7 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
 
-/**
- * Single class over the four boss-bar bosses (owned by PD-7, Stage D2b); the {@link BossKind} is baked
- * into each {@link EntityType} factory, mirroring the PD-4 demon-animal collapse. Supplies the boss's
- * faithful attributes + a standard hostile goal set + the {@link ACBossMob} health bar. Boss-specific
- * multi-phase attacks are deferred (see {@link BossKind}).
- */
+/** One of the four bosses with a health bar. */
 public class BossMob extends ACBossMob implements GeoEntity {
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
@@ -60,7 +51,6 @@ public class BossMob extends ACBossMob implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        // Static model for the GeckoLib proof; boss animations land with the faithful mesh (PE-4b).
     }
 
     @Override
@@ -224,9 +214,7 @@ public class BossMob extends ACBossMob implements GeoEntity {
         setHealth(getMaxHealth());
     }
 
-    // Faithful boss sounds (PH-4b). Sacthoth (the shadow boss) uses its shadow hurt cry + the dedicated
-    // sacthoth death stinger; Jzahar's chants/ability shouts fire from the deferred multi-phase attacks,
-    // and Chagaroth / the dragon boss keep the vanilla boss defaults.
+    // Boss sounds. Sacthoth (the shadow boss) uses its shadow hurt cry + the dedicated sacthoth death stinger.
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
         return kind == BossKind.SACTHOTH ? ModSounds.event("shadow.hit") : super.getHurtSound(source);

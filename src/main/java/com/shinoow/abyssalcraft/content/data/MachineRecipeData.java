@@ -16,18 +16,7 @@ import net.minecraft.data.PackOutput;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
-/**
- * Emits every executable entry in the permanent 223-call legacy machine catalog using the complete
- * crystallization, transmutation and materialization schemas.
- *
- * <p>Fork-free: {@link DataProvider#run}/{@link DataProvider#saveStable} share a signature across both
- * loaders. Because the recipe folder singularised in 1.21 ({@code recipes/} -&gt; {@code recipe/}) and the
- * result item key changed ({@code "item"} -&gt; {@code "id"}), and both loaders' {@code runData} share one
- * output dir (so a loader-specific folder would be clobbered by the other loader's HashCache), this
- * provider emits <b>both</b> forms every run: {@code recipes/*.json} ({@code "item"}, read by 1.20.1) and
- * {@code recipe/*.json} ({@code "id"}, read by 1.21). Each loader reads only its own folder. Registered on
- * the server pack in {@code data/ACDataGenerators}.
- */
+/** Writes the crystallization, transmutation and materialization recipes. */
 public final class MachineRecipeData implements DataProvider {
 
     private final PackOutput packOutput;

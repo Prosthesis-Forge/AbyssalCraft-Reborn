@@ -21,10 +21,6 @@ import net.minecraft.world.level.LevelAccessor;
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
-// GeckoLib animatable integration (PE-4b faithful meshes). Same `.core`-package fork as BossMob: GeckoLib
-// 4.9 (1.21) dropped the `.core.` segment that 4.8 (1.20.1) uses, and these two appear in GeoEntity's
-// mandated @Override signatures -> the fork is unavoidable here (documented GeckoLib exception to the
-// "//? only in platform/ + main class" rule).
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -32,12 +28,7 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 
-/**
- * Single class over the eight elite bosses / boss minions without a health bar (owned by PD-7, Stage
- * D2b); the {@link EliteKind} is baked into each {@link EntityType} factory (PD-4 collapse idiom).
- * Supplies faithful attributes + a standard hostile goal set. Trading / shearing / summon-by-boss /
- * multi-part behaviours are deferred (see {@link EliteKind}).
- */
+/** One of the eight elites and boss minions. */
 public class EliteMob extends ACMob implements GeoEntity {
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
@@ -51,7 +42,7 @@ public class EliteMob extends ACMob implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        // Static faithful mesh (PE-4b); elite animations land later.
+        // Static mesh.
     }
 
     @Override
@@ -114,9 +105,8 @@ public class EliteMob extends ACMob implements GeoEntity {
         return phase == 0 || getRandom().nextFloat() + 0.01F > phase / 7.0F;
     }
 
-    // Faithful per-kind elite sounds (PH-4b). Dreadguard keeps its full idle/hit/death set; the remnant's
-    // scream is its ambient (its yes/no trade lines land with the deferred trading behaviour). Kinds without
-    // a bespoke 1.12.2 sound fall through to the vanilla mob defaults.
+    // Per-kind elite sounds. Dreadguard keeps its full idle/hit/death set; the remnant's scream is its ambient. Kinds
+    // without a bespoke sound fall through to the vanilla mob defaults.
     @Override
     protected SoundEvent getAmbientSound() {
         return switch (kind) {

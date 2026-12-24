@@ -18,18 +18,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.crafting.RecipeInput;
 *///?}
 
-/**
- * Compat base for AbyssalCraft's non-processing "data" recipes (anvil forging, rending): each carries a
- * result {@link ItemStack} plus its own extra fields, and its real matching lives in the consuming
- * machine/item -- they are enumerated via {@code getAllRecipesFor}, not vanilla container matching, so
- * {@link #matches} is a deliberate stub.
- *
- * <p>Absorbs the 1.21 {@link Recipe} rework ({@code Container} -&gt; {@code RecipeInput},
- * {@code RegistryAccess} -&gt; {@code HolderLookup.Provider}, recipe id moved to the external
- * {@code RecipeHolder}) so business subclasses in {@code content/recipe/**} stay fork-free and only
- * supply their {@link RecipeType}/{@link RecipeSerializer} and fields. Mirrors the shape of
- * {@link RecipeCompat} (the single-input processing base) for the arbitrary-shape recipes.
- */
+/** A recipe that is not matched by a crafting grid but read by the code that uses it. */
 public abstract class DataRecipeCompat implements Recipe<
         //? if forge {
         Container
@@ -53,10 +42,10 @@ public abstract class DataRecipeCompat implements Recipe<
     public record Entry<T extends DataRecipeCompat>(ResourceLocation id, T value) {}
 
     /**
-     * All recipes of {@code type} in the level's recipe manager, as plain recipe values (mirrors
-     * {@link RecipeCompat#allOfType} for the data-recipe base). Absorbs the 1.21 change where
-     * {@code getAllRecipesFor} returns {@code List<RecipeHolder<T>>} rather than {@code List<T>}. Used by
-     * the JEI integration (PJ-1) to enumerate anvil forging / rending recipes.
+     * All recipes of {@code type} in the level's recipe manager, as plain recipe values (mirrors {@link
+     * RecipeCompat#allOfType} for the data-recipe base). Absorbs the 1.21 change where {@code getAllRecipesFor}
+     * returns {@code List<RecipeHolder<T>>} rather than {@code List<T>}. Used by the JEI integration to enumerate
+     * anvil forging / rending recipes.
      */
     public static <T extends DataRecipeCompat> java.util.List<T> allOfType(Level level, RecipeType<T> type) {
         //? if forge {

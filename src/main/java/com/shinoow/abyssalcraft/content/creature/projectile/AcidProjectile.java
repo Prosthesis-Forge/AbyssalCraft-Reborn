@@ -22,10 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 
-/**
- * Acid projectile (1.12.2 {@code acidprojectile}), spat by shoggoths. Faithful vanilla flight via
- * {@link ThrowableProjectile}; restores armor-piercing acid damage, armor corrosion and block melting.
- */
+/** Acid spat by shoggoths: ignores armor, corrodes it and melts blocks. */
 public class AcidProjectile extends ACThrowableProjectile {
 
     public AcidProjectile(EntityType<? extends ThrowableProjectile> type, Level level) {

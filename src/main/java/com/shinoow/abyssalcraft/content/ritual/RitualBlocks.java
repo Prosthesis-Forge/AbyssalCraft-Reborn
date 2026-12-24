@@ -6,7 +6,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -19,12 +18,7 @@ import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.block.BlockFactory;
 
-/**
- * Ritual block content (owned by content/block/ritual): the ritual altar (this commit) and its ring
- * pedestals (added next). The altar consumes the held Necronomicon's PE (CR-58/59) + the pedestals'
- * offerings to run a {@link com.shinoow.abyssalcraft.core.ritual.Ritual} (PS-6). Registrars attach to
- * the MOD bus through {@link com.shinoow.abyssalcraft.content.ModRegistries#ALL}.
- */
+/** The ritual altars and pedestals. */
 public final class RitualBlocks {
 
     private RitualBlocks() {}

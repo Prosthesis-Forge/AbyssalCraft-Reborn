@@ -36,16 +36,7 @@ import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 
-/**
- * JEI plugin (owned by PP-5) -- pilot integration for the three processing machines.
- *
- * <p>Auto-discovered by JEI via {@link JeiPlugin} (never listed in mods.toml), so when JEI is absent
- * this class is simply never loaded and the mod carries no runtime dependency on it -- nothing outside
- * this package references it. Registers one recipe category + catalyst per machine (crystallizer /
- * materializer / transmutator). The JEI API used here has identical signatures on
- * the Forge-1.20.1 (JEI 15) and NeoForge-1.21.1 (JEI 19) artifacts (verified by javap), so this
- * integration is loader-fork-free; recipe enumeration is absorbed by {@link DataRecipeCompat}.
- */
+/** The JEI plugin. JEI finds it by its annotation, so nothing else may refer to this package. */
 @JeiPlugin
 public class ACJEIPlugin implements IModPlugin {
 
@@ -57,7 +48,7 @@ public class ACJEIPlugin implements IModPlugin {
     private static final RecipeType<TransmutationRecipe> TRANSMUTATION_JEI =
         RecipeType.create(ModInfo.MOD_ID, "transmutation", TransmutationRecipe.class);
 
-    /** Anvil forging (PJ-1): a distinct recipe class ({@link AnvilForgingRecipe}), so its own JEI type + category. */
+    /** Anvil forging: a distinct recipe class ({@link AnvilForgingRecipe}), so its own JEI type + category. */
     private static final RecipeType<AnvilForgingRecipe> ANVIL_JEI =
         RecipeType.create(ModInfo.MOD_ID, "anvil_forging", AnvilForgingRecipe.class);
     private static final RecipeType<FuelRecipe> CRYSTALLIZER_FUEL_JEI =

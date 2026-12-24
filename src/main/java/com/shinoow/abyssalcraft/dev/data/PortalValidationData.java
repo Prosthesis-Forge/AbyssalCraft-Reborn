@@ -7,7 +7,6 @@ import net.minecraft.data.DataProvider;
 
 import com.shinoow.abyssalcraft.dev.validation.PortalSelfTest;
 
-/** Datagen entry point for permanent RR-PORTAL invariants. */
 public final class PortalValidationData implements DataProvider {
 
     @Override

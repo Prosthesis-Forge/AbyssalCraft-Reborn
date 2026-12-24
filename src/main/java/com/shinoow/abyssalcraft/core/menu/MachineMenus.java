@@ -9,10 +9,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Machine menu types (owned by PP-1). One example type built through {@link MenuCompat} to prove the
- * menu-registration path across both loaders; P2 machine screens reuse {@link MachineMenu}.
- */
+/** Machine menu types. */
 public final class MachineMenus {
 
     private MachineMenus() {}

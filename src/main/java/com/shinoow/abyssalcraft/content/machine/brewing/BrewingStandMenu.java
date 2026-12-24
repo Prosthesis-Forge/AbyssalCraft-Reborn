@@ -16,13 +16,7 @@ import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 
-/**
- * Sequential Brewing Stand menu (owned by PC-8, Stage C2a).
- *
- * <p>Ports the 1.12.2 {@code ContainerSequentialBrewingStand} slot layout (three potion slots, an
- * ingredient, fuel, and the three transfer-out slots on the right) on the PC-3 {@link ContainerMenuBase}
- * with the brew-time / fuel {@link ContainerData} for the screen.
- */
+/** Menu of the sequential brewing stand. */
 public class BrewingStandMenu extends ContainerMenuBase {
 
     private static final int BREW_DURATION = 400;

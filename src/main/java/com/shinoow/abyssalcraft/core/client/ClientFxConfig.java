@@ -6,7 +6,6 @@ import java.util.function.DoubleSupplier;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.Platform;
 
-/** Live, headless-testable mapping for the RR-CLIENT-FX configuration contract. */
 public final class ClientFxConfig {
 
     public enum Dimension {

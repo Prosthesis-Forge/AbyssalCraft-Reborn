@@ -33,15 +33,7 @@ import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.creature.network.EvilSheepMessage;
 import com.shinoow.abyssalcraft.platform.entity.ShearableCompat;
 
-/**
- * Evil animal (owned by PD-4, Stage D2a) -- a hostile farm animal (ported from 1.12.2
- * {@code EntityEvilAnimal} + its four subclasses) that, when it dies, transforms into the matching
- * {@link DemonAnimal} (the signature "evil begets demon" mechanic). Shares the fire-immune melee body of
- * {@link DemonAnimal}; species looks/sounds/health come from {@link AnimalKind}.
- *
- * <p>The death transform honors its config and the Shoggoth-kill exception; shearing always transforms,
- * matching the legacy distinction between death and shearing paths.
- */
+/** A hostile farm animal that turns into its demon form when it is killed or sheared. */
 public class EvilAnimal extends ACMob implements ShearableCompat {
 
     private final AnimalKind kind;

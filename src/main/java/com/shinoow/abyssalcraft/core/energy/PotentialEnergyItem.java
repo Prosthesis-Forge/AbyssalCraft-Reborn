@@ -10,7 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
-/** Minimal faithful PE storage shared by the cage and tiered Staff of Rending items. */
+/** An item that stores energy and shows how much. */
 public class PotentialEnergyItem extends ItemCompat implements IEnergyContainerItem {
 
     private final int maxEnergy;

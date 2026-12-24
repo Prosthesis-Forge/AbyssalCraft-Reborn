@@ -8,9 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 
 /**
- * Server &rarr; client: start the client-side animation of ritual {@code id} at {@code pos} with the
- * given {@code sacrifice} count and {@code timerMax} duration (owned by PS-1). Serialization is
- * faithful; the animation is deferred until the ritual system is ported (PS-6).
+ * Server &rarr; client: start the client-side animation of ritual {@code id} at {@code pos} with the given {@code
+ * sacrifice} count and {@code timerMax} duration.
  */
 public class RitualStartMessage implements NetworkChannel.ACPacket {
 

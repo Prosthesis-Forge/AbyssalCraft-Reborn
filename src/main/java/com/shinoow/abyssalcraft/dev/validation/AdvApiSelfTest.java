@@ -19,7 +19,6 @@ import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
-/** Permanent datagen invariants for RR-ADV-API advancement resources and knowledge storage. */
 public final class AdvApiSelfTest {
 
     private AdvApiSelfTest() {}

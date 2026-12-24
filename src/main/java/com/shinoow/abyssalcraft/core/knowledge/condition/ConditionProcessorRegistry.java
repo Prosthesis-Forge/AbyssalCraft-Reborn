@@ -15,15 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 
-/**
- * Registry of {@link IConditionProcessor}s keyed by {@link IUnlockCondition#getType()} (owned by PS-8),
- * faithful to the 1.12.2 {@code api.knowledge.condition.ConditionProcessorRegistry}. The built-in processors
- * for the string-list condition types are registered on construction (modernised out of the 1.12.2
- * {@code MiscHandler} into the registry itself, so PS-8 needs no mod-init hook).
- *
- * <p>The two predicate processors resolve persisted resource ids through the live registries before applying
- * their catalog predicates. This keeps stale or malformed ids from satisfying a condition after reconnect.
- */
+/** Knows how to check each type of unlock condition. */
 public final class ConditionProcessorRegistry {
 
     private static final Logger LOGGER = LogUtils.getLogger();

@@ -17,27 +17,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-/**
- * Faithful renderers for the projectile family (PD-6) -- owned by PE-4, Stage E2, following the E2
- * dispatch idiom (register real renderers, mark their {@code EntityType}s handled so the E1 placeholder
- * skips them).
- *
- * <p>The Coralium Arrow reuses the vanilla arrow geometry with its 1.12.2 texture. Acid and Dreaded
- * Charge use camera-facing sprites, while Dread Slug and Ink use fixed item renderers. No stand-in
- * renderer remains in this family.
- */
+/** Renderers of the projectiles. */
 public final class ProjectileRenderers {
 
     private ProjectileRenderers() {}
 
     public static void register(EntityRendererCompat.Renderers renderers, Set<EntityType<?>> handled) {
-        // Faithful: vanilla arrow geometry + AC texture.
         EntityType<?> arrow = ProjectileEntities.CORALIUM_ARROW.get();
         EntityRendererProvider<CoraliumArrow> arrowProvider = CoraliumArrowRenderer::new;
         renderers.register(arrow, arrowProvider);
         handled.add(arrow);
 
-        // Faithful sprite/item equivalents of the 1.12.2 projectile renderers.
+        // Sprite/item equivalents of projectile renderers.
         billboard(renderers, handled, ProjectileEntities.ACID_PROJECTILE.get(),
             ACRef.id("textures/model/coralium_fireball.png"), 0.75F);
         fixedItem(renderers, handled, ProjectileEntities.DREAD_SLUG.get(),

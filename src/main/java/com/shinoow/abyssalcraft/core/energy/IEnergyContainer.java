@@ -1,11 +1,6 @@
 package com.shinoow.abyssalcraft.core.energy;
 
-/**
- * A block entity that can hold Potential Energy (owned by PS-5), faithful to the 1.12.2
- * {@code api.energy.IEnergyContainer}. Modernised off the loader capability machinery (like PC-4's
- * {@code ItemTransferHost}): the energy value lives on the block entity, so the "container" is queried
- * fork-free with {@code level.getBlockEntity(pos) instanceof IEnergyContainer}.
- */
+/** A block entity that holds energy. */
 public interface IEnergyContainer {
 
     /** The Potential Energy currently stored. */

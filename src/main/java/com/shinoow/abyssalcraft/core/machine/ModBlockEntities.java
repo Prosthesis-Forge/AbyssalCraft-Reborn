@@ -8,19 +8,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * General block-entity type registry (owned by PC-1, Stage C1).
- *
- * <p>Aggregation point for the reusable framework BE bases ({@link DirectionalBlockEntity} /
- * {@link InventoryBlockEntity}) and future non-machine block entities. The three pilot machines keep
- * their own per-module registrars ({@code MachineBlockEntities} + crystallizer/materializer/
- * transmutator); concrete BEs supply their own blocks and register their own subtypes over these
- * bases. Attached to the MOD bus via {@link ModRegistries#ALL}.
- *
- * <p>The two example types below are block-less smoke tests proving the framework bases register on
- * both loaders (mirroring the PP-1 pattern -- {@code build(null)} = no datafixer type, valid blocks
- * added when a concrete BE claims the base).
- */
+/** Block entity types of the shared bases. */
 public final class ModBlockEntities {
 
     private ModBlockEntities() {}

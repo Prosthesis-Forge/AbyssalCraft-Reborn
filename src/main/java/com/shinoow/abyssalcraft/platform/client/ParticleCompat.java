@@ -14,7 +14,7 @@ import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 *///?}
 
-/** Registers the sprite providers of particles. */
+/** Registers what draws the particles. */
 public final class ParticleCompat {
 
     private ParticleCompat() {}
@@ -25,10 +25,7 @@ public final class ParticleCompat {
                                                             ParticleEngine.SpriteParticleRegistration<T> registration);
     }
 
-    /**
-     * Attach the client particle-provider listener to the MOD bus. The callback fires inside the
-     * {@code RegisterParticleProvidersEvent} with a fork-free sink.
-     */
+    /** The callback fires inside the {@code RegisterParticleProvidersEvent} with a sink. */
     public static void attach(IEventBus modBus, Consumer<Providers> registrar) {
         modBus.addListener((RegisterParticleProvidersEvent event) ->
             registrar.accept(new Providers() {

@@ -14,11 +14,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Sequential Brewing Stand registration (owned by PC-8, Stage C2a): block + block-item + BE type +
- * menu type. Brewing uses vanilla potion recipes (via {@code PotionBrewingCompat}), so no custom
- * recipe type. Attached to the MOD bus via {@code ModRegistries.ALL}.
- */
+/** Block, block entity and menu of the sequential brewing stand. */
 public final class BrewingStands {
 
     private BrewingStands() {}

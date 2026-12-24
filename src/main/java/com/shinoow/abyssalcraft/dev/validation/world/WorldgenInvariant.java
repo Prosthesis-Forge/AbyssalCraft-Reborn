@@ -5,7 +5,6 @@ import java.util.concurrent.CompletableFuture;
 import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
 import com.shinoow.abyssalcraft.dev.validation.WorldgenResourceAudit;
 
-/** Deterministic, world-independent RR-WORLD checks executed by datagen. */
 public final class WorldgenInvariant {
 
     private static final int[][] SAMPLE_POINTS = {

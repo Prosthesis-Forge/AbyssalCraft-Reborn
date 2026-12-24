@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.core.config;
 
 import java.util.Set;
 
-/** Permanent RR-CONTENT ten-key config matrix. */
 public final class ContentConfigMatrixSelfTest {
 
     private ContentConfigMatrixSelfTest() {}

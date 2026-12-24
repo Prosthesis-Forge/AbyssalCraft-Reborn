@@ -12,7 +12,6 @@ import com.shinoow.abyssalcraft.core.energy.DeityType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
-/** Frozen four-state audit for all twenty-seven disruptions registered by 1.12.2. */
 public final class DisruptionAudit {
 
     public static final Set<String> MIGRATED = Set.of(

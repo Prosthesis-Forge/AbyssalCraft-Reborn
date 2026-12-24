@@ -10,7 +10,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-
 public final class CrystalBagMenu extends AbstractContainerMenu {
 
     private static final int COLUMNS = 9;

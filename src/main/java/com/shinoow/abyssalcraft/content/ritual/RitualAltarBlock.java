@@ -18,13 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * Ritual altar block (owned by content/block/ritual): the centre of the ritual multiblock. Holds a
- * {@link RitualAltarBlockEntity} and, on a right click with the Necronomicon, performs the ritual matching
- * its ring pedestals' offerings (see the block entity). Interaction fork lives in
- * {@link InteractiveBlockCompat}; {@code EntityBlock} is vanilla-shared, so this block carries no
- * {@code //?}. No ticker -- the pilot ritual completes instantly on use.
- */
+/** The centre of a ritual. A right click with a Necronomicon starts the ritual that fits the offerings around it. */
 public class RitualAltarBlock extends InteractiveBlockCompat implements EntityBlock {
 
     public RitualAltarBlock(BlockBehaviour.Properties properties) {

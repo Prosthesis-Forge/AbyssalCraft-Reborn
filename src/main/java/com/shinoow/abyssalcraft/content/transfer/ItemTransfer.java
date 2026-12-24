@@ -12,17 +12,7 @@ import net.minecraft.world.level.Level;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess.ItemView;
 
-/**
- * Item-transfer engine (owned by PC-4): the transfer logic of the AbyssalCraft item-transport system.
- *
- * <p>Moves filtered items between two inventories exposed as neutral {@link ItemView}s -- obtained
- * either from a loader item-handler capability ({@link CapabilityAccess#itemView}) or from a vanilla
- * {@link com.shinoow.abyssalcraft.content.transfer.ContainerItemView Container}. Fully vanilla /
- * fork-free: the only loader divergence (the {@code IItemHandler} package + the item-stacking check)
- * is hidden in {@code platform/CapabilityAccess} and {@code platform/ContainerCompat}. Host block
- * entities (spirit altar / state transformer / rending pedestal, later stages) drive this via
- * {@link #run} once per tick.
- */
+/** Moves filtered items along the routes of a host. */
 public final class ItemTransfer {
 
     private ItemTransfer() {}
@@ -93,9 +83,9 @@ public final class ItemTransfer {
     }
 
     /**
-     * Dev self-check exercising the fork-free engine over two {@link SimpleContainer}s (no capability
-     * needed): fill a source slot with 64 cobblestone, move 40, and verify source/destination counts.
-     * Returns a single-line PASS/FAIL result for logging.
+     * Dev self-check exercising the engine over two {@link SimpleContainer}s (no capability needed): fill a source
+     * slot with 64 cobblestone, move 40, and verify source/destination counts. Returns a single-line PASS/FAIL result
+     * for logging.
      */
     public static String selfTest() {
         SimpleContainer source = new SimpleContainer(3);

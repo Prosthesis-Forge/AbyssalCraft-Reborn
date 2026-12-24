@@ -8,11 +8,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/**
- * A life-drain spell (pilot, owned by PS-7): damages the target and heals the caster for the same amount.
- * Faithful to the 1.12.2 {@code LIFE_DRAIN} spell, a representative {@link EntityTargetSpell}. Fork-free
- * effect (vanilla {@code hurt}/{@code heal}/{@code damageSources().magic()}).
- */
 public final class LifeDrainSpell extends EntityTargetSpell {
 
     public LifeDrainSpell(String id, int bookType, float requiredEnergy, ItemStack... reagents) {

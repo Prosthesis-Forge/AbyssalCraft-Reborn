@@ -23,7 +23,6 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.resources.ResourceLocation;
 
-/** Datagen entry point for permanent R6 RR-ASSET-LANG invariants. */
 public final class LangValidationData implements DataProvider {
 
     private static final List<String> LANGUAGES = List.of(

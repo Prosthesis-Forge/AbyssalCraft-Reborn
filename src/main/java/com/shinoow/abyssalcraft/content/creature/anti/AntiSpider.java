@@ -10,10 +10,10 @@ import net.minecraft.world.level.Level;
 import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
 
 /**
- * Anti-matter Spider (owned by PD-3, Stage D2a).
+ * Anti-matter Spider.
  *
- * <p>Extends vanilla {@link Spider}, inheriting wall-climbing, leaping, day-neutral aggression, and the
- * skeleton jockey. Drops string + {@code anti_spider_eye} (loot table {@code entities/antispider}).
+ * <p>Extends vanilla {@link Spider}, inheriting wall-climbing, leaping, day-neutral aggression, and the skeleton
+ * jockey. Drops string + {@code anti_spider_eye} (loot table {@code entities/antispider}).
  */
 public class AntiSpider extends Spider implements AntiEntity {
 

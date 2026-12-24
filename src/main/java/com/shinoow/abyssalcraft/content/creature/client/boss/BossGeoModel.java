@@ -11,17 +11,12 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.core.animation.AnimationState;
 
-/**
- * GeckoLib model for the bar-bosses Jzahar and Sacthoth (id {@code shadowboss}) -- owned by PE-4b. Resolves
- * the converter-generated mesh ({@code geo/entity/<id>.geo.json}) and the faithful 1.12.2 texture per entity
- * id, so one model instance serves both. Chagaroth keeps its dedicated {@link ChagarothGeoModel} (the first,
- * user-verified mesh); the Abyssal Dragon uses a Java model ({@code DragonRenderer}), not GeckoLib.
- */
+/** Model, texture and animation of J'zahar and Sacthoth. */
 public class BossGeoModel extends GeoModel<BossMob> {
 
     private static final ResourceLocation ANIMATION = ACRef.id("animations/entity/empty.animation.json");
 
-    /** Boss id -> faithful texture (paths are not uniform, so mapped explicitly). */
+    /** Boss id -> texture (paths are not uniform, so mapped explicitly). */
     private static final Map<String, ResourceLocation> TEXTURES = Map.of(
         "jzahar", ACRef.id("textures/model/boss/jzahar.png"),
         "shadowboss", ACRef.id("textures/model/boss/sacthoth.png"));

@@ -11,7 +11,6 @@ import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 *///?}
 
-/** Loader registration for sided item handlers owned by RR-MENU-HOST. */
 public final class MenuHostCapabilityCompat {
 
     private static boolean attached;

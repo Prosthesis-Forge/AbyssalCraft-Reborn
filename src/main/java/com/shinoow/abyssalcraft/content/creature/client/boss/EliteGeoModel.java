@@ -12,14 +12,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.core.animation.AnimationState;
 
-/**
- * GeckoLib model for seven elites (owned by PE-4b): Skeleton Goliath (id {@code gskeleton}), Remnant,
- * Shub Offspring, Gatekeeper Minion (id {@code jzaharminion}), Chagaroth's Fist, Spawn of Chagaroth (id
- * {@code chagarothspawn}) and the Dreadguard. Resolves the mesh + faithful 1.12.2 texture per entity id,
- * so one model serves all seven. Six use converter-generated meshes; the Dreadguard uses a hand-written
- * standard-biped geo ({@code dreadguard.geo.json}, 64x32 UVs) because its 1.12.2 render reused a vanilla
- * {@code ModelZombie}. The Dragon Minion uses a Java model ({@code DragonRenderer}), not GeckoLib.
- */
+/** Model, texture and animation of the elites. */
 public class EliteGeoModel extends GeoModel<EliteMob> {
 
     private static final ResourceLocation ANIMATION = ACRef.id("animations/entity/empty.animation.json");

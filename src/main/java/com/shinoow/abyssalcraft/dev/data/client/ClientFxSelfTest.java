@@ -27,14 +27,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
- * Permanent classpath-resource invariants for RR-CLIENT-FX (sky / particle / sound).
- *
- * <p>Asserts the three dimension skybox textures + twelve {@code clientvars.json} tint channels, the three
- * custom particle descriptors with their sprites, every registered
- * sound event's {@code sounds.json} entry + referenced {@code .ogg} + AbyssalCraft subtitle key, and that
- * each ritual manifest still exposes an eight-slot offering layout (the ItemRitual particle display source).
- * PEStream delivery remains owned by RR-NET; its dedicated particle resource and legacy line density are
- * validated here.
+ * Asserts the three dimension skybox textures + twelve {@code clientvars.json} tint channels, the three custom
+ * particle descriptors with their sprites, every registered sound event's {@code sounds.json} entry + referenced
+ * {@code.ogg} + AbyssalCraft subtitle key, and that each ritual manifest still exposes an eight-slot offering layout
+ * (the ItemRitual particle display source).
  */
 public final class ClientFxSelfTest {
 

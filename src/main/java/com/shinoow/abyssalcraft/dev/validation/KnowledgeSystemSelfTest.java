@@ -43,7 +43,6 @@ import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
 import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
 
-/** Permanent datagen invariants for the RR-KNOWLEDGE catalog and store. */
 public final class KnowledgeSystemSelfTest {
 
     private KnowledgeSystemSelfTest() {}

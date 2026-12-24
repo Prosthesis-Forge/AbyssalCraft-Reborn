@@ -17,16 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 
-/**
- * Faithful-enough renderers for the misc non-living family (PD-6) -- owned by PE-4, Stage E2, following
- * the E2 dispatch idiom (register real renderers, mark their {@code EntityType}s handled so the E1
- * placeholder skips them).
- *
- * <p>The two item entities (spirit item / gatekeeper essence) reuse the vanilla {@link ItemEntityRenderer}
- * (faithful successor to 1.12.2 {@code RenderEntityItem}). The effect/logic bodies (black hole, implosion,
- * compass tentacle, the two portals, the two primed ODBs, the tracker) use dedicated billboard, model,
- * or fuse-aware renderers; no stand-in renderer remains in this family.
- */
+/** Renderers of the entities that are not creatures. */
 public final class MiscRenderers {
 
     private MiscRenderers() {}

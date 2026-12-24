@@ -13,7 +13,7 @@ import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 *///?}
 
-/** Registers the look of the sky of each dimension. The id is the {@code effects} of the dimension type. */
+/** Registers fog and sky of dimensions. */
 public final class DimensionEffectsCompat {
 
     private DimensionEffectsCompat() {}
@@ -23,10 +23,7 @@ public final class DimensionEffectsCompat {
         void register(ResourceLocation key, DimensionSpecialEffects effects);
     }
 
-    /**
-     * Attach the client dimension-effects listener to the MOD bus. The callback fires inside the
-     * {@code RegisterDimensionSpecialEffectsEvent} with a fork-free sink.
-     */
+    /** The callback fires inside the {@code RegisterDimensionSpecialEffectsEvent} with a sink. */
     public static void attach(IEventBus modBus, Consumer<Effects> registrar) {
         modBus.addListener((RegisterDimensionSpecialEffectsEvent event) ->
             registrar.accept(event::register));

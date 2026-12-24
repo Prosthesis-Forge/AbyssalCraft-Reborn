@@ -12,10 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Client &rarr; server: request opening the spellbook GUI for the sender (owned by PS-1). Carries no
- * payload. Opening the menu is deferred until the spellbook GUI is ported.
- */
+/** Client &rarr; server: request opening the spellbook GUI for the sender. Carries no payload. */
 public class OpenSpellbookMessage implements NetworkChannel.ACPacket {
 
     public OpenSpellbookMessage() {}

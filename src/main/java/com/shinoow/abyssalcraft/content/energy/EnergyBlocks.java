@@ -19,13 +19,7 @@ import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.EnergyBlockKind;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 
-/**
- * Energy block content (owned by content/block/energy): the PE source that fills the energy items
- * (CR-58), unblocking the energy branch. The pilot deity statue charges nearby players' energy items on
- * tick (faithful 1.12.2 worship). The rest of the network -- pedestal / collector / container / relay
- * plus amplifiers / multiblock -- is the PS-5b follow-up. Registrars attach to the MOD bus through
- * {@link com.shinoow.abyssalcraft.content.ModRegistries#ALL}.
- */
+/** The blocks and block entities of the energy network. */
 public final class EnergyBlocks {
 
     private EnergyBlocks() {}
@@ -37,7 +31,7 @@ public final class EnergyBlocks {
     public static final ModRegistrar<MenuType<?>> MENUS =
         ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
-    /** Pilot deity statue -- the PE source. Stores its deity for the deferred deity-filtered network. */
+    /** Pilot deity statue -- the PE source. */
     public static final Supplier<Block> DEITY_STATUE = BLOCKS.register("deity_statue", () ->
         new DeityStatueBlock(BlockBehaviour.Properties.of().strength(3.5F).noOcclusion(), DeityType.CTHULHU));
 

@@ -19,15 +19,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * The spell casting glue (owned by PS-7), faithful to the 1.12.2 {@code api.spell.SpellUtils}: it draws the
- * spell's Potential Energy from a held energy item ({@link IEnergyContainerItem}, delivered CR-58) and
- * applies the effect. This is the piece the ItemStack-NBT fork (CR-58) unblocked.
- *
- * <p>Entity scrolls may provide a client target through {@code MobSpellMessage}, but this class always
- * revalidates it server-side and falls back to a server ray trace. This keeps packet loss harmless and
- * prevents clients from choosing costs, quality, spell ids or out-of-range targets.
- */
+/** Casts spells. The server checks the target a client names and looks for one itself if it does not hold. */
 public final class SpellUtils {
 
     private static final float DEFAULT_RANGE = 16.0F;

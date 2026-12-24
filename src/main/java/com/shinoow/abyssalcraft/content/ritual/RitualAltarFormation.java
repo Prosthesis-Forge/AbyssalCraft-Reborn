@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Faithful material-ring conversion used by the Necronomicon create-altar action. */
+/** Turns a ring of material blocks into a ritual altar with its pedestals. */
 public final class RitualAltarFormation {
 
     public static final List<BlockPos> PEDESTAL_OFFSETS = List.of(

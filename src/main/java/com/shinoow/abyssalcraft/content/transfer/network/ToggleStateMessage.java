@@ -13,11 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * Client &rarr; server: toggle the running state of the item-transfer host block-entity at {@code pos}
- * (owned by PS-1). Targets the ported PC-4 {@code ItemTransferHost}; the handler wiring (fetch the BE,
- * flip running) is left to the transfer-host consumer task so this message stays free of a BE lookup.
- */
+/** Client &rarr; server: toggle the running state of the item-transfer host block-entity at {@code pos}. */
 public class ToggleStateMessage implements NetworkChannel.ACPacket {
 
     private final BlockPos pos;

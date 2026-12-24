@@ -11,10 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * Client &rarr; server: extinguish a mimic-fire block at {@code pos} (owned by PS-1). Serialization is
- * faithful; the effect (extinguish + sound) is deferred until the mimic-fire block is ported.
- */
+/** Client &rarr; server: extinguish a mimic-fire block at {@code pos}. */
 public class FireMessage implements NetworkChannel.ACPacket {
 
     private final BlockPos pos;

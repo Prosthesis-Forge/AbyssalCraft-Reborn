@@ -8,13 +8,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/**
- * The Shadow Ghoul (owned by PD-5, Stage D2a).
- *
- * <p>Faithful port of 1.12.2 {@code EntityShadowGhoul}: 35 health, 6 attack damage, immune to poison,
- * drops shadow ghoul flesh (loot table {@code entities/shadow_ghoul}). The SHADOW creature typing and
- * the ambient shadow particles are deferred with the mob-type/particle subsystems.
- */
+/** Shadow ghoul, immune to poison. */
 public class ShadowGhoul extends AbstractGhoul {
 
     public ShadowGhoul(EntityType<? extends Monster> type, Level level) {

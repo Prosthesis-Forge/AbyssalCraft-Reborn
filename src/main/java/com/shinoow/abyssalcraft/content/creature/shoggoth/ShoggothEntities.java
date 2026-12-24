@@ -14,18 +14,7 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 
-/**
- * Shoggoth family registry (owned by PD-5, Stage D2a).
- *
- * <p>Registers the three shoggoth {@link EntityType}s + their spawn eggs, publishes each mob's
- * attribute supplier (via {@link EntityAttributeCompat}) and its ground/darkness spawn-placement rule
- * (via {@link SpawnPlacementCompat}). Both registrars attach to the MOD bus through
- * {@code ModRegistries.ALL}.
- *
- * <p>Natural spawning is data-driven: Abyssal Wasteland biomes own their spawner entries directly,
- * while loader-specific {@code biome_modifier/spawn_shoggoth.json} files add the family to the other
- * dimensions. Loot lives in {@code loot_tables/entities/*} (dual-pathed for 1.20.1 / 1.21).
- */
+/** The shoggoths, their attributes, spawn rules and spawn eggs. */
 public final class ShoggothEntities {
 
     private ShoggothEntities() {}

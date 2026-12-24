@@ -11,7 +11,6 @@ import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -28,12 +27,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
-/**
- * The Depths Ghoul (owned by PD-5, Stage D2a).
- *
- * <p>Faithful port of 1.12.2 {@code EntityDepthsGhoul}: 35 health, 6 attack damage, four named
- * variants, a rare baby form, underwater breathing and coralium plague on hit.
- */
+/** Depths ghoul: four named variants, a rare baby form, breathes under water and spreads the coralium plague. */
 public class DepthsGhoul extends AbstractGhoul {
 
     private static final EntityDataAccessor<Integer> TYPE =

@@ -17,13 +17,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
-/**
- * Deity statue block (pilot PE source, owned by content/block/energy). Holds a ticking
- * {@link DeityStatueBlockEntity} that charges nearby players' energy items (the faithful 1.12.2 statue
- * worship). The {@link DeityType} is stored for the deferred deity-filtered amplifiers / disruptions
- * (PS-5b); the pilot is always-charging (no activation ceremony). {@code EntityBlock} is vanilla-shared,
- * so this block carries no {@code //?} fork.
- */
+/** A statue of a Great Old One that charges the energy items of players near it. */
 public class DeityStatueBlock extends Block implements EntityBlock {
 
     private final DeityType deity;
@@ -34,7 +28,7 @@ public class DeityStatueBlock extends Block implements EntityBlock {
         registerDefaultState(stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
     }
 
-    /** The deity this statue channels (used by the deferred deity-filtered amplifiers / disruptions). */
+    /** The deity this statue channels. */
     public DeityType deity() {
         return deity;
     }

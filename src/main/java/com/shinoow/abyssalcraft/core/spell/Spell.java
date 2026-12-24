@@ -10,16 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/**
- * Base of a Necronomicon spell (owned by PS-7), faithful to the 1.12.2 {@code api.spell.Spell}:
- * an inscribable/castable action with a book-tier gate, a required Potential Energy amount (drawn from
- * an energy-holding item, PS-5), a set of inscription reagents, a required scroll quality and an optional
- * parent spell. Concrete subtypes decide the effect in {@link #castSpellServer}/{@link #castSpellClient}.
- *
- * <p>The knowledge gate (1.12.2 {@code IResearchable}) is decoupled here to an optional research id, so
- * PS-7 does not depend on the parallel knowledge subsystem (PS-8); PS-8 reads {@link #researchId()} to gate
- * the spell. The required energy is checked against the caster's energy item (PS-5) by the deferred cast glue.
- */
+/** What a spell needs and what it does. */
 public abstract class Spell {
 
     private final String id;
@@ -92,7 +83,7 @@ public abstract class Spell {
         return this;
     }
 
-    /** Gate this spell behind a research id (PS-8). */
+    /** Gate this spell behind a research id. */
     public Spell setResearch(ResourceLocation researchId) {
         this.researchId = researchId;
         return this;
@@ -144,7 +135,7 @@ public abstract class Spell {
         return glyph;
     }
 
-    /** Optional knowledge/research gate id (read by PS-8), or {@code null}. */
+    /** Optional knowledge/research gate id, or {@code null}. */
     public ResourceLocation researchId() {
         return researchId;
     }

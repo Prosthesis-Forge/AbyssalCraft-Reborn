@@ -5,7 +5,6 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Read-only datagen entry point for the complete R6 RR-ASSET catalog. */
 public final class AssetCatalogValidationData implements DataProvider {
 
     @Override

@@ -47,23 +47,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.slf4j.Logger;
 
-/**
- * Ritual altar block entity (owned by content/block/ritual): the ritual hub that consumes the PE it drains
- * from the held Necronomicon (CR-58) and the offerings on its surrounding pedestals to complete a
- * {@link Ritual} (PS-6). Faithful to the 1.12.2 {@code TileEntityRitualAltar} core: a right click with the
- * Necronomicon gathers the eight ring pedestals' offerings, resolves the ritual via {@link RitualRegistry},
- * checks the book holds enough Potential Energy, then consumes the PE + offerings and runs the ritual.
- *
- * <p>Faithful-simplified (deferred to PS-6b): the timed chant/particle ceremony with PE drained over the
- * ritual duration, the living sacrifice, the research gate, and the disruption-on-failure -- the pilot
- * completes instantly once the offerings + PE are satisfied.
- */
 public class RitualAltarBlockEntity extends ACBlockEntity implements RitualHost {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final int MAX_RITUAL_TICKS = 200;
 
-    /** The eight ring pedestal offsets relative to the altar (faithful 1.12.2 {@code RitualUtil.PEDESTAL_POSITIONS}). */
+    /** The eight ring pedestal offsets relative to the altar. */
     private static final List<BlockPos> PEDESTAL_OFFSETS = List.of(
         new BlockPos(-3, 0, 0), new BlockPos(0, 0, -3),
         new BlockPos(3, 0, 0), new BlockPos(0, 0, 3),

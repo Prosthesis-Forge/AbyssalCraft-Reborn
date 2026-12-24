@@ -12,17 +12,8 @@ import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 import com.shinoow.abyssalcraft.platform.datagen.ItemModelGen;
 
 /**
- * Item-model datagen (owned by PK-3). Iterates every registered {@code abyssalcraft} {@link Item} and
- * emits a missing item model so items stop rendering as the missing-model marker:
- * <ul>
- *   <li>{@link SpawnEggItem} &rarr; the vanilla {@code item/template_spawn_egg} (tinted by the egg's colours);</li>
- *   <li>{@link BlockItem} &rarr; owned by a same-id registered block and its block datagen;</li>
- *   <li>everything else &rarr; a flat {@code item/generated} model with {@code layer0 = abyssalcraft:item/<id>}.</li>
- * </ul>
- *
- * <p>Items whose model is already shipped (hand-migrated under {@code models/item/} in resources) are
- * skipped via the inherited {@code existingFileHelper}, so this never clobbers a bespoke model. Every
- * registered item must resolve to one of these owners; an untextured non-block item fails runData.
+ * Writes a flat item model for every item that has neither a model of its own nor a block. Generation fails when such
+ * an item has no texture.
  */
 public final class ModelItemData extends ItemModelGen {
 
@@ -43,7 +34,6 @@ public final class ModelItemData extends ItemModelGen {
                 continue;
             }
             auditedItems++;
-            // Do not clobber a hand-migrated model already present in resources.
             if (existingFileHelper.exists(id, PackType.CLIENT_RESOURCES, ".json", "models/item")) {
                 ownedModels++;
                 continue;

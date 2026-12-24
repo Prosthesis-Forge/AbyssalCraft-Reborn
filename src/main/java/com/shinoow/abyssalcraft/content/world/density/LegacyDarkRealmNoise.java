@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.content.world.density;
 import java.util.Arrays;
 import java.util.Random;
 
-/** Deterministic offline reconstruction of the 1.12.2 Dark Realm fixed-noise carve pass. */
+/** The noise that carves the Dark Realm. */
 public final class LegacyDarkRealmNoise {
 
     public static final long FIXED_SEED = 1_251_393_890L;

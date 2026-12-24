@@ -20,10 +20,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 /**
- * Anti-matter Cow (owned by PD-3, Stage D2a).
+ * Anti-matter Cow.
  *
- * <p>Extends vanilla {@link Cow}, inheriting panic / mate / tempt-with-wheat / follow-parent behaviour.
- * Drops {@code anti_beef} + leather (loot table {@code entities/anticow}).
+ * <p>Extends vanilla {@link Cow}, inheriting panic / mate / tempt-with-wheat / follow-parent behaviour. Drops {@code
+ * anti_beef} + leather (loot table {@code entities/anticow}).
  */
 public class AntiCow extends Cow implements AntiEntity {
 

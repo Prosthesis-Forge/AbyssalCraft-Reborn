@@ -16,7 +16,7 @@ import net.minecraft.data.PackOutput;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
-/** Faithful 13-ore loot tables with Silk Touch and Fortune where the legacy ore yielded materials. */
+/** Writes the loot tables of the ores. */
 public final class OreLootData implements DataProvider {
 
     public static final Set<String> ORE_IDS = Set.of(

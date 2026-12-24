@@ -2,10 +2,7 @@ package com.shinoow.abyssalcraft.content.guide;
 
 import java.util.List;
 
-/**
- * Page identifiers assigned by 1.12.2 {@code InternalNecroDataHandler#initPages}, in source order.
- * The standalone WIP sentinel is intentionally excluded.
- */
+/** The pages of the Necronomicon. */
 public final class LegacyNecronomiconPageCatalog {
 
     private static final List<String> IDS = List.of(

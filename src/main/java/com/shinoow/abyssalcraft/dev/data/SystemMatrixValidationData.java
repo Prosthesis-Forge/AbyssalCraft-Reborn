@@ -8,7 +8,6 @@ import com.shinoow.abyssalcraft.dev.validation.ResurrectionMatrixSelfTest;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Datagen entry point for permanent T7.9b/c and T7.11c system matrices. */
 public final class SystemMatrixValidationData implements DataProvider {
 
     @Override

@@ -5,15 +5,7 @@ import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
 
-/**
- * Building-material block datagen (owned by PB-3).
- *
- * <p>Emits blockstate + block model + item model for every {@link BaseBlocks} entry through the neutral
- * {@link BlockModelGen} facade (fork-free). Textures resolve to {@code abyssalcraft:block/<name>}
- * (shipped under {@code textures/block}). Slabs / stairs / walls / fences reference the source cube
- * texture of the material they are built from (e.g. {@code *_brick_stairs} uses the {@code *_brick}
- * texture), matching the legacy 1.12.2 models. Loot / tags / recipes are separate providers.
- */
+/** Writes block states and models of the building families. */
 public final class BaseBlockData extends BlockModelGen {
 
     public BaseBlockData(DataGenCompat.Gen gen) {
@@ -22,7 +14,7 @@ public final class BaseBlockData extends BlockModelGen {
 
     @Override
     protected void generate() {
-        // ---- Darkstone ----
+        // Darkstone
         cube(BaseBlocks.DARKSTONE.get(), "darkstone");
         cube(BaseBlocks.DARKSTONE_COBBLESTONE.get(), "darkstone_cobblestone");
         cube(BaseBlocks.DARKSTONE_BRICK.get(), "darkstone_brick");
@@ -38,7 +30,7 @@ public final class BaseBlockData extends BlockModelGen {
         wall(BaseBlocks.DARKSTONE_COBBLESTONE_WALL.get(), "darkstone_cobblestone");
         fence(BaseBlocks.DARKSTONE_BRICK_FENCE.get(), "darkstone_brick");
 
-        // ---- Abyssal stone ----
+        // Abyssal stone
         cube(BaseBlocks.ABYSSAL_STONE.get(), "abyssal_stone");
         cube(BaseBlocks.ABYSSAL_COBBLESTONE.get(), "abyssal_cobblestone");
         cube(BaseBlocks.ABYSSAL_STONE_BRICK.get(), "abyssal_stone_brick");
@@ -51,7 +43,7 @@ public final class BaseBlockData extends BlockModelGen {
         wall(BaseBlocks.ABYSSAL_COBBLESTONE_WALL.get(), "abyssal_cobblestone");
         fence(BaseBlocks.ABYSSAL_STONE_BRICK_FENCE.get(), "abyssal_stone_brick_fence");
 
-        // ---- Dreadstone ----
+        // Dreadstone
         cube(BaseBlocks.DREADSTONE.get(), "dreadstone");
         cube(BaseBlocks.DREADSTONE_COBBLESTONE.get(), "dreadstone_cobblestone");
         cube(BaseBlocks.DREADSTONE_BRICK.get(), "dreadstone_brick");
@@ -64,7 +56,7 @@ public final class BaseBlockData extends BlockModelGen {
         wall(BaseBlocks.DREADSTONE_COBBLESTONE_WALL.get(), "dreadstone_cobblestone");
         fence(BaseBlocks.DREADSTONE_BRICK_FENCE.get(), "dreadstone_brick");
 
-        // ---- Elysian stone ----
+        // Elysian stone
         cube(BaseBlocks.ELYSIAN_STONE.get(), "elysian_stone");
         cube(BaseBlocks.ELYSIAN_COBBLESTONE.get(), "elysian_cobblestone");
         cube(BaseBlocks.ELYSIAN_STONE_BRICK.get(), "elysian_stone_brick");
@@ -77,7 +69,7 @@ public final class BaseBlockData extends BlockModelGen {
         wall(BaseBlocks.ELYSIAN_COBBLESTONE_WALL.get(), "elysian_cobblestone");
         fence(BaseBlocks.ELYSIAN_STONE_BRICK_FENCE.get(), "elysian_stone_brick");
 
-        // ---- Coralium stone ----
+        // Coralium stone
         cube(BaseBlocks.CORALIUM_STONE.get(), "coralium_stone");
         cube(BaseBlocks.CORALIUM_COBBLESTONE.get(), "coralium_cobblestone");
         cube(BaseBlocks.CORALIUM_STONE_BRICK.get(), "coralium_stone_brick");
@@ -90,24 +82,24 @@ public final class BaseBlockData extends BlockModelGen {
         wall(BaseBlocks.CORALIUM_COBBLESTONE_WALL.get(), "coralium_cobblestone");
         fence(BaseBlocks.CORALIUM_STONE_BRICK_FENCE.get(), "coralium_stone_brick");
 
-        // ---- Ethaxium ----
+        // Ethaxium
         cube(BaseBlocks.ETHAXIUM.get(), "ethaxium");
         pillar(BaseBlocks.ETHAXIUM_PILLAR.get(), "ethaxium_pillar", "ethaxium_pillar_top");
         weightedSlab(BaseBlocks.ETHAXIUM_BRICK_SLAB.get(), "ethaxium_bricks/composite");
         weightedStairs(BaseBlocks.ETHAXIUM_BRICK_STAIRS.get(), "ethaxium_bricks/composite");
         fence(BaseBlocks.ETHAXIUM_BRICK_FENCE.get(), "ethaxium_legacy_brick");
 
-        // ---- Dark ethaxium ----
+        // Dark ethaxium
         pillar(BaseBlocks.DARK_ETHAXIUM_PILLAR.get(), "dark_ethaxium_pillar", "dark_ethaxium_pillar_top");
         weightedSlab(BaseBlocks.DARK_ETHAXIUM_BRICK_SLAB.get(), "ethaxium_bricks/dark_composite");
         weightedStairs(BaseBlocks.DARK_ETHAXIUM_BRICK_STAIRS.get(), "ethaxium_bricks/dark_composite");
         fence(BaseBlocks.DARK_ETHAXIUM_BRICK_FENCE.get(), "dark_ethaxium_brick");
 
-        // ---- Omothol / Monolith stone ----
+        // Omothol / Monolith stone
         cube(BaseBlocks.OMOTHOL_STONE.get(), "omothol_stone");
         cube(BaseBlocks.MONOLITH_STONE.get(), "monolith_stone");
 
-        // ---- Darklands oak (wood) ----
+        // Darklands oak (wood)
         leaves(BaseBlocks.DARKLANDS_OAK_LEAVES.get(), "darklands_oak_leaves");
         layeredPillar(BaseBlocks.DARKLANDS_OAK_LOG.get(), "darklands_oak_log",
             "darklands_oak_log_top", "darklands_oak_log_overlay");
@@ -116,7 +108,7 @@ public final class BaseBlockData extends BlockModelGen {
         stairs(BaseBlocks.DARKLANDS_OAK_STAIRS.get(), "darklands_oak_planks");
         fence(BaseBlocks.DARKLANDS_OAK_FENCE.get(), "darklands_oak_planks");
 
-        // ---- Dreadwood ----
+        // Dreadwood
         leaves(BaseBlocks.DREADWOOD_LEAVES.get(), "dreadwood_leaves");
         pillar(BaseBlocks.DREADWOOD_LOG.get(), "dreadwood_log", "dreadwood_log_top");
         cube(BaseBlocks.DREADWOOD_PLANKS.get(), "dreadwood_planks");
@@ -126,9 +118,6 @@ public final class BaseBlockData extends BlockModelGen {
 
         pillar(BaseBlocks.DEAD_TREE_LOG.get(), "dead_tree", "dead_tree_top");
 
-        // ---- PB-8 forked-construction variants ----
-        // buttons/plates reuse the family base texture; gates reuse the planks; saplings use their own
-        // (placeholder) cross texture; doors use their bottom/top block + flat item textures.
         button(BaseBlocks.DARKSTONE_BUTTON.get(), "darkstone");
         button(BaseBlocks.ABYSSAL_STONE_BUTTON.get(), "abyssal_stone");
         button(BaseBlocks.CORALIUM_STONE_BUTTON.get(), "coralium_stone");

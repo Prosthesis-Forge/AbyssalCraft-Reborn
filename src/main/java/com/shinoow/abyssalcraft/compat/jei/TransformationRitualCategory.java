@@ -21,11 +21,11 @@ import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
 
 /**
- * JEI category for Transformation rituals (RR-JEI-AUTO / TP.5b / T8.1b).
- * Shows Necronomicon rituals that transform ground blocks (e.g., soul sand → ethaxium).
+ * JEI category for Transformation rituals. Shows Necronomicon rituals that transform ground blocks (e.g., soul sand →
+ * ethaxium).
  *
- * <p>Recipe data comes from {@link RitualManifestCatalog}, the immutable authoritative source.
- * Displays 8 pedestal offerings and transformed result block. Only TRANSFORMATION kind rituals.
+ * <p>Recipe data comes from {@link RitualManifestCatalog}, the immutable authoritative source. Displays 8 pedestal
+ * offerings and transformed result block. Only TRANSFORMATION kind rituals.
  */
 public final class TransformationRitualCategory implements IRecipeCategory<RitualManifest> {
 

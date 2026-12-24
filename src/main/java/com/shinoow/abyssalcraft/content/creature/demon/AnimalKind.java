@@ -3,15 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.demon;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
-/**
- * Per-species data for the demon/evil animal family (owned by PD-4, Stage D2a).
- *
- * <p>The 1.12.2 mod shipped one class per species ({@code EntityDemonCow}, {@code EntityEvilSheep}, ...);
- * they differ only in size, health, and the vanilla-animal ambient/death sounds. This enum carries that
- * data so a single {@link DemonAnimal} / {@link EvilAnimal} class covers all four species -- the kind is
- * baked into each {@code EntityType} factory lambda in {@link DemonEntities}. Values are faithful to the
- * 1.12.2 non-hardcore stats.
- */
+/** Size, health and sounds of the animals that have an evil and a demon form. */
 public enum AnimalKind {
 
     CHICKEN("chicken", SoundEvents.CHICKEN_AMBIENT, SoundEvents.CHICKEN_DEATH, 0.3F, 0.7F, 10.0D),

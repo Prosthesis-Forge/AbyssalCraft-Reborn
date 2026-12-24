@@ -17,13 +17,13 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * Compat base for blocks that react to an empty-hand right click (vanilla axis).
  *
- * <p>1.21 renamed {@code use(...,InteractionHand,BlockHitResult)} (public) to
- * {@code useWithoutItem(...,BlockHitResult)} (protected, no hand) and split item interactions into
- * {@code useItemOn}. Subclasses implement the version-neutral {@link #onUse}; this class maps it onto
- * whichever override the active version needs so machine blocks stay fork-free.
+ * <p>1.21 renamed {@code use(...,InteractionHand,BlockHitResult)} (public) to {@code
+ * useWithoutItem(...,BlockHitResult)} (protected, no hand) and split item interactions into {@code useItemOn}.
+ * Subclasses implement the {@link #onUse}.
  */
 // 1.20.1 marks BlockBehaviour.use as deprecated-for-override (a "don't call directly" signal); the
 // override here is intentional, so the deprecation warning is suppressed.
+/** A block that reacts to a right click with an empty hand. */
 @SuppressWarnings("deprecation")
 public abstract class InteractiveBlockCompat extends Block {
 

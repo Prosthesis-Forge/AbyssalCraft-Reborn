@@ -15,14 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/**
- * The concrete AbyssalCraft disruptions (owned by PS-9), faithful to the 1.12.2
- * {@code AbyssalCrafting.addDisruptions()} registrations. {@link #bootstrap()} runs once at mod init and
- * fills the {@link DisruptionHandler} singleton (the trigger -- a PE manipulator drawing energy without a
- * Place of Power -- lands with the unported PS-5 manipulator block).
- *
- * <p>All twenty-seven legacy entries are implemented and permanently closed by {@link DisruptionAudit}.
- */
+/** The disruptions that wild energy can cause. */
 public final class Disruptions {
 
     private Disruptions() {}
@@ -30,10 +23,9 @@ public final class Disruptions {
     public static void bootstrap() {
         DisruptionHandler handler = DisruptionHandler.instance();
 
-        // Spawn family pilot: a bolt of lightning at the manipulator (faithful DisruptionLightning).
         handler.registerDisruption(new LightningDisruption("lightning", null));
 
-        // Potion family (faithful DisruptionPotion: every living entity within ~16 blocks, 600 ticks).
+        // Potion family.
         handler.registerDisruption(new PotionDisruption("poisonPotion", null,
             () -> new MobEffectInstance(MobEffects.POISON, 600)));
         handler.registerDisruption(new PotionDisruption("slownessPotion", null,
@@ -42,12 +34,11 @@ public final class Disruptions {
             () -> new MobEffectInstance(MobEffects.WEAKNESS, 600)));
         handler.registerDisruption(new PotionDisruption("witherPotion", null,
             () -> new MobEffectInstance(MobEffects.WITHER, 600)));
-        // Coralium plague (PS-4 ACEffects); the Holder-wrapping fork lives in MobEffectCompat. The 1.12.2
-        // AC immunity list (EntityUtil.isEntityImmune) is AC-specific and deferred with the immunity data.
+        // Coralium plague.
         handler.registerDisruption(new PotionDisruption("coraliumPotion", null,
             () -> MobEffectCompat.effectInstance(ACEffects.CORALIUM_PLAGUE, 600, 0)));
 
-        // Player-targeted family (faithful DisruptionFreeze/DisruptionTeleportRandomly/DisruptionFamine).
+        // Player-targeted family.
         handler.registerDisruption(new PlayerDisruption("freeze", null,
             (player, level) -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 14))));
         handler.registerDisruption(new PlayerDisruption("randomTeleport", null,
@@ -84,7 +75,7 @@ public final class Disruptions {
             "invisibleSwarmNyarlathotep", DeityType.NYARLATHOTEP));
     }
 
-    /** Faithful {@code DisruptionTeleportRandomly}: fling the player up to 32 blocks away (vanilla ender maths). */
+    /** {@code DisruptionTeleportRandomly}: fling the player up to 32 blocks away (vanilla ender maths). */
     private static void teleportRandomly(Player player, Level level) {
         double x = player.getX() + (level.random.nextDouble() - 0.5D) * 64.0D;
         double y = player.getY() + (level.random.nextInt(64) - 32);

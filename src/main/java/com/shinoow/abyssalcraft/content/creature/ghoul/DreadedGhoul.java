@@ -12,12 +12,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/**
- * The Dreaded Ghoul (owned by PD-5, Stage D2a).
- *
- * <p>Faithful port of 1.12.2 {@code EntityDreadedGhoul}: 35 health, 6 attack damage, immune to fire,
- * drops dreaded ghoul flesh and infects non-dread targets on hit.
- */
+/** Dreaded ghoul: fireproof, spreads the dread plague. */
 public class DreadedGhoul extends AbstractGhoul {
 
     public DreadedGhoul(EntityType<? extends Monster> type, Level level) {

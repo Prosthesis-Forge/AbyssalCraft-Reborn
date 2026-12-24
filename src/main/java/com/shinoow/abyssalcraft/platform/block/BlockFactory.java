@@ -12,18 +12,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.util.valueproviders.IntProvider;
 
-/**
- * Compat: constructors for the redstone/wood block variants whose ctors fork across versions.
- *
- * <p>1.21 reordered/reshaped these constructors: {@code ButtonBlock} dropped its trailing
- * {@code boolean} and moved {@code Properties} last; {@code PressurePlateBlock} dropped
- * {@code Sensitivity}; {@code DoorBlock}/{@code FenceGateBlock} swapped {@code Properties} with their
- * {@code BlockSetType}/{@code WoodType}; and {@code SaplingBlock}'s grower type was renamed
- * {@code AbstractTreeGrower} -&gt; {@code TreeGrower}. PB-3 sidestepped these by only using vanilla
- * classes with identical ctors; this factory hosts the forks so {@code BaseBlocks} can register the
- * remaining variants fork-free. Saplings bind the version-specific grower API to AbyssalCraft
- * configured tree features.
- */
+/** Vanilla block classes whose constructors changed between versions. */
 public final class BlockFactory {
 
     private BlockFactory() {}

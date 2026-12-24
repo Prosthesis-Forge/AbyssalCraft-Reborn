@@ -11,7 +11,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
-/** Production consumers for the five legacy AbyssalCraft enchantment effects. */
+/** What the enchantments do. */
 public final class EnchantmentEffects {
 
     private EnchantmentEffects() {}

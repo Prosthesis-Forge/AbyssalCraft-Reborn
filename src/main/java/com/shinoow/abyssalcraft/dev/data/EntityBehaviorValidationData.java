@@ -7,7 +7,6 @@ import net.minecraft.data.DataProvider;
 
 import com.shinoow.abyssalcraft.dev.validation.EntityBehaviorSelfTest;
 
-/** Datagen entry point for permanent RR-ENTITY-BEHAVIOR invariants. */
 public final class EntityBehaviorValidationData implements DataProvider {
 
     @Override

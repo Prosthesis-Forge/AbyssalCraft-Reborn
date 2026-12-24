@@ -22,9 +22,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 /**
- * Black hole (1.12.2 {@code blackhole}), one of Jzahar's attacks. Drags nearby living entities toward
- * its centre for its 300-tick lifetime, excludes eldritch entities, and teleports close victims to a
- * random available dimension while preserving the J'zahar owner link across save/reload.
+ * Black hole, one of Jzahar's attacks. Drags nearby living entities toward its centre for its 300-tick lifetime,
+ * excludes eldritch entities, and teleports close victims to a random available dimension while preserving the
+ * J'zahar owner link across save/reload.
  */
 public class BlackHole extends ACSimpleEntity {
 

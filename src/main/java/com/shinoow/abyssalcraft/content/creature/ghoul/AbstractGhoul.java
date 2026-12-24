@@ -22,17 +22,7 @@ import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
-/**
- * Shared base for the AbyssalCraft ghoul family (owned by PD-5, Stage D2a).
- *
- * <p>Faithful successor to 1.12.2 {@code common.entity.ghoul.EntityGhoulBase} ({@code extends
- * EntityMobBase} = {@link ACMob}). Ports the common ghoul melee AI set and the shared attribute
- * baseline (follow range 42, movement speed 0.23); concrete ghouls layer on their own health/damage
- * and any extra traits.
- *
- * <p>The shared goal and sound set lives here; concrete ghouls opt into legacy sunlight burning and
- * family-specific on-hit effects.
- */
+/** The goals, sounds and base attributes that all ghouls share. */
 public abstract class AbstractGhoul extends ACMob {
 
     protected AbstractGhoul(EntityType<? extends Monster> type, Level level) {

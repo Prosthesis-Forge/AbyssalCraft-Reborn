@@ -11,12 +11,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.core.object.Color;
 
-/**
- * GeckoLib renderer for the Jzahar / Sacthoth / Abyssal Dragon bar-bosses (owned by PE-4b), driven by
- * {@link BossGeoModel} (per-id mesh + texture). Registered by {@code BossRenderers} for those three
- * {@code EntityType}s; Chagaroth uses {@link ChagarothGeoRenderer}. Fork-free (the {@code (Context,
- * GeoModel)} constructor is identical across both GeckoLib builds).
- */
+/** Draws J'zahar and Sacthoth. */
 public class BossGeoRenderer extends GeoEntityRenderer<BossMob> {
 
     public BossGeoRenderer(EntityRendererProvider.Context context) {

@@ -9,9 +9,8 @@ import com.shinoow.abyssalcraft.platform.Platform;
 import net.minecraft.network.FriendlyByteBuf;
 
 /**
- * Server &rarr; client: link the evil-sheep entity {@code id} to its owner ({@code playerUUID} /
- * {@code playerName}) on the client (owned by PS-1). Serialization is faithful; the client-side link is
- * deferred until the evil-sheep entity is ported.
+ * Server &rarr; client: link the evil-sheep entity {@code id} to its owner ({@code playerUUID} / {@code playerName})
+ * on the client.
  */
 public class EvilSheepMessage implements NetworkChannel.ACPacket {
 

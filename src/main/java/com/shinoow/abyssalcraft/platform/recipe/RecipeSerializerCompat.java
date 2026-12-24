@@ -18,15 +18,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 *///?}
 
-/**
- * Compat: a {@link RecipeSerializer} for the fixed "processing" shape (input {@link Ingredient} +
- * result {@link ItemStack} + time), absorbing the 1.21 serializer rework
- * ({@code fromJson}/{@code fromNetwork}/{@code toNetwork} -&gt; {@code MapCodec codec()} +
- * {@code StreamCodec streamCodec()}). JSON shape: {@code {"input":<ingredient>,"result":<item>,"time":<int>}}.
- *
- * <p>Callers pass a {@link Factory} that builds their concrete {@link RecipeCompat} subclass, so both
- * the recipe class and its registrar stay free of loader/version forks.
- */
+/** Reads and writes recipes with one input, one result and a time. */
 public final class RecipeSerializerCompat {
 
     private RecipeSerializerCompat() {}

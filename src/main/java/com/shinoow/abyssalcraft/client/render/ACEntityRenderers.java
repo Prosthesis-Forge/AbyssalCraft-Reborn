@@ -34,21 +34,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-/**
- * Entity renderer / model-layer dispatch (owned by PE-1, Stage E1). <b>Client-only</b> relay.
- *
- * <p>The single point where AbyssalCraft entity renderers and model layers are registered, wired to the
- * MOD bus by the main class through {@link EntityRendererCompat#attach} (inside {@code runWhenClient}).
- *
- * <p>Every registered AbyssalCraft entity must be covered by a faithful family renderer. The closure
- * check deliberately fails client startup when a future entity has no renderer instead of drawing a
- * placeholder model or borrowing an unrelated texture.
- */
+/** Registers every entity renderer and model layer. The client refuses to start when an entity has no renderer. */
 public final class ACEntityRenderers {
 
     private ACEntityRenderers() {}
 
-    /** Register every faithful family renderer and reject uncovered entity types. */
+    /** Register every family renderer and reject uncovered entity types. */
     public static void registerRenderers(EntityRendererCompat.Renderers renderers) {
         Set<EntityType<?>> registeredEntities = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         Set<BlockEntityType<?>> registeredBlockEntities =
@@ -87,7 +78,7 @@ public final class ACEntityRenderers {
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             if (ModInfo.MOD_ID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace())
                 && !handled.contains(type)) {
-                throw new IllegalStateException("Missing faithful entity renderer: "
+                throw new IllegalStateException("Missing entity renderer: "
                     + BuiltInRegistries.ENTITY_TYPE.getKey(type));
             }
         }
@@ -118,7 +109,7 @@ public final class ACEntityRenderers {
             registeredBlockEntities.contains(EnergyBlocks.SACRIFICIAL_ALTAR_BE.get()) ? 1 : 0);
     }
 
-    /** Register model-layer definitions used by faithful renderers. */
+    /** Register model-layer definitions used by renderers. */
     public static void registerLayers(EntityRendererCompat.Layers layers) {
         Set<ModelLayerLocation> registered = new HashSet<>();
         EntityRendererCompat.Layers audited = (location, definition) -> {

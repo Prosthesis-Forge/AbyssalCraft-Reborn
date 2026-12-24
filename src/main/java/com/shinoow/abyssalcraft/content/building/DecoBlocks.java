@@ -15,22 +15,8 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
 
 /**
- * Decorative / plain-function blocks (owned by PB-5).
- *
- * <p>Ports the 1.12.2 decoration set: the decorative deity statues, mural and tombstones (all
- * horizontally facing), the ingot storage blocks, the Dreadlands ground blocks, Abyssal sand/glass,
- * and the two wasteland plants. Every entry is a vanilla {@link Block} or one of the two thin local
- * subclasses ({@link DecoFacingBlock}, {@link DecoPlantBlock}); nothing here touches loader/version
- * forked API, so the file carries no {@code //?}. Registry ids reuse the clean snake_case names.
- *
- * <p>Deliberately out of scope here (deferred to the owning stage):
- * <ul>
- *   <li>Creative-tab placement -&gt; Gate B integration on {@link com.shinoow.abyssalcraft.content.ModCreativeTabs}.</li>
- *   <li>Final high-fidelity statue/tombstone/mural geometry -&gt; asset stage.</li>
- *   <li>{@code monolith_pillar} (a PE energy amplifier) and the functional/summoning statues -&gt; system stages.</li>
- * </ul>
- * {@link #BLOCKS} and {@link #ITEMS} are attached to the MOD bus by the main class through
- * {@link com.shinoow.abyssalcraft.content.ModRegistries#ALL}.
+ * Statues, murals, tombstones, metal blocks, Dreadlands ground, abyssal sand and glass, and the plants of the
+ * wasteland.
  */
 public final class DecoBlocks {
 
@@ -42,7 +28,7 @@ public final class DecoBlocks {
     /** {@code minecraft:item} registrar for the block items. */
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
-    // --- Decorative deity statues (facing; strength 6.0 / 12.0, from 1.12.2) ---
+    // Decorative deity statues
     public static final Supplier<Block> DECORATIVE_CTHULHU_STATUE = facing("decorative_cthulhu_statue", 6.0F, 12.0F, DecoFacingBlock.ShapeKind.STATUE);
     public static final Supplier<Block> DECORATIVE_HASTUR_STATUE = facing("decorative_hastur_statue", 6.0F, 12.0F, DecoFacingBlock.ShapeKind.STATUE);
     public static final Supplier<Block> DECORATIVE_JZAHAR_STATUE = facing("decorative_jzahar_statue", 6.0F, 12.0F, DecoFacingBlock.ShapeKind.STATUE);
@@ -51,16 +37,16 @@ public final class DecoBlocks {
     public static final Supplier<Block> DECORATIVE_YOG_SOTHOTH_STATUE = facing("decorative_yog_sothoth_statue", 6.0F, 12.0F, DecoFacingBlock.ShapeKind.STATUE);
     public static final Supplier<Block> DECORATIVE_SHUB_NIGGURATH_STATUE = facing("decorative_shub_niggurath_statue", 6.0F, 12.0F, DecoFacingBlock.ShapeKind.STATUE);
 
-    // --- Mural (facing; 5.0 / 10.0) ---
+    // Mural (facing; 5.0 / 10.0)
     public static final Supplier<Block> MURAL = facing("mural", 5.0F, 10.0F, DecoFacingBlock.ShapeKind.MURAL);
 
-    // --- Ingot / storage blocks (metal; 5.0 / 6.0) ---
+    // Ingot / storage blocks (metal; 5.0 / 6.0)
     public static final Supplier<Block> BLOCK_OF_ABYSSALNITE = solid("block_of_abyssalnite", 5.0F, 6.0F, SoundType.METAL);
     public static final Supplier<Block> BLOCK_OF_REFINED_CORALIUM = solid("block_of_refined_coralium", 5.0F, 6.0F, SoundType.METAL);
     public static final Supplier<Block> BLOCK_OF_DREADIUM = solid("block_of_dreadium", 5.0F, 6.0F, SoundType.METAL);
     public static final Supplier<Block> BLOCK_OF_ETHAXIUM = solid("block_of_ethaxium", 5.0F, 6.0F, SoundType.METAL);
 
-    // --- Ground blocks ---
+    // Ground blocks
     public static final Supplier<Block> DREADLANDS_DIRT = blocked("dreadlands_dirt", () -> new DreadlandsGroundBlock(
         BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GRAVEL).randomTicks(), false));
     public static final Supplier<Block> DREADLANDS_GRASS = blocked("dreadlands_grass", () -> new DreadlandsGroundBlock(
@@ -70,10 +56,10 @@ public final class DecoBlocks {
     public static final Supplier<Block> ABYSSAL_SAND = solid("abyssal_sand", 0.5F, 0.5F, SoundType.SAND);
     public static final Supplier<Block> FUSED_ABYSSAL_SAND = solid("fused_abyssal_sand", 0.5F, 0.5F, SoundType.STONE);
 
-    // --- Glass (non-occluding; translucent render type ships with the model in PK) ---
+    // Glass
     public static final Supplier<Block> ABYSSAL_SAND_GLASS = glass("abyssal_sand_glass");
 
-    // --- Plants (bush: no collision, instant break, needs soil) ---
+    // Plants (bush: no collision, instant break, needs soil)
     public static final Supplier<Block> LUMINOUS_THISTLE = plant("luminous_thistle", false, 8);
     public static final Supplier<Block> WASTELANDS_THORN = plant("wastelands_thorn", true, 0);
 

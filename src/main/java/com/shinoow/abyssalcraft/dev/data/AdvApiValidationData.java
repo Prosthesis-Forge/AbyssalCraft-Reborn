@@ -7,7 +7,6 @@ import com.shinoow.abyssalcraft.dev.validation.AdvApiSelfTest;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Datagen entry point for permanent RR-ADV-API invariants. */
 public final class AdvApiValidationData implements DataProvider {
 
     @Override

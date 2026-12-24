@@ -47,7 +47,7 @@ public final class MenuHostSelfTest {
         require(menu.slots.get(0).x == 8 && menu.slots.get(0).y == 156,
             "research table inventory did not move down by 72 pixels");
         require(menu.slots.get(35).x == 152 && menu.slots.get(35).y == 214,
-            "research table hotbar layout is not the faithful 238-high layout");
+            "research table hotbar layout is not the 238-high layout");
     }
 
     private static void testBrewingInventory(HolderLookup.Provider registries) {

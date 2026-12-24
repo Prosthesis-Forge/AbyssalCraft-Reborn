@@ -12,11 +12,7 @@ import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/**
- * Materializer screen (owned by PP-3).
- *
- * <p>Uses the legacy Materializer background; modern page buttons remain live above it.
- */
+/** Screen of the materializer. */
 public class MaterializerScreen extends AbstractContainerScreen<MaterializerMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/materializer.png");

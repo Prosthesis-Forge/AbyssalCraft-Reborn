@@ -11,23 +11,8 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import software.bernie.geckolib.cache.object.GeoBone;
 
 /**
- * Faithful procedural ports of the 1.12.2 boss model {@code setRotationAngles} animations (owned by
- * PE-4b), applied to the GeckoLib bones each frame from {@code GeoModel.setCustomAnimations}.
- *
- * <p><b>Fork-free.</b> It only reads vanilla entity state ({@code walkAnimation}, head rotation) and the
- * version-agnostic {@link GeoBone} setters (verified identical across GeckoLib 4.8.4 / 4.9.2); the single
- * {@code AnimationState} package fork stays in the tiny {@code setCustomAnimations} overrides that call in
- * here.
- *
- * <p><b>Axis convention</b> (user-calibrated on the biped walkers). GeckoLib's bone axes are reversed
- * relative to the 1.12.2 {@code ModelRenderer} on <b>both</b> X and Y (the geo Y-flip inverts the runtime
- * rotation handedness), so an absolute 1.12.2 {@code part.rotateAngleX/Y = v} maps to
- * {@code bone.setRotX(-v)} / {@code bone.setRotY(-v)} (Z untested, assume kept). Symmetric oscillations
- * (arm / leg / tentacle swings, {@code cos}/{@code sin} around 0) look identical under a sign flip, so those
- * keep the 1.12.2 formula verbatim; only absolute rotations (head yaw/pitch tracking) need the negation.
- * GeckoLib does <b>not</b> reset bones before {@code setCustomAnimations}, so an absolute {@code setRotX(v)}
- * never accumulates but drops the geo rest pose; the additive helpers add the oscillation on top of the fixed
- * {@code getInitialSnapshot().getRotX()} rest instead, which both preserves the rest and avoids accumulation.
+ * Moves the bones of the bosses and elites. GeckoLib does not reset bones between frames, so swings are added to the
+ * rest pose of the model and not to the current value.
  */
 public final class BossAnimations {
 
@@ -69,9 +54,8 @@ public final class BossAnimations {
         }
     }
 
-    // ---- shared helpers ----
-
-    /** Absolute head/eye tracking (rest pose is ~0). Both axes negated (GeckoLib is reversed vs 1.12.2). */
+    // shared helpers
+    /** Absolute head/eye tracking (rest pose is ~0). Both axes negated. */
     private static void headTrack(Function<String, Optional<GeoBone>> bones, String name, float yawDeg, float pitchDeg) {
         bones.apply(name).ifPresent(b -> {
             b.setRotY(-yawDeg * DEG_TO_RAD);
@@ -79,9 +63,11 @@ public final class BossAnimations {
         });
     }
 
-    /** Additive rotations: add the 1.12.2 oscillation on top of the bone's fixed geo rest pose (the initial
-     *  snapshot -- NOT the live value, which GeckoLib does not reset before setCustomAnimations, so using it
-     *  would accumulate every frame and spin the bone). */
+    /**
+     * Additive rotations: add oscillation on top of the bone's fixed geo rest pose (the initial snapshot -- NOT the
+     * live value, which GeckoLib does not reset before setCustomAnimations, so using it would accumulate every frame
+     * and spin the bone).
+     */
     private static void addX(Function<String, Optional<GeoBone>> bones, String name, float v) {
         bones.apply(name).ifPresent(b -> b.setRotX(b.getInitialSnapshot().getRotX() + v));
     }
@@ -101,7 +87,7 @@ public final class BossAnimations {
         });
     }
 
-    /** Additive vertical position offset on the bone's geo rest (1.12.2 rotationPointY bob). */
+    /** Additive vertical position offset on the bone's geo rest. */
     private static void posY(Function<String, Optional<GeoBone>> bones, String name, float v) {
         bones.apply(name).ifPresent(b -> b.setPosY(b.getInitialSnapshot().getOffsetY() + v));
     }
@@ -121,7 +107,7 @@ public final class BossAnimations {
         });
     }
 
-    /** entityId-randomised idle tentacle sway (1.12.2 ModelRemnant / ModelSacthoth pattern). */
+    /** EntityId-randomised idle tentacle sway. */
     private static void idleTent(Function<String, Optional<GeoBone>> bones, String name, float age, float speed,
                                  boolean sinForX, float ampXdeg, float ampZdeg) {
         float v = age * speed;
@@ -130,7 +116,7 @@ public final class BossAnimations {
         addXZ(bones, name, x, z);
     }
 
-    /** Vanilla biped walk (head tracks; arms + legs swing opposite) -- 1.12.2 ModelSkeletonGoliath math. */
+    /** Vanilla biped walk (head tracks; arms + legs swing opposite) -- ModelSkeletonGoliath math. */
     private static void biped(Function<String, Optional<GeoBone>> bones, String head, String rightArm,
                               String leftArm, String rightLeg, String leftLeg, float limbSwing,
                               float limbSwingAmount, float netHeadYaw, float headPitch, float legFactor) {
@@ -142,9 +128,10 @@ public final class BossAnimations {
         addX(bones, leftLeg, Mth.cos(swing + PI) * 1.4F * limbSwingAmount * legFactor);
     }
 
-    // ---- per-boss ----
-
-    /** Remnant: biped (half-amplitude legs) + idle face tentacles + walking leg-tentacles + skirt flap. 1.12.2 ModelRemnant. */
+    // per-boss
+    /**
+     * Remnant: biped (half-amplitude legs) + idle face tentacles + walking leg-tentacles + skirt flap. ModelRemnant.
+     */
     private static void remnant(Function<String, Optional<GeoBone>> bones, float limbSwing, float limbSwingAmount,
                                 float netHeadYaw, float headPitch, float age, int idMod) {
         biped(bones, "head", "rightarm", "leftarm", "rightLegJoint", "leftLegJoint",
@@ -154,7 +141,7 @@ public final class BossAnimations {
         idleTent(bones, "tentacle2", age, speed, true, 10.5F, 6.5F);
         idleTent(bones, "tentacle3", age, speed, true, 10.5F, 6.5F);
         idleTent(bones, "tentacle4", age, speed, false, 10.5F, 6.5F);
-        // Walking leg-tentacles (X + Z; right side Z+, left side Z-), 1.12.2 leftLegB/rightLegB.
+        // Walking leg-tentacles (X + Z; right side Z+, left side Z-), leftLegB/rightLegB.
         float swing = limbSwing * 0.6662F;
         float a = Mth.cos(swing) * 1.4F * limbSwingAmount;
         float b = Mth.cos(swing + PI) * 1.4F * limbSwingAmount;
@@ -162,7 +149,7 @@ public final class BossAnimations {
         addXZ(bones, "rightLegB3", b, b); addXZ(bones, "rightLegB4", a, a);
         addXZ(bones, "leftLegB1", a, -a); addXZ(bones, "leftLegB2", b, -b);
         addXZ(bones, "leftLegB3", b, -b); addXZ(bones, "leftLegB4", a, -a);
-        // Skirt tentacles flapping while moving (Y splay + X wave), 1.12.2 leftLegT/rightLegT.
+        // Skirt tentacles flapping while moving (Y splay + X wave), leftLegT/rightLegT.
         float flapY = Mth.sin(age * 0.2F) * 0.3F * 10.5F * DEG_TO_RAD;
         float flapX = Mth.cos(age * 0.2F) * 0.4F * 6.5F * DEG_TO_RAD * limbSwingAmount;
         skirt(bones, "leftLegT1", flapY + 0.3F, flapX, limbSwingAmount);
@@ -181,7 +168,7 @@ public final class BossAnimations {
         addX(bones, name, x);
     }
 
-    /** Gatekeeper Minion: head + arm swing, idle face tentacles, walking leg-tentacles. 1.12.2 ModelGatekeeperMinion. */
+    /** Gatekeeper Minion: head + arm swing, idle face tentacles, walking leg-tentacles. ModelGatekeeperMinion. */
     private static void jzaharMinion(Function<String, Optional<GeoBone>> bones, float limbSwing,
                                      float limbSwingAmount, float netHeadYaw, float headPitch, float age, int idMod) {
         headTrack(bones, "head", netHeadYaw, headPitch);
@@ -205,7 +192,7 @@ public final class BossAnimations {
         addXZ(bones, "lltentacle4", a, -a);
     }
 
-    /** Sacthoth (shadowboss): biped walk + five idle tentacles + a left-arm melee swing. 1.12.2 ModelSacthoth. */
+    /** Sacthoth (shadowboss): biped walk + five idle tentacles + a left-arm melee swing. ModelSacthoth. */
     private static void sacthoth(Function<String, Optional<GeoBone>> bones, float limbSwing, float limbSwingAmount,
                                  float netHeadYaw, float headPitch, float age, int idMod, float attack) {
         biped(bones, "head", "rightarm1", "leftarm1", "rightleg", "leftleg",
@@ -228,7 +215,7 @@ public final class BossAnimations {
         }
     }
 
-    /** Spawn of Chagaroth: six-legged crawl (legs swing on Y). 1.12.2 ModelChagarothSpawn. */
+    /** Spawn of Chagaroth: six-legged crawl (legs swing on Y). ModelChagarothSpawn. */
     private static void chagarothSpawn(Function<String, Optional<GeoBone>> bones, float limbSwing, float limbSwingAmount) {
         float swing = limbSwing * 0.6662F;
         float front = Mth.cos(swing + PI) * 2.0F * limbSwingAmount * 0.5F;
@@ -244,9 +231,9 @@ public final class BossAnimations {
     }
 
     /**
-     * Jzahar: head track + nine face tentacles swaying + eight three-segment leg-tentacles waving + a staff
-     * raise on melee. 1.12.2 ModelJzahar; the stateful curl/release (passedMax/reverseNum) is dropped for a
-     * stateless wave since the GeoModel is a shared singleton.
+     * Jzahar: head track + nine face tentacles swaying + eight three-segment leg-tentacles waving + a staff raise on
+     * melee. ModelJzahar; the stateful curl/release (passedMax/reverseNum) is dropped for a stateless wave since the
+     * GeoModel is a shared singleton.
      */
     private static void jzahar(Function<String, Optional<GeoBone>> bones, float netHeadYaw, float headPitch,
                                float age, float attack, int deathTime) {
@@ -259,8 +246,8 @@ public final class BossAnimations {
         float swingX = Math.max(swing, 0.0873F);
         for (int i = 1; i <= 8; i++)
             legTentacle(bones, i, i >= 5, swingX);
-        // Book + staff bob vertically (1.12.2 rotationPointY = rest + cos((6+age)*0.25)); the book is
-        // otherwise idle. Position offset, so it does not clash with the staff's rotation below.
+        // Book + staff bob vertically (rotationPointY = rest + cos((6+age)*0.25)); the book is otherwise idle.
+        // Position offset, so it does not clash with the staff's rotation below.
         float bob = Mth.cos((6.0F + age) * 0.25F);
         posY(bones, "abyssalnomicon", bob);
         posY(bones, "staff1", bob);
@@ -295,7 +282,7 @@ public final class BossAnimations {
         addX(bones, "foot" + i, seg);
     }
 
-    /** Chagaroth: middle head track + the eight wall tentacles waving while moving. 1.12.2 ModelChagaroth. */
+    /** Chagaroth: middle head track + the eight wall tentacles waving while moving. ModelChagaroth. */
     private static void chagaroth(Function<String, Optional<GeoBone>> bones, float limbSwingAmount,
                                   float netHeadYaw, float headPitch, int deathTime) {
         headTrack(bones, "middlehead", netHeadYaw, headPitch);
@@ -336,8 +323,8 @@ public final class BossAnimations {
     }
 
     /**
-     * Shub Offspring: head track + splayed leg swing + idle spikes. 1.12.2 ModelShubOffspring, dropping the
-     * constant rest offsets (GeckoLib already bakes them into the geo) and keeping only the oscillation.
+     * Shub Offspring: head track + splayed leg swing + idle spikes. ModelShubOffspring, dropping the constant rest
+     * offsets (GeckoLib already bakes them into the geo) and keeping only the oscillation.
      */
     private static void shubOffspring(Function<String, Optional<GeoBone>> bones, float limbSwing,
                                       float limbSwingAmount, float netHeadYaw, float headPitch, float age) {

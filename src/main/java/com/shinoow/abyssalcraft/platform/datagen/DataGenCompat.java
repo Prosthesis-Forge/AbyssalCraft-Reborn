@@ -17,14 +17,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.bus.api.IEventBus;
 *///?}
 
-/**
- * Compat: datagen entry point (loader axis - only the GatherDataEvent/IEventBus import forks).
- *
- * <p>The {@code GatherDataEvent} method surface is identical across Forge and NeoForge (only the
- * package differs), so {@link #register}'s body is shared. Business datagen code
- * ({@code data/ACDataGenerators}) receives a neutral {@link Gen} and never touches loader API,
- * keeping the datagen relay free of {@code //?} forks.
- */
+/** Starts data generation. */
 public final class DataGenCompat {
 
     private DataGenCompat() {}
@@ -49,7 +42,6 @@ public final class DataGenCompat {
         }
     }
 
-    /** Attach the datagen listener to the MOD bus; {@code action} runs when {@code runData} fires the event. */
     public static void register(IEventBus modBus, Consumer<Gen> action) {
         modBus.addListener((GatherDataEvent event) -> action.accept(new Gen(
             event.getGenerator(), event.getGenerator().getPackOutput(), event.getExistingFileHelper(),

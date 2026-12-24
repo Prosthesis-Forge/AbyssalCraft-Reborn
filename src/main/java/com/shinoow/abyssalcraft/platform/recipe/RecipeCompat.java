@@ -19,17 +19,7 @@ import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 *///?}
 
-/**
- * Compat base for single-input "processing" recipes -- input {@link Ingredient} + result
- * {@link ItemStack} + time -- the shared shape of the crystallizer/materializer/transmutator
- * (vanilla axis).
- *
- * <p>1.21 reworked the {@link Recipe} interface: {@code Container} -&gt; {@code RecipeInput},
- * {@code RegistryAccess} -&gt; {@code HolderLookup.Provider}, and the recipe id was removed (moved to
- * the external {@code RecipeHolder}). This class maps those version-specific signatures onto the fixed
- * processing shape so business subclasses (see {@code content/recipe/base/ProcessingRecipe}) stay
- * fork-free and only supply their {@link RecipeType}/{@link RecipeSerializer}.
- */
+/** A recipe with one input, one result and a time. */
 public abstract class RecipeCompat implements Recipe<
         //? if forge {
         Container
@@ -77,9 +67,9 @@ public abstract class RecipeCompat implements Recipe<
     }
 
     /**
-     * All recipes of {@code type} in the level's recipe manager, as plain recipe values. Absorbs the
-     * 1.21 change where {@code getAllRecipesFor} returns {@code List<RecipeHolder<T>>} rather than
-     * {@code List<T>}. Used by the JEI integration (PP-5) to enumerate a machine's recipes.
+     * All recipes of {@code type} in the level's recipe manager, as plain recipe values. Absorbs the 1.21 change
+     * where {@code getAllRecipesFor} returns {@code List<RecipeHolder<T>>} rather than {@code List<T>}. Used by the
+     * JEI integration to enumerate a machine's recipes.
      */
     public static <T extends RecipeCompat> java.util.List<T> allOfType(Level level, RecipeType<T> type) {
         //? if forge {

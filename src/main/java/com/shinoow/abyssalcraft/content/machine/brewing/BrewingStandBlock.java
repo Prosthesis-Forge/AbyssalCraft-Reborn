@@ -24,14 +24,7 @@ import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
-/**
- * Sequential Brewing Stand machine block (owned by PC-8, Stage C2a).
- *
- * <p>Directional ({@link #FACING} = the direction brewed potions are pushed to the next stand), holds
- * a {@link BrewingStandBlockEntity}, ticks it server-side (via the PC-1
- * {@link TickingBlockEntity#serverTicker()}) and opens its menu on an empty-hand right click. Fork-free
- * -- interaction/menu opening live in {@link InteractiveBlockCompat} / {@link MenuCompat}.
- */
+/** The sequential brewing stand. It pushes finished potions towards the side it faces. */
 public class BrewingStandBlock extends InteractiveBlockCompat implements EntityBlock {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;

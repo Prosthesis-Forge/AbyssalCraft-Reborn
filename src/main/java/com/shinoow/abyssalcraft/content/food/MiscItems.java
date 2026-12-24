@@ -13,24 +13,7 @@ import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import net.minecraft.world.effect.MobEffects;
 
-/**
- * Food and miscellaneous items (owned by PB-2).
- *
- * <p>Ports the 1.12.2 "Food" section plus the plain miscellaneous item shells (catalyst, tokens,
- * essences, spirit-tablet shards). Every entry is a vanilla {@link Item}; food entries carry a
- * {@link net.minecraft.world.food.FoodProperties} built through {@link FoodCompat} (the only
- * version-forked bit). This business file therefore has no {@code //?} fork -- divergence lives in
- * the compat layer, per the frozen §2 rule.
- *
- * <p>Registry ids use the clean snake_case names (matching the design's naming examples), not the old
- * abbreviated ids. Deliberately out of scope here (deferred to the owning stage):
- * <ul>
- *   <li>Food eat-time potion effects incl. the custom coralium/dread plague -&gt; effect system (T7.10).</li>
- *   <li>Item models/textures -&gt; asset stage (PK); this task only registers + names the items.</li>
- *   <li>Creative-tab placement -&gt; Gate B integration on {@link ModCreativeTabs} (the relay file).</li>
- * </ul>
- * The registrar is attached to the MOD bus by the main class through {@link ModRegistries#ALL}.
- */
+/** Food, tokens, essences and other plain items. */
 public final class MiscItems {
 
     private MiscItems() {}
@@ -38,7 +21,7 @@ public final class MiscItems {
     /** {@code minecraft:item} registrar in the AbyssalCraft namespace for food/misc items. */
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
-    // --- Food (nutrition / saturation preserved from 1.12.2 ItemHandler; eat-time effects deferred to T7.10) ---
+    // Food
     public static final Supplier<Item> CORALIUM_PLAGUED_FLESH = effectFood("coralium_plagued_flesh", 2, 0.1F, (level, entity) -> {
         entity.addEffect(MobEffectCompat.vanillaEffect(MobEffects.HUNGER, 600, 1));
         if (!EffectHooks.isCoraliumImmune(entity)) {
@@ -102,15 +85,14 @@ public final class MiscItems {
     public static final Supplier<Item> SKIN_OF_THE_DREADLANDS = plain("skin_of_the_dreadlands");
     public static final Supplier<Item> SKIN_OF_OMOTHOL = plain("skin_of_omothol");
 
-    // --- Shoggoth flesh (non-edible drops; 1.12.2 registered these as plain ItemACBasic). Added by PD-5
-    //     to complete the flesh roster next to the ghoul fleshes; consumed by the shoggoth loot tables. ---
+    // --- Shoggoth flesh.
     public static final Supplier<Item> OVERWORLD_SHOGGOTH_FLESH = plain("overworld_shoggoth_flesh");
     public static final Supplier<Item> ABYSSAL_SHOGGOTH_FLESH = plain("abyssal_shoggoth_flesh");
     public static final Supplier<Item> DREADED_SHOGGOTH_FLESH = plain("dreaded_shoggoth_flesh");
     public static final Supplier<Item> OMOTHOL_SHOGGOTH_FLESH = plain("omothol_shoggoth_flesh");
     public static final Supplier<Item> SHADOW_SHOGGOTH_FLESH = plain("shadow_shoggoth_flesh");
 
-    // --- Miscellaneous item shells (plain items; system behaviour added by the owning stage) ---
+    // Miscellaneous item shells (plain items; system behaviour added by the owning stage)
     public static final Supplier<Item> OBLIVION_CATALYST = plain("oblivion_catalyst");
     public static final Supplier<Item> ANTI_BONE = plain("anti_bone");
     public static final Supplier<Item> POWERSTONE_TRACKER =

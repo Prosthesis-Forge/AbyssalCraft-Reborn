@@ -13,13 +13,7 @@ import com.shinoow.abyssalcraft.content.creature.client.layers.SimpleEyesLayer;
 import com.shinoow.abyssalcraft.content.creature.client.layers.DragonBossDeathLayer;
 import com.shinoow.abyssalcraft.content.creature.client.layers.DragonBossDeathRayLayer;
 
-/**
- * Java-model renderer for the Abyssal Dragon + Dragon Minion (owned by PE-4b). Uses the
- * {@link DragonModel} {@code HierarchicalModel} (a posed port of the 1.12.2 procedural ender-dragon model)
- * rather than a GeckoLib static mesh, which cannot reproduce the dragon's render-time pose. One renderer
- * serves both dragons (different 256x256 textures). Fork-free ({@code MobRenderer} + {@code HierarchicalModel}
- * are identical across 1.20.1 / 1.21.1).
- */
+/** Draws the abyssal dragon and its minion. */
 public class DragonRenderer<T extends Mob> extends MobRenderer<T, DragonModel<T>> {
 
     private final ResourceLocation texture;

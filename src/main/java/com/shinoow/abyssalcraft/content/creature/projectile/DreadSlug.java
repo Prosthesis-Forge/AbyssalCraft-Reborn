@@ -12,11 +12,7 @@ import com.shinoow.abyssalcraft.platform.entity.ACThrowableProjectile;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 
-/**
- * Dread slug (1.12.2 {@code dreadslug}), lobbed by dreadlands mobs. Faithful vanilla flight via
- * {@link ThrowableProjectile}; on entity impact it deals thrown damage, applies Dread Plague to
- * non-immune targets and (via the base) discards.
- */
+/** A slug of dread that wounds and infects. */
 public class DreadSlug extends ACThrowableProjectile {
 
     public DreadSlug(EntityType<? extends ThrowableProjectile> type, Level level) {

@@ -8,28 +8,16 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 
-/**
- * Compat: mob-effect (potion effect) ticking + instance construction (loader axis).
- *
- * <p>{@code MobEffect} stays code-based on both loaders (unlike 1.21 enchantments), and its
- * constructor {@code (MobEffectCategory, int color)} is version-stable, so registration goes through
- * the normal {@code ModRegistrar}. Two small forks live here: the per-tick hook renamed/returns
- * differently (1.20.1 {@code void applyEffectTick} + {@code isDurationEffectTick} / 1.21
- * {@code boolean applyEffectTick} + {@code shouldApplyEffectTickThisTick}), and
- * {@code MobEffectInstance} takes a raw {@code MobEffect} (1.20.1) vs a {@code Holder<MobEffect>}
- * (1.21). Business ({@code system/effect/ACEffects}) supplies a fork-free {@link Tick} callback and
- * builds potions via {@link #effectInstance}.
- */
+/** Effects, and creating, reading and removing them. */
 public final class MobEffectCompat {
 
     private MobEffectCompat() {}
 
-    /** Fork-free per-tick action for an {@link ACMobEffect}. */
     public interface Tick {
         void apply(LivingEntity entity, int amplifier);
     }
 
-    /** A mob effect whose per-tick behaviour is a fork-free callback; ticks every tick. */
+    /** A mob effect whose per-tick behaviour is a callback; ticks every tick. */
     public static final class ACMobEffect extends MobEffect {
 
         private final Tick tick;
@@ -63,7 +51,7 @@ public final class MobEffectCompat {
         *///?}
     }
 
-    /** Build a {@link MobEffectInstance} for {@code effect} (loader fork: raw effect / Holder). */
+    /** Build a {@link MobEffectInstance} for {@code effect}. */
     public static MobEffectInstance effectInstance(Supplier<MobEffect> effect, int duration, int amplifier) {
         //? if forge {
         return new MobEffectInstance(effect.get(), duration, amplifier);

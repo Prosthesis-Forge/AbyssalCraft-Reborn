@@ -24,21 +24,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 *///?}
 
-/**
- * Compat: registering natural-spawn placement rules per {@link EntityType} (loader axis).
- *
- * <p>1.12.2 called {@code EntitySpawnPlacementRegistry.setPlacementType} directly; both modern loaders
- * moved this onto a MOD-bus event with an identical {@code register(EntityType, SpawnPlacements.Type,
- * Heightmap.Types, SpawnPredicate, Operation)} surface -- Forge {@code SpawnPlacementRegisterEvent}
- * vs NeoForge {@code RegisterSpawnPlacementsEvent}. Only the event class and the {@code Operation}
- * enum package differ, so business registrars (the D2a mob families) funnel through here and stay
- * fork-free, mirroring {@link EntityAttributeCompat}.
- *
- * <p>Usage: modules call {@link #register} from their registrar static init (guaranteed loaded via
- * {@code ModRegistries.ALL}); the main class calls {@link #attach} once to hook the event. Without a
- * placement rule a mob listed by a biome or biome modifier ignores light/ground checks, so this
- * remains the shared placement gate for all data-driven natural spawning.
- */
+/** Registers where the mod's creatures may spawn. */
 public final class SpawnPlacementCompat {
 
     private SpawnPlacementCompat() {}
@@ -62,13 +48,7 @@ public final class SpawnPlacementCompat {
         return ids;
     }
 
-    /**
-     * Record a ground + darkness (vanilla hostile) spawn-placement rule to publish when the event
-     * fires. All D2a mob families share the identical rule (ON_GROUND / MOTION_BLOCKING_NO_LEAVES /
-     * {@code Monster.checkMonsterSpawnRules}); the loader-forked placement-type constant
-     * ({@code SpawnPlacements.Type} on 1.20.1 vs {@code SpawnPlacementTypes} on 1.21) is applied
-     * inside {@link #attach}, so caller registrars stay fork-free.
-     */
+    /** Record a ground + darkness (vanilla hostile) spawn-placement rule to publish when the event fires. */
     public static <T extends Monster> void registerGroundMonster(Supplier<EntityType<T>> type) {
         MONSTER_ENTRIES.add(new MonsterEntry<>(type));
     }

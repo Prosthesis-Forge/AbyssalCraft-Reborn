@@ -12,16 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 
-/**
- * Reusable inventory block entity (owned by PC-1) -- a {@link Container} backed by a fixed-size stack
- * list, persisted through the compat layer.
- *
- * <p>Size 1 is the modern equivalent of the 1.12.2 {@code ISingletonInventory} (altars / pedestals
- * that hold and display a single stack); larger sizes back crates and other non-machine inventories.
- * Furnace-style machines keep their own {@link MachineBlockEntity} (menu + progress/fuel data). Item
- * NBT and the save/load fork live in {@link ContainerCompat} / {@code BlockEntityCompat}, so this
- * class carries no loader {@code //?}.
- */
+/** A block entity with a fixed number of slots. */
 public class InventoryBlockEntity extends ACBlockEntity implements Container {
 
     protected final NonNullList<ItemStack> items;
@@ -42,8 +33,7 @@ public class InventoryBlockEntity extends ACBlockEntity implements Container {
         markUpdated();
     }
 
-    // --- Container ---
-
+    // Container
     @Override
     public int getContainerSize() {
         return items.size();
@@ -98,8 +88,7 @@ public class InventoryBlockEntity extends ACBlockEntity implements Container {
         items.clear();
     }
 
-    // --- persistence (registries is null on 1.20.1, the component lookup on 1.21) ---
-
+    // persistence (registries is null on 1.20.1, the component lookup on 1.21)
     @Override
     protected void saveData(DataWriter out) {
         out.putItems(items);

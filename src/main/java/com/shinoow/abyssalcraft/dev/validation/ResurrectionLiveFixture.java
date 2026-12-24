@@ -21,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 
-/** T7.11c fixture that exercises resurrection against a real dedicated-server level. */
 public final class ResurrectionLiveFixture {
 
     private static final String ENTITY_NAME = "RR Resurrection Live Fixture";

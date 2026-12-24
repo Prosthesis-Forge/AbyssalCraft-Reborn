@@ -34,12 +34,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.BaseFireBlock;
 
-/**
- * Demon animal (owned by PD-4, Stage D2a) -- the corrupted, hostile counterpart of a vanilla farm
- * animal (ported from 1.12.2 {@code EntityDemonAnimal} + its four subclasses). A fire-immune
- * {@link Monster} that wanders, watches players and attacks in melee; species-specific looks/sounds come
- * from {@link AnimalKind} (baked into the {@code EntityType} factory in {@link DemonEntities}).
- */
+/** A corrupted farm animal: hostile, fireproof and able to set the ground on fire. */
 public class DemonAnimal extends ACMob {
 
     private final AnimalKind kind;
@@ -138,7 +133,7 @@ public class DemonAnimal extends ACMob {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
-    /** Base attribute template for demon/evil animals: monster baseline + faithful health. */
+    /** Base attribute template for demon/evil animals: monster baseline + health. */
     public static AttributeSupplier.Builder createAttributes(double maxHealth) {
         return ACMob.createAttributes()
             .add(Attributes.MAX_HEALTH, maxHealth)

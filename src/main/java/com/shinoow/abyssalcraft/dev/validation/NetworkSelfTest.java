@@ -36,7 +36,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.InteractionHand;
 
-/** Permanent wire-format and catalog invariants for RR-NET. */
 public final class NetworkSelfTest {
 
     private NetworkSelfTest() {}

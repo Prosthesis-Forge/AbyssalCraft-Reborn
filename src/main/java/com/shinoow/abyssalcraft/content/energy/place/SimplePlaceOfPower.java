@@ -8,12 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * A minimal {@link IPlaceOfPower} (pilot, owned by PS-10): a book-tier-gated Place of Power whose formability
- * is a settable flag (so the framework can be exercised without a live world). Concrete Places of Power
- * (deferred content) supply real {@code canConstruct}/{@code construct}/render data against their energy
- * blocks (PS-5) and deity statues.
- */
+/** A Place of Power that can be switched on and off, for tests. */
 public final class SimplePlaceOfPower implements IPlaceOfPower {
 
     private static final BlockState[][][] EMPTY = new BlockState[0][0][0];

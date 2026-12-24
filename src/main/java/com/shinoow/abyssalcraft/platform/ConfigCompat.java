@@ -18,14 +18,7 @@ import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.config.ModConfig;
 *///?}
 
-/**
- * Compat: mod config spec building + registration (loader axis).
- *
- * <p>Forge uses {@code ForgeConfigSpec}; NeoForge {@code ModConfigSpec}. The two share an identical
- * builder surface and their value handles both implement {@link Supplier}. Business code (the
- * {@code config/} package) builds specs through this shim and stores options as plain
- * {@code Supplier<T>}, so no forked config API leaks outside {@code platform/}.
- */
+/** Builds and registers the option files. */
 public final class ConfigCompat {
 
     public enum ValueType { BOOLEAN, INTEGER, DOUBLE, STRING_LIST, INTEGER_LIST }
@@ -183,7 +176,7 @@ public final class ConfigCompat {
             .save();
     }
 
-    /** Thin wrapper over the loader's config-spec builder; exposes only non-forked types. */
+    /** Thin wrapper over the loader's config-spec builder. */
     public static final class Builder {
         //? if forge {
         private final ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();

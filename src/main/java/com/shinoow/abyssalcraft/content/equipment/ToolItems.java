@@ -15,20 +15,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.equipment.ToolCompat;
 
-/**
- * Tool items (owned by PB-6): 4 AbyssalCraft material tiers x {pickaxe, axe, shovel, hoe, sword} = 20.
- *
- * <p>Tier stats (uses/speed/attack/enchantability/harvest level) are the 1.12.2
- * {@code AbyssalCraftAPI} values; per-tool attack/speed modifiers follow vanilla conventions. All the
- * loader/version divergence (Tier harvest field, tool item constructors) lives in
- * {@link ToolCompat}, so this business file carries no {@code //?}. Special-effect tools (longbow,
- * cudgel, katana, soul reaper, staves of rending) are deferred to their systems (M7).
- *
- * <p>Repair ingredients are the tier's ingot from PB-1, resolved lazily by registry id (so this task
- * only <em>reads</em> PB-1 and never touches its files). Models/textures ship in the asset stage (PK);
- * creative-tab placement is a Gate B action. The registrar is attached to the MOD bus via
- * {@link com.shinoow.abyssalcraft.content.ModRegistries#ALL}.
- */
+/** The tools of the four materials and the single weapons. */
 public final class ToolItems {
 
     private ToolItems() {}
@@ -39,7 +26,7 @@ public final class ToolItems {
     /** Every registered tool, in registration order (for datagen / creative fill). */
     public static final List<Supplier<Item>> ALL = new ArrayList<>();
 
-    // Tiers: (harvest level, uses, speed, attack bonus, enchantment value, repair ingot) -- 1.12.2 AbyssalCraftAPI.
+    // Tiers: (harvest level, uses, speed, attack bonus, enchantment value, repair ingot) -- AbyssalCraftAPI.
     private static final Tier ABYSSALNITE = ToolCompat.tier("abyssalnite", 4, 1261, 10.0F, 4.0F, 12, repair("abyssalnite_ingot"));
     private static final Tier CORALIUM = ToolCompat.tier("refined_coralium", 5, 1800, 12.0F, 5.0F, 13, repair("refined_coralium_ingot"));
     private static final Tier DREADIUM = ToolCompat.tier("dreadium", 6, 2300, 14.0F, 6.0F, 14, repair("dreadium_ingot"));
@@ -80,7 +67,7 @@ public final class ToolItems {
         return item;
     }
 
-    /** Lazy repair ingredient resolved by registry id (the material ingots are registered by PB-1). */
+    /** Lazy repair ingredient resolved by registry id. */
     static Supplier<Ingredient> repair(String ingotId) {
         return () -> Ingredient.of(BuiltInRegistries.ITEM.get(ACRef.id(ingotId)));
     }

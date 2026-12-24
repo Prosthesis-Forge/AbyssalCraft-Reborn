@@ -16,8 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Implosion (1.12.2 {@code implosion}), another of Jzahar's attacks: a 360-tick gravity well that
- * accelerates inward before its final outward blast, excluding all eldritch entities.
+ * Implosion, another of Jzahar's attacks: a 360-tick gravity well that accelerates inward before its final outward
+ * blast, excluding all eldritch entities.
  */
 public class Implosion extends ACSimpleEntity {
 

@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.core.config;
 import java.util.Map;
 import java.util.Set;
 
-/** Permanent RR-CONTENT production-gate matrix. */
 public final class ContentConfigMatrix {
 
     private static final Set<String> CONSUMED = Set.of(

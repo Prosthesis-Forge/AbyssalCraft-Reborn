@@ -19,14 +19,7 @@ import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 
-/**
- * Transmutator block entity (owned by PP-4) -- a functional furnace-style machine on the PP-1
- * {@link MachineBlockEntity} base, sibling of the Crystallizer / Materializer.
- *
- * <p>Input + fuel -&gt; transmuted output over time, driven by {@code abyssalcraft:transmutation}
- * recipes. Recipe lookup and the Recipe-interface differences are absorbed by {@link RecipeCompat}, so
- * this class carries no loader fork.
- */
+/** Turns one material into another, using fuel. */
 public class TransmutatorBlockEntity extends MachineBlockEntity implements WorldlyContainer {
 
     private static final int[] TOP_SLOTS = {SLOT_INPUT};

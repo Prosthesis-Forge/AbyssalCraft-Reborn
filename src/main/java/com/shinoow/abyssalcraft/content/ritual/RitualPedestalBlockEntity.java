@@ -10,12 +10,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * Ritual pedestal block entity (owned by content/block/ritual): holds a single offering for a nearby
- * {@link RitualAltarBlock}. Implements {@link RitualPedestal} so the altar's ring scan (CR-62) can gather
- * and consume the offering. The stack persists through {@link ACBlockEntity} (the 1.20 &harr; 1.21
- * save/load fork) + {@link ContainerCompat} (the ItemStack NBT fork), kept out of this business code.
- */
+/** Keeps the offering of a ritual pedestal. */
 public class RitualPedestalBlockEntity extends ACBlockEntity implements RitualPedestal {
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);

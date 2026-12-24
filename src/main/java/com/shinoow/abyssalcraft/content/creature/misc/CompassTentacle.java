@@ -14,11 +14,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
-/**
- * Compass tentacle (1.12.2 {@code compasstentacle}), a self-contained easter-egg entity: on its first
- * tick it turns to face a fixed world point, then after 120 ticks spawns an explosion puff and vanishes.
- * Ported faithfully with no external subsystem dependencies.
- */
+/** A tentacle that points to a fixed place in the world for six seconds and vanishes. */
 public class CompassTentacle extends ACSimpleEntity implements GeoEntity {
 
     private static final BlockPos THERE = new BlockPos(4, 54, 85);

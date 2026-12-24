@@ -7,20 +7,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Reusable container-menu base (owned by PC-3): the generalized menu framework for Stage 2.
- *
- * <p>Factors out the boilerplate every AbyssalCraft menu repeats -- the 3x9 + hotbar player-inventory
- * slot layout and a generic shift-click ({@link #quickMoveStack}) that moves items between a leading
- * "content" slot region {@code [0, contentSlots)} and the player inventory. Subclasses add their
- * content slots first (indices {@code 0..contentSlots-1}), then call {@link #addPlayerInventory}.
- *
- * <p>Entirely vanilla ({@link AbstractContainerMenu}/{@link Slot}); the only loader fork in the menu
- * subsystem -- {@link MenuType} creation and server-side opening -- lives in
- * {@code platform/MenuCompat}, so this base and its subclasses stay {@code //?}-free. The pilot
- * {@link MachineMenu} (PP-1) keeps its own hand-rolled layout; new Stage 2 menus (item containers such
- * as crystal bag / spirit tablet / spellbook, research table, brewing stand) extend this instead.
- */
+/** A menu whose own slots come first, followed by the player's inventory. */
 public abstract class ContainerMenuBase extends AbstractContainerMenu {
 
     /** Count of leading content slots (everything before the player inventory) added by the subclass. */

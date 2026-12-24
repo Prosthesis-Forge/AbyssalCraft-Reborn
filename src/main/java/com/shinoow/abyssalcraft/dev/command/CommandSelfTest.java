@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.dev.command;
 
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 
-
 /** Permanent pure-state invariant for {@code /acunlockallknowledge}. */
 public final class CommandSelfTest {
 

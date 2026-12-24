@@ -10,12 +10,7 @@ import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTableMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 
-/**
- * Research Table screen matching the legacy 176x238 inventory-only interface.
- *
- * <p>The 1.12.2 table had no machine slots or knowledge widgets; it drew this dedicated background
- * and the player inventory. {@code renderBackground} forks and is routed through {@link ClientScreenCompat}.
- */
+/** Screen of the research table. */
 public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/research_table.png");

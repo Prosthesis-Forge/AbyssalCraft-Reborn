@@ -13,18 +13,7 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 
-/**
- * Anti-matter entity family registry (owned by PD-3, Stage D2a).
- *
- * <p>Registers the eleven anti mobs (over vanilla bases per {@link AntiEntity} subclasses) plus a spawn
- * egg each, and publishes their attribute suppliers to the mod-bus creation event through
- * {@link EntityAttributeCompat} (already attached once by the main class from PD-1). Attached to the MOD
- * bus via {@code ModRegistries.ALL}.
- *
- * <p>Egg tint is faithful white/white (1.12.2 {@code registerEntityWithEgg(..., 0xFFFFFF, 0xFFFFFF)}).
- * Drops resolve through the per-type default loot table {@code abyssalcraft:entities/<id>} (dual-written
- * under {@code loot_table(s)/}).
- */
+/** The anti-matter creatures, their attributes and spawn eggs. */
 public final class AntiEntities {
 
     private AntiEntities() {}
@@ -35,7 +24,7 @@ public final class AntiEntities {
     /** {@code minecraft:item} registrar for the anti spawn eggs. */
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
-    // --- Entity types (faithful 1.12.2 ids + sizes; hostiles MONSTER, farm animals CREATURE, bat AMBIENT) ---
+    // Entity types
     public static final Supplier<EntityType<AntiZombie>> ANTI_ZOMBIE = ENTITIES.register("antizombie", () ->
         EntityType.Builder.<AntiZombie>of(AntiZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).build("antizombie"));
     public static final Supplier<EntityType<AntiAbyssalZombie>> ANTI_ABYSSAL_ZOMBIE = ENTITIES.register("antiabyssalzombie", () ->
@@ -59,7 +48,7 @@ public final class AntiEntities {
     public static final Supplier<EntityType<AntiBat>> ANTI_BAT = ENTITIES.register("antibat", () ->
         EntityType.Builder.<AntiBat>of(AntiBat::new, MobCategory.AMBIENT).sized(0.5F, 0.9F).build("antibat"));
 
-    // --- Spawn eggs (faithful white/white tint; models deferred to asset stage PK) ---
+    // Spawn eggs
     public static final Supplier<Item> ANTI_ZOMBIE_EGG = egg("antizombie_spawn_egg", ANTI_ZOMBIE);
     public static final Supplier<Item> ANTI_ABYSSAL_ZOMBIE_EGG = egg("antiabyssalzombie_spawn_egg", ANTI_ABYSSAL_ZOMBIE);
     public static final Supplier<Item> ANTI_CREEPER_EGG = egg("anticreeper_spawn_egg", ANTI_CREEPER);

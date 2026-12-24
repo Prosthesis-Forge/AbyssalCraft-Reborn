@@ -8,14 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * Block entity that remembers the direction it faces (owned by PC-1) -- the modern equivalent of the
- * 1.12.2 {@code TEDirectional}.
- *
- * <p>Concrete block entities that need a stored facing beyond a blockstate property (idols, spawners,
- * portal anchor, sealing locks, ...) subclass this. The facing is persisted as the vanilla 3D data
- * value and re-synced to the client through {@link ACBlockEntity#markUpdated()} when changed.
- */
+/** A block entity that stores the direction it faces. */
 public class DirectionalBlockEntity extends ACBlockEntity {
 
     private Direction facing = Direction.NORTH;

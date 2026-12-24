@@ -13,10 +13,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
- * Registry of Places of Power (owned by PS-10), faithful to the 1.12.2
- * {@code api.energy.structure.StructureHandler}. When a player uses a Necronomicon on a candidate block, this
- * handler finds the first registered {@link IPlaceOfPower} whose book-tier gate is met and which
- * {@code canConstruct} here, and forms it.
+ * When a player uses a Necronomicon on a candidate block, this handler finds the first registered {@link
+ * IPlaceOfPower} whose book-tier gate is met and which {@code canConstruct} here, and forms it.
  */
 public final class StructureHandler {
 

@@ -6,7 +6,6 @@ import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
 
 import net.minecraft.server.level.ServerLevel;
 
-/** Persistent phase marker for the restart half of RR-SERVER/T11.2. */
 public final class ServerMatrixState extends SavedDataCompat {
 
     private static final String DATA_NAME = "abyssalcraft_rr_server_matrix";

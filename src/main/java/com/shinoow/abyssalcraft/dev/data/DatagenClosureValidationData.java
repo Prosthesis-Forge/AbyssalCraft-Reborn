@@ -29,7 +29,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
-/** Permanent, read-only closure audit for the R6 RR-DATAGEN data-pack surface. */
 public final class DatagenClosureValidationData implements DataProvider {
 
     private static final Set<String> MACHINE_SERIALIZERS = Set.of(

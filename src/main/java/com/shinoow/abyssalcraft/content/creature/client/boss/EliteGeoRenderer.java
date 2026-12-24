@@ -6,11 +6,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-/**
- * GeckoLib renderer for the seven {@code Model*}-backed elites (owned by PE-4b), driven by
- * {@link EliteGeoModel} (per-id mesh + texture). Registered by {@code BossRenderers}. Fork-free (the
- * {@code (Context, GeoModel)} constructor is identical across both GeckoLib builds).
- */
+/** Draws the elites. */
 public class EliteGeoRenderer extends GeoEntityRenderer<EliteMob> {
 
     public EliteGeoRenderer(EntityRendererProvider.Context context, boolean glowingEyes,

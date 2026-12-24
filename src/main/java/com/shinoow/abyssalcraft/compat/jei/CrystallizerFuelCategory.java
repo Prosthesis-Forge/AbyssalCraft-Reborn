@@ -22,13 +22,7 @@ import com.shinoow.abyssalcraft.content.machine.crystallizer.CrystallizerBlockEn
 import com.shinoow.abyssalcraft.content.machine.crystallizer.Crystallizers;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/**
- * JEI fuel category for the Crystallizer (RR-JEI-AUTO / TP.5b / T8.1b).
- * Shows which items can be used as fuel in the Crystallizer, with burn times.
- *
- * <p>Fuel items are discovered from {@link CrystallizerBlockEntity#fuelBurnTime}, the single
- * authoritative source. No copy-drift data.
- */
+/** JEI page for the crystallizer fuels and how long they burn. */
 public final class CrystallizerFuelCategory implements IRecipeCategory<FuelRecipe> {
 
     private final RecipeType<FuelRecipe> type;

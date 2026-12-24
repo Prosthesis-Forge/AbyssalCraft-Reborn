@@ -7,25 +7,20 @@ public final class WorldgenFinalMatrix {
 
     private WorldgenFinalMatrix() {}
 
-    /**
-    * Execute the complete offline portion of the worldgen validation matrix (T5.9b).
-     * @return Consolidated gate result
-     */
+    /** Runs every check that needs no player and returns the results as text. */
     public static String executeMatrix() {
         StringBuilder results = new StringBuilder();
-        results.append("=== RR-WORLD-FIDELITY-AUTO Final Matrix (T5.9b) ===\n\n");
+        results.append("=== World generation checks ===\n\n");
 
-        // T5.4c: Dark Realm noise oracle
         String oracleResult = DarkRealmNoiseOracle.validateOracle();
-        results.append("[T5.4c] Dark Realm Oracle: ").append(oracleResult).append("\n");
+        results.append("Dark Realm Oracle: ").append(oracleResult).append("\n");
         boolean oracleOk = oracleResult.startsWith("RR_WORLD_ORACLE_DARK_REALM_OK")
             && oracleResult.contains("mismatches=0");
 
-        // T5.6c: Structure fixtures
         String fixtureResult = StructureFixtureValidator.validateFixtures();
-        results.append("[T5.6c] Structure Fixtures: ").append(fixtureResult).append("\n");
+        results.append("Structure Fixtures: ").append(fixtureResult).append("\n");
         boolean fixtureOk = fixtureResult.startsWith("RR_WORLD_FIXTURE_OK");
-        results.append("[SERVER] T5.2c/T5.3c/T5.8d: VERIFIED_BY_REAL_SERVER_MATRIX\n");
+        results.append("[SERVER] VERIFIED_BY_REAL_SERVER_MATRIX\n");
 
         // Aggregate result
         results.append("\n=== Matrix Result ===\n");

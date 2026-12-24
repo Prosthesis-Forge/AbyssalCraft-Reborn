@@ -13,11 +13,7 @@ import com.mojang.logging.LogUtils;
 
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Registry of Necronomicon spells (owned by PS-7), faithful to the 1.12.2 {@code api.spell.SpellRegistry}.
- * Content registers its spells here; the Necronomicon casting glue (deferred) asks this registry for the
- * spell matching the held book tier, scroll quality and inscription reagents.
- */
+/** Finds the spell that fits the reagents, the book and the scroll. */
 public final class SpellRegistry {
 
     private static final Logger LOGGER = LogUtils.getLogger();

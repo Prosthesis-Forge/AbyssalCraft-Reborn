@@ -17,13 +17,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 
-/**
- * JEI category for Rending recipes (RR-JEI-AUTO / TP.5b / T8.1b).
- * Shows entity → essence conversion via Staff of Rending / Rending Pedestal.
- *
- * <p>Recipe data comes from {@code abyssalcraft:rending} data-driven recipes, the authoritative source.
- * Entity display uses entity name translation. Pedestal machine is not yet implemented, but recipes exist.
- */
+/** JEI page for the essences that staffs of rending and the rending pedestal draw from creatures. */
 public final class RendingCategory implements IRecipeCategory<RendingRecipe> {
 
     private static final int WIDTH = 120;

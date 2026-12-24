@@ -16,12 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-/**
- * Dreaded charge (1.12.2 {@code dreadedcharge}), a non-fiery fireball flung by dreadguards. Extends
- * {@link AbstractHurtingProjectile} (which implements {@code defineSynchedData}, so this stays
- * fork-free) for faithful accelerating flight. Impact deals dread damage and creates a lingering
- * dread-plague cloud plus the legacy non-destructive blast.
- */
+/** The dreadguards' fireball: dread damage, a plague cloud and a blast that breaks no blocks. */
 public class DreadedCharge extends AbstractHurtingProjectile {
 
     public DreadedCharge(EntityType<? extends AbstractHurtingProjectile> type, Level level) {

@@ -9,14 +9,7 @@ import net.minecraft.world.entity.MobCategory;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Miscellaneous non-living entity registrations (owned by PD-6, Stage D2a, Maps T3.5).
- *
- * <p>Registers the ten misc {@link EntityType}s under their faithful 1.12.2 ids. The ODB variants share
- * {@link PrimedODB} and the two portals share {@link DimensionPortal}, with the variant baked into each
- * factory. All are non-living, so no attribute suppliers, loot tables or spawn eggs are needed. Attached
- * to the MOD bus via {@code ModRegistries.ALL}; renderers are Stage E, so verification is {@code /summon}.
- */
+/** The entities that are not creatures: portals, bombs, trackers and effects. */
 public final class MiscEntities {
 
     private MiscEntities() {}

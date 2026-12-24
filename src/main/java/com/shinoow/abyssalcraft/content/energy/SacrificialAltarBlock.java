@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Five-tier life-force collector restored from the 1.12.2 Sacrificial Altar. */
+/** Collects the life force of creatures that die nearby, in five tiers. */
 public final class SacrificialAltarBlock extends TieredEnergyBlock {
 
     private static final VoxelShape SHAPE = box(2.4D, 0.0D, 2.4D, 13.6D, 14.4D, 13.6D);

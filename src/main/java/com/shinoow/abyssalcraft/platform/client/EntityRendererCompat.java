@@ -27,11 +27,11 @@ public final class EntityRendererCompat {
 
     private EntityRendererCompat() {}
 
-    /** Loader-neutral entity-renderer sink (E1 registers a placeholder for all; E2 overrides per family). */
+    /** Entity-renderer sink. */
     public interface Renderers {
         void register(EntityType<?> type, EntityRendererProvider<?> provider);
 
-        /** BlockEntity-renderer sink (PE-6, Stage E2): registered in the same {@code RegisterRenderers} event. */
+        /** BlockEntity-renderer sink: registered in the same {@code RegisterRenderers} event. */
         <T extends BlockEntity> void registerBlockEntity(BlockEntityType<T> type,
                                                          BlockEntityRendererProvider<T> provider);
     }
@@ -58,10 +58,7 @@ public final class EntityRendererCompat {
         void accept(LivingEntityRenderer<?, ?> renderer, EntityModelSet models);
     }
 
-    /**
-     * Attach both client renderer-registration listeners to the MOD bus. The callbacks fire inside the
-     * matching {@code EntityRenderersEvent} (registry frozen) with a fork-free sink.
-     */
+    /** The callbacks fire inside the matching {@code EntityRenderersEvent} (registry frozen) with a sink. */
     public static void attach(IEventBus modBus, Consumer<Renderers> renderers, Consumer<Layers> layers,
                               Consumer<LayerTargets> layerTargets) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->

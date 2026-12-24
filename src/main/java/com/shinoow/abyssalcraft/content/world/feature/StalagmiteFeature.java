@@ -13,16 +13,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfi
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 
-/**
- * Tapering stone spire (owned by PG-4 / Stage G1) -- the modern port of the 1.12.2
- * {@code WorldGenAbyssalStalagmite}/{@code WorldGenDreadlandsStalagmite}. One block-state-configured
- * feature serves every stalagmite variant (Abyssal Wasteland {@code abyssal_stone}, Dreadlands
- * {@code dreadstone}, Abyssal Plateau {@code coralium_stone}) -- the block comes from the
- * {@code configured_feature} JSON, so no per-variant code.
- *
- * <p>The {@code place}/{@code setBlock}/{@code FeaturePlaceContext} surface and
- * {@code BlockStateConfiguration} are identical on both loaders and MC versions -- no {@code //?} fork.
- */
+/** A tapering spire of the configured block. */
 public class StalagmiteFeature extends Feature<BlockStateConfiguration> {
 
     public StalagmiteFeature(Codec<BlockStateConfiguration> codec) {

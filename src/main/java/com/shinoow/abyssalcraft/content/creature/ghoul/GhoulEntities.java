@@ -14,18 +14,7 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 
-/**
- * Ghoul family registry (owned by PD-5, Stage D2a).
- *
- * <p>Registers the five ghoul {@link EntityType}s + their spawn eggs, publishes each mob's attribute
- * supplier (via {@link EntityAttributeCompat}) and its ground/darkness spawn-placement rule (via
- * {@link SpawnPlacementCompat}). Both registrars are attached to the MOD bus through
- * {@code ModRegistries.ALL}; the attribute + placement events are hooked once from the main class.
- *
- * <p>Natural spawning is data-driven: dimension-owned ghouls are listed directly by their biome,
- * while loader-specific biome modifiers handle cross-biome additions. Loot lives in
- * {@code loot_tables/entities/*} (dual-pathed for 1.20.1 / 1.21).
- */
+/** The ghouls, their attributes, spawn rules and spawn eggs. */
 public final class GhoulEntities {
 
     private GhoulEntities() {}

@@ -12,22 +12,17 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/**
- * Model-layer location registry (owned by PE-1, Stage E1). <b>Client-only</b> (references client model
- * classes; only reached through the client render relay, never on a dedicated server).
- *
- * <p>Holds the {@link ModelLayerLocation}s the mod bakes, plus their {@link LayerDefinition}s.
- */
+/** The model layers of the mod. */
 public final class ModModelLayers {
 
     private ModModelLayers() {}
 
-    /** Ghoul family mesh (PE-3, Stage E2) -- shared by all five ghoul entities. */
+    /** Ghoul family mesh -- shared by all five ghoul entities. */
     public static final ModelLayerLocation GHOUL = new ModelLayerLocation(ACRef.id("ghoul"), "main");
     public static final ModelLayerLocation GHOUL_ARMOR_INNER = new ModelLayerLocation(ACRef.id("ghoul"), "armor_inner");
     public static final ModelLayerLocation GHOUL_ARMOR_OUTER = new ModelLayerLocation(ACRef.id("ghoul"), "armor_outer");
 
-    /** Abyssal Dragon / Dragon Minion mesh (PE-4b) -- a Java-model port of the procedural ender-dragon. */
+    /** Abyssal Dragon / Dragon Minion mesh. */
     public static final ModelLayerLocation DRAGON = new ModelLayerLocation(ACRef.id("dragon"), "main");
 
     public static final ModelLayerLocation BILLBOARD = new ModelLayerLocation(ACRef.id("effect/billboard"), "main");

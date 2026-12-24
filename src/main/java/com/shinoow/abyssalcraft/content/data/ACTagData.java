@@ -41,7 +41,7 @@ import com.shinoow.abyssalcraft.content.material.MaterialItems;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 
-/** Loader-neutral M1 block/item tags, emitted to both 1.20 and 1.21 directory layouts. */
+/** Writes the tags. */
 public final class ACTagData implements DataProvider {
 
     private static final String[] WOOD_FAMILIES = {"darklands_oak", "dreadwood"};

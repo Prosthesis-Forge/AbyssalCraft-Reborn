@@ -8,15 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * A Place of Power (owned by PS-10), faithful to the 1.12.2 {@code api.energy.structure.IPlaceOfPower}: a
- * multiblock that lets an energy manipulator (PS-5) harvest Potential Energy <em>without</em> angering the
- * gods (i.e. without risking a disruption, PS-9). Register instances with {@link StructureHandler}.
- *
- * <p>The knowledge gate (1.12.2 {@code IResearchItem}) is decoupled here to an optional research id, so
- * PS-10 does not depend on the knowledge subsystem (PS-8); whoever forms the structure reads
- * {@link #getResearchId()} to gate it.
- */
+/** A multiblock structure that strengthens the energy blocks in it. */
 public interface IPlaceOfPower {
 
     /** The identifier (unique key) of this Place of Power. */
@@ -25,7 +17,7 @@ public interface IPlaceOfPower {
     /** The Necronomicon book tier required to form this Place of Power. */
     int getBookType();
 
-    /** Optional knowledge/research gate id (read by PS-8), or {@code null}. */
+    /** Optional knowledge/research gate id, or {@code null}. */
     default ResourceLocation getResearchId() {
         return null;
     }

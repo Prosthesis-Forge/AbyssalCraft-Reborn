@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Optional;
 
-import javax.imageio.ImageIO;
 
 import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
@@ -16,19 +15,13 @@ import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Auditable Necronomicon page manifest: every page assigned by the 1.12.2 page handler plus every entry
- * in the modern ritual, spell and Place of Power catalogs, including explicit non-active owner states.
- *
- * <p>This replaces the manual 1.12.2 {@code Chapters}/{@code Pages} registration with a data-driven
- * approach: page manifests → generated Patchouli entries → advancement-gated book display.
- */
+/** Every page of the Necronomicon and every ritual, spell and Place of Power, and which book shows it. */
 public final class NecronomiconPageManifest {
 
     public static final ResourceLocation PERMANENTLY_LOCKED =
         com.shinoow.abyssalcraft.platform.ACRef.id("always_locked");
 
-    /** Page type categories (matching 1.12.2 chapter structure). */
+    /** Page type categories. */
     public enum PageType {
         INFORMATION,     // Lore/dimension/entity info
         RECIPE,          // Crafting recipes
@@ -134,7 +127,7 @@ public final class NecronomiconPageManifest {
 
     private NecronomiconPageManifest() {}
 
-    /** Bootstrap the 1.12.2 pages and every entry in the modern content catalogs. */
+    /** Bootstrap pages and every entry in the modern content catalogs. */
     public static synchronized void bootstrap(net.minecraft.core.HolderLookup.Provider registries) {
         if (bootstrapped) {
             return;

@@ -9,16 +9,7 @@ import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 
-/**
- * Modern render of the 1.12.2 {@code ACParticleFX}: a soft spark that grows in quickly, drifts with
- * friction and no gravity, then fades out (PH-3 / Stage H1). <b>Client-only</b>.
- *
- * <p>The 1.12.2 class drew directly through a {@code BufferBuilder} against the vanilla particle atlas;
- * that immediate-mode path no longer exists, so this is rebuilt on {@link TextureSheetParticle} (the
- * modern sprite-driven base), which is identical on 1.20.1 and 1.21 -- hence fork-free. The 0.1x initial
- * velocity, {@code 0.75} base scale, the {@code age/lifetime*32} grow-in ramp and the ground-friction
- * behaviour all mirror the original.
- */
+/** A white spark that grows quickly and fades. */
 public class ACFadeParticle extends TextureSheetParticle {
 
     private final SpriteSet sprites;
@@ -50,7 +41,7 @@ public class ACFadeParticle extends TextureSheetParticle {
         if (!removed) {
             setSpriteFromAge(sprites);
             float t = (float) age / (float) lifetime;
-            // 1.12.2 ramped scale to full over the first 1/32 of life, then held it.
+            // Ramped scale to full over the first 1/32 of life, then held it.
             this.quadSize = baseScale * Mth.clamp(t * 32.0F, 0.0F, 1.0F);
             this.alpha = 1.0F - t;
         }

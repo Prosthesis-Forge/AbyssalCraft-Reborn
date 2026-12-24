@@ -14,15 +14,6 @@ import com.shinoow.abyssalcraft.core.energy.network.PEStreamMessage;
 import com.shinoow.abyssalcraft.core.energy.place.IStructureBase;
 import com.shinoow.abyssalcraft.core.energy.place.IStructureComponent;
 
-/**
- * The Potential Energy network backbone (owned by PS-5), faithful to the 1.12.2 {@code api.energy.PEUtils}
- * core: the energy arithmetic and the manipulator&rarr;collector block-entity transfer. Fork-free (only
- * vanilla {@code Level}/{@code BlockEntity}/{@code BlockPos}).
- *
- * <p>The 1.12.2 transfer-to-players / transfer-to-dropped-items paths depend on the Necronomicon check +
- * energy-container items (unported), and the visual PE stream on PS-1's {@code PEStreamMessage}; those
- * land with the energy content + the Necronomicon (deferred).
- */
 public final class PEUtils {
 
     private PEUtils() {}

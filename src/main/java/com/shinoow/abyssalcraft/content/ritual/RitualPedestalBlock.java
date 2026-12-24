@@ -14,12 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * Ritual pedestal block (owned by content/block/ritual): a stand that holds one offering for a nearby
- * {@link RitualAltarBlock}. Right-clicking with an item places one on the pedestal; right-clicking it
- * again (empty hand) takes it back. Interaction fork lives in {@link InteractiveBlockCompat};
- * {@code EntityBlock} is vanilla-shared, so this block carries no {@code //?}.
- */
+/** Holds one offering for a ritual altar. */
 public class RitualPedestalBlock extends InteractiveBlockCompat implements EntityBlock {
 
     public RitualPedestalBlock(BlockBehaviour.Properties properties) {

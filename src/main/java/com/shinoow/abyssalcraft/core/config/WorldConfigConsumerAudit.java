@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.core.config;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Permanent RR-WORLD definition-to-production-owner audit for the single integrator. */
 public final class WorldConfigConsumerAudit {
 
     public enum Status { ACTIVE, PARTIAL, BLOCKED }

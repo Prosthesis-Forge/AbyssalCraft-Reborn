@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Frozen catalog of the 74 anvil forgings registered by 1.12.2 AbyssalCrafting. */
+/** Frozen catalog of the 74 anvil forgings registered by AbyssalCrafting. */
 public final class LegacyAnvilForgingCatalog {
 
     public static final int SOURCE_COUNT = 74;

@@ -9,7 +9,7 @@ import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 
-/** Modern sprite-driven equivalent of the 1.12.2 {@code PEStreamParticleFX}. */
+/** A coloured spark in a stream of energy. */
 public final class PEStreamParticle extends TextureSheetParticle {
 
     private static final float[][] COLORS = {

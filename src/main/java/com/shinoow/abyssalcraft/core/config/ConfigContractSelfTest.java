@@ -11,7 +11,6 @@ import java.util.function.Supplier;
 
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
 
-/** Headless T8.2c contract: mapping, parsing, validation, save and reload. */
 public final class ConfigContractSelfTest {
 
     private static final Set<String> FORBIDDEN_CONSUMER_SYMBOLS = Set.of(

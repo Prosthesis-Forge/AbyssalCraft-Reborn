@@ -18,15 +18,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 
 import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 
-/**
- * JEI recipe category for anvil forging (PJ-1 / Stage J), extending the PP-5 JEI pilot to the
- * {@code anvil_forging} recipe type (PC-2). Two ingredient inputs are combined on an anvil into one
- * result at an XP {@code price}; catalyst is the vanilla anvil.
- *
- * <p>Uses JEI's built-in drawables + the recipe's
- * fork-free {@link AnvilForgingRecipe} accessors, with a signature-identical JEI API on JEI 15
- * (Forge 1.20.1) and JEI 19 (NeoForge 1.21.1).
- */
+/** JEI page for forging two items into one on an anvil, at a price in levels. */
 public class AnvilForgingCategory implements IRecipeCategory<AnvilForgingRecipe> {
 
     private static final int WIDTH = 100;

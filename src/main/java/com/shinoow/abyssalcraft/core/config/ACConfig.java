@@ -5,21 +5,12 @@ import java.util.List;
 
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
 
-/**
- * AbyssalCraft config skeleton (modern replacement for the 1.12.2 {@code lib/ACConfig}).
- *
- * <p>M0 skeleton only: a representative {@code COMMON} spec with a few keys per category, built
- * entirely through {@link ConfigCompat} so no loader-forked config API leaks into business code.
- * The full option set (and any {@code CLIENT} spec) is filled in later by PJ-2 (T8.2). Every option
- * is a plain {@link Supplier} - read the live value with {@code .get()}.
- *
- * <p>Wiring: {@link #register()} is invoked once during mod construction (see {@code AbyssalCraft}).
- */
+/** The options of the mod. */
 public final class ACConfig {
 
     private ACConfig() {}
 
-    // ---- general ----
+    // general
     public static Supplier<Boolean> shouldSpread;
     public static Supplier<Boolean> shouldInfect;
     public static Supplier<Boolean> destroyOcean;
@@ -39,7 +30,7 @@ public final class ACConfig {
     public static Supplier<Boolean> no_potion_clouds;
     public static Supplier<Boolean> vanilla_handling;
 
-    // ---- dimensions ----
+    // dimensions
     public static Supplier<Boolean> keepLoaded1;
     public static Supplier<Boolean> keepLoaded2;
     public static Supplier<Boolean> keepLoaded3;
@@ -47,7 +38,7 @@ public final class ACConfig {
     public static Supplier<Integer> portalCooldown;
     public static Supplier<Integer> startDimension;
 
-    // ---- mobs ----
+    // mobs
     public static Supplier<Boolean> demonAnimalFire;
     public static Supplier<Integer> evilAnimalSpawnWeight;
     public static Supplier<Integer> demonAnimalSpawnWeight;
@@ -66,13 +57,13 @@ public final class ACConfig {
     public static Supplier<Integer> sacthothHealingPace;
     public static Supplier<Integer> sacthothHealingAmount;
 
-    // ---- client ----
+    // client
     public static Supplier<Boolean> particleBlock;
     public static Supplier<Boolean> particleEntity;
     public static Supplier<Boolean> darkRealmSmokeParticles;
     public static Supplier<Double> depthsHelmetOverlayOpacity;
 
-    // ---- rituals ----
+    // rituals
     public static Supplier<Integer> corruptionRitualRange;
     public static Supplier<Integer> cleansingRitualRange;
     public static Supplier<Integer> purgingRitualRange;
@@ -82,7 +73,7 @@ public final class ACConfig {
     public static Supplier<Integer> infestingRitualRange;
     public static Supplier<Boolean> enchantMergedBooks;
 
-    // ---- shoggoth ----
+    // shoggoth
     public static Supplier<Boolean> shoggothOoze;
     public static Supplier<Boolean> oozeExpire;
     public static Supplier<Boolean> consumeItems;
@@ -96,7 +87,7 @@ public final class ACConfig {
     public static Supplier<Integer> biomassCooldown;
     public static Supplier<Integer> biomassShoggothDistance;
 
-    // ---- worldgen ----
+    // worldgen
         public static Supplier<Integer> darklandsRegionWeight;
         public static Supplier<Integer> worldgenConfigMigrationVersion;
     public static Supplier<Boolean> generateDarklandsStructures;
@@ -130,14 +121,14 @@ public final class ACConfig {
     public static Supplier<Integer> graveyardGenerationDistance;
     public static Supplier<Integer> graveyardGenerationChance;
 
-    // ---- silly_settings ----
+    // silly_settings
     public static Supplier<Boolean> breakLogic;
     public static Supplier<Boolean> nuclearAntimatterExplosions;
     public static Supplier<Boolean> jzaharBreaksFourthWall;
     public static Supplier<Integer> odbExplosionSize;
     public static Supplier<Integer> antimatterExplosionSize;
 
-    // ---- wet_noodle ----
+    // wet_noodle
     public static Supplier<Boolean> no_dreadlands_spread;
     public static Supplier<Boolean> no_acid_breaking_blocks;
     public static Supplier<Boolean> no_spectral_dragons;
@@ -146,13 +137,13 @@ public final class ACConfig {
     public static Supplier<Boolean> no_black_holes;
     public static Supplier<Boolean> no_odb_explosions;
 
-    // ---- mod_compat ----
+    // mod_compat
     public static Supplier<Boolean> hcdarkness_aw;
     public static Supplier<Boolean> hcdarkness_dl;
     public static Supplier<Boolean> hcdarkness_omt;
     public static Supplier<Boolean> hcdarkness_dr;
 
-    // ---- spells ----
+    // spells
     public static Supplier<Boolean> entropy_spell;
     public static Supplier<Boolean> life_drain_spell;
     public static Supplier<Boolean> mining_spell;
@@ -168,16 +159,16 @@ public final class ACConfig {
     public static Supplier<Boolean> teleport_home_spell;
     public static Supplier<Boolean> compass_spell;
 
-    // ---- modules ----
+    // modules
     public static Supplier<Boolean> spirit_items;
 
-    // ---- ghoul ----
+    // ghoul
     public static Supplier<Boolean> ghouls_burn;
     public static Supplier<Integer> tombstoneMaxSpawn;
     public static Supplier<Integer> tombstoneCooldown;
     public static Supplier<Integer> tombstoneGhoulDistance;
 
-        // ---- non-scalar legacy configuration ----
+        // non-scalar legacy configuration
         public static Supplier<List<? extends Integer>> startDimensionColors;
         public static Supplier<List<? extends String>> interdimensionalCageBlacklist;
         public static Supplier<List<? extends String>> itemTransportBlacklist;
@@ -199,7 +190,7 @@ public final class ACConfig {
     /** Build and register the COMMON and CLIENT configs. Call exactly once, during mod construction. */
     public static void register() {
 
-        // ---- CLIENT spec: client-render options only ----
+        // CLIENT spec: client-render options only
         ConfigCompat.Builder cb = ConfigCompat.builder();
 
         cb.push("client");
@@ -215,7 +206,7 @@ public final class ACConfig {
 
         client = cb.build();
 
-        // ---- COMMON spec: everything else ----
+        // COMMON spec: everything else
         ConfigCompat.Builder b = ConfigCompat.builder();
 
         b.push("general");

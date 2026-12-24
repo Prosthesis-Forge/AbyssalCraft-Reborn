@@ -16,23 +16,14 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 *///?}
 
-/**
- * Compat: capability lookups (loader axis - the largest divergence).
- *
- * <p>Forge queries a BlockEntity's {@code LazyOptional} capability; NeoForge queries a static
- * {@code BlockCapability} on the Level. Both return {@code null} when the capability is absent.
- * BlockEntity-side capability <em>registration</em> is added here when the first machine lands
- * (Stage P), following the design rule "new divergence -> new compat method first".
- */
+/** Item access to block entities of any mod. */
 public final class CapabilityAccess {
 
     private CapabilityAccess() {}
 
     /**
-     * Neutral view over a loader's item-handler capability, so business code (the item-transfer
-     * engine) reads/writes an exposed inventory without importing the loader-forked
-     * {@code IItemHandler}. Slot semantics mirror {@code IItemHandler}: {@link #insert}/{@link #extract}
-     * return the leftover / extracted stack and honour {@code simulate}.
+     * Slot semantics mirror {@code IItemHandler}: {@link #insert}/{@link #extract} return the leftover / extracted
+     * stack and honour {@code simulate}.
      */
     public interface ItemView {
         int size();

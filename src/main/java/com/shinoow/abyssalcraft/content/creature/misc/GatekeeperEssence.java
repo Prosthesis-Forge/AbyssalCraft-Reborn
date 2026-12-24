@@ -9,9 +9,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Gatekeeper essence (1.12.2 {@code gatekeeperessence}), the stationary reward item dropped when the
- * Gatekeeper is defeated. It always carries the real essence item and remains stationary while the
- * vanilla ItemEntity age/lifespan and pickup behavior continue to apply.
+ * Gatekeeper essence, the stationary reward item dropped when the Gatekeeper is defeated. It always carries the real
+ * essence item and remains stationary while the vanilla ItemEntity age/lifespan and pickup behavior continue to
+ * apply.
  */
 public class GatekeeperEssence extends ItemEntity {
 

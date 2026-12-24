@@ -17,9 +17,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
- * Registry + generator of disruptions (owned by PS-9), faithful to the 1.12.2
- * {@code api.energy.disruption.DisruptionHandler}. A manipulator that draws PE without a Place of Power
- * (PS-10) asks this handler to {@link #generate} a random disruption matching the tied deity.
+ * A manipulator that draws PE without a Place of Power asks this handler to {@link #generate} a random disruption
+ * matching the tied deity.
  */
 public final class DisruptionHandler {
 
@@ -74,10 +73,7 @@ public final class DisruptionHandler {
         return eligible.get(random.nextInt(eligible.size()));
     }
 
-    /**
-     * Pick and run a random disruption for {@code deity} (server-side). The Necronomicon feedback
-     * (PS-1 {@code DisruptionMessage}, handler currently a stub) is deferred to that message's wiring.
-     */
+    /** Pick and run a random disruption for {@code deity} (server-side). */
     public void generate(DeityType deity, Level level, BlockPos pos, List<Player> players) {
         if (level.isClientSide()) {
             return;

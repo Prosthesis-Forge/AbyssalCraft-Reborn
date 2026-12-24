@@ -10,11 +10,7 @@ import com.shinoow.abyssalcraft.content.machine.crystallizer.CrystallizerMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 
-/**
- * Crystallizer screen (owned by PP-2).
- *
- * <p>Uses the legacy Crystallizer background and its original furnace-compatible progress UVs.
- */
+/** Screen of the crystallizer. */
 public class CrystallizerScreen extends AbstractContainerScreen<CrystallizerMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/crystallizer.png");
@@ -35,7 +31,6 @@ public class CrystallizerScreen extends AbstractContainerScreen<CrystallizerMenu
             graphics.blit(TEXTURE, leftPos + 56, topPos + 36 + 12 - flame, 176, 12 - flame, 14, flame + 1);
         }
     }
-
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {

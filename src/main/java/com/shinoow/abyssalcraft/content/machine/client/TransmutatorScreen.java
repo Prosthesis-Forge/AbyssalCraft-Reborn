@@ -10,11 +10,7 @@ import com.shinoow.abyssalcraft.content.machine.transmutator.TransmutatorMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 
-/**
- * Transmutator screen (owned by PP-4).
- *
- * <p>Uses the legacy Transmutator background and its original furnace-compatible progress UVs.
- */
+/** Screen of the transmutator. */
 public class TransmutatorScreen extends AbstractContainerScreen<TransmutatorMenu> {
 
     private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/transmutator.png");
@@ -35,7 +31,6 @@ public class TransmutatorScreen extends AbstractContainerScreen<TransmutatorMenu
             graphics.blit(TEXTURE, leftPos + 56, topPos + 36 + 12 - flame, 176, 12 - flame, 14, flame + 1);
         }
     }
-
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {

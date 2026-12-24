@@ -44,7 +44,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Source-faithful server behaviors for the fourteen manifest spells. */
+/** What the spells do, on the server. */
 public final class SpellBehaviors {
 
     private SpellBehaviors() {}

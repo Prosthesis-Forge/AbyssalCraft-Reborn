@@ -11,7 +11,7 @@ import com.google.gson.JsonParser;
 import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
 import com.shinoow.abyssalcraft.content.world.density.LegacyDarkRealmNoise;
 
-/** Compares the modern cavity mask with an offline extraction of the 1.12.2 generator. */
+/** Compares the caves of the Dark Realm with recorded ones. */
 public final class DarkRealmNoiseOracle {
 
     private static final String BASELINE_RESOURCE =

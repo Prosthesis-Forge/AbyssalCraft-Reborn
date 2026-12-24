@@ -6,7 +6,6 @@ import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.content.ritual.behavior.ResurrectionBehavior;
 import net.minecraft.nbt.CompoundTag;
 
-/** Permanent T7.11c snapshot, crystal, degradation, completion and reload matrix. */
 public final class ResurrectionMatrixSelfTest {
 
     private ResurrectionMatrixSelfTest() {}

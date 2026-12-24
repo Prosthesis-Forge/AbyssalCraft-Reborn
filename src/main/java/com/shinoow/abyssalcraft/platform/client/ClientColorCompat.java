@@ -61,7 +61,6 @@ public final class ClientColorCompat {
         DYNAMIC_BLOCK_ENTRIES.add(new DynamicBlockEntry(tint, List.of(blocks)));
     }
 
-    /** Attach the colour-registration listener to the MOD bus (client side only). */
     public static void attach(IEventBus modBus) {
         modBus.addListener((RegisterColorHandlersEvent.Item event) -> {
             for (ItemEntry entry : ITEM_ENTRIES) {

@@ -36,15 +36,8 @@ import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
 /**
- * Dimension portal entity (1.12.2 {@code portal}) and its single-use variant ({@code singleportal}),
- * collapsed into one class via the {@code singleUse} flag (baked into each {@link EntityType} factory).
- * These are the standing portals that ferry entities between AbyssalCraft dimensions.
- *
- * <p>The destination and unchained state are synchronized for rendering and persisted with the optional
- * anchor position. Active {@code PortalAnchorBlockEntity} instances own a portal UUID and recreate a
- * missing linked entity. Each server tick this entity validates passengers, applies cooldown, rejects
- * bosses and riding entities, then delegates the cross-version transfer to {@link DimensionTeleport}.
- * The single-use variant discards itself after the first successful passenger.
+ * A portal to another dimension. A linked anchor keeps it alive; the single-use form closes behind the first
+ * traveller.
  */
 public class DimensionPortal extends ACSimpleEntity {
 
@@ -71,7 +64,7 @@ public class DimensionPortal extends ACSimpleEntity {
         return singleUse;
     }
 
-    /** Set the dimension this portal ferries entities to (1.12.2 {@code setDestination}). */
+    /** Set the dimension this portal ferries entities to. */
     public DimensionPortal setDestination(ResourceKey<Level> dimension) {
         entityData.set(DESTINATION, dimension.location().toString());
         return this;

@@ -14,14 +14,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BlockItem;
 
-/**
- * Faithful 1.12.2 {@code TileEntitySingletonInventoryBlockRenderer} for energy pedestals -- renders
- * the stored energy item floating and rotating above the pedestal. Part of the PE energy network
- * (Stage S / RR-ENERGY).
- *
- * <p><b>Registration:</b> {@link ACBlockEntityRenderers} relay (owned by Gate Integrator) calls
- * {@code renderers.registerBlockEntity(EnergyBlocks.ENERGY_PEDESTAL_BE.get(), EnergyPedestalRenderer::new)}.
- */
+/** Shows the stored item floating above an energy pedestal. */
 public final class EnergyPedestalRenderer implements BlockEntityRenderer<EnergyPedestalBlockEntity> {
 
     private final ItemRenderer itemRenderer;

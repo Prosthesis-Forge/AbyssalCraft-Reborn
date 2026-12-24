@@ -9,11 +9,10 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
 /**
- * Anti-matter Creeper (owned by PD-3, Stage D2a).
+ * Anti-matter Creeper.
  *
- * <p>Extends vanilla {@link Creeper}, inheriting the full swell / prime / explode / powered-by-lightning
- * behaviour. Drops gunpowder (loot table {@code entities/anticreeper}). The signature anti-annihilation
- * (exploding on contact with a normal Creeper) is deferred with the config/{@code ExplosionUtil} port.
+ * <p>Extends vanilla {@link Creeper}, inheriting the full swell / prime / explode / powered-by-lightning behaviour.
+ * Drops gunpowder (loot table {@code entities/anticreeper}).
  */
 public class AntiCreeper extends Creeper implements AntiEntity {
 

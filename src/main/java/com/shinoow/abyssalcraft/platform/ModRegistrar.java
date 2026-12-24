@@ -16,15 +16,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredRegister;
 *///?}
 
-/**
- * Compat: DeferredRegister wrapper (loader axis).
- *
- * <p>Only the {@code DeferredRegister}/{@code IEventBus} import differs across loaders; the
- * create/register/attach surface is identical. Mod code holds a {@code ModRegistrar} instead of a
- * loader-specific {@code DeferredRegister}, keeping business code free of forked imports.
- *
- * @param <T> registry element type
- */
+/** Registers the mod's content in one registry. */
 public final class ModRegistrar<T> {
 
     private final DeferredRegister<T> delegate;

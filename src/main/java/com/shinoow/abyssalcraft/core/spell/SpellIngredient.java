@@ -14,7 +14,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 
-/** Lazily resolved inscription reagent used before deferred item registries freeze. */
 public final class SpellIngredient {
 
     private static final SpellIngredient EMPTY = new SpellIngredient(List.of(), null, 0, false);

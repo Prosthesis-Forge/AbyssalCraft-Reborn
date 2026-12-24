@@ -21,10 +21,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
-/** Client-only lifetime and visual state for active altar ceremonies (RR-CLIENT-FX). */
+/** The particles of running rituals. */
 public final class ClientRitualEffects {
 
-    /** Faithful 1.12.2 ring pedestal offsets (mirrors {@code RitualAltarBlockEntity.PEDESTAL_OFFSETS}). */
+    /** Ring pedestal offsets (mirrors {@code RitualAltarBlockEntity.PEDESTAL_OFFSETS}). */
     private static final BlockPos[] PEDESTAL_OFFSETS = {
         new BlockPos(-3, 0, 0), new BlockPos(0, 0, -3),
         new BlockPos(3, 0, 0), new BlockPos(0, 0, 3),
@@ -119,10 +119,10 @@ public final class ClientRitualEffects {
             double px = pedestal.getX() + 0.5D;
             double py = pedestal.getY() + 1.0D;
             double pz = pedestal.getZ() + 0.5D;
-            // Faithful pedestal fire: one blue flame + one smoke wisp each tick.
+            // Pedestal fire: one blue flame + one smoke wisp each tick.
             level.addParticle(ModParticles.BLUE_FLAME.get(), px, py, pz, 0.0D, 0.0D, 0.0D);
             level.addParticle(ParticleTypes.SMOKE, px, py, pz, 0.0D, 0.0D, 0.0D);
-            // Faithful ITEM ritual: an item-icon particle drifting from the pedestal toward the altar.
+            // ITEM ritual: an item-icon particle drifting from the pedestal toward the altar.
             ItemStack offering = index < offerings.size() ? offerings.get(index) : ItemStack.EMPTY;
             if (!offering.isEmpty() && level.getGameTime() % 3 == 0) {
                 double vx = (altar.getX() + 0.5D - px) * 0.2D;

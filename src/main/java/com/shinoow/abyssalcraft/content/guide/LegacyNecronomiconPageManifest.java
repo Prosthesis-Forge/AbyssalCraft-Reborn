@@ -9,7 +9,7 @@ import java.util.List;
 
 import com.google.gson.Gson;
 
-/** Loads the source-derived 1.12.2 page declarations packaged with the modern client. */
+/** Reads the page declarations of the Necronomicon. */
 public final class LegacyNecronomiconPageManifest {
 
     private static final String RESOURCE = "assets/abyssalcraft/necronomicon/legacy-pages.json";

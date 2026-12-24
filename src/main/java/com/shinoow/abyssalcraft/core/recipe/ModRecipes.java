@@ -15,21 +15,7 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.recipe.RendingRecipeSerializer;
 import com.shinoow.abyssalcraft.platform.recipe.TransmutationRecipeSerializer;
 
-/**
- * Central custom-recipe catalog (PC-2, T2.2): the home of AbyssalCraft's five custom recipe types.
- *
- * <p>Two of them -- {@code anvil_forging} and {@code rending} -- are registered here with their real
- * 1.12.2 shapes ({@link AnvilForgingRecipe}: two inputs to a result plus a price/type;
- * {@link RendingRecipe}: an entity-drain that yields an essence). Registration is loader/version-free:
- * the {@link RecipeType}/{@link RecipeSerializer} forks live in {@code platform/}
- * ({@code DataRecipeCompat} + the two serializers).
- *
- * <p>The other three ({@code crystallization}/{@code materialization}/{@code transmutation}) were
- * registered by the MP pilot machines over the simplified {@link ProcessingRecipe}; they are
- * re-exported below so this class is the single catalog of all five. Folding their registration into
- * this class (and their upgrade to the richer 1.12.2 shapes) is a Stage C2a regression item, so the
- * frozen pilot machine files are left untouched here.
- */
+/** The recipe types of the mod. */
 public final class ModRecipes {
 
     private ModRecipes() {}
@@ -60,14 +46,14 @@ public final class ModRecipes {
     public static final Supplier<RecipeSerializer<TransmutationRecipe>> TRANSMUTATION_SERIALIZER = RECIPE_SERIALIZERS.register("transmutation",
         TransmutationRecipeSerializer::new);
 
-    // ---- Anvil forging (input1 + input2 -> result, + price + forging_type) ----
+    // Anvil forging (input1 + input2 -> result, + price + forging_type)
     public static final Supplier<RecipeType<AnvilForgingRecipe>> ANVIL_FORGING = RECIPE_TYPES.register("anvil_forging", () ->
         RecipeType.<AnvilForgingRecipe>simple(ACRef.id("anvil_forging")));
 
     public static final Supplier<RecipeSerializer<AnvilForgingRecipe>> ANVIL_FORGING_SERIALIZER = RECIPE_SERIALIZERS.register("anvil_forging", () ->
         new AnvilForgingRecipeSerializer());
 
-    // ---- Rending (name + max_energy + entity -> result essence) ----
+    // Rending (name + max_energy + entity -> result essence)
     public static final Supplier<RecipeType<RendingRecipe>> RENDING = RECIPE_TYPES.register("rending", () ->
         RecipeType.<RendingRecipe>simple(ACRef.id("rending")));
 

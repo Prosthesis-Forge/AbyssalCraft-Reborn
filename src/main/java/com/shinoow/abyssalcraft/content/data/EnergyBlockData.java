@@ -5,7 +5,6 @@ import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.platform.datagen.BlockModelGen;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
-/** Blockstates and stable baseline models for all RR-ENERGY blocks. */
 public final class EnergyBlockData extends BlockModelGen {
 
     public EnergyBlockData(DataGenCompat.Gen gen) {

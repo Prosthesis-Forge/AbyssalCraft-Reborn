@@ -76,24 +76,7 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
 /**
- * Shared base for the AbyssalCraft shoggoth family (owned by PD-5, Stage D2a).
- *
- * <p>Faithful successor to 1.12.2 {@code common.entity.EntityShoggothBase} (an
- * {@code EntityClimbingMobBase}). Ports the traits that stand on their own without unported
- * subsystems: wall-climbing navigation (PD-2's {@link ACWallClimberNavigation}), knockback
- * resistance, immunity to water pushing, the slow in-water glide, dimension type, food-driven
- * growth/birth and type-specific melee effects.
- *
- * <p>The remaining mechanics are layered onto this authoritative state in RR-ENTITY-BEHAVIOR:
- * <ul>
- *   <li>Acid melee + acid spit -&gt; needs {@code EntityAcidProjectile} (projectile stage) and the acid
- *       {@code DamageSource} + block-melting.</li>
- *   <li>Monolith building -&gt; needs {@code WorldGenShoggothMonolith} + the monolith/biomass blocks
- *       (Stage G worldgen).</li>
- *   <li>Shoggoth ooze trail -&gt; needs the {@code shoggoth_ooze} block.</li>
- *   <li>Multi-part hitbox, worship AI, type-specific loot and shadow particles.</li>
- * </ul>
- * Rendering lands in Stage E, so these are verified on a dedicated server with {@code /summon}.
+ * What all shoggoths share: they climb, spit acid, eat to grow and multiply, leave ooze behind and build monoliths.
  */
 public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat.Parent, GeoEntity {
 
@@ -520,8 +503,7 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
             || ACPluginRegistry.isShoggothFood(entity.getType());
     }
 
-    // Faithful shoggoth sounds (PH-4b, wired to ModSounds); the shoot/consume/birth AI sounds land with
-    // the deferred shoggoth mechanics that trigger them.
+    // Shoggoth sounds.
     @Override
     protected SoundEvent getAmbientSound() {
         return ModSounds.event("shoggoth.idle");
@@ -537,7 +519,7 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
         return ModSounds.event("shoggoth.death");
     }
 
-    // Faithful 1.12.2 squelching step (replaces the block footstep) - the last uncovered AC sound event.
+    // Squelching step (replaces the block footstep) - the last uncovered AC sound event.
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
         playSound(ModSounds.event("shoggoth.step"), 0.15F, 1.0F);

@@ -10,11 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/**
- * Registry of Necronomicon rituals (owned by PS-6), faithful to the 1.12.2 {@code api.ritual.RitualRegistry}.
- * The altar block entity (deferred content) scans its surrounding pedestals, then asks this registry for the
- * ritual matching the offerings, book tier + dimension.
- */
+/** Finds the ritual that fits the offerings, the book and the dimension. */
 public final class RitualRegistry {
 
     private static final RitualRegistry INSTANCE = new RitualRegistry();

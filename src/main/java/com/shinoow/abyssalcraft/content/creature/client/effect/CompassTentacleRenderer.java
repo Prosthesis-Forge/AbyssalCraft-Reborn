@@ -8,7 +8,6 @@ import com.shinoow.abyssalcraft.content.creature.misc.CompassTentacle;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
-
 public final class CompassTentacleRenderer extends GeoEntityRendererCompat<CompassTentacle> {
 
     public CompassTentacleRenderer(EntityRendererProvider.Context context) {

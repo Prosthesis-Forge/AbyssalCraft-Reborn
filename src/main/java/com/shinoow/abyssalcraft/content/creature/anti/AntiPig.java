@@ -11,10 +11,10 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.level.Level;
 
 /**
- * Anti-matter Pig (owned by PD-3, Stage D2a).
+ * Anti-matter Pig.
  *
- * <p>Extends vanilla {@link Pig}, inheriting panic / mate / tempt / saddle-ride behaviour. Drops
- * {@code anti_pork} (loot table {@code entities/antipig}).
+ * <p>Extends vanilla {@link Pig}, inheriting panic / mate / tempt / saddle-ride behaviour. Drops {@code anti_pork}
+ * (loot table {@code entities/antipig}).
  */
 public class AntiPig extends Pig implements AntiEntity {
 

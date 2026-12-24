@@ -9,7 +9,6 @@ import net.minecraftforge.event.server.ServerStartedEvent;
 /*import net.neoforged.neoforge.event.server.ServerStartedEvent;
 *///?}
 
-/** Loader-local server-start hook for the unified RR-SERVER/T11.2 matrix. */
 public final class WorldgenServerValidationCompat {
 
     private WorldgenServerValidationCompat() {}

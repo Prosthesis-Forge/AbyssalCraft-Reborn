@@ -11,17 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/**
- * Horizontally-facing decorative block (owned by PB-5).
- *
- * <p>Shared base for the decorative statues, murals and tombstones: a block carrying the vanilla
- * horizontal {@link HorizontalDirectionalBlock#FACING} property, placed facing away from the player
- * (matching the 1.12.2 behaviour). It extends the concrete {@link Block} (rather than
- * {@code HorizontalDirectionalBlock}) on purpose: {@code Block} supplies a concrete {@code codec()},
- * which 1.21 requires of every non-abstract block, so this stays fork-free across both loader nodes.
- * Refined per-block collision/visual shapes and {@code rotate}/{@code mirror} ship with the models in
- * the asset stage (PK); this class only guarantees the correct {@code facing} state.
- */
+/** A decorative block that faces the player who places it: statues, murals and tombstones. */
 public class DecoFacingBlock extends Block {
 
     public enum ShapeKind { STATUE, MURAL, TOMBSTONE }

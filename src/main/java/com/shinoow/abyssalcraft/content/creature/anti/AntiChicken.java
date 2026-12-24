@@ -11,10 +11,10 @@ import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.level.Level;
 
 /**
- * Anti-matter Chicken (owned by PD-3, Stage D2a).
+ * Anti-matter Chicken.
  *
- * <p>Extends vanilla {@link Chicken}, inheriting panic / mate / tempt-with-seeds behaviour and periodic
- * egg-laying. Drops {@code anti_chicken} + feathers (loot table {@code entities/antichicken}).
+ * <p>Extends vanilla {@link Chicken}, inheriting panic / mate / tempt-with-seeds behaviour and periodic egg-laying.
+ * Drops {@code anti_chicken} + feathers (loot table {@code entities/antichicken}).
  */
 public class AntiChicken extends Chicken implements AntiEntity {
 

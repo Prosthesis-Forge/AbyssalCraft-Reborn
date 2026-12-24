@@ -5,12 +5,7 @@ import java.util.Objects;
 
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeType;
 
-/**
- * Base {@link IUnlockCondition} (owned by PS-8), faithful to the 1.12.2 condition classes. Holds the processor
- * {@code type} and the {@code conditionObject} the processor compares. Usable directly, or subclassed for a
- * named condition (see {@link EntityCondition}, {@link DimensionCondition}, {@link MiscCondition},
- * {@link MandatoryMultiEntityCondition}).
- */
+/** An unlock condition of a given type. */
 public class UnlockCondition implements IUnlockCondition {
 
     private final int type;

@@ -13,19 +13,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Ore blocks (owned by PB-4, Stage B2).
- *
- * <p>The 13 AbyssalCraft ores ported from 1.12.2 {@code BlockACOre}: overworld coralium/abyssalnite/
- * nitre + the Abyssal Wasteland dimension ores (iron/gold/diamond/nitre/coralium variants) +
- * dreadlands abyssalnite. Every ore is a plain vanilla {@link Block} with
- * {@code requiresCorrectToolForDrops()} and the legacy hardness/resistance, so this business file
- * carries no loader fork; the forked {@code DeferredRegister} lives in {@link ModRegistrar}.
- *
- * <p>Drops and mining tier are data-driven: loot tables ({@code data/abyssalcraft/loot_table(s)/blocks})
- * and the {@code mineable/pickaxe} + {@code needs_iron_tool}/{@code needs_diamond_tool} block tags.
- * Models/textures use vanilla placeholders for now (faithful layered ore overlays deferred to PK).
- */
+/** The ores. */
 public final class OreBlocks {
 
     private OreBlocks() {}

@@ -13,15 +13,7 @@ import com.shinoow.abyssalcraft.platform.entity.ACThrowableProjectile;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 
-/**
- * Ink projectile (1.12.2 {@code inkprojectile}), squirted by the coralium squid. Faithful vanilla
- * flight via {@link ThrowableProjectile}; on entity impact it deals thrown damage and (via the base)
- * discards.
- *
- * <p>Deferred until their subsystems are ported: the {@code coralium_plague} potion, the random
- * blindness / slowness applications (the {@code MobEffectInstance} holder constructor forks across
- * 1.20.1 &harr; 1.21), the squid self-immunity, and hardcore armour-bypass ({@code ACConfig}).
- */
+/** The ink of the coralium squid. */
 public class InkProjectile extends ACThrowableProjectile {
 
     public InkProjectile(EntityType<? extends ThrowableProjectile> type, Level level) {

@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.LevelChunk;
 
-/** Runtime biome-container rewrite and client synchronization shared by both loader nodes. */
 public final class BiomeMutationCompat {
 
     private BiomeMutationCompat() {}

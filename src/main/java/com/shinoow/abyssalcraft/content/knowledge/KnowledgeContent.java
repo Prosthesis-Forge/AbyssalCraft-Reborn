@@ -28,7 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** Complete 1.12.2 research and unlock-condition catalog. */
+/** Complete research and unlock-condition catalog. */
 public final class KnowledgeContent {
 
     private static final List<IUnlockCondition> CONDITIONS = new ArrayList<>();

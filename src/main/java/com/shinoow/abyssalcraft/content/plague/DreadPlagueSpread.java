@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.LevelChunk;
 
-/** Server-authoritative Dread Plague biome mutation, faithful to the 1.12.2 3x3 spread. */
+/** Spreads the dread plague to the 3 x 3 area of biomes around an infected creature. */
 public final class DreadPlagueSpread {
 
     private static final Set<ResourceKey<Biome>> IMMUNE_BIOMES = Set.of(

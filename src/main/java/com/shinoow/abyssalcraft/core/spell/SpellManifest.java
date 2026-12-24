@@ -7,7 +7,6 @@ import java.util.Set;
 
 import net.minecraft.resources.ResourceLocation;
 
-/** Immutable source-derived declaration shared by spell registration, casting and Spellbook UI. */
 public record SpellManifest(
     int order,
     String id,

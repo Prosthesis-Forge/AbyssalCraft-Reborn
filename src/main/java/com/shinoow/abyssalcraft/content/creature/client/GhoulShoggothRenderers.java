@@ -16,15 +16,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 
-/**
- * Faithful renderers for the ghoul (PD-5) + shoggoth (PD-5) families (owned by PE-3, Stage E2).
- *
- * <p>Unlike the anti/demon families (PE-2, which reuse vanilla models), the ghoul and shoggoth textures
- * are UV-mapped to their bespoke 1.12.2 meshes. Ghouls use {@link GhoulModel}, while shoggoths use an
- * audited Gecko geometry resource with exact procedural animation. All eight register through the fork-free
- * {@link EntityRendererCompat.Renderers} sink and are added to {@code handled} so {@code ACEntityRenderers}
- * skips them in the E1 placeholder pass; the ghoul meshes are registered via {@link #registerLayers}.
- */
+/** Renderers of the ghouls and shoggoths. */
 public final class GhoulShoggothRenderers {
 
     private GhoulShoggothRenderers() {}

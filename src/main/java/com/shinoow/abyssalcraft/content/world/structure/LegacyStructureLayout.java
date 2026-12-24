@@ -12,7 +12,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/** Deterministic template layouts reconstructed from the 1.12.2 generators. */
+/** Where the parts of the larger structures stand. */
 public final class LegacyStructureLayout {
 
     private static final List<String> CITY = List.of("bar", "blacksmith", "church", "farm", "farmhouse", "house", "library");

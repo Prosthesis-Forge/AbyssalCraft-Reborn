@@ -10,15 +10,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/**
- * The Omothol Ghoul (owned by PD-5, Stage D2a).
- *
- * <p>Faithful port of 1.12.2 {@code EntityOmotholGhoul}: 60 health, 15 attack damage, follow range 64,
- * knockback resistance 0.2, immune to fire, immune to poison, and inflicts slowness + blindness +
- * night vision on hit. Drops omothol ghoul flesh (loot table {@code entities/omothol_ghoul}). The
- * larger 1.3x2.7 hitbox is set on the registered {@link EntityType}. Underwater breathing is deferred
- * ({@code canBreatheUnderwater} is {@code final} in 1.21).
- */
+/** Omothol ghoul: large, fireproof, immune to poison, slows and blinds its victims. */
 public class OmotholGhoul extends AbstractGhoul {
 
     public OmotholGhoul(EntityType<? extends Monster> type, Level level) {

@@ -5,10 +5,7 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 
 /**
- * A block entity that manipulates (drains + distributes) Potential Energy (owned by PS-5), faithful to
- * the 1.12.2 {@code api.energy.IEnergyManipulator}. Each tick a manipulator feeds its energy quanta to
- * the collectors it tracks (via {@link PEUtils#transferToCollectors}); the player / dropped-item
- * transfer + amplifier-charm boosts land with the energy-item + Necronomicon content (deferred).
+ * Something that feeds energy to the collectors around it. Charms make it reach further, work longer or give more.
  */
 public interface IEnergyManipulator {
 
@@ -79,7 +76,7 @@ public interface IEnergyManipulator {
         return true;
     }
 
-    /** Charm amplifier factor for {@code type} (0 = none); charms are deferred content. */
+    /** Charm amplifier factor for {@code type} (0 = none). */
     default float getAmplifier(AmplifierType type) {
         return 0.0F;
     }

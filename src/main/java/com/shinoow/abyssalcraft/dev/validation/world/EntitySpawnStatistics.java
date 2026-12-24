@@ -15,7 +15,7 @@ import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
 
-/** Runtime registry audit for the natural-spawn ecology gate (T5.8d). */
+/** Checks which creatures spawn in which biome. */
 public final class EntitySpawnStatistics {
 
     private static final List<String> TARGET_BIOMES = List.of(

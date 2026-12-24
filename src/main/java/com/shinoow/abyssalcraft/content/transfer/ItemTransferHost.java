@@ -7,16 +7,7 @@ import java.util.List;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 
-/**
- * The queryable "item-transfer capability" (owned by PC-4): implemented by block entities that host
- * transfer routes (spirit altar / state transformer / rending pedestal, later stages).
- *
- * <p>Ported from the 1.12.2 {@code IItemTransferCapability}, but modernised off the loader capability
- * machinery: the configuration list + running flag simply live on the block entity, so the "capability"
- * is queried with {@code level.getBlockEntity(pos) instanceof ItemTransferHost host ? host : null} --
- * fork-free, no Forge {@code AttachCapabilitiesEvent} / NeoForge {@code BlockCapability} registration.
- * A running host drives its routes each tick through {@link ItemTransfer#run(net.minecraft.world.level.Level, ItemTransferHost)}.
- */
+/** A block entity that owns transfer routes. */
 public final class ItemTransferHost {
 
     private final List<ItemTransferConfiguration> configurations = new ArrayList<>();

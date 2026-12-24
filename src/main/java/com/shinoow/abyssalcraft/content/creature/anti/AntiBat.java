@@ -9,10 +9,10 @@ import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.level.Level;
 
 /**
- * Anti-matter Bat (owned by PD-3, Stage D2a).
+ * Anti-matter Bat.
  *
- * <p>Extends vanilla {@link Bat}, inheriting hanging / erratic-flight ambient behaviour. Drops nothing
- * (like the vanilla bat), so it carries no loot table.
+ * <p>Extends vanilla {@link Bat}, inheriting hanging / erratic-flight ambient behaviour. Drops nothing (like the
+ * vanilla bat), so it carries no loot table.
  */
 public class AntiBat extends Bat implements AntiEntity {
 

@@ -6,13 +6,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/**
- * The Greater Shoggoth (owned by PD-5, Stage D2a).
- *
- * <p>Faithful port of 1.12.2 {@code EntityGreaterShoggoth}: 100 health, 10 attack damage, the large
- * 1.8x2.6 hitbox (set on the registered {@link EntityType}). Drops shoggoth flesh (loot table
- * {@code entities/greater_shoggoth}).
- */
+/** The greater shoggoth. */
 public class GreaterShoggoth extends AbstractShoggoth {
 
     public GreaterShoggoth(EntityType<? extends Monster> type, Level level) {

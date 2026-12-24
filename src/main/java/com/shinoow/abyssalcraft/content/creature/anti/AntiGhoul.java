@@ -23,15 +23,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/**
- * Anti-matter Ghoul (owned by PD-3, Stage D2a).
- *
- * <p>The anti member of the ghoul family. In 1.12.2 it extended {@code EntityGhoulBase} (owned by PD-5);
- * to avoid reaching into another family's package before it lands, this port extends the shared
- * {@link ACMob} monster base and wires a faithful melee AI. Drops {@code anti_ghoul_flesh} (loot table
- * {@code entities/antighoul}). The ghoul-specific transform-on-coralium/dread death (to Omothol Ghoul)
- * awaits the PD-5 ghoul family.
- */
+/** Anti-matter ghoul. */
 public class AntiGhoul extends ACMob implements AntiEntity {
 
     public AntiGhoul(EntityType<? extends Monster> type, Level level) {

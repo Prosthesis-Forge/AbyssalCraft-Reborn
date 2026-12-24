@@ -9,7 +9,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 
-/** The three armor-piercing legacy AbyssalCraft damage sources. */
 public final class ACDamageTypes {
 
     public static final ResourceKey<DamageType> CORALIUM = key("coralium");

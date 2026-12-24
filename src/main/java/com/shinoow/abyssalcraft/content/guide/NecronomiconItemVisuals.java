@@ -16,7 +16,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-/** Resolves source-derived legacy page item expressions to canonical modern registry items. */
 public final class NecronomiconItemVisuals {
 
     private static final Pattern STACK = Pattern.compile(

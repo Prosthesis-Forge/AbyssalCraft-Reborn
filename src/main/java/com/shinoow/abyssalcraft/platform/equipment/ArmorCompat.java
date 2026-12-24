@@ -26,21 +26,7 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 /*import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 *///?}
 
-/**
- * Compat: armor materials + armor items (vanilla axis).
- *
- * <p>1.21 reworked armor: {@code ArmorMaterial} changed from an interface (1.20.1, anonymously
- * implemented) into a {@code record} referenced through a {@code Holder<ArmorMaterial>}, and per-piece
- * durability moved from the material ({@code getDurabilityForType}) onto the item's
- * {@code Item.Properties.durability(type.getDurability(factor))}. Business armor code builds its
- * materials and pieces through this class so it stays fork-free.
- *
- * <p>Defense values follow the classic 1.12.2 {@code EnumHelper.addArmorMaterial} slot order
- * {@code {boots, leggings, chestplate, helmet}} (the {@code EntityEquipmentSlot} index order). Worn
- * armor layer textures (PE-5) resolve to {@code abyssalcraft:textures/models/armor/<name>_layer_{1,2}.png}:
- * 1.20.1 through the namespaced {@code getName()} (Forge patches the armor-location split), 1.21 through
- * a single-entry {@code Layer} list. The item icon still comes from the item model (PK).
- */
+/** Armor materials and armor items. */
 public final class ArmorCompat {
 
     public enum Visual {
@@ -86,16 +72,12 @@ public final class ArmorCompat {
         }
     }
 
-    /**
-     * Build an armor material from the classic 1.12.2 {@code AbyssalCraftAPI} parameters. Defense is
-     * given in {@code {boots, leggings, chestplate, helmet}} slot order.
-     */
+    /** Defense is given in {@code {boots, leggings, chestplate, helmet}} slot order. */
     public static Material material(String name, int durabilityMultiplier, int boots, int legs, int chest, int helmet,
                                     int enchantValue, float toughness, float knockbackResistance, Supplier<Ingredient> repair) {
         return new Material(name, durabilityMultiplier, boots, legs, chest, helmet, enchantValue, toughness, knockbackResistance, repair);
     }
 
-    /** Per-slot base durability (vanilla {@code HEALTH_PER_SLOT}), shared by both loaders. */
     private static int baseDurability(ArmorItem.Type type) {
         return switch (type) {
             case HELMET -> 11;

@@ -6,7 +6,6 @@ import com.shinoow.abyssalcraft.dev.data.client.ClientFxSelfTest;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Datagen entry point for permanent RR-CLIENT-FX invariants (sky / particle / sound resources). */
 public final class ClientFxValidationData implements DataProvider {
 
     private final java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> lookup;

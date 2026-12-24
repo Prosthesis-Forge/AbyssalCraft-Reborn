@@ -21,7 +21,6 @@ import net.minecraft.client.model.CreeperModel;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PigModel;
-import net.minecraft.client.model.SheepModel;
 import net.minecraft.client.model.SpiderModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -30,25 +29,13 @@ import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 
-/**
- * Faithful renderers for the anti (PD-3) + demon (PD-4) families (owned by PE-2, Stage E2).
- *
- * <p>Reproduces the 1.12.2 approach: a vanilla model + the AC anti/demon texture (from
- * {@code textures/model/}). {@code evil_*} mobs look like normal animals, so they use the vanilla
- * texture (faithful to {@code RenderEvilCow}). All 19 register through the fork-free
- * {@link EntityRendererCompat.Renderers} sink and are added to {@code handled} so {@code ACEntityRenderers}
- * skips them in the E1 placeholder pass.
- *
- * <p>Deferred (noted): the custom {@code ModelGhoul} (anti-ghoul approximated with the biped model),
- * the sheep wool layer, the anti-spider glowing-eyes layer, armor layers (&rarr; PE-5), and the
- * creeper charge layer -- faithful visual polish that the follow-up layer work adds.
- */
+/** Renderers of the anti-matter, demon and evil creatures. */
 public final class AntiDemonRenderers {
 
     private AntiDemonRenderers() {}
 
     public static void register(EntityRendererCompat.Renderers renderers, Set<EntityType<?>> handled) {
-        // --- anti: vanilla model + anti texture (textures/model/anti/*.png) ---
+        // anti: vanilla model + anti texture (textures/model/anti/*.png)
         regArmored(renderers, handled, AntiEntities.ANTI_ZOMBIE, 0.5F, ac("anti/zombie.png"),
             ModelLayers.ZOMBIE, ModelLayers.ZOMBIE_INNER_ARMOR, ModelLayers.ZOMBIE_OUTER_ARMOR);
         regArmored(renderers, handled, AntiEntities.ANTI_ABYSSAL_ZOMBIE, 0.5F, ac("anti/abyssal_zombie.png"),
@@ -80,7 +67,7 @@ public final class AntiDemonRenderers {
             ctx -> new ChickenModel<>(ctx.bakeLayer(ModelLayers.CHICKEN)));
         reg(renderers, handled, AntiEntities.ANTI_BAT, 0.25F, ac("anti/bat.png"),
             ctx -> new BatModel(ctx.bakeLayer(ModelLayers.BAT)));
-        // --- demon: vanilla animal model + demon texture (textures/model/demon_*.png) ---
+        // demon: vanilla animal model + demon texture (textures/model/demon_*.png)
         regCarrier(renderers, handled, DemonEntities.DEMON_CHICKEN, 0.3F, ac("demon_chicken.png"),
             ctx -> new ChickenModel<>(ctx.bakeLayer(ModelLayers.CHICKEN)));
         regCarrier(renderers, handled, DemonEntities.DEMON_COW, 0.7F, ac("demon_cow.png"),
@@ -92,7 +79,7 @@ public final class AntiDemonRenderers {
             ctx -> new DemonSheepRenderer(ctx, ac("demon_sheep.png"), ac("demon_sheep_fur.png"));
         renderers.register(demonSheep, demonSheepRenderer);
         handled.add(demonSheep);
-        // --- evil: vanilla animal model + VANILLA texture (evil animals look normal) ---
+        // evil: vanilla animal model + VANILLA texture (evil animals look normal)
         reg(renderers, handled, DemonEntities.EVIL_CHICKEN, 0.3F, ACRef.vanilla("textures/entity/chicken.png"),
             ctx -> new ChickenModel<>(ctx.bakeLayer(ModelLayers.CHICKEN)));
         reg(renderers, handled, DemonEntities.EVIL_COW, 0.7F, ACRef.vanilla("textures/entity/cow/cow.png"),

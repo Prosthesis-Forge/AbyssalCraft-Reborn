@@ -20,7 +20,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 
-/** Permanent RR-ASSET-BLOCK closure audit for registered block client resources. */
 public final class AssetBlockSelfTest {
 
     private static final String ASSET_ROOT = "assets/" + ModInfo.MOD_ID + "/";

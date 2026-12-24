@@ -30,15 +30,7 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 
-/**
- * Compat: block state + block-model + item-model datagen facade (loader axis).
- *
- * <p>Only the {@code BlockStateProvider} package forks between Forge and NeoForge; its helper surface
- * is identical, so business providers ({@code data/gen/BaseBlockData}) extend this and call the neutral
- * helpers below, staying free of {@code //?}. All textures resolve to mod block textures
- * ({@code abyssalcraft:block/<name>}). Every helper also emits the item model so a placed block has an
- * inventory icon (the PP-4/CR-9 lesson: never ship a block without its item model).
- */
+/** Writes block states, block models and the matching item models. */
 public abstract class BlockModelGen extends BlockStateProvider {
 
     protected BlockModelGen(DataGenCompat.Gen gen) {

@@ -19,12 +19,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 *///?}
 
-/**
- * Forked {@link RecipeSerializer} for {@link RendingRecipe} -- {@code name + max_energy + entity ->
- * result} (with an optional {@code dimension}). Absorbs the 1.21 serializer rework
- * ({@code fromJson}/{@code fromNetwork}/{@code toNetwork} -&gt; {@code MapCodec} + {@code StreamCodec}).
- * JSON: {@code {"name":<str>,"max_energy":<int>,"result":<item>,"entity":<str>,"dimension":<int>}}.
- */
+/** Reads and writes rending recipes. */
 public final class RendingRecipeSerializer implements RecipeSerializer<RendingRecipe> {
 
     //? if >=1.21 {

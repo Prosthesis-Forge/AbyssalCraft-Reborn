@@ -17,11 +17,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
 /**
- * Deterministic worldgen performance sampling for T5.2c (Abyssal Wasteland) and T5.3c (Dreadlands).
- * <p>
- * Records generation time for a fixed route of new chunks and reports p50/p95 latencies.
- * Runs during dedicated server startup, does NOT require a real player session.
- * </p>
+ * Records generation time for a fixed route of new chunks and reports p50/p95 latencies. Runs during dedicated server
+ * startup, does NOT require a real player session.
  */
 public final class WorldgenPerformanceSampler {
 
@@ -43,20 +40,12 @@ public final class WorldgenPerformanceSampler {
 
     private WorldgenPerformanceSampler() {}
 
-    /**
-     * Sample Abyssal Wasteland generation performance (T5.2c).
-     * @param level ServerLevel for abyssalcraft:abyssal_wasteland
-     * @return "RR_WORLD_PERF_AW_OK p50=XmsX p95=YmsY samples=N" if successful
-     */
+    /** Times new chunks of the Abyssal Wasteland. */
     public static String sampleAbyssalWasteland(ServerLevel level) {
         return sample("AW", level, AW_ROUTE);
     }
 
-    /**
-     * Sample Dreadlands generation performance (T5.3c).
-     * @param level ServerLevel for abyssalcraft:dreadlands
-     * @return "RR_WORLD_PERF_DL_OK p50=XmsX p95=YmsY samples=N" if successful
-     */
+    /** Times new chunks of the Dreadlands. */
     public static String sampleDreadlands(ServerLevel level) {
         return sample("DL", level, DL_ROUTE);
     }

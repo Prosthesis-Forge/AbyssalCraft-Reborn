@@ -25,22 +25,9 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.DataDirs;
 import com.shinoow.abyssalcraft.platform.world.content.StructureNbtCompat;
 
-/**
- * Structure fixture validation for T5.6c - verifies dynamic marker content and palette integrity.
- * <p>
- * Validates that structure templates reference only registered blocks/items and that dynamic
- * markers (crate, spawner, pedestal, lock, biomass, ooze) connect to their content hosts.
- * </p>
- * <p>
- * <strong>SCOPE:</strong> Automatic palette/marker/loot audit. Manual rotation/seam validation
- * belongs to U-WORLD user tasks.
- * </p>
- */
+/** Checks that structure templates use only known blocks, items and markers. */
 public final class StructureFixtureValidator {
 
-    /**
-     * Actual resource paths converted from 1.12.2, plus the compiled Ethaxium House template.
-     */
     private static final List<String> LEGACY_TEMPLATES = List.of(
         "abyss/abyruin",
         "darklands/house_1", "darklands/house_2",
@@ -77,23 +64,7 @@ public final class StructureFixtureValidator {
         return LEGACY_TEMPLATES.size() + PROCEDURAL_STRUCTURES.length;
     }
 
-    /**
-     * Validate structure fixtures (T5.6c automatic audit).
-     * <p>
-     * <strong>VALIDATION SCOPE:</strong>
-     * <ul>
-     * <li>Template count matches expected 48</li>
-     * <li>Palette blocks reference registered entries</li>
-    * <li>Dynamic marker metadata is readable by {@code LegacyTemplatePiece}</li>
-    * <li>Embedded loot table references are well-formed</li>
-     * </ul>
-     * </p>
-     * <p>
-     * <strong>NOT VALIDATED (manual U-WORLD):</strong> Rotation correctness, seam quality,
-     * visual structure integrity.
-     * </p>
-    * @return "RR_WORLD_FIXTURE_OK templates=48 ... paletteEntries=X blocks=Y markers=Z lootRefs=N"
-     */
+    /** Checks every template and returns one line that starts with RR_WORLD_FIXTURE_OK or names the problem. */
     public static String validateFixtures() {
         // Template count audit
         int legacyCount = LEGACY_TEMPLATES.size();
@@ -150,7 +121,7 @@ public final class StructureFixtureValidator {
      * @return CR requirements for blocked markers
      */
     public static String generateContentRequirements() {
-        return "# Structure Marker Content Requirements (T5.6c)\n\n"
+        return "# Structure Marker Content Requirements\n\n"
             + "All converted marker metadata is handled by LegacyTemplatePiece.\n";
     }
 

@@ -21,11 +21,11 @@ import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
 
 /**
- * JEI category for Creation rituals (RR-JEI-AUTO / TP.5b / T8.1b).
- * Shows Necronomicon rituals that create scroll items from offerings only (no center item consumed).
+ * JEI category for Creation rituals. Shows Necronomicon rituals that create scroll items from offerings only (no
+ * center item consumed).
  *
- * <p>Recipe data comes from {@link RitualManifestCatalog}, the immutable authoritative source.
- * Displays center altar, 8 pedestal offerings, and result scroll. Only CREATION kind rituals.
+ * <p>Recipe data comes from {@link RitualManifestCatalog}, the immutable authoritative source. Displays center altar,
+ * 8 pedestal offerings, and result scroll. Only CREATION kind rituals.
  */
 public final class CreationRitualCategory implements IRecipeCategory<RitualManifest> {
 

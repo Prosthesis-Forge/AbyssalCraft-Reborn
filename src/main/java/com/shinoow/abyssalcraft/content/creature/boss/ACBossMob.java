@@ -14,18 +14,7 @@ import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 
 /**
- * Base for AbyssalCraft bosses that show a boss health bar (owned by PD-7, Stage D2b).
- *
- * <p>Faithful successor to the 1.12.2 bosses that held a {@code BossInfoServer} (Chagaroth / Jzahar /
- * Sacthoth / Dragon Boss). Manages a vanilla {@link ServerBossEvent}: the bar tracks the boss's health
- * every server AI tick and shifts colour by health fraction (blue &gt; 66% &rarr; green &gt; 33% &rarr;
- * red) as a lightweight stand-in for the 1.12.2 per-boss phase colouring, and players are added/removed
- * as they enter/leave tracking range (the vanilla {@code WitherBoss}/{@code EnderDragon} idiom). All of
- * this is loader/version-agnostic ({@code ServerBossEvent}, {@code startSeenByPlayer} and
- * {@code customServerAiStep} were javap-verified identical on both nodes).
- *
- * <p><b>Deferred</b> (each boss's signature multi-phase skills depend on not-yet-ported subsystems):
- * see the per-boss notes in {@code BossKind} / the porting docs.
+ * A boss with a health bar that changes colour as its health falls and is shown to the players who track the boss.
  */
 public abstract class ACBossMob extends ACMob {
 

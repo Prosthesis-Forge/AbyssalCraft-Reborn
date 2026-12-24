@@ -23,7 +23,6 @@ import com.shinoow.abyssalcraft.core.spell.SpellRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 
-/** Permanent source-derived invariants for the fourteen-spell roster. */
 public final class SpellManifestSelfTest {
 
     private SpellManifestSelfTest() {}

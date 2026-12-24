@@ -21,13 +21,7 @@ import com.shinoow.abyssalcraft.core.spell.SpellIngredient;
 import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
 
-/**
- * JEI category for valuable Necronomicon spells (RR-JEI-AUTO / TP.5b / T8.1b).
- * Shows spell inscription reagents, PE cost, and scroll type for selected useful spells.
- *
- * <p>Recipe data comes from {@link SpellManifestCatalog}, the immutable authoritative source.
- * Only displays spells confirmed as valuable by design review (combat, utility, teleport).
- */
+/** JEI page for the reagents, cost and scroll of selected spells. */
 public final class SpellCategory implements IRecipeCategory<SpellManifest> {
 
     private static final int WIDTH = 120;

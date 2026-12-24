@@ -6,17 +6,7 @@ import net.minecraft.world.item.ItemStack;
 /*import net.minecraft.core.component.DataComponents;
 *///?}
 
-/**
- * Compat: FoodProperties builder (vanilla axis).
- *
- * <p>The food builder setter was renamed between versions: 1.20.1 {@code saturationMod(float)} vs
- * 1.21 {@code saturationModifier(float)} (and {@code alwaysEat()}/{@code meat()} became
- * {@code alwaysEdible()}/a wolf-food item tag). Item code builds food through {@link #food(int, float)}
- * so a version bump only touches this class, keeping business item registrars fork-free.
- *
- * <p>Food EFFECTS (the 1.12.2 {@code onFoodEaten} potion effects, including the custom coralium/dread
- * plague) are intentionally not modelled here yet -- they are re-added with the effect system (T7.10).
- */
+/** Food values. */
 public final class FoodCompat {
 
     private FoodCompat() {}

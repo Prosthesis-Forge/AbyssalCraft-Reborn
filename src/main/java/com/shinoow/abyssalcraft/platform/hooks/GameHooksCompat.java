@@ -238,7 +238,6 @@ public final class GameHooksCompat {
     *///?}
 
     private static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        // PlayerEvent.getEntity() already returns Player on both loaders.
         KnowledgeHooks.onDimensionChanged(event.getEntity(), event.getTo());
     }
 

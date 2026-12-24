@@ -20,15 +20,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
 
-/**
- * Block loot-table datagen (owned by PK-5). A raw {@link DataProvider} that writes each AbyssalCraft
- * block's {@code blocks/<id>} loot table as JSON, so placed blocks stop dropping nothing.
- *
- * <p>Fork-free: the JSON is authored directly (avoiding the {@code BlockLootSubProvider}/{@code LootTableProvider}
- * constructors, which thread {@code HolderLookup.Provider} differently on 1.20.1 vs 1.21). Every run writes
- * both {@code loot_tables} and {@code loot_table}, because both loader nodes share one generated directory.
- * Most blocks drop themselves; ore tables are owned by {@link OreLootData}.
- */
+/** Writes the loot tables of the blocks. */
 public final class ACBlockLoot implements DataProvider {
 
     private final DataGenCompat.Gen gen;

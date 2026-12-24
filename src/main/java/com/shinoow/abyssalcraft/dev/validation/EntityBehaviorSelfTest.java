@@ -12,7 +12,6 @@ import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
-/** Permanent registry and audit invariants for RR-ENTITY-BEHAVIOR. */
 public final class EntityBehaviorSelfTest {
 
     private EntityBehaviorSelfTest() {}

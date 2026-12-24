@@ -11,16 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/**
- * Base of a Necronomicon ritual (owned by PS-6), faithful to the 1.12.2 {@code api.ritual.NecronomiconRitual}:
- * a set of offerings placed on pedestals around an altar, a required Potential Energy amount, an optional
- * living sacrifice, and a book-tier / dimension gate. Concrete subtypes decide the product in
- * {@link #complete(Level, BlockPos, Player)}.
- *
- * <p>The knowledge gate (1.12.2 {@code IResearchable}) is decoupled here to an optional research id, so
- * PS-6 does not depend on the parallel knowledge subsystem (PS-8); PS-8 reads {@link #researchId()} to gate
- * the ritual. The required energy is checked against the altar's {@code IEnergyContainer} (PS-5).
- */
+/** What a ritual needs and what it does. */
 public abstract class Ritual {
 
     private final String name;
@@ -99,12 +90,12 @@ public abstract class Ritual {
         return center.isEmpty() ? provided.isEmpty() : center.matches(provided);
     }
 
-    /** Optional knowledge/research gate id (read by PS-8), or {@code null}. */
+    /** Optional knowledge/research gate id, or {@code null}. */
     public ResourceLocation researchId() {
         return researchId;
     }
 
-    /** Gate this ritual behind a research id (PS-8). */
+    /** Gate this ritual behind a research id. */
     public Ritual setResearch(ResourceLocation researchId) {
         this.researchId = researchId;
         return this;

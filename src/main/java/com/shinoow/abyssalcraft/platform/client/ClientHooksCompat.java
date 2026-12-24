@@ -84,7 +84,6 @@ public final class ClientHooksCompat {
         com.mojang.blaze3d.systems.RenderSystem.disableBlend();
     }
 
-    /** Attach the client-registration listeners to the MOD bus (client side only). */
     public static void attach(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent event) ->
             KEY_MAPPINGS.forEach(event::register));

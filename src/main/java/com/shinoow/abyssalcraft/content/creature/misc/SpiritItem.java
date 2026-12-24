@@ -20,9 +20,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Spirit item (1.12.2 {@code spirititem}), the floating item that ferries an ItemStack along a route
- * during spirit-altar crafting. Route, progress and destination side survive save/reload; delivery
- * uses the loader-neutral item capability view shared by the modern transfer engine.
+ * Spirit item, the floating item that ferries an ItemStack along a route during spirit-altar crafting. Route,
+ * progress and destination side survive save/reload; delivery uses the item capability view shared by the modern
+ * transfer engine.
  */
 public class SpiritItem extends ItemEntityCompat {
 

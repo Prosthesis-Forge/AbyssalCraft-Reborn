@@ -10,19 +10,7 @@ import net.minecraft.world.item.Item;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Material and crystal items (owned by PB-1, Stage B1).
- *
- * <p>The AbyssalCraft crafting-material tier ported from 1.12.2: ingots/nuggets/gems/gem-clusters/
- * chunks/bricks/dusts/plates/misc materials + {@code coin}, plus the elemental crystal system (26
- * elements &times; crystal / shard / fragment = 78 items). Every entry is a plain vanilla {@link Item}
- * (no custom behaviour yet), so this business file carries no loader fork; the forked
- * {@code DeferredRegister} lives in {@link ModRegistrar}.
- *
- * <p>The crystals are grayscale textures tinted per element at render time -- the colour table
- * {@link #CRYSTAL_COLORS} is applied through {@code platform/ClientColorCompat} (client-only, queued by
- * {@code client/AbyssalCraftClient}). {@link #ALL} is the flat list the creative tab pulls from.
- */
+/** Ingots, gems, plates and crystals. The crystals share grey textures that are tinted per element. */
 public final class MaterialItems {
 
     private MaterialItems() {}
@@ -33,10 +21,10 @@ public final class MaterialItems {
     /** Every registered material/crystal item, in registration order (creative tab pulls from this). */
     public static final List<Supplier<Item>> ALL = new ArrayList<>();
 
-    /** The plain crafting materials only (no crystals) -- the Gate B "items" creative tab pulls from this. */
+    /** The plain crafting materials only (no crystals). */
     public static final List<Supplier<Item>> BASICS = new ArrayList<>();
 
-    /** Elemental crystal types (index = 1.12.2 {@code Crystals} ordinal), used for names + colours. */
+    /** Elemental crystal types, used for names + colours. */
     public static final String[] CRYSTAL_ELEMENTS = {
         "iron", "gold", "sulfur", "carbon", "oxygen", "hydrogen", "nitrogen", "phosphorus",
         "potassium", "nitrate", "methane", "redstone", "abyssalnite", "coralium", "dreadium",
@@ -44,7 +32,7 @@ public final class MaterialItems {
         "calcium", "beryllium", "beryl"
     };
 
-    /** Per-element tint colour (RGB), parallel to {@link #CRYSTAL_ELEMENTS} (from 1.12.2 ACClientVars). */
+    /** Per-element tint colour (RGB), parallel to {@link #CRYSTAL_ELEMENTS}. */
     public static final int[] CRYSTAL_COLORS = {
         0xD9D9D9, 0xF3CC3E, 0xF6FF00, 0x3D3D36, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0x996A18,
         0xD9D9D9, 0x1500FF, 0x19FC00, 0xFF0000, 0x4A1C89, 0x00FFEE, 0x880101, 0xFFCC00,

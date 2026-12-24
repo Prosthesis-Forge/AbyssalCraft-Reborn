@@ -11,18 +11,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
 
-/**
- * Cross-dimension teleport helper (owned by PG-6 / Stage G2). The modern equivalent of the 1.12.2
- * {@code TeleporterAC}/{@code TeleporterSinglePortal} landing math, minus the portal-frame search: it
- * scales the entity's horizontal position by the ratio of the two dimensions' coordinate scales (the
- * old {@code WorldProvider.getMovementFactor()}), clamps inside the destination world border, drops the
- * entity onto the destination surface, and hands off to {@link TeleportCompat} for the actual
- * loader/version-forked {@code changeDimension} call.
- *
- * <p>The portal-frame/anchor <em>placement</em> side (1.12.2 {@code makePortal} + portal anchor block)
- * is deferred with the unported {@code portal_anchor} block and its Necronomicon activation ritual; this
- * helper is what those (and {@code world/portal} entities) call once a destination is chosen.
- */
+/** Sends entities to another dimension. */
 public final class DimensionTeleport {
 
     private DimensionTeleport() {}

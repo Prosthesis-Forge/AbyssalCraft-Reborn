@@ -14,18 +14,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
-/**
- * A single item-transfer route (owned by PC-4) -- the data plane of the AbyssalCraft item-transport
- * system, configured by host blocks (spirit altar / state transformer / rending pedestal, later
- * stages) and executed by {@link ItemTransfer}.
- *
- * <p>Carries the origin/destination positions, the side to extract from / insert into, an up-to-5
- * {@link #FILTER_SIZE} item filter, and whether the filter matches item data (components) or item type
- * only. Fork-free: the only version-forked bit -- the filter's {@code ItemStack} NBT and the stacking
- * check -- goes through {@code platform/ContainerCompat}. Ported from 1.12.2
- * {@code ItemTransferConfiguration} (its multi-hop {@code BlockPos[]} route collapses to origin +
- * destination; the driver resolves intermediate hops).
- */
+/** One route of a transfer host: where items come from, where they go, and the filter. */
 public final class ItemTransferConfiguration {
 
     public static final int FILTER_SIZE = 5;

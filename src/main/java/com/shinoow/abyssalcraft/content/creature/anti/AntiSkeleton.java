@@ -11,10 +11,10 @@ import net.minecraft.world.level.Level;
 import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
 
 /**
- * Anti-matter Skeleton (owned by PD-3, Stage D2a).
+ * Anti-matter Skeleton.
  *
- * <p>Extends vanilla {@link Skeleton}, inheriting the bow ranged-attack AI, default bow equipment, and
- * sun-burning. Drops arrows + {@code anti_bone} (loot table {@code entities/antiskeleton}).
+ * <p>Extends vanilla {@link Skeleton}, inheriting the bow ranged-attack AI, default bow equipment, and sun-burning.
+ * Drops arrows + {@code anti_bone} (loot table {@code entities/antiskeleton}).
  */
 public class AntiSkeleton extends Skeleton implements AntiEntity {
 

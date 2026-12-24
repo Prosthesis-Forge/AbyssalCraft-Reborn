@@ -5,7 +5,6 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Read-only datagen entry point for the permanent RR-ASSET-BLOCK audit. */
 public final class AssetBlockValidationData implements DataProvider {
 
     @Override

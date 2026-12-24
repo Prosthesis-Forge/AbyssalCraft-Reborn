@@ -9,13 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/**
- * An infusion ritual (owned by PS-6): consumes its offerings and produces {@code result} above the altar.
- * Faithful to the 1.12.2 {@code NecronomiconInfusionRitual} (transmutation gem / oblivion catalyst / gateway
- * keys / etc.), the most common ritual type. The result is a {@link Supplier} so it can reference an item
- * registered after ritual registration (mod items register on the bus, after the init that seeds rituals);
- * it is resolved lazily at completion. Fork-free item spawn (like PD-4's death substitute).
- */
+/** A ritual that turns the item on the altar into another. */
 public final class InfusionRitual extends Ritual {
 
     private final Supplier<ItemStack> result;

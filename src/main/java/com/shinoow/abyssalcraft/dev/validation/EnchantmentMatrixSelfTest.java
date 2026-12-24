@@ -9,7 +9,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 
-/** Permanent T7.9b/c acquisition, applicability, exclusivity and production-effect matrix. */
 public final class EnchantmentMatrixSelfTest {
 
     private static final List<String> IDS = List.of(

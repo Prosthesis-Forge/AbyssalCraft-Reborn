@@ -10,9 +10,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Client &rarr; server: apply spirit-tablet menu settings -- the two mode selectors plus the
- * open-filter / clear-path toggles (owned by PS-1). Serialization is faithful; applying the settings is
- * deferred until the spirit-tablet menu is ported.
+ * Client &rarr; server: apply spirit-tablet menu settings -- the two mode selectors plus the open-filter / clear-path
+ * toggles.
  */
 public class SpiritTabletMessage implements NetworkChannel.ACPacket {
 

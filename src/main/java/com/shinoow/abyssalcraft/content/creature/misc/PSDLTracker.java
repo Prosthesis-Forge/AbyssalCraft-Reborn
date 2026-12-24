@@ -14,9 +14,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 /**
- * Powerstone tracker (1.12.2 {@code powerstonetracker}), the eye-of-ender-like locator fired to hunt
- * the Power Stone of the Depths Lord. It flies toward a target segment for 80 ticks, then has the
- * legacy 80% chance to drop itself and 20% chance to shatter.
+ * Flies towards the nearest Power Stone of the Depths Lord for four seconds, then drops itself or, one time in five,
+ * shatters.
  */
 public class PSDLTracker extends ACSimpleEntity {
 

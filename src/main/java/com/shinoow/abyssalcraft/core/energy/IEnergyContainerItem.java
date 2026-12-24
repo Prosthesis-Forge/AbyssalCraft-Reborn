@@ -5,13 +5,7 @@ import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * An item that can hold Potential Energy (owned by PS-5), faithful to the 1.12.2
- * {@code api.energy.IEnergyContainerItem}. The stored PE lives in the stack's mod data (read/written
- * fork-free through {@link ItemDataCompat}), so every implementor only supplies its {@link #getMaxEnergy}.
- * This is the item-side counterpart to the block-entity {@link IEnergyContainer}, and the piece the
- * energy pedestal pulls from, the spell system drains, and the HUD PE meter reads.
- */
+/** An item that holds energy. */
 public interface IEnergyContainerItem {
 
     /** NBT / component key the stored PE lives under. */

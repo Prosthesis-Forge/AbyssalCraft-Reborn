@@ -14,14 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 
-/**
- * Base furnace-like machine menu (owned by PP-1; frozen for P2 reuse).
- *
- * <p>Input/fuel/output slots + the player inventory, plus a {@link ContainerData} carrying
- * progress/burn so a screen can draw the arrows/flame. Entirely vanilla ({@code AbstractContainerMenu},
- * {@code Slot}, {@code ContainerData}); only the {@link MenuType} creation forks and lives in
- * {@code MenuCompat}. P2 machine screens bind to these three machine slots and this data.
- */
+/** Menu of a machine with input, fuel and output. */
 public class MachineMenu extends AbstractContainerMenu {
 
     private final Container machine;

@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** Permanent one-for-one audit catalog for the 223 machine calls in legacy AbyssalCrafting. */
+/** The recipes of the three machines. */
 public final class LegacyMachineRecipeCatalog {
 
     public static final int SOURCE_COUNT = 223;

@@ -9,13 +9,7 @@ import net.minecraft.world.item.Item;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * The Necronomicon books (upstream content that unblocks PH-5 -- the death-book GUI becomes reachable
- * in-game via a real book item). Faithful to the 1.12.2 five-tier book roster ({@code ItemNecronomicon}
- * types 0-4), registered with clean snake_case ids. Item models/textures are asset-stage (PK) work;
- * this only registers + names the books. The registrar is attached to the MOD bus through
- * {@link com.shinoow.abyssalcraft.content.ModRegistries#ALL}.
- */
+/** The five Necronomicons. */
 public final class BookItems {
 
     private BookItems() {}

@@ -14,18 +14,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 //?}
 
-/**
- * Compat: enchantment registration (the deepest 1.20&harr;1.21 divergence after networking).
- *
- * <p>1.20.1 enchantments are code ({@code Enchantment} subclasses in a registry); 1.21 made them
- * fully datapack-driven (JSON under {@code data/<ns>/enchantment/}). This class owns the Forge-side
- * registration of AbyssalCraft's five enchantments; on NeoForge it is a no-op because the same five
- * live as datapack JSON (business references them uniformly through {@code system/enchant/ACEnchantments}
- * {@link net.minecraft.resources.ResourceKey}s). Faithful 1.12.2 metadata (rarity / cost / level /
- * slot); loader-neutral production effects live in {@code system/enchant/EnchantmentEffects}.
- *
- * <p>Call {@link #bootstrap(Object)} once from the mod constructor with the MOD event bus.
- */
+/** Registers the enchantments where they are code. On newer versions they are JSON. */
 public final class EnchantmentCompat {
 
     private EnchantmentCompat() {}
@@ -39,7 +28,6 @@ public final class EnchantmentCompat {
                 EnchantmentCategory.create("abyssalcraft_staff_of_rending", StaffOfRendingItem.class::isInstance);
 
     static {
-        // (rarity, category, slot, minCostBase, minCostPerLevel, costRange, maxLevel) -- faithful 1.12.2.
         register("blinding_light", Enchantment.Rarity.COMMON, EnchantmentCategory.BREAKABLE, EquipmentSlot.OFFHAND, 14, 0, 30, 1);
         register("iron_wall", Enchantment.Rarity.UNCOMMON, EnchantmentCategory.ARMOR_CHEST, EquipmentSlot.CHEST, 14, 0, 30, 1);
         register("light_pierce", Enchantment.Rarity.COMMON, EnchantmentCategory.WEAPON, EquipmentSlot.MAINHAND, 5, 8, 20, 5);
@@ -74,7 +62,6 @@ public final class EnchantmentCompat {
         return net.minecraft.core.registries.BuiltInRegistries.ENCHANTMENT.get(key.location()) != null;
     }
 
-    /** Generic faithful-metadata enchantment; effects are consumed by the runtime event hooks. */
     private static final class AbyssalEnchantment extends Enchantment {
         private final String name;
         private final int minBase;

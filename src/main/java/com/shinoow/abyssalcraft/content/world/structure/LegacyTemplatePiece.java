@@ -46,7 +46,7 @@ import com.shinoow.abyssalcraft.content.world.ModWorldgen;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
-/** Template-backed piece for converted 1.12.2 structures. */
+/** A structure piece read from a template, with markers for loot, spawners and special blocks. */
 public final class LegacyTemplatePiece extends TemplateStructurePiece {
 
     private static final List<java.util.function.Supplier<Block>> STATUES = List.of(

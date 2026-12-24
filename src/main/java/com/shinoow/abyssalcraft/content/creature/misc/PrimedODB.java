@@ -23,10 +23,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Primed Oblivion Deathbomb (1.12.2 {@code primedodb}) and its core variant ({@code primedodbcore}),
- * collapsed into one class. The full ODB uses the configured radius and a 200-tick fuse; the core uses
- * radius 16 and a 40-tick fuse. Large ellipsoid craters are processed in a fixed per-tick budget rather
- * than handed to vanilla's single-tick ray explosion. The full ODB summons Sacthoth when clearing ends.
+ * Primed Oblivion Deathbomb and its core variant ({@code primedodbcore}), collapsed into one class. The full ODB uses
+ * the configured radius and a 200-tick fuse; the core uses radius 16 and a 40-tick fuse. Large ellipsoid craters are
+ * processed in a fixed per-tick budget rather than handed to vanilla's single-tick ray explosion. The full ODB
+ * summons Sacthoth when clearing ends.
  */
 public class PrimedODB extends ACSimpleEntity {
 

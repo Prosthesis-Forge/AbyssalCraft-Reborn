@@ -2,16 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.boss;
 
 import net.minecraft.world.BossEvent;
 
-/**
- * The four AbyssalCraft bosses that carry a health bar ({@link ACBossMob}), collapsed to data (owned by
- * PD-7, Stage D2b). Faithful 1.12.2 registry ids + attribute values (non-hardcore) + spawn-egg colours.
- *
- * <p>Sacthoth ({@code shadowboss}) and the Dragon Boss are simplified here: Sacthoth's wall-climbing and
- * the dragon's flight + {@code MultiPartEntityPart} hitboxes/size are deferred, so their movement speed
- * and bounds are approximated (dragon shrunk from the 1.12.2 24x12). Every boss's signature attacks
- * (Chagaroth's barf/fist+spawn summons, Jzahar's earthquake/black-hole/implosion/shout, Sacthoth's
- * shadow-flame, the dragon's healing circle) are deferred until their subsystems land.
- */
+/** The four bosses with a health bar: their ids, attributes and spawn egg colours. */
 public enum BossKind {
 
     CHAGAROTH("chagaroth", 1000.0D, 15.0D, 0.0D, 16.0D, 0.0D, 1.0D, 2.0F, 4.8F, BossEvent.BossBarColor.BLUE, true, 0xE60000, 0xCC0000),

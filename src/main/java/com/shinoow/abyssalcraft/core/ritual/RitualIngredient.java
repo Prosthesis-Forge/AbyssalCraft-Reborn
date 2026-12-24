@@ -17,10 +17,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * A lazily resolved ritual ingredient. Ritual content is bootstrapped before deferred registries freeze, so
- * AC items are represented by registry ids and resolved only when a ritual is matched or displayed.
- */
+/** A lazily resolved ritual ingredient. */
 public final class RitualIngredient {
 
     private static final RitualIngredient EMPTY = new RitualIngredient(List.of(), null, 0, false, null);

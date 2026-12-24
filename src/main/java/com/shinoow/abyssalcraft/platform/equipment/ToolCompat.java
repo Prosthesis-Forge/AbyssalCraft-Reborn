@@ -14,25 +14,15 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
-
-/**
- * Compat: tool tiers + tool items (vanilla axis).
- *
- * <p>1.21 reworked tools: {@code Tier.getLevel()} (int harvest level) became
- * {@code getIncorrectBlocksForDrops()} (a block tag), and the tool item constructors dropped their
- * {@code (damage, speed)} arguments in favour of attribute components ({@code createAttributes(...)}
- * on each tool class, applied through {@code Item.Properties.attributes(...)}). Business tool code
- * builds its tiers and items through this class so it stays fork-free; the durability comes from the
- * tier's {@code getUses()} (the tool item sets it, as in vanilla).
- */
+/** Tool materials and tools. */
 public final class ToolCompat {
 
     private ToolCompat() {}
 
     /**
-     * Build a tool {@link Tier} from the classic 1.12.2 parameters. Forge registers the four AC tiers
-     * after netherite in its sorting registry; 1.21 resolves the same order through each tier's
-     * {@code incorrect_for_*} tag. {@code repair} is resolved lazily so it can reference material items.
+     * Build a tool {@link Tier} from the classic parameters. Forge registers the four AC tiers after netherite in its
+     * sorting registry; 1.21 resolves the same order through each tier's {@code incorrect_for_*} tag. {@code repair}
+     * is resolved lazily so it can reference material items.
      */
     public static Tier tier(String name, int level, int uses, float speed, float attackBonus, int enchantValue,
                             Supplier<Ingredient> repair) {

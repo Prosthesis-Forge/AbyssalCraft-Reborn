@@ -10,21 +10,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-/**
- * Stage G0 vertical-slice example {@link Feature} (owned by PG-0; seeds {@code world/feature/**} for
- * PG-4).
- *
- * <p>A deliberately trivial feature -- a four-block glowstone pillar at the placement origin -- whose
- * only purpose is to prove the <em>code</em> half of the worldgen pipeline end-to-end for Stage G1:
- * a custom {@code Feature} subclass registered through {@link com.shinoow.abyssalcraft.content.world.ModWorldgen}
- * on the MOD bus, referenced from a {@code configured_feature}/{@code placed_feature} JSON, and
- * attached to a biome's decoration step. PG-4 (feature migration) owns the real AbyssalCraft features
- * (trees / lakes / stalagmites / monolith); this class is the template they follow.
- *
- * <p>The {@code place}/{@code setBlock}/{@code FeaturePlaceContext} surface and the
- * {@code Registries.FEATURE} value type are identical on both loaders and both MC versions, so no
- * {@code //?} fork is needed.
- */
+/** A short pillar of the configured block. */
 public class MiniPillarFeature extends Feature<NoneFeatureConfiguration> {
 
     public MiniPillarFeature(Codec<NoneFeatureConfiguration> codec) {

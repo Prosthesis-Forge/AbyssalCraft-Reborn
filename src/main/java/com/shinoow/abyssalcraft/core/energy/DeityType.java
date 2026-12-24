@@ -1,10 +1,6 @@
 package com.shinoow.abyssalcraft.core.energy;
 
-/**
- * The seven deities of the Potential Energy system (owned by PS-5), faithful to the 1.12.2
- * {@code EnergyEnum.DeityType}. A collector/statue is tied to a deity; energy manipulation can be
- * limited to matching deities.
- */
+/** A collector/statue is tied to a deity; energy manipulation can be limited to matching deities. */
 public enum DeityType {
     CTHULHU("Cthulhu"),
     HASTUR("Hastur"),

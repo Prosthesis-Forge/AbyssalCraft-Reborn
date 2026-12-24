@@ -8,9 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 
 /**
- * Server &rarr; client: announce a disruption caused by {@code deity} (display {@code name}) at
- * {@code pos} for client feedback (owned by PS-1). Serialization is faithful; the feedback is deferred
- * until the disruption system is ported (PS-9).
+ * Server &rarr; client: announce a disruption caused by {@code deity} (display {@code name}) at {@code pos} for
+ * client feedback.
  */
 public class DisruptionMessage implements NetworkChannel.ACPacket {
 

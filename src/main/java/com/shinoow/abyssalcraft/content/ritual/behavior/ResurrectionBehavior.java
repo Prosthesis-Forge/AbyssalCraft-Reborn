@@ -20,7 +20,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Faithful named-snapshot resurrection with legacy reanimation degradation. */
+/** Brings back a named creature, weaker each time. */
 public final class ResurrectionBehavior implements RitualBehavior {
 
     @FunctionalInterface

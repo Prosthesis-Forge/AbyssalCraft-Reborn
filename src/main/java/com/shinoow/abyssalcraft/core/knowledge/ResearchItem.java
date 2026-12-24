@@ -4,11 +4,7 @@ import com.shinoow.abyssalcraft.core.knowledge.condition.IUnlockCondition;
 
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * Base {@link IResearchItem} implementation (owned by PS-8), faithful to the 1.12.2
- * {@code api.knowledge.ResearchItem}. Content constructs these and registers them with
- * {@link ResearchRegistry}.
- */
+/** A plain research entry. */
 public class ResearchItem implements IResearchItem {
 
     private final ResourceLocation id;

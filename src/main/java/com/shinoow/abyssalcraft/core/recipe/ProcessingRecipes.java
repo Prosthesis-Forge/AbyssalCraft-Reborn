@@ -11,13 +11,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.recipe.RecipeSerializerCompat;
 
-/**
- * Processing recipe type + serializer (owned by PP-1).
- *
- * <p>One example {@code processing} type/serializer built through {@link RecipeSerializerCompat} to
- * prove the recipe-registration path on both loaders; P2 machines register their own type/serializer
- * over {@link ProcessingRecipe}.
- */
+/** The recipe type of the machine base. */
 public final class ProcessingRecipes {
 
     private ProcessingRecipes() {}

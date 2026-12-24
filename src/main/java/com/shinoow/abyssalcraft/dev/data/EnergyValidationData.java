@@ -10,7 +10,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Datagen entry point for permanent RR-ENERGY invariants. */
 public final class EnergyValidationData implements DataProvider {
 
     private final java.util.concurrent.CompletableFuture<HolderLookup.Provider> lookup;

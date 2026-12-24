@@ -17,7 +17,6 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
-/** Single property-gated, restart-aware orchestration for RR-SERVER/T11.2. */
 public final class ServerMatrixOrchestrator {
 
     public static final String ENABLE_PROPERTY = "abyssalcraft.rrServerMatrix";

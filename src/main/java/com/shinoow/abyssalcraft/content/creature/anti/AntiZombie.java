@@ -9,15 +9,7 @@ import net.minecraft.world.level.Level;
 
 import com.shinoow.abyssalcraft.content.creature.base.HardcoreMeleeDamage;
 
-/**
- * Anti-matter Zombie (owned by PD-3, Stage D2a).
- *
- * <p>1.12.2 {@code EntityAntiZombie} copied vanilla zombie AI onto {@code EntityMobBase}; the faithful
- * modern port extends vanilla {@link Zombie} directly, inheriting the correct behaviour (child, spawn
- * reinforcements, door-breaking, villager targeting) for free and layering on the anti drops (loot
- * table {@code entities/antizombie}) + {@link AntiEntity} marker. Attribute values track the 1.12.2
- * non-hardcore tuning (hardcore scaling awaits the ported config).
- */
+/** Anti-matter zombie. */
 public class AntiZombie extends Zombie implements AntiEntity {
 
     public AntiZombie(EntityType<? extends Zombie> type, Level level) {

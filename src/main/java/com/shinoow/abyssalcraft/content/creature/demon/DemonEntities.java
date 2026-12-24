@@ -15,15 +15,7 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 
-/**
- * Demon / evil animal registrations (owned by PD-4, Stage D2a).
- *
- * <p>Registers the four demon and four evil animal {@link EntityType}s (over the single {@link DemonAnimal}
- * / {@link EvilAnimal} classes, with the species {@link AnimalKind} captured in each factory), plus their
- * base attribute suppliers via {@link EntityAttributeCompat}. Attached to the MOD bus through
- * {@code ModRegistries.ALL}; the attribute event is hooked once from the main class (PD-1). Fire immunity
- * is baked into each type. Verified with {@code /summon} on a dedicated server (renderers are Stage E).
- */
+/** The demon and evil animals, their attributes and spawn eggs. */
 public final class DemonEntities {
 
     private DemonEntities() {}

@@ -22,7 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.Block;
 
-/** Permanent complete R6 RR-ASSET registry-to-resource closure audit. */
 public final class AssetCatalogSelfTest {
 
     private static final String ROOT = "assets/" + ModInfo.MOD_ID + "/";

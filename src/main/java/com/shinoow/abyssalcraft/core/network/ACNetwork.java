@@ -5,10 +5,10 @@ import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * The mod's single network channel and the ways to send on it. {@link NetworkChannel} hides the loaders'
- * network APIs; {@code NetworkMessages} lists what the channel carries. A message is a loader-neutral
- * {@link NetworkChannel.ACPacket}. A client-bound handler fetches the receiving player on the client,
- * since {@link NetworkChannel.Context#player()} is the sender of a server-bound message.
+ * The mod's single network channel and the ways to send on it. {@link NetworkChannel} hides the loaders' network
+ * APIs; {@code NetworkMessages} lists what the channel carries. A message is a {@link NetworkChannel.ACPacket}. A
+ * client-bound handler fetches the receiving player on the client, since {@link NetworkChannel.Context#player()} is
+ * the sender of a server-bound message.
  */
 public final class ACNetwork {
 

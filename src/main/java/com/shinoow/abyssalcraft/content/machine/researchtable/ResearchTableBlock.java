@@ -27,14 +27,7 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
-/**
- * Research Table machine block (owned by PC-8, Stage C2a).
- *
- * <p>Holds a {@link ResearchTableBlockEntity} and opens its (inventory-only) menu on an empty-hand
- * right click. No ticker -- the research table does not process over time. Interaction / menu-opening
- * forks live in {@link InteractiveBlockCompat} / {@link MenuCompat}, so this block carries no
- * {@code //?}.
- */
+/** The research table. */
 public class ResearchTableBlock extends InteractiveBlockCompat implements EntityBlock {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;

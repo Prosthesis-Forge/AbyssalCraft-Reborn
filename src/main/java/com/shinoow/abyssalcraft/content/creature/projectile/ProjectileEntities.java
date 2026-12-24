@@ -9,14 +9,7 @@ import net.minecraft.world.entity.MobCategory;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Projectile entity registrations (owned by PD-6, Stage D2a, Maps T3.5).
- *
- * <p>Registers the five AbyssalCraft projectile {@link EntityType}s under their faithful 1.12.2 ids.
- * These are non-living, so they need no attribute suppliers, loot tables or spawn eggs; they are
- * spawned from code (mob attacks / dispensed items) rather than naturally. Attached to the MOD bus via
- * {@code ModRegistries.ALL}. Renderers are Stage E, so verification is {@code /summon} on a server.
- */
+/** The projectiles. */
 public final class ProjectileEntities {
 
     private ProjectileEntities() {}

@@ -8,22 +8,13 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 
-/**
- * Modern render of the 1.12.2 {@code BlueFlameParticle}: a small blue flame that rises slowly, decays with
- * friction and shrinks as it ages (RR-CLIENT-FX). <b>Client-only</b>.
- *
- * <p>The 1.12.2 class extended {@code ParticleFlame}; the modern {@code FlameParticle} has a package-private
- * constructor and cannot be subclassed here, so this rebuilds the same rising/shrinking behaviour on
- * {@link TextureSheetParticle} (identical on 1.20.1 and 1.21, hence fork-free) using vanilla
- * {@code RisingParticle}/{@code FlameParticle}'s motion (manual {@code 0.01} velocity seed + {@code 0.96}
- * friction), lifetime ({@code 8 / rand + 4}) and quad-size falloff ({@code 1 - f*f*0.5}).
- */
+/** The blue flame of a running ritual. */
 public class BlueFlameParticle extends TextureSheetParticle {
 
     protected BlueFlameParticle(ClientLevel level, double x, double y, double z,
                                 double vx, double vy, double vz) {
         super(level, x, y, z);
-        // Faithful RisingParticle seeding: no velocity normalisation, tiny jitter, slow rise.
+        // RisingParticle seeding: no velocity normalisation, tiny jitter, slow rise.
         this.xd = this.xd * 0.01D + vx;
         this.yd = this.yd * 0.01D + vy;
         this.zd = this.zd * 0.01D + vz;

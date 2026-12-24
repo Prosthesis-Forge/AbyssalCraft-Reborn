@@ -14,12 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 
-/**
- * Loads + hot-reloads {@link ClientVars} from {@code assets/abyssalcraft/clientvars.json} (owned by PH-6),
- * faithful to the 1.12.2 {@code ClientVarsReloadListener}. Registered as a client resource-reload listener
- * (loader fork in {@code platform/ClientHooksCompat}); {@link #get()} returns the current values (defaults
- * until first load / on parse failure).
- */
+/** Reads the client colours from clientvars.json whenever resources load. */
 public final class ClientVarsManager implements ResourceManagerReloadListener {
 
     private static final Logger LOGGER = LogUtils.getLogger();

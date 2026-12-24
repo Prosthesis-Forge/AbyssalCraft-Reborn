@@ -6,13 +6,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/**
- * The Lesser Shoggoth (owned by PD-5, Stage D2a).
- *
- * <p>Faithful port of 1.12.2 {@code EntityLesserShoggoth}: 25 health, 6 attack damage, the small
- * 0.9x1.3 hitbox (set on the registered {@link EntityType}). Drops shoggoth flesh (loot table
- * {@code entities/lesser_shoggoth}). Consuming eight food points grows it into an adult Shoggoth.
- */
+/** The lesser shoggoth, which grows into a shoggoth after eight food points. */
 public class LesserShoggoth extends AbstractShoggoth {
 
     public LesserShoggoth(EntityType<? extends Monster> type, Level level) {

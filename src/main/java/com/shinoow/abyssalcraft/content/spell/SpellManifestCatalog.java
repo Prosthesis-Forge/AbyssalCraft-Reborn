@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Ordered metadata for the fourteen spells registered by AbyssalCraft 1.12.2. */
 public final class SpellManifestCatalog {
 
     private static final SpellIngredient EMPTY = SpellIngredient.empty();

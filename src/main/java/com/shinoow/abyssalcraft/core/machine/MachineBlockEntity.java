@@ -30,16 +30,7 @@ import com.shinoow.abyssalcraft.core.menu.MachineMenus;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/**
- * Base furnace-like machine block entity (owned by PP-1; frozen for P2 reuse).
- *
- * <p>Three slots (input/fuel/output), a burn timer and a form-progress counter exposed through a
- * {@link ContainerData} for the menu -- the shared shape of the crystallizer/materializer/transmutator.
- * Concrete so an example {@link BlockEntityType} can be registered; P2 machines subclass and override
- * {@link #serverTick()} with their recipe processing. Only vanilla + the compat layer, so no loader
- * {@code //?} here (item NBT and save/load hooks are absorbed by {@link ContainerCompat} /
- * {@link BlockEntityCompat}).
- */
+/** A machine with one input, one fuel and one output slot. */
 public class MachineBlockEntity extends BlockEntityCompat implements Container, MenuProvider {
 
     public static final int SLOT_INPUT = 0;
@@ -127,8 +118,7 @@ public class MachineBlockEntity extends BlockEntityCompat implements Container, 
         return true;
     }
 
-    // --- Container ---
-
+    // Container
     @Override
     public int getContainerSize() {
         return items.size();
@@ -252,8 +242,7 @@ public class MachineBlockEntity extends BlockEntityCompat implements Container, 
         setChanged();
     }
 
-    // --- MenuProvider ---
-
+    // MenuProvider
     @Override
     public Component getDisplayName() {
         return Component.translatable("container.abyssalcraft.machine");

@@ -8,14 +8,7 @@ import net.minecraftforge.client.model.generators.ItemModelProvider;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 
-/**
- * Compat: item-model datagen facade (loader axis), the item-model peer of {@link BlockModelGen}.
- *
- * <p>Only the {@code ItemModelProvider} package forks between Forge and NeoForge; its helper surface
- * ({@code basicItem} / {@code withExistingParent} / {@code singleTexture}) and the inherited
- * {@code existingFileHelper} are identical, so business providers ({@code data/gen/ModelItemData})
- * extend this and stay free of {@code //?}. Item textures resolve to {@code abyssalcraft:item/<id>}.
- */
+/** Writes item models. */
 public abstract class ItemModelGen extends ItemModelProvider {
 
     protected ItemModelGen(DataGenCompat.Gen gen) {

@@ -1,10 +1,6 @@
 package com.shinoow.abyssalcraft.core.spell;
 
-/**
- * Quality of a Necronomicon scroll (owned by PS-7), faithful to the 1.12.2
- * {@code api.spell.SpellEnum.ScrollType}. A scroll can inscribe / cast any spell whose required
- * {@link ScrollType} quality is less than or equal to the scroll's own.
- */
+/** The quality of a scroll. A scroll carries every spell of its own quality or below. */
 public enum ScrollType {
 
     NONE(-1),

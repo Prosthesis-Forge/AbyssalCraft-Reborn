@@ -36,7 +36,6 @@ public final class ClientScreenCompat {
         ENTRIES.add(new Entry<>(type, factory));
     }
 
-    /** Attach the client-setup listener to the MOD bus (client side only). */
     public static void attach(IEventBus modBus) {
         //? if forge {
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ClientScreenCompat::registerAll));

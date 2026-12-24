@@ -10,12 +10,7 @@ import java.util.Optional;
 
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 
-/**
- * Anvil forging recipe (PC-2): two ingredient inputs produce one result, plus an XP-like {@code price}
- * and a {@code forgingType} tag (default / ritual_charm, mirroring the 1.12.2
- * {@code api.recipe.AnvilForgingType}). Fork-free -- the {@link net.minecraft.world.item.crafting.Recipe}
- * interface and serializer forks live in {@code platform/}.
- */
+/** Forges two items into one on an anvil, at a price in levels. */
 public class AnvilForgingRecipe extends DataRecipeCompat {
 
     private final Ingredient input1;

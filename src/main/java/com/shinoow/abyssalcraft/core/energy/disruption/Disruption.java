@@ -8,12 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/**
- * A disruption (owned by PS-9): the bad thing that can happen while a manipulator draws Potential Energy
- * (PS-5) without a Place of Power (PS-10). Faithful to the 1.12.2 {@code api.energy.disruption.DisruptionEntry}:
- * a named effect optionally limited to a {@link DeityType} (the deity whose statue must be present). Concrete
- * subtypes decide the effect in {@link #disrupt(Level, BlockPos, List)}.
- */
+/** Something bad that happens when energy is drawn without a Place of Power. */
 public abstract class Disruption {
 
     private final String name;

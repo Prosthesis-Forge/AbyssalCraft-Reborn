@@ -7,13 +7,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 import com.shinoow.abyssalcraft.platform.recipe.RecipeCompat;
 
-/**
- * Single-input processing recipe (owned by PP-1; frozen for P2 reuse).
- *
- * <p>Concrete, fork-free extension of {@link RecipeCompat}: it only carries its {@link RecipeType} and
- * {@link RecipeSerializer} so each P2 machine can register its own type
- * (crystallization/materialization/transmutation) over this one class.
- */
+/** One input, one result and a time. */
 public class ProcessingRecipe extends RecipeCompat {
 
     private final RecipeType<?> type;

@@ -16,13 +16,7 @@ import net.minecraft.world.item.alchemy.PotionUtils;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 *///?}
 
-/**
- * Compat: vanilla potion brewing (version axis).
- *
- * <p>1.20.1 exposes brewing through the static {@code PotionBrewing.isIngredient/hasMix/mix}; 1.21
- * made {@code PotionBrewing} a data-driven instance held by the level ({@code level.potionBrewing()}).
- * The sequential brewing stand calls these version-neutral helpers so it stays {@code //?}-free.
- */
+/** Asks the game what a brewing stand would brew. */
 public final class PotionBrewingCompat {
 
     private PotionBrewingCompat() {}

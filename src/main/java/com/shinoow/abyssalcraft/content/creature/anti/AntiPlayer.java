@@ -21,14 +21,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/**
- * Anti-matter Player (owned by PD-3, Stage D2a).
- *
- * <p>A hostile humanoid with no vanilla counterpart, so it extends the shared {@link ACMob} monster base
- * with a faithful melee AI targeting players. Its faithful custom hurt sound ({@code antiplayer.hurt}) is
- * wired below (PH-4b); the difficulty-scaled equipment tables await their owning stages, and hardcore
- * health/damage scaling awaits the ported config.
- */
+/** Hostile anti-matter copy of a player. */
 public class AntiPlayer extends ACMob implements AntiEntity {
 
     public AntiPlayer(EntityType<? extends Monster> type, Level level) {

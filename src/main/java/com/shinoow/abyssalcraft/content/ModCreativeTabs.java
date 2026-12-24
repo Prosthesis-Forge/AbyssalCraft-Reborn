@@ -47,22 +47,12 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Creative-mode tabs (modern replacement for the 1.12.2 {@code ACTabs}).
- *
- * <p>Relay file (Gate B integration). Recreates the faithful 1.12.2 category structure for the M1
- * content: Blocks, Items, Tools, Combat, Food, Decorations and Crystals (the legacy Spells tab is
- * deferred with its system). Each tab pulls its contents lazily from the owning content module -- via
- * that module's {@link ModRegistrar#entries()} for blocks, or its public {@code ALL}/field lists for
- * items -- through the vanilla, fork-free {@code CreativeModeTab.Builder.displayItems} hook (proven
- * loader-identical by PB-1). Parallel content tasks never edit this file; the registrar is attached to
- * the MOD bus through {@link ModRegistries#ALL}.
- */
+/** The creative tabs. Each one reads its items from the module that registers them. */
 public final class ModCreativeTabs {
 
     private ModCreativeTabs() {}
 
-    /** DeferredRegister wrapper for {@code minecraft:creative_mode_tab} in the AbyssalCraft namespace. */
+    /** Registrar for {@code minecraft:creative_mode_tab} in the AbyssalCraft namespace. */
     public static final ModRegistrar<CreativeModeTab> TABS =
         ModRegistrar.of(Registries.CREATIVE_MODE_TAB, ModInfo.MOD_ID);
 
@@ -81,7 +71,7 @@ public final class ModCreativeTabs {
         MiscItems.SPIRIT_TABLET_SHARD_2, MiscItems.SPIRIT_TABLET_SHARD_3,
         MiscItems.SKIN_OF_THE_ABYSSAL_WASTELAND, MiscItems.SKIN_OF_THE_DREADLANDS, MiscItems.SKIN_OF_OMOTHOL);
 
-    /** Blocks: building families (PB-3/8) + ores (PB-4) + machines (1.12.2 {@code tabBlock}, darkstone icon). */
+    /** Blocks: building families + ores + machines. */
     public static final Supplier<CreativeModeTab> BLOCKS = TABS.register("blocks", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.blocks"))
@@ -102,7 +92,7 @@ public final class ModCreativeTabs {
             })
             .build());
 
-    /** Items: crafting materials (PB-1) + miscellaneous item shells (PB-2) (1.12.2 {@code tabItems}). */
+    /** Items: crafting materials + miscellaneous item shells. */
     public static final Supplier<CreativeModeTab> ITEMS = TABS.register("items", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.items"))
@@ -126,7 +116,7 @@ public final class ModCreativeTabs {
             })
             .build());
 
-    /** Tools: pickaxes / axes / shovels / hoes (1.12.2 {@code tabTools}, abyssalnite axe icon). */
+    /** Tools: pickaxes / axes / shovels / hoes. */
     public static final Supplier<CreativeModeTab> TOOLS = TABS.register("tools", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.tools"))
@@ -142,7 +132,7 @@ public final class ModCreativeTabs {
             })
             .build());
 
-    /** Combat: swords (PB-6) + armor (PB-7) (1.12.2 {@code tabCombat}, abyssalnite sword icon). */
+    /** Combat: swords + armor. */
     public static final Supplier<CreativeModeTab> COMBAT = TABS.register("combat", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.combat"))
@@ -159,7 +149,7 @@ public final class ModCreativeTabs {
             })
             .build());
 
-    /** Food (1.12.2 {@code tabFood}, abyssal ghoul flesh icon). */
+    /** Food. */
     public static final Supplier<CreativeModeTab> FOOD_TAB = TABS.register("food", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.food"))
@@ -167,7 +157,7 @@ public final class ModCreativeTabs {
             .displayItems((params, output) -> acceptAll(output, FOOD))
             .build());
 
-    /** Decorations: statues / mural / tombstones / ingot blocks / ground / sand / glass / plants (1.12.2 {@code tabDecoration}). */
+    /** Decorations: statues / mural / tombstones / ingot blocks / ground / sand / glass / plants. */
     public static final Supplier<CreativeModeTab> DECORATIONS = TABS.register("decorations", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.decorations"))
@@ -178,7 +168,7 @@ public final class ModCreativeTabs {
             })
             .build());
 
-    /** Crystals: the 26-element crystal / shard / fragment set (1.12.2 {@code tabCrystals}). */
+    /** Crystals: the 26-element crystal / shard / fragment set. */
     public static final Supplier<CreativeModeTab> CRYSTALS = TABS.register("crystals", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.crystals"))

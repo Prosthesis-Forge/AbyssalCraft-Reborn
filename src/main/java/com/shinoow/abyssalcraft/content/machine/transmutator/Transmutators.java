@@ -14,12 +14,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Transmutator registration (owned by PP-4): block + block-item + BE type + menu type + the
- * {@code transmutation} recipe type/serializer. Sibling of the PP-2 Crystallizer / PP-3 Materializer:
- * reuses the PP-1 {@link MachineMenu} and {@link ProcessingRecipe}; all registrars are attached to the
- * MOD bus via {@code ModRegistries.ALL}.
- */
+/** Block, block entity, menu and recipes of the transmutator. */
 public final class Transmutators {
 
     private Transmutators() {}

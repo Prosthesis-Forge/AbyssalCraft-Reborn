@@ -10,7 +10,6 @@ import com.shinoow.abyssalcraft.dev.validation.SpellManifestSelfTest;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Datagen entry point for permanent RR-RITUAL-SPELL-PORTAL manifest invariants. */
 public final class RitualSpellPortalValidationData implements DataProvider {
 
     @Override

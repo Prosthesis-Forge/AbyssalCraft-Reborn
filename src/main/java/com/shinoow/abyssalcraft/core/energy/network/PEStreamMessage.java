@@ -7,11 +7,7 @@ import com.shinoow.abyssalcraft.platform.Platform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 
-/**
- * Server &rarr; client: draw a Purified Essence particle stream from {@code posFrom} to {@code posTo}
- * (owned by PS-1). Serialization remains the faithful pair of block positions; the client restores the
- * legacy fifteen-samples-per-block coloured stream.
- */
+/** Server to client: draw a stream of energy between two positions. */
 public class PEStreamMessage implements NetworkChannel.ACPacket {
 
     private final BlockPos posFrom;

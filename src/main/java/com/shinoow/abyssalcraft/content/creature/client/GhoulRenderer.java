@@ -16,13 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-/**
- * Ghoul entity renderer (owned by PE-3, Stage E2). One {@link MobRenderer} over {@link GhoulModel},
- * registered for all five ghoul entities with their per-entity base + glowing-eyes textures passed in
- * (via {@code ACEntityRenderers}). Replaces the E1 placeholder cube for the ghoul family. Faithful
- * armor / held-item / custom-head layers (1.12.2 {@code LayerGhoulArmor} / {@code LayerGhoulHeldItem} /
- * {@code LayerCustomHead}) are deferred (armor -> PE-5).
- */
+/** Draws every ghoul with its own skin and glowing eyes. */
 public class GhoulRenderer<T extends Mob> extends MobRenderer<T, GhoulModel<T>> {
 
     private final ResourceLocation texture;

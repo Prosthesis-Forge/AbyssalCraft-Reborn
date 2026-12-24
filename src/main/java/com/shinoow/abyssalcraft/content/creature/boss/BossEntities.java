@@ -14,20 +14,7 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 
-/**
- * Boss family registry (owned by PD-7, Stage D2b, Maps T3.6).
- *
- * <p>Registers the twelve boss {@link EntityType}s (four bar-bosses over {@link BossMob}/{@link BossKind}
- * + eight elites/minions over {@link EliteMob}/{@link EliteKind}, PD-4 collapse idiom) + their twelve
- * spawn eggs, and publishes each mob's attribute supplier via {@link EntityAttributeCompat}. Both
- * registrars attach to the MOD bus through {@code ModRegistries.ALL}; the attribute event is hooked once
- * from the main class (PD-1). Fire immunity is baked per {@code EntityType}.
- *
- * <p>Unlike the D2a families, bosses are <b>not</b> naturally spawned (they are ritual/structure summoned
- * in AbyssalCraft), so no {@code SpawnPlacementCompat} rule is registered. Boss loot depends on
- * not-yet-ported items and is deferred. Renderers are Stage E, so these are verified with {@code /summon}
- * on a dedicated server (the boss health bar shows for {@link BossMob}).
- */
+/** The bosses and elites, their attributes and spawn eggs. They never spawn naturally. */
 public final class BossEntities {
 
     private BossEntities() {}
@@ -38,13 +25,13 @@ public final class BossEntities {
     /** {@code minecraft:item} registrar for the boss spawn eggs. */
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
-    // --- Four bar bosses (BossMob + ServerBossEvent health bar) ---
+    // Four bar bosses (BossMob + ServerBossEvent health bar)
     public static final Supplier<EntityType<BossMob>> CHAGAROTH = boss(BossKind.CHAGAROTH);
     public static final Supplier<EntityType<BossMob>> JZAHAR = boss(BossKind.JZAHAR);
     public static final Supplier<EntityType<BossMob>> SACTHOTH = boss(BossKind.SACTHOTH);
     public static final Supplier<EntityType<BossMob>> DRAGON_BOSS = boss(BossKind.DRAGON_BOSS);
 
-    // --- Eight elite bosses / boss minions (no health bar) ---
+    // Eight elite bosses / boss minions (no health bar)
     public static final Supplier<EntityType<EliteMob>> DREADGUARD = elite(EliteKind.DREADGUARD);
     public static final Supplier<EntityType<EliteMob>> SKELETON_GOLIATH = elite(EliteKind.SKELETON_GOLIATH);
     public static final Supplier<EntityType<EliteMob>> REMNANT = elite(EliteKind.REMNANT);
@@ -54,7 +41,7 @@ public final class BossEntities {
     public static final Supplier<EntityType<EliteMob>> CHAGAROTH_SPAWN = elite(EliteKind.CHAGAROTH_SPAWN);
     public static final Supplier<EntityType<EliteMob>> DRAGON_MINION = elite(EliteKind.DRAGON_MINION);
 
-    // --- Twelve spawn eggs (faithful 1.12.2 colours) ---
+    // Twelve spawn eggs
     public static final Supplier<Item> CHAGAROTH_SPAWN_EGG =
         egg(BossKind.CHAGAROTH.id(), BossKind.CHAGAROTH.eggPrimary(), BossKind.CHAGAROTH.eggSecondary(), CHAGAROTH);
     public static final Supplier<Item> JZAHAR_SPAWN_EGG =

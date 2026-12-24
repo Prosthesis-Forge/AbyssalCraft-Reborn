@@ -6,12 +6,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/**
- * The common Ghoul (owned by PD-5, Stage D2a).
- *
- * <p>Faithful port of 1.12.2 {@code EntityGhoul}: 30 health, 5 attack damage, drops ghoul flesh
- * (loot table {@code entities/ghoul}).
- */
+/** The common ghoul. */
 public class Ghoul extends AbstractGhoul {
 
     public Ghoul(EntityType<? extends Monster> type, Level level) {

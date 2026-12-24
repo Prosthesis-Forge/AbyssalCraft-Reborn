@@ -15,11 +15,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/**
- * Research Table registration (owned by PC-8, Stage C2a): block + block-item + BE type + menu type.
- * No recipe type (the research/knowledge hook is deferred to Stage S-B). Attached to the MOD bus via
- * {@code ModRegistries.ALL}.
- */
+/** Block, block entity and menu of the research table. */
 public final class ResearchTables {
 
     private ResearchTables() {}

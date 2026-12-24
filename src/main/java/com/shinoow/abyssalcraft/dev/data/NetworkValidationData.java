@@ -7,7 +7,6 @@ import com.shinoow.abyssalcraft.dev.validation.NetworkSelfTest;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
-/** Datagen entry point for permanent RR-NET invariants. */
 public final class NetworkValidationData implements DataProvider {
 
     @Override
