@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/anti_mob",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_anti_2.title",
   "pages": [
     {

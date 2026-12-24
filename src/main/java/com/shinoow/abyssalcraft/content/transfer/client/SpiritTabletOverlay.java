@@ -43,7 +43,7 @@ public final class SpiritTabletOverlay {
         if (SpiritTabletStorage.ignoreSubtypes(tablet)) filter.append("  ").append(Component.translatable(TEXT + "subtypes"));
         if (SpiritTabletStorage.matchComponents(tablet)) filter.append("  ").append(Component.translatable(TEXT + "components"));
 
-        int y = height - 44;
+        int y = height - 34; // below the chat
         graphics.drawString(minecraft.font, Component.translatable("tooltip.abyssalcraft.spirit_tablet.mode",
             SpiritTabletStorage.modeName(tablet)), 6, y, GOOD);
         graphics.drawString(minecraft.font, filter, 6, y + 10, PLAIN);

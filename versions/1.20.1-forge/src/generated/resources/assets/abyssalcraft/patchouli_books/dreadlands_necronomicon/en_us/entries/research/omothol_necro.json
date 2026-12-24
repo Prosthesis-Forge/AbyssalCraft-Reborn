@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/omothol_necro"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "omothol_necro",
       "kind": "research",
       "page": ""

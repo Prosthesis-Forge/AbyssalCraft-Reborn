@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.item_transport_tut_3.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/transport/transport_1.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.item_transport_tut_3.title"
+      ]
     }
   ],
   "sortnum": 194

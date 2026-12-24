@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/spectral_dragon"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "spectral_dragon",
       "kind": "research",
       "page": ""

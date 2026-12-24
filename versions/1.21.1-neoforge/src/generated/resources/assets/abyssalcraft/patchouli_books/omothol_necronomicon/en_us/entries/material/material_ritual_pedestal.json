@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:ritual_pedestal",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_ritual_pedestal.title"
+      "item": "abyssalcraft:ritual_pedestal"
     }
   ],
   "sortnum": 232

@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.breeding.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "breeding",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/breeding"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "breeding",
+      "kind": "ritual"
     }
   ],
   "sortnum": 339

@@ -4,7 +4,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:abyssal_wasteland_necronomicon": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_necronomicon_c.title",
   "pages": [
     {
@@ -16,8 +16,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:abyssal_wasteland_necronomicon",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_necronomicon_c.title"
+      "recipe": "abyssalcraft:abyssal_wasteland_necronomicon"
     }
   ],
   "sortnum": 57

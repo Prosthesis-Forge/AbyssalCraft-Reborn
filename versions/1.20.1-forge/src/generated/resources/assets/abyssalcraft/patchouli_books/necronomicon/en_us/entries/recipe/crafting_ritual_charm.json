@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:charm": 1
   },
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:charm",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_ritual_charm.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:charm",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_ritual_charm.title"
+      "recipe": "abyssalcraft:charm"
     }
   ],
   "sortnum": 238

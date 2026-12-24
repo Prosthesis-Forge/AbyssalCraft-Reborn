@@ -18,7 +18,7 @@ import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
-import com.shinoow.abyssalcraft.core.spell.SpellUtils;
+import com.shinoow.abyssalcraft.core.world.Sight;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
@@ -59,7 +59,7 @@ public enum Rending {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer owner) {
             redeem(owner, player.getItemInHand(hand));
-        } else if (SpellUtils.rayTraceTarget(player, RANGE) instanceof Mob target) {
+        } else if (Sight.creature(player, RANGE) instanceof Mob target) {
             ACNetwork.sendToServer(new RendMessage(target.getId(), hand));
         }
         return InteractionCompat.success(level);

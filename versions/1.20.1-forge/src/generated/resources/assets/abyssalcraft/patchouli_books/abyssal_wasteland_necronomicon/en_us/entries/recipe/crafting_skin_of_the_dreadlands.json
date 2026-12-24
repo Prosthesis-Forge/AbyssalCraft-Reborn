@@ -4,7 +4,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:skin_of_the_dreadlands": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:skin_of_the_dreadlands",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_skin_of_the_dreadlands.title",
   "pages": [
     {
@@ -16,8 +16,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:skin_of_the_dreadlands",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_skin_of_the_dreadlands.title"
+      "recipe": "abyssalcraft:skin_of_the_dreadlands"
     }
   ],
   "sortnum": 96

@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.shubniggurathcharm",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "shub_niggurath_charm",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/shub_niggurath_charm"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "shub_niggurath_charm",
+      "kind": "ritual"
     }
   ],
   "sortnum": 376

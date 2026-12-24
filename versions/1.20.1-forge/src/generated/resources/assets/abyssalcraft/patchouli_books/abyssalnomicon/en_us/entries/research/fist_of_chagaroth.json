@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/fist_of_chagaroth"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "fist_of_chagaroth",
       "kind": "research",
       "page": ""

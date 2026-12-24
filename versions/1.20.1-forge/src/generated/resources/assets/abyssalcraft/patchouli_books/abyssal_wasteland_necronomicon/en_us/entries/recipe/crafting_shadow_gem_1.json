@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:shadow_gem": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:shadow_gem",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_shadow_gem_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:shadow_gem",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_shadow_gem_1.title"
+      "recipe": "abyssalcraft:shadow_gem"
     }
   ],
   "sortnum": 52

@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.information_ritual_charms_2.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/pe/amplified_statues.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.information_ritual_charms_2.title"
+      ]
     }
   ],
   "sortnum": 319

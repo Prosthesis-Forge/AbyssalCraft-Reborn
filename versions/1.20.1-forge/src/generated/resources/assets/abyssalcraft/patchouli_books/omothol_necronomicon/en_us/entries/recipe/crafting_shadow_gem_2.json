@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:recipe",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "minecraft:crafting_table",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_shadow_gem_2.title",
   "pages": [
     {

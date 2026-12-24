@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:darkstone",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_darkstone_1.title"
+      "item": "abyssalcraft:darkstone"
     }
   ],
   "sortnum": 16

@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:recipe",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "minecraft:crafting_table",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_energy_pedestal_2.title",
   "pages": [
     {

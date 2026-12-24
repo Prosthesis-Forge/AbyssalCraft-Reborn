@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:dreadlands_abyssalnite_ore",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_dreadlands_abyssalnite.title"
+      "item": "abyssalcraft:dreadlands_abyssalnite_ore"
     }
   ],
   "sortnum": 115

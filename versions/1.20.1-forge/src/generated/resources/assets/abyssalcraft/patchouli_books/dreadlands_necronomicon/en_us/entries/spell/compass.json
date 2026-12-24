@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:spell",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:basic_scroll",
   "name": "ac.spell.compass",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "compass",
       "kind": "spell",
       "page": "abyssalcraft:spell/compass"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "compass",
+      "kind": "spell"
     }
   ],
   "sortnum": 402

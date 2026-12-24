@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:dreadwood_sapling",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_dreadlands_tree.title"
+      "item": "abyssalcraft:dreadwood_sapling"
     }
   ],
   "sortnum": 118

@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:ethaxium",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_ethaxium_1.title"
+      "item": "abyssalcraft:ethaxium"
     }
   ],
   "sortnum": 164

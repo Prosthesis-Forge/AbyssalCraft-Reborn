@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/coralium_infused_swamp"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "coralium_infused_swamp",
       "kind": "research",
       "page": ""

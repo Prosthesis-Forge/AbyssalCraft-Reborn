@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/dread_plague"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dread_plague",
       "kind": "research",
       "page": ""

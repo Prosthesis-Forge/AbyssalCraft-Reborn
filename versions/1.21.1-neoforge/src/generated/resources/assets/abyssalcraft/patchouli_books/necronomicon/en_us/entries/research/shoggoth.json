@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/shoggoth"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "shoggoth",
       "kind": "research",
       "page": ""

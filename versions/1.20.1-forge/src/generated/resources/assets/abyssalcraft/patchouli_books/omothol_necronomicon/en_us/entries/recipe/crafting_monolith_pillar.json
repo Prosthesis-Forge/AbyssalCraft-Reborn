@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:monolith_pillar": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:monolith_pillar",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_monolith_pillar.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:monolith_pillar",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_monolith_pillar.title"
+      "recipe": "abyssalcraft:monolith_pillar"
     }
   ],
   "sortnum": 237

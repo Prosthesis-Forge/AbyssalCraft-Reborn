@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.ring_omothol",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "omothol_ring",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/omothol_ring"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "omothol_ring",
+      "kind": "ritual"
     }
   ],
   "sortnum": 381

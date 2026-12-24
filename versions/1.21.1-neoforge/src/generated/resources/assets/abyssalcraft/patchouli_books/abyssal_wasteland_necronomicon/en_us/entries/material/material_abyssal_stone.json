@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:abyssal_stone",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_abyssal_stone.title"
+      "item": "abyssalcraft:abyssal_stone"
     }
   ],
   "sortnum": 67

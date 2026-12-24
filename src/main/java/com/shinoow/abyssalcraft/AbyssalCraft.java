@@ -10,7 +10,6 @@ import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
 import com.shinoow.abyssalcraft.content.network.NetworkMessages;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
-import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.content.world.WorldRituals;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 
@@ -27,7 +26,6 @@ public final class AbyssalCraft {
         Rituals.bootstrap();
         WorldRituals.bootstrap();
         DimensionTeleport.setAnchorBuilder(PortalAnchorBlock::build);
-        Spells.bootstrap();
         NetworkMessages.register();
     }
 

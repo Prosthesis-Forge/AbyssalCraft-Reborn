@@ -21,7 +21,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
+import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
@@ -88,7 +88,7 @@ final class LanguageCheck {
             name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
         BuiltInRegistries.MOB_EFFECT.entrySet().forEach(entry ->
             name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
-        SpellManifestCatalog.entries().forEach(spell -> text("ac.spell." + spell.id()));
+        Spells.ALL.forEach(spell -> text(spell.translationKey()));
         for (String potion : List.of("cplague", "dplague", "antimatter")) {
             for (String item : List.of("potion", "splash_potion", "lingering_potion", "tipped_arrow")) {
                 name(ModInfo.MOD_ID, "item.minecraft." + item + ".effect." + potion);

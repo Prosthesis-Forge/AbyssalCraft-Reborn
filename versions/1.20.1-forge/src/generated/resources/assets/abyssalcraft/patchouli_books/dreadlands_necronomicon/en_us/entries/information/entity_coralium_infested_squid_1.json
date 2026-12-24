@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/coralium_infested_squid",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_coralium_infested_squid_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/coralium-infested-squid.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.entity_coralium_infested_squid_1.title"
+      ]
     }
   ],
   "sortnum": 87

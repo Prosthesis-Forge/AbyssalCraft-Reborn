@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/abyssal_wasteland_necro"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "abyssal_wasteland_necro",
       "kind": "research",
       "page": ""

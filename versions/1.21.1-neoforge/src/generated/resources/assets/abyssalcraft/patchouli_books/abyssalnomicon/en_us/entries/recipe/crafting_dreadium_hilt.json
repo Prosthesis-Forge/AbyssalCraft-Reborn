@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:dreadium_katana_hilt": 1
   },
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:dreadium_katana_hilt",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_hilt.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:dreadium_katana_hilt",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_hilt.title"
+      "recipe": "abyssalcraft:dreadium_katana_hilt"
     }
   ],
   "sortnum": 146

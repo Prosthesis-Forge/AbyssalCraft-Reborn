@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:ring": 1
   },
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:ring",
   "name": "gui.abyssalcraft.necronomicon.entry.pe_upgrading_2.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:ring",
-      "title": "gui.abyssalcraft.necronomicon.entry.pe_upgrading_2.title"
+      "recipe": "abyssalcraft:ring"
     }
   ],
   "sortnum": 321

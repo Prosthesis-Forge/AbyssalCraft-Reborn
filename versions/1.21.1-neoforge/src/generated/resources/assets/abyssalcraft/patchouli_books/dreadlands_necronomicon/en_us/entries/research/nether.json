@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/nether"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "nether",
       "kind": "research",
       "page": ""

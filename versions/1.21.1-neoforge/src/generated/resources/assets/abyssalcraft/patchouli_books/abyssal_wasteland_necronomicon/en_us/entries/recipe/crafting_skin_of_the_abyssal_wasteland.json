@@ -4,7 +4,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:skin_of_the_abyssal_wasteland": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:skin_of_the_abyssal_wasteland",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_skin_of_the_abyssal_wasteland.title",
   "pages": [
     {
@@ -16,8 +16,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:skin_of_the_abyssal_wasteland",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_skin_of_the_abyssal_wasteland.title"
+      "recipe": "abyssalcraft:skin_of_the_abyssal_wasteland"
     }
   ],
   "sortnum": 56

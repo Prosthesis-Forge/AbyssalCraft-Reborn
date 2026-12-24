@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:progression",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:gatewaykey",
   "name": "gui.abyssalcraft.necronomicon.entry.pe_upgrading_1.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/pe/rings.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.pe_upgrading_1.title"
+      ]
     }
   ],
   "sortnum": 320

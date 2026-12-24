@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/spawn_of_chagaroth",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_spawn_of_chagaroth_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/spawn-of-chagaroth.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.entity_spawn_of_chagaroth_1.title"
+      ]
     }
   ],
   "sortnum": 128

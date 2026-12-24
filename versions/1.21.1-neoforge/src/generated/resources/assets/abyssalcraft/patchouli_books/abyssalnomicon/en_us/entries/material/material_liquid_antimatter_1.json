@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:liquid_antimatter_bucket",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_liquid_antimatter_1.title"
+      "item": "abyssalcraft:liquid_antimatter_bucket"
     }
   ],
   "sortnum": 22

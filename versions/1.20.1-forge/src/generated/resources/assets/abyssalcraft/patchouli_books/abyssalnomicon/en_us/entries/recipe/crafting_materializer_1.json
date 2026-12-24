@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:materializer": 1
   },
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:materializer",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_materializer_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:materializer",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_materializer_1.title"
+      "recipe": "abyssalcraft:materializer"
     }
   ],
   "sortnum": 188

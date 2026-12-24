@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.house.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "house",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/house"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "house",
+      "kind": "ritual"
     }
   ],
   "sortnum": 385

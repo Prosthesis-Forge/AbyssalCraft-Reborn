@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:spell",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:basic_scroll",
   "name": "ac.spell.entropy",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "entropy",
       "kind": "spell",
       "page": "abyssalcraft:spell/entropy"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "entropy",
+      "kind": "spell"
     }
   ],
   "sortnum": 389

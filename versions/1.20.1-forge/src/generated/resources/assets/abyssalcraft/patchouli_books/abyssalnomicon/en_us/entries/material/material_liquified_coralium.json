@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:liquified_coralium_ore",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_liquified_coralium.title"
+      "item": "abyssalcraft:liquified_coralium_ore"
     }
   ],
   "sortnum": 73

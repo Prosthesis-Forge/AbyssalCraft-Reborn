@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/dreadguard"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dreadguard",
       "kind": "research",
       "page": ""

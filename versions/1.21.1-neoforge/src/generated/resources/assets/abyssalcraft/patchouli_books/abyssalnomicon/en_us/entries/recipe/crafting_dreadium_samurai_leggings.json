@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:dreadium_samurai_leggings": 1
   },
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:dreadium_samurai_leggings",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_samurai_leggings.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:dreadium_samurai_leggings",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_samurai_leggings.title"
+      "recipe": "abyssalcraft:dreadium_samurai_leggings"
     }
   ],
   "sortnum": 152

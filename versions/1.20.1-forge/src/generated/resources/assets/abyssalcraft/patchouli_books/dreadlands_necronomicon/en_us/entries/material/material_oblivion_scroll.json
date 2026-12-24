@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:oblivion_scroll",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_oblivion_scroll.title"
+      "item": "abyssalcraft:oblivion_scroll"
     }
   ],
   "sortnum": 297

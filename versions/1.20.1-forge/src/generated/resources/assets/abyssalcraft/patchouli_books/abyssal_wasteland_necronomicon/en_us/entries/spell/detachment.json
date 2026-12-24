@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:spell",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:basic_scroll",
   "name": "ac.spell.detachment",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "detachment",
       "kind": "spell",
       "page": "abyssalcraft:spell/detachment"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "detachment",
+      "kind": "spell"
     }
   ],
   "sortnum": 394

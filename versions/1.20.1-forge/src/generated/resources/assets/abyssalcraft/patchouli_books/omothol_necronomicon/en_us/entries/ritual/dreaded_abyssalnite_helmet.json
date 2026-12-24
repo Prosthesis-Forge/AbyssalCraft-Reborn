@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.dreaded_abyssalnite_helmet",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dreaded_abyssalnite_helmet",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/dreaded_abyssalnite_helmet"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "dreaded_abyssalnite_helmet",
+      "kind": "ritual"
     }
   ],
   "sortnum": 332

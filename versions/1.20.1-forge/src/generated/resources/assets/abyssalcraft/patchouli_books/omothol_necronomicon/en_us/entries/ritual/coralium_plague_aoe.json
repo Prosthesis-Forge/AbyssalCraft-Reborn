@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.coralium_plague_aoe.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "coralium_plague_aoe",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/coralium_plague_aoe"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "coralium_plague_aoe",
+      "kind": "ritual"
     }
   ],
   "sortnum": 342

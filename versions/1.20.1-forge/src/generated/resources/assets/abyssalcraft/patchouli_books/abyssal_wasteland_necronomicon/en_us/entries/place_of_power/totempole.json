@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:place_of_power",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:monolith_pillar",
   "name": "gui.abyssalcraft.necronomicon.place_of_power.totempole.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "totempole",
       "kind": "place_of_power",
       "page": "abyssalcraft:place_of_power/totempole"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "totempole",
+      "kind": "place_of_power"
     }
   ],
   "sortnum": 404

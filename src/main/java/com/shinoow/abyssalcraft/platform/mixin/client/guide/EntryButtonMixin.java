@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.platform.mixin.client.guide;
 
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -13,10 +15,17 @@ import vazkii.patchouli.client.book.gui.GuiBook;
 import vazkii.patchouli.client.book.gui.button.GuiButtonEntry;
 
 import com.shinoow.abyssalcraft.content.guide.client.LockedPages;
+import com.shinoow.abyssalcraft.content.guide.client.PagePen;
 
-/** Patchouli calls every locked entry "Locked". The entries of the mod show a name and a hint of their own. */
+/**
+ * The list of the entries. Patchouli calls every locked entry "Locked"; those of the mod show a name and a hint of their
+ * own. Long names get smaller instead of leaving the page.
+ */
 @Mixin(GuiButtonEntry.class)
-public abstract class LockedEntryMixin {
+public abstract class EntryButtonMixin {
+
+    /** The icon on the left and the mark on the right. */
+    private static final int BESIDE = 18;
 
     @Shadow(remap = false) @Final
     private GuiBook parent;
@@ -30,5 +39,12 @@ public abstract class LockedEntryMixin {
         if (look == null) return Component.translatable(key);
         if (((AbstractWidget) (Object) this).isHoveredOrFocused()) parent.setTooltip(look.hint());
         return look.name().copy();
+    }
+
+    @Redirect(method = "renderWidget", at = @At(value = "INVOKE",
+        target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)I"))
+    private int abyssalcraft$fitName(GuiGraphics graphics, Font font, Component name, int x, int y, int color, boolean shadow) {
+        PagePen.line(graphics, name.getVisualOrderText(), x, y, GuiBook.PAGE_WIDTH - BESIDE, color, false);
+        return x;
     }
 }

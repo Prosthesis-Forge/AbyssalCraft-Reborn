@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:coralium_infused_stone": 1
   },
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:coralium_infused_stone",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_coralium_infused_stone_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:coralium_infused_stone",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_coralium_infused_stone_1.title"
+      "recipe": "abyssalcraft:coralium_infused_stone"
     }
   ],
   "sortnum": 50

@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.book_of_many_faces",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "book_of_many_faces",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/book_of_many_faces"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "book_of_many_faces",
+      "kind": "ritual"
     }
   ],
   "sortnum": 347

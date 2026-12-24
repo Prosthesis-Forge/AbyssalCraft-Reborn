@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.dread_spawn.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dread_spawn",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/dread_spawn"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "dread_spawn",
+      "kind": "ritual"
     }
   ],
   "sortnum": 341

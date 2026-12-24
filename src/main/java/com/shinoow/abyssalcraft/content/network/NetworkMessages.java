@@ -10,7 +10,6 @@ import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessa
 import com.shinoow.abyssalcraft.content.ritual.network.RitualMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualStartMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
-import com.shinoow.abyssalcraft.content.spell.network.MobSpellMessage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
@@ -39,7 +38,6 @@ public final class NetworkMessages {
         toServer(StaffModeMessage.class, StaffModeMessage::new);
         toServer(SpiritTabletMessage.class, SpiritTabletMessage::new);
         toServer(OpenSpellbookMessage.class, OpenSpellbookMessage::new);
-        toServer(MobSpellMessage.class, MobSpellMessage::new);
         toServer(InterdimensionalCageMessage.class, InterdimensionalCageMessage::new);
         toServer(NecronomiconPageActionMessage.class, NecronomiconPageActionMessage::new);
 

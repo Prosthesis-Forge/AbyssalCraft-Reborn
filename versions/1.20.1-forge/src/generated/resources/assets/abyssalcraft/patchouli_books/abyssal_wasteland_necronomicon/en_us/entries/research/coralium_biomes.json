@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/coralium_biomes"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "coralium_biomes",
       "kind": "research",
       "page": ""

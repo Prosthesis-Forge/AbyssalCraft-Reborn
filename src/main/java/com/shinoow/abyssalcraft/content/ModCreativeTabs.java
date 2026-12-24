@@ -50,6 +50,8 @@ import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
+import com.shinoow.abyssalcraft.content.spell.Spell;
+import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
@@ -59,8 +61,6 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
-import com.shinoow.abyssalcraft.core.spell.Spell;
-import com.shinoow.abyssalcraft.core.spell.SpellRegistry;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
@@ -115,7 +115,7 @@ public final class ModCreativeTabs {
         tab("spells", "greater_scroll", shelf -> {
             shelf.add(ScrollItems.ITEMS, ANY);
             ItemStack scroll = new ItemStack(ScrollItems.GREATER.get());
-            for (Spell spell : SpellRegistry.instance().getSpells()) shelf.add(ScrollItem.inscribe(scroll, spell));
+            for (Spell spell : Spells.ALL) shelf.add(ScrollItem.inscribe(scroll, spell));
         });
         tab("crystals", "crystal_coralium", shelf -> {
             for (Crystals.Element element : Crystals.ELEMENTS) shelf.add(new ItemStack(element.crystal().get()));

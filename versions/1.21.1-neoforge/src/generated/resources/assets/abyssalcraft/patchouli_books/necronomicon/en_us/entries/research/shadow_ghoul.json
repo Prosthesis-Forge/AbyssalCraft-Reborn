@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/shadow_ghoul"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "shadow_ghoul",
       "kind": "research",
       "page": ""

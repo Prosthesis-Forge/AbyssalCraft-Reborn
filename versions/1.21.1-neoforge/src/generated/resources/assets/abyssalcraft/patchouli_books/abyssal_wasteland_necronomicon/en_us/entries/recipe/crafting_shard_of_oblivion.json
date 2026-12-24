@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:shard_of_oblivion": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:shard_of_oblivion",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_shard_of_oblivion.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:shard_of_oblivion",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_shard_of_oblivion.title"
+      "recipe": "abyssalcraft:shard_of_oblivion"
     }
   ],
   "sortnum": 54

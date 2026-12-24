@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.purging.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "purging",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/purging"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "purging",
+      "kind": "ritual"
     }
   ],
   "sortnum": 355

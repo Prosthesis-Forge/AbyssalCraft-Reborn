@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/depths_ghoul",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_depths_ghoul_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/ghoul.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.entity_depths_ghoul_1.title"
+      ]
     }
   ],
   "sortnum": 32

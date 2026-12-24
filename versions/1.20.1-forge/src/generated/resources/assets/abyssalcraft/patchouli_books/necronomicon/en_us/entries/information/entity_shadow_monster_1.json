@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/shadow_monster",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_shadow_monster_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/shadow-monster.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.entity_shadow_monster_1.title"
+      ]
     }
   ],
   "sortnum": 36

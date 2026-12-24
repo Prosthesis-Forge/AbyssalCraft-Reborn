@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:energydepositioner": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:energydepositioner",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_energy_depositioner_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:energydepositioner",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_energy_depositioner_1.title"
+      "recipe": "abyssalcraft:energydepositioner"
     }
   ],
   "sortnum": 247

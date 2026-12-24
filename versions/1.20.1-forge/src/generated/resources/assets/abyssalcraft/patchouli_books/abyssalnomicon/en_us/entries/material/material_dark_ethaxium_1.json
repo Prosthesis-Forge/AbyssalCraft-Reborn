@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:dark_ethaxium_brick",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_dark_ethaxium_1.title"
+      "item": "abyssalcraft:dark_ethaxium_brick"
     }
   ],
   "sortnum": 166

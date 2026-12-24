@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:dreadium_katana": 1
   },
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:dreadium_katana",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_katana.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:dreadium_katana",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_katana.title"
+      "recipe": "abyssalcraft:dreadium_katana"
     }
   ],
   "sortnum": 154

@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.biome_dreadlands_mountains.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/biomes/dreadlands_mountains.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.biome_dreadlands_mountains.title"
+      ]
     }
   ],
   "sortnum": 160

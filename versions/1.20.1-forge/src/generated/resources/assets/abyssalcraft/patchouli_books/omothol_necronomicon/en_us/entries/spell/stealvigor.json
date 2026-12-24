@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:spell",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:basic_scroll",
   "name": "ac.spell.stealvigor",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "stealvigor",
       "kind": "spell",
       "page": "abyssalcraft:spell/stealvigor"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "stealvigor",
+      "kind": "spell"
     }
   ],
   "sortnum": 395

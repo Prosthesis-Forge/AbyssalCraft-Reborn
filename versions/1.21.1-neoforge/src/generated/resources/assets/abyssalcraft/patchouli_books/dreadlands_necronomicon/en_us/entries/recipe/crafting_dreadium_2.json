@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:recipe",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "minecraft:crafting_table",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_2.title",
   "pages": [
     {

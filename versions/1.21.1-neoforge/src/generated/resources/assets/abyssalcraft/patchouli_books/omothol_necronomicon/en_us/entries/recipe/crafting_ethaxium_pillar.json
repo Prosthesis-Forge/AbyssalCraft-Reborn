@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:ethaxium_pillar": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ethaxium_pillar",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_ethaxium_pillar.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:ethaxium_pillar",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_ethaxium_pillar.title"
+      "recipe": "abyssalcraft:ethaxium_pillar"
     }
   ],
   "sortnum": 183

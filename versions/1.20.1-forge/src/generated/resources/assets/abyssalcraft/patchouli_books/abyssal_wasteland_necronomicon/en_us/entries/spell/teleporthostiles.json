@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:spell",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:basic_scroll",
   "name": "ac.spell.teleporthostiles",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "teleporthostiles",
       "kind": "spell",
       "page": "abyssalcraft:spell/teleporthostiles"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "teleporthostiles",
+      "kind": "spell"
     }
   ],
   "sortnum": 399

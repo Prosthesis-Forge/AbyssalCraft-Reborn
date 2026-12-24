@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/shub_offspring"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "shub_offspring",
       "kind": "research",
       "page": ""

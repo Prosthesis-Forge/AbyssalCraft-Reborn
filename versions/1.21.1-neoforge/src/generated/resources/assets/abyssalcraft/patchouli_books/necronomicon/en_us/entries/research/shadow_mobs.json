@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/shadow_mobs"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "shadow_mobs",
       "kind": "research",
       "page": ""

@@ -6,9 +6,9 @@ import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
+import com.shinoow.abyssalcraft.core.world.Sight;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.core.spell.SpellUtils;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.ChatFormatting;
@@ -55,7 +55,7 @@ public final class InterdimensionalCageItem extends PotentialEnergyItem {
         if (hasCreature(stack)) {
             if (level instanceof ServerLevel server) release(server, player, stack);
         } else if (level.isClientSide()) {
-            LivingEntity target = SpellUtils.rayTraceTarget(player, 3.0F);
+            LivingEntity target = Sight.creature(player, 3.0F);
             if (target != null) ACNetwork.sendToServer(new InterdimensionalCageMessage(target.getId(), hand));
         }
         return InteractionCompat.success(level);

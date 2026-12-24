@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/shadow_beast"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "shadow_beast",
       "kind": "research",
       "page": ""

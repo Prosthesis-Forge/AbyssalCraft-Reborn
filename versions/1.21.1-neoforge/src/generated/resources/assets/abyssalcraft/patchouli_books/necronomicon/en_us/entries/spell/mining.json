@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:spell",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:basic_scroll",
   "name": "ac.spell.mining",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "mining",
       "kind": "spell",
       "page": "abyssalcraft:spell/mining"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "mining",
+      "kind": "spell"
     }
   ],
   "sortnum": 391

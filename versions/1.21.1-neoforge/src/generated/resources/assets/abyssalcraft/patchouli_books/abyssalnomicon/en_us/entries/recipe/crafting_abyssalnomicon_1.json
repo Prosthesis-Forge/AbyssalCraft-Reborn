@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:abyssalnomicon",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_abyssalnomicon_1.title"
+      "recipe": "abyssalcraft:abyssalnomicon"
     }
   ],
   "sortnum": 190

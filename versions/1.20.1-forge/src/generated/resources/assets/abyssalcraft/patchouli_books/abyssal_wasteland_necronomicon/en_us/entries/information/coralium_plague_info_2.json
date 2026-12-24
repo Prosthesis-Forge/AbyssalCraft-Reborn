@@ -4,7 +4,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:coralium_antidote": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:coralium_antidote",
   "name": "gui.abyssalcraft.necronomicon.entry.coralium_plague_info_2.title",
   "pages": [
     {
@@ -16,8 +16,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:coralium_antidote",
-      "title": "gui.abyssalcraft.necronomicon.entry.coralium_plague_info_2.title"
+      "recipe": "abyssalcraft:coralium_antidote"
     }
   ],
   "sortnum": 104

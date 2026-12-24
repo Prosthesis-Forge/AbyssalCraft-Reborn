@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:plated_coralium_leggings": 1
   },
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:plated_coralium_leggings",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_leggings.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:plated_coralium_leggings",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_leggings.title"
+      "recipe": "abyssalcraft:plated_coralium_leggings"
     }
   ],
   "sortnum": 100

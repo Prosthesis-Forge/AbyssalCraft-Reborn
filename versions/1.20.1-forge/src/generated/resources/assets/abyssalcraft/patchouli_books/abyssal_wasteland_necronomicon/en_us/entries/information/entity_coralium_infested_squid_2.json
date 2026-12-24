@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/coralium_infested_squid",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_coralium_infested_squid_2.title",
   "pages": [
     {

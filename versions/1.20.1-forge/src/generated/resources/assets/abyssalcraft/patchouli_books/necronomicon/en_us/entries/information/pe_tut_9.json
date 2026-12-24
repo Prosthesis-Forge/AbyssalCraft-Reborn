@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.pe_tut_9.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/pe/statue_range.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.pe_tut_9.title"
+      ]
     }
   ],
   "sortnum": 257

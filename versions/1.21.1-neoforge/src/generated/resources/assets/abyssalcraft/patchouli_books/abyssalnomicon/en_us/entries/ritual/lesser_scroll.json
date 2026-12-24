@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.lesser_scroll",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "lesser_scroll",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/lesser_scroll"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "lesser_scroll",
+      "kind": "ritual"
     }
   ],
   "sortnum": 387

@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:crystallizer": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:crystallizer",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_crystallizer_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:crystallizer",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_crystallizer_1.title"
+      "recipe": "abyssalcraft:crystallizer"
     }
   ],
   "sortnum": 142

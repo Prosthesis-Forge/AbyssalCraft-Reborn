@@ -22,7 +22,7 @@ import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Category;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Kind;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
-import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
+import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
 import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -60,8 +60,8 @@ public final class NecronomiconPages {
         for (RitualManifest ritual : RitualManifestCatalog.entries()) {
             pages.add(entry(Category.RITUAL, Kind.RITUAL, ritual.id(), title(ritual), null, ritual.bookType()));
         }
-        SpellManifestCatalog.entries().forEach(spell -> pages.add(entry(Category.SPELL, Kind.SPELL, spell.id(),
-            "ac.spell." + spell.id(), spell.research(), spell.bookType())));
+        Spells.ALL.forEach(spell -> pages.add(entry(Category.SPELL, Kind.SPELL, spell.id(),
+            spell.translationKey(), null, spell.book())));
         for (IPlaceOfPower place : EnergyStructures.ALL) {
             pages.add(entry(Category.PLACE_OF_POWER, Kind.PLACE_OF_POWER, place.getIdentifier(), title(place),
                 place.getResearchId(), place.getBookType()));

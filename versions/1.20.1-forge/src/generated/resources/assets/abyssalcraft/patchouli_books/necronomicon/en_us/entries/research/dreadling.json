@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/dreadling"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dreadling",
       "kind": "research",
       "page": ""

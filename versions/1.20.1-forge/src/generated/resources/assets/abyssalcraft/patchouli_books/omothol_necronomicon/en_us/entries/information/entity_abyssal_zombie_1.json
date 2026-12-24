@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/abyssal_zombie",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_abyssal_zombie_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/abyssal-zombie.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.entity_abyssal_zombie_1.title"
+      ]
     }
   ],
   "sortnum": 30

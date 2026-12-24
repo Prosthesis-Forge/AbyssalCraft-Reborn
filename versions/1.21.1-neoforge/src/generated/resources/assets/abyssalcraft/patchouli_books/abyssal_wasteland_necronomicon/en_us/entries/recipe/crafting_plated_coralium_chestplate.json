@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:plated_coralium_chestplate": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:plated_coralium_chestplate",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_chestplate.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:plated_coralium_chestplate",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_chestplate.title"
+      "recipe": "abyssalcraft:plated_coralium_chestplate"
     }
   ],
   "sortnum": 99

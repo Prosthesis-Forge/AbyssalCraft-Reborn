@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/dreaded_ghoul"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dreaded_ghoul",
       "kind": "research",
       "page": ""

@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/dreadlands"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dreadlands",
       "kind": "research",
       "page": ""

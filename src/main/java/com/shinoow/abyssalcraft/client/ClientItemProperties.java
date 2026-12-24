@@ -23,15 +23,10 @@ public final class ClientItemProperties {
     private ClientItemProperties() {}
 
     public static void register() {
-        var inscribed = ACRef.id("inscribed");
-        ItemProperties.register(ScrollItems.BASIC.get(), inscribed,
-            (stack, level, entity, seed) -> ScrollItem.spellId(stack).isEmpty() ? 0.0F : 1.0F);
-        ItemProperties.register(ScrollItems.LESSER.get(), inscribed,
-            (stack, level, entity, seed) -> ScrollItem.spellId(stack).isEmpty() ? 0.0F : 1.0F);
-        ItemProperties.register(ScrollItems.MODERATE.get(), inscribed,
-            (stack, level, entity, seed) -> ScrollItem.spellId(stack).isEmpty() ? 0.0F : 1.0F);
-        ItemProperties.register(ScrollItems.GREATER.get(), inscribed,
-            (stack, level, entity, seed) -> ScrollItem.spellId(stack).isEmpty() ? 0.0F : 1.0F);
+        for (var scroll : ScrollItems.ALL) {
+            ItemProperties.register(scroll.get(), ACRef.id("inscribed"),
+                (stack, level, entity, seed) -> ScrollItem.spell(stack) == null ? 0.0F : 1.0F);
+        }
         ItemProperties.register(TabletItems.STONE_TABLET.get(), ACRef.id("cursed"),
             (stack, level, entity, seed) -> StoneTabletStorage.isCursed(stack) ? 1.0F : 0.0F);
         var content = ACRef.id("content");

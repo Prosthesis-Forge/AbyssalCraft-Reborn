@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/coralium_infested_squid"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "coralium_infested_squid",
       "kind": "research",
       "page": ""

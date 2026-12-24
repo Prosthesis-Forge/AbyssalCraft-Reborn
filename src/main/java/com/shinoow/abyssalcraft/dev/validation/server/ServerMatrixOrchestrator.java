@@ -8,7 +8,7 @@ import com.shinoow.abyssalcraft.dev.validation.KnowledgeSystemSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.PortalSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ResurrectionLiveFixture;
 import com.shinoow.abyssalcraft.dev.validation.RitualManifestSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.SpellManifestSelfTest;
+import com.shinoow.abyssalcraft.dev.validation.SpellSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.world.StructureGenerationFixture;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenFinalMatrix;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
@@ -61,7 +61,7 @@ public final class ServerMatrixOrchestrator {
             "resurrection fixture did not complete after restart");
         state.setPhase(0);
         server.saveEverything(true, true, true);
-        System.out.println("RR_SERVER_MATRIX_OK phases=2 entityLoot=69 resolvedLoot=97 network=24 config=145 knowledge=401 restart=ok");
+        System.out.println("RR_SERVER_MATRIX_OK phases=2 entityLoot=69 resolvedLoot=97 network=23 config=145 knowledge=401 restart=ok");
         server.halt(false);
     }
 
@@ -88,9 +88,10 @@ public final class ServerMatrixOrchestrator {
         MachineFixture.run(server.overworld());
         EquipmentFixture.run(server.overworld());
         FoodInteractionFixture.run(server.overworld());
+        SpellFixture.run(server.overworld());
         MachineSelfTest.run(server.registryAccess());
         RitualManifestSelfTest.run();
-        SpellManifestSelfTest.run();
+        SpellSelfTest.run();
         PortalSelfTest.run();
         NetworkSelfTest.run();
         ConfigSelfTest.run();

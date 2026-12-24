@@ -25,7 +25,6 @@ import com.shinoow.abyssalcraft.content.ritual.network.RitualMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualStartMessage;
 import com.shinoow.abyssalcraft.content.creature.network.FireMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
-import com.shinoow.abyssalcraft.content.spell.network.MobSpellMessage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
@@ -80,7 +79,6 @@ public final class NetworkSelfTest {
             new StaffModeMessage(),
             new SpiritTabletMessage(SpiritTabletMessage.Action.CLEAR_ROUTE),
             new OpenSpellbookMessage(),
-            new MobSpellMessage(42, "abyssalcraft:life_drain", 3),
             new InterdimensionalCageMessage(42, InteractionHand.MAIN_HAND),
             new RitualMessage("cleansing", "", from, false),
             new RitualStartMessage(from, "cleansing", 42, 200),

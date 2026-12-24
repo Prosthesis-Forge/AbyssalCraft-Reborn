@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.basic_scroll",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "basic_scroll",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/basic_scroll"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "basic_scroll",
+      "kind": "ritual"
     }
   ],
   "sortnum": 386

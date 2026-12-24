@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:dreadstone",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_dreadstone.title"
+      "item": "abyssalcraft:dreadstone"
     }
   ],
   "sortnum": 112

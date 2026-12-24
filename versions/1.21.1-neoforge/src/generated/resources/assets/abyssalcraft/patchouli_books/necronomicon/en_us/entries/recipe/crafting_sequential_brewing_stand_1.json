@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:sequential_brewing_stand": 1
   },
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:sequential_brewing_stand",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_sequential_brewing_stand_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:sequential_brewing_stand",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_sequential_brewing_stand_1.title"
+      "recipe": "abyssalcraft:sequential_brewing_stand"
     }
   ],
   "sortnum": 60

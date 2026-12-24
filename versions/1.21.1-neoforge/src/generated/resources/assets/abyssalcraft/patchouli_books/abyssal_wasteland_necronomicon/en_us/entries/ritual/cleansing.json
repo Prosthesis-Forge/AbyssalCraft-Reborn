@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.cleansing.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "cleansing",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/cleansing"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "cleansing",
+      "kind": "ritual"
     }
   ],
   "sortnum": 351

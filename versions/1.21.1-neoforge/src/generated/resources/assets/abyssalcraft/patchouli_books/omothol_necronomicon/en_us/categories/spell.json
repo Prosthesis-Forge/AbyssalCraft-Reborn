@@ -1,6 +1,6 @@
 {
   "description": "gui.abyssalcraft.necronomicon.catalog.spell",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:basic_scroll",
   "name": "gui.abyssalcraft.necronomicon.catalog.spell",
   "sortnum": 3
 }

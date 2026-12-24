@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.curing.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "curing",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/curing"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "curing",
+      "kind": "ritual"
     }
   ],
   "sortnum": 354

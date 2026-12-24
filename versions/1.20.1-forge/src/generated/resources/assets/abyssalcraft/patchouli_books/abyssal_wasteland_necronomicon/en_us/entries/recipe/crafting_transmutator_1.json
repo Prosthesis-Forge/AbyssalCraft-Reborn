@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:transmutator": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:transmutator",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_transmutator_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:transmutator",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_transmutator_1.title"
+      "recipe": "abyssalcraft:transmutator"
     }
   ],
   "sortnum": 92

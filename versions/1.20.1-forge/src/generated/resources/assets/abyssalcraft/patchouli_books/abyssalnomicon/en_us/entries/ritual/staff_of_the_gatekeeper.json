@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.staff_of_the_gatekeeper",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "staff_of_the_gatekeeper",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/staff_of_the_gatekeeper"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "staff_of_the_gatekeeper",
+      "kind": "ritual"
     }
   ],
   "sortnum": 348

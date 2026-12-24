@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "block.abyssalcraft.ethaxium",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "ethaxium",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/ethaxium"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "ethaxium",
+      "kind": "ritual"
     }
   ],
   "sortnum": 367

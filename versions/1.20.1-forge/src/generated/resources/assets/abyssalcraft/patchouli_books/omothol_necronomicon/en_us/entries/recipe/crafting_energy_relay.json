@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:energyrelay": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:energyrelay",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_energy_relay.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:energyrelay",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_energy_relay.title"
+      "recipe": "abyssalcraft:energyrelay"
     }
   ],
   "sortnum": 242

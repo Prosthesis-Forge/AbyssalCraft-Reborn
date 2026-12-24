@@ -13,7 +13,8 @@
   ],
   "client": [
     "client.BiomeColorMixin",
-    "client.guide.LockedEntryMixin"
+    "client.guide.BookTitleMixin",
+    "client.guide.EntryButtonMixin"
   ],
   "injectors": {
     "defaultRequire": 1

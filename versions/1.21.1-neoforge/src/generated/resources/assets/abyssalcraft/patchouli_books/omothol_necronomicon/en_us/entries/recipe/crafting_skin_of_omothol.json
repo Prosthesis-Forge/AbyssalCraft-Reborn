@@ -4,7 +4,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:skin_of_omothol": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:skin_of_omothol",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_skin_of_omothol.title",
   "pages": [
     {
@@ -16,8 +16,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:skin_of_omothol",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_skin_of_omothol.title"
+      "recipe": "abyssalcraft:skin_of_omothol"
     }
   ],
   "sortnum": 148

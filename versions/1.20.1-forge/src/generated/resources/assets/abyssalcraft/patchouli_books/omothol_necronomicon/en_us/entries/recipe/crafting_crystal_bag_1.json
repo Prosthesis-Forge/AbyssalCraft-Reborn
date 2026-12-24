@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:crystalbag_small": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:crystalbag_small",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_crystal_bag_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:crystalbag_small",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_crystal_bag_1.title"
+      "recipe": "abyssalcraft:crystalbag_small"
     }
   ],
   "sortnum": 186

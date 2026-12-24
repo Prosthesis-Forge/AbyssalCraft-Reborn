@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.ethaxium_ingot",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "ethaxium_ingot",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/ethaxium_ingot"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "ethaxium_ingot",
+      "kind": "ritual"
     }
   ],
   "sortnum": 368

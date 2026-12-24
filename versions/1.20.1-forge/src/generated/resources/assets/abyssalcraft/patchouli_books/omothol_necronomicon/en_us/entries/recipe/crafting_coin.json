@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:coin": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:coin",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_coin.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:coin",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_coin.title"
+      "recipe": "abyssalcraft:coin"
     }
   ],
   "sortnum": 185

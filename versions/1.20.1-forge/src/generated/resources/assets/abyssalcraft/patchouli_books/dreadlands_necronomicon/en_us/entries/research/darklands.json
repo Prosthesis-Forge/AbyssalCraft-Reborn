@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/darklands"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "darklands",
       "kind": "research",
       "page": ""

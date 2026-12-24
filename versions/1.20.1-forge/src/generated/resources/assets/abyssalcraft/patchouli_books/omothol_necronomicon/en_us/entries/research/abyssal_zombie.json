@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/abyssal_zombie"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "abyssal_zombie",
       "kind": "research",
       "page": ""

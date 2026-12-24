@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.depths_chestplate",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "depths_chestplate",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/depths_chestplate"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "depths_chestplate",
+      "kind": "ritual"
     }
   ],
   "sortnum": 333

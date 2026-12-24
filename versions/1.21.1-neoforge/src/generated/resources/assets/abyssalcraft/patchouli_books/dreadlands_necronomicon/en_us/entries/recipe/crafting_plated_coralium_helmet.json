@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:plated_coralium_helmet": 1
   },
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:plated_coralium_helmet",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_helmet.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:plated_coralium_helmet",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_helmet.title"
+      "recipe": "abyssalcraft:plated_coralium_helmet"
     }
   ],
   "sortnum": 98

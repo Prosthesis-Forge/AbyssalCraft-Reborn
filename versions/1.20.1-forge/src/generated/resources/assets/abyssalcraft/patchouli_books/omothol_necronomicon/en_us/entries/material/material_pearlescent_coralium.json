@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:pearlescent_coralium_ore",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_pearlescent_coralium.title"
+      "item": "abyssalcraft:pearlescent_coralium_ore"
     }
   ],
   "sortnum": 74

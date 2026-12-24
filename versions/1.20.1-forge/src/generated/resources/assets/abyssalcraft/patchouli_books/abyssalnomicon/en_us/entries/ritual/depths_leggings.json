@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.depths_leggings",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "depths_leggings",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/depths_leggings"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "depths_leggings",
+      "kind": "ritual"
     }
   ],
   "sortnum": 335

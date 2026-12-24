@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:life_crystal": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:life_crystal",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_life_crystal_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:life_crystal",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_life_crystal_1.title"
+      "recipe": "abyssalcraft:life_crystal"
     }
   ],
   "sortnum": 179

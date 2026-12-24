@@ -4,7 +4,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:dread_antidote": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:dread_antidote",
   "name": "gui.abyssalcraft.necronomicon.entry.dread_plague_info_2.title",
   "pages": [
     {
@@ -16,8 +16,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:dread_antidote",
-      "title": "gui.abyssalcraft.necronomicon.entry.dread_plague_info_2.title"
+      "recipe": "abyssalcraft:dread_antidote"
     }
   ],
   "sortnum": 156

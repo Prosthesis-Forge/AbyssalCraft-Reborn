@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:gatewaykey": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:gatewaykey",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_gateway_key.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:gatewaykey",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_gateway_key.title"
+      "recipe": "abyssalcraft:gatewaykey"
     }
   ],
   "sortnum": 55

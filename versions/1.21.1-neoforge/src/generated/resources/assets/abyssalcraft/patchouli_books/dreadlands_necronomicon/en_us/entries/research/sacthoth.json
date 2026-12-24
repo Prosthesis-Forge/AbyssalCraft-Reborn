@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/sacthoth"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "sacthoth",
       "kind": "research",
       "page": ""

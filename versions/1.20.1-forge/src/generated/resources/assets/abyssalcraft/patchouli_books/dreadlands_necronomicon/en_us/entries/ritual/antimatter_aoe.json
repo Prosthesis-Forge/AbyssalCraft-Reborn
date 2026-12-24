@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.antimatter_aoe.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "antimatter_aoe",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/antimatter_aoe"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "antimatter_aoe",
+      "kind": "ritual"
     }
   ],
   "sortnum": 344

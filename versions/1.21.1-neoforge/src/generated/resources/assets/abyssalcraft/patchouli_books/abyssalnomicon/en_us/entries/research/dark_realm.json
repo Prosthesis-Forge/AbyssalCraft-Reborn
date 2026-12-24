@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/dark_realm"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dark_realm",
       "kind": "research",
       "page": ""

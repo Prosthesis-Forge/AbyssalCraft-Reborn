@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/abyssal_wasteland"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "abyssal_wasteland",
       "kind": "research",
       "page": ""

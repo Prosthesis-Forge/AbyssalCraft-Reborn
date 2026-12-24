@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "block.abyssalcraft.hastur_statue",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "hastur_statue",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/hastur_statue"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "hastur_statue",
+      "kind": "ritual"
     }
   ],
   "sortnum": 361

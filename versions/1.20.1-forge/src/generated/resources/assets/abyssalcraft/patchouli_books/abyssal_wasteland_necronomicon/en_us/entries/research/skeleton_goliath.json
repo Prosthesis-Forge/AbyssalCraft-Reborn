@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/skeleton_goliath"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "skeleton_goliath",
       "kind": "research",
       "page": ""

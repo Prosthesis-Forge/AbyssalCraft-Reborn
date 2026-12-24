@@ -13,8 +13,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "minecraft:enchanted_book",
-      "title": "gui.abyssalcraft.necronomicon.entry.enchantment_light_pierce.title"
+      "item": "minecraft:enchanted_book"
     }
   ],
   "sortnum": 277

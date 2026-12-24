@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "minecraft:enchanted_book",
-      "title": "gui.abyssalcraft.necronomicon.entry.enchantment_sapping.title"
+      "item": "minecraft:enchanted_book"
     }
   ],
   "sortnum": 279

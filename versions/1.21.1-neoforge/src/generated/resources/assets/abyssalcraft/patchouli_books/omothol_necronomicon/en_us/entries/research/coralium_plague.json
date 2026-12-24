@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/coralium_plague"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "coralium_plague",
       "kind": "research",
       "page": ""

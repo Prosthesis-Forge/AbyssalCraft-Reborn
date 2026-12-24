@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.hasturcharm",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "hastur_charm",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/hastur_charm"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "hastur_charm",
+      "kind": "ritual"
     }
   ],
   "sortnum": 371

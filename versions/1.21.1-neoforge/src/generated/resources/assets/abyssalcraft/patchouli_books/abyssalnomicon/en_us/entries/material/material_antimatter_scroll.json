@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:antimatter_scroll",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_antimatter_scroll.title"
+      "item": "abyssalcraft:antimatter_scroll"
     }
   ],
   "sortnum": 296

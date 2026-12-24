@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:state_transformer": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:state_transformer",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_state_transformer_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:state_transformer",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_state_transformer_1.title"
+      "recipe": "abyssalcraft:state_transformer"
     }
   ],
   "sortnum": 245

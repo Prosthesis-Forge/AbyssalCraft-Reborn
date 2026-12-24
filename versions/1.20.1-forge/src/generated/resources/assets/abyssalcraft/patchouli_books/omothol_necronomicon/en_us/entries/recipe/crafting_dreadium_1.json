@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:block_of_dreadium": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:block_of_dreadium",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:block_of_dreadium",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_1.title"
+      "recipe": "abyssalcraft:block_of_dreadium"
     }
   ],
   "sortnum": 140

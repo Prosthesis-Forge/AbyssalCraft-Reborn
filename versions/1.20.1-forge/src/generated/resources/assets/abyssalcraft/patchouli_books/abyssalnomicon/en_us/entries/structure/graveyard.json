@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:structure",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:chiseled_darkstone_brick",
   "name": "gui.abyssalcraft.necronomicon.entry.graveyard.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/structures/graveyard.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.graveyard.title"
+      ]
     }
   ],
   "sortnum": 64

@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:spirit_tablet",
-      "title": "gui.abyssalcraft.necronomicon.entry.item_transport_tut_2.title"
+      "item": "abyssalcraft:spirit_tablet"
     }
   ],
   "sortnum": 193

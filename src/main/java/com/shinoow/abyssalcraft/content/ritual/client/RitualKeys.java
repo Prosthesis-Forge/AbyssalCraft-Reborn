@@ -13,7 +13,7 @@ import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessa
 import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
 import com.shinoow.abyssalcraft.core.client.KeyBindings;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.core.spell.SpellUtils;
+import com.shinoow.abyssalcraft.core.world.Sight;
 
 /** The keys for the Staff of the Gatekeeper and the Interdimensional Cage. */
 public final class RitualKeys {
@@ -36,7 +36,7 @@ public final class RitualKeys {
     private static void useCage(Player player) {
         for (InteractionHand hand : InteractionHand.values()) {
             if (!isEmptyCage(player.getItemInHand(hand))) continue;
-            LivingEntity target = SpellUtils.rayTraceTarget(player, CAGE_REACH);
+            LivingEntity target = Sight.creature(player, CAGE_REACH);
             if (target != null) ACNetwork.sendToServer(new InterdimensionalCageMessage(target.getId(), hand));
             return;
         }

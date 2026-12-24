@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:darklands_oak_sapling",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_darklands_oak_1.title"
+      "item": "abyssalcraft:darklands_oak_sapling"
     }
   ],
   "sortnum": 20

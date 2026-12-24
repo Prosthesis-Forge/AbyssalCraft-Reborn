@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/depths_ghoul"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "depths_ghoul",
       "kind": "research",
       "page": ""

@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:staff_of_rending": 1
   },
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:staff_of_rending",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_staff_of_rending_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:staff_of_rending",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_staff_of_rending_1.title"
+      "recipe": "abyssalcraft:staff_of_rending"
     }
   ],
   "sortnum": 58

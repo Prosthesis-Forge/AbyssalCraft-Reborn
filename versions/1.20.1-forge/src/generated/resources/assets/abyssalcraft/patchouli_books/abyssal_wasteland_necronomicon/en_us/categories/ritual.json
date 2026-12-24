@@ -1,6 +1,6 @@
 {
   "description": "gui.abyssalcraft.necronomicon.catalog.ritual",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.catalog.ritual",
   "sortnum": 2
 }

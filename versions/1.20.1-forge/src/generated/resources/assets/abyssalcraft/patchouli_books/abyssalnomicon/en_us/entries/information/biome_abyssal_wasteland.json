@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.biome_abyssal_wasteland.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/biomes/abyssal_wasteland.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.biome_abyssal_wasteland.title"
+      ]
     }
   ],
   "sortnum": 107

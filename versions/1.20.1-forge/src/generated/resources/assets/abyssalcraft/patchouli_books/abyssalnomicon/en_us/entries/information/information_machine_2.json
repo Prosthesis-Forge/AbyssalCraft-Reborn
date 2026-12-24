@@ -13,8 +13,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:transmutator",
-      "title": "gui.abyssalcraft.necronomicon.entry.information_machine_2.title"
+      "item": "abyssalcraft:transmutator"
     }
   ],
   "sortnum": 315

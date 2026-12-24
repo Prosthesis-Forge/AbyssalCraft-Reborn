@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.information_abyssalcraft_page_1.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/abyssalcraft_1.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.information_abyssalcraft_page_1.title"
+      ]
     }
   ],
   "sortnum": 298

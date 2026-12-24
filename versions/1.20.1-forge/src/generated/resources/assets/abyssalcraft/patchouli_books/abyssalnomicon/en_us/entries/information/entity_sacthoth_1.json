@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_sacthoth_1.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/sacthoth.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.entity_sacthoth_1.title"
+      ]
     }
   ],
   "sortnum": 214

@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:nitre_ore",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_nitre_1.title"
+      "item": "abyssalcraft:nitre_ore"
     }
   ],
   "sortnum": 21

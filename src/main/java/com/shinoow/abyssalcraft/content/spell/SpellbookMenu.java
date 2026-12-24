@@ -1,17 +1,9 @@
 package com.shinoow.abyssalcraft.content.spell;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 
-import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
-import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
-import com.shinoow.abyssalcraft.core.spell.IScroll;
-import com.shinoow.abyssalcraft.core.spell.Spell;
-import com.shinoow.abyssalcraft.core.recipe.Requirement;
-import com.shinoow.abyssalcraft.core.spell.SpellRegistry;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -24,7 +16,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/** Seven-slot, server-authoritative Necronomicon spell inscription menu. */
+/** Where a Necronomicon writes a spell on a scroll. */
 public final class SpellbookMenu extends AbstractContainerMenu {
 
     public static final int INPUT_SLOTS = 6;
@@ -54,7 +46,7 @@ public final class SpellbookMenu extends AbstractContainerMenu {
         inputs.addListener(container -> refreshResult());
 
         addSlot(new Slot(inputs, 0, 51, 73) {
-            @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof IScroll; }
+            @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof ScrollItem; }
             @Override public int getMaxStackSize() { return 1; }
         });
         addSlot(new Slot(inputs, 1, 51, 48));
@@ -112,60 +104,34 @@ public final class SpellbookMenu extends AbstractContainerMenu {
         broadcastChanges();
     }
 
+    /** The spell that the reagents write on the empty scroll, or null. */
     private Spell resolveSpell() {
-        if (!(book.getItem() instanceof NecronomiconItem necronomicon)) return null;
-        ItemStack scroll = inputs.getItem(0);
-        if (!(scroll.getItem() instanceof IScroll parchment)) return null;
-        List<ItemStack> reagents = new ArrayList<>(5);
-        for (int index = 1; index < INPUT_SLOTS; index++) {
-            if (!inputs.getItem(index).isEmpty()) reagents.add(inputs.getItem(index));
-        }
-        Spell spell = SpellRegistry.instance().find(necronomicon.bookType(), parchment.getScrollType(scroll),
-            ScrollItem.spellId(scroll), reagents);
-        return spell != null && researchUnlocked(spell, necronomicon.bookType()) ? spell : null;
+        if (!(book.getItem() instanceof NecronomiconItem necronomicon) || !(inputs.getItem(0).getItem() instanceof ScrollItem scroll)
+            || ScrollItem.spell(inputs.getItem(0)) != null) return null;
+        List<ItemStack> reagents = reagents();
+        return Spells.ALL.stream().filter(spell -> spell.isEnabled() && spell.book() <= necronomicon.bookType()
+            && scroll.type().carries(spell.scroll()) && spell.match(reagents) != null).findFirst().orElse(null);
     }
 
-    private boolean researchUnlocked(Spell spell, int bookType) {
-        if (spell.researchId() == null) return true;
-        IResearchItem research = ResearchRegistry.instance().getResearchItemById(spell.researchId());
-        return research != null && KnowledgeGate.isUnlocked(NecroData.of(user), research, user, bookType);
+    private List<ItemStack> reagents() {
+        return IntStream.range(1, INPUT_SLOTS).mapToObj(inputs::getItem).toList();
     }
 
     private boolean canCommit(Player player) {
-        Spell spell = resolveSpell();
-        return spell != null && spell == currentSpell && stillValid(player)
-            && !result.getItem(0).isEmpty();
+        return currentSpell != null && currentSpell == resolveSpell() && stillValid(player);
     }
 
     private ItemStack commit(Player player) {
         if (!canCommit(player)) return ItemStack.EMPTY;
         Spell spell = currentSpell;
-        List<ReagentUse> planned = planReagents(spell);
-        if (planned == null) return ItemStack.EMPTY;
+        List<Integer> used = spell.match(reagents());
         ItemStack output = ScrollItem.inscribe(inputs.getItem(0), spell);
         inputs.removeItem(0, 1);
-        for (ReagentUse use : planned) inputs.removeItem(use.slot(), use.count());
+        for (int index = 0; index < used.size(); index++) {
+            inputs.removeItem(used.get(index) + 1, spell.reagents().get(index).count());
+        }
         refreshResult();
         return output;
-    }
-
-    private List<ReagentUse> planReagents(Spell spell) {
-        List<Integer> available = new ArrayList<>(List.of(1, 2, 3, 4, 5));
-        List<ReagentUse> planned = new ArrayList<>();
-        for (Requirement ingredient : spell.reagentLayout()) {
-            if (ingredient.isEmpty()) continue;
-            int matched = -1;
-            for (int slot : available) {
-                if (ingredient.matches(inputs.getItem(slot))) {
-                    matched = slot;
-                    break;
-                }
-            }
-            if (matched < 0) return null;
-            planned.add(new ReagentUse(matched, ingredient.count()));
-            available.remove(Integer.valueOf(matched));
-        }
-        return planned;
     }
 
     @Override
@@ -184,7 +150,7 @@ public final class SpellbookMenu extends AbstractContainerMenu {
         ItemStack original = stack.copy();
         if (index < INPUT_SLOTS) {
             if (!moveItemStackTo(stack, PLAYER_START, slots.size(), true)) return ItemStack.EMPTY;
-        } else if (stack.getItem() instanceof IScroll) {
+        } else if (stack.getItem() instanceof ScrollItem) {
             if (!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
         } else if (!moveItemStackTo(stack, 1, INPUT_SLOTS, false)) {
             int hotbarStart = PLAYER_START + 27;
@@ -229,6 +195,4 @@ public final class SpellbookMenu extends AbstractContainerMenu {
         @Override public boolean mayPickup(Player player) { return canCommit(player); }
         @Override public ItemStack remove(int amount) { return amount > 0 ? commit(user) : ItemStack.EMPTY; }
     }
-
-    private record ReagentUse(int slot, int count) {}
 }

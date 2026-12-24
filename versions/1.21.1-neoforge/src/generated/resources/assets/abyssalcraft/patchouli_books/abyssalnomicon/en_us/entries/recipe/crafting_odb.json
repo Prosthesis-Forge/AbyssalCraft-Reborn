@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:oblivion_deathbomb": 1
   },
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:oblivion_deathbomb",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_odb.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:oblivion_deathbomb",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_odb.title"
+      "recipe": "abyssalcraft:oblivion_deathbomb"
     }
   ],
   "sortnum": 273

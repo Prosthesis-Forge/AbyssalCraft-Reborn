@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:decorative_jzahar_statue": 1
   },
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:decorative_jzahar_statue",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_jzahar_statue.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:decorative_jzahar_statue",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_jzahar_statue.title"
+      "recipe": "abyssalcraft:decorative_jzahar_statue"
     }
   ],
   "sortnum": 285

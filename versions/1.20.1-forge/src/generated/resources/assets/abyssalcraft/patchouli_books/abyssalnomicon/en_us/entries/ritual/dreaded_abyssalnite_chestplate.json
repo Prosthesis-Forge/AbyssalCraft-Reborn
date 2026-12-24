@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.dreaded_abyssalnite_chestplate",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dreaded_abyssalnite_chestplate",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/dreaded_abyssalnite_chestplate"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "dreaded_abyssalnite_chestplate",
+      "kind": "ritual"
     }
   ],
   "sortnum": 334

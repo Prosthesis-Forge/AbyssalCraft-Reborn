@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:ritual_altar",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_ritual_altar.title"
+      "item": "abyssalcraft:ritual_altar"
     }
   ],
   "sortnum": 231

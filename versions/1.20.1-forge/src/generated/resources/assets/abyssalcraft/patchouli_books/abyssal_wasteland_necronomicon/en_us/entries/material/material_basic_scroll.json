@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:basic_scroll",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_basic_scroll.title"
+      "item": "abyssalcraft:basic_scroll"
     }
   ],
   "sortnum": 292

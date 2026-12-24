@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:energypedestal": 1
   },
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:energypedestal",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_energy_pedestal_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:energypedestal",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_energy_pedestal_1.title"
+      "recipe": "abyssalcraft:energypedestal"
     }
   ],
   "sortnum": 235

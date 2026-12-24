@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.abyssal_wasteland_staff_of_rending",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "abyssal_wasteland_staff_of_rending",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/abyssal_wasteland_staff_of_rending"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "abyssal_wasteland_staff_of_rending",
+      "kind": "ritual"
     }
   ],
   "sortnum": 382

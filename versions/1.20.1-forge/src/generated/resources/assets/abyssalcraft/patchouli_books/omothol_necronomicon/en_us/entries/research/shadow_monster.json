@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/shadow_monster"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "shadow_monster",
       "kind": "research",
       "page": ""

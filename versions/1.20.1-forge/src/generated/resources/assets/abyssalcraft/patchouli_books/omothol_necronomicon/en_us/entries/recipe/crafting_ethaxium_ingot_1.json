@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:ethaxium_ingot": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ethaxium_ingot",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_ethaxium_ingot_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:ethaxium_ingot",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_ethaxium_ingot_1.title"
+      "recipe": "abyssalcraft:ethaxium_ingot"
     }
   ],
   "sortnum": 181

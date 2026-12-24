@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/shadow_monster",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_shadow_monster_2.title",
   "pages": [
     {

@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/evil_animal"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "evil_animal",
       "kind": "research",
       "page": ""

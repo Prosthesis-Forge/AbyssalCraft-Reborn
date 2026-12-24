@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/demon_animal",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_demon_animals_2.title",
   "pages": [
     {

@@ -20,7 +20,25 @@ public record NecronomiconPage(ResourceLocation id, Category category, Kind kind
 
     /** The chapters, in the order of the book. */
     public enum Category {
-        INFORMATION, RECIPE, RITUAL, SPELL, PLACE_OF_POWER, PROGRESSION, MATERIAL, STRUCTURE;
+        INFORMATION("abyssalcraft:scriptures_of_omniscience"),
+        RECIPE("minecraft:crafting_table"),
+        RITUAL("abyssalcraft:ritual_altar"),
+        SPELL("abyssalcraft:basic_scroll"),
+        PLACE_OF_POWER("abyssalcraft:monolith_pillar"),
+        PROGRESSION("abyssalcraft:gatewaykey"),
+        MATERIAL("abyssalcraft:abyssalnite_ingot"),
+        STRUCTURE("abyssalcraft:chiseled_darkstone_brick");
+
+        private final String icon;
+
+        Category(String icon) {
+            this.icon = icon;
+        }
+
+        /** The item that stands for the chapter. */
+        public String icon() {
+            return icon;
+        }
 
         /** The name of the chapter in files and language keys. */
         public String id() {

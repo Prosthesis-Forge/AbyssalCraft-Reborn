@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/anti_mob"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "anti_mob",
       "kind": "research",
       "page": ""

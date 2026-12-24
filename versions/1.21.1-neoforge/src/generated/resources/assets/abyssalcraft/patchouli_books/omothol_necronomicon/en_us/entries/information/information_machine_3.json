@@ -13,8 +13,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:crystallizer",
-      "title": "gui.abyssalcraft.necronomicon.entry.information_machine_3.title"
+      "item": "abyssalcraft:crystallizer"
     }
   ],
   "sortnum": 316

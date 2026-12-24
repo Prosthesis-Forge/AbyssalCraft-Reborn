@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:dreadium_samurai_helmet": 1
   },
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:dreadium_samurai_helmet",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_samurai_helmet.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:dreadium_samurai_helmet",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_samurai_helmet.title"
+      "recipe": "abyssalcraft:dreadium_samurai_helmet"
     }
   ],
   "sortnum": 150

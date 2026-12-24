@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:sacrificialaltar": 1
   },
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:sacrificialaltar",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_sacrificial_altar_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:sacrificialaltar",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_sacrificial_altar_1.title"
+      "recipe": "abyssalcraft:sacrificialaltar"
     }
   ],
   "sortnum": 239

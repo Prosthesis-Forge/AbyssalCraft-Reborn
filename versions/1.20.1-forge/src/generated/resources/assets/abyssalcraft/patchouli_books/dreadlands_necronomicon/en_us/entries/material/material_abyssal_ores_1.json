@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:abyssal_diamond_ore",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_abyssal_ores_1.title"
+      "item": "abyssalcraft:abyssal_diamond_ore"
     }
   ],
   "sortnum": 70

@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.cthulhucharm",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "cthulhu_charm",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/cthulhu_charm"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "cthulhu_charm",
+      "kind": "ritual"
     }
   ],
   "sortnum": 370

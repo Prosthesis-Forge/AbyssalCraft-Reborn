@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.pe_tut_2.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/pe/shoggoth_lair.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.pe_tut_2.title"
+      ]
     }
   ],
   "sortnum": 250

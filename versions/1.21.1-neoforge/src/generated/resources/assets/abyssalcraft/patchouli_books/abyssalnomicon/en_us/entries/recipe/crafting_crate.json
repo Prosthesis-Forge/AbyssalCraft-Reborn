@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:crate": 1
   },
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:crate",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_crate.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:crate",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_crate.title"
+      "recipe": "abyssalcraft:crate"
     }
   ],
   "sortnum": 276

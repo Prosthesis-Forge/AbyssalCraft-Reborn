@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/minion_of_the_gatekeeper"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "minion_of_the_gatekeeper",
       "kind": "research",
       "page": ""

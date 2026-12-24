@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:recipe",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "minecraft:crafting_table",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_abyssalnomicon_2.title",
   "pages": [
     {

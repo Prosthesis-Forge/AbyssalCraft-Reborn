@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:stone_tablet": 1
   },
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:stone_tablet",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_stone_tablet.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:stone_tablet",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_stone_tablet.title"
+      "recipe": "abyssalcraft:stone_tablet"
     }
   ],
   "sortnum": 244

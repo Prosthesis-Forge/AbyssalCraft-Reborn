@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:energycollector": 1
   },
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:energycollector",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_energy_collector.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:energycollector",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_energy_collector.title"
+      "recipe": "abyssalcraft:energycollector"
     }
   ],
   "sortnum": 241

@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.interdimensional_cage",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "interdimensional_cage",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/interdimensional_cage"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "interdimensional_cage",
+      "kind": "ritual"
     }
   ],
   "sortnum": 329

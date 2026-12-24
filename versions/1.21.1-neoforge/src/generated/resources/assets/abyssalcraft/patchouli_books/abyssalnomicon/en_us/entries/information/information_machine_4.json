@@ -13,8 +13,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:materializer",
-      "title": "gui.abyssalcraft.necronomicon.entry.information_machine_4.title"
+      "item": "abyssalcraft:materializer"
     }
   ],
   "sortnum": 317

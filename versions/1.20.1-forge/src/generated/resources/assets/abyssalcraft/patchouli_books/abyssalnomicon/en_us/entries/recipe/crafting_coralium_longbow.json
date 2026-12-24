@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:coralium_longbow": 1
   },
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:coralium_longbow",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_coralium_longbow.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:coralium_longbow",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_coralium_longbow.title"
+      "recipe": "abyssalcraft:coralium_longbow"
     }
   ],
   "sortnum": 102

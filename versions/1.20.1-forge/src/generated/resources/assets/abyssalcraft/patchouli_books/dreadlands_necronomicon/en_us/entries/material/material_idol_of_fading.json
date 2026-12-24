@@ -12,8 +12,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "item": "abyssalcraft:idol_of_fading",
-      "title": "gui.abyssalcraft.necronomicon.entry.material_idol_of_fading.title"
+      "item": "abyssalcraft:idol_of_fading"
     }
   ],
   "sortnum": 271

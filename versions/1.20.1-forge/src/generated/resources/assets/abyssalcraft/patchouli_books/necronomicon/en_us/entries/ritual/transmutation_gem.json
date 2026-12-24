@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.transmutation_gem",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "transmutation_gem",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/transmutation_gem"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "transmutation_gem",
+      "kind": "ritual"
     }
   ],
   "sortnum": 323

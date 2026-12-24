@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:place_of_power",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:monolith_pillar",
   "name": "gui.abyssalcraft.necronomicon.place_of_power.archway.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "archway",
       "kind": "place_of_power",
       "page": "abyssalcraft:place_of_power/archway"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "archway",
+      "kind": "place_of_power"
     }
   ],
   "sortnum": 405

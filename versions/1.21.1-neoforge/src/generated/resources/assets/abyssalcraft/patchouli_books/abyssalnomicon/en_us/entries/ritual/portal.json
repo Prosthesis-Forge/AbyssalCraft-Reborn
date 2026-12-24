@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "gui.abyssalcraft.necronomicon.ritual.portal.title",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "portal",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/portal"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "portal",
+      "kind": "ritual"
     }
   ],
   "sortnum": 325

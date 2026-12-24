@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.depths_boots",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "depths_boots",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/depths_boots"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "depths_boots",
+      "kind": "ritual"
     }
   ],
   "sortnum": 337

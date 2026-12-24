@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.dreadlands_staff_of_rending",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "dreadlands_staff_of_rending",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/dreadlands_staff_of_rending"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "dreadlands_staff_of_rending",
+      "kind": "ritual"
     }
   ],
   "sortnum": 383

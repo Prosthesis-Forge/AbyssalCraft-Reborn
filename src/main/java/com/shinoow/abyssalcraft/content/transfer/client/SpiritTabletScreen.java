@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.transfer.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,6 +26,7 @@ public final class SpiritTabletScreen extends MenuScreenCompat<SpiritTabletMenu>
     @Override
     protected void init() {
         super.init();
+        inventoryLabelY = 73;
         subtypeButton = addRenderableWidget(Button.builder(Component.empty(), button -> toggle(0))
             .bounds(leftPos + 122, topPos + 36, 40, 20).build());
         componentsButton = addRenderableWidget(Button.builder(Component.empty(), button -> toggle(1))
@@ -40,10 +42,10 @@ public final class SpiritTabletScreen extends MenuScreenCompat<SpiritTabletMenu>
 
     private void updateLabels() {
         if (subtypeButton != null) {
-            subtypeButton.setMessage(Component.literal(Boolean.toString(menu.ignoreSubtypes())));
+            subtypeButton.setMessage(CommonComponents.optionStatus(menu.ignoreSubtypes()));
         }
         if (componentsButton != null) {
-            componentsButton.setMessage(Component.literal(Boolean.toString(menu.matchComponents())));
+            componentsButton.setMessage(CommonComponents.optionStatus(menu.matchComponents()));
         }
     }
 
@@ -59,7 +61,7 @@ public final class SpiritTabletScreen extends MenuScreenCompat<SpiritTabletMenu>
         graphics.drawString(font, Component.translatable("gui.abyssalcraft.spirit_tablet.subtypes"),
             leftPos + 8, topPos + 42, 0xFF404040, false);
         graphics.drawString(font, Component.translatable("gui.abyssalcraft.spirit_tablet.components"),
-            leftPos + 8, topPos + 63, 0xFF404040, false);
+            leftPos + 8, topPos + 61, 0xFF404040, false);
     }
 
     @Override

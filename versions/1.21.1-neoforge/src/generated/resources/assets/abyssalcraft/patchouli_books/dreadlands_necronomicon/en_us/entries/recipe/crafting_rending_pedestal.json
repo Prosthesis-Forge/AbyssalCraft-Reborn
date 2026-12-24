@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:rending_pedestal": 1
   },
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:rending_pedestal",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_rending_pedestal.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:rending_pedestal",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_rending_pedestal.title"
+      "recipe": "abyssalcraft:rending_pedestal"
     }
   ],
   "sortnum": 243

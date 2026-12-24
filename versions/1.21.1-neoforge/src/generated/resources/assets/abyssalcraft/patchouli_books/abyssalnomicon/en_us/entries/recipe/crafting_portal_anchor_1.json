@@ -3,7 +3,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:portal_anchor": 1
   },
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:portal_anchor",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_portal_anchor_1.title",
   "pages": [
     {
@@ -15,8 +15,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:portal_anchor",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_portal_anchor_1.title"
+      "recipe": "abyssalcraft:portal_anchor"
     }
   ],
   "sortnum": 222

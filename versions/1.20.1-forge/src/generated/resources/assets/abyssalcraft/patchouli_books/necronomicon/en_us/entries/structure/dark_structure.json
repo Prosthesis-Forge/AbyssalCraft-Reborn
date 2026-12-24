@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:structure",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:chiseled_darkstone_brick",
   "name": "gui.abyssalcraft.necronomicon.entry.dark_structure.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/structures/dark_structure.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.dark_structure.title"
+      ]
     }
   ],
   "sortnum": 66

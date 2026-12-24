@@ -1,6 +1,6 @@
 {
   "category": "abyssalcraft:structure",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:chiseled_darkstone_brick",
   "name": "gui.abyssalcraft.necronomicon.entry.shoggoth_lair.title",
   "pages": [
     {
@@ -14,8 +14,7 @@
       "type": "patchouli:image",
       "images": [
         "abyssalcraft:textures/gui/necronomicon/structures/shoggoth_lair.png"
-      ],
-      "title": "gui.abyssalcraft.necronomicon.entry.shoggoth_lair.title"
+      ]
     }
   ],
   "sortnum": 63

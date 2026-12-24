@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:spell",
-  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "icon": "abyssalcraft:basic_scroll",
   "name": "ac.spell.undeathtodust",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "undeathtodust",
       "kind": "spell",
       "page": "abyssalcraft:spell/undeathtodust"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "undeathtodust",
+      "kind": "spell"
     }
   ],
   "sortnum": 397

@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/ghoul",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:omothol_necronomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.entity_ghoul_2.title",
   "pages": [
     {

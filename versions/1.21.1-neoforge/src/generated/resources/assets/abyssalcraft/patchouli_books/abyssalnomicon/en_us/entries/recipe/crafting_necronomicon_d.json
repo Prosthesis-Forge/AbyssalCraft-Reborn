@@ -4,7 +4,7 @@
   "extra_recipe_mappings": {
     "abyssalcraft:dreadlands_necronomicon": 1
   },
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
   "name": "gui.abyssalcraft.necronomicon.entry.crafting_necronomicon_d.title",
   "pages": [
     {
@@ -16,8 +16,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "abyssalcraft:dreadlands_necronomicon",
-      "title": "gui.abyssalcraft.necronomicon.entry.crafting_necronomicon_d.title"
+      "recipe": "abyssalcraft:dreadlands_necronomicon"
     }
   ],
   "sortnum": 97

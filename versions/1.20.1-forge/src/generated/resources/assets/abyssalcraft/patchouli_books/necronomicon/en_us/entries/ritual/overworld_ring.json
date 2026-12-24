@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:necronomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.ring_overworld",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "overworld_ring",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/overworld_ring"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "overworld_ring",
+      "kind": "ritual"
     }
   ],
   "sortnum": 378

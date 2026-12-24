@@ -1,13 +1,19 @@
 {
   "category": "abyssalcraft:ritual",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:ritual_altar",
   "name": "item.abyssalcraft.oblivion_catalyst",
   "pages": [
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "oblivion_catalyst",
       "kind": "ritual",
       "page": "abyssalcraft:ritual/oblivion_catalyst"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "oblivion_catalyst",
+      "kind": "ritual"
     }
   ],
   "sortnum": 324

@@ -10,7 +10,7 @@
       "trigger": "abyssalcraft:research/abyssalnomicon"
     },
     {
-      "type": "abyssalcraft:manifest",
+      "type": "abyssalcraft:facts",
       "id": "abyssalnomicon",
       "kind": "research",
       "page": ""

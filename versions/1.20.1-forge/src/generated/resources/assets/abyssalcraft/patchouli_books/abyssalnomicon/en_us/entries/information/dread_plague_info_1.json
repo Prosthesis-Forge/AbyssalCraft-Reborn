@@ -1,7 +1,7 @@
 {
   "advancement": "abyssalcraft:research/dread_plague",
   "category": "abyssalcraft:information",
-  "icon": "abyssalcraft:abyssalnomicon",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
   "name": "gui.abyssalcraft.necronomicon.entry.dread_plague_info_1.title",
   "pages": [
     {
