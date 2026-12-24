@@ -1,0 +1,197 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "abyssalcraft:block/summoning_statue_middle",
+    "particle": "abyssalcraft:block/monolith_stone"
+  },
+  "texture_size": [64, 64],
+  "elements": [
+    {
+      "name": "waist",
+      "from": [4, 0, 5],
+      "to": [12, 5, 12],
+      "faces": {
+        "east": {
+          "uv": [0, 1.75, 1.75, 3],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [1.75, 1.75, 3.75, 3],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [3.75, 1.75, 5.5, 3],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [5.5, 1.75, 7.5, 3],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [3.75, 1.75, 1.75, 0],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [5.75, 0, 3.75, 1.75],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "chest",
+      "from": [3, 5, 4],
+      "to": [13, 13, 12],
+      "faces": {
+        "east": {
+          "uv": [0, 5, 2, 7],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [2, 5, 4.5, 7],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [4.5, 5, 6.5, 7],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [6.5, 5, 9, 7],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [4.5, 5, 2, 3],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [7, 3, 4.5, 5],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "mantle",
+      "from": [2, 12, 3],
+      "to": [14, 16, 13],
+      "faces": {
+        "east": {
+          "uv": [0, 9.5, 2.5, 10.5],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [2.5, 9.5, 5.5, 10.5],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [5.5, 9.5, 8, 10.5],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [8, 9.5, 11, 10.5],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [5.5, 9.5, 2.5, 7],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [8.5, 7, 5.5, 9.5],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "beard",
+      "from": [5, 10, 1.5],
+      "to": [11, 16, 2.5],
+      "faces": {
+        "east": {
+          "uv": [7.5, 0.25, 7.75, 1.75],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [7.75, 0.25, 9.25, 1.75],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [9.25, 0.25, 9.5, 1.75],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [9.5, 0.25, 11, 1.75],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [9.25, 0.25, 7.75, 0],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [10.75, 0, 9.25, 0.25],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "upper_arm",
+      "from": [13, 8, 5],
+      "to": [16, 16, 9],
+      "faces": {
+        "east": {
+          "uv": [11, 1, 12, 3],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [12, 1, 12.75, 3],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [12.75, 1, 13.75, 3],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [13.75, 1, 14.5, 3],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [12.75, 1, 12, 0],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [13.5, 0, 12.75, 1],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "upper_arm",
+      "from": [0, 8, 5],
+      "to": [3, 16, 9],
+      "faces": {
+        "west": {
+          "uv": [12, 1, 11, 3],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [12.75, 1, 12, 3],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [13.75, 1, 12.75, 3],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [14.5, 1, 13.75, 3],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [12, 1, 12.75, 0],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [12.75, 0, 13.5, 1],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}
