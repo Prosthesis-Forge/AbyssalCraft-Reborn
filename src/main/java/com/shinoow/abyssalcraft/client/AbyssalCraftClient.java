@@ -34,7 +34,7 @@ import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.dev.client.ClientTitleScreenSmoke;
-import com.shinoow.abyssalcraft.dev.client.CreatureGallery;
+import com.shinoow.abyssalcraft.dev.client.Gallery;
 import com.shinoow.abyssalcraft.platform.client.ClientColorCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
@@ -68,7 +68,7 @@ public final class AbyssalCraftClient {
         DarkRealmSmoke.register();
         HiddenNames.register();
         ClientTitleScreenSmoke.register();
-        CreatureGallery.register();
+        Gallery.register();
     }
 
     private static void registerScreens() {

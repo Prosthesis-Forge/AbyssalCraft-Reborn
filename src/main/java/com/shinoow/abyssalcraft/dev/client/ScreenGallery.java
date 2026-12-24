@@ -1,0 +1,136 @@
+package com.shinoow.abyssalcraft.dev.client;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import vazkii.patchouli.api.PatchouliAPI;
+
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
+import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
+import com.shinoow.abyssalcraft.core.network.ACNetwork;
+import com.shinoow.abyssalcraft.platform.ACRef;
+
+/** Every screen of the mod with something in it, and one page of every kind in the Necronomicon. */
+final class ScreenGallery {
+
+    private static final int WAIT = 15;
+    private static final BlockPos SITE = new BlockPos(2, -60, 2);
+    private static final ResourceLocation BOOK = ACRef.id("abyssalnomicon");
+    private static final String ENTRIES = "patchouli_books/abyssalnomicon/en_us/entries";
+
+    private ScreenGallery() {}
+
+    static List<Gallery.Picture> pictures() {
+        List<Gallery.Picture> pictures = new ArrayList<>();
+        block(pictures, "crystallizer", "abyssalcraft:abyssalnite_ore", "minecraft:blaze_rod");
+        block(pictures, "transmutator", "abyssalcraft:abyssalnite_ore", "minecraft:blaze_rod");
+        block(pictures, "engraver", "abyssalcraft:coin", "abyssalcraft:cthulhu_engraving");
+        block(pictures, "materializer", "abyssalcraft:crystalbag_huge", "abyssalcraft:abyssalnomicon");
+        block(pictures, "research_table");
+        block(pictures, "sequential_brewing_stand", "minecraft:potion", "minecraft:potion", "minecraft:potion", "minecraft:nether_wart");
+        block(pictures, "rending_pedestal", "abyssalcraft:staff_of_rending");
+        block(pictures, "state_transformer", "abyssalcraft:stone_tablet");
+        block(pictures, "energydepositioner", "abyssalcraft:abyssalnomicon");
+        block(pictures, "energycontainer", "abyssalcraft:abyssalnomicon");
+        block(pictures, "crate", "minecraft:diamond", "abyssalcraft:coin");
+        for (String item : List.of("crystalbag_small", "crystalbag_huge", "spirit_tablet", "book_of_many_faces", "abyssalnomicon")) {
+            pictures.add(picture(item, hold(item), ScreenGallery::useHeldItem));
+        }
+        pictures.add(picture("spellbook", hold("abyssalnomicon"), () -> ACNetwork.sendToServer(new OpenSpellbookMessage())));
+        pictures.add(picture("spirit_tablet_overlay", hold("spirit_tablet"), () -> {}));
+        String locked = entries().values().iterator().next();
+        pictures.add(picture("entry-locked", () -> PatchouliAPI.get().openBookEntry(BOOK, ACRef.id(locked), 0)));
+        pictures.add(picture("unlocked", onServer(player -> player.server.getCommands()
+            .performPrefixedCommand(player.createCommandSourceStack().withPermission(4), "acunlockallknowledge"))));
+        entries().forEach((kind, entry) -> {
+            for (int page = 0; page <= 2; page += 2) {
+                int first = page;
+                pictures.add(picture("entry-" + kind + "-" + page,
+                    () -> PatchouliAPI.get().openBookEntry(BOOK, ACRef.id(entry), first)));
+            }
+        });
+        return pictures;
+    }
+
+    private static Gallery.Picture picture(String name, Runnable... steps) {
+        List<Runnable> all = new ArrayList<>(List.of(() -> {
+            if (Minecraft.getInstance().screen != null) Minecraft.getInstance().screen.onClose();
+        }));
+        all.addAll(List.of(steps));
+        return new Gallery.Picture(name, WAIT, all);
+    }
+
+    /** The first entry of every kind. */
+    private static Map<String, String> entries() {
+        Map<String, String> entries = new LinkedHashMap<>();
+        Minecraft.getInstance().getResourceManager().listResources(ENTRIES, file -> file.getPath().endsWith(".json")).keySet()
+            .stream().map(ResourceLocation::getPath).sorted().forEach(path -> {
+                String entry = path.substring(ENTRIES.length() + 1, path.length() - ".json".length());
+                entries.putIfAbsent(entry.substring(0, entry.lastIndexOf('/')).replace('/', '-'), entry);
+            });
+        return entries;
+    }
+
+    private interface Task {
+        void run(ServerPlayer player);
+    }
+
+    private static Runnable onServer(Task task) {
+        MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+        return () -> server.execute(() -> task.run(server.getPlayerList().getPlayers().get(0)));
+    }
+
+    /** An item with something in it, if it holds anything. */
+    private static ItemStack stack(ServerPlayer player, String id) {
+        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ACRef.parse(id)));
+        if (stack.getItem() instanceof IEnergyContainerItem energy) energy.addEnergy(stack, 1000.0F);
+        if (CrystalBagStorage.isBag(stack)) {
+            NonNullList<ItemStack> contents = CrystalBagStorage.load(stack, player.level().registryAccess());
+            List<ItemStack> crystals = BuiltInRegistries.ITEM.stream().map(item -> new ItemStack(item, 64))
+                .filter(CrystalBagStorage::isCrystal).toList();
+            for (int slot = 0; slot < contents.size() - 1; slot++) contents.set(slot, crystals.get(slot % crystals.size()));
+            CrystalBagStorage.save(stack, contents, player.level().registryAccess());
+        }
+        return stack;
+    }
+
+    private static Runnable hold(String item) {
+        return onServer(player -> player.setItemInHand(InteractionHand.MAIN_HAND, stack(player, "abyssalcraft:" + item)));
+    }
+
+    private static void useHeldItem() {
+        Minecraft minecraft = Minecraft.getInstance();
+        minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
+    }
+
+    private static void block(List<Gallery.Picture> pictures, String id, String... contents) {
+        pictures.add(picture(id, onServer(player -> {
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            player.level().setBlockAndUpdate(SITE, BuiltInRegistries.BLOCK.get(ACRef.id(id)).defaultBlockState());
+            if (!(player.level().getBlockEntity(SITE) instanceof Container container)) return;
+            for (int slot = 0; slot < contents.length; slot++) container.setItem(slot, stack(player, contents[slot]));
+            container.setChanged();
+        }), () -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.gameMode.useItemOn(minecraft.player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(SITE), Direction.UP, SITE, false));
+        }));
+    }
+}

@@ -3,21 +3,17 @@ package com.shinoow.abyssalcraft.dev.client;
 import com.shinoow.abyssalcraft.content.creature.boss.Dragon;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import com.shinoow.abyssalcraft.platform.dev.ClientDevCompat;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
@@ -29,45 +25,32 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-/**
- * Shows every entity of the mod from several sides and in several moods, saves the pages as screenshots and closes the
- * game. It runs when the game starts with {@code -Dabyssalcraft.gallery=true}.
- */
-public final class CreatureGallery extends Screen {
+/** Every entity of the mod from several sides and in several moods. */
+final class CreatureGallery extends Screen {
 
     private static final int COLUMNS = 2;
     private static final int ROWS = 3;
     private static final int PAGE = COLUMNS * ROWS;
-    private static final int TICKS_PER_PAGE = 25;
     /** In the ground of a flat world, where creatures of the shadow are solid. */
     private static final double DARK = -63.0D;
     private static final double BRIGHT = 100.0D;
 
-    private static boolean started;
-    private static int ticksInWorld;
-
     private final List<Exhibit> exhibits;
-    private int page;
-    private int age;
 
     private CreatureGallery(List<Exhibit> exhibits) {
         super(Component.empty());
         this.exhibits = exhibits;
     }
 
-    public static void register() {
-        if (Boolean.getBoolean("abyssalcraft.gallery")) ClientHooksCompat.queueClientTick(CreatureGallery::open);
-    }
-
-    private static void open() {
+    static List<Gallery.Picture> pictures() {
         Minecraft minecraft = Minecraft.getInstance();
-        if (!started && minecraft.screen instanceof TitleScreen) {
-            started = true;
-            minecraft.getWindow().setWindowed(1600, 960);
-            ClientDevCompat.createFlatWorld("gallery");
-        } else if (minecraft.player != null && ++ticksInWorld == 60) {
-            minecraft.setScreen(new CreatureGallery(exhibits(minecraft)));
+        List<Exhibit> exhibits = exhibits(minecraft);
+        List<Gallery.Picture> pictures = new ArrayList<>();
+        for (int start = 0; start < exhibits.size(); start += PAGE) {
+            List<Exhibit> page = exhibits.subList(start, Math.min(start + PAGE, exhibits.size()));
+            pictures.add(new Gallery.Picture("page", 25, List.of(() -> minecraft.setScreen(new CreatureGallery(page)))));
         }
+        return pictures;
     }
 
     private static List<Exhibit> exhibits(Minecraft minecraft) {
@@ -133,17 +116,7 @@ public final class CreatureGallery extends Screen {
 
     @Override
     public void tick() {
-        List<Exhibit> shown = exhibits.subList(page * PAGE, Math.min((page + 1) * PAGE, exhibits.size()));
-        shown.forEach(Exhibit::tick);
-        if (++age < TICKS_PER_PAGE) return;
-        age = 0;
-        Screenshot.grab(minecraft.gameDirectory, "gallery_%02d.png".formatted(page), minecraft.getMainRenderTarget(),
-            message -> {});
-        if (++page * PAGE >= exhibits.size()) {
-            ModInfo.LOGGER.info("Saved {} pages of the gallery", page);
-            minecraft.stop();
-            page = 0;
-        }
+        exhibits.forEach(Exhibit::tick);
     }
 
     @Override
@@ -151,8 +124,8 @@ public final class CreatureGallery extends Screen {
         graphics.fill(0, 0, width, height, 0xFF8090A0);
         int cellWidth = width / COLUMNS;
         int cellHeight = height / ROWS;
-        for (int index = 0; index < PAGE && page * PAGE + index < exhibits.size(); index++) {
-            Exhibit exhibit = exhibits.get(page * PAGE + index);
+        for (int index = 0; index < exhibits.size(); index++) {
+            Exhibit exhibit = exhibits.get(index);
             int x = index % COLUMNS * cellWidth;
             int y = index / COLUMNS * cellHeight;
             graphics.renderOutline(x, y, cellWidth, cellHeight, 0xFF405060);

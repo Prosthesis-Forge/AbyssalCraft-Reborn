@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -72,8 +73,10 @@ final class LanguageCheck {
         for (String key : texts.keySet()) problems.require(reference.has(key), name + " has the unknown key " + key);
     }
 
+    /** The placeholders in their order. Those with a number may stand anywhere. */
     private static List<String> placeholders(String text) {
-        return PLACEHOLDER.matcher(text).results().map(MatchResult::group).toList();
+        return PLACEHOLDER.matcher(text).results().map(MatchResult::group)
+            .sorted(Comparator.comparing(placeholder -> placeholder.contains("$") ? placeholder : "")).toList();
     }
 
     private void names(ResourceFiles files) {

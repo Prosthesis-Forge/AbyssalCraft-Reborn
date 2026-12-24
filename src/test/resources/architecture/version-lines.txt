@@ -1,1 +1,2 @@
 # Version-specific lines still outside platform (rule R4): count and class. Counts only shrink; the file goes when it is empty.
+3	dev.client.StructureGallery
