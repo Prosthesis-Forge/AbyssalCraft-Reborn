@@ -195,10 +195,11 @@ public final class RitualFixture {
 
         BlockPos far = pos.offset(100000, 0, 0);
         BiomeRitualTasks tasks = BiomeRitualTasks.get(level);
+        int left = tasks.size();
         tasks.add(Kind.PURGING, level, far, 3);
         int waiting = tasks.size();
         for (int tick = 0; tick < waiting; tick++) BiomeRitualTasks.tick(level.getServer());
-        require(waiting > 0 && tasks.size() == waiting && !level.getChunkSource().hasChunk(far.getX() >> 4, far.getZ() >> 4),
+        require(waiting > left && tasks.size() == waiting && !level.getChunkSource().hasChunk(far.getX() >> 4, far.getZ() >> 4),
             "a ritual loads land that nobody sees");
     }
 
@@ -208,9 +209,11 @@ public final class RitualFixture {
         level.setBlockAndUpdate(pos, before.defaultBlockState());
         require(BiomeRitualTasks.canStart(kind, level, pos), "no land for " + kind);
         BiomeRitualTasks tasks = BiomeRitualTasks.get(level);
+        // The restarted world still remembers the land that the first run left waiting.
+        int left = tasks.size();
         tasks.add(kind, level, pos, 3);
-        for (int tick = tasks.size(); tick > 0; tick--) BiomeRitualTasks.tick(level.getServer());
-        require(tasks.size() == 0, kind + " did not finish");
+        for (int tick = 0; tick < LONGEST && tasks.size() > left; tick++) BiomeRitualTasks.tick(level.getServer());
+        require(tasks.size() == left, kind + " did not finish");
         require(level.getBlockState(pos).is(after), kind + " made " + level.getBlockState(pos));
         level.removeBlock(pos, false);
     }
