@@ -5,11 +5,11 @@ public enum EliteKind {
 
     DREADGUARD("dreadguard", 60.0D, 10.0D, 0.23D, 42.0D, 20.0D, 0.0D, 1.0F, 3.0F, true, 0xE60000, 0xCC0000),
     SKELETON_GOLIATH("gskeleton", 60.0D, 10.0D, 0.23D, 42.0D, 0.0D, 0.3D, 1.0F, 4.5F, false, 0xD6D6C9, 0xC6C7AD),
-    REMNANT("remnant", 50.0D, 10.0D, 0.3D, 64.0D, 0.0D, 0.2D, 0.6F, 1.95F, false, 0x133133, 0x342122),
+    REMNANT("remnant", 50.0D, 10.0D, 0.25D, 64.0D, 0.0D, 0.2D, 0.6F, 1.95F, false, 0x133133, 0x342122),
     SHUB_OFFSPRING("shuboffspring", 40.0D, 4.0D, 0.25D, 16.0D, 0.0D, 0.0D, 1.0F, 2.9F, false, 0x2B2929, 0x211F1D),
-    GATEKEEPER_MINION("jzaharminion", 100.0D, 18.0D, 0.28D, 64.0D, 0.0D, 0.2D, 0.8F, 2.7F, false, 0x133133, 0x342122),
+    GATEKEEPER_MINION("jzaharminion", 100.0D, 18.0D, 0.25D, 64.0D, 0.0D, 0.2D, 0.8F, 2.7F, false, 0x133133, 0x342122),
     CHAGAROTH_FIST("chagarothfist", 40.0D, 7.5D, 0.23D, 16.0D, 0.0D, 0.3D, 1.0F, 2.0F, true, 0xE60000, 0xCC0000),
-    CHAGAROTH_SPAWN("chagarothspawn", 30.0D, 8.0D, 0.45D, 16.0D, 0.0D, 0.1D, 0.6F, 0.6F, true, 0xE60000, 0xCC0000),
+    CHAGAROTH_SPAWN("chagarothspawn", 30.0D, 8.0D, 0.16D, 16.0D, 0.0D, 0.1D, 0.6F, 0.6F, true, 0xE60000, 0xCC0000),
     DRAGON_MINION("dragonminion", 30.0D, 8.0D, 0.3D, 16.0D, 0.0D, 0.0D, 8.0F, 3.0F, true, 0x433434, 0x344344);
 
     private final String id;

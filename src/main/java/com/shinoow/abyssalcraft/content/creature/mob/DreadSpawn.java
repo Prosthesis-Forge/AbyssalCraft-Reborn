@@ -32,9 +32,9 @@ public final class DreadSpawn extends DreadMob implements RangedAttackMob {
     private static final int MOST_AT_BIRTH = 4;
 
     enum Size {
-        SMALL(20.0D, 6.0D, 0.3D, 16.0D, 0.0D, 0.0F, 2.0D),
-        GREATER(50.0D, 12.0D, 0.4D, 42.0D, 0.2D, 8.0F, 5.0D),
-        LESSER_BEAST(100.0D, 18.0D, 0.35D, 42.0D, 0.4D, 15.0F, 0.0D);
+        SMALL(20.0D, 6.0D, 0.11D, 16.0D, 0.0D, 0.0F, 2.0D),
+        GREATER(50.0D, 12.0D, 0.14D, 42.0D, 0.2D, 8.0F, 5.0D),
+        LESSER_BEAST(100.0D, 18.0D, 0.12D, 42.0D, 0.4D, 15.0F, 0.0D);
 
         final double health;
         final double damage;

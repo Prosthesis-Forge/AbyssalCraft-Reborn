@@ -5,7 +5,7 @@ public enum BossKind {
 
     CHAGAROTH("chagaroth", 1000.0D, 15.0D, 0.0D, 16.0D, 0.0D, 1.0D, 2.0F, 4.8F, 0xE60000, 0xCC0000),
     JZAHAR("jzahar", 500.0D, 30.0D, 0.25D, 80.0D, 10.0D, 0.0D, 1.5F, 5.7F, 0x133133, 0x342122),
-    SACTHOTH("shadowboss", 300.0D, 15.0D, 0.799D, 160.0D, 0.0D, 0.4D, 1.2F, 3.8F, 0x000000, 0xFFFFFF),
+    SACTHOTH("shadowboss", 300.0D, 15.0D, 0.28D, 160.0D, 0.0D, 0.4D, 1.2F, 3.8F, 0x000000, 0xFFFFFF),
     DRAGON_BOSS("dragonboss", 400.0D, 10.0D, 0.3D, 32.0D, 0.0D, 1.0D, 24.0F, 12.0F, 0x476767, 0x768833);
 
     private final String id;

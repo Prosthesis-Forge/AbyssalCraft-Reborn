@@ -35,7 +35,7 @@ public final class CommonEntities {
         Squid::createAttributes);
     public static final Supplier<EntityType<DreadMob>> DREADLING = monster("dreadling",
         EntityType.Builder.of(DreadMob::new, MobCategory.MONSTER).sized(0.8F, 1.5F).fireImmune(),
-        () -> ACMob.createAttributes(30.0D, 6.0D, 0.7D));
+        () -> ACMob.createAttributes(30.0D, 6.0D, 0.25D));
     public static final Supplier<EntityType<DreadSpawn>> DREAD_SPAWN =
         dreadSpawn("dreadspawn", DreadSpawn.Size.SMALL, 0.6F);
     public static final Supplier<EntityType<DreadSpawn>> GREATER_DREAD_SPAWN =
@@ -50,10 +50,10 @@ public final class CommonEntities {
         shadow("shadowbeast", ShadowMob.Size.BEAST, 1.0F, 2.8F);
     public static final Supplier<EntityType<Golem>> ABYSSALNITE_GOLEM = monster("abyssalnite_golem",
         EntityType.Builder.of(Golem::new, MobCategory.MONSTER).sized(0.9F, 1.9F),
-        () -> ACMob.createAttributes(20.0D, 4.0D, 0.35D));
+        () -> ACMob.createAttributes(20.0D, 4.0D, 0.25D));
     public static final Supplier<EntityType<Golem.Dreaded>> DREADED_ABYSSALNITE_GOLEM = monster("dreaded_abyssalnite_golem",
         EntityType.Builder.of(Golem.Dreaded::new, MobCategory.MONSTER).sized(0.9F, 1.9F).fireImmune(),
-        () -> ACMob.createAttributes(20.0D, 4.0D, 0.35D));
+        () -> ACMob.createAttributes(20.0D, 4.0D, 0.25D));
 
     static {
         egg("abyssalzombie", ABYSSAL_ZOMBIE, 0x36A880, 0x052824);

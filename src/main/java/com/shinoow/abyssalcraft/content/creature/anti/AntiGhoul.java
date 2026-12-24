@@ -28,6 +28,6 @@ public class AntiGhoul extends ModeledMob implements AntiEntity {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return createAttributes(45.0D, 5.0D, 0.28D);
+        return createAttributes(45.0D, 5.0D, 0.23D);
     }
 }

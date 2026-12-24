@@ -39,7 +39,7 @@ public class AntiPlayer extends ACMob implements AntiEntity {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return createAttributes(30.0D, 3.0D, 0.30D);
+        return createAttributes(30.0D, 3.0D, 0.25D);
     }
 
     @Override

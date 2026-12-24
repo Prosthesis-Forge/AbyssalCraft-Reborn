@@ -39,7 +39,7 @@ public final class ShadowMob extends ModeledMob {
         }
 
         AttributeSupplier.Builder attributes() {
-            return createAttributes(health, damage, 0.7D)
+            return createAttributes(health, damage, 0.25D)
                 .add(Attributes.FOLLOW_RANGE, sight)
                 .add(Attributes.KNOCKBACK_RESISTANCE, steadiness);
         }
