@@ -1,11 +1,7 @@
 package com.shinoow.abyssalcraft.core.world;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.LinkedHashMap;
-import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -14,64 +10,43 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
 
-/** Persistent per-dimension index of active portal anchors. */
+/** The open portal anchors of a dimension, so that travellers find them without loading chunks. */
 public final class PortalAnchorIndex extends SavedDataCompat {
 
     private static final String DATA_NAME = "abyssalcraft_portal_anchors";
 
-    private final Map<Long, ResourceKey<Level>> destinations = new LinkedHashMap<>();
+    private final Map<BlockPos, ResourceKey<Level>> destinations = new HashMap<>();
 
     public static PortalAnchorIndex get(ServerLevel level) {
         return SavedDataCompat.getOrCreate(level, DATA_NAME, PortalAnchorIndex::new);
     }
 
-    public void register(BlockPos pos, ResourceKey<Level> destination) {
-        ResourceKey<Level> previous = destinations.put(pos.asLong(), destination);
-        if (!destination.equals(previous)) setDirty();
+    public void add(BlockPos pos, ResourceKey<Level> destination) {
+        if (!destination.equals(destinations.put(pos.immutable(), destination))) setDirty();
     }
 
-    public void unregister(BlockPos pos) {
-        if (destinations.remove(pos.asLong()) != null) setDirty();
+    public void remove(BlockPos pos) {
+        if (destinations.remove(pos) != null) setDirty();
     }
 
-    /** Find the nearest active anchor whose portal returns to {@code sourceDimension}. */
-    public Optional<BlockPos> findNearestReturnAnchor(ServerLevel level,
-                                                       ResourceKey<Level> sourceDimension,
-                                                       double targetX,
-                                                       double targetZ) {
-        List<Long> candidates = destinations.entrySet().stream()
-            .filter(entry -> entry.getValue().equals(sourceDimension))
-            .map(Map.Entry::getKey)
-            .sorted(Comparator.comparingDouble(packed -> horizontalDistance(BlockPos.of(packed), targetX, targetZ)))
-            .toList();
-        List<Long> stale = new ArrayList<>();
-        for (long packed : candidates) {
-            BlockPos pos = BlockPos.of(packed);
-            if (level.getBlockEntity(pos) instanceof ReturnAnchor anchor && anchor.returnsTo(sourceDimension)) {
-                removeStale(stale);
-                return Optional.of(pos);
+    /** The nearest anchor to {@code target} that leads to {@code destination}, or null if none is within {@code range}. */
+    public BlockPos nearest(BlockPos target, ResourceKey<Level> destination, int range) {
+        BlockPos nearest = null;
+        double shortest = (double) range * range;
+        for (Map.Entry<BlockPos, ResourceKey<Level>> anchor : destinations.entrySet()) {
+            double x = anchor.getKey().getX() - target.getX();
+            double z = anchor.getKey().getZ() - target.getZ();
+            double distance = x * x + z * z;
+            if (distance <= shortest && destination.equals(anchor.getValue())) {
+                shortest = distance;
+                nearest = anchor.getKey();
             }
-            stale.add(packed);
         }
-        removeStale(stale);
-        return Optional.empty();
-    }
-
-    private static double horizontalDistance(BlockPos pos, double x, double z) {
-        double dx = pos.getX() + 0.5D - x;
-        double dz = pos.getZ() + 0.5D - z;
-        return dx * dx + dz * dz;
-    }
-
-    private void removeStale(List<Long> stale) {
-        if (!stale.isEmpty()) {
-            stale.forEach(destinations::remove);
-            setDirty();
-        }
+        return nearest;
     }
 
     @Override
@@ -79,7 +54,7 @@ public final class PortalAnchorIndex extends SavedDataCompat {
         DataWriter.ListWriter anchors = out.list("Anchors");
         destinations.forEach((position, destination) -> {
             DataWriter anchor = anchors.add();
-            anchor.putLong("Position", position);
+            anchor.putPos("Position", position);
             anchor.putString("Destination", destination.location().toString());
         });
     }
@@ -88,8 +63,9 @@ public final class PortalAnchorIndex extends SavedDataCompat {
     public void loadData(DataReader in) {
         for (DataReader anchor : in.list("Anchors")) {
             ResourceLocation destination = ResourceLocation.tryParse(anchor.getString("Destination"));
-            if (destination == null) continue;
-            destinations.put(anchor.getLong("Position", 0L), ResourceKey.create(Registries.DIMENSION, destination));
+            BlockPos position = anchor.getPos("Position");
+            if (destination == null || position == null) continue;
+            destinations.put(position, ResourceKey.create(Registries.DIMENSION, destination));
         }
     }
 }

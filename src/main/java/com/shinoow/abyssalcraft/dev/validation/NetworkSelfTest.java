@@ -7,6 +7,7 @@ import java.util.UUID;
 import com.shinoow.abyssalcraft.content.creature.block.DemonBlocks;
 import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
+import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.core.energy.network.DisruptionMessage;
@@ -27,10 +28,11 @@ import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
-import com.shinoow.abyssalcraft.content.equipment.network.StaffOfRendingMessage;
+import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import io.netty.buffer.Unpooled;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
@@ -70,7 +72,7 @@ public final class NetworkSelfTest {
         List<NetworkChannel.ACPacket> samples = List.of(
             new FireMessage(from),
             new ToggleStateMessage(from),
-            new StaffOfRendingMessage(42, InteractionHand.OFF_HAND),
+            new RendMessage(42, InteractionHand.OFF_HAND),
             new StaffModeMessage(),
             new SpiritTabletMessage(1, 2, true, false),
             new OpenSpellbookMessage(),
@@ -124,7 +126,8 @@ public final class NetworkSelfTest {
     }
 
     private static long lineGradient(StaffOfRendingItem staff) {
-        return (long) staff.lineStartColor() << 32 | staff.lineEndColor() & 0xFFFFFFFFL;
+        Rending rending = staff.rending(ItemStack.EMPTY);
+        return (long) rending.lineStartColor() << 32 | rending.lineEndColor() & 0xFFFFFFFFL;
     }
 
     private static void require(boolean condition, String message) {

@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "block.FireBlockInvoker",
+    "world.EntityFallMixin",
     "world.MineshaftCorridorMixin",
     "world.StrongholdPortalRoomMixin",
     "world.StructurePieceMixin",

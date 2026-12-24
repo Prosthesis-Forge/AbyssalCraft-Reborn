@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.content.world.portal;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -15,38 +15,45 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import com.shinoow.abyssalcraft.core.world.DimensionChoice;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 
-/** Tiered Gateway Key with a persistent, server-validated target dimension. */
+/** Opens portals along the routes of its tier. The silver key also opens and closes portal anchors. */
 public final class GatewayKeyItem extends ItemCompat {
 
-    private static final String DESTINATION_KEY = "GatewayDestination";
+    private final int tier;
 
-    private final int gatewayTier;
-
-    public GatewayKeyItem(int gatewayTier) {
+    public GatewayKeyItem(int tier) {
         super(new Item.Properties().stacksTo(1));
-        if (gatewayTier < 0 || gatewayTier > 3) {
-            throw new IllegalArgumentException("Gateway Key tier must be in [0, 3]");
-        }
-        this.gatewayTier = gatewayTier;
+        this.tier = tier;
     }
 
-    public int gatewayTier() {
-        return gatewayTier;
+    /** Where the key leads from this level, or null if there is no way. */
+    public DimensionData destination(ItemStack key, Level level) {
+        DimensionData chosen = DimensionChoice.current(key, choices(level));
+        return chosen != null && DimensionDataRegistry.instance().isConnected(level.dimension(), chosen.dimension(), tier)
+            ? chosen : null;
+    }
+
+    /** What the key can be set to. The silver key offers every dimension, because unchained anchors know no routes. */
+    private List<DimensionData> choices(Level level) {
+        DimensionDataRegistry registry = DimensionDataRegistry.instance();
+        List<DimensionData> reachable = registry.reachableFrom(level.dimension(), tier);
+        if (!isSilver()) return reachable;
+        List<DimensionData> choices = new ArrayList<>(reachable);
+        registry.others(level.dimension()).stream().filter(data -> !reachable.contains(data)).forEach(choices::add);
+        return choices;
     }
 
     @Override
     protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
-        ItemStack key = player.getItemInHand(hand);
         if (!player.isShiftKeyDown()) return InteractionResult.PASS;
-        if (!level.isClientSide()) cycleAndNotify(key, player);
+        if (!level.isClientSide()) changeDestination(player.getItemInHand(hand), level, player);
         return InteractionCompat.success(level);
     }
 
@@ -54,68 +61,66 @@ public final class GatewayKeyItem extends ItemCompat {
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null) return InteractionResult.PASS;
+        if (!(context.getLevel() instanceof ServerLevel level)) return InteractionCompat.success(context.getLevel());
+        ItemStack key = context.getItemInHand();
         if (player.isShiftKeyDown()) {
-            if (!context.getLevel().isClientSide()) cycleAndNotify(context.getItemInHand(), player);
-            return InteractionCompat.success(context.getLevel());
-        }
-        if (!(context.getLevel() instanceof ServerLevel server)) {
-            return InteractionResult.sidedSuccess(true);
-        }
-        ResourceKey<Level> destination = selectedDestination(context.getItemInHand());
-        DimensionDataRegistry registry = DimensionDataRegistry.instance();
-        if (destination.equals(server.dimension())
-            || !registry.areDimensionsConnected(server.dimension(), destination, gatewayTier)) {
-            player.displayClientMessage(Component.translatable("message.abyssalcraft.portal.incompatible"), true);
-            return InteractionResult.FAIL;
-        }
-        DimensionPortal portal = MiscEntities.PORTAL.get().create(server);
-        if (portal == null) return InteractionResult.FAIL;
-        portal.setDestination(destination);
-        portal.moveTo(context.getClickedPos().getX() + 0.5D,
-            context.getClickedPos().getY() + 1.0D,
-            context.getClickedPos().getZ() + 0.5D);
-        return server.addFreshEntity(portal) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
-    }
-
-    public ResourceKey<Level> selectedDestination(ItemStack stack) {
-        DimensionDataRegistry registry = DimensionDataRegistry.instance();
-        return registry.parseRegisteredDimension(ItemDataCompat.getString(stack, DESTINATION_KEY))
-            .filter(destination -> registry.isGatewayKeyDestination(destination, gatewayTier))
-            .orElseGet(() -> registry.gatewayKeyDestinations(gatewayTier).stream()
-                .findFirst().map(DimensionData::dimension).orElse(Level.OVERWORLD));
-    }
-
-    private ResourceKey<Level> cycleDestination(ItemStack stack) {
-        List<DimensionData> dimensions = DimensionDataRegistry.instance().gatewayKeyDestinations(gatewayTier);
-        if (dimensions.isEmpty()) return Level.OVERWORLD;
-        ResourceKey<Level> current = selectedDestination(stack);
-        int currentIndex = -1;
-        for (int i = 0; i < dimensions.size(); i++) {
-            if (dimensions.get(i).dimension().equals(current)) {
-                currentIndex = i;
-                break;
+            changeDestination(key, level, player);
+        } else if (isSilver() && level.getBlockEntity(context.getClickedPos()) instanceof PortalAnchorBlockEntity anchor) {
+            toggle(anchor, key, level, player);
+        } else {
+            DimensionData destination = destination(key, level);
+            if (destination == null) {
+                notify(player, "no_way");
+            } else {
+                DimensionPortal.open(MiscEntities.PORTAL.get(), level, context.getClickedPos(), destination.dimension());
+                player.displayClientMessage(Component.translatable(destination.displayKey()), true);
             }
         }
-        int nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % dimensions.size();
-        ResourceKey<Level> destination = dimensions.get(nextIndex).dimension();
-        ItemDataCompat.putString(stack, DESTINATION_KEY, destination.location().toString());
-        return destination;
+        return InteractionCompat.success(level);
     }
 
-    private void cycleAndNotify(ItemStack stack, Player player) {
-        ResourceKey<Level> destination = cycleDestination(stack);
-        DimensionDataRegistry.instance().get(destination).ifPresent(data ->
-            player.displayClientMessage(Component.translatable(data.displayKey()), true));
+    private boolean isSilver() {
+        return tier == DimensionDataRegistry.HIGHEST_TIER;
+    }
+
+    private void changeDestination(ItemStack key, Level level, Player player) {
+        DimensionData chosen = DimensionChoice.next(key, choices(level));
+        if (chosen == null) {
+            notify(player, "no_way");
+        } else {
+            player.displayClientMessage(Component.translatable(chosen.displayKey()), true);
+        }
+    }
+
+    private void toggle(PortalAnchorBlockEntity anchor, ItemStack key, ServerLevel level, Player player) {
+        if (anchor.isOpen()) {
+            anchor.close();
+            notify(player, "deactivated");
+            return;
+        }
+        DimensionData destination = anchor.isUnchained()
+            ? DimensionChoice.current(key, choices(level)) : destination(key, level);
+        if (destination == null) {
+            notify(player, "no_way");
+            return;
+        }
+        anchor.open(destination.dimension());
+        notify(player, "activated");
+    }
+
+    private static void notify(Player player, String message) {
+        player.displayClientMessage(Component.translatable("message.abyssalcraft.portal." + message), true);
     }
 
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.tier", gatewayTier)
-            .withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.cycle")
-            .withStyle(ChatFormatting.GRAY));
-        DimensionDataRegistry.instance().get(selectedDestination(stack)).ifPresent(data ->
+        tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.tier", tier).withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.cycle").withStyle(ChatFormatting.GRAY));
+        if (isSilver()) {
+            tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.anchor").withStyle(ChatFormatting.GRAY));
+        }
+        DimensionChoice.stored(stack).ifPresent(destination ->
             tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.destination",
-                Component.translatable(data.displayKey())).withStyle(ChatFormatting.AQUA)));
+                Component.translatable(destination.displayKey())).withStyle(ChatFormatting.AQUA)));
     }
 }

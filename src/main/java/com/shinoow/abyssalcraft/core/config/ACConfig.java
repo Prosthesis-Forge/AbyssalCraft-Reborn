@@ -35,7 +35,8 @@ public final class ACConfig {
     public static Supplier<Boolean> keepLoaded3;
     public static Supplier<Boolean> keepLoaded4;
     public static Supplier<Integer> portalCooldown;
-    public static Supplier<Integer> startDimension;
+    public static Supplier<Boolean> darkness;
+    public static Supplier<String> startDimension;
 
     // mobs
     public static Supplier<Boolean> demonAnimalFire;
@@ -240,6 +241,8 @@ public final class ACConfig {
                 .defineBool("night_vision_everywhere", true);
         no_potion_clouds = b.comment("Toggles whether or not victims dying to the Coralium Plague and Dread Plague create potion clouds on death (can save performance if disabled).")
                 .defineBool("no_potion_clouds", false);
+        darkness = b.comment("Whether the Darklands blind players who wear no helmet of the mod.")
+                .defineBool("darkness", true);
         vanilla_handling = b.comment("Toggles if the Gateway Key should support creating portals to The Nether and The End along with performing rituals there.\n[Changes take effect after a Minecraft restart]")
                 .defineBool("vanilla_handling", true);
         b.pop();
@@ -255,8 +258,8 @@ public final class ACConfig {
                 .defineBool("keep_loaded4", false);
         portalCooldown = b.comment("Cooldown after using a portal, increasing the value increases the delay until you can teleport again. Measured in ticks (20 ticks = 1 second).\n[range: 10 ~ 300, default: 200]")
                 .defineInt("portal_cooldown", 200, 10, 300);
-        startDimension = b.comment("The dimension ID of the dimension where you make the portal to the Abyssal Wastelands.")
-                .defineInt("start_dimension", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+        startDimension = b.comment("The dimension from which portals lead to the Abyssal Wasteland.")
+                .defineString("start_dimension", "minecraft:overworld");
         b.pop();
 
         b.push("mobs");
@@ -496,7 +499,7 @@ public final class ACConfig {
         b.pop();
 
                 b.push("complex");
-                startDimensionColors = b.comment("First portal dimension RGB color.")
+                startDimensionColors = b.comment("Color of portals to the start dimension, if it is a dimension of another mod.")
                         .defineIntList("start_dimension_colors", List.of(255, 255, 255));
                 interdimensionalCageBlacklist = b.defineStringList("interdimensional_cage_blacklist", List.of());
                 itemTransportBlacklist = b.defineStringList("item_transport_blacklist", List.of());

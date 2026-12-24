@@ -1,6 +1,8 @@
 package com.shinoow.abyssalcraft.content.world.portal;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -15,7 +17,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Low portal pedestal. The Silver Key is its only activation interaction. */
+/** A low pedestal that holds a portal. The silver key opens and closes it. */
 public final class PortalAnchorBlock extends Block implements EntityBlock {
 
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
@@ -27,6 +29,13 @@ public final class PortalAnchorBlock extends Block implements EntityBlock {
         super(properties);
         this.unchained = unchained;
         registerDefaultState(stateDefinition.any().setValue(ACTIVE, false));
+    }
+
+    /** Puts an open anchor in the world. */
+    public static void build(ServerLevel level, BlockPos pos, ResourceKey<Level> destination, boolean unchained) {
+        PortalAnchorBlock block = (unchained ? PortalBlocks.UNCHAINED_PORTAL_ANCHOR : PortalBlocks.PORTAL_ANCHOR).get();
+        level.setBlockAndUpdate(pos, block.defaultBlockState());
+        if (level.getBlockEntity(pos) instanceof PortalAnchorBlockEntity anchor) anchor.open(destination);
     }
 
     public boolean isUnchained() {
@@ -62,7 +71,7 @@ public final class PortalAnchorBlock extends Block implements EntityBlock {
                          boolean movedByPiston) {
         if (state.getBlock() != newState.getBlock()
             && level.getBlockEntity(pos) instanceof PortalAnchorBlockEntity anchor) {
-            anchor.removePortal(false);
+            anchor.removePortal();
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

@@ -11,7 +11,6 @@ import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalB
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
-import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
@@ -45,14 +44,13 @@ public final class RendingPedestalSelfTest {
             "Rending Pedestal did not pull exactly 20 PE per tick");
 
         ItemStack staffStack = new ItemStack(RitualItems.STAFF_OF_RENDING.get());
-        StaffOfRendingItem staff = (StaffOfRendingItem) staffStack.getItem();
         for (RendingEnergyType type : RendingEnergyType.values()) {
-            staff.setEnergy(staffStack, type, type.threshold() + 7);
+            type.set(staffStack, type.threshold() + 7);
         }
         pedestal.setItem(RendingPedestalBlockEntity.SLOT_STAFF, staffStack);
         pedestal.drainStaffLedgers();
         for (RendingEnergyType type : RendingEnergyType.values()) {
-            require(staff.getEnergy(staffStack, type) == 0
+            require(type.get(staffStack) == 0
                 && pedestal.getRendingEnergy(type) == type.threshold() + 7,
                 "Staff ledger transfer failed for " + type);
         }

@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft;
 
+import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
 import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
 import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
@@ -24,6 +26,7 @@ public final class AbyssalCraft {
         EnergyStructures.bootstrap();
         Rituals.bootstrap();
         WorldRituals.bootstrap();
+        DimensionTeleport.setAnchorBuilder(PortalAnchorBlock::build);
         Spells.bootstrap();
         NetworkMessages.register();
     }

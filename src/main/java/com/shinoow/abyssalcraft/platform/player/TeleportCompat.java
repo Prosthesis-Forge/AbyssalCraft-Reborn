@@ -18,6 +18,15 @@ public final class TeleportCompat {
 
     private TeleportCompat() {}
 
+    /** Whether an entity may change dimensions at all. The bosses of the game may not. */
+    public static boolean canTravel(Entity entity) {
+        //? if >=1.21 {
+        /*return entity.canUsePortal(false);
+        *///?} else {
+        return entity.isAlive() && !entity.isPassenger() && entity.canChangeDimensions();
+        //?}
+    }
+
     /**
      * Move {@code entity} to {@code dest} at ({@code x},{@code y},{@code z}), preserving its rotation and
      * zeroing momentum. Returns the entity instance living in the destination level (a fresh copy for

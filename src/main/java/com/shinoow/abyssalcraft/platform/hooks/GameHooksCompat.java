@@ -8,6 +8,8 @@ import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
+import com.shinoow.abyssalcraft.content.world.Omothol;
+import com.shinoow.abyssalcraft.content.world.darklands.DarklandsGloom;
 import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
@@ -26,6 +28,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.event.entity.EntityEvent;
+import net.minecraftforge.event.entity.EntityTeleportEvent;
 import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
@@ -39,6 +42,7 @@ import net.minecraftforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -94,11 +98,21 @@ public final class GameHooksCompat {
         EventBuses.game().addListener((BlockEvent.BlockToolModificationEvent event) -> onToolModification(event));
         EventBuses.game().addListener((PlayerSetSpawnEvent event) -> onSetSpawn(event));
         EventBuses.game().addListener(GameHooksCompat::onSleep);
+        EventBuses.game().addListener((EntityTeleportEvent.EnderPearl event) -> {
+            if (Omothol.holds(event.getPlayer(), event.getAttackDamage())) event.setCanceled(true);
+        });
+        EventBuses.game().addListener((EntityTeleportEvent.EnderEntity event) -> {
+            if (Omothol.holds(event.getEntityLiving(), 0.0F)) event.setCanceled(true);
+        });
+        EventBuses.game().addListener((EntityTeleportEvent.ChorusFruit event) -> {
+            if (Omothol.holds(event.getEntityLiving(), 0.0F)) event.setCanceled(true);
+        });
         //? if forge {
         EventBuses.game().addListener((TickEvent.PlayerTickEvent event) -> {
             if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player) {
                 KnowledgeHooks.onPlayerTick(player);
                 ArmorEffects.tick(player);
+                DarklandsGloom.tick(player);
             }
         });
         //?} else {
@@ -106,6 +120,7 @@ public final class GameHooksCompat {
             if (event.getEntity() instanceof ServerPlayer player) {
                 KnowledgeHooks.onPlayerTick(player);
                 ArmorEffects.tick(player);
+                DarklandsGloom.tick(player);
             }
         });
         *///?}

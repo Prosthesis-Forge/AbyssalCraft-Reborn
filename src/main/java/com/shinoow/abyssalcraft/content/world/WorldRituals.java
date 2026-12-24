@@ -5,17 +5,16 @@ import com.shinoow.abyssalcraft.content.world.structure.StructureLayout;
 import com.shinoow.abyssalcraft.content.world.structure.OmotholBuildings;
 import com.shinoow.abyssalcraft.content.world.structure.JzaharTemple;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
+import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
 import com.shinoow.abyssalcraft.content.world.portal.GatewayKeyItem;
-import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlockEntity;
-import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
+import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
 import com.shinoow.abyssalcraft.core.ritual.ManifestRitual;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehavior;
 import com.shinoow.abyssalcraft.core.ritual.RitualBehaviorRegistry;
 import com.shinoow.abyssalcraft.core.ritual.RitualHost;
-import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
+import com.shinoow.abyssalcraft.core.world.DimensionData;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -38,33 +37,22 @@ public final class WorldRituals {
         @Override
         public boolean canStart(ManifestRitual ritual, Level level, BlockPos altar,
                                 Player player, RitualHost host) {
-            if (!(level instanceof ServerLevel server)
-                || !(host.ritualCenter().getItem() instanceof GatewayKeyItem key)) return false;
-            ResourceKey<Level> destination = key.selectedDestination(host.ritualCenter());
-            return !destination.equals(server.dimension())
-                && DimensionDataRegistry.instance().areDimensionsConnected(
-                    server.dimension(), destination, key.gatewayTier());
+            ItemStack stack = host.ritualCenter();
+            return stack.getItem() instanceof GatewayKeyItem key && key.destination(stack, level) != null;
         }
 
         @Override
         public void complete(ManifestRitual ritual, Level level, BlockPos altar,
                              Player player, RitualHost host) {
-            if (!(level instanceof ServerLevel server)
-                || !(host.ritualCenter().getItem() instanceof GatewayKeyItem key)) {
-                throw new IllegalStateException("Portal ritual lost its Gateway Key");
-            }
-            ItemStack returnedKey = host.ritualCenter().copy();
-            ResourceKey<Level> destination = key.selectedDestination(returnedKey);
-            int tier = key.gatewayTier();
+            ItemStack stack = host.ritualCenter().copy();
+            if (!(level instanceof ServerLevel server) || !(stack.getItem() instanceof GatewayKeyItem key)) return;
+            DimensionData destination = key.destination(stack, level);
+            if (destination == null) return;
             for (BlockPos pedestal : host.ritualPedestalPositions()) {
-                server.setBlock(pedestal, EnergyBlocks.MONOLITH_PILLAR.get().defaultBlockState(), 3);
+                server.setBlockAndUpdate(pedestal, EnergyBlocks.MONOLITH_PILLAR.get().defaultBlockState());
             }
-            server.setBlock(altar, PortalBlocks.PORTAL_ANCHOR.get().defaultBlockState(), 3);
-            if (!(server.getBlockEntity(altar) instanceof PortalAnchorBlockEntity anchor)
-                || anchor.toggle(player, destination, tier) != PortalAnchorBlockEntity.ActivationResult.ACTIVATED) {
-                throw new IllegalStateException("Portal Anchor failed to activate");
-            }
-            if (!player.addItem(returnedKey)) player.drop(returnedKey, false);
+            PortalAnchorBlock.build(server, altar, destination.dimension(), false);
+            if (!player.addItem(stack)) player.drop(stack, false);
         }
     }
 
@@ -79,7 +67,9 @@ public final class WorldRituals {
         @Override
         public void complete(ManifestRitual ritual, Level level, BlockPos altar,
                              Player player, RitualHost host) {
-            if (level instanceof ServerLevel server) StructureLayout.build(server, JzaharTemple.ORIGIN, JzaharTemple::layout);
+            if (!(level instanceof ServerLevel server)) return;
+            StructureLayout.build(server, JzaharTemple.ORIGIN, JzaharTemple::layout);
+            RitualAltarFormation.create(server, altar);
         }
     }
 

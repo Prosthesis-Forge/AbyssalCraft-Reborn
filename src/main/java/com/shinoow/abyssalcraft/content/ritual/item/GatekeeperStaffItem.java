@@ -2,18 +2,8 @@ package com.shinoow.abyssalcraft.content.ritual.item;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
-import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemCompat;
-import com.shinoow.abyssalcraft.core.world.DimensionData;
-import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
-
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,10 +14,19 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-/** The legacy Gatekeeper Staff: cycles any registered destination and places one-use portals. */
-public final class GatekeeperStaffItem extends ItemCompat {
+import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
+import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.content.equipment.Rending;
+import com.shinoow.abyssalcraft.core.world.DimensionChoice;
+import com.shinoow.abyssalcraft.core.world.DimensionData;
+import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
-    private static final String DESTINATION = "Destination";
+/** Opens single-use portals to any dimension. In its other mode, it rends like the strongest staff of rending. */
+public final class GatekeeperStaffItem extends ItemCompat implements Rending.Tool {
+
     private static final String MODE = "Mode";
 
     public GatekeeperStaffItem() {
@@ -35,68 +34,60 @@ public final class GatekeeperStaffItem extends ItemCompat {
     }
 
     @Override
+    public Rending rending(ItemStack stack) {
+        return ItemDataCompat.getInt(stack, MODE, 0) == 1 ? Rending.OMOTHOL : null;
+    }
+
+    /** Switches between portals and attacks, and names the new mode. */
+    public Component changeMode(ItemStack stack) {
+        ItemDataCompat.putInt(stack, MODE, rending(stack) == null ? 1 : 0);
+        return modeName(stack);
+    }
+
+    private Component modeName(ItemStack stack) {
+        return Component.translatable("tooltip.abyssalcraft.gatekeeper_staff.mode",
+            Component.translatable("tooltip.abyssalcraft.gatekeeper_staff." + (rending(stack) == null ? "portal" : "attack")));
+    }
+
+    @Override
     protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide() && !player.isShiftKeyDown()) {
-            ACNetwork.sendToServer(new StaffModeMessage());
-        } else if (!level.isClientSide() && player.isShiftKeyDown()) {
-            List<DimensionData> choices = DimensionDataRegistry.instance().availableForGatewayTier(3, true);
-            if (!choices.isEmpty()) {
-                int index = selectedIndex(stack, choices);
-                DimensionData next = choices.get((index + 1) % choices.size());
-                ItemDataCompat.putString(stack, DESTINATION, next.dimension().location().toString());
-                player.displayClientMessage(Component.translatable(next.displayKey()), true);
-            }
-        }
+        ItemStack staff = player.getItemInHand(hand);
+        Rending rending = rending(staff);
+        if (rending != null) return rending.use(level, player, hand);
+        if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!level.isClientSide()) changeDestination(staff, level, player);
         return InteractionCompat.success(level);
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (!(context.getLevel() instanceof ServerLevel level) || context.getPlayer() == null) {
-            return InteractionCompat.success(context.getLevel());
+        Player player = context.getPlayer();
+        ItemStack staff = context.getItemInHand();
+        if (player == null || rending(staff) != null) return InteractionResult.PASS;
+        if (!(context.getLevel() instanceof ServerLevel level)) return InteractionCompat.success(context.getLevel());
+        if (player.isShiftKeyDown()) {
+            changeDestination(staff, level, player);
+        } else {
+            DimensionData destination = DimensionChoice.current(staff, DimensionDataRegistry.instance().others(level.dimension()));
+            DimensionPortal.open(MiscEntities.SINGLE_PORTAL.get(), level, context.getClickedPos(), destination.dimension());
+            player.displayClientMessage(Component.translatable(destination.displayKey()), true);
         }
-        ResourceKey<Level> target = DimensionDataRegistry.instance()
-            .parseRegisteredDimension(ItemDataCompat.getString(context.getItemInHand(), DESTINATION))
-            .orElse(null);
-        if (target == null || target.equals(level.dimension())) {
-            context.getPlayer().displayClientMessage(
-                Component.translatable("message.portalplacer.error.2"), true);
-            return InteractionResult.FAIL;
-        }
-        DimensionPortal portal = MiscEntities.SINGLE_PORTAL.get().create(level);
-        if (portal == null) return InteractionResult.FAIL;
-        portal.setDestination(target);
-        portal.moveTo(context.getClickedPos().getX() + 0.5D,
-            context.getClickedPos().getY() + 1.0D,
-            context.getClickedPos().getZ() + 0.5D);
-        return level.addFreshEntity(portal) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+        return InteractionCompat.success(level);
+    }
+
+    private static void changeDestination(ItemStack staff, Level level, Player player) {
+        DimensionData chosen = DimensionChoice.next(staff, DimensionDataRegistry.instance().others(level.dimension()));
+        player.displayClientMessage(Component.translatable(chosen.displayKey()), true);
     }
 
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        DimensionDataRegistry.instance()
-            .parseRegisteredDimension(ItemDataCompat.getString(stack, DESTINATION))
-            .flatMap(DimensionDataRegistry.instance()::get)
-            .ifPresent(data -> tooltip.add(Component.translatable(data.displayKey())));
-        tooltip.add(Component.translatable("tooltip.abyssalcraft.gatekeeper_staff.mode", mode(stack)));
-    }
-
-    public int toggleMode(ItemStack stack) {
-        int next = mode(stack) == 0 ? 1 : 0;
-        ItemDataCompat.putInt(stack, MODE, next);
-        return next;
-    }
-
-    public int mode(ItemStack stack) {
-        return ItemDataCompat.getInt(stack, MODE, 0) == 0 ? 0 : 1;
-    }
-
-    private static int selectedIndex(ItemStack stack, List<DimensionData> choices) {
-        String selected = ItemDataCompat.getString(stack, DESTINATION);
-        for (int i = 0; i < choices.size(); i++) {
-            if (choices.get(i).dimension().location().toString().equals(selected)) return i;
+        tooltip.add(modeName(stack));
+        if (rending(stack) != null) {
+            Rending.describe(stack, tooltip);
+        } else {
+            DimensionChoice.stored(stack).ifPresent(destination ->
+                tooltip.add(Component.translatable(destination.displayKey()).withStyle(ChatFormatting.AQUA)));
         }
-        return -1;
     }
 }

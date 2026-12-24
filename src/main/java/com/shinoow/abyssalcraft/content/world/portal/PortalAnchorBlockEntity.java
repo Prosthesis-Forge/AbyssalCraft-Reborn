@@ -2,184 +2,118 @@ package com.shinoow.abyssalcraft.content.world.portal;
 
 import java.util.UUID;
 
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
-import com.shinoow.abyssalcraft.core.world.ReturnAnchor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 
-import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
+import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
+import com.shinoow.abyssalcraft.core.world.ReturnAnchor;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 
-/** Persistent destination and entity linkage for a Portal Anchor. */
+/** Keeps the portal above an open anchor in place. */
 public final class PortalAnchorBlockEntity extends BlockEntityCompat implements ReturnAnchor {
 
+    private static final int CHECK_INTERVAL = 20;
+    private static final int WHITE = 0xFFFFFF;
+
     private ResourceKey<Level> destination;
-    private int color = 0xFFFFFFFF;
-    private UUID portalUuid;
-    private int validationTicks;
+    private UUID portal;
 
     public PortalAnchorBlockEntity(BlockPos pos, BlockState state) {
         super(PortalBlocks.PORTAL_ANCHOR_BE.get(), pos, state);
     }
 
-    public ResourceKey<Level> getDestination() {
-        return destination;
+    /** Whether the anchor may lead to any dimension, not only to those next to its own. */
+    public boolean isUnchained() {
+        return ((PortalAnchorBlock) getBlockState().getBlock()).isUnchained();
+    }
+
+    public boolean isOpen() {
+        return getBlockState().getValue(PortalAnchorBlock.ACTIVE);
     }
 
     @Override
     public boolean returnsTo(ResourceKey<Level> dimension) {
-        return getBlockState().getValue(PortalAnchorBlock.ACTIVE) && dimension.equals(destination);
+        return isOpen() && dimension.equals(destination);
     }
 
-    public int getColor() {
-        return color;
+    /** The colour of the destination. */
+    public int color() {
+        return destination == null ? WHITE
+            : DimensionDataRegistry.instance().get(destination).map(DimensionData::color).orElse(WHITE) & WHITE;
     }
 
-    public UUID getPortalUuid() {
-        return portalUuid;
+    /** Opens the anchor and its portal. */
+    public void open(ResourceKey<Level> destination) {
+        if (!(level instanceof ServerLevel server)) return;
+        this.destination = destination;
+        openPortal(server);
+        PortalAnchorIndex.get(server).add(worldPosition, destination);
+        setOpen(true);
     }
 
-    public ActivationResult toggle(Player player, ResourceKey<Level> requestedDestination,
-                                   int gatewayTier) {
-        if (!(level instanceof ServerLevel server)) return ActivationResult.INVALID_TARGET;
-        if (getBlockState().getValue(PortalAnchorBlock.ACTIVE)) {
-            removePortal(true);
-            return ActivationResult.DEACTIVATED;
-        }
-        DimensionDataRegistry registry = DimensionDataRegistry.instance();
-        boolean includeVanilla = ACConfig.vanilla_handling.get();
-        if (!registry.isAvailableForGatewayTier(requestedDestination, gatewayTier, includeVanilla)
-            || requestedDestination.equals(server.dimension())) {
-            return ActivationResult.INVALID_TARGET;
-        }
-        boolean unchained = isUnchained();
-        if (!unchained && !registry.areDimensionsConnected(
-            server.dimension(), requestedDestination, gatewayTier)) {
-            return ActivationResult.INCOMPATIBLE;
-        }
-        DimensionData data = registry.get(requestedDestination).orElse(null);
-        if (data == null) return ActivationResult.INVALID_TARGET;
-        destination = requestedDestination;
-        color = data.color();
-        if (!spawnPortal(server, unchained)) return ActivationResult.SPAWN_FAILED;
-        server.setBlock(worldPosition, getBlockState().setValue(PortalAnchorBlock.ACTIVE, true), 3);
-        PortalAnchorIndex.get(server).register(worldPosition, destination);
-        sync();
-        return ActivationResult.ACTIVATED;
+    /** Closes the anchor and its portal. */
+    public void close() {
+        removePortal();
+        setOpen(false);
     }
 
-    public void removePortal(boolean updateState) {
-        if (level instanceof ServerLevel server) {
-            Entity linked = portalUuid == null ? null : server.getEntity(portalUuid);
-            if (linked instanceof DimensionPortal) linked.discard();
-            AABB area = new AABB(worldPosition.above()).inflate(0.5D);
-            server.getEntitiesOfClass(DimensionPortal.class, area,
-                portal -> portal.isAnchoredAt(worldPosition)).forEach(Entity::discard);
-            PortalAnchorIndex.get(server).unregister(worldPosition);
-            if (updateState && getBlockState().getBlock() instanceof PortalAnchorBlock
-                && getBlockState().getValue(PortalAnchorBlock.ACTIVE)) {
-                server.setBlock(worldPosition,
-                    getBlockState().setValue(PortalAnchorBlock.ACTIVE, false), 3);
-            }
-        }
-        portalUuid = null;
-        sync();
+    void removePortal() {
+        if (!(level instanceof ServerLevel server)) return;
+        PortalAnchorIndex.get(server).remove(worldPosition);
+        if (portal != null && server.getEntity(portal) instanceof DimensionPortal opened) opened.discard();
+        portal = null;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state,
-                                  PortalAnchorBlockEntity anchor) {
-        if (!(level instanceof ServerLevel server) || !state.getValue(PortalAnchorBlock.ACTIVE)) return;
-        if (++anchor.validationTicks < 20) return;
-        anchor.validationTicks = 0;
-        if (anchor.destination == null
-            || DimensionDataRegistry.instance().get(anchor.destination).isEmpty()) {
-            anchor.removePortal(true);
+    private void setOpen(boolean open) {
+        setChanged();
+        level.setBlock(worldPosition, getBlockState().setValue(PortalAnchorBlock.ACTIVE, open), Block.UPDATE_ALL);
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+    }
+
+    private void openPortal(ServerLevel server) {
+        DimensionPortal opened = DimensionPortal.open(MiscEntities.PORTAL.get(), server, worldPosition, destination);
+        if (opened == null) return;
+        opened.setAnchor(worldPosition, isUnchained());
+        portal = opened.getUUID();
+        setChanged();
+    }
+
+    static void serverTick(Level level, BlockPos pos, BlockState state, PortalAnchorBlockEntity anchor) {
+        if (state.getValue(PortalAnchorBlock.ACTIVE) && level.getGameTime() % CHECK_INTERVAL == 0
+            && level instanceof ServerLevel server) anchor.check(server);
+    }
+
+    private void check(ServerLevel server) {
+        if (destination == null) {
+            close();
             return;
         }
-        PortalAnchorIndex.get(server).register(pos, anchor.destination);
-        Entity linked = anchor.portalUuid == null ? null : server.getEntity(anchor.portalUuid);
-        if (!(linked instanceof DimensionPortal portal)
-            || !portal.isAlive()
-            || !portal.isAnchoredAt(pos)) {
-            anchor.spawnPortal(server, anchor.isUnchained());
-            anchor.sync();
-        }
-    }
-
-    private boolean spawnPortal(ServerLevel server, boolean unchained) {
-        if (destination == null) return false;
-        DimensionPortal portal = MiscEntities.PORTAL.get().create(server);
-        if (portal == null) return false;
-        portal.setDestination(destination).setUnchained(unchained).setAnchor(worldPosition);
-        portal.setPos(worldPosition.getX() + 0.5D, worldPosition.getY() + 1.0D,
-            worldPosition.getZ() + 0.5D);
-        if (!server.addFreshEntity(portal)) return false;
-        portalUuid = portal.getUUID();
-        return true;
-    }
-
-    private boolean isUnchained() {
-        return getBlockState().getBlock() instanceof PortalAnchorBlock anchor && anchor.isUnchained();
-    }
-
-    private void sync() {
-        setChanged();
-        if (level != null) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
-    }
-
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        if (level instanceof ServerLevel server && destination != null
-            && getBlockState().getValue(PortalAnchorBlock.ACTIVE)) {
-            PortalAnchorIndex.get(server).register(worldPosition, destination);
-        }
+        // Entities load after their chunk. Without them, the portal only seems to be gone.
+        if (!server.areEntitiesLoaded(ChunkPos.asLong(worldPosition))) return;
+        if (portal == null || !(server.getEntity(portal) instanceof DimensionPortal opened)
+            || !opened.isAnchoredAt(worldPosition)) openPortal(server);
     }
 
     @Override
     protected void saveData(DataWriter out) {
         if (destination != null) out.putString("Destination", destination.location().toString());
-        out.putInt("Color", color);
-        out.putUuid("Portal", portalUuid);
+        out.putUuid("Portal", portal);
     }
 
     @Override
     protected void loadData(DataReader in) {
-        destination = DimensionDataRegistry.instance()
-            .parseRegisteredDimension(in.getString("Destination")).orElse(null);
-        color = in.getInt("Color", 0xFFFFFFFF);
-        portalUuid = in.getUuid("Portal");
-    }
-
-    public enum ActivationResult {
-        ACTIVATED("message.abyssalcraft.portal.activated"),
-        DEACTIVATED("message.abyssalcraft.portal.deactivated"),
-        INVALID_TARGET("message.abyssalcraft.portal.invalid_target"),
-        INCOMPATIBLE("message.abyssalcraft.portal.incompatible"),
-        SPAWN_FAILED("message.abyssalcraft.portal.spawn_failed");
-
-        private final String translationKey;
-
-        ActivationResult(String translationKey) {
-            this.translationKey = translationKey;
-        }
-
-        public String translationKey() {
-            return translationKey;
-        }
+        destination = DimensionDataRegistry.instance().parse(in.getString("Destination")).orElse(null);
+        portal = in.getUuid("Portal");
     }
 }

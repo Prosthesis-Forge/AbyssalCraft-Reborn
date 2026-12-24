@@ -86,14 +86,15 @@ public class BlackHole extends ACSimpleEntity {
         }
         List<ResourceKey<Level>> candidates = DimensionDataRegistry.instance().values().stream()
             .map(data -> data.dimension())
-            .filter(dimension -> dimension != target.level().dimension())
+            .filter(dimension -> !dimension.equals(level().dimension()))
             .filter(dimension -> !ComplexConfig.blackHoleDimensionBlacklist().contains(dimension.location()))
-            .filter(dimension -> ((ServerLevel) target.level()).getServer().getLevel(dimension) != null)
+            .filter(dimension -> level().getServer().getLevel(dimension) != null)
             .toList();
         if (candidates.isEmpty()) return;
-        target.addEffect(MobEffectCompat.vanillaEffect(MobEffects.DAMAGE_RESISTANCE, 80, 255));
-        target.setPortalCooldown(ACConfig.portalCooldown.get());
-        Entity moved = DimensionTeleport.teleport(target, candidates.get(random.nextInt(candidates.size())));
+        // The same choice for the same creature, which may have to wait until the chunks there are loaded.
+        int choice = Math.floorMod(31 * getId() + target.getId(), candidates.size());
+        if (!(DimensionTeleport.teleport(target, candidates.get(choice)) instanceof LivingEntity moved)) return;
+        moved.addEffect(MobEffectCompat.vanillaEffect(MobEffects.DAMAGE_RESISTANCE, 80, 255));
         moved.setPortalCooldown(ACConfig.portalCooldown.get());
     }
 

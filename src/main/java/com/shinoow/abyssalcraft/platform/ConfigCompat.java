@@ -21,7 +21,7 @@ import net.neoforged.fml.config.ModConfig;
 /** Builds and registers the option files. */
 public final class ConfigCompat {
 
-    public enum ValueType { BOOLEAN, INTEGER, DOUBLE, STRING_LIST, INTEGER_LIST }
+    public enum ValueType { BOOLEAN, INTEGER, DOUBLE, STRING, STRING_LIST, INTEGER_LIST }
 
     public static final class Entry<T> implements Supplier<T> {
         private Type configType = Type.COMMON;
@@ -69,6 +69,7 @@ public final class ConfigCompat {
                     case BOOLEAN -> parseBoolean(text);
                     case INTEGER -> checkedNumber(Integer.parseInt(text.trim()));
                     case DOUBLE -> checkedNumber(Double.parseDouble(text.trim()));
+                    case STRING -> text.trim();
                     case STRING_LIST -> text.isBlank() ? List.of() : List.of(text.split("\\s*,\\s*"));
                     case INTEGER_LIST -> parseIntegerList(text);
                 };
@@ -218,6 +219,12 @@ public final class ConfigCompat {
         public Supplier<Integer> defineInt(String path, int defaultValue, int min, int max) {
             var value = b.defineInRange(path, defaultValue, min, max);
             return add(path, ValueType.INTEGER, value, value::set, defaultValue, min, max);
+        }
+
+        /** Define a text option. */
+        public Supplier<String> defineString(String path, String defaultValue) {
+            var value = b.define(path, defaultValue);
+            return add(path, ValueType.STRING, value, value::set, defaultValue, 0, 0);
         }
 
         /** Define a double option clamped to {@code [min, max]}. */

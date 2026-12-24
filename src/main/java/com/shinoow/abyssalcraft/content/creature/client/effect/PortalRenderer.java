@@ -41,7 +41,7 @@ public final class PortalRenderer extends EntityRenderer<DimensionPortal> {
         float wave = (float) Math.sin(age / 10.0F) * 0.05F;
         float xScale = baseScale * appear * (1.0F + wave);
         float yScale = baseScale * 1.5F * appear * (1.0F - wave);
-        DimensionData data = portal.getDimensionData();
+        DimensionData data = portal.getDestination();
         int color = data == null ? 0xFFFFFFFF : data.color();
 
         poseStack.pushPose();

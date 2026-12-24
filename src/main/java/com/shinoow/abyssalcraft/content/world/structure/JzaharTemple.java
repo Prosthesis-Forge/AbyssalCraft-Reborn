@@ -16,12 +16,12 @@ import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 /** The temple of J'zahar. There is one, always at the same place near the middle of Omothol. */
 public final class JzaharTemple {
 
-    public static final BlockPos ORIGIN = new BlockPos(4, 53, 7);
-    /** The altar at which a ritual calls J'zahar back. */
+    public static final BlockPos ORIGIN = new BlockPos(4, 52, 7);
+    /** The middle of the altar in the last hall, at which a ritual calls J'zahar back. */
     public static final BlockPos ALTAR = new BlockPos(4, 54, 85);
 
     /** The first and last block of the grounds; the floor is the third layer of the templates. */
-    private static final BoundingBox GROUNDS = new BoundingBox(-32, 51, 6, 40, 53, 97);
+    private static final BoundingBox GROUNDS = new BoundingBox(-32, 50, 6, 40, 52, 97);
     private static final int FOUNDATION_AT_EDGE = 4;
     private static final int FOUNDATION_DEEPEST = 16;
 

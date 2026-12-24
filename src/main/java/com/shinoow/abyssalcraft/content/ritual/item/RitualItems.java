@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.ritual.item;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
@@ -33,13 +34,13 @@ public final class RitualItems {
     public static final Supplier<Item> RING_DREADLANDS = tier("ring_dreadlands", 3);
     public static final Supplier<Item> RING_OMOTHOL = tier("ring_omothol", 4);
 
-    public static final Supplier<Item> STAFF_OF_RENDING = staff("staff_of_rending", 0);
+    public static final Supplier<Item> STAFF_OF_RENDING = staff("staff_of_rending", Rending.BASIC);
     public static final Supplier<Item> ABYSSAL_WASTELAND_STAFF_OF_RENDING =
-        staff("abyssal_wasteland_staff_of_rending", 1);
+        staff("abyssal_wasteland_staff_of_rending", Rending.ABYSSAL_WASTELAND);
     public static final Supplier<Item> DREADLANDS_STAFF_OF_RENDING =
-        staff("dreadlands_staff_of_rending", 2);
+        staff("dreadlands_staff_of_rending", Rending.DREADLANDS);
     public static final Supplier<Item> OMOTHOL_STAFF_OF_RENDING =
-        staff("omothol_staff_of_rending", 3);
+        staff("omothol_staff_of_rending", Rending.OMOTHOL);
 
     public static final Supplier<Item> ABYSSAL_WASTELAND_ESSENCE = plain("abyssal_wasteland_essence");
     public static final Supplier<Item> DREADLANDS_ESSENCE = plain("dreadlands_essence");
@@ -64,7 +65,7 @@ public final class RitualItems {
         return ITEMS.register(id, () -> new TieredRitualItem(tier));
     }
 
-    private static Supplier<Item> staff(String id, int tier) {
-        return ITEMS.register(id, () -> new StaffOfRendingItem(tier));
+    private static Supplier<Item> staff(String id, Rending rending) {
+        return ITEMS.register(id, () -> new StaffOfRendingItem(rending));
     }
 }

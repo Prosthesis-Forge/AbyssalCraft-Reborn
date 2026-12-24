@@ -98,7 +98,7 @@ public final class AbyssalCraftClient {
         ClientColorCompat.queueDynamicBlocks((state, level, pos, tintIndex) -> {
             if (tintIndex != 1 || level == null || pos == null) return 0xFFFFFF;
             return level.getBlockEntity(pos) instanceof PortalAnchorBlockEntity anchor
-                ? anchor.getColor() & 0xFFFFFF : 0xFFFFFF;
+                ? anchor.color() : 0xFFFFFF;
         }, PortalBlocks.PORTAL_ANCHOR, PortalBlocks.UNCHAINED_PORTAL_ANCHOR);
     }
 

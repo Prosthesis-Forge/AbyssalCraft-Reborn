@@ -73,6 +73,7 @@ public final class ServerMatrixOrchestrator {
         require(WorldgenFinalMatrix.executeServerMatrix(wasteland, dreadlands)
             .startsWith("RR_WORLD_SERVER_MATRIX_PASS"), "world fixture failed");
         StructureGenerationFixture.run(server);
+        PortalFixture.run(server);
         DeityStatuePEFixture.run(server.overworld());
         runRitualAltarFixtures(server);
         EntityBehaviorSelfTest.run();

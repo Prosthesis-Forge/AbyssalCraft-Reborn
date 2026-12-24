@@ -136,7 +136,7 @@ public final class RitualManifestCatalog {
             .livingSacrifice().center(ac("gatewaykeyjzh")).result(acId("silver_key"))
             .layout(repeat(ac("ethaxium_ingot"), 8)));
         add(entries, ritual(24, "unchained_portal_anchor", "unchainedPortalAnchor", INFUSION, 4, null, 20000)
-            .center(ac("unchained_portal_anchor")).result(acId("unchained_portal_anchor"))
+            .center(ac("portal_anchor")).result(acId("unchained_portal_anchor"))
             .layout(ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY));
 
         RitualIngredient decorativeStatue = acAny(

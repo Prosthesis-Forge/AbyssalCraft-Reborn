@@ -4,7 +4,7 @@ import java.util.function.Function;
 
 import com.shinoow.abyssalcraft.content.creature.network.EvilSheepMessage;
 import com.shinoow.abyssalcraft.content.creature.network.FireMessage;
-import com.shinoow.abyssalcraft.content.equipment.network.StaffOfRendingMessage;
+import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualMessage;
@@ -35,7 +35,7 @@ public final class NetworkMessages {
     public static void register() {
         toServer(FireMessage.class, FireMessage::new);
         toServer(ToggleStateMessage.class, ToggleStateMessage::new);
-        toServer(StaffOfRendingMessage.class, StaffOfRendingMessage::new);
+        toServer(RendMessage.class, RendMessage::new);
         toServer(StaffModeMessage.class, StaffModeMessage::new);
         toServer(SpiritTabletMessage.class, SpiritTabletMessage::new);
         toServer(OpenSpellbookMessage.class, OpenSpellbookMessage::new);

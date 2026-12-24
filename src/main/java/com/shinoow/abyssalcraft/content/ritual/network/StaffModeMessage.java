@@ -4,12 +4,11 @@ import com.shinoow.abyssalcraft.content.ritual.item.GatekeeperStaffItem;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Client &rarr; server: toggle the legacy two-state mode field on Gatekeeper Staffs held by the sender.
+ * Client &rarr; server: switch the Staff of the Gatekeeper in the sender's hands between portals and attacks.
  * The packet carries no client-selected state.
  */
 public class StaffModeMessage implements NetworkChannel.ACPacket {
@@ -30,9 +29,7 @@ public class StaffModeMessage implements NetworkChannel.ACPacket {
 
     private static boolean toggle(ItemStack stack, ServerPlayer player) {
         if (!(stack.getItem() instanceof GatekeeperStaffItem staff)) return false;
-        int mode = staff.toggleMode(stack);
-        player.displayClientMessage(Component.translatable(
-            "message.abyssalcraft.gatekeeper_staff.mode", mode), true);
+        player.displayClientMessage(staff.changeMode(stack), true);
         return true;
     }
 }

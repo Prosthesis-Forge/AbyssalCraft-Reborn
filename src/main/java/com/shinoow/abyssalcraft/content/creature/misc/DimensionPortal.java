@@ -1,57 +1,57 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
-import java.util.List;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-
 import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
-import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport.WayBack;
+import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
+import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
 
 /**
- * A portal to another dimension. A linked anchor keeps it alive; the single-use form closes behind the first
- * traveller.
+ * A portal to another dimension. An anchor keeps it open, a key opens it for a minute, and the single-use form of
+ * the staff closes behind the first traveller.
  */
 public class DimensionPortal extends ACSimpleEntity {
 
-    public static final int TRANSIENT_LIFETIME_TICKS = 20 * 60;
-    private static final int PERSISTENT_LIFETIME = -1;
+    public static final int LIFETIME = 20 * 60;
+
+    private static final int CREATURE_INTERVAL = 10;
+    /** The chance per interval that a creature comes through is the difficulty's number in this many. */
+    private static final int CREATURE_CHANCE = 2000;
+    private static final int CREATURE_RANGE = 16;
+    private static final int MAX_CREATURES = 10;
+    private static final double PLAYER_RANGE = 32.0D;
 
     private static final EntityDataAccessor<String> DESTINATION =
         SynchedEntityData.defineId(DimensionPortal.class, EntityDataSerializers.STRING);
-    private static final EntityDataAccessor<Boolean> UNCHAINED =
-        SynchedEntityData.defineId(DimensionPortal.class, EntityDataSerializers.BOOLEAN);
 
     private final boolean singleUse;
-    private BlockPos anchorPos;
-    private int remainingLifetime = TRANSIENT_LIFETIME_TICKS;
+    private DimensionData destination;
+    private BlockPos anchor;
+    private boolean unchained;
+    private int remainingLifetime = LIFETIME;
 
     public DimensionPortal(EntityType<?> type, Level level, boolean singleUse) {
         super(type, level);
@@ -59,145 +59,123 @@ public class DimensionPortal extends ACSimpleEntity {
         setNoGravity(true);
     }
 
-    /** Whether this portal despawns after a single use (the {@code singleportal} variant). */
+    /** Opens a portal on top of a block. Returns null if it cannot form. */
+    public static DimensionPortal open(EntityType<DimensionPortal> type, ServerLevel level, BlockPos base,
+                                       ResourceKey<Level> destination) {
+        DimensionPortal portal = type.create(level);
+        if (portal == null) return null;
+        portal.setDestination(destination);
+        portal.setPos(base.getX() + 0.5D, base.getY() + 1.0D, base.getZ() + 0.5D);
+        return level.addFreshEntity(portal) ? portal : null;
+    }
+
+    /** Whether the portal closes behind the first traveller. */
     public boolean isSingleUse() {
         return singleUse;
     }
 
-    /** Set the dimension this portal ferries entities to. */
-    public DimensionPortal setDestination(ResourceKey<Level> dimension) {
+    private void setDestination(ResourceKey<Level> dimension) {
         entityData.set(DESTINATION, dimension.location().toString());
-        return this;
     }
 
-    /** The dimension this portal ferries to, or {@code null} until one is assigned. */
-    public ResourceKey<Level> getDestination() {
-        return DimensionDataRegistry.instance().parseRegisteredDimension(entityData.get(DESTINATION))
-            .orElse(null);
+    /** Where the portal leads, or null while the client does not know it yet. */
+    public DimensionData getDestination() {
+        return destination;
     }
 
-    public DimensionPortal setUnchained(boolean unchained) {
-        entityData.set(UNCHAINED, unchained);
-        return this;
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (DESTINATION.equals(key)) {
+            DimensionDataRegistry registry = DimensionDataRegistry.instance();
+            destination = registry.parse(entityData.get(DESTINATION)).flatMap(registry::get).orElse(null);
+        }
     }
 
-    public boolean isUnchained() {
-        return entityData.get(UNCHAINED);
-    }
-
-    public DimensionData getDimensionData() {
-        ResourceKey<Level> destination = getDestination();
-        DimensionData data = destination == null ? null : DimensionDataRegistry.instance().get(destination).orElse(null);
-        if (data == null || !destination.equals(ACDimensions.ABYSSAL_WASTELAND)) return data;
-        int[] rgb = ComplexConfig.portalColor();
-        int color = 0xFF000000 | rgb[0] << 16 | rgb[1] << 8 | rgb[2];
-        return new DimensionData(data.dimension(), data.displayKey(), color, data.minimumGatewayTier(),
-            data.minimumBookType(), data.ritualBookType(),
-            data.connectedDimensions(), data.portalMob(), data.overlay());
-    }
-
-    public DimensionPortal setAnchor(BlockPos anchorPos) {
-        this.anchorPos = anchorPos.immutable();
-        remainingLifetime = PERSISTENT_LIFETIME;
-        return this;
-    }
-
-    public int getRemainingLifetime() {
-        return remainingLifetime;
-    }
-
-    public DimensionPortal setRemainingLifetime(int ticks) {
-        if (anchorPos != null) throw new IllegalStateException("Anchored portals have no finite lifetime");
-        remainingLifetime = Math.max(1, ticks);
-        return this;
-    }
-
-    public static int initialLifetime(boolean anchored) {
-        return anchored ? PERSISTENT_LIFETIME : TRANSIENT_LIFETIME_TICKS;
+    /** Binds the portal to the anchor below it, which decides when it closes. */
+    public void setAnchor(BlockPos pos, boolean unchained) {
+        anchor = pos.immutable();
+        this.unchained = unchained;
     }
 
     public boolean isAnchoredAt(BlockPos pos) {
-        return anchorPos != null && anchorPos.equals(pos);
+        return pos.equals(anchor);
     }
 
     @Override
     protected void defineSyncedData(SyncedData data) {
         data.define(DESTINATION, "");
-        data.define(UNCHAINED, false);
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide() && anchorPos == null && --remainingLifetime <= 0) {
+        if (!(level() instanceof ServerLevel level)) return;
+        if (destination == null || anchor == null && --remainingLifetime <= 0) {
             discard();
             return;
         }
-        ResourceKey<Level> destination = getDestination();
-        if (level().isClientSide() || destination == null) return;
-
-        tickPortalSpawn(destination);
-
-        List<Entity> touching = level().getEntities(this, getBoundingBox(),
-            e -> !(e instanceof DimensionPortal)
-                && !(e instanceof BossMob)
-                && !(e instanceof EliteMob)
-                && e.isAlive()
-                && !e.isRemoved()
-                && !e.isPassenger()
-                && !e.isVehicle()
-                && !e.isOnPortalCooldown());
-        for (Entity e : touching) {
-            int cooldown = e instanceof ServerPlayer ? ACConfig.portalCooldown.get() : e.getPortalCooldown();
-            e.setPortalCooldown(cooldown);
-            Entity teleported = DimensionTeleport.teleport(e, destination);
-            teleported.setPortalCooldown(cooldown);
-            if (singleUse && teleported.level().dimension().equals(destination)) {
+        if (tickCount % CREATURE_INTERVAL == 0 && random.nextInt(CREATURE_CHANCE) < level.getDifficulty().getId()) {
+            releaseCreature(level);
+        }
+        for (Entity traveller : level.getEntities(this, getBoundingBox(), DimensionPortal::canTravel)) {
+            if (traveller.isOnPortalCooldown()) {
+                // It must leave the portal before it can go back.
+                traveller.setPortalCooldown(cooldown(traveller));
+            } else if (send(traveller) && singleUse) {
                 discard();
                 return;
             }
         }
     }
 
-    private void tickPortalSpawn(ResourceKey<Level> destination) {
-        if (tickCount % 10 != 0 || !(level() instanceof ServerLevel server)
-                || destination.equals(level().dimension())
-                || !server.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) return;
-        DimensionData data = getDimensionData();
-        if (data == null || data.portalMob().isEmpty()) return;
-        if (ACConfig.portalSpawnsNearPlayer.get()
-                && server.getNearestPlayer(getX(), getY(), getZ(), 32.0D, false) == null) return;
-        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(data.portalMob().get()).orElse(null);
-        if (type == null || server.getEntities(type, new AABB(blockPosition()).inflate(16.0D), Entity::isAlive).size() >= 10
-                || random.nextInt(2000) >= server.getDifficulty().getId()) return;
-        Entity entity = type.create(server);
-        if (entity == null) return;
-        BlockPos spawn = blockPosition().above();
-        entity.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D,
-            random.nextFloat() * 360.0F, 0.0F);
-        if (entity instanceof Mob mob) MobSpawnCompat.finalizeSpawn(server, mob, MobSpawnType.TRIGGERED);
-        if (server.addFreshEntity(entity)) entity.setPortalCooldown();
+    private static boolean canTravel(Entity entity) {
+        return !(entity instanceof DimensionPortal) && !(entity instanceof BossMob) && !(entity instanceof EliteMob)
+            && !entity.isPassenger() && !entity.isVehicle() && TeleportCompat.canTravel(entity);
+    }
+
+    private static int cooldown(Entity traveller) {
+        return traveller instanceof ServerPlayer ? ACConfig.portalCooldown.get() : traveller.getDimensionChangingDelay();
+    }
+
+    private boolean send(Entity traveller) {
+        WayBack wayBack = singleUse ? WayBack.NONE : unchained ? WayBack.UNCHAINED_ANCHOR : WayBack.ANCHOR;
+        int cooldown = cooldown(traveller);
+        Entity arrived = DimensionTeleport.throughPortal(traveller, destination.dimension(), wayBack);
+        if (arrived == null) return false;
+        arrived.setPortalCooldown(cooldown);
+        return true;
+    }
+
+    /** Lets a creature of the other side through. */
+    private void releaseCreature(ServerLevel level) {
+        if (destination.portalMob().isEmpty() || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)
+            || ACConfig.portalSpawnsNearPlayer.get() && !level.hasNearbyAlivePlayer(getX(), getY(), getZ(), PLAYER_RANGE)) {
+            return;
+        }
+        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(destination.portalMob().get()).orElse(null);
+        if (type == null || level.getEntities(type, getBoundingBox().inflate(CREATURE_RANGE), Entity::isAlive).size()
+            >= MAX_CREATURES) return;
+        Entity creature = type.create(level);
+        if (creature == null) return;
+        creature.moveTo(getX(), getY(), getZ(), random.nextFloat() * 360.0F, 0.0F);
+        if (creature instanceof Mob mob) MobSpawnCompat.finalizeSpawn(level, mob, MobSpawnType.TRIGGERED);
+        if (level.addFreshEntity(creature)) creature.setPortalCooldown();
     }
 
     @Override
     protected void saveData(DataWriter out) {
-        ResourceKey<Level> destination = getDestination();
-        if (destination != null)
-            out.putString("Destination", destination.location().toString());
-        out.putBoolean("Unchained", isUnchained());
-        out.putPos("AnchorPos", anchorPos);
-        if (anchorPos == null) out.putInt("RemainingLifetime", remainingLifetime);
+        out.putString("Destination", entityData.get(DESTINATION));
+        out.putBoolean("Unchained", unchained);
+        out.putPos("Anchor", anchor);
+        out.putInt("RemainingLifetime", remainingLifetime);
     }
 
     @Override
     protected void loadData(DataReader in) {
-        if (in.has("Destination"))
-            setDestination(ResourceKey.create(Registries.DIMENSION, ACRef.parse(in.getString("Destination"))));
-        setUnchained(in.getBoolean("Unchained"));
-        anchorPos = in.getPos("AnchorPos");
-        remainingLifetime = anchorPos != null ? PERSISTENT_LIFETIME
-            : in.has("RemainingLifetime")
-                ? Math.max(1, in.getInt("RemainingLifetime"))
-                : TRANSIENT_LIFETIME_TICKS;
+        entityData.set(DESTINATION, in.getString("Destination"));
+        unchained = in.getBoolean("Unchained");
+        anchor = in.getPos("Anchor");
+        remainingLifetime = in.getInt("RemainingLifetime", LIFETIME);
     }
 }

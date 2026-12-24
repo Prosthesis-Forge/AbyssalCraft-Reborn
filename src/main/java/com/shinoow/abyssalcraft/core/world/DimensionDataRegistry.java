@@ -6,24 +6,45 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
-import java.util.function.Predicate;
+import java.util.function.BooleanSupplier;
+import java.util.function.IntSupplier;
+import java.util.function.Supplier;
+import java.util.function.ToIntFunction;
 
+import net.minecraft.Util;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
-/** Ordered registry of dimensions that can participate in AbyssalCraft gateway travel. */
+/** The dimensions that portals lead to, and the routes between them. */
 public final class DimensionDataRegistry {
 
-    private static final DimensionDataRegistry INSTANCE = new DimensionDataRegistry();
+    public static final int HIGHEST_TIER = 3;
+
+    private static final DimensionDataRegistry INSTANCE = new DimensionDataRegistry(
+        () -> dimension(ACConfig.startDimension.get()).orElse(Level.OVERWORLD), DimensionDataRegistry::configuredColor,
+        () -> ACConfig.vanilla_handling.get());
 
     private final Map<ResourceKey<Level>, DimensionData> dimensions = new LinkedHashMap<>();
+    private final Supplier<ResourceKey<Level>> startDimension;
+    private final IntSupplier foreignColor;
+    private final BooleanSupplier vanillaPortals;
 
-    private DimensionDataRegistry() {
+    /**
+     * @param startDimension where the way to the Abyssal Wasteland begins
+     * @param foreignColor   the colour of portals to a start dimension of another mod
+     * @param vanillaPortals whether portals also lead to the Nether and the End
+     */
+    public DimensionDataRegistry(Supplier<ResourceKey<Level>> startDimension, IntSupplier foreignColor,
+                                 BooleanSupplier vanillaPortals) {
+        this.startDimension = startDimension;
+        this.foreignColor = foreignColor;
+        this.vanillaPortals = vanillaPortals;
         registerDefaults();
     }
 
@@ -31,130 +52,102 @@ public final class DimensionDataRegistry {
         return INSTANCE;
     }
 
-    public synchronized void register(DimensionData data) {
+    public void register(DimensionData data) {
         dimensions.put(data.dimension(), data);
     }
 
-    public synchronized Optional<DimensionData> get(ResourceKey<Level> dimension) {
-        return Optional.ofNullable(dimensions.get(dimension));
-    }
-
-    public synchronized List<DimensionData> values() {
-        return List.copyOf(dimensions.values());
-    }
-
-    /** Server-authoritative Necronomicon tier for knowledge accessed in this dimension. */
-    public synchronized OptionalInt requiredBookType(ResourceKey<Level> dimension) {
-        ComplexConfig.DimensionBookMapping configured =
-            ComplexConfig.dimensionBookTypeMappings().get(dimension.location());
-        if (configured != null) return OptionalInt.of(configured.bookType());
+    public Optional<DimensionData> get(ResourceKey<Level> dimension) {
         DimensionData data = dimensions.get(dimension);
-        return data == null ? OptionalInt.empty() : OptionalInt.of(data.minimumBookType());
+        if (data != null) return isOpen(dimension) ? Optional.of(data) : Optional.empty();
+        return dimension.equals(startDimension.get()) ? Optional.of(foreignStart(dimension)) : Optional.empty();
     }
 
-    /** Legacy material tier required when forming a ritual altar in this dimension. */
-    public synchronized OptionalInt ritualBookType(ResourceKey<Level> dimension) {
-        ComplexConfig.DimensionBookMapping configured =
-            ComplexConfig.dimensionBookTypeMappings().get(dimension.location());
+    /** Every dimension that portals lead to, in the order in which keys and staffs offer them. */
+    public List<DimensionData> values() {
+        List<DimensionData> values = new ArrayList<>(dimensions.size() + 1);
+        for (DimensionData data : dimensions.values()) {
+            if (isOpen(data.dimension())) values.add(data);
+        }
+        ResourceKey<Level> start = startDimension.get();
+        if (!dimensions.containsKey(start)) values.add(foreignStart(start));
+        return values;
+    }
+
+    /** Every dimension that portals lead to, but this one. */
+    public List<DimensionData> others(ResourceKey<Level> dimension) {
+        return values().stream().filter(data -> !data.dimension().equals(dimension)).toList();
+    }
+
+    /** The book that reading and knowledge need in this dimension. */
+    public OptionalInt requiredBookType(ResourceKey<Level> dimension) {
+        return bookType(dimension, DimensionData::minimumBookType);
+    }
+
+    /** The book that forms ritual altars in this dimension. */
+    public OptionalInt ritualBookType(ResourceKey<Level> dimension) {
+        return bookType(dimension, DimensionData::ritualBookType);
+    }
+
+    private OptionalInt bookType(ResourceKey<Level> dimension, ToIntFunction<DimensionData> type) {
+        ComplexConfig.DimensionBookMapping configured = ComplexConfig.dimensionBookTypeMappings().get(dimension.location());
         if (configured != null) return OptionalInt.of(configured.bookType());
-        DimensionData data = dimensions.get(dimension);
-        return data == null ? OptionalInt.empty() : OptionalInt.of(data.ritualBookType());
+        return get(dimension).map(data -> OptionalInt.of(type.applyAsInt(data))).orElseGet(OptionalInt::empty);
     }
 
-    /** Stable legacy registration order used by Gateway Key target cycling. */
-    public synchronized List<DimensionData> availableForGatewayTier(int gatewayTier,
-                                                                     boolean includeVanillaDimensions) {
-        if (gatewayTier < 0 || gatewayTier > 3) return List.of();
-        return dimensions.values().stream()
-            .filter(data -> data.minimumGatewayTier() <= gatewayTier)
-            .filter(data -> includeVanillaDimensions
-                || data.dimension() != Level.NETHER && data.dimension() != Level.END)
-            .toList();
+    /** The dimension with this id, if portals lead there. */
+    public Optional<ResourceKey<Level>> parse(String id) {
+        return dimension(id).filter(dimension -> get(dimension).isPresent());
     }
 
-    /** Gateway Key targets: only AbyssalCraft dimensions, in stable progression order. */
-    public synchronized List<DimensionData> gatewayKeyDestinations(int gatewayTier) {
-        if (gatewayTier < 0 || gatewayTier > 3) return List.of();
-        return dimensions.values().stream()
-            .filter(data -> data.dimension().location().getNamespace().equals("abyssalcraft"))
-            .filter(data -> data.minimumGatewayTier() <= gatewayTier)
-            .toList();
+    /** Whether a key of this tier opens the way between two dimensions. */
+    public boolean isConnected(ResourceKey<Level> from, ResourceKey<Level> to, int tier) {
+        DimensionData start = get(from).orElse(null);
+        DimensionData end = get(to).orElse(null);
+        return start != null && end != null && isConnected(start, end, tier);
     }
 
-    public synchronized boolean isGatewayKeyDestination(ResourceKey<Level> dimension, int gatewayTier) {
-        return gatewayKeyDestinations(gatewayTier).stream()
-            .anyMatch(data -> data.dimension().equals(dimension));
+    /** The dimensions that a key of this tier reaches from here. */
+    public List<DimensionData> reachableFrom(ResourceKey<Level> from, int tier) {
+        DimensionData start = get(from).orElse(null);
+        if (start == null) return List.of();
+        return values().stream().filter(end -> isConnected(start, end, tier)).toList();
     }
 
-    public synchronized boolean isAvailableForGatewayTier(ResourceKey<Level> dimension,
-                                                            int gatewayTier,
-                                                            boolean includeVanillaDimensions) {
-        return availableForGatewayTier(gatewayTier, includeVanillaDimensions).stream()
-            .anyMatch(data -> data.dimension().equals(dimension));
+    private boolean isConnected(DimensionData from, DimensionData to, int tier) {
+        if (from.minimumGatewayTier() > tier || to.minimumGatewayTier() > tier) return false;
+        return from.isConnectedTo(to.dimension()) && to.isConnectedTo(from.dimension())
+            || isFirstRoute(from, to) || isFirstRoute(to, from);
     }
 
-    public synchronized Optional<ResourceKey<Level>> parseRegisteredDimension(String id) {
-        if (id == null || id.isBlank()) return Optional.empty();
-        try {
-            ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, ACRef.parse(id));
-            return dimensions.containsKey(key) ? Optional.of(key) : Optional.empty();
-        } catch (RuntimeException ignored) {
-            return Optional.empty();
-        }
+    private boolean isFirstRoute(DimensionData from, DimensionData to) {
+        return to.dimension() == ACDimensions.ABYSSAL_WASTELAND && from.dimension().equals(startDimension.get());
     }
 
-    public synchronized boolean areDimensionsConnected(ResourceKey<Level> from,
-                                                        ResourceKey<Level> to,
-                                                        int gatewayTier) {
-        return areDimensionsConnected(from, to, gatewayTier, configuredStartDimension());
+    private boolean isOpen(ResourceKey<Level> dimension) {
+        return dimension != Level.NETHER && dimension != Level.END || vanillaPortals.getAsBoolean()
+            || dimension.equals(startDimension.get());
     }
 
-    public synchronized boolean areDimensionsConnected(ResourceKey<Level> from,
-                                                ResourceKey<Level> to,
-                                                int gatewayTier,
-                                                ResourceKey<Level> startDimension) {
-        if (gatewayTier < 0 || gatewayTier > 3 || from.equals(to)) return false;
-        if (gatewayTier == 0 && to == ACDimensions.ABYSSAL_WASTELAND
-            && from != startDimension) return false;
-        DimensionData fromData = dimensions.get(from);
-        DimensionData toData = dimensions.get(to);
-        if (fromData == null || toData == null) return false;
-        int requiredTier = Math.max(fromData.minimumGatewayTier(), toData.minimumGatewayTier());
-        return gatewayTier >= requiredTier
-            && fromData.isConnectedTo(to)
-            && toData.isConnectedTo(from);
+    private DimensionData foreignStart(ResourceKey<Level> dimension) {
+        return DimensionData.builder(dimension, Util.makeDescriptionId("dimension", dimension.location()),
+            foreignColor.getAsInt()).build();
     }
 
-    private static ResourceKey<Level> configuredStartDimension() {
-        return switch (ACConfig.startDimension.get()) {
-            case -1 -> Level.NETHER;
-            case 0 -> Level.OVERWORLD;
-            case 1 -> Level.END;
-            case 50 -> ACDimensions.ABYSSAL_WASTELAND;
-            case 51 -> ACDimensions.DREADLANDS;
-            case 52 -> ACDimensions.OMOTHOL;
-            case 53 -> ACDimensions.DARK_REALM;
-            default -> null;
-        };
+    private static int configuredColor() {
+        int[] rgb = ComplexConfig.portalColor();
+        return 0xFF000000 | rgb[0] << 16 | rgb[1] << 8 | rgb[2];
     }
 
-    public synchronized List<ResourceKey<Level>> reachableFrom(ResourceKey<Level> from,
-                                                               int gatewayTier,
-                                                               Predicate<ResourceKey<Level>> available) {
-        List<ResourceKey<Level>> reachable = new ArrayList<>();
-        for (ResourceKey<Level> candidate : dimensions.keySet()) {
-            if (available.test(candidate) && areDimensionsConnected(from, candidate, gatewayTier)) {
-                reachable.add(candidate);
-            }
-        }
-        return List.copyOf(reachable);
+    private static Optional<ResourceKey<Level>> dimension(String id) {
+        ResourceLocation location = id.isBlank() ? null : ResourceLocation.tryParse(id);
+        return location == null ? Optional.empty() : Optional.of(ResourceKey.create(Registries.DIMENSION, location));
     }
 
     private void registerDefaults() {
         register(DimensionData.builder(ACDimensions.ABYSSAL_WASTELAND,
                 "dimension.abyssalcraft.abyssal_wasteland", 0xFF00FF00)
             .minimumBookType(1)
-            .connectedTo(Level.OVERWORLD, ACDimensions.DREADLANDS)
+            .connectedTo(ACDimensions.DREADLANDS)
             .portalMob(ACRef.id("abyssalzombie"))
             .build());
         register(DimensionData.builder(ACDimensions.DREADLANDS,
@@ -181,7 +174,7 @@ public final class DimensionDataRegistry {
             .portalMob(ACRef.id("shadowmonster"))
             .build());
         register(DimensionData.builder(Level.OVERWORLD, "dimension.minecraft.overworld", 0xFF0000FF)
-            .connectedTo(ACDimensions.ABYSSAL_WASTELAND, Level.NETHER, Level.END)
+            .connectedTo(Level.NETHER, Level.END)
             .build());
         register(DimensionData.builder(Level.NETHER, "dimension.minecraft.the_nether", 0xFFFC5700)
             .connectedTo(Level.OVERWORLD)
@@ -190,29 +183,5 @@ public final class DimensionDataRegistry {
         register(DimensionData.builder(Level.END, "dimension.minecraft.the_end", 0xFFCC00FA)
             .connectedTo(Level.OVERWORLD)
             .build());
-        validateDefaults();
-    }
-
-    private void validateDefaults() {
-        ResourceKey<Level> defaultStart = Level.OVERWORLD;
-        requireConnection(Level.OVERWORLD, ACDimensions.ABYSSAL_WASTELAND, 0, defaultStart);
-        requireConnection(ACDimensions.ABYSSAL_WASTELAND, ACDimensions.DREADLANDS, 1, defaultStart);
-        requireConnection(ACDimensions.DREADLANDS, ACDimensions.OMOTHOL, 2, defaultStart);
-        requireConnection(ACDimensions.OMOTHOL, ACDimensions.DARK_REALM, 2, defaultStart);
-        requireConnection(Level.OVERWORLD, Level.NETHER, 0, defaultStart);
-        requireConnection(Level.OVERWORLD, Level.END, 0, defaultStart);
-        if (areDimensionsConnected(ACDimensions.ABYSSAL_WASTELAND, ACDimensions.DREADLANDS, 0, defaultStart)
-            || areDimensionsConnected(ACDimensions.DREADLANDS, ACDimensions.OMOTHOL, 1, defaultStart)
-            || areDimensionsConnected(ACDimensions.ABYSSAL_WASTELAND, Level.NETHER, 3, defaultStart)) {
-            throw new IllegalStateException("Portal dimension graph accepts an invalid connection");
-        }
-    }
-
-    private void requireConnection(ResourceKey<Level> from, ResourceKey<Level> to, int gatewayTier,
-                                   ResourceKey<Level> startDimension) {
-        if (!areDimensionsConnected(from, to, gatewayTier, startDimension)) {
-            throw new IllegalStateException("Missing portal connection " + from.location() + " -> "
-                + to.location() + " at Gateway Key tier " + gatewayTier);
-        }
     }
 }

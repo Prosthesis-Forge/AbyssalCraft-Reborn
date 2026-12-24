@@ -88,13 +88,13 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
 
     public void drainStaffLedgers() {
         ItemStack stack = getItem(SLOT_STAFF);
-        if (!(stack.getItem() instanceof StaffOfRendingItem staff)) return;
+        if (!(stack.getItem() instanceof StaffOfRendingItem)) return;
         boolean changed = false;
         for (RendingEnergyType type : RendingEnergyType.values()) {
-            int stored = staff.getEnergy(stack, type);
+            int stored = type.get(stack);
             if (stored > 0) {
                 addRendingEnergy(type, stored);
-                staff.setEnergy(stack, type, 0);
+                type.set(stack, 0);
                 changed = true;
             }
         }
@@ -104,7 +104,7 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
     private void rendNearbyTargets() {
         ItemStack stack = getItem(SLOT_STAFF);
         if (!(stack.getItem() instanceof StaffOfRendingItem staff) || level == null) return;
-        int drainAmount = staff.drainAmount(stack);
+        int drainAmount = staff.rending(stack).drainAmount(stack);
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
                 new AABB(worldPosition).inflate(15.0D, 3.0D, 15.0D), LivingEntity::isAlive)) {
             for (RendingEnergyType type : RendingEnergyType.values()) {
