@@ -1,0 +1,8 @@
+{
+  "type": "abyssalcraft:template",
+  "kind": "shoggoth_lair",
+  "biomes": "#abyssalcraft:has_structure/shoggoth_lair",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

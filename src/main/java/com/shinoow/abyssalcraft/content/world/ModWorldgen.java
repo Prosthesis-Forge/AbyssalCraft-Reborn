@@ -7,7 +7,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
@@ -25,7 +27,9 @@ import com.shinoow.abyssalcraft.content.world.feature.MiniPillarFeature;
 import com.shinoow.abyssalcraft.content.world.feature.MonolithFeature;
 import com.shinoow.abyssalcraft.content.world.feature.StalagmiteFeature;
 import com.shinoow.abyssalcraft.content.world.structure.ACStructure;
-import com.shinoow.abyssalcraft.content.world.structure.LegacyTemplatePiece;
+import com.shinoow.abyssalcraft.content.world.structure.TemplatePiece;
+import com.shinoow.abyssalcraft.content.world.structure.ConfiguredSpread;
+import com.shinoow.abyssalcraft.content.world.feature.ConfigFilter;
 
 /** The world generation types that need code. Everything else is JSON. */
 public final class ModWorldgen {
@@ -45,11 +49,6 @@ public final class ModWorldgen {
     public static final Supplier<MiniPillarFeature> MINI_PILLAR =
         FEATURES.register("mini_pillar", () -> new MiniPillarFeature(NoneFeatureConfiguration.CODEC));
 
-    // Each is block-state-configured so a single Feature class serves every variant via its configured_feature JSON
-    // (e.g. STALAGMITE -> abyssal_stone / dreadstone / coralium_stone). Trees, lakes and carvers are data-driven
-    // (vanilla Feature/Carver types in worldgen/{configured_feature,configured_carver}/**), so they need no code
-    // here.
-
     /** Tapering stone spire ({@code WorldGenAbyssalStalagmite}/{@code WorldGenDreadlandsStalagmite}). */
     public static final Supplier<StalagmiteFeature> STALAGMITE =
         FEATURES.register("stalagmite", () -> new StalagmiteFeature(BlockStateConfiguration.CODEC));
@@ -58,7 +57,7 @@ public final class ModWorldgen {
         FEATURES.register("monolith", () -> new MonolithFeature(BlockStateConfiguration.CODEC));
     /** Bare dead tree / snag ({@code WorldGenDeadTree}, Abyssal Swamp). */
     public static final Supplier<DeadTreeFeature> DEAD_TREE =
-        FEATURES.register("dead_tree", () -> new DeadTreeFeature(BlockStateConfiguration.CODEC));
+        FEATURES.register("dead_tree", () -> new DeadTreeFeature(NoneFeatureConfiguration.CODEC));
     /** Coralium Infested Swamp's two legacy ore passes, executed once per generated chunk. */
     public static final Supplier<CoraliumSwampOreFeature> CORALIUM_SWAMP_ORES =
         FEATURES.register("coralium_swamp_ores", () -> new CoraliumSwampOreFeature(CoraliumOreConfiguration.CODEC));
@@ -67,20 +66,23 @@ public final class ModWorldgen {
     public static final Supplier<ChainsFeature> CHAINS =
         FEATURES.register("chains", () -> new ChainsFeature(NoneFeatureConfiguration.CODEC));
 
-    // A single enum-collapsed ACStructure serves every code-built structure (graveyard / abyruin / dark_shrine) via
-    // its `kind`.
+    public static final ModRegistrar<PlacementModifierType<?>> PLACEMENT_MODIFIERS =
+        ModRegistrar.of(Registries.PLACEMENT_MODIFIER_TYPE, ModInfo.MOD_ID);
+    public static final Supplier<PlacementModifierType<ConfigFilter>> CONFIG_FILTER =
+        PLACEMENT_MODIFIERS.register("config", () -> StructureCompat.modifierType(ConfigFilter.CODEC));
 
-    /** {@code minecraft:structure_type} registrar. */
     public static final ModRegistrar<StructureType<?>> STRUCTURE_TYPES =
         ModRegistrar.of(Registries.STRUCTURE_TYPE, ModInfo.MOD_ID);
-    /** {@code minecraft:structure_piece} registrar. */
+    public static final Supplier<StructureType<ACStructure>> TEMPLATE_STRUCTURE =
+        STRUCTURE_TYPES.register("template", () -> StructureCompat.structureType(ACStructure.CODEC));
+
     public static final ModRegistrar<StructurePieceType> STRUCTURE_PIECES =
         ModRegistrar.of(Registries.STRUCTURE_PIECE, ModInfo.MOD_ID);
+    public static final Supplier<StructurePieceType> TEMPLATE_PIECE =
+        STRUCTURE_PIECES.register("template", () -> TemplatePiece::new);
 
-    /** The single AbyssalCraft programmatic structure type (variant carried by {@code kind}). */
-    public static final Supplier<StructureType<ACStructure>> AC_STRUCTURE =
-        STRUCTURE_TYPES.register("structure", () -> StructureCompat.structureType(ACStructure.CODEC));
-    /** The block-placing piece type for {@link ACStructure}. */
-    public static final Supplier<StructurePieceType> AC_PIECE =
-        STRUCTURE_PIECES.register("piece", () -> (StructurePieceType) LegacyTemplatePiece::new);
+    public static final ModRegistrar<StructurePlacementType<?>> STRUCTURE_PLACEMENTS =
+        ModRegistrar.of(Registries.STRUCTURE_PLACEMENT, ModInfo.MOD_ID);
+    public static final Supplier<StructurePlacementType<ConfiguredSpread>> CONFIGURED_SPREAD =
+        STRUCTURE_PLACEMENTS.register("configured_spread", () -> StructureCompat.placementType(ConfiguredSpread.CODEC));
 }

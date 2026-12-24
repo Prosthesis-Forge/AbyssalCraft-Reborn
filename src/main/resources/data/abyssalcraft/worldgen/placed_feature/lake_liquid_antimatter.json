@@ -1,16 +1,31 @@
 {
   "feature": "abyssalcraft:lake_liquid_antimatter",
   "placement": [
-    { "type": "minecraft:rarity_filter", "chance": 10 },
-    { "type": "minecraft:in_square" },
+    {
+      "type": "abyssalcraft:config",
+      "option": "generate_antimatter_lake"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 10
+    },
+    {
+      "type": "minecraft:in_square"
+    },
     {
       "type": "minecraft:height_range",
       "height": {
         "type": "minecraft:uniform",
-        "min_inclusive": { "absolute": 0 },
-        "max_inclusive": { "absolute": 59 }
+        "min_inclusive": {
+          "absolute": 0
+        },
+        "max_inclusive": {
+          "absolute": 59
+        }
       }
     },
-    { "type": "minecraft:biome" }
+    {
+      "type": "minecraft:biome"
+    }
   ]
 }

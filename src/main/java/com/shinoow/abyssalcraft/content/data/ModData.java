@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.data;
 
+import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
+import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.content.building.data.BuildingBlockData;
 import com.shinoow.abyssalcraft.content.building.data.BuildingModels;
 import com.shinoow.abyssalcraft.content.building.data.BuildingRecipes;
@@ -44,6 +46,7 @@ public final class ModData {
         Datagen.add("Enchantments", EnchantmentData::write);
         Datagen.add("Block loot", ModData::blockLoot);
         Datagen.add("Creature loot", CreatureLoot::write);
+        Datagen.add("Dungeon creatures", sink -> DungeonMobCompat.write(sink, DungeonMobs.WEIGHTS));
         Datagen.add("Chest loot", VanillaChestLoot::write);
         Datagen.add("Recipes", ModData::recipes);
         Datagen.add("Biome contents", BiomeContents::write);

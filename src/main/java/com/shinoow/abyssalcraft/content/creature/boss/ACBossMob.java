@@ -60,6 +60,12 @@ public abstract class ACBossMob extends ACMob {
         }
     }
 
+    /** The way through the mod leads past its bosses, in a peaceful world too. */
+    @Override
+    protected boolean shouldDespawnInPeaceful() {
+        return false;
+    }
+
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);

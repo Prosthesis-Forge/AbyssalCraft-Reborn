@@ -1,6 +1,12 @@
 {
   "feature": "abyssalcraft:ore_coralium_deep_ocean",
   "placement": [
-    { "type": "minecraft:biome" }
+    {
+      "type": "abyssalcraft:config",
+      "option": "generate_coralium_ore"
+    },
+    {
+      "type": "minecraft:biome"
+    }
   ]
 }

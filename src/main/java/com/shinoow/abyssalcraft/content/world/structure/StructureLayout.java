@@ -1,0 +1,52 @@
+package com.shinoow.abyssalcraft.content.world.structure;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
+
+/** Collects the templates of one building. Offsets start at its fixed point and turn with it. */
+public final class StructureLayout {
+
+    private final StructureTemplateManager templates;
+    private final Consumer<StructurePiece> output;
+    private final BlockPos origin;
+    private final Rotation rotation;
+
+    StructureLayout(StructureTemplateManager templates, Consumer<StructurePiece> output, BlockPos origin, Rotation rotation) {
+        this.templates = templates;
+        this.output = output;
+        this.origin = origin;
+        this.rotation = rotation;
+    }
+
+    /** Builds everything at once, for rituals and altars. */
+    public static void build(ServerLevel level, BlockPos origin, Consumer<StructureLayout> parts) {
+        List<StructurePiece> pieces = new ArrayList<>();
+        parts.accept(new StructureLayout(level.getStructureManager(), pieces::add, origin, Rotation.NONE));
+        for (StructurePiece piece : pieces) {
+            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random,
+                piece.getBoundingBox(), new ChunkPos(origin), origin);
+        }
+    }
+
+    /** Adds a template and leaves the terrain around it as it is. */
+    StructureLayout add(String template, int x, int y, int z) {
+        return add(template, x, y, z, Bedding.NONE, 0);
+    }
+
+    /** Adds a template with its lowest corner at this offset. */
+    StructureLayout add(String template, int x, int y, int z, Bedding bedding, int sunkenLayers) {
+        BlockPos corner = origin.offset(new BlockPos(x, y, z).rotate(rotation));
+        output.accept(new TemplatePiece(templates, template, rotation, corner, bedding, sunkenLayers));
+        return this;
+    }
+}

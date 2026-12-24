@@ -9,8 +9,7 @@ import com.shinoow.abyssalcraft.dev.validation.PortalSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ResurrectionLiveFixture;
 import com.shinoow.abyssalcraft.dev.validation.RitualManifestSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.SpellManifestSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.world.StructureFixtureValidator;
-import com.shinoow.abyssalcraft.dev.validation.world.ShoggothLairLocateFixture;
+import com.shinoow.abyssalcraft.dev.validation.world.StructureGenerationFixture;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenFinalMatrix;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
@@ -62,9 +61,7 @@ public final class ServerMatrixOrchestrator {
             "resurrection fixture did not complete after restart");
         state.setPhase(0);
         server.saveEverything(true, true, true);
-        System.out.println("RR_SERVER_MATRIX_OK phases=2 structures="
-            + StructureFixtureValidator.totalStructureCoverage()
-            + " entityLoot=69 resolvedLoot=97 network=24 config=145 knowledge=401 restart=ok");
+        System.out.println("RR_SERVER_MATRIX_OK phases=2 entityLoot=69 resolvedLoot=97 network=24 config=145 knowledge=401 restart=ok");
         server.halt(false);
     }
 
@@ -75,7 +72,7 @@ public final class ServerMatrixOrchestrator {
             "abyssalcraft:dreadlands");
         require(WorldgenFinalMatrix.executeServerMatrix(wasteland, dreadlands)
             .startsWith("RR_WORLD_SERVER_MATRIX_PASS"), "world fixture failed");
-        ShoggothLairLocateFixture.run(server.overworld());
+        StructureGenerationFixture.run(server);
         DeityStatuePEFixture.run(server.overworld());
         runRitualAltarFixtures(server);
         EntityBehaviorSelfTest.run();

@@ -19,34 +19,28 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
-import com.shinoow.abyssalcraft.content.world.structure.LegacyStructurePlacementContext;
+import com.shinoow.abyssalcraft.content.world.structure.StructurePalette;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 
+/** Tells the pieces of a structure to which structure they belong, and keeps structures out of excluded dimensions. */
 @Mixin(StructureStart.class)
 public abstract class StructureStartMixin {
 
     @Shadow @Final private Structure structure;
 
     @Inject(method = "placeInChunk", at = @At("HEAD"), cancellable = true)
-    private void abyssalcraft$beginPalette(WorldGenLevel level, StructureManager structureManager,
-                                            ChunkGenerator chunkGenerator, RandomSource random,
-                                            BoundingBox chunkBox, ChunkPos chunkPos, CallbackInfo callback) {
-        ResourceLocation structureId = RegistryCompat.registry(level, Registries.STRUCTURE)
-            .getKey(structure);
-        if (structureId != null && ModInfo.MOD_ID.equals(structureId.getNamespace())
-                && ComplexConfig.structureGenerationDimensionBlacklist().contains(
-                    level.getLevel().dimension().location())) {
-            callback.cancel();
-            return;
-        }
-        LegacyStructurePlacementContext.enter(structureId);
+    private void abyssalcraft$begin(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
+                                    BoundingBox box, ChunkPos chunk, CallbackInfo callback) {
+        ResourceLocation id = RegistryCompat.registry(level, Registries.STRUCTURE).getKey(structure);
+        if (id == null || !id.getNamespace().equals(ModInfo.MOD_ID)) return;
+        if (ComplexConfig.structureGenerationDimensionBlacklist().contains(level.getLevel().dimension().location())) callback.cancel();
+        else StructurePalette.begin(id.getPath());
     }
 
     @Inject(method = "placeInChunk", at = @At("RETURN"))
-    private void abyssalcraft$endPalette(WorldGenLevel level, StructureManager structureManager,
-                                          ChunkGenerator chunkGenerator, RandomSource random,
-                                          BoundingBox chunkBox, ChunkPos chunkPos, CallbackInfo callback) {
-        LegacyStructurePlacementContext.exit();
+    private void abyssalcraft$end(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
+                                  BoundingBox box, ChunkPos chunk, CallbackInfo callback) {
+        StructurePalette.end();
     }
 }

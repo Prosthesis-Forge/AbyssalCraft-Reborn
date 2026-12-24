@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "abyssalcraft:shoggoth_lair",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "abyssalcraft:configured_spread",
+    "rule": "shoggoth_lair",
+    "salt": 401233,
+    "exclusion_zone": {
+      "other_set": "abyssalcraft:jzahar_temple",
+      "chunk_count": 7
+    }
+  }
+}

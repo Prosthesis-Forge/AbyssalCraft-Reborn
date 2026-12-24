@@ -1,5 +1,5 @@
 {
-  "type": "abyssalcraft:structure",
+  "type": "abyssalcraft:template",
   "kind": "graveyard",
   "biomes": "#abyssalcraft:has_structure/graveyard",
   "step": "surface_structures",

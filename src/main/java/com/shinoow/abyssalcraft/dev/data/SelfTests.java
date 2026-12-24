@@ -26,7 +26,6 @@ import com.shinoow.abyssalcraft.dev.validation.RitualManifestSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.RitualPedestalSyncSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.SpellManifestSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.StateTransformerSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.world.StructureContentSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenInvariant;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
@@ -45,7 +44,6 @@ public final class SelfTests {
     private static void content(HolderLookup.Provider registries) {
         EntityCatalogInvariant.validate();
         WorldgenInvariant.validate();
-        StructureContentSelfTest.run();
         ContentSelfTest.run();
         MachineSelfTest.run(registries);
         MenuHostSelfTest.run(registries);
@@ -76,6 +74,7 @@ public final class SelfTests {
     private static void resources(ResourceFiles files) {
         AssetCheck.run(files);
         DataCheck.run(files);
+        TemplateCheck.run(files);
         LanguageCheck.run(files);
     }
 }

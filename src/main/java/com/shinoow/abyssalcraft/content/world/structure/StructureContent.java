@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
@@ -9,11 +12,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
-/** Concrete content hosts consumed by converted legacy structure markers. */
+/** The blocks that belong to structures. */
 public final class StructureContent {
 
     private StructureContent() {}
@@ -32,12 +36,24 @@ public final class StructureContent {
     public static final Supplier<BlockEntityType<CrateBlockEntity>> CRATE_BE =
         BLOCK_ENTITIES.register("crate", () -> BlockEntityType.Builder
             .of(CrateBlockEntity::new, CRATE.get()).build(null));
-    public static final Supplier<BlockEntityType<SealingLockBlockEntity>> SEALING_LOCK_BE =
-        BLOCK_ENTITIES.register("sealing_lock", () -> BlockEntityType.Builder
-            .of(SealingLockBlockEntity::new, SEALING_LOCK.get()).build(null));
+    /** The creatures of a structure wait in blocks that nobody can see, touch or break. */
+    public static final Map<Encounter, Supplier<EncounterSpawnerBlock>> ENCOUNTER_SPAWNERS = encounterSpawners();
+    public static final Supplier<BlockEntityType<EncounterSpawnerBlockEntity>> ENCOUNTER_SPAWNER_BE =
+        BLOCK_ENTITIES.register("encounter_spawner", () -> BlockEntityType.Builder.of(EncounterSpawnerBlockEntity::new,
+            ENCOUNTER_SPAWNERS.values().stream().map(Supplier::get).toArray(Block[]::new)).build(null));
 
     static {
         ITEMS.register("crate", () -> new BlockItem(CRATE.get(), new Item.Properties()));
         ITEMS.register("sealing_lock", () -> new BlockItem(SEALING_LOCK.get(), new Item.Properties()));
+    }
+
+    private static Map<Encounter, Supplier<EncounterSpawnerBlock>> encounterSpawners() {
+        Map<Encounter, Supplier<EncounterSpawnerBlock>> blocks = new EnumMap<>(Encounter.class);
+        for (Encounter encounter : Encounter.values()) {
+            // Solid, although nothing collides with it: water would wash it away otherwise.
+            blocks.put(encounter, BLOCKS.register(encounter.block(), () -> new EncounterSpawnerBlock(BlockBehaviour.Properties.of()
+                .strength(-1.0F, 3600000.0F).noCollission().forceSolidOn().noLootTable().pushReaction(PushReaction.BLOCK), encounter)));
+        }
+        return Collections.unmodifiableMap(blocks);
     }
 }

@@ -1,4 +1,14 @@
 {
-  "structures": [{ "structure": "abyssalcraft:chagaroth_lair", "weight": 1 }],
-  "placement": { "type": "minecraft:random_spread", "spacing": 64, "separation": 24, "salt": 401244 }
+  "structures": [
+    {
+      "structure": "abyssalcraft:chagaroth_lair",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 64,
+    "separation": 24,
+    "salt": 401244
+  }
 }

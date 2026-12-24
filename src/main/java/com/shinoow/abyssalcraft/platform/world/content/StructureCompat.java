@@ -6,20 +6,40 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
 //? if >=1.21 {
 /*import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 *///?}
 
-/** The structure type and the loot of generated containers. */
+/** The types of structures and placements, and the loot of generated containers. */
 public final class StructureCompat {
 
     private StructureCompat() {}
 
     public static <S extends Structure> StructureType<S> structureType(MapCodec<S> codec) {
+        //? if >=1.21 {
+        /*return () -> codec;
+        *///?} else {
+        return () -> codec.codec();
+        //?}
+    }
+
+    public static <P extends StructurePlacement> StructurePlacementType<P> placementType(MapCodec<P> codec) {
+        //? if >=1.21 {
+        /*return () -> codec;
+        *///?} else {
+        return () -> codec.codec();
+        //?}
+    }
+
+    public static <M extends PlacementModifier> PlacementModifierType<M> modifierType(MapCodec<M> codec) {
         //? if >=1.21 {
         /*return () -> codec;
         *///?} else {

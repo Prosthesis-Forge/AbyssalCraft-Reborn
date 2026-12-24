@@ -155,6 +155,8 @@ public final class ModRegistries {
         ACEffects.POTIONS,
         ModWorldgen.STRUCTURE_TYPES,
         ModWorldgen.STRUCTURE_PIECES,
+        ModWorldgen.STRUCTURE_PLACEMENTS,
+        ModWorldgen.PLACEMENT_MODIFIERS,
         ModSounds.SOUNDS,
         ModParticles.PARTICLES,
         BookItems.ITEMS,

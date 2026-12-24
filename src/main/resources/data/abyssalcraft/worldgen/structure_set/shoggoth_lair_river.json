@@ -1,0 +1,13 @@
+{
+  "structures": [
+    {
+      "structure": "abyssalcraft:shoggoth_lair_river",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "abyssalcraft:configured_spread",
+    "rule": "shoggoth_lair_river",
+    "salt": 401245
+  }
+}

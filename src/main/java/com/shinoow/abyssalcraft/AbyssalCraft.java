@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft;
 
+import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
+import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.energy.disruption.Disruptions;
 import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
@@ -30,6 +32,7 @@ public final class AbyssalCraft {
     public static void setup() {
         ComplexConfig.reload();
         BaseBlocks.setFlammable();
+        DungeonMobCompat.register(DungeonMobs.WEIGHTS);
         KnowledgeContent.bootstrapOfferings();
     }
 }

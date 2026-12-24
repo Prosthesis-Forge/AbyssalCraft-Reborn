@@ -31,12 +31,8 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
 
     public ShoggothBiomassBlockEntity(BlockPos pos, BlockState state) {
         super(ShoggothBlocks.SHOGGOTH_BIOMASS_BE.get(), pos, state);
-    }
-
-    /** Sets the deterministic structure-placement delay used by legacy biomass markers. */
-    public void setInitialCooldown(int cooldown) {
-        this.cooldown = Math.max(0, cooldown);
-        setChanged();
+        // The biomass of a lair must not start all at once.
+        cooldown = Math.floorMod(pos.hashCode(), 100);
     }
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state,
@@ -149,7 +145,7 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
 
     @Override
     protected void loadData(DataReader in) {
-        cooldown = Math.max(0, in.getInt("Cooldown"));
+        cooldown = Math.max(0, in.getInt("Cooldown", cooldown));
         spawnedShoggoths = Math.max(0, in.getInt("SpawnedShoggoths"));
     }
 }

@@ -13,8 +13,11 @@ import java.util.stream.Stream;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import net.minecraft.nbt.CompoundTag;
+
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import com.shinoow.abyssalcraft.platform.world.content.StructureNbtCompat;
 
 /** The hand-written resources of the mod together with the generated ones. */
 public final class ResourceFiles {
@@ -51,6 +54,22 @@ public final class ResourceFiles {
         collect(generated.resolve(kind.path("any")).getParent(), files);
         collect(Datagen.resources().resolve(kind.sourcePath("any")).getParent(), files);
         return files;
+    }
+
+    /** The structure templates, by their names. */
+    Map<String, CompoundTag> templates() {
+        Path folder = Datagen.resources().resolve(Datagen.Kind.STRUCTURE.sourcePath("any")).getParent();
+        Map<String, CompoundTag> templates = new TreeMap<>();
+        try (Stream<Path> paths = Files.walk(folder)) {
+            for (Path path : (Iterable<Path>) paths.filter(Files::isRegularFile)::iterator) {
+                try (InputStream stream = Files.newInputStream(path)) {
+                    templates.put(name(folder, path), StructureNbtCompat.readCompressed(stream));
+                }
+            }
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
+        return templates;
     }
 
     /** The entries of every Necronomicon, by book and by name. */

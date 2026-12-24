@@ -1,4 +1,18 @@
 {
-  "structures": [{ "structure": "abyssalcraft:omothol_temple", "weight": 1 }],
-  "placement": { "type": "minecraft:random_spread", "spacing": 42, "separation": 16, "salt": 401241 }
+  "structures": [
+    {
+      "structure": "abyssalcraft:omothol_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 42,
+    "separation": 16,
+    "salt": 401241,
+    "exclusion_zone": {
+      "other_set": "abyssalcraft:omothol_city",
+      "chunk_count": 2
+    }
+  }
 }

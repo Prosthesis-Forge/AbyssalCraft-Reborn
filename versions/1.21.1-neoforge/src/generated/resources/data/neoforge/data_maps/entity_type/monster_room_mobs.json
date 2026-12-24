@@ -1,0 +1,34 @@
+{
+  "values": {
+    "abyssalcraft:abyssalzombie": {
+      "weight": 150
+    },
+    "abyssalcraft:antiabyssalzombie": {
+      "weight": 50
+    },
+    "abyssalcraft:antighoul": {
+      "weight": 50
+    },
+    "abyssalcraft:antiskeleton": {
+      "weight": 50
+    },
+    "abyssalcraft:antispider": {
+      "weight": 50
+    },
+    "abyssalcraft:antizombie": {
+      "weight": 50
+    },
+    "abyssalcraft:depths_ghoul": {
+      "weight": 100
+    },
+    "abyssalcraft:shadowbeast": {
+      "weight": 30
+    },
+    "abyssalcraft:shadowcreature": {
+      "weight": 120
+    },
+    "abyssalcraft:shadowmonster": {
+      "weight": 100
+    }
+  }
+}

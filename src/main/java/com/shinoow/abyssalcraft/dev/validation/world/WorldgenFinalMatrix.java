@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.dev.validation.world;
 
 import net.minecraft.server.level.ServerLevel;
 
-/** Checks world generation: its terrain, speed, spawns and structures. */
+/** Checks world generation: its terrain, speed and spawns. */
 public final class WorldgenFinalMatrix {
 
     private WorldgenFinalMatrix() {}
@@ -16,18 +16,15 @@ public final class WorldgenFinalMatrix {
         String dlPerformance = WorldgenPerformanceSampler.sampleDreadlands(dreadlands);
         String awSpawns = EntitySpawnStatistics.sampleSpawnData(wasteland);
         String dlSpawns = EntitySpawnStatistics.sampleSpawnData(dreadlands);
-        String fixtures = StructureFixtureValidator.validateFixtures();
 
         System.out.println(awPerformance);
         System.out.println(dlPerformance);
         System.out.println(awSpawns);
         System.out.println(dlSpawns);
-        System.out.println(fixtures);
 
         boolean passed = !awPerformance.contains("_FAIL ") && !dlPerformance.contains("_FAIL ")
-            && awSpawns.contains("_OK ") && dlSpawns.contains("_OK ")
-            && fixtures.startsWith("RR_WORLD_FIXTURE_OK");
-        String result = "RR_WORLD_SERVER_MATRIX_" + (passed ? "PASS" : "FAIL") + " checks=5";
+            && awSpawns.contains("_OK ") && dlSpawns.contains("_OK ");
+        String result = "RR_WORLD_SERVER_MATRIX_" + (passed ? "PASS" : "FAIL") + " checks=4";
         System.out.println(result);
         return result;
     }

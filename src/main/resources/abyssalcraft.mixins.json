@@ -6,7 +6,7 @@
   "mixins": [
     "block.FireBlockInvoker",
     "world.MineshaftCorridorMixin",
-    "world.PlacedFeatureMixin",
+    "world.StrongholdPortalRoomMixin",
     "world.StructurePieceMixin",
     "world.StructureStartMixin"
   ],

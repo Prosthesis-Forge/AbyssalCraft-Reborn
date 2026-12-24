@@ -52,6 +52,14 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 /** Seven-profession Remnant merchant with persistent offers, anger and one-time shearing. */
 public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
 
+    public static final int FARMER = 0;
+    public static final int LIBRARIAN = 1;
+    public static final int PRIEST = 2;
+    public static final int BLACKSMITH = 3;
+    public static final int BUTCHER = 4;
+    public static final int BANKER = 5;
+    public static final int MASTER_BLACKSMITH = 6;
+
     private static final int RESTOCK_DELAY = 40;
     private static final int RESTOCK_REGEN_DURATION = 200;
 
@@ -325,13 +333,12 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     private MerchantOffers createOffers() {
         MerchantOffers generated = new MerchantOffers();
         switch (getProfession()) {
-            case 0 -> farmerOffers(generated);
-            case 1 -> librarianOffers(generated);
-            case 2 -> priestOffers(generated);
-            case 3 -> smithOffers(generated, false);
-            case 4 -> butcherOffers(generated);
-            case 5 -> bankerOffers(generated);
-            case 6 -> smithOffers(generated, true);
+            case LIBRARIAN -> librarianOffers(generated);
+            case PRIEST -> priestOffers(generated);
+            case BLACKSMITH -> smithOffers(generated, false);
+            case BUTCHER -> butcherOffers(generated);
+            case BANKER -> bankerOffers(generated);
+            case MASTER_BLACKSMITH -> smithOffers(generated, true);
             default -> farmerOffers(generated);
         }
         return generated;
@@ -486,7 +493,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
-        return getProfession() == 2 && getRandom().nextBoolean()
+        return getProfession() == PRIEST && getRandom().nextBoolean()
             ? ModSounds.event("remnant.priest.chant") : null;
     }
 

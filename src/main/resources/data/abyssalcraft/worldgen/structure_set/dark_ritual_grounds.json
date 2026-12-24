@@ -1,4 +1,0 @@
-{
-  "structures": [{ "structure": "abyssalcraft:dark_ritual_grounds", "weight": 1 }],
-  "placement": { "type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 401239 }
-}
