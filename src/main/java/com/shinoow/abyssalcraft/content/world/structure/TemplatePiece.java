@@ -1,5 +1,10 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import com.shinoow.abyssalcraft.content.world.ModWorldgen;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
@@ -14,12 +19,6 @@ import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-
-import com.shinoow.abyssalcraft.content.world.ModWorldgen;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece;
 
 /** One template of a structure. {@link StructureMarkers} fills in what differs from one building to the next. */
 public final class TemplatePiece extends TemplateStructurePiece implements GroundedPiece {

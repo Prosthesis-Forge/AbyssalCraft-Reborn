@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.platform.item;
 
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+
 //? if >=1.21 {
 /*import net.minecraft.core.component.DataComponents;
 *///?}

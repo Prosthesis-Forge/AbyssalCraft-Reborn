@@ -1,12 +1,12 @@
 package com.shinoow.abyssalcraft.content.transfer.client;
 
-import java.util.List;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 /** Draws the route of a spirit tablet as lines of particles. */
 public final class TransferRouteParticles {

@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.platform.world;
 
-import java.util.function.BooleanSupplier;
-
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import java.util.function.BooleanSupplier;
 
 //? if forge {
 import net.minecraftforge.event.server.ServerStartedEvent;

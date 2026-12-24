@@ -1,7 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import javax.annotation.Nullable;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.MerchantOfferCompat;
+import com.shinoow.abyssalcraft.platform.item.RandomEnchantmentCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -9,15 +10,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.stream.Stream;
-
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.entity.MerchantOfferCompat;
-import com.shinoow.abyssalcraft.platform.item.RandomEnchantmentCompat;
 
 /** What the remnants buy and sell for the tokens of J'zahar. */
 public final class RemnantTrades {

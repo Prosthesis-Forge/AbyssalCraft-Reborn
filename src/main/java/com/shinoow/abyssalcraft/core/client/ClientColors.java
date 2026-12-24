@@ -1,19 +1,17 @@
 package com.shinoow.abyssalcraft.core.client;
 
-import java.io.BufferedReader;
-import java.util.HashMap;
-import java.util.Map;
-
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.io.BufferedReader;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * The colours in {@code clientvars.json}, each under a path such as {@code crystals/iron}. A resource pack may replace

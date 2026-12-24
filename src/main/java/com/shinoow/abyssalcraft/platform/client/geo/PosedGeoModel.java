@@ -1,18 +1,16 @@
 package com.shinoow.abyssalcraft.platform.client.geo;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.ModInfo;
-
-import java.util.HashSet;
-import java.util.Set;
-import java.util.function.Function;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.resources.ResourceLocation;
-
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.function.Function;
 
 /** A GeckoLib model whose bones are moved by a {@link Pose} after its animation. */
 abstract class PosedGeoModel<A extends GeoAnimatable> extends GeoModel<A> implements Bones {

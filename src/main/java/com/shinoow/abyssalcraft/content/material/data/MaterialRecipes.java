@@ -1,12 +1,12 @@
 package com.shinoow.abyssalcraft.content.material.data;
 
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
-
-import java.util.Collections;
-
 import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.core.datagen.Recipes;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import java.util.Collections;
+
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The recipes of the metals, gems, crystals and the other materials. */
 public final class MaterialRecipes {

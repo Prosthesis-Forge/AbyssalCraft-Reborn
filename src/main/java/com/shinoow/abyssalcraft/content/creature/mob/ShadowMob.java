@@ -1,5 +1,13 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
+import com.shinoow.abyssalcraft.content.creature.behavior.BreathAttack;
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
@@ -15,15 +23,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-
-import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
-import com.shinoow.abyssalcraft.content.creature.behavior.BreathAttack;
-import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
-import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
 
 /** One of the three common creatures of the shadow. The beast also breathes shadow. */
 public final class ShadowMob extends ModeledMob {

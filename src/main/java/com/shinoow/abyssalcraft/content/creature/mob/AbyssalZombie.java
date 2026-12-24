@@ -1,26 +1,25 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
+import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.content.plague.Infection;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.platform.entity.ZombieCompat;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
+import com.shinoow.abyssalcraft.platform.entity.ZombieCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FleeSunGoal;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 
 public final class AbyssalZombie extends ZombieCompat {
 

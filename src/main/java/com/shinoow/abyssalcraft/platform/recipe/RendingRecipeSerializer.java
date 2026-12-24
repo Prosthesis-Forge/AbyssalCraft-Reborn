@@ -1,11 +1,11 @@
 package com.shinoow.abyssalcraft.platform.recipe;
 
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 //? if forge {
 import java.util.Optional;
 import com.google.gson.JsonObject;

@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.content.network;
 
-import java.util.function.Function;
-
 import com.shinoow.abyssalcraft.content.creature.network.EvilSheepMessage;
 import com.shinoow.abyssalcraft.content.creature.network.FireMessage;
 import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
@@ -15,14 +13,15 @@ import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.core.energy.network.DisruptionMessage;
 import com.shinoow.abyssalcraft.core.energy.network.PEStreamMessage;
-import com.shinoow.abyssalcraft.core.knowledge.network.KnowledgeUnlockMessage;
 import com.shinoow.abyssalcraft.core.knowledge.network.KnowledgeSnapshotMessage;
+import com.shinoow.abyssalcraft.core.knowledge.network.KnowledgeUnlockMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.core.network.LineEffectMessage;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel.ACPacket;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel.Direction;
-
 import net.minecraft.network.FriendlyByteBuf;
+
+import java.util.function.Function;
 
 /** Every message of the mod. Both sides must register the same ones in the same order. */
 public final class NetworkMessages {

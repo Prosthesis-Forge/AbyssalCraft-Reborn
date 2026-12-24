@@ -1,7 +1,11 @@
 package com.shinoow.abyssalcraft.content.food;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -11,12 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import java.util.List;
 
 /** A crafting material that lends whoever defeated all four bosses their strength for a while. */
 public final class OblivionCatalystItem extends ItemCompat {

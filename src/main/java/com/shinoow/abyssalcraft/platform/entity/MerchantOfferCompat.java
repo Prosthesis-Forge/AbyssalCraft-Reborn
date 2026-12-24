@@ -2,9 +2,9 @@ package com.shinoow.abyssalcraft.platform.entity;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
+
 //? if >=1.21 {
 /*import java.util.Optional;
-
 import net.minecraft.world.item.trading.ItemCost;
 *///?}
 

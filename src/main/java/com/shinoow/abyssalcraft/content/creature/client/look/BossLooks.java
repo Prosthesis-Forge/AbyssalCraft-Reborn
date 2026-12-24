@@ -6,7 +6,6 @@ import com.shinoow.abyssalcraft.core.client.ClientColors;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
-
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 

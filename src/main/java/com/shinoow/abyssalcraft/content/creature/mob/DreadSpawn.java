@@ -1,7 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.creature.projectile.DreadSlug;
+import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -12,15 +13,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
-import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
-import com.shinoow.abyssalcraft.content.creature.projectile.DreadSlug;
-import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
+import java.util.List;
 
 /**
  * A lump of dread flesh. Five of a size merge into the next one, larger ones give birth to smaller ones and fall apart

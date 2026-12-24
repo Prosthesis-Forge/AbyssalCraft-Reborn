@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
 import com.shinoow.abyssalcraft.content.food.MiscItems;
-
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;

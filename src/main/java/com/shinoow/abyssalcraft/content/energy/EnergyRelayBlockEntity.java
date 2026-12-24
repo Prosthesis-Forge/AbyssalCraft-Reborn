@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.core.energy.EnergyTier;
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
+import com.shinoow.abyssalcraft.core.energy.PEUtils;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.core.energy.EnergyTier;
-import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
-import com.shinoow.abyssalcraft.core.energy.PEUtils;
 
 /** Takes energy from the block behind it and sends it to the first one in front that holds energy. */
 public class EnergyRelayBlockEntity extends EnergyBlockEntity implements TickingBlockEntity {

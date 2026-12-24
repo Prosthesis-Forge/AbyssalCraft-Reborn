@@ -1,24 +1,23 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import java.util.List;
-import java.util.function.Supplier;
-import java.util.stream.Stream;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.energy.DeityType;
+import com.shinoow.abyssalcraft.core.energy.EnergyBlockKind;
+import com.shinoow.abyssalcraft.core.energy.EnergyTier;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
-import com.shinoow.abyssalcraft.core.energy.DeityType;
-import com.shinoow.abyssalcraft.core.energy.EnergyBlockKind;
-import com.shinoow.abyssalcraft.core.energy.EnergyTier;
+import java.util.List;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 /** The blocks and block entities of the energy network. */
 public final class EnergyBlocks {

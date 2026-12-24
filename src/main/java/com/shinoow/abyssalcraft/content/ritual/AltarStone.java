@@ -1,17 +1,15 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
-import java.util.Locale;
-import java.util.function.Supplier;
-
-import javax.annotation.Nullable;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import javax.annotation.Nullable;
+import java.util.Locale;
+import java.util.function.Supplier;
 
 /** The stones that ritual altars and pedestals are made of, each with the book that it takes to shape it. */
 public enum AltarStone implements StringRepresentable {

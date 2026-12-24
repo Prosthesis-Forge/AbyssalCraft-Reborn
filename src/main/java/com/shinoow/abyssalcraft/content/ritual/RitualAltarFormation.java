@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
-import java.util.List;
-import java.util.OptionalInt;
-
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+
+import java.util.List;
+import java.util.OptionalInt;
 
 /** Turns a ring of material blocks into a ritual altar with its pedestals. */
 public final class RitualAltarFormation {

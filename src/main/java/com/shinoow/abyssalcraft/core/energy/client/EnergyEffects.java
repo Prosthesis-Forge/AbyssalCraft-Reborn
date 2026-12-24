@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.core.energy.client;
 
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;

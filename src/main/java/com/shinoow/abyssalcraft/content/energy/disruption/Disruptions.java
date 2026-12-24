@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.energy.disruption;
 
+import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
-import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
@@ -13,13 +13,6 @@ import com.shinoow.abyssalcraft.platform.entity.FireballCompat;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
-
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
-
-import javax.annotation.Nullable;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -33,6 +26,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /** Everything that can go wrong when energy is drawn without a Place of Power. */
 public final class Disruptions {

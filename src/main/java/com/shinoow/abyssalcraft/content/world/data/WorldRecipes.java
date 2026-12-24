@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.world.data;
 
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
-
 import com.shinoow.abyssalcraft.core.datagen.Recipes;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The recipes of the portals, the crate and the dread altar. */
 public final class WorldRecipes {

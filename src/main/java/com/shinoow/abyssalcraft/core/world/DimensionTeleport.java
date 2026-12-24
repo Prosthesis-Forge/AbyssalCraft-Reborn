@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.core.world;
 
+import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
 /**
  * Sends entities to other dimensions. A player arrives at once. Anything else waits until the chunks there are

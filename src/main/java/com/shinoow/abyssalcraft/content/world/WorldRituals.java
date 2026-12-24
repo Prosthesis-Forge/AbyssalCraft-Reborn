@@ -1,19 +1,17 @@
 package com.shinoow.abyssalcraft.content.world;
 
-
-import com.shinoow.abyssalcraft.content.world.structure.StructureLayout;
-import com.shinoow.abyssalcraft.content.world.structure.OmotholBuildings;
-import com.shinoow.abyssalcraft.content.world.structure.JzaharTemple;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.ritual.AltarStone;
-import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
-import com.shinoow.abyssalcraft.content.world.portal.GatewayKeyItem;
-import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
 import com.shinoow.abyssalcraft.content.ritual.Ceremony;
 import com.shinoow.abyssalcraft.content.ritual.Ritual;
+import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
+import com.shinoow.abyssalcraft.content.world.portal.GatewayKeyItem;
+import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
+import com.shinoow.abyssalcraft.content.world.structure.JzaharTemple;
+import com.shinoow.abyssalcraft.content.world.structure.OmotholBuildings;
+import com.shinoow.abyssalcraft.content.world.structure.StructureLayout;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;

@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.content.machine.researchtable;
 
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,10 +23,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 /** The research table. */
 public class ResearchTableBlock extends InteractiveBlockCompat implements EntityBlock {

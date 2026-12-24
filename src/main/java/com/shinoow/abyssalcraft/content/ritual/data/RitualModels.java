@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.content.ritual.data;
 
-import net.minecraft.world.level.block.Block;
-
 import com.shinoow.abyssalcraft.content.ritual.AltarStone;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
+import net.minecraft.world.level.block.Block;
 
 /** The models of the ritual altar and the pedestal, which look like the stone that they are made of. */
 public final class RitualModels {

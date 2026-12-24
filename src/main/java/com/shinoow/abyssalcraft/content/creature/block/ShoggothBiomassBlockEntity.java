@@ -1,7 +1,15 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
@@ -9,19 +17,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
-import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
-import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 
 /** Persistent implementation of the original Shoggoth biomass spawning cycle. */
 public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {

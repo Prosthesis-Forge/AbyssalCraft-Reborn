@@ -3,14 +3,12 @@ package com.shinoow.abyssalcraft.content.knowledge;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-
+import com.shinoow.abyssalcraft.core.knowledge.NecroData;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-
-import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 
 /** {@code /acunlockallknowledge} opens the whole Necronomicon, or locks it again. */
 public final class KnowledgeCommand {

@@ -1,29 +1,19 @@
 package com.shinoow.abyssalcraft.content.ritual.behavior;
 
-
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Set;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
-
 import com.shinoow.abyssalcraft.content.building.DarklandsBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
-import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
-import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.ChunkColumns;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
+import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -38,6 +28,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * The land that the five biome rituals still have to change. They go on outwards from the altar, chunk by chunk, and wait

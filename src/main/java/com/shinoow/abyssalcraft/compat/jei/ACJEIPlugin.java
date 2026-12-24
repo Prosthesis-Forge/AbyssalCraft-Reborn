@@ -1,8 +1,12 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.machine.Machines;
+import com.shinoow.abyssalcraft.content.machine.client.MachineScreen;
+import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
+import com.shinoow.abyssalcraft.core.machine.Machine;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;
@@ -13,18 +17,12 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.machine.Machines;
-import com.shinoow.abyssalcraft.content.machine.client.MachineScreen;
-import com.shinoow.abyssalcraft.core.machine.Machine;
-import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
-import com.shinoow.abyssalcraft.core.menu.MachineMenu;
-import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Shows the recipes, the rituals and the spells of the mod in JEI. */
 @JeiPlugin

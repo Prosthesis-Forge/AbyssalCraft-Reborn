@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.core.machine;
 
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -23,9 +25,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.MapColor;
-
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 /** The block of a {@link Machine}. It faces the player who places it and glows while it works. */
 public class MachineBlock extends InteractiveBlockCompat implements EntityBlock {

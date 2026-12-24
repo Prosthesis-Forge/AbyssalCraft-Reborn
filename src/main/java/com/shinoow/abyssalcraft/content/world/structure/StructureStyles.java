@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.templatesystem.AlwaysTrueTest;
@@ -11,7 +10,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RandomBlockMa
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import java.util.List;
 
 /** Which blocks of a template change while it is placed: bricks crack, graveyards take the ground of their dimension. */
 final class StructureStyles {

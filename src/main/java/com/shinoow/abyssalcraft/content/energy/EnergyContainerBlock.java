@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
-
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;

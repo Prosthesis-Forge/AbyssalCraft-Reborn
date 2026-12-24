@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
+import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -7,8 +8,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 
 /**
  * Anti-matter Skeleton.

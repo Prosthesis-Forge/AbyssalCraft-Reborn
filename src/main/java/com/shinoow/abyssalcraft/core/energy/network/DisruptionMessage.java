@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.core.energy.network;
 
 import com.shinoow.abyssalcraft.core.energy.client.EnergyEffects;
-import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import com.shinoow.abyssalcraft.platform.Platform;
-
+import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 

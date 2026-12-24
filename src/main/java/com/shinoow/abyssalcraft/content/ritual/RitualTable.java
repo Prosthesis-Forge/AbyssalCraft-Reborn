@@ -1,5 +1,17 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.CommonTags;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.BREEDING;
 import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.CLEANSING;
 import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.CORRUPTION;
@@ -18,19 +30,6 @@ import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.RESURRECTION;
 import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.SUMMON;
 import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.TRANSFORMATION;
 import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.WEATHER;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-import com.shinoow.abyssalcraft.core.recipe.Requirement;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.data.CommonTags;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
 
 /** The needs and results of all rituals. */
 final class RitualTable {

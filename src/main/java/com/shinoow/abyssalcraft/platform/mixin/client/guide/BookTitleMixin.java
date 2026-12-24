@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.mixin.client.guide;
 
+import com.shinoow.abyssalcraft.content.guide.client.PagePen;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -8,8 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vazkii.patchouli.client.book.gui.GuiBook;
-
-import com.shinoow.abyssalcraft.content.guide.client.PagePen;
 
 /** Titles that are too long for a page get smaller. */
 @Mixin(GuiBook.class)

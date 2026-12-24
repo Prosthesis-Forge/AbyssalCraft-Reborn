@@ -1,15 +1,15 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
-import java.util.EnumSet;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.player.AdvancementCompat;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
 /** The visible advancements that mirror the research of the Necronomicon, with one parent for each category. */
 public final class ResearchAdvancements {

@@ -1,10 +1,6 @@
 package com.shinoow.abyssalcraft.platform.mixin.world;
 
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
+import com.shinoow.abyssalcraft.content.world.structure.AbyssalStronghold;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -14,8 +10,10 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces;
-
-import com.shinoow.abyssalcraft.content.world.structure.AbyssalStronghold;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Abyssal strongholds have an altar hall where the others have the end portal. */
 @Mixin(StrongholdPieces.PortalRoom.class)

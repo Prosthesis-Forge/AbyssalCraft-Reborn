@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.core.network;
 
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-
 import net.minecraft.server.level.ServerPlayer;
 
 /**

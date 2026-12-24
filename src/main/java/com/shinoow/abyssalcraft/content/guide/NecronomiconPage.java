@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.content.guide;
 
-import java.util.Locale;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.resources.ResourceLocation;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.Locale;
 
 /**
  * A page of the Necronomicon.

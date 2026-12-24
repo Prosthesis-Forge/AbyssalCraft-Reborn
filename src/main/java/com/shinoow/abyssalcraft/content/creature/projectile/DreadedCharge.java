@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.projectile;
 
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
-
+import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;

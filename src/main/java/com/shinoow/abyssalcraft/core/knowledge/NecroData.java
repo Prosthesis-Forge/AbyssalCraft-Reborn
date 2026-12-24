@@ -1,17 +1,17 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.knowledge.PlayerDataCompat;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.player.Player;
+
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.knowledge.PlayerDataCompat;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.entity.player.Player;
 
 /**
  * What a player has learned for the Necronomicon. The server holds the real data and saves it with the player; the

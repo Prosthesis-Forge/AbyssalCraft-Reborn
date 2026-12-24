@@ -1,11 +1,11 @@
 package com.shinoow.abyssalcraft.content.building;
 
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
 
 /** The stones. Bricks, slabs, stairs, fences and pillars are as hard as the stone that they are made of. */
 public enum Stone {

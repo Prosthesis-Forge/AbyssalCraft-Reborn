@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
+import com.shinoow.abyssalcraft.content.ritual.AltarStone;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.ritual.RitualPedestalBlockEntity;
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
-import com.shinoow.abyssalcraft.content.ritual.AltarStone;
-
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;

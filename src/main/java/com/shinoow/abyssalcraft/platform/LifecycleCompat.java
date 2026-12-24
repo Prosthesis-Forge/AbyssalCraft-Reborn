@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.platform;
 
 import java.util.function.Consumer;
 
-
 //? if forge {
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.config.ModConfigEvent;

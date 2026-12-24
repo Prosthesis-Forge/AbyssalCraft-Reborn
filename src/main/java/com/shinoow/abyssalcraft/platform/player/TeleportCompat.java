@@ -9,6 +9,7 @@ import java.util.function.Function;
 import net.minecraft.world.level.portal.PortalInfo;
 import net.minecraftforge.common.util.ITeleporter;
 //?}
+
 //? if >=1.21 {
 /*import net.minecraft.world.level.portal.DimensionTransition;
 *///?}

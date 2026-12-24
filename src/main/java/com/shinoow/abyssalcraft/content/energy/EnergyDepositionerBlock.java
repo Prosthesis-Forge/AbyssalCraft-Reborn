@@ -2,7 +2,7 @@ package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 /** PE manipulator that distributes stored energy to nearby collectors. */
 public class EnergyDepositionerBlock extends EnergyDropBlock implements EntityBlock {

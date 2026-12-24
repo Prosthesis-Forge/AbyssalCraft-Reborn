@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
-import net.minecraft.resources.ResourceLocation;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import net.minecraft.resources.ResourceLocation;
 
 /** The item tags {@code research/<id>}. The name of an item in one of them stays hidden until the research is done. */
 public final class ResearchItemTags {

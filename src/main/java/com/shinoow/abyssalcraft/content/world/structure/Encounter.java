@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
-import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
+import java.util.function.Supplier;
 
 /** The creatures that wait in a structure, and how close a player must come to wake them. */
 public enum Encounter {

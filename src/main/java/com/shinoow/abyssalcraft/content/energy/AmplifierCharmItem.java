@@ -1,14 +1,11 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import java.util.List;
-
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
 import com.shinoow.abyssalcraft.core.energy.ManipulatorState;
-
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -19,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
 
 /** A ritual charm, which amplifies a statue or takes its amplifier away. */
 public final class AmplifierCharmItem extends ItemCompat {

@@ -1,24 +1,22 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import java.util.List;
-import java.util.Locale;
-import java.util.function.Supplier;
-
-import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
-import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.api.recipe.RecipeIngredientRole;
-
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
 import com.shinoow.abyssalcraft.content.spell.Spell;
 import com.shinoow.abyssalcraft.content.spell.Spells;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Supplier;
 
 /** The reagents that write a spell on a scroll, and which scrolls can carry it. */
 final class SpellPage extends Page<Spell> {

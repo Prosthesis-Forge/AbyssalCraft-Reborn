@@ -1,5 +1,11 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import com.shinoow.abyssalcraft.core.config.ConfigEditorModel;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.ConfigCompat;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.HashSet;
@@ -8,12 +14,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
-
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.core.config.ConfigEditorModel;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.ConfigCompat;
 
 /** Checks the entries of the configuration, their parsing and the editor. */
 public final class ConfigSelfTest {

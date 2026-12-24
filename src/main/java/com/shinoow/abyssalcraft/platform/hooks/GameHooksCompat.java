@@ -1,13 +1,13 @@
 package com.shinoow.abyssalcraft.platform.hooks;
 
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
+import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.content.material.FurnaceFuels;
 import com.shinoow.abyssalcraft.content.plague.DeathConversions;
@@ -18,19 +18,19 @@ import com.shinoow.abyssalcraft.content.world.Omothol;
 import com.shinoow.abyssalcraft.content.world.darklands.DarklandsGloom;
 import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.EventBuses;
-
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+
 //? if forge {
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.TickEvent;

@@ -1,9 +1,12 @@
 package com.shinoow.abyssalcraft.content.food;
 
-import java.util.function.Consumer;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.item.CraftingToolItem;
+import com.shinoow.abyssalcraft.platform.item.FoodCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -13,13 +16,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.platform.item.CraftingToolItem;
-import com.shinoow.abyssalcraft.platform.item.FoodCompat;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /** Food, plates and antidotes. */
 public final class FoodItems {

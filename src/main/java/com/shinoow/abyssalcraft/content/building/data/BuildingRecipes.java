@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.building.data;
 
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
-
 import com.shinoow.abyssalcraft.core.datagen.Recipes;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The recipes of the stones, bricks and woods, and of what is built from them. */
 public final class BuildingRecipes {

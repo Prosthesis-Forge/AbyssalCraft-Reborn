@@ -1,12 +1,12 @@
 package com.shinoow.abyssalcraft.platform.creature;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
-
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
 
 //? if forge {
 import net.minecraftforge.eventbus.api.IEventBus;

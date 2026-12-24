@@ -13,7 +13,6 @@ import com.shinoow.abyssalcraft.content.energy.disruption.Disruptions;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import com.shinoow.abyssalcraft.content.tablet.TabletItems;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
@@ -24,6 +23,7 @@ import com.shinoow.abyssalcraft.core.energy.Manipulation;
 import com.shinoow.abyssalcraft.core.energy.ManipulatorState;
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
 import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
@@ -31,10 +31,6 @@ import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.FireballCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
-
-import java.util.List;
-import java.util.stream.Collectors;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -72,6 +68,9 @@ import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 /** Lets statues, relays and depositioners work under the open sky, and everything go wrong that can. */
 public final class EnergyFixture {

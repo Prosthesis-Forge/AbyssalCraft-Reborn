@@ -1,5 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.projectile;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.Acid;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import com.shinoow.abyssalcraft.platform.entity.ACThrowableProjectile;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -7,11 +11,6 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-
-import com.shinoow.abyssalcraft.content.creature.behavior.Acid;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.platform.entity.ACThrowableProjectile;
 
 /** A drop of acid that a shoggoth spits. It flies through other shoggoths. */
 public class AcidProjectile extends ACThrowableProjectile {

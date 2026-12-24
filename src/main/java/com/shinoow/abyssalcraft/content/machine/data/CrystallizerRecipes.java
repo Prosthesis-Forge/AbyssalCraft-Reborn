@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.machine.data;
 
 import com.google.gson.JsonObject;
-
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 

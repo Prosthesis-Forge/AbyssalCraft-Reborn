@@ -1,14 +1,22 @@
 package com.shinoow.abyssalcraft.content.machine.brewing;
 
-import java.util.stream.IntStream;
-
+import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.CapabilityAccess;
+import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
-import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -19,16 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.core.menu.MenuValues;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.CapabilityAccess;
-import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
-import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
-import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
+import java.util.stream.IntStream;
 
 /** A brewing stand that pushes its finished potions into the inventory in front of it, such as the next stand. */
 public final class BrewingStandBlockEntity extends InventoryBlockEntity

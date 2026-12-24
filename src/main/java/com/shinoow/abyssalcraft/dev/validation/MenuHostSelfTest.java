@@ -1,26 +1,25 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTableMenu;
+import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
+import com.shinoow.abyssalcraft.content.transfer.SpiritTabletMenu;
+import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
+import com.shinoow.abyssalcraft.content.transfer.TransferContent;
+import com.shinoow.abyssalcraft.content.transfer.TransferRoute;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.resources.ResourceLocation;
 
-import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
-import com.shinoow.abyssalcraft.content.transfer.SpiritTabletMenu;
-import com.shinoow.abyssalcraft.content.transfer.TransferContent;
-import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTableMenu;
-import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
-import com.shinoow.abyssalcraft.content.transfer.TransferRoute;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.List;
 
 public final class MenuHostSelfTest {
 

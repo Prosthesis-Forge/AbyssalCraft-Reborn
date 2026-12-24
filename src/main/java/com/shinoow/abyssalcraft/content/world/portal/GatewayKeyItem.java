@@ -1,8 +1,12 @@
 package com.shinoow.abyssalcraft.content.world.portal;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
+import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.core.world.DimensionChoice;
+import com.shinoow.abyssalcraft.core.world.DimensionData;
+import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -15,13 +19,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
-import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.core.world.DimensionChoice;
-import com.shinoow.abyssalcraft.core.world.DimensionData;
-import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Opens portals along the routes of its tier. The silver key also opens and closes portal anchors. */
 public final class GatewayKeyItem extends ItemCompat {

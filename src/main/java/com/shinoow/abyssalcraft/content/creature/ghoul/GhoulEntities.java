@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
+import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
-import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import java.util.function.Supplier;
 
 /** The ghouls, their attributes, spawn rules and spawn eggs. */
 public final class GhoulEntities {

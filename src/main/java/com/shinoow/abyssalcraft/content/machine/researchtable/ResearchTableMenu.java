@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.content.machine.researchtable;
 
+import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
-
-import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 
 /** Menu of the research table. */
 public class ResearchTableMenu extends ContainerMenuBase {

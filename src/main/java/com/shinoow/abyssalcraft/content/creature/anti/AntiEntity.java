@@ -1,23 +1,22 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
-
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Shared identity and normal-counterpart annihilation for all anti-matter entities. */
 public interface AntiEntity {

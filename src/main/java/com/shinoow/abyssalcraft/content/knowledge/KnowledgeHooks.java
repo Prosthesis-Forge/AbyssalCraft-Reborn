@@ -1,19 +1,13 @@
 package com.shinoow.abyssalcraft.content.knowledge;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.stream.Stream;
-
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeSync;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.player.AdvancementCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -24,6 +18,12 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Stream;
 
 /** Records what players learn for the Necronomicon while they play. */
 public final class KnowledgeHooks {

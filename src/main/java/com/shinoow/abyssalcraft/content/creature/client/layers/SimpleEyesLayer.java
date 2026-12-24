@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.client.layers;
 
 import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
-
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;

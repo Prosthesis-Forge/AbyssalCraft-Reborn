@@ -1,13 +1,10 @@
 package com.shinoow.abyssalcraft.content.knowledge;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.knowledge.client.PatchouliNecronomicon;
+import com.shinoow.abyssalcraft.core.energy.EnergyItemInteractions;
+import com.shinoow.abyssalcraft.core.energy.IEnergyTransporterItem;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
-import com.shinoow.abyssalcraft.core.energy.IEnergyTransporterItem;
-import com.shinoow.abyssalcraft.core.energy.EnergyItemInteractions;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,6 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
 
 /**
  * A Necronomicon of one of the five tiers. Used, it opens the guide book of its tier; used on a block while

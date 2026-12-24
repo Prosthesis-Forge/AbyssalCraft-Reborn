@@ -4,7 +4,6 @@ import com.shinoow.abyssalcraft.content.creature.misc.CompassTentacle;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
 import com.shinoow.abyssalcraft.platform.client.geo.PosedModel;
-
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 

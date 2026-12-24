@@ -1,11 +1,10 @@
 package com.shinoow.abyssalcraft.content.creature.client;
 
-import com.shinoow.abyssalcraft.content.creature.client.model.DemonSheepModel;
 import com.shinoow.abyssalcraft.content.creature.client.layers.DemonSheepWoolLayer;
 import com.shinoow.abyssalcraft.content.creature.client.layers.DreadCarrierTentacleLayer;
+import com.shinoow.abyssalcraft.content.creature.client.model.DemonSheepModel;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal;
 import com.shinoow.abyssalcraft.core.client.ModModelLayers;
-
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;

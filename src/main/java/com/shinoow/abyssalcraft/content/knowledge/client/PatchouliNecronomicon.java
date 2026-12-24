@@ -1,11 +1,10 @@
 package com.shinoow.abyssalcraft.content.knowledge.client;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.platform.ACRef;
-
 import net.minecraft.resources.ResourceLocation;
 import vazkii.patchouli.api.PatchouliAPI;
+
+import java.util.List;
 
 /** Client entry point for the five data-driven Patchouli Necronomicon editions. */
 public final class PatchouliNecronomicon {

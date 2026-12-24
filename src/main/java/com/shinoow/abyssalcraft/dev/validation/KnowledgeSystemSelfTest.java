@@ -1,25 +1,23 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
+import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
+import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
+import com.shinoow.abyssalcraft.core.knowledge.NecroData;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
-
-
-import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
-import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
-import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.core.knowledge.Research;
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
 
 public final class KnowledgeSystemSelfTest {
 

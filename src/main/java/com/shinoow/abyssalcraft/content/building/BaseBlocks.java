@@ -1,9 +1,10 @@
 package com.shinoow.abyssalcraft.content.building;
 
-import java.util.function.Function;
-import java.util.function.Supplier;
-import java.util.stream.Stream;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -24,12 +25,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.ChatFormatting;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.block.BlockFactory;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 /**
  * The building families: stones, bricks, woods and their stairs, slabs, walls and fences. A full block is declared

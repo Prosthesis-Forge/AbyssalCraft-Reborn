@@ -1,12 +1,5 @@
 package com.shinoow.abyssalcraft.content.ritual.behavior;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
@@ -20,7 +13,6 @@ import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -44,6 +36,13 @@ import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /** What rituals do to items, creatures and the weather. Those that build or open something are in the world module. */
 public final class RitualActions {

@@ -1,5 +1,10 @@
 package com.shinoow.abyssalcraft.content.fluid;
 
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
+import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.effect.MobEffects;
@@ -11,14 +16,8 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.FlowingFluid;
-
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import net.minecraft.world.level.material.Fluids;
 
 /** Liquid Antimatter contact effects used by naturally generated lakes. */
 public final class LiquidAntimatterBlock extends LiquidBlock {

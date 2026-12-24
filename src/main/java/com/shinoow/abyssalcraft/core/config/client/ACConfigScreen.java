@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.core.config.client;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.core.config.ConfigEditorModel;
-import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
-
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+
+import java.util.List;
 
 /** Mods-list editor for every registered AbyssalCraft COMMON and CLIENT config value. */
 public final class ACConfigScreen extends ScreenCompat {

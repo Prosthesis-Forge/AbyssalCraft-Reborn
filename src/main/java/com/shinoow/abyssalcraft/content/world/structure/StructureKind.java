@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
 import com.mojang.serialization.Codec;
-
 import net.minecraft.util.StringRepresentable;
 
 /** The structures that are made of templates, with the rule that finds a place for each. */

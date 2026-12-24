@@ -1,9 +1,6 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -11,7 +8,9 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
-import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
 /** Collects the templates of one building. Offsets start at its fixed point and turn with it. */
 public final class StructureLayout {

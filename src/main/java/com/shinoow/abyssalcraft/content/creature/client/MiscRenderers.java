@@ -1,14 +1,12 @@
 package com.shinoow.abyssalcraft.content.creature.client;
 
-
-import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.content.creature.client.effect.BillboardRenderer;
 import com.shinoow.abyssalcraft.content.creature.client.effect.CompassTentacleRenderer;
 import com.shinoow.abyssalcraft.content.creature.client.effect.ImplosionRenderer;
 import com.shinoow.abyssalcraft.content.creature.client.effect.PortalRenderer;
+import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
-
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;

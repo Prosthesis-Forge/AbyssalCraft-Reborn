@@ -1,9 +1,6 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -11,7 +8,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /** What a ritual or a spell asks for in one place: one of some items, or an item of a tag. The ids are looked up late. */
 public final class Requirement {

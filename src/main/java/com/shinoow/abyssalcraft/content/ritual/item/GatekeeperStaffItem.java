@@ -1,7 +1,14 @@
 package com.shinoow.abyssalcraft.content.ritual.item;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
+import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.content.equipment.Rending;
+import com.shinoow.abyssalcraft.core.world.DimensionChoice;
+import com.shinoow.abyssalcraft.core.world.DimensionData;
+import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -14,15 +21,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
-import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.content.equipment.Rending;
-import com.shinoow.abyssalcraft.core.world.DimensionChoice;
-import com.shinoow.abyssalcraft.core.world.DimensionData;
-import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import java.util.List;
 
 /** Opens single-use portals to any dimension. In its other mode, it rends like the strongest staff of rending. */
 public final class GatekeeperStaffItem extends ItemCompat implements Rending.Tool {

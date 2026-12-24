@@ -1,8 +1,11 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import java.util.List;
-import java.util.stream.Stream;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.fluid.ModFluids;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,12 +20,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.building.DecoBlocks;
-import com.shinoow.abyssalcraft.content.fluid.ModFluids;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import java.util.List;
+import java.util.stream.Stream;
 
 /** Lets grass spread and liquid coralium creep, and checks where the plants of the wasteland grow. */
 public final class NatureFixture {

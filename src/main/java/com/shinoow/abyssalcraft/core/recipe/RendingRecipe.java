@@ -1,9 +1,6 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
-
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
@@ -13,7 +10,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
 
 /** An energy that staffs of rending draw from creatures, in one dimension or in all, and what a full store turns into. */
 public final class RendingRecipe extends DataRecipeCompat {

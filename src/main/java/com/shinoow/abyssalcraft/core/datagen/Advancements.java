@@ -1,11 +1,10 @@
 package com.shinoow.abyssalcraft.core.datagen;
 
-import java.util.List;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import java.util.List;
 
 /** Builds advancements. */
 public final class Advancements {

@@ -3,9 +3,6 @@ package com.shinoow.abyssalcraft.content.machine.brewing;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
 import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
-
-import java.util.stream.IntStream;
-
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -13,6 +10,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+
+import java.util.stream.IntStream;
 
 /** Three potions, what is brewed into them, the fuel, and the finished potions on their way to the next stand. */
 public final class BrewingStandMenu extends ContainerMenuBase {

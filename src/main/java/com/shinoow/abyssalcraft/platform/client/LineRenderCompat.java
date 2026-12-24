@@ -1,21 +1,19 @@
 package com.shinoow.abyssalcraft.platform.client;
 
-import java.io.IOException;
-
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.EventBuses;
-import org.joml.Matrix4f;
-
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.shinoow.abyssalcraft.core.client.render.LineEffectRenderer;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.EventBuses;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+
+import java.io.IOException;
 
 //? if forge {
 import net.minecraftforge.client.event.RegisterShadersEvent;

@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.energy;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

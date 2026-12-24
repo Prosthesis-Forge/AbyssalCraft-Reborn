@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.tablet;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;

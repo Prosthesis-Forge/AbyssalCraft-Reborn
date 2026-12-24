@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;

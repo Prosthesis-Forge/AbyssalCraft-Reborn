@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.creature.misc.SpiritItem;
 import com.shinoow.abyssalcraft.content.transfer.SpiritAltarBlockEntity;
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
@@ -9,7 +7,6 @@ import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.content.transfer.TransferRoute;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -25,6 +22,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 /** Draws a route between two chests with a Spirit Tablet and lets a Spirit Altar send items along it, through a wall. */
 public final class TransferFixture {

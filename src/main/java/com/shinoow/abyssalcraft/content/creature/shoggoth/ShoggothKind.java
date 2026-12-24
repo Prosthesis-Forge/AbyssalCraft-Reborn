@@ -1,18 +1,16 @@
 package com.shinoow.abyssalcraft.content.creature.shoggoth;
 
-import java.util.Locale;
-import java.util.function.Consumer;
-
-import javax.annotation.Nullable;
-
+import com.shinoow.abyssalcraft.content.plague.Infection;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.plague.Infection;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import javax.annotation.Nullable;
+import java.util.Locale;
+import java.util.function.Consumer;
 
 /** The kinds of shoggoths. The dimension decides the kind, and the kind the skin, the loot and what a blow does. */
 public enum ShoggothKind {

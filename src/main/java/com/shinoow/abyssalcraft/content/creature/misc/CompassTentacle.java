@@ -1,14 +1,12 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
+import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
-
 
 /** A tentacle that points to a fixed place in the world for six seconds and vanishes. */
 public class CompassTentacle extends ACSimpleEntity {

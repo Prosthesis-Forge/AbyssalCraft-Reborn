@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.content.plague;
 
-import java.util.Set;
-
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
-
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
+
+import java.util.Set;
 
 /** Spreads the dread plague to the 3 x 3 area of biomes around an infected creature. */
 public final class DreadPlagueSpread {

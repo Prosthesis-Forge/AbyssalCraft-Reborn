@@ -1,14 +1,14 @@
 package com.shinoow.abyssalcraft.platform.recipe;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
+import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
-import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
+import java.util.ArrayList;
+import java.util.List;
+
 //? if forge {
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

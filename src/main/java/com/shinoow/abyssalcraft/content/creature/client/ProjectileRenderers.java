@@ -1,16 +1,14 @@
 package com.shinoow.abyssalcraft.content.creature.client;
 
-
 import com.shinoow.abyssalcraft.content.creature.client.effect.BillboardRenderer;
 import com.shinoow.abyssalcraft.content.creature.client.effect.FixedItemRenderer;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
-
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 /** Renderers of the projectiles. */
 public final class ProjectileRenderers {

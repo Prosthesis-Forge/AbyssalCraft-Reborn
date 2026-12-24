@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.dev.data;
 
-import net.minecraft.core.HolderLookup;
-
 import com.shinoow.abyssalcraft.dev.data.client.ClientColorsSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ACPluginSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.BookOfManyFacesSelfTest;
@@ -17,13 +15,14 @@ import com.shinoow.abyssalcraft.dev.validation.PortalSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.RendingPedestalSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ResurrectionMatrixSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.RitualAltarSyncSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.RitualSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.RitualPedestalSyncSelfTest;
+import com.shinoow.abyssalcraft.dev.validation.RitualSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.SpellSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.StateTransformerSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenInvariant;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import net.minecraft.core.HolderLookup;
 
 /** Tests the content once it is registered, and the data files once they are written. */
 public final class SelfTests {

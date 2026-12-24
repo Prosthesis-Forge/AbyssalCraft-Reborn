@@ -1,11 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -16,6 +13,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+
+import java.util.function.Supplier;
 
 /** The tombstones, each raising the ghouls of the stone it is made of. */
 public final class TombstoneBlocks {

@@ -1,35 +1,5 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.Direction;
-import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Container;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ServerLevelData;
-
-import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.content.food.FoodItems;
@@ -41,14 +11,43 @@ import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalB
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Lets every machine work through every one of its recipes, the rending pedestal drain a creature, and two stands brew. */
 public final class MachineFixture {

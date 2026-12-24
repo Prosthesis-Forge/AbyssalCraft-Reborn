@@ -1,7 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.behavior;
 
-import java.util.Set;
-
+import com.shinoow.abyssalcraft.api.ACPluginRegistry;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
+import com.shinoow.abyssalcraft.content.creature.boss.ACBossMob;
+import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
+import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -11,12 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 
-import com.shinoow.abyssalcraft.api.ACPluginRegistry;
-import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
-import com.shinoow.abyssalcraft.content.creature.boss.ACBossMob;
-import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
-import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.Set;
 
 /**
  * What kinds of creature a living thing counts as, wherever a rule treats that kind differently. The kinds are entity

@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.Arrays;
-import java.util.List;
-
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.Level;
-
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+
+import java.util.Arrays;
+import java.util.List;
 
 /** Checks the routes between the dimensions against docs/dimensions.md. */
 public final class PortalSelfTest {

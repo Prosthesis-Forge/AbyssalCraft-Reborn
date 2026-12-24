@@ -7,15 +7,14 @@ import com.shinoow.abyssalcraft.content.equipment.client.MonsterArmorVisuals;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /** The elites. */
 final class EliteLooks {

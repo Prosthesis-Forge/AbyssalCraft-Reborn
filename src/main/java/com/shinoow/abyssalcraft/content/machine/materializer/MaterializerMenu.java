@@ -1,10 +1,13 @@
 package com.shinoow.abyssalcraft.content.machine.materializer;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import net.minecraft.network.FriendlyByteBuf;
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
+import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
+import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -15,13 +18,8 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
-import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
-import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import java.util.ArrayList;
+import java.util.List;
 
 /** What a crystal bag and a Necronomicon can become together, in pages. */
 public final class MaterializerMenu extends ContainerMenuBase {

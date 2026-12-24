@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.content.equipment.client;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
 
 /** The view through the Visage of the Depths. */
 public final class DepthsHelmetOverlay {

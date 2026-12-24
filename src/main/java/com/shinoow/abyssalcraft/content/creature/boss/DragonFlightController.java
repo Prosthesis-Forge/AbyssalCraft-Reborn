@@ -1,10 +1,13 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import java.util.Arrays;
-import java.util.UUID;
-
-import javax.annotation.Nullable;
-
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.content.plague.Infection;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -14,14 +17,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.content.plague.Infection;
+import javax.annotation.Nullable;
+import java.util.Arrays;
+import java.util.UUID;
 
 /** Shared seven-part flight, collision and healing-circle controller for both AbyssalCraft dragons. */
 final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {

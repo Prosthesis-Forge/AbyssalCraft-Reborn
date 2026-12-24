@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.core.energy;
 
-import javax.annotation.Nullable;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+
+import javax.annotation.Nullable;
 
 /** A statue or a depositioner: it draws energy and feeds what is around it. {@link Manipulation} does the work. */
 public interface IEnergyManipulator {

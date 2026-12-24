@@ -1,9 +1,12 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.List;
-import java.util.Locale;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
+import com.shinoow.abyssalcraft.content.world.feature.BranchedTree;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -14,13 +17,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.building.DecoBlocks;
-import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
-import com.shinoow.abyssalcraft.content.world.feature.BranchedTree;
-import com.shinoow.abyssalcraft.core.world.ACBiomes;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Supplier;
 
 /** What a graveyard is made of in each dimension. */
 enum GraveyardTheme {

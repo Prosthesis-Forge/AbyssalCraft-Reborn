@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.ritual.network;
 
 import com.shinoow.abyssalcraft.content.ritual.item.GatekeeperStaffItem;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;

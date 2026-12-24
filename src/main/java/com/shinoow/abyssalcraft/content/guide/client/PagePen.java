@@ -1,8 +1,5 @@
 package com.shinoow.abyssalcraft.content.guide.client;
 
-import java.util.List;
-import java.util.function.Consumer;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -10,6 +7,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * Writes and draws on a page of a Necronomicon, whatever book shows it. All places are measured from the top left

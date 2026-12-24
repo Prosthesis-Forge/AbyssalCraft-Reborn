@@ -1,15 +1,13 @@
 package com.shinoow.abyssalcraft.core.energy.disruption;
 
 import com.shinoow.abyssalcraft.core.energy.DeityType;
-
-import java.util.List;
-
-import javax.annotation.Nullable;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+
+import javax.annotation.Nullable;
+import java.util.List;
 
 /**
  * Something bad that happens when energy is drawn without a Place of Power.

@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
+import com.shinoow.abyssalcraft.content.creature.network.FireMessage;
+import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.FireBlockCompat;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.content.creature.network.FireMessage;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;

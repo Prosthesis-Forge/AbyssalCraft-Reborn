@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
-
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 

@@ -5,7 +5,6 @@ import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
 import com.shinoow.abyssalcraft.content.transfer.TransferRoute;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;

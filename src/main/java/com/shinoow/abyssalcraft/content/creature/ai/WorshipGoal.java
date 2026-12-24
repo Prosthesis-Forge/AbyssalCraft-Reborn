@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.creature.ai;
 
-import java.util.EnumSet;
-
+import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 
-import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import java.util.EnumSet;
 
 /** Now and then a creature walks up to a statue nearby, looks at it for a while and chants. */
 public final class WorshipGoal extends Goal {

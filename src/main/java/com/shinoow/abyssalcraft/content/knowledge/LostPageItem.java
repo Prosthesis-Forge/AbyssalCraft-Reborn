@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.knowledge;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
-import com.shinoow.abyssalcraft.core.knowledge.Research;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import java.util.List;
 
 /** A page that holds one research. */
 public final class LostPageItem extends WritingItem {

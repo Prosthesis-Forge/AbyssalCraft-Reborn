@@ -4,7 +4,6 @@ import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransforme
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformerMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;

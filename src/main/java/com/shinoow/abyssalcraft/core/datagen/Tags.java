@@ -1,13 +1,13 @@
 package com.shinoow.abyssalcraft.core.datagen;
 
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /**
  * Collects the tags of blocks, items and creatures. Several modules may add to one tag, so the files are written at the end. An

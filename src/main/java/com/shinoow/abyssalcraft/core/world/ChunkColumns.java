@@ -1,12 +1,6 @@
 package com.shinoow.abyssalcraft.core.world;
 
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
-
-import java.util.BitSet;
-import java.util.function.Predicate;
-
-import javax.annotation.Nullable;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
@@ -14,6 +8,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+
+import javax.annotation.Nullable;
+import java.util.BitSet;
+import java.util.function.Predicate;
 
 /** Some of the 16 x 16 columns of blocks of a chunk. */
 public final class ChunkColumns {

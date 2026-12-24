@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.content.material;
 
-import java.util.List;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.item.CraftingToolItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
-import com.shinoow.abyssalcraft.platform.item.CraftingToolItem;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import java.util.List;
+import java.util.function.Supplier;
 
 public final class MachineContentItems {
 

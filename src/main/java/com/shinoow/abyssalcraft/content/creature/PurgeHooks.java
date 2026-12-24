@@ -1,8 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature;
 
-
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.LevelAccessor;

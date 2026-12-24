@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.world.density;
 
 import com.mojang.serialization.MapCodec;
-
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
 

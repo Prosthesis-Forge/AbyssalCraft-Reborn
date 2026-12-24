@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.content.plague;
 
-import java.util.List;
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat.ACMobEffect;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.item.alchemy.Potion;
+
+import java.util.List;
+import java.util.function.Supplier;
 
 /** The plagues, their antidotes and the potions brewed from them. */
 public final class ACEffects {

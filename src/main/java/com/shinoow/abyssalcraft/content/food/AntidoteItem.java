@@ -1,15 +1,11 @@
 package com.shinoow.abyssalcraft.content.food;
 
-import java.util.List;
-import java.util.function.Supplier;
-
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
-
-import net.minecraft.world.InteractionResult;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -18,6 +14,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
+import java.util.function.Supplier;
 
 /** Ten-dose drink that clears one plague and grants its antidote effect. */
 public final class AntidoteItem extends ItemCompat {

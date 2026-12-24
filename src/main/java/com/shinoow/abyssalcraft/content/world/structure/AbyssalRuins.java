@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Optional;
-
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-import com.shinoow.abyssalcraft.core.config.ACConfig;
+import java.util.Optional;
 
 /** The half buried ruins of the Abyssal Wasteland. */
 final class AbyssalRuins {

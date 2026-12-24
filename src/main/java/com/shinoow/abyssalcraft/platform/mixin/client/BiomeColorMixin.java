@@ -1,20 +1,18 @@
 package com.shinoow.abyssalcraft.platform.mixin.client;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.client.BiomeColors;
+import com.shinoow.abyssalcraft.core.client.ClientColors;
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
-
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import com.shinoow.abyssalcraft.core.client.BiomeColors;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.client.ClientColors;
-import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 
 /**
  * Gives the mod's biomes the colours of the resource packs. The game asks for them many times for every block it draws,

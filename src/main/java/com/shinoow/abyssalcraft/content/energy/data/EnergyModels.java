@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.energy.data;
 
-import java.util.List;
-
-import net.minecraft.world.level.block.Block;
-
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyPedestalBlock;
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import net.minecraft.world.level.block.Block;
+
+import java.util.List;
 
 /** The models of the blocks that hold Potential Energy and of the charms. */
 public final class EnergyModels {

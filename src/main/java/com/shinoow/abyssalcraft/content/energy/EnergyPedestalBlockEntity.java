@@ -1,11 +1,10 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.IEnergyCollector;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
-
+import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;

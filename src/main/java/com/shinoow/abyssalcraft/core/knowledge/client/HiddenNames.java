@@ -1,7 +1,11 @@
 package com.shinoow.abyssalcraft.core.knowledge.client;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.client.font.AkloFont;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchItemTags;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -10,12 +14,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
-import com.shinoow.abyssalcraft.core.knowledge.Research;
-import com.shinoow.abyssalcraft.core.client.font.AkloFont;
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchItemTags;
-import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
+import java.util.List;
 
 /** Shows names in the runes of Aklo until the local player has done the research that explains them. */
 public final class HiddenNames {

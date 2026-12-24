@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.content.equipment.data;
 
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
-
 import com.shinoow.abyssalcraft.content.equipment.UpgradeKit;
 import com.shinoow.abyssalcraft.core.datagen.Recipes;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The recipes of the tools, the armor and the weapons. */
 public final class EquipmentRecipes {

@@ -1,16 +1,12 @@
 package com.shinoow.abyssalcraft.content.world.darklands;
 
-import java.util.function.Consumer;
-
 import com.mojang.datafixers.util.Pair;
-
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
-
 import terrablender.api.ParameterUtils.Continentalness;
 import terrablender.api.ParameterUtils.Depth;
 import terrablender.api.ParameterUtils.Erosion;
@@ -20,6 +16,8 @@ import terrablender.api.ParameterUtils.Temperature;
 import terrablender.api.ParameterUtils.Weirdness;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
+
+import java.util.function.Consumer;
 
 public final class DarklandsRegion extends Region {
 

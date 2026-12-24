@@ -1,10 +1,16 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-
+import com.shinoow.abyssalcraft.content.equipment.Rending;
+import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
+import com.shinoow.abyssalcraft.core.energy.PEUtils;
+import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -19,17 +25,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-import com.shinoow.abyssalcraft.content.equipment.Rending;
-import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
-import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
-import com.shinoow.abyssalcraft.core.energy.PEUtils;
-import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.core.menu.MenuValues;
-import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 /** Rends the creatures around it with the staff that stands on it, for Potential Energy. */
 public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity

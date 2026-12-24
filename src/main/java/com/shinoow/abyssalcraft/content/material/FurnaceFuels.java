@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.content.material;
 
-import net.minecraft.world.item.ItemStack;
-
 import com.shinoow.abyssalcraft.core.machine.Fuels;
+import net.minecraft.world.item.ItemStack;
 
 /** The materials that a furnace burns. */
 public final class FurnaceFuels {

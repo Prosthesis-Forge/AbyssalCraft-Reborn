@@ -1,10 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.client.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-
-import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.content.creature.client.model.DemonSheepModel;
-
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;

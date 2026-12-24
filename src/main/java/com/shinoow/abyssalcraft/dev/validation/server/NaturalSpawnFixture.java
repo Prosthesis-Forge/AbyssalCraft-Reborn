@@ -1,5 +1,15 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
+import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.dev.SpawnDevCompat;
+import com.shinoow.abyssalcraft.platform.dev.SpawnDevCompat.Choice;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -16,17 +26,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
-import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.world.ACBiomes;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.platform.dev.SpawnDevCompat.Choice;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.dev.SpawnDevCompat;
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
 /** Checks which creatures the game picks from where the biome alone does not decide. */
 public final class NaturalSpawnFixture {

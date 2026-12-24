@@ -1,22 +1,19 @@
 package com.shinoow.abyssalcraft.content.ritual.item;
 
-import java.util.List;
-
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
 import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
 import com.shinoow.abyssalcraft.core.world.Sight;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
-import net.minecraft.world.InteractionResult;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -25,6 +22,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+
+import java.util.List;
 
 /** A cage that holds one living creature, except a boss, for energy that depends on its size. */
 public final class InterdimensionalCageItem extends PotentialEnergyItem {

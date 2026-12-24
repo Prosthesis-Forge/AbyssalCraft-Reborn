@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.core.config;
 
+import com.shinoow.abyssalcraft.platform.ConfigCompat;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.shinoow.abyssalcraft.platform.ConfigCompat;
 
 /** Loader-neutral draft, validation, save and reload contract used by the config screen. */
 public final class ConfigEditorModel {

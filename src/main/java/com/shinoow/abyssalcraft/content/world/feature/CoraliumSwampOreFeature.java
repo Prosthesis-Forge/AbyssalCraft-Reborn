@@ -1,7 +1,8 @@
 package com.shinoow.abyssalcraft.content.world.feature;
 
 import com.mojang.serialization.Codec;
-
+import com.shinoow.abyssalcraft.content.material.OreBlocks;
+import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -10,9 +11,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-
-import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.content.material.OreBlocks;
 
 /** Config-driven Coralium ore passes for Overworld swamps and oceans. */
 public final class CoraliumSwampOreFeature extends Feature<CoraliumOreConfiguration> {

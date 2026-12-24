@@ -1,10 +1,18 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import javax.annotation.Nullable;
-
+import com.shinoow.abyssalcraft.content.creature.ai.WorshipGoal;
+import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
+import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades.Profession;
+import com.shinoow.abyssalcraft.content.knowledge.BookItems;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.entity.MerchantOfferCompat;
+import com.shinoow.abyssalcraft.platform.entity.ShearableCompat;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,9 +23,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -35,19 +43,9 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.content.creature.ai.WorshipGoal;
-import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
-import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades.Profession;
-import com.shinoow.abyssalcraft.content.knowledge.BookItems;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
-import com.shinoow.abyssalcraft.platform.entity.MerchantOfferCompat;
-import com.shinoow.abyssalcraft.platform.entity.ShearableCompat;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 
 /** A citizen of Omothol who trades with the owner of a necronomicon, and fights back together with its neighbours. */
 public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {

@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.creature.base;
 
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.AttributeCompat;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.entity.AttributeCompat;
 
 /** What the hardcore mode changes about the creatures of the mod. */
 public final class Hardcore {

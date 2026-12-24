@@ -4,7 +4,6 @@ import com.shinoow.abyssalcraft.content.creature.base.ACMob;
 import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;

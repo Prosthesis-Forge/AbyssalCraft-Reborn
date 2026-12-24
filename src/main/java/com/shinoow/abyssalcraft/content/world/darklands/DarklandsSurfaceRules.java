@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.world.darklands;
 
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import net.minecraft.world.level.block.Block;
@@ -7,8 +8,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Noises;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 
 /** The ground of the Darklands and of the infested swamp in the Overworld. */
 public final class DarklandsSurfaceRules {

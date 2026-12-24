@@ -1,14 +1,11 @@
 package com.shinoow.abyssalcraft.platform.client.geo;
 
-import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
-
 import com.mojang.blaze3d.vertex.PoseStack;
-
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-
 import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;

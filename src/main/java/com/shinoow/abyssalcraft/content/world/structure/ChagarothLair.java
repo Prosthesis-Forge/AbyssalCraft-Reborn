@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Optional;
-
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
+import java.util.Optional;
 
 /** The lair of Cha'garoth. Only its entrance shows; the halls lie in the rock behind it. The lock is its fixed point. */
 public final class ChagarothLair {

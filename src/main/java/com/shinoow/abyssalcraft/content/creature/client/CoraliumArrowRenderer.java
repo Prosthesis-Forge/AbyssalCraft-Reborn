@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.creature.client;
 
 import com.shinoow.abyssalcraft.content.creature.projectile.CoraliumArrow;
 import com.shinoow.abyssalcraft.platform.ACRef;
-
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;

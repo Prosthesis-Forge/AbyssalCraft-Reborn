@@ -1,14 +1,5 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-
-import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
@@ -17,13 +8,20 @@ import com.shinoow.abyssalcraft.core.energy.ManipulatorState;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
 import com.shinoow.abyssalcraft.core.energy.place.IStructureBase;
 import com.shinoow.abyssalcraft.core.energy.place.IStructureComponent;
+import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-
-import java.util.List;
-import java.util.Objects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 import javax.annotation.Nullable;
+import java.util.List;
+import java.util.Objects;
 
 /** Draws the energy of its deity and charges players, items and collectors around. */
 public class DeityStatueBlockEntity extends ACBlockEntity

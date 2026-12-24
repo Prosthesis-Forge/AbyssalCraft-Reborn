@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.dev.data;
 
-import java.util.Map;
-
+import com.shinoow.abyssalcraft.content.world.structure.StructureMarkers;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 
-import com.shinoow.abyssalcraft.content.world.structure.StructureMarkers;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import java.util.Map;
 
 /** Checks that the structure templates only hold blocks, markers and chests that exist. */
 final class TemplateCheck {

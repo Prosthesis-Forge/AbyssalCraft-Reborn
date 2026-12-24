@@ -1,20 +1,11 @@
 package com.shinoow.abyssalcraft.platform.client.geo;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.function.Function;
-
-import com.shinoow.abyssalcraft.platform.client.ArmorRenderCompat;
-import com.shinoow.abyssalcraft.platform.client.DeathRayRenderCompat;
-import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-
+import com.shinoow.abyssalcraft.platform.client.ArmorRenderCompat;
+import com.shinoow.abyssalcraft.platform.client.DeathRayRenderCompat;
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -28,7 +19,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.AbstractSkullBlock;
-
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -37,6 +27,13 @@ import software.bernie.geckolib.core.object.Color;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
 
 /** Draws a creature the way its {@link CreatureLook} says. */
 public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends GeoEntityRenderer<T> {

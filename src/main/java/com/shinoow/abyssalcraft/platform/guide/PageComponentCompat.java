@@ -1,9 +1,10 @@
 package com.shinoow.abyssalcraft.platform.guide;
 
-import java.util.function.UnaryOperator;
-
 import vazkii.patchouli.api.ICustomComponent;
 import vazkii.patchouli.api.IVariable;
+
+import java.util.function.UnaryOperator;
+
 //? if >=1.21 {
 /*import net.minecraft.core.HolderLookup;
 *///?}

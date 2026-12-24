@@ -1,14 +1,12 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
 import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
-
+import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
-
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
 /** Anti-matter ghoul. */

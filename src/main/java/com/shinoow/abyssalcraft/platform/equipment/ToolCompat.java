@@ -1,20 +1,20 @@
 package com.shinoow.abyssalcraft.platform.equipment;
 
-import java.util.List;
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+
+import java.util.List;
+import java.util.function.Supplier;
 
 /** Tool materials and tools. */
 public final class ToolCompat {

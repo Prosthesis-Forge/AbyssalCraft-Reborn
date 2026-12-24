@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.content.ritual.network;
 
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
-import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
+import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;

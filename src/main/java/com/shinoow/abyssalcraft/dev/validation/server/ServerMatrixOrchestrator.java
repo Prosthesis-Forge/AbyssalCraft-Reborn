@@ -12,16 +12,15 @@ import com.shinoow.abyssalcraft.dev.validation.RitualSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.SpellSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.world.StructureGenerationFixture;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenFinalMatrix;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
-
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 
 /**
  * Checks the mod on a running server, then stops it. A failed check does not keep the others from running. With

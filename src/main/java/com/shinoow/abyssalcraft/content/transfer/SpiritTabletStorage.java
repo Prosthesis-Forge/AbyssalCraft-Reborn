@@ -1,11 +1,6 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
-
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -13,6 +8,10 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 
 /** The mode, the route being drawn and the filter on a Spirit Tablet. */
 public final class SpiritTabletStorage {

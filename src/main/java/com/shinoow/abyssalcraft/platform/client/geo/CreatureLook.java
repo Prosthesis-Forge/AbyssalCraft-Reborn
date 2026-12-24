@@ -1,5 +1,12 @@
 package com.shinoow.abyssalcraft.platform.client.geo;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import software.bernie.geckolib.animatable.GeoEntity;
+
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -9,15 +16,6 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.IntSupplier;
 import java.util.function.Predicate;
-
-import com.mojang.blaze3d.vertex.PoseStack;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-
-import software.bernie.geckolib.animatable.GeoEntity;
 
 /**
  * Describes how a creature with a GeckoLib model looks: its skin, its motion and everything drawn on it.

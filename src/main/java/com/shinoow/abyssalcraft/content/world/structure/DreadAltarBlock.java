@@ -1,7 +1,11 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Map;
-
+import com.shinoow.abyssalcraft.content.plague.Infection;
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -17,12 +21,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.shinoow.abyssalcraft.content.plague.Infection;
-import com.shinoow.abyssalcraft.core.knowledge.Milestones;
-import com.shinoow.abyssalcraft.core.world.ACBiomes;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import java.util.Map;
 
 /**
  * One half of the dread altar. Using the upper half on the lower one raises a new lair of Cha'garoth, but only in the

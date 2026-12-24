@@ -1,20 +1,18 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.util.function.Consumer;
-
-import javax.annotation.Nullable;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.fluid.ModFluids;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.fluid.ModFluids;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import javax.annotation.Nullable;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.Consumer;
 
 /**
  * The blocks and chests that turn a vanilla stronghold or mineshaft into one of the mod. A palette holds for the

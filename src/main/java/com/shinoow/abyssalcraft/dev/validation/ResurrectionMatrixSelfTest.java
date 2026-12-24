@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
-
 import com.shinoow.abyssalcraft.content.ritual.behavior.Resurrection;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.nbt.CompoundTag;
 
 public final class ResurrectionMatrixSelfTest {

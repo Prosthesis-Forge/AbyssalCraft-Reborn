@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.trading.MerchantOffer;
-
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades.Profession;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.MerchantOffer;
 
 import java.util.ArrayList;
 import java.util.List;

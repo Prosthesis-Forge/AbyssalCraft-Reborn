@@ -1,11 +1,10 @@
 package com.shinoow.abyssalcraft.platform.data;
 
-import java.util.function.Consumer;
-
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-
 import net.minecraft.world.level.block.entity.BlockEntity;
+
+import java.util.function.Consumer;
 
 /** Data that this mod keeps with block entities of any mod. */
 public final class BlockDataCompat {

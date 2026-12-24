@@ -1,10 +1,11 @@
 package com.shinoow.abyssalcraft.platform.world.content;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+
 import java.io.IOException;
 import java.io.InputStream;
 
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtIo;
 //? if >=1.21 {
 /*import net.minecraft.nbt.NbtAccounter;
 *///?}

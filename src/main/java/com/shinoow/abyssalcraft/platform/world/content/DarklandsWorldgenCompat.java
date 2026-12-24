@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.platform.world.content;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.world.darklands.DarklandsRegion;
 import com.shinoow.abyssalcraft.content.world.darklands.DarklandsSurfaceRules;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import terrablender.api.Regions;
 import terrablender.api.SurfaceRuleManager;

@@ -1,13 +1,13 @@
 package com.shinoow.abyssalcraft.content.transfer.network;
 
-import java.util.Arrays;
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.transfer.client.TransferRouteParticles;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+
+import java.util.Arrays;
+import java.util.List;
 
 /** Shows a player a route near the Spirit Altar that they used a Spirit Tablet on. */
 public record DisplayRouteMessage(List<BlockPos> route) implements NetworkChannel.ACPacket {

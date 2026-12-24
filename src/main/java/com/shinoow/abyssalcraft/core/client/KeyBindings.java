@@ -1,16 +1,14 @@
 package com.shinoow.abyssalcraft.core.client;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.function.Consumer;
-
 import com.mojang.blaze3d.platform.InputConstants;
-
+import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 
-import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Consumer;
 
 /** The keys of the mod. A key only tells the server what the player wants; the server decides whether it happens. */
 public final class KeyBindings {

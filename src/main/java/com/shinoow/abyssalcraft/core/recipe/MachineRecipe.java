@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
-import java.util.Optional;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.platform.recipe.MachineRecipeSerializer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
-import com.shinoow.abyssalcraft.platform.recipe.MachineRecipeSerializer;
+import java.util.Optional;
+import java.util.function.Supplier;
 
 /** What a machine makes of one item, with a tool if the recipe asks for one. {@code experience} counts per item made. */
 public final class MachineRecipe extends DataRecipeCompat {

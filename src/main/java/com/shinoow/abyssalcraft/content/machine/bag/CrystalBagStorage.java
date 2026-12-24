@@ -1,15 +1,13 @@
 package com.shinoow.abyssalcraft.content.machine.bag;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.material.Crystals;
+import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.content.material.Crystals;
-import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import java.util.List;
 
 /** The crystals inside a Crystal Bag. */
 public final class CrystalBagStorage {

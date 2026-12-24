@@ -1,21 +1,20 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
-import java.util.List;
-import java.util.UUID;
-
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+import java.util.UUID;
 
 /**
  * Implosion, another of Jzahar's attacks: a 360-tick gravity well that accelerates inward before its final outward

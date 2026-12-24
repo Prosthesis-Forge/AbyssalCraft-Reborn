@@ -1,22 +1,20 @@
 package com.shinoow.abyssalcraft.content.guide.data;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-
-import net.minecraft.resources.ResourceLocation;
-
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * The five Necronomicons as books of Patchouli. Each book has the pages of the ones before it. Every entry starts with

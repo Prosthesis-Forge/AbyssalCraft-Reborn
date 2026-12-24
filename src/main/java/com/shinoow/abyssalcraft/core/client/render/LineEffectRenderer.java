@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.core.client.render;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.shinoow.abyssalcraft.platform.client.LineRenderCompat;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Batches short-lived, faceted world-space beams rendered by the line core shader. */
 public final class LineEffectRenderer {

@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import java.util.List;
 
 public final class MaterializationRecipe extends DataRecipeCompat {
 

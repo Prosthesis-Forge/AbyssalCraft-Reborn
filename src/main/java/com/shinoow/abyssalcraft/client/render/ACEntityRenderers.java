@@ -1,28 +1,22 @@
 package com.shinoow.abyssalcraft.client.render;
 
-import com.shinoow.abyssalcraft.content.ritual.client.RitualRenderers;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import net.minecraft.client.model.SheepModel;
-import net.minecraft.client.model.SheepFurModel;
 import com.shinoow.abyssalcraft.client.render.block.ACBlockEntityRenderers;
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
 import com.shinoow.abyssalcraft.content.creature.client.AntiDemonRenderers;
 import com.shinoow.abyssalcraft.content.creature.client.MiscRenderers;
 import com.shinoow.abyssalcraft.content.creature.client.ProjectileRenderers;
-import com.shinoow.abyssalcraft.content.creature.client.layers.StarSpawnTentacleLayer;
 import com.shinoow.abyssalcraft.content.creature.client.layers.DepthsArmorOuterLayer;
-import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
-import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
-import com.shinoow.abyssalcraft.core.client.ModModelLayers;
-
+import com.shinoow.abyssalcraft.content.creature.client.layers.StarSpawnTentacleLayer;
 import com.shinoow.abyssalcraft.content.creature.client.look.CreatureLooks;
 import com.shinoow.abyssalcraft.content.creature.client.mob.AbyssalZombieRenderer;
 import com.shinoow.abyssalcraft.content.creature.client.mob.CoraliumSquidRenderer;
-
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
+import com.shinoow.abyssalcraft.content.ritual.client.RitualRenderers;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.client.ModModelLayers;
+import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
+import net.minecraft.client.model.SheepFurModel;
+import net.minecraft.client.model.SheepModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,6 +25,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /** Registers every entity renderer and model layer. The client refuses to start when an entity has no renderer. */
 public final class ACEntityRenderers {

@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.platform.entity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+
 //? if <1.21 {
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;

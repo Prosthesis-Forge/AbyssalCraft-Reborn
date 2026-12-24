@@ -1,5 +1,21 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.content.building.DarklandsBlocks;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
+import com.shinoow.abyssalcraft.core.energy.AmplifierType;
+import com.shinoow.abyssalcraft.core.energy.DeityType;
+import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
+import com.shinoow.abyssalcraft.core.energy.Manipulation;
+import com.shinoow.abyssalcraft.core.energy.ManipulatorState;
+import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
+import com.shinoow.abyssalcraft.core.world.ChunkColumns;
+import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -16,23 +32,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
-
-import com.shinoow.abyssalcraft.content.building.DarklandsBlocks;
-import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.core.energy.AmplifierType;
-import com.shinoow.abyssalcraft.core.energy.DeityType;
-import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
-import com.shinoow.abyssalcraft.core.energy.Manipulation;
-import com.shinoow.abyssalcraft.core.energy.ManipulatorState;
-import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
-import com.shinoow.abyssalcraft.core.menu.MenuValues;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.world.ACBiomes;
-import com.shinoow.abyssalcraft.core.world.ChunkColumns;
-import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 
 import java.util.ArrayList;
 import java.util.HashMap;

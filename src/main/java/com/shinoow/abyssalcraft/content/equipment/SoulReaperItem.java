@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.content.equipment;
 
-import java.util.List;
-
-import com.shinoow.abyssalcraft.platform.equipment.ToolCompat;
-import com.shinoow.abyssalcraft.platform.equipment.SwordCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-
+import com.shinoow.abyssalcraft.platform.equipment.SwordCompat;
+import com.shinoow.abyssalcraft.platform.equipment.ToolCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
 
 /** Sacthoth's blade, growing stronger as it harvests up to one thousand souls. */
 public final class SoulReaperItem extends SwordCompat {

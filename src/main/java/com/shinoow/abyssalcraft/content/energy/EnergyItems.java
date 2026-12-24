@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.energy.AmplifierType;
+import com.shinoow.abyssalcraft.core.energy.DeityType;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.Item;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
-
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.core.energy.AmplifierType;
-import com.shinoow.abyssalcraft.core.energy.DeityType;
-
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.Item;
 
 /** Item catalog for the Potential Energy subsystem. */
 public final class EnergyItems {

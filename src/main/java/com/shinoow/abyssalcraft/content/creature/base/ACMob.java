@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.base;
 
 import com.shinoow.abyssalcraft.platform.entity.MonsterCompat;
-
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;

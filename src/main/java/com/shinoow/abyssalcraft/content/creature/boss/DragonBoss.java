@@ -1,5 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
+import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -10,12 +14,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
-import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
-
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
 /** Multipart flying Dragon Boss (Asorah successor). */

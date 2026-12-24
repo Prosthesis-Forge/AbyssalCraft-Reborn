@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -9,8 +10,6 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
-
-import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 
 /** The strongholds of the Abyssal Wasteland: vanilla ones with a {@link StructurePalette} and an altar hall. */
 public final class AbyssalStronghold {

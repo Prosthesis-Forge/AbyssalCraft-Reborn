@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+
+import java.util.function.Supplier;
 
 public final class DemonBlocks {
 

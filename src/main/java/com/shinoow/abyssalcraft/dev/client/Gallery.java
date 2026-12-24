@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.dev.client;
 
-import java.util.List;
-import java.util.Map;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
+import com.shinoow.abyssalcraft.platform.dev.ClientDevCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
-import com.shinoow.abyssalcraft.platform.dev.ClientDevCompat;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
 
 /**
  * Shows one thing after the other in a new world, saves a picture of each and closes the game. A show runs when the

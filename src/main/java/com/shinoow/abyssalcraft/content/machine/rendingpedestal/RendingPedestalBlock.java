@@ -1,12 +1,9 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
@@ -30,6 +27,8 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.List;
 
 public final class RendingPedestalBlock extends EnergyDropBlock implements EntityBlock {
 

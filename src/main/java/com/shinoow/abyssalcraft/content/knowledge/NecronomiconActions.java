@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.content.knowledge;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * What a Necronomicon does to the block it is used on. The first action whose condition holds runs. The

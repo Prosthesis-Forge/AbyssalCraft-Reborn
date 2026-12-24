@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
+import com.shinoow.abyssalcraft.core.knowledge.Research.Deed;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import net.minecraft.resources.ResourceLocation;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
-
-import com.shinoow.abyssalcraft.core.knowledge.Research.Deed;
-import com.shinoow.abyssalcraft.platform.ACRef;
-
-import net.minecraft.resources.ResourceLocation;
 
 /** The table of all research. Names without a namespace belong to the mod. */
 public final class Researches {

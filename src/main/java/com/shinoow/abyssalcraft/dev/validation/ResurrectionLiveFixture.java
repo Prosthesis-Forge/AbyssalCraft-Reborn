@@ -1,17 +1,14 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
-import com.shinoow.abyssalcraft.content.ritual.behavior.Resurrection;
 import com.shinoow.abyssalcraft.content.ritual.Ceremony;
+import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
-import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
-import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
-
+import com.shinoow.abyssalcraft.content.ritual.behavior.Resurrection;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -23,6 +20,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
+
+import java.util.List;
 
 public final class ResurrectionLiveFixture {
 

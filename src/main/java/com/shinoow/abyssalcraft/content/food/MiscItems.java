@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.content.food;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import java.util.function.Supplier;
 
 /** What the creatures leave behind and what is made of it: skins, flesh for rituals, essences and tokens. */
 public final class MiscItems {

@@ -1,11 +1,9 @@
 package com.shinoow.abyssalcraft.content.creature.client.effect;
 
-import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
-import com.shinoow.abyssalcraft.content.creature.misc.CompassTentacle;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-
+import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
+import com.shinoow.abyssalcraft.content.creature.misc.CompassTentacle;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.ritual.data;
 
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
-
 import com.shinoow.abyssalcraft.core.datagen.Recipes;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The crafting recipes of the ritual blocks and items. */
 public final class RitualRecipes {

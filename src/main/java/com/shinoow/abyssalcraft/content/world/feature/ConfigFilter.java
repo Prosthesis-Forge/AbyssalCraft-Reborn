@@ -1,20 +1,18 @@
 package com.shinoow.abyssalcraft.content.world.feature;
 
-import java.util.function.Supplier;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
-
+import com.shinoow.abyssalcraft.content.world.ModWorldgen;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-import com.shinoow.abyssalcraft.content.world.ModWorldgen;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import java.util.function.Supplier;
 
 /**
  * Lets a feature generate only while its option is on, and an ore only in dimensions that may have ores. It comes first in

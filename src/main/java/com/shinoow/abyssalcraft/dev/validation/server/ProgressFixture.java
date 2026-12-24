@@ -1,15 +1,5 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import java.util.List;
-import java.util.Map;
-
-import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.level.Level;
-
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.knowledge.Milestones;
@@ -17,6 +7,15 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.player.AdvancementCompat;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+
+import java.util.List;
+import java.util.Map;
 
 /** Checks that every advancement of the mod was loaded, and climbs a few steps of the progress tree. */
 public final class ProgressFixture {

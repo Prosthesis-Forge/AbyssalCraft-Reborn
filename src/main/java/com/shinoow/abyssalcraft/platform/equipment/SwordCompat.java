@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.platform.equipment;
 
-import java.util.List;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -11,6 +9,8 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
 
 /** A sword with effects of its own, written the same way on every Minecraft version. */
 public abstract class SwordCompat extends SwordItem {

@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Optional;
-
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
+import java.util.Optional;
 
 /** Graveyards of three sizes. {@link GraveyardTheme} gives them the materials of their dimension. */
 final class Graveyards {

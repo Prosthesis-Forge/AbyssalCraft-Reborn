@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.creature.client.effect;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.shinoow.abyssalcraft.content.creature.misc.PrimedODB;
-
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;

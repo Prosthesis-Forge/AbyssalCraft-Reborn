@@ -1,25 +1,23 @@
 package com.shinoow.abyssalcraft.dev.data;
 
-import java.util.List;
-import java.util.Map;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
-
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /** Checks that recipes, loot tables, advancements, tags and book pages only name things that exist. */
 final class DataCheck {

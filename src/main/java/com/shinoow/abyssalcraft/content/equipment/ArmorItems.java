@@ -1,19 +1,18 @@
 package com.shinoow.abyssalcraft.content.equipment;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
 
 /** The eight armor sets. */
 public final class ArmorItems {

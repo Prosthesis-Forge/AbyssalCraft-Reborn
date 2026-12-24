@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.content.equipment;
 
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
+
+import java.util.function.Supplier;
 
 public final class SoulReaperItems {
 

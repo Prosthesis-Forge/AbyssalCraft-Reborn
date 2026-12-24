@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.platform.player;
 
-import java.util.List;
-import java.util.Map;
-
 import net.minecraft.advancements.critereon.ContextAwarePredicate;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
+import java.util.List;
+import java.util.Map;
+
 //? if >=1.21 {
 /*import java.util.Optional;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.critereon.EntityPredicate;
@@ -20,7 +19,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.RegisterEvent;
 *///?} else {
 import java.util.HashMap;
-
 import com.google.gson.JsonObject;
 import com.shinoow.abyssalcraft.platform.LifecycleCompat;
 import net.minecraft.advancements.CriteriaTriggers;

@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.content.plague;
 
-import java.util.List;
-import java.util.function.Predicate;
-
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 
-import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
-import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import java.util.List;
+import java.util.function.Predicate;
 
 /** The factions. Their members cannot hurt each other, and the damage that their kind deals does nothing to them. */
 public enum Faction {

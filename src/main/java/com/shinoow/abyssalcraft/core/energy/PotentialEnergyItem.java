@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.core.energy;
 
-import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
-
-import java.util.List;
-
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
 
 /** An item that stores energy and shows how much. */
 public class PotentialEnergyItem extends ItemCompat implements IEnergyContainerItem {

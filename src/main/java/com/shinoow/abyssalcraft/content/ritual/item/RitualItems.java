@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.ritual.item;
 
-import java.util.List;
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
+
+import java.util.List;
+import java.util.function.Supplier;
 
 /** The items that rituals are made with or make. */
 public final class RitualItems {

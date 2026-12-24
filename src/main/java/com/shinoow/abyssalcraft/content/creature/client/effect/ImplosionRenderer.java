@@ -3,13 +3,11 @@ package com.shinoow.abyssalcraft.content.creature.client.effect;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-
-import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
 import com.shinoow.abyssalcraft.core.client.ClientColors;
-import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.client.ModModelLayers;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

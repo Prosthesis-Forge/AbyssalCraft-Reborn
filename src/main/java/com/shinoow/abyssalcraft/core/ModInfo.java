@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.core;
 
 import com.mojang.logging.LogUtils;
-
 import org.slf4j.Logger;
 
 /** The id and the log of the mod. */

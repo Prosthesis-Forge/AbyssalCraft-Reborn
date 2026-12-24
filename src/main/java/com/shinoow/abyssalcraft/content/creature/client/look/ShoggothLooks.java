@@ -2,16 +2,15 @@ package com.shinoow.abyssalcraft.content.creature.client.look;
 
 import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
-import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 
 import java.util.List;
 import java.util.stream.Stream;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /** The shoggoths, whose skin depends on the dimension they come from. */
 final class ShoggothLooks {

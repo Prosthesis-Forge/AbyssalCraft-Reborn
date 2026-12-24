@@ -1,9 +1,5 @@
 package com.shinoow.abyssalcraft.platform.entity;
 
-import javax.annotation.Nullable;
-
-import java.util.function.Consumer;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +11,9 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
+
+import javax.annotation.Nullable;
+import java.util.function.Consumer;
 
 /** Brings creatures into the world the way natural spawning does. */
 public final class MobSpawnCompat {

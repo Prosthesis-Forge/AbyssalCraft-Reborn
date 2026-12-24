@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.core.energy.IEnergyCollector;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 

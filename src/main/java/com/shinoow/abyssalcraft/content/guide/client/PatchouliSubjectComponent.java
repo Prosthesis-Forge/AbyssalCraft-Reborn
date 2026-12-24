@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.guide.client;
 
-import java.util.function.UnaryOperator;
-
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.guide.PageComponentCompat;
-
 import net.minecraft.client.gui.GuiGraphics;
 import vazkii.patchouli.api.IComponentRenderContext;
+
+import java.util.function.UnaryOperator;
 
 /** Puts a page of {@link SubjectPages} into a book of Patchouli and tells the server when the player has seen it. */
 public final class PatchouliSubjectComponent extends PageComponentCompat {

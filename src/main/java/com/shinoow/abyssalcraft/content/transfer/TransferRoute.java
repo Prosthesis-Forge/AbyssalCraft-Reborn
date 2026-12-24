@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
-import java.util.Arrays;
-import java.util.List;
-
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.data.BlockDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * A way for items from one inventory to another. It is kept with the inventory where it starts.

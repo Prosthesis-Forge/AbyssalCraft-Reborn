@@ -1,24 +1,18 @@
 package com.shinoow.abyssalcraft.content.guide.client;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.content.energy.place.PlaceOfPower;
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
-import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
 import com.shinoow.abyssalcraft.content.spell.Spell;
 import com.shinoow.abyssalcraft.content.spell.Spells;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
-import com.shinoow.abyssalcraft.content.ritual.Ritual;
 import com.shinoow.abyssalcraft.platform.ACRef;
-
 import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -26,6 +20,11 @@ import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Supplier;
 
 /**
  * The pages about rituals, spells, Places of Power and researches, which the mod writes itself. A subject has a page with

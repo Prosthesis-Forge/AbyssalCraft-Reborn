@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.content.world.client;
 
-import java.util.function.Supplier;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.phys.Vec3;
-
 import com.shinoow.abyssalcraft.core.client.ClientColors;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.world.content.client.DimensionEffectsCompat;
 import com.shinoow.abyssalcraft.platform.world.content.client.DimensionSkyCompat;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.function.Supplier;
 
 /** Fog and sky of one of the mod's dimensions. */
 public final class ACDimensionEffects extends DimensionSkyCompat {

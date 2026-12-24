@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.platform.item;
 
-import java.util.List;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -13,6 +11,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
 
 /** An item whose right click, use time and tooltip are written the same way on every Minecraft version. */
 public class ItemCompat extends Item {

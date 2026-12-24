@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
 import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
-
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;

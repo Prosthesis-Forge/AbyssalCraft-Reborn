@@ -1,11 +1,10 @@
 package com.shinoow.abyssalcraft.core.menu;
 
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-
-import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 
 /** A slot that only gives, and gives the player the experience for what they take. */
 final class MachineResultSlot extends Slot {

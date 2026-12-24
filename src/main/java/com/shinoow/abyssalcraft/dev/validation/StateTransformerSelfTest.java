@@ -1,20 +1,19 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.Arrays;
-
-import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformerBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import com.shinoow.abyssalcraft.content.tablet.TabletItems;
-
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+
+import java.util.Arrays;
 
 public final class StateTransformerSelfTest {
 

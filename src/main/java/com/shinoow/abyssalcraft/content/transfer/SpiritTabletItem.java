@@ -1,8 +1,10 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
+import com.shinoow.abyssalcraft.platform.CapabilityAccess;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,11 +21,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
-import com.shinoow.abyssalcraft.platform.CapabilityAccess;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class SpiritTabletItem extends ItemCompat implements PortableContainerItem {
 

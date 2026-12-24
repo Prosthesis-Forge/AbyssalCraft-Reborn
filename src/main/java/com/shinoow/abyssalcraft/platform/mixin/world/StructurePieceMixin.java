@@ -1,13 +1,11 @@
 package com.shinoow.abyssalcraft.platform.mixin.world;
 
+import com.shinoow.abyssalcraft.content.world.structure.StructurePalette;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.StructurePiece;
-
-import com.shinoow.abyssalcraft.content.world.structure.StructurePalette;
 
 //? if >=1.21 {
 /*import net.minecraft.core.registries.Registries;

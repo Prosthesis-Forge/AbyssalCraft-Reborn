@@ -1,12 +1,12 @@
 package com.shinoow.abyssalcraft.platform;
 
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
-
-import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceKey;
 
 //? if forge {
 import net.minecraftforge.eventbus.api.IEventBus;

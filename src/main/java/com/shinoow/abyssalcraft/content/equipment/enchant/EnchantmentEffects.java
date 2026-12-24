@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.content.equipment.enchant;
 
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.content.plague.Infection;
-
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;

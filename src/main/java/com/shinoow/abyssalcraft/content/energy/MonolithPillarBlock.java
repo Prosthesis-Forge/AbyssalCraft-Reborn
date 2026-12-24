@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyAmplifier;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;

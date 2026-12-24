@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.content.fluid;
 
-import net.minecraft.world.level.material.MapColor;
-
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
+import net.minecraft.world.level.material.MapColor;
 
 /** The two fluids of the mod. */
 public final class ModFluids {

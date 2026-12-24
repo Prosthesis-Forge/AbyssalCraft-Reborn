@@ -1,21 +1,20 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
+import com.shinoow.abyssalcraft.content.creature.projectile.InkProjectile;
+import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
+import com.shinoow.abyssalcraft.content.plague.Infection;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-
-import com.shinoow.abyssalcraft.content.creature.projectile.InkProjectile;
-import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
-import com.shinoow.abyssalcraft.content.plague.Infection;
 
 public final class CoraliumSquid extends Squid implements RangedAttackMob {
 

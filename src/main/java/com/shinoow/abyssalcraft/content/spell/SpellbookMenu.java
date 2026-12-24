@@ -1,12 +1,8 @@
 package com.shinoow.abyssalcraft.content.spell;
 
-import java.util.List;
-import java.util.stream.IntStream;
-
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -15,6 +11,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
+import java.util.stream.IntStream;
 
 /** Where a Necronomicon writes a spell on a scroll. */
 public final class SpellbookMenu extends ContainerMenuBase {

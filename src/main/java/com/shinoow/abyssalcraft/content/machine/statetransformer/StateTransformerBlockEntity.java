@@ -1,15 +1,12 @@
 package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
-import java.util.stream.IntStream;
-
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
+import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
-
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -21,6 +18,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.stream.IntStream;
 
 public class StateTransformerBlockEntity extends InventoryBlockEntity
         implements MenuProvider, TickingBlockEntity, WorldlyContainer {

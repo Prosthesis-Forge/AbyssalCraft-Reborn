@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
-
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -11,8 +11,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-
-import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
 
 /** Shared tier metadata for the four five-variant PE network block families. */
 public abstract class TieredEnergyBlock extends EnergyDropBlock implements EntityBlock {

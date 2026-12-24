@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.spell;
 
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;

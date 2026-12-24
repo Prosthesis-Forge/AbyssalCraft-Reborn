@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;

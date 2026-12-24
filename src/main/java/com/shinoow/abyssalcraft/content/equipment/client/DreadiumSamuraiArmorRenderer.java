@@ -1,9 +1,7 @@
 package com.shinoow.abyssalcraft.content.equipment.client;
 
 import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
-
 import net.minecraft.world.entity.EquipmentSlot;
-
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public final class DreadiumSamuraiArmorRenderer extends GeoArmorRenderer<ArmorCompat.SamuraiArmorItem> {

@@ -1,9 +1,10 @@
 package com.shinoow.abyssalcraft.platform.client;
 
-import java.util.function.Function;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+
+import java.util.function.Function;
+
 //? if forge {
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.fml.ModLoadingContext;

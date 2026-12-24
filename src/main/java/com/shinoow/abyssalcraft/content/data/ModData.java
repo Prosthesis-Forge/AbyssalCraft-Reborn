@@ -1,23 +1,22 @@
 package com.shinoow.abyssalcraft.content.data;
 
-import com.shinoow.abyssalcraft.content.knowledge.data.ResearchTags;
-import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
-import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.content.building.data.BuildingBlockData;
 import com.shinoow.abyssalcraft.content.building.data.BuildingModels;
 import com.shinoow.abyssalcraft.content.building.data.BuildingRecipes;
+import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
 import com.shinoow.abyssalcraft.content.creature.data.CreatureBlockData;
 import com.shinoow.abyssalcraft.content.creature.data.CreatureLoot;
 import com.shinoow.abyssalcraft.content.energy.data.EnergyBlockData;
 import com.shinoow.abyssalcraft.content.energy.data.EnergyModels;
 import com.shinoow.abyssalcraft.content.energy.data.EnergyRecipes;
-import com.shinoow.abyssalcraft.content.equipment.data.EquipmentRecipes;
 import com.shinoow.abyssalcraft.content.equipment.data.EnchantmentData;
+import com.shinoow.abyssalcraft.content.equipment.data.EquipmentRecipes;
 import com.shinoow.abyssalcraft.content.equipment.data.EquipmentTags;
 import com.shinoow.abyssalcraft.content.food.data.FoodData;
 import com.shinoow.abyssalcraft.content.guide.data.BookData;
-import com.shinoow.abyssalcraft.content.knowledge.data.ResearchAdvancementData;
 import com.shinoow.abyssalcraft.content.knowledge.data.KnowledgeRecipes;
+import com.shinoow.abyssalcraft.content.knowledge.data.ResearchAdvancementData;
+import com.shinoow.abyssalcraft.content.knowledge.data.ResearchTags;
 import com.shinoow.abyssalcraft.content.machine.data.MachineBlockData;
 import com.shinoow.abyssalcraft.content.machine.data.MachineRecipes;
 import com.shinoow.abyssalcraft.content.material.data.MaterialBlockData;
@@ -34,6 +33,7 @@ import com.shinoow.abyssalcraft.content.world.data.WorldRecipes;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
+import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /** Every generated data file of the mod, by the module that owns it. */

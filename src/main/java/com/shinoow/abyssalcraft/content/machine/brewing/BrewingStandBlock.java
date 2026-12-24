@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.content.machine.brewing;
 
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -17,10 +20,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 /** The sequential brewing stand. It pushes finished potions towards the side it faces. */
 public class BrewingStandBlock extends InteractiveBlockCompat implements EntityBlock {

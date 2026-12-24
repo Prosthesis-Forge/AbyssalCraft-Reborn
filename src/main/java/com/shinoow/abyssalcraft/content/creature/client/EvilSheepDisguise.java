@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.creature.client;
 
-import java.util.UUID;
-
 import com.shinoow.abyssalcraft.content.creature.demon.AnimalKind;
 import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
+
+import java.util.UUID;
 
 /** Tells an evil sheep on the client whose looks it has taken. */
 public final class EvilSheepDisguise {

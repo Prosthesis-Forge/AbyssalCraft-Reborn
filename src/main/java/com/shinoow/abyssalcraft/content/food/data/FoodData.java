@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.content.food.data;
 
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
-
-import com.shinoow.abyssalcraft.core.datagen.Tags;
 import com.shinoow.abyssalcraft.core.datagen.Recipes;
+import com.shinoow.abyssalcraft.core.datagen.Tags;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The recipes of the food, the antidotes, the skins and the other consumables, and the tag of cooked fish. */
 public final class FoodData {

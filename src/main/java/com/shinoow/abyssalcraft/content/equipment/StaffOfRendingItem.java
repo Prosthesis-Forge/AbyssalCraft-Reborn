@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.equipment;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -10,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
+import java.util.List;
 
 /** A staff that does nothing but rend. */
 public final class StaffOfRendingItem extends PotentialEnergyItem implements Rending.Tool {

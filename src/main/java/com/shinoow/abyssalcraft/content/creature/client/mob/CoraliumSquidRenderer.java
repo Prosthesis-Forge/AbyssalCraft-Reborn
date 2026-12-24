@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.creature.client.mob;
 import com.shinoow.abyssalcraft.content.creature.client.layers.SimpleEyesLayer;
 import com.shinoow.abyssalcraft.content.creature.mob.CoraliumSquid;
 import com.shinoow.abyssalcraft.platform.ACRef;
-
 import net.minecraft.client.model.SquidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

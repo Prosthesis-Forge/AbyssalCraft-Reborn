@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.core.energy;
 
+import com.shinoow.abyssalcraft.core.energy.network.PEStreamMessage;
+import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-
-import com.shinoow.abyssalcraft.core.energy.network.PEStreamMessage;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
 
 /** Moves energy between blocks and items. What does not fit stays where it was. */
 public final class PEUtils {

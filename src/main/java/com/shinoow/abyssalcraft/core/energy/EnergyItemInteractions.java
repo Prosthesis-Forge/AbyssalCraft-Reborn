@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.core.energy;
 
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

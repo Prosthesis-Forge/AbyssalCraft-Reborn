@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.content.world;
 
+import com.shinoow.abyssalcraft.content.creature.boss.JzaharBoss;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
-
-import com.shinoow.abyssalcraft.content.creature.boss.JzaharBoss;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 
 /** The rules of J'zahar's realm. */
 public final class Omothol {

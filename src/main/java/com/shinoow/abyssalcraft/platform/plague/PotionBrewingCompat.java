@@ -1,9 +1,6 @@
 package com.shinoow.abyssalcraft.platform.plague;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
-
-import java.util.List;
-
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -13,6 +10,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
+
 //? if >=1.21 {
 /*import com.shinoow.abyssalcraft.platform.EventBuses;
 import net.minecraft.world.item.alchemy.PotionContents;

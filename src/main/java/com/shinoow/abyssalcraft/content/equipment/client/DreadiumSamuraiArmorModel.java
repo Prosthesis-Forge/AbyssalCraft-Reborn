@@ -2,10 +2,8 @@ package com.shinoow.abyssalcraft.content.equipment.client;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
-
 import software.bernie.geckolib.model.GeoModel;
 
 public final class DreadiumSamuraiArmorModel extends GeoModel<ArmorCompat.SamuraiArmorItem> {

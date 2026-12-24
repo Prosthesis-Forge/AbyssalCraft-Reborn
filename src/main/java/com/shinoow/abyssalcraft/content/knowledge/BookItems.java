@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.knowledge;
 
-import java.util.List;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.knowledge.NecroData;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
-import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import java.util.List;
+import java.util.function.Supplier;
 
 /** The five Necronomicons, and the writings that teach their reader at once. */
 public final class BookItems {

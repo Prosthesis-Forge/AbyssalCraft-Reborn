@@ -1,8 +1,9 @@
 package com.shinoow.abyssalcraft.core.machine;
 
-import java.util.function.Predicate;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -11,10 +12,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-import com.shinoow.abyssalcraft.core.menu.MachineMenu;
-import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /**
  * A machine that turns one item at a time into one or two others. What lies in its second slot helps with the work: fuel

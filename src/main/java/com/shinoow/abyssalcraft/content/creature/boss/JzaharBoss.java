@@ -1,5 +1,17 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.content.creature.misc.BlackHole;
+import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
+import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
+import com.shinoow.abyssalcraft.platform.entity.WitherSkullCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -30,24 +42,10 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.WitherSkull;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-
-import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
-import com.shinoow.abyssalcraft.content.creature.misc.BlackHole;
-import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
-import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
-import com.shinoow.abyssalcraft.platform.entity.WitherSkullCompat;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
 /** J'zahar's persistent five-cooldown combat state machine. */
 public final class JzaharBoss extends BossMob implements RangedAttackMob {

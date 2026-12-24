@@ -1,5 +1,11 @@
 package com.shinoow.abyssalcraft.api;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.HashSet;
@@ -10,13 +16,6 @@ import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import java.util.Set;
 import java.util.TreeMap;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-
-import com.shinoow.abyssalcraft.core.ModInfo;
 
 /** The plugins of other mods and what they have registered. The registration ends when the first server starts. */
 public final class ACPluginRegistry {

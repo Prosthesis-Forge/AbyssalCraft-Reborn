@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -10,9 +12,6 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 
 /** Wooden crate backed by its own 27-slot randomizable loot container. */
 public final class CrateBlock extends InteractiveBlockCompat implements EntityBlock {

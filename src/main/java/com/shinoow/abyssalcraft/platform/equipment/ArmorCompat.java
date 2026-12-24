@@ -1,15 +1,20 @@
 package com.shinoow.abyssalcraft.platform.equipment;
 
-import java.util.function.Supplier;
-
-import com.shinoow.abyssalcraft.platform.Platform;
+import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.equipment.client.ArmorClientCompat;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.function.Supplier;
 
 //? if >=1.21 {
 /*import java.util.List;
@@ -17,11 +22,6 @@ import java.util.Map;
 import net.minecraft.core.Holder;
 *///?}
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import software.bernie.geckolib.animatable.GeoItem;
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
 //? if >=1.21 {
 /*import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 *///?}

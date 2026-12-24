@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import java.util.Map;
-
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.UpgradeKit;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
@@ -13,7 +11,6 @@ import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -24,6 +21,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.Map;
 
 /** Upgrades equipment and energy items, and checks what armor and infused weapons do. */
 public final class EquipmentFixture {

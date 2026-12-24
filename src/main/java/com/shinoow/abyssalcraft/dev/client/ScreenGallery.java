@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.dev.client;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
+import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
+import com.shinoow.abyssalcraft.core.network.ACNetwork;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,17 +18,15 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-
 import vazkii.patchouli.api.PatchouliAPI;
 import vazkii.patchouli.client.book.gui.GuiBookCategory;
 import vazkii.patchouli.common.book.Book;
 import vazkii.patchouli.common.book.BookRegistry;
 
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
-import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
-import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /** Every screen of the mod with something in it, and one page of every kind in the Necronomicon. */
 final class ScreenGallery {

@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.machine.client;
 
+import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-
-import com.shinoow.abyssalcraft.core.menu.MachineMenu;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 
 /** The screen of the crystallizer, the transmutator and the engraver. Their pictures have the same layout. */
 public final class MachineScreen extends MenuScreenCompat<MachineMenu> {

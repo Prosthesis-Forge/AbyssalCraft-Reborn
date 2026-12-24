@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.platform;
 
-import net.minecraft.resources.ResourceLocation;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Compat: ResourceLocation construction (vanilla axis).

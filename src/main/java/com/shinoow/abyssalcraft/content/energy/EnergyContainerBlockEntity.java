@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.EnergyItemHolder;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
+import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;

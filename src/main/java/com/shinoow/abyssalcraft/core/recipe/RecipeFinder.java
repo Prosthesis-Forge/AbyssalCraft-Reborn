@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 /** Finds the recipe for what lies in a machine, and searches again only when that changes or the recipes are reloaded. */
 public final class RecipeFinder {

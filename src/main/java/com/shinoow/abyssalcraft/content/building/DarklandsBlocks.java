@@ -2,15 +2,14 @@ package com.shinoow.abyssalcraft.content.building;
 
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
 import com.shinoow.abyssalcraft.core.world.ChunkColumns;
-
-import java.util.IdentityHashMap;
-import java.util.Map;
-import java.util.function.Supplier;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.LevelChunk;
+
+import java.util.IdentityHashMap;
+import java.util.Map;
+import java.util.function.Supplier;
 
 /** The blocks of the Darklands and what they are elsewhere. */
 public final class DarklandsBlocks {

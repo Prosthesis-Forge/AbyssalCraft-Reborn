@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.data;
 
-import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
 import com.google.gson.JsonObject;
-
+import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
 import com.shinoow.abyssalcraft.core.datagen.Loot;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 

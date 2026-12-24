@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
+import com.shinoow.abyssalcraft.content.food.MiscItems;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.Level;
 
 /**

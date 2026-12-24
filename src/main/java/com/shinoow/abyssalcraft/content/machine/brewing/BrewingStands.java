@@ -1,7 +1,8 @@
 package com.shinoow.abyssalcraft.content.machine.brewing;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -11,9 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import java.util.function.Supplier;
 
 /** Block, block entity and menu of the sequential brewing stand. */
 public final class BrewingStands {

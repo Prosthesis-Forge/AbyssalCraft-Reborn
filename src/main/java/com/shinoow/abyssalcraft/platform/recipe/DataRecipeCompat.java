@@ -1,15 +1,16 @@
 package com.shinoow.abyssalcraft.platform.recipe;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Predicate;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
+
 //? if forge {
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.Container;

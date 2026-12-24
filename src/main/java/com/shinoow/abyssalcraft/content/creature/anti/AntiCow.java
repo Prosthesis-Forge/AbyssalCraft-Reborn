@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
-
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;

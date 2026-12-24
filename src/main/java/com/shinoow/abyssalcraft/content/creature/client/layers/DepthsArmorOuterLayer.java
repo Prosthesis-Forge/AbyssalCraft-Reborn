@@ -1,14 +1,12 @@
 package com.shinoow.abyssalcraft.content.creature.client.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-
-import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
-import com.shinoow.abyssalcraft.platform.client.ArmorRenderCompat;
 import com.shinoow.abyssalcraft.content.equipment.client.ACArmorVisuals;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
 import com.shinoow.abyssalcraft.core.client.ModModelLayers;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.ArmorRenderCompat;
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
+import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
 import net.minecraft.client.model.ArmorStandArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;

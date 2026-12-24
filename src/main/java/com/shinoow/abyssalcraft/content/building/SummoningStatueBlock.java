@@ -1,10 +1,7 @@
 package com.shinoow.abyssalcraft.content.building;
 
-import java.util.Locale;
-
 import com.shinoow.abyssalcraft.core.block.FacingShape;
 import com.shinoow.abyssalcraft.platform.block.HorizontalBlockCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
@@ -22,6 +19,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.Locale;
 
 /** A statue of three blocks that stand and fall together. */
 public final class SummoningStatueBlock extends HorizontalBlockCompat {

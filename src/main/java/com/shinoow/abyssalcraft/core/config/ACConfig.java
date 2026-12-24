@@ -1,11 +1,11 @@
 package com.shinoow.abyssalcraft.core.config;
 
-import java.util.function.Supplier;
+import com.shinoow.abyssalcraft.platform.ConfigCompat;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.shinoow.abyssalcraft.platform.ConfigCompat;
+import java.util.function.Supplier;
 
 /** The options of the mod. */
 public final class ACConfig {

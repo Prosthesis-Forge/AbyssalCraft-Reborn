@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
-
 import com.shinoow.abyssalcraft.content.ritual.item.BookOfManyFacesMenu;
 import io.netty.buffer.Unpooled;
 import net.minecraft.nbt.CompoundTag;

@@ -2,13 +2,11 @@ package com.shinoow.abyssalcraft.core.energy;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-
-import java.util.LinkedHashSet;
-import java.util.Set;
+import net.minecraft.core.BlockPos;
 
 import javax.annotation.Nullable;
-
-import net.minecraft.core.BlockPos;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /** What a statue or a depositioner remembers: the charm that works on it, the collectors it feeds and its tolerance. */
 public final class ManipulatorState {

@@ -1,5 +1,18 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
+import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
+import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.core.world.DimensionData;
+import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport.WayBack;
+import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
+import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -14,20 +27,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
-import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.world.DimensionData;
-import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
-import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
-import com.shinoow.abyssalcraft.core.world.DimensionTeleport.WayBack;
-import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
-import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
-import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
 
 /**
  * A portal to another dimension. An anchor keeps it open, a key opens it for a minute, and the single-use form of

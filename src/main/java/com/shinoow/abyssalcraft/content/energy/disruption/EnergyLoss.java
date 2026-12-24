@@ -3,14 +3,13 @@ package com.shinoow.abyssalcraft.content.energy.disruption;
 import com.shinoow.abyssalcraft.core.energy.IEnergyCollector;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
-
-import java.util.List;
-import java.util.stream.Stream;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
+import java.util.stream.Stream;
 
 /** Energy that is gone. */
 final class EnergyLoss {

@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.content.guide.client;
 
-import java.util.function.UnaryOperator;
-
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.shinoow.abyssalcraft.platform.guide.PageComponentCompat;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMessage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
+import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.ACRef;
-
+import com.shinoow.abyssalcraft.platform.guide.PageComponentCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import vazkii.patchouli.api.IComponentRenderContext;
+
+import java.util.function.UnaryOperator;
 
 /** Patchouli template component for server-validated page study and Spellbook actions. */
 public final class PatchouliActionComponent extends PageComponentCompat {

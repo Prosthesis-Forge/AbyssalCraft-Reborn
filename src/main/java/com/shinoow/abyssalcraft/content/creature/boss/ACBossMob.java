@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerPlayer;
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
-import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 
 /**
  * A boss with a health bar that changes colour as its health falls and is shown to the players who track the boss.

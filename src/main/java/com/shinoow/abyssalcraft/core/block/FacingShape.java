@@ -1,11 +1,11 @@
 package com.shinoow.abyssalcraft.core.block;
 
-import java.util.EnumMap;
-import java.util.Map;
-
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /** The shape of a block for each of the four sides that it can face. */
 public final class FacingShape {

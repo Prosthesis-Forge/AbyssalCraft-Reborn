@@ -1,19 +1,17 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.machine.Machine;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.machine.Machine;
+import java.util.List;
 
 /** What a machine burns. */
 final class FuelPage extends Page<FuelPage.Fuel> {

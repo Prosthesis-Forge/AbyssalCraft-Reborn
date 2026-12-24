@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.core.energy.client;
 
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;

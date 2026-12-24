@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.content.knowledge.data;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.datagen.Tags;
+import com.shinoow.abyssalcraft.core.knowledge.ResearchItemTags;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.datagen.Tags;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchItemTags;
 
 /** The research that reveals the name of each item. Items that appear in no row have a plain name from the start. */
 public final class ResearchTags {

@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.transfer.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletItem;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage.Action;

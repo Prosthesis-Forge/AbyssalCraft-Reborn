@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.platform.creature;
 
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
 import java.util.Map;
 
 //? if forge {
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraftforge.common.DungeonHooks;
-
 import com.shinoow.abyssalcraft.platform.ACRef;
 //?} else {
 /*import com.google.gson.JsonObject;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
 *///?}
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /** Adds creatures to the spawners of vanilla dungeons: in code on Forge, with a data file on NeoForge. */
 public final class DungeonMobCompat {

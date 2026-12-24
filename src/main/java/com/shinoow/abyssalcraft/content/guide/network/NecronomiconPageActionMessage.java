@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.guide.network;
 
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
-import com.shinoow.abyssalcraft.core.knowledge.Research;
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
-import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-
+import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;

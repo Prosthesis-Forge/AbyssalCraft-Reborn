@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.equipment.client;
 
 import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
-
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;

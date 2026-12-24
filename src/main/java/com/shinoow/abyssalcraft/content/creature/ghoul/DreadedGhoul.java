@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
 import com.shinoow.abyssalcraft.content.plague.Infection;
-
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;

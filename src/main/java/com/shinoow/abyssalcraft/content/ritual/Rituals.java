@@ -1,5 +1,14 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
+import com.shinoow.abyssalcraft.content.ritual.behavior.RitualActions;
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -7,16 +16,6 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
-import com.shinoow.abyssalcraft.content.ritual.behavior.RitualActions;
-import com.shinoow.abyssalcraft.core.knowledge.Milestones;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
-
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 
 /** All rituals, what each kind of them does, and the two ways a Necronomicon works on an altar. */
 public final class Rituals {

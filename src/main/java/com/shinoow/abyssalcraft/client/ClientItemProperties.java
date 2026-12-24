@@ -1,20 +1,19 @@
 package com.shinoow.abyssalcraft.client;
 
-import com.shinoow.abyssalcraft.content.food.FoodItems;
-import com.shinoow.abyssalcraft.content.spell.ScrollItem;
-import com.shinoow.abyssalcraft.content.spell.ScrollItems;
+import com.shinoow.abyssalcraft.content.equipment.SoulReaperItem;
+import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
+import com.shinoow.abyssalcraft.content.equipment.ToolItems;
 import com.shinoow.abyssalcraft.content.food.AntidoteItem;
+import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
+import com.shinoow.abyssalcraft.content.spell.ScrollItem;
+import com.shinoow.abyssalcraft.content.spell.ScrollItems;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
-import com.shinoow.abyssalcraft.content.equipment.ToolItems;
-import com.shinoow.abyssalcraft.content.equipment.SoulReaperItem;
-import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
 import com.shinoow.abyssalcraft.platform.ACRef;
-
 import net.minecraft.client.renderer.item.ItemProperties;
 
 /** The properties that item models choose between. */

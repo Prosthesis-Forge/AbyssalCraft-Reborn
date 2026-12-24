@@ -1,5 +1,12 @@
 package com.shinoow.abyssalcraft.dev.data;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import com.shinoow.abyssalcraft.platform.world.content.StructureNbtCompat;
+import net.minecraft.nbt.CompoundTag;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -9,15 +16,6 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Stream;
-
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-
-import net.minecraft.nbt.CompoundTag;
-
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
-import com.shinoow.abyssalcraft.platform.world.content.StructureNbtCompat;
 
 /** The hand-written resources of the mod together with the generated ones. */
 public final class ResourceFiles {

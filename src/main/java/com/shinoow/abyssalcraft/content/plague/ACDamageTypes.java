@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.content.plague;
 
-import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.platform.ACRef;
-
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;

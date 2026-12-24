@@ -3,7 +3,11 @@ package com.shinoow.abyssalcraft.content.creature.client.effect;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-
+import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
+import com.shinoow.abyssalcraft.core.client.ModModelLayers;
+import com.shinoow.abyssalcraft.core.world.DimensionData;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -11,12 +15,6 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-
-import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.client.ModelRenderCompat;
-import com.shinoow.abyssalcraft.core.client.ModModelLayers;
-import com.shinoow.abyssalcraft.core.world.DimensionData;
 
 /** Destination-coloured, rotating portal with the optional dimension overlay. */
 public final class PortalRenderer extends EntityRenderer<DimensionPortal> {

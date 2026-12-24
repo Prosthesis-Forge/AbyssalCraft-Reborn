@@ -1,11 +1,9 @@
 package com.shinoow.abyssalcraft.content.world.density;
 
 import com.mojang.serialization.MapCodec;
-
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
-
-import com.shinoow.abyssalcraft.core.config.ACConfig;
 
 /** Raises the terrain when the option for amplified worlds is on. */
 public final class ConfigurableAmplifiedOffset implements DensityFunction.SimpleFunction {

@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.energy.client;
 import com.shinoow.abyssalcraft.content.energy.EnergyContainerMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;

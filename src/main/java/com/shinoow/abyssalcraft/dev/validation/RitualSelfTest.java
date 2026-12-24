@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
+import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
+import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Stream;
-
-import com.shinoow.abyssalcraft.content.ritual.Ritual;
-import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
-import com.shinoow.abyssalcraft.content.ritual.RitualAltarBlockEntity;
-import com.shinoow.abyssalcraft.content.ritual.Rituals;
-
-import net.minecraft.core.registries.BuiltInRegistries;
 
 /** Checks the table of the rituals. */
 public final class RitualSelfTest {

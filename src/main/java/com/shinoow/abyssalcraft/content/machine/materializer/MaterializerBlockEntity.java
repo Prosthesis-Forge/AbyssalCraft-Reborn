@@ -1,8 +1,13 @@
 package com.shinoow.abyssalcraft.content.machine.materializer;
 
-import java.util.Comparator;
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
+import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
+import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -16,14 +21,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
-import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
-import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
-import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
-import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
+import java.util.Comparator;
+import java.util.List;
 
 public class MaterializerBlockEntity extends BlockEntityCompat implements Container, MenuProvider {
 

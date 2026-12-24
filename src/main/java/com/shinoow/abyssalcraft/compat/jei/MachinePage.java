@@ -1,22 +1,20 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.machine.Machine;
+import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.machine.Machine;
-import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import java.util.List;
 
 /** What a machine makes, on a cutout of its screen. */
 final class MachinePage extends Page<MachineRecipe> {

@@ -1,5 +1,10 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
+import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -8,13 +13,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FleeSunGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
-
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
 /** The goals, sounds and base attributes that all ghouls share. */

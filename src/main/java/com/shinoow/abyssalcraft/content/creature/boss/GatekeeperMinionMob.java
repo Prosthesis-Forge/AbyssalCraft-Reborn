@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -8,8 +9,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
 /** Gatekeeper minion that can rally nearby Remnants against its attacker. */
 public final class GatekeeperMinionMob extends EliteMob {

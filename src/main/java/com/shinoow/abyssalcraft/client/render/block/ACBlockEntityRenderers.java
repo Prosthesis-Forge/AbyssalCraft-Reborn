@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.client.render.block;
 
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
-import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
-import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
+import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
+import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 
 /** Registers the block entities that are drawn by code: the research table and the pedestals that show their item. */

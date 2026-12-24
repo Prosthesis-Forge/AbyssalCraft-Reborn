@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.content.knowledge.data;
 
-import java.util.List;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.core.datagen.Advancements;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import java.util.List;
 
 /** One advancement for each research. */
 public final class ResearchAdvancementData {

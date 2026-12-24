@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.world.feature;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 public record CoraliumOreConfiguration(int attemptDivisor, int yOffset,

@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.dev.data.client;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.core.client.ClientColors;
 import com.shinoow.abyssalcraft.dev.data.ResourceFiles;
+
+import java.util.List;
 
 /** Checks that {@code clientvars.json} gives every colour that the client asks for. */
 public final class ClientColorsSelfTest {

@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.platform.world.content;
 
 import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.BlockGetter;

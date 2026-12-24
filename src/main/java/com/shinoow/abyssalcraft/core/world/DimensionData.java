@@ -1,13 +1,13 @@
 package com.shinoow.abyssalcraft.core.world;
 
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+
 import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
 
 /** Immutable metadata used by gateway keys, portal anchors and portal rendering. */
 public record DimensionData(

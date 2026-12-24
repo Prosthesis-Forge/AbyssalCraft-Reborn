@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.behavior;
 
-import java.util.function.Predicate;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -11,7 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
+import java.util.function.Predicate;
 
 /**
  * Whom the creatures of the mod attack besides players. The prey of a creature is the entity type tag

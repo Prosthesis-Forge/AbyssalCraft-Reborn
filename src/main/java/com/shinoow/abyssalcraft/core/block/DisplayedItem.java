@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.core.block;
 
-import java.util.function.Consumer;
-
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.function.Consumer;
 
 /** What a click does to a block that holds a single item. */
 public final class DisplayedItem {

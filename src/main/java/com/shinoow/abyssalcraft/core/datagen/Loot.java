@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.core.datagen;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /** The parts of loot tables. */

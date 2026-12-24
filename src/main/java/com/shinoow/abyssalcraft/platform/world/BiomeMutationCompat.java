@@ -1,10 +1,6 @@
 package com.shinoow.abyssalcraft.platform.world;
 
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
-
-import java.util.List;
-import java.util.function.UnaryOperator;
-
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +8,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.LevelChunk;
+
+import java.util.List;
+import java.util.function.UnaryOperator;
 
 /** Changes the biomes of land that already exists. */
 public final class BiomeMutationCompat {

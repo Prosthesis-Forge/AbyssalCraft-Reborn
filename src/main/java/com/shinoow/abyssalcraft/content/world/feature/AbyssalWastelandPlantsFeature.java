@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.feature;
 
 import com.mojang.serialization.Codec;
-
+import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -10,8 +10,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-
-import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 
 /** Scatters luminous thistles and wastelands thorns. */
 public final class AbyssalWastelandPlantsFeature extends Feature<NoneFeatureConfiguration> {

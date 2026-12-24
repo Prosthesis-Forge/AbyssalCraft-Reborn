@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
+
 //? if forge {
 import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.Direction;
@@ -20,7 +21,6 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 //?} else {
 /*import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
 import net.minecraft.core.HolderLookup;
 import net.neoforged.bus.api.IEventBus;

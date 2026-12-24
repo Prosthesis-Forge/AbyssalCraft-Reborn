@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
@@ -9,13 +8,12 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
+import java.util.List;
 
 /** One sort of recipes in JEI: how they look, which there are and what makes them. */
 abstract class Page<T> extends AbstractRecipeCategory<T> {

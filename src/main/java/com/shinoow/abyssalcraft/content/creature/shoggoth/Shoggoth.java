@@ -1,5 +1,28 @@
 package com.shinoow.abyssalcraft.content.creature.shoggoth;
 
+import com.shinoow.abyssalcraft.api.ACPluginRegistry;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.creature.ai.WorshipGoal;
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
+import com.shinoow.abyssalcraft.content.creature.behavior.Acid;
+import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
+import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
+import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.ShoggothOozeBlock;
+import com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal;
+import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
+import com.shinoow.abyssalcraft.content.creature.projectile.AcidProjectile;
+import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
+import com.shinoow.abyssalcraft.platform.item.FoodCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -34,30 +57,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-
-import com.shinoow.abyssalcraft.api.ACPluginRegistry;
-import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.creature.ai.WorshipGoal;
-import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
-import com.shinoow.abyssalcraft.content.creature.behavior.Acid;
-import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
-import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
-import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
-import com.shinoow.abyssalcraft.content.creature.block.ShoggothOozeBlock;
-import com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal;
-import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
-import com.shinoow.abyssalcraft.content.creature.projectile.AcidProjectile;
-import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
-import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
-import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.platform.item.FoodCompat;
 
 /**
  * A shoggoth of any size. It climbs, eats to grow or multiply, fights with acid, leaves ooze behind and raises

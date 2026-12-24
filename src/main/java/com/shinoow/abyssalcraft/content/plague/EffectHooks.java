@@ -1,30 +1,29 @@
 package com.shinoow.abyssalcraft.content.plague;
 
-import java.util.function.Supplier;
-import java.util.function.Predicate;
-
-import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.api.ACPluginRegistry;
-import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
-import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AreaEffectCloud;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
+
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /** Server-side plague, antidote and antimatter behavior. */
 public final class EffectHooks {

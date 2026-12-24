@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;

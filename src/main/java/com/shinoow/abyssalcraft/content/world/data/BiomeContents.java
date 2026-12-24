@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.world.data;
 
-import java.util.Arrays;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import java.util.Arrays;
 
 /** What grows, lies and spawns in the biomes. */
 public final class BiomeContents {

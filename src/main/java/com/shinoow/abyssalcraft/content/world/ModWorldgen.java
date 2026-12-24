@@ -1,34 +1,33 @@
 package com.shinoow.abyssalcraft.content.world;
 
-import java.util.Map;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.content.world.density.ConfigurableAmplifiedOffset;
+import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
+import com.shinoow.abyssalcraft.content.world.feature.AbyssalWastelandPlantsFeature;
+import com.shinoow.abyssalcraft.content.world.feature.ChainsFeature;
+import com.shinoow.abyssalcraft.content.world.feature.ConfigFilter;
+import com.shinoow.abyssalcraft.content.world.feature.CoraliumOreConfiguration;
+import com.shinoow.abyssalcraft.content.world.feature.CoraliumSwampOreFeature;
+import com.shinoow.abyssalcraft.content.world.feature.DeadTreeFeature;
+import com.shinoow.abyssalcraft.content.world.feature.MonolithFeature;
+import com.shinoow.abyssalcraft.content.world.feature.StalagmiteFeature;
+import com.shinoow.abyssalcraft.content.world.structure.ACStructure;
+import com.shinoow.abyssalcraft.content.world.structure.ConfiguredSpread;
+import com.shinoow.abyssalcraft.content.world.structure.TemplatePiece;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.world.content.DensityFunctionCompat;
+import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.structure.StructureType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.world.content.DensityFunctionCompat;
-import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
-import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
-import com.shinoow.abyssalcraft.content.world.density.ConfigurableAmplifiedOffset;
-import com.shinoow.abyssalcraft.content.world.feature.AbyssalWastelandPlantsFeature;
-import com.shinoow.abyssalcraft.content.world.feature.DeadTreeFeature;
-import com.shinoow.abyssalcraft.content.world.feature.CoraliumOreConfiguration;
-import com.shinoow.abyssalcraft.content.world.feature.CoraliumSwampOreFeature;
-import com.shinoow.abyssalcraft.content.world.feature.ChainsFeature;
-import com.shinoow.abyssalcraft.content.world.feature.MonolithFeature;
-import com.shinoow.abyssalcraft.content.world.feature.StalagmiteFeature;
-import com.shinoow.abyssalcraft.content.world.structure.ACStructure;
-import com.shinoow.abyssalcraft.content.world.structure.TemplatePiece;
-import com.shinoow.abyssalcraft.content.world.structure.ConfiguredSpread;
-import com.shinoow.abyssalcraft.content.world.feature.ConfigFilter;
+import java.util.Map;
+import java.util.function.Supplier;
 
 /** The world generation types that need code. Everything else is JSON. */
 public final class ModWorldgen {

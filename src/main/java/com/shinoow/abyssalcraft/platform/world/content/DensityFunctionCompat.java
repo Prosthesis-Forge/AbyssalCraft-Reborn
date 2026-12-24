@@ -1,5 +1,11 @@
 package com.shinoow.abyssalcraft.platform.world.content;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.world.level.levelgen.DensityFunction;
+
 import java.util.Map;
 
 //? if >=1.21 {
@@ -7,13 +13,6 @@ import java.util.Map;
 *///?} else {
 import com.mojang.serialization.Codec;
 //?}
-
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.util.KeyDispatchDataCodec;
-import net.minecraft.world.level.levelgen.DensityFunction;
-
-import com.shinoow.abyssalcraft.core.ModInfo;
 
 /** Compat for the Codec-to-MapCodec density-function registry change in 1.21. */
 public final class DensityFunctionCompat {

@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.transfer.network;
 
+import com.shinoow.abyssalcraft.content.transfer.SpiritTabletItem;
+import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
+import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-
-import com.shinoow.abyssalcraft.content.transfer.SpiritTabletItem;
-import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
-import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 
 /** Client to server: does something with the spirit tablet that the player holds. */
 public record SpiritTabletMessage(Action action) implements NetworkChannel.ACPacket {

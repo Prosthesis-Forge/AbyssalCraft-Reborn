@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.creature.network;
 
 import com.shinoow.abyssalcraft.content.creature.block.DemonBlocks;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;

@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Stream;
-
+import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
+import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
@@ -16,10 +15,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
-import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
-import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
-import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
 
 /** The essences that staffs of rending draw out of creatures, which stand here as their spawn eggs. */
 final class RendingPage extends Page<RendingRecipe> {

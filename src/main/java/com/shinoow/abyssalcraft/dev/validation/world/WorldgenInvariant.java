@@ -1,8 +1,8 @@
 package com.shinoow.abyssalcraft.dev.validation.world;
 
-import java.util.concurrent.CompletableFuture;
-
 import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
+
+import java.util.concurrent.CompletableFuture;
 
 public final class WorldgenInvariant {
 

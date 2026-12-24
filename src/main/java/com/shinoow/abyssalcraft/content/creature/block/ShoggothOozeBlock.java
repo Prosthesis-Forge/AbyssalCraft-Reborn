@@ -1,5 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -11,13 +17,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
-
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.content.building.DecoBlocks;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
-import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 
 /** Layered Shoggoth ooze that slows intruders and recedes under strong light. */
 public final class ShoggothOozeBlock extends SnowLayerBlock {

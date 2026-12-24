@@ -1,7 +1,16 @@
 package com.shinoow.abyssalcraft.core.machine;
 
-import java.util.Objects;
-
+import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
+import com.shinoow.abyssalcraft.core.recipe.RecipeFinder;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -18,17 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-import com.shinoow.abyssalcraft.core.menu.MachineMenu;
-import com.shinoow.abyssalcraft.core.menu.MenuValues;
-import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
-import com.shinoow.abyssalcraft.core.recipe.RecipeFinder;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import java.util.Objects;
 
 /**
  * The work of a {@link Machine}. Pipes and hoppers put the input in from above and the helper from the sides, and take

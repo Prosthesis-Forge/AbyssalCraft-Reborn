@@ -1,8 +1,5 @@
 package com.shinoow.abyssalcraft.platform.item;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -11,6 +8,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 //? if >=1.21 {
 /*import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;

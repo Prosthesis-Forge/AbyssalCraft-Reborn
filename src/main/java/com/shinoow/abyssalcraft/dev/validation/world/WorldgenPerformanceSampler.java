@@ -1,21 +1,19 @@
 package com.shinoow.abyssalcraft.dev.validation.world;
 
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import jdk.jfr.Category;
+import jdk.jfr.Event;
+import jdk.jfr.Label;
+import jdk.jfr.Name;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.lang.management.ManagementFactory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import jdk.jfr.Category;
-import jdk.jfr.Event;
-import jdk.jfr.Label;
-import jdk.jfr.Name;
-
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.chunk.ChunkAccess;
 
 /**
  * Records generation time for a fixed route of new chunks and reports p50/p95 latencies. Runs during dedicated server

@@ -3,9 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.client.effect;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-
 import com.shinoow.abyssalcraft.core.client.ModModelLayers;
-
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

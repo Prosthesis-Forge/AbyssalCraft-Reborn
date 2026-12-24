@@ -1,10 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.client.layers;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
-
-import com.mojang.blaze3d.vertex.PoseStack;
-
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;

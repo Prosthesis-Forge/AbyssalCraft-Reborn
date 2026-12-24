@@ -1,10 +1,7 @@
 package com.shinoow.abyssalcraft.dev.client;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.mojang.blaze3d.vertex.PoseStack;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -12,7 +9,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
+import java.util.ArrayList;
+import java.util.List;
 
 /** The icons of all items of the mod with their ids. */
 final class ItemGallery extends Screen {

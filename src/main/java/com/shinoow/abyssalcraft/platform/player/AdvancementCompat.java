@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.platform.player;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+
 //? if <1.21 {
 import net.minecraft.advancements.Advancement;
 //?} else {

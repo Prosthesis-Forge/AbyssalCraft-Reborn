@@ -1,41 +1,40 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
-import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
-import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
-import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerBlockEntity;
-import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
+import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.machine.Machines;
-import com.shinoow.abyssalcraft.core.menu.MachineMenu;
-import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
+import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerBlockEntity;
+import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
+import com.shinoow.abyssalcraft.content.machine.materializer.Materializers;
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.material.MachineContentItems;
-import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
-import com.shinoow.abyssalcraft.core.machine.Machine;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.machine.Fuels;
+import com.shinoow.abyssalcraft.core.machine.Machine;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
+import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import com.shinoow.abyssalcraft.content.material.Crystals;
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
-import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
-import com.shinoow.abyssalcraft.content.knowledge.BookItems;
-import com.shinoow.abyssalcraft.core.menu.MenuValues;
-
-import java.util.List;
-
-import net.minecraft.core.NonNullList;
-import net.minecraft.world.item.ItemStack;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+
+import java.util.List;
 
 public final class MachineSelfTest {
 

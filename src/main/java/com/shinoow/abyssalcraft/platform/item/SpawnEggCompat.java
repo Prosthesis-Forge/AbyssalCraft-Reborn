@@ -1,11 +1,11 @@
 package com.shinoow.abyssalcraft.platform.item;
 
-import java.util.function.Supplier;
-
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.function.Supplier;
 
 /** Both loaders ship a supplier-based variant with the same constructor shape but a different class. */
 public final class SpawnEggCompat {

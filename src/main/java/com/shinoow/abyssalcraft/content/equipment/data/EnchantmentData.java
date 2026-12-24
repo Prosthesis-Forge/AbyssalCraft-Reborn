@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.content.equipment.data;
 
-import java.util.List;
-import java.util.stream.Stream;
-
 import com.google.gson.JsonObject;
-
 import com.shinoow.abyssalcraft.content.equipment.enchant.ACEnchantments;
 import com.shinoow.abyssalcraft.content.equipment.enchant.ACEnchantments.Definition;
 import com.shinoow.abyssalcraft.content.equipment.enchant.ACEnchantments.Group;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import java.util.List;
+import java.util.stream.Stream;
 
 /** The enchantments, on versions that read them from files. */
 public final class EnchantmentData {

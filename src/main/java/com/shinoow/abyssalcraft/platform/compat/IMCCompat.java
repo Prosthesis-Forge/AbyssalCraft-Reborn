@@ -1,8 +1,11 @@
 package com.shinoow.abyssalcraft.platform.compat;
 
+import com.shinoow.abyssalcraft.api.ACPluginRegistry;
+import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
+import com.shinoow.abyssalcraft.platform.EventBuses;
+
 //? if forge {
 import java.util.Map;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -10,17 +13,12 @@ import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.event.lifecycle.InterModProcessEvent;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 *///?}
-
-import com.shinoow.abyssalcraft.api.ACPluginRegistry;
-import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
-import com.shinoow.abyssalcraft.platform.EventBuses;
 
 /** Starts the plugin interface; on Forge other mods may also send messages with the names of its registrations. */
 public final class IMCCompat {

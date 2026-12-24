@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.core.energy;
 
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 

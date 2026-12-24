@@ -1,12 +1,12 @@
 package com.shinoow.abyssalcraft.platform.recipe;
 
-import java.util.Optional;
-
+import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
+import java.util.Optional;
+
 //? if forge {
 import com.google.gson.JsonObject;
 import net.minecraft.network.FriendlyByteBuf;

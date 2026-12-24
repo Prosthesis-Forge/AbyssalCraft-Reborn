@@ -1,10 +1,6 @@
 package com.shinoow.abyssalcraft.core.menu;
 
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
-import java.util.List;
-import java.util.stream.IntStream;
-
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -13,6 +9,9 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
+import java.util.stream.IntStream;
 
 /** A menu whose own slots come first, followed by the player's inventory. */
 public abstract class ContainerMenuBase extends AbstractContainerMenu {

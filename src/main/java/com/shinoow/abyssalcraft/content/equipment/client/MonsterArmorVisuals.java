@@ -3,12 +3,11 @@ package com.shinoow.abyssalcraft.content.equipment.client;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ArmorRenderCompat;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
-
-import java.util.function.BiFunction;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.function.BiFunction;
 
 /** Chooses the armor textures of the creatures whose bodies need armor of their own shape. */
 public final class MonsterArmorVisuals {

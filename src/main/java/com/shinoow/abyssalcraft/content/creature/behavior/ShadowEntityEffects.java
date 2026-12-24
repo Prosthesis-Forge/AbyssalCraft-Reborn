@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.behavior;
 
-import java.time.LocalDate;
-
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,7 +8,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import com.shinoow.abyssalcraft.core.config.ACConfig;
+import java.time.LocalDate;
 
 /** What all shadow creatures share: their particles, and the pumpkins that they wear at Halloween. */
 public final class ShadowEntityEffects {

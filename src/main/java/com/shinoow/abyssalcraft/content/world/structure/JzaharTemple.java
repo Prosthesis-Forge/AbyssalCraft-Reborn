@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Optional;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -10,8 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
+import java.util.Optional;
 
 /** The temple of J'zahar. There is one, always at the same place near the middle of Omothol. */
 public final class JzaharTemple {

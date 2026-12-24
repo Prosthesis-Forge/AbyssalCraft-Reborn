@@ -1,10 +1,6 @@
 package com.shinoow.abyssalcraft.content.ritual.item;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -12,6 +8,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Slotless, read-only menu carrying a compact world-necromancy snapshot. */
 public final class BookOfManyFacesMenu extends AbstractContainerMenu {

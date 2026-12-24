@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.behavior;
 
-import java.util.function.Predicate;
-
+import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -13,7 +12,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
+import java.util.function.Predicate;
 
 /**
  * A breath that hurts the creature its owner looks at, and now and then those close to it. The damage falls with the

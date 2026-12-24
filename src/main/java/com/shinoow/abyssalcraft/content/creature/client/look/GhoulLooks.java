@@ -1,19 +1,17 @@
 package com.shinoow.abyssalcraft.content.creature.client.look;
 
-import java.util.EnumMap;
-import java.util.Map;
 import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
 import com.shinoow.abyssalcraft.content.equipment.client.MonsterArmorVisuals;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
-
-import java.util.Set;
-import java.util.function.Function;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-
 import software.bernie.geckolib.animatable.GeoEntity;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
 
 /** The ghouls. They share one animated model, and only their skin and size differ. */
 final class GhoulLooks {

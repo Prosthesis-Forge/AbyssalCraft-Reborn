@@ -1,7 +1,11 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Map;
-
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
@@ -12,12 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-import com.shinoow.abyssalcraft.core.knowledge.Milestones;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
-import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import java.util.Map;
 
 /** Watches for a player on behalf of an {@link EncounterSpawnerBlock}. A sealed one waits until its lair is opened. */
 public final class EncounterSpawnerBlockEntity extends BlockEntityCompat implements TickingBlockEntity {

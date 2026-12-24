@@ -1,16 +1,14 @@
 package com.shinoow.abyssalcraft.content.world.feature;
 
 import com.mojang.serialization.Codec;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 
 /** Vertical Coralium chain with Abyssal-stone anchors at both ends. */
 public final class ChainsFeature extends Feature<NoneFeatureConfiguration> {

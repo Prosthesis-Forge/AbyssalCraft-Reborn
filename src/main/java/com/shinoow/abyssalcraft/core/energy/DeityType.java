@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.core.energy;
 
-import java.util.Locale;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
+
+import java.util.Locale;
 
 /** The Great Old Ones and Outer Gods. */
 public enum DeityType {

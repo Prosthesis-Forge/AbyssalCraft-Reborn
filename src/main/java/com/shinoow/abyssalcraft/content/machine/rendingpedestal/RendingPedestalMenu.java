@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
-import java.util.stream.IntStream;
-
+import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -9,8 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
-import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import java.util.stream.IntStream;
 
 /** The staff, the item it draws energy from, and the results. */
 public final class RendingPedestalMenu extends ContainerMenuBase {

@@ -2,17 +2,15 @@ package com.shinoow.abyssalcraft.client.render.block;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-
 import com.shinoow.abyssalcraft.content.energy.EnergyPedestalBlockEntity;
-
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.BlockItem;
 
 /** Shows the stored item floating above an energy pedestal. */
 public final class EnergyPedestalRenderer implements BlockEntityRenderer<EnergyPedestalBlockEntity> {

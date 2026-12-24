@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.building.SummoningStatueBlock;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
@@ -12,7 +10,6 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
@@ -34,6 +31,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 /** Places and breaks the statue of three parts, carries a house somewhere and raises a lair with the dread altar. */
 public final class StructureBlockFixture {

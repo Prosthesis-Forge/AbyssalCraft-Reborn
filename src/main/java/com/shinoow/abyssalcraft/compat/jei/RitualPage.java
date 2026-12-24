@@ -1,28 +1,26 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.content.knowledge.BookItems;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
+import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
+import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.content.knowledge.BookItems;
-import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
-import com.shinoow.abyssalcraft.content.ritual.Rituals;
-import com.shinoow.abyssalcraft.core.recipe.Requirement;
-import com.shinoow.abyssalcraft.content.ritual.Ritual;
-import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.ArrayList;
+import java.util.List;
 
 /** The rituals that make an item, those that turn the offerings into something else, or those that do neither. */
 final class RitualPage extends Page<Ritual> {

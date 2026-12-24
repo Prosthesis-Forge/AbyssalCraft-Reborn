@@ -1,10 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.shoggoth;
 
-import java.util.EnumSet;
-import java.util.List;
-
-import javax.annotation.Nullable;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.building.Monolith;
+import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -16,9 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
-import com.shinoow.abyssalcraft.content.building.Monolith;
-import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
+import javax.annotation.Nullable;
+import java.util.EnumSet;
+import java.util.List;
 
 /** Four shoggoths of one size gather and raise a monolith. The one with this goal leads the others. */
 final class BuildMonolithGoal extends Goal {

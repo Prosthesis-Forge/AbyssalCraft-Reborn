@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
-
 import net.minecraft.server.level.ServerLevel;
 
 public final class ServerMatrixState extends SavedDataCompat {

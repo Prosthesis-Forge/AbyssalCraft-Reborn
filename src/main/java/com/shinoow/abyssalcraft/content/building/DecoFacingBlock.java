@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.building;
 
 import com.shinoow.abyssalcraft.core.block.FacingShape;
 import com.shinoow.abyssalcraft.platform.block.HorizontalBlockCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;

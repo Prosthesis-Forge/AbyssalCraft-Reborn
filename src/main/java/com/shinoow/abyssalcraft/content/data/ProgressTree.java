@@ -1,22 +1,20 @@
 package com.shinoow.abyssalcraft.content.data;
 
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.Level;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
+import com.shinoow.abyssalcraft.core.datagen.Advancements;
+import com.shinoow.abyssalcraft.core.datagen.Json;
+import com.shinoow.abyssalcraft.core.knowledge.Milestones;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 
 import java.util.Set;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
-import com.shinoow.abyssalcraft.core.datagen.Advancements;
-import com.shinoow.abyssalcraft.core.datagen.Json;
-import com.shinoow.abyssalcraft.core.knowledge.Milestones;
-import com.shinoow.abyssalcraft.content.ritual.Ritual;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
-import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
 
 /** The progress tree of docs/progression.md. Its texts are named after the ids. */
 final class ProgressTree {

@@ -1,13 +1,11 @@
 package com.shinoow.abyssalcraft.platform.world.content;
 
-
 import com.mojang.serialization.Codec;
-//? if >=1.21 {
-/*import com.mojang.serialization.MapCodec;
-*///?}
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -15,6 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+
+//? if >=1.21 {
+/*import com.mojang.serialization.MapCodec;
+*///?}
 
 //? if forge {
 import net.minecraftforge.common.loot.IGlobalLootModifier;
@@ -25,10 +27,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 *///?}
-
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
 
 /** Adds what a loot table of the mod gives to the loot of other tables, unless the option for it is off. */
 public final class AddedLoot extends LootModifier {

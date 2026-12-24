@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.core.client.font;
 
-import java.util.Arrays;
-import java.util.stream.Collectors;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 /** The runes of Aklo, as a font. It has a rune for each Latin letter. */
 public final class AkloFont {

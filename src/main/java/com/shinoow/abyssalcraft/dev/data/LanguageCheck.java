@@ -1,5 +1,14 @@
 package com.shinoow.abyssalcraft.dev.data;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.content.spell.Spells;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -13,17 +22,6 @@ import java.util.Set;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.content.spell.Spells;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /** Checks that every language has the same texts, that no name or page lacks one, and that no name is left over. */
 final class LanguageCheck {

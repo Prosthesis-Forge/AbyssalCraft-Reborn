@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.List;
-import java.util.function.Consumer;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
-
 import com.shinoow.abyssalcraft.api.ACPluginContext;
 import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
 import com.shinoow.abyssalcraft.api.ACPluginRegistry.Roles;
 import com.shinoow.abyssalcraft.api.IACPlugin;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+
+import java.util.List;
+import java.util.function.Consumer;
 
 /** Checks that a plugin which fails or was made for another version changes nothing. */
 public final class ACPluginSelfTest {

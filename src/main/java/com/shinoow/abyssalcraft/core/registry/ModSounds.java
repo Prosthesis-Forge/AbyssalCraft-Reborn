@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.core.registry;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.function.Supplier;
-
-import net.minecraft.core.registries.Registries;
-import net.minecraft.sounds.SoundEvent;
-
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Supplier;
 
 /** The sounds of the mod. */
 public final class ModSounds {

@@ -1,16 +1,16 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.Arrays;
-import java.util.Set;
+import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
+import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
-import com.shinoow.abyssalcraft.content.creature.boss.BossKind;
-import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import java.util.Arrays;
+import java.util.Set;
 
 public final class EntityBehaviorSelfTest {
 

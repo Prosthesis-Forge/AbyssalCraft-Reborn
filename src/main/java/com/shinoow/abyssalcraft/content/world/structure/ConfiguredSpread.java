@@ -1,12 +1,10 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Optional;
-import java.util.function.Supplier;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
+import com.shinoow.abyssalcraft.content.world.ModWorldgen;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
@@ -18,8 +16,8 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
-import com.shinoow.abyssalcraft.content.world.ModWorldgen;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
+import java.util.Optional;
+import java.util.function.Supplier;
 
 /**
  * Spreads a structure as the configuration says: with one chance in a number of chunks, but never closer together

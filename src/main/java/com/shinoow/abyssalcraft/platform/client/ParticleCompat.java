@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.platform.client;
 
-import java.util.function.Consumer;
-
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+
+import java.util.function.Consumer;
 
 //? if forge {
 import net.minecraftforge.eventbus.api.IEventBus;

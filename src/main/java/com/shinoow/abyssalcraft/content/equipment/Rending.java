@@ -1,7 +1,15 @@
 package com.shinoow.abyssalcraft.content.equipment;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
+import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
+import com.shinoow.abyssalcraft.core.network.ACNetwork;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.core.world.Sight;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -12,16 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
-import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
-import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
-import com.shinoow.abyssalcraft.core.world.Sight;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
+import java.util.List;
 
 /** Draws energy out of creatures into a staff, and turns full stores into essences. The four tiers differ in strength. */
 public enum Rending {

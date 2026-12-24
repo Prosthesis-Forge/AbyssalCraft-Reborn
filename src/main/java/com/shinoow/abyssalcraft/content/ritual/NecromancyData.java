@@ -1,19 +1,18 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
-
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /** The last twenty named creatures that died in a world, kept until a ritual brings one of them back. */
 public final class NecromancyData extends SavedDataCompat {

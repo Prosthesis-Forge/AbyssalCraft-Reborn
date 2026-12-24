@@ -1,9 +1,12 @@
 package com.shinoow.abyssalcraft.content.spell;
 
-import static com.shinoow.abyssalcraft.content.spell.Spell.Target.BLOCK;
-import static com.shinoow.abyssalcraft.content.spell.Spell.Target.ENTITY;
-import static com.shinoow.abyssalcraft.content.spell.Spell.Target.ENTITY_OR_SELF;
-import static com.shinoow.abyssalcraft.content.spell.Spell.Target.SELF;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
 
 import java.util.List;
 import java.util.Map;
@@ -12,14 +15,10 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.recipe.Requirement;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
-
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.inventory.MenuType;
+import static com.shinoow.abyssalcraft.content.spell.Spell.Target.BLOCK;
+import static com.shinoow.abyssalcraft.content.spell.Spell.Target.ENTITY;
+import static com.shinoow.abyssalcraft.content.spell.Spell.Target.ENTITY_OR_SELF;
+import static com.shinoow.abyssalcraft.content.spell.Spell.Target.SELF;
 
 /** The spells, and the spellbook they are written in. */
 public final class Spells {

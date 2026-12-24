@@ -1,11 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.data;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.creature.behavior.Acid;
 import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
+
+import java.util.List;
 
 /** The kinds of creatures, and the tags and drops of heads, tombstones and what shoggoths leave behind. */
 public final class CreatureBlockData {

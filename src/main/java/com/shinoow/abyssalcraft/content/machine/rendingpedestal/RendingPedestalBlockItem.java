@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
-import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.content.equipment.Rending;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;

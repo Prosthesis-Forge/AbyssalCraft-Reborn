@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
+import com.shinoow.abyssalcraft.content.plague.Infection;
+import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -7,11 +10,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
-import com.shinoow.abyssalcraft.content.plague.Infection;
-import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
-
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
 /** A golem of abyssalnite. The pure ones and the dreaded ones hunt each other, and both hunt players. */

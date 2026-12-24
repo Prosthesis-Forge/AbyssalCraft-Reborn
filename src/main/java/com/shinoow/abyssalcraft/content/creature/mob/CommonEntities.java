@@ -1,7 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.content.creature.base.ACMob;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
+import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -11,12 +15,7 @@ import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.content.creature.base.ACMob;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
-import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
-import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
+import java.util.function.Supplier;
 
 /** The common creatures of the wasteland, of the dread and of the shadow, and the golems. */
 public final class CommonEntities {

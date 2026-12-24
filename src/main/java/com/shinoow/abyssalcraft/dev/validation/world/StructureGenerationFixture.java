@@ -1,9 +1,12 @@
 package com.shinoow.abyssalcraft.dev.validation.world;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-
+import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
+import com.shinoow.abyssalcraft.content.world.structure.Encounter;
+import com.shinoow.abyssalcraft.content.world.structure.JzaharTemple;
+import com.shinoow.abyssalcraft.content.world.structure.StructureContent;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -19,13 +22,9 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
-import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
-import com.shinoow.abyssalcraft.content.world.structure.Encounter;
-import com.shinoow.abyssalcraft.content.world.structure.JzaharTemple;
-import com.shinoow.abyssalcraft.content.world.structure.StructureContent;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
 /** Finds every structure in its dimension, generates it whole, and checks what stands there. */
 public final class StructureGenerationFixture {

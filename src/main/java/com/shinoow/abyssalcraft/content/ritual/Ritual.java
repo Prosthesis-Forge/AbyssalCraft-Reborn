@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
-import java.util.List;
-import java.util.Locale;
-
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
-
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
+import java.util.Locale;
 
 /**
  * What a ritual needs and what it is about. The altar, the Necronomicon, JEI and the advancements all read this.

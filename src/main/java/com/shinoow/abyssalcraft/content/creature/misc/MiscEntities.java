@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import java.util.function.Supplier;
 
 /** The entities that are not creatures: portals, bombs, trackers and effects. */
 public final class MiscEntities {

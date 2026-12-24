@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.core.menu;
 
+import net.minecraft.world.inventory.ContainerData;
+
 import java.util.function.IntSupplier;
 import java.util.stream.IntStream;
-
-import net.minecraft.world.inventory.ContainerData;
 
 /** The numbers that a menu shows. The game carries 16 bits at a time, so every number travels in two halves. */
 public final class MenuValues implements ContainerData {

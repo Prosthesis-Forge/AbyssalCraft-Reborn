@@ -1,12 +1,6 @@
 package com.shinoow.abyssalcraft.content.ritual.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-
 import com.shinoow.abyssalcraft.content.ritual.item.GatekeeperStaffItem;
 import com.shinoow.abyssalcraft.content.ritual.item.InterdimensionalCageItem;
 import com.shinoow.abyssalcraft.content.ritual.network.InterdimensionalCageMessage;
@@ -14,6 +8,10 @@ import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
 import com.shinoow.abyssalcraft.core.client.KeyBindings;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.core.world.Sight;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 /** The keys for the Staff of the Gatekeeper and the Interdimensional Cage. */
 public final class RitualKeys {

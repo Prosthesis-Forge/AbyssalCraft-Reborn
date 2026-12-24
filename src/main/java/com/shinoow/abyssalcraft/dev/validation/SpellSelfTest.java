@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
+import com.shinoow.abyssalcraft.content.spell.Spell;
+import com.shinoow.abyssalcraft.content.spell.Spells;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-import com.shinoow.abyssalcraft.content.spell.Spell;
-import com.shinoow.abyssalcraft.content.spell.Spells;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 
 /** Checks the table of spells: the ids, the reagents, and that no two spells are written the same way. */
 public final class SpellSelfTest {

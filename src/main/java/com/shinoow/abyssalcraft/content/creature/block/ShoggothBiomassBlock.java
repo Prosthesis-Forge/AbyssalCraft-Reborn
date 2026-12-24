@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
+import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -13,8 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
-import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 
 /** Persistent Shoggoth biomass that produces five Shoggoths before hardening into monolith stone. */
 public final class ShoggothBiomassBlock extends Block implements EntityBlock {

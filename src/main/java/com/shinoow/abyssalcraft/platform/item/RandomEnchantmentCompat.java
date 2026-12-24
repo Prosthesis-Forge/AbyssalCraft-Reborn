@@ -11,13 +11,11 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 
 //? if >=1.21 {
 /*import java.util.Optional;
-
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.EnchantmentTags;
 *///?} else {
 import java.util.List;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 //?}
 

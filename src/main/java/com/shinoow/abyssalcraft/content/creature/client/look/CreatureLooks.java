@@ -8,13 +8,11 @@ import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureRenderer;
-
-import java.util.function.Supplier;
-
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-
 import software.bernie.geckolib.animatable.GeoEntity;
+
+import java.util.function.Supplier;
 
 /** All creatures with a GeckoLib model. */
 public final class CreatureLooks {

@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.content.machine.client;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-
-import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
-import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** Screen of the materializer. */
 public class MaterializerScreen extends MenuScreenCompat<MaterializerMenu> {

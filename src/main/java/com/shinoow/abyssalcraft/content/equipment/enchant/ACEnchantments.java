@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.content.equipment.enchant;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.enchantment.Enchantment;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
+import java.util.List;
 
 /** The enchantments of the mod. Their effects are in {@link EnchantmentEffects}. */
 public final class ACEnchantments {

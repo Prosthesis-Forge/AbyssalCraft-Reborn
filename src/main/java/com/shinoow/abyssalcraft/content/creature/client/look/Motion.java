@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.client.look;
 
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
-
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 

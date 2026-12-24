@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.platform.mixin.client.guide;
 
+import com.shinoow.abyssalcraft.content.guide.client.LockedPages;
+import com.shinoow.abyssalcraft.content.guide.client.PagePen;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -13,9 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import vazkii.patchouli.client.book.BookEntry;
 import vazkii.patchouli.client.book.gui.GuiBook;
 import vazkii.patchouli.client.book.gui.button.GuiButtonEntry;
-
-import com.shinoow.abyssalcraft.content.guide.client.LockedPages;
-import com.shinoow.abyssalcraft.content.guide.client.PagePen;
 
 /**
  * The list of the entries. Patchouli calls every locked entry "Locked"; those of the mod show a name and a hint of their

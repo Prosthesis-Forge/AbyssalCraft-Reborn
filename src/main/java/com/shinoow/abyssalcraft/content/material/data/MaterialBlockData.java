@@ -3,11 +3,11 @@ package com.shinoow.abyssalcraft.content.material.data;
 import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
-import java.util.Set;
-
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
 import com.shinoow.abyssalcraft.core.datagen.ItemModels;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
+
+import java.util.Set;
 
 /** The tags, the drops and the models of the ores and the crystal clusters, and the tags of the materials. */
 public final class MaterialBlockData {

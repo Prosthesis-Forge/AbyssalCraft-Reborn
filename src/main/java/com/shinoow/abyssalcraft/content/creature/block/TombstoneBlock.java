@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
-import java.util.function.Supplier;
-
 import com.shinoow.abyssalcraft.content.building.DecoFacingBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -13,6 +11,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.function.Supplier;
 
 /** A tombstone that raises ghouls at night. */
 public final class TombstoneBlock extends DecoFacingBlock implements EntityBlock {

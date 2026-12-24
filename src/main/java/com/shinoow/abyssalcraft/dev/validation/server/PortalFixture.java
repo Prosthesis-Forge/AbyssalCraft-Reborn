@@ -1,5 +1,15 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
+import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.content.world.Omothol;
+import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
+import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlockEntity;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport.WayBack;
+import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
@@ -12,17 +22,6 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
-
-import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
-import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.content.world.Omothol;
-import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
-import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlockEntity;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
-import com.shinoow.abyssalcraft.core.world.DimensionTeleport.WayBack;
-import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
 /** Sends creatures through portals and back, and lets one fall out of Omothol. */
 public final class PortalFixture {

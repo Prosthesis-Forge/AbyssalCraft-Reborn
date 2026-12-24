@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.core.network;
 import com.shinoow.abyssalcraft.core.client.render.LineEffectRenderer;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.Vec3;
 

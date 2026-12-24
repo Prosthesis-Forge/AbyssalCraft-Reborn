@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.core.datagen;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 /**
  * Writes the recipes of the crafting table and the furnace. An ingredient is an item or a {@code #tag}. A recipe has the

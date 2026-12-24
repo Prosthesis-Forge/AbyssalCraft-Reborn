@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.spell.client;
 
 import com.shinoow.abyssalcraft.content.spell.SpellbookMenu;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** The page of the book on which spells are inscribed. */
 public final class SpellbookScreen extends MenuScreenCompat<SpellbookMenu> {

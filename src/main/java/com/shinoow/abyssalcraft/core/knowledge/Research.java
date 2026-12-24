@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
-import java.util.List;
-import java.util.Locale;
-
 import com.shinoow.abyssalcraft.platform.ACRef;
-
 import net.minecraft.Util;
 import net.minecraft.resources.ResourceLocation;
+
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Something that a player finds out by a deed. The Necronomicon keeps the pages about it closed until then, and the game

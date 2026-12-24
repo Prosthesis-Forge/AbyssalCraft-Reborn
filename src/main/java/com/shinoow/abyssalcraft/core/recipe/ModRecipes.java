@@ -1,18 +1,17 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.recipe.AnvilForgingRecipeSerializer;
+import com.shinoow.abyssalcraft.platform.recipe.MaterializationRecipeSerializer;
+import com.shinoow.abyssalcraft.platform.recipe.RendingRecipeSerializer;
+import com.shinoow.abyssalcraft.platform.recipe.UpgradeRecipes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.recipe.AnvilForgingRecipeSerializer;
-import com.shinoow.abyssalcraft.platform.recipe.MaterializationRecipeSerializer;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.platform.recipe.RendingRecipeSerializer;
-import com.shinoow.abyssalcraft.platform.recipe.UpgradeRecipes;
+import java.util.function.Supplier;
 
 /** The recipe types of the mod. */
 public final class ModRecipes {

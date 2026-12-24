@@ -1,7 +1,11 @@
 package com.shinoow.abyssalcraft.content.machine;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.machine.Fuels;
+import com.shinoow.abyssalcraft.core.machine.Machine;
+import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.MenuType;
@@ -9,12 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.machine.Fuels;
-import com.shinoow.abyssalcraft.core.machine.Machine;
-import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import java.util.List;
 
 /** The machines that work on one item at a time. */
 public final class Machines {

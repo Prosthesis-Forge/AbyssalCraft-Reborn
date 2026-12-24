@@ -1,14 +1,14 @@
 package com.shinoow.abyssalcraft.content.machine.data;
 
-import static com.shinoow.abyssalcraft.content.machine.Engravings.coin;
-import static com.shinoow.abyssalcraft.content.machine.Engravings.engraving;
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
-
 import com.shinoow.abyssalcraft.content.machine.Engravings;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.core.datagen.Recipes;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import static com.shinoow.abyssalcraft.content.machine.Engravings.coin;
+import static com.shinoow.abyssalcraft.content.machine.Engravings.engraving;
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The engravings, and the coins that the engraver stamps with them. */
 final class EngraverRecipes {

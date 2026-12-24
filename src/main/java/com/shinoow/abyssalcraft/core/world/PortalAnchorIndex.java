@@ -1,8 +1,8 @@
 package com.shinoow.abyssalcraft.core.world;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -10,9 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
+import java.util.HashMap;
+import java.util.Map;
 
 /** The open portal anchors of a dimension, so that travellers find them without loading chunks. */
 public final class PortalAnchorIndex extends SavedDataCompat {

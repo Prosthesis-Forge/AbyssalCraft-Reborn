@@ -1,17 +1,17 @@
 package com.shinoow.abyssalcraft;
 
-import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
-import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
-import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
-import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
 import com.shinoow.abyssalcraft.content.energy.disruption.Disruptions;
 import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
 import com.shinoow.abyssalcraft.content.network.NetworkMessages;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.world.WorldRituals;
+import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 
 /** Puts the modules together. The loader starts {@link com.shinoow.abyssalcraft.platform.ModEntrypoint}, which calls this. */
 public final class AbyssalCraft {

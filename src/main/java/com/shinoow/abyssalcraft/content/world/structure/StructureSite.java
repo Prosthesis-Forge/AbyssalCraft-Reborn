@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Optional;
-import java.util.function.Consumer;
-
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.RandomSource;
@@ -11,8 +10,8 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * The chunk in which a structure may start. Nothing is generated yet: only the shape of the terrain is known, not its

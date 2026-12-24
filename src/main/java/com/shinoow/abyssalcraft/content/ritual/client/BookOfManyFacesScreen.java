@@ -1,12 +1,9 @@
 package com.shinoow.abyssalcraft.content.ritual.client;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.ritual.item.BookOfManyFacesMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
@@ -14,6 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
 
 public final class BookOfManyFacesScreen extends MenuScreenCompat<BookOfManyFacesMenu> {
 

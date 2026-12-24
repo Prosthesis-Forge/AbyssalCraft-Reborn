@@ -1,10 +1,10 @@
 package com.shinoow.abyssalcraft.content.creature.ai;
 
-import java.util.EnumSet;
-
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
+
+import java.util.EnumSet;
 
 /** Swells like a creeper: starts close to the target and stops when the target gets away. */
 public class SwellGoal<T extends Mob & SwellingMob> extends Goal {

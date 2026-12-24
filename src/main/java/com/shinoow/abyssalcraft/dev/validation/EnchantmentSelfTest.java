@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 
 /** Checks what the enchantments do at their levels. */

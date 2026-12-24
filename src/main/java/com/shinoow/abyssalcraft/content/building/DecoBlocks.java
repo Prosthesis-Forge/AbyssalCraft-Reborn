@@ -1,23 +1,22 @@
 package com.shinoow.abyssalcraft.content.building;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
+import com.shinoow.abyssalcraft.core.block.FacingShape;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.ChatFormatting;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
-import com.shinoow.abyssalcraft.platform.block.BlockFactory;
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
-import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
-import com.shinoow.abyssalcraft.core.block.FacingShape;
+import java.util.function.Supplier;
 
 /**
  * Statues, murals, tombstones, metal blocks, the ground of the Darklands, the Dreadlands and the purged land, abyssal

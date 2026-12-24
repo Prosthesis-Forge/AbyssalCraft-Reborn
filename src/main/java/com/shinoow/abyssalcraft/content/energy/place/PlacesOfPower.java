@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.energy.place;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.PlaceOfPowerBaseBlockEntity;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+
+import java.util.List;
 
 /** The table of the Places of Power. */
 public final class PlacesOfPower {

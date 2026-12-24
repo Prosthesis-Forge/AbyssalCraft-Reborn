@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.machine;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
 
 /** The engravings, which the engraver stamps coins with, and the coins that they make. */
 public final class Engravings {

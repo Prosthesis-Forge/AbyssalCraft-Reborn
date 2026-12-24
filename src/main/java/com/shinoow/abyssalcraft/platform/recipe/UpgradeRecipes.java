@@ -1,17 +1,17 @@
 package com.shinoow.abyssalcraft.platform.recipe;
 
-import java.util.function.BiFunction;
-import java.util.function.Function;
-
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
+
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
 //? if forge {
 import com.google.gson.JsonObject;
 import net.minecraft.core.RegistryAccess;

@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.platform.data;
 
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-
-import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** The tags that mods share. Ids are written with the namespace {@code c:}, whatever the loader calls it. */
 public final class CommonTags {

@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
 import com.shinoow.abyssalcraft.content.plague.Infection;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-
-import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
 
 /** Wall-climbing Spawn of Cha'garoth with Dread Plague melee. */
 public final class ChagarothSpawnMob extends EliteMob {

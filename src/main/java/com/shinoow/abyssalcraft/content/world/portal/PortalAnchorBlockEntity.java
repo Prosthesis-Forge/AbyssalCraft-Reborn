@@ -1,15 +1,5 @@
 package com.shinoow.abyssalcraft.content.world.portal;
 
-import java.util.UUID;
-
-import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
-
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.core.save.DataReader;
@@ -19,6 +9,15 @@ import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
 import com.shinoow.abyssalcraft.core.world.ReturnAnchor;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.UUID;
 
 /** Keeps the portal above an open anchor in place. */
 public final class PortalAnchorBlockEntity extends BlockEntityCompat implements ReturnAnchor {

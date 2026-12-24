@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.content.world.feature;
 
 import com.mojang.serialization.Codec;
 import com.shinoow.abyssalcraft.content.building.Monolith;
-
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;

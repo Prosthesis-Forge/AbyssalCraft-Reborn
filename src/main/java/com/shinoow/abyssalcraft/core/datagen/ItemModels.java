@@ -1,17 +1,15 @@
 package com.shinoow.abyssalcraft.core.datagen;
 
-import java.util.List;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import java.util.List;
 
 /** Writes the models of items. Textures are those of the mod, under {@code item/}. */
 public final class ItemModels {

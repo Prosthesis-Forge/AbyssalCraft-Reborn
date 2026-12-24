@@ -1,21 +1,19 @@
 package com.shinoow.abyssalcraft.content.creature.ghoul;
 
-import java.util.Locale;
-import net.minecraft.util.Mth;
 import com.shinoow.abyssalcraft.content.plague.Infection;
-import com.shinoow.abyssalcraft.platform.entity.AttributeCompat;
-import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.AttributeCompat;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
-
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -24,6 +22,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+
+import java.util.Locale;
 
 /** Depths ghoul: some have a face and a name, a few are babies. It breathes under water and spreads the coralium plague. */
 public class DepthsGhoul extends AbstractGhoul {

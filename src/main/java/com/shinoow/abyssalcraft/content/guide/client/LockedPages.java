@@ -1,19 +1,18 @@
 package com.shinoow.abyssalcraft.content.guide.client;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.core.client.font.AkloFont;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
-import com.shinoow.abyssalcraft.core.knowledge.Researches;
-import com.shinoow.abyssalcraft.core.knowledge.Research;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.core.client.font.AkloFont;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /** Writes the titles of locked pages in the runes of Aklo, with a hint about the research that they need. */
 public final class LockedPages {

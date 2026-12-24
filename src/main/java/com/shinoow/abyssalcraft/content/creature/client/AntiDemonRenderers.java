@@ -6,10 +6,6 @@ import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 import com.shinoow.abyssalcraft.platform.client.VanillaSkins;
-
-import java.util.function.Function;
-import java.util.function.Supplier;
-
 import net.minecraft.client.model.ChickenModel;
 import net.minecraft.client.model.CowModel;
 import net.minecraft.client.model.EntityModel;
@@ -19,6 +15,9 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** Renderers of the antimatter, demon and evil creatures, which have the bodies of vanilla creatures. */
 public final class AntiDemonRenderers {

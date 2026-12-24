@@ -1,7 +1,8 @@
 package com.shinoow.abyssalcraft.core.menu;
 
-import java.util.stream.IntStream;
-
+import com.shinoow.abyssalcraft.core.machine.Machine;
+import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.core.recipe.RecipeFinder;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -9,9 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.core.machine.Machine;
-import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
-import com.shinoow.abyssalcraft.core.recipe.RecipeFinder;
+import java.util.stream.IntStream;
 
 /** The slots of a {@link Machine}, its progress and its fire. */
 public final class MachineMenu extends ContainerMenuBase {

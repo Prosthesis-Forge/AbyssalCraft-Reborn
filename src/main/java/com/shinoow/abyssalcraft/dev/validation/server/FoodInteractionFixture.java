@@ -1,15 +1,12 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.content.food.FoodItems;
 import com.shinoow.abyssalcraft.content.food.MiscItems;
-import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
-import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
-
+import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -19,6 +16,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+
+import java.util.List;
 
 /** Eats the food and drinks the antidotes, and checks what they do and what they leave behind. */
 public final class FoodInteractionFixture {

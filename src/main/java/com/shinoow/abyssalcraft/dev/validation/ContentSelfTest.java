@@ -1,7 +1,18 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import java.util.Map;
-
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.GhoulHeadBlocks;
+import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
+import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
+import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
+import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
+import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
+import com.shinoow.abyssalcraft.content.material.Crystals;
+import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
+import com.shinoow.abyssalcraft.content.transfer.TransferContent;
+import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,19 +26,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
-import com.shinoow.abyssalcraft.content.building.DecoBlocks;
-import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
-import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
-import com.shinoow.abyssalcraft.content.creature.block.GhoulHeadBlocks;
-import com.shinoow.abyssalcraft.content.material.Crystals;
-import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
-import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
-import com.shinoow.abyssalcraft.content.transfer.TransferContent;
-import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
-import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
-import com.shinoow.abyssalcraft.content.machine.statetransformer.StateTransformers;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import java.util.Map;
 
 public final class ContentSelfTest {
 

@@ -1,11 +1,10 @@
 package com.shinoow.abyssalcraft.core.world;
 
-import java.util.List;
-import java.util.Optional;
-
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import java.util.List;
+import java.util.Optional;
 
 /** The destination that a player has set on a key or staff. */
 public final class DimensionChoice {

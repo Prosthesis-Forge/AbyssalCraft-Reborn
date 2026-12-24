@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.platform.world.content.client;
 
-import java.util.function.Consumer;
-
 import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.resources.ResourceLocation;
+
+import java.util.function.Consumer;
 
 //? if forge {
 import net.minecraftforge.eventbus.api.IEventBus;

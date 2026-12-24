@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.block;
 
 import com.shinoow.abyssalcraft.platform.block.HorizontalBlockCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.core.world;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -9,8 +10,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
-
-import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
 /** Finds firm ground for travellers from another dimension, or lays a platform where there is none. */
 final class Landing {

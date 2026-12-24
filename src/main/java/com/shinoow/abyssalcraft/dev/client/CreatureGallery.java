@@ -1,16 +1,10 @@
 package com.shinoow.abyssalcraft.dev.client;
 
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.shinoow.abyssalcraft.content.creature.boss.Dragon;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.ClientDevCompat;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -24,6 +18,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
 /** Every entity of the mod from several sides and in several moods. */
 final class CreatureGallery extends Screen {

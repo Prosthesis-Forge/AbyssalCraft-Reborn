@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.machine.client;
 
+import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-
-import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
-import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
-import com.shinoow.abyssalcraft.platform.ACRef;
 
 public final class CrystalBagScreen extends MenuScreenCompat<CrystalBagMenu> {
 

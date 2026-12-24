@@ -7,7 +7,6 @@ import com.shinoow.abyssalcraft.content.creature.mob.ShadowMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 

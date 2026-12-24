@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
+
+import java.util.List;
 
 /** What a player can achieve that vanilla has no advancement trigger for. */
 public final class Milestones {

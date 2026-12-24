@@ -1,9 +1,6 @@
 package com.shinoow.abyssalcraft.platform.menu;
 
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-
-import java.util.function.Consumer;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,6 +11,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.Level;
+
+import java.util.function.Consumer;
 
 //? if forge {
 import net.minecraftforge.common.extensions.IForgeMenuType;

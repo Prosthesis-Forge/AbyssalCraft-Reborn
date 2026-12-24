@@ -1,19 +1,17 @@
 package com.shinoow.abyssalcraft.content.creature.client.layers;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.geo.PosedModel;
-
-import java.util.Set;
-import java.util.UUID;
-
-import com.mojang.blaze3d.vertex.PoseStack;
-
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.util.Mth;
+
+import java.util.Set;
+import java.util.UUID;
 
 /** The tentacles on the faces of the two star spawn, the creators of the mod. */
 public final class StarSpawnTentacleLayer

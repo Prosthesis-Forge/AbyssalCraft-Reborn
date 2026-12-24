@@ -1,12 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.network;
 
-import java.util.UUID;
-
 import com.shinoow.abyssalcraft.content.creature.client.EvilSheepDisguise;
-import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import com.shinoow.abyssalcraft.platform.Platform;
-
+import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.network.FriendlyByteBuf;
+
+import java.util.UUID;
 
 /**
  * Server &rarr; client: link the evil-sheep entity {@code id} to its owner ({@code playerUUID} / {@code playerName})

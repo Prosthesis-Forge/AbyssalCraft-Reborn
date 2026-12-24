@@ -1,16 +1,15 @@
 package com.shinoow.abyssalcraft.content.world.data;
 
 import com.google.gson.JsonObject;
+import com.shinoow.abyssalcraft.core.datagen.Json;
+import com.shinoow.abyssalcraft.core.datagen.Loot;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import com.shinoow.abyssalcraft.platform.world.content.AddedLoot;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
-
-import com.shinoow.abyssalcraft.core.datagen.Json;
-import com.shinoow.abyssalcraft.core.datagen.Loot;
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
-import com.shinoow.abyssalcraft.platform.world.content.AddedLoot;
 
 /** Writes what the mod adds to the chests of vanilla structures. */
 public final class VanillaChestLoot {

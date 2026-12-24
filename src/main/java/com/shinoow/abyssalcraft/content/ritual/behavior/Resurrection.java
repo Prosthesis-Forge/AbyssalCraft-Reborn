@@ -1,8 +1,5 @@
 package com.shinoow.abyssalcraft.content.ritual.behavior;
 
-import java.util.function.IntPredicate;
-import java.util.function.Predicate;
-
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.ritual.Ceremony;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
@@ -10,7 +7,6 @@ import com.shinoow.abyssalcraft.core.world.Lightning;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +15,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.function.IntPredicate;
+import java.util.function.Predicate;
 
 /** Brings back a named creature. After many times something else answers to its name. */
 public final class Resurrection {

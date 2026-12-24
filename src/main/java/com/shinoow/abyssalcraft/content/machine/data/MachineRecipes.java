@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.machine.data;
 
-import com.google.gson.JsonObject;
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
-
 import com.google.gson.JsonArray;
-
+import com.google.gson.JsonObject;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.core.datagen.Recipes;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The recipes of the machines themselves, and of the transmutator, the materializer and the staff of rending. */
 public final class MachineRecipes {

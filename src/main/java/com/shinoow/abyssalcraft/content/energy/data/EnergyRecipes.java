@@ -1,13 +1,13 @@
 package com.shinoow.abyssalcraft.content.energy.data;
 
-import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
+import com.shinoow.abyssalcraft.core.datagen.Json;
+import com.shinoow.abyssalcraft.core.datagen.Recipes;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import com.shinoow.abyssalcraft.core.datagen.Json;
-import com.shinoow.abyssalcraft.core.datagen.Recipes;
-import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import static com.shinoow.abyssalcraft.core.datagen.Recipes.keys;
 
 /** The recipes of the energy blocks and the charms, on the crafting table and on the anvil. */
 public final class EnergyRecipes {

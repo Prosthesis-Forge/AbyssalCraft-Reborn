@@ -1,9 +1,5 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.stream.Stream;
-
 import com.shinoow.abyssalcraft.content.creature.misc.SpiritItem;
 import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
@@ -15,7 +11,6 @@ import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -26,6 +21,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 /** Sends items along the routes that start at the inventories around it. */
 public final class SpiritAltarBlockEntity extends ACBlockEntity implements TickingBlockEntity {

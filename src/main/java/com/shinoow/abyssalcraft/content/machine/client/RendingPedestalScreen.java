@@ -1,17 +1,16 @@
 package com.shinoow.abyssalcraft.content.machine.client;
 
-import java.util.List;
-
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Inventory;
-
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalMenu;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+
+import java.util.List;
 
 /** Shows the energies of the pedestal, each with the first letter of its name, in the order of the results below. */
 public final class RendingPedestalScreen extends MenuScreenCompat<RendingPedestalMenu> {

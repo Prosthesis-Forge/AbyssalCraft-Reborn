@@ -1,5 +1,17 @@
 package com.shinoow.abyssalcraft.content.guide;
 
+import com.google.gson.Gson;
+import com.shinoow.abyssalcraft.content.energy.place.PlaceOfPower;
+import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Category;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Kind;
+import com.shinoow.abyssalcraft.content.ritual.Ritual;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
+import com.shinoow.abyssalcraft.content.spell.Spells;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -12,20 +24,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-
-import com.google.gson.Gson;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-
-import com.shinoow.abyssalcraft.content.energy.place.PlaceOfPower;
-import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Category;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Kind;
-import com.shinoow.abyssalcraft.content.ritual.Rituals;
-import com.shinoow.abyssalcraft.content.spell.Spells;
-import com.shinoow.abyssalcraft.content.ritual.Ritual;
-import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** The pages of the Necronomicon: the written ones, and one for each ritual, spell and Place of Power. */
 public final class NecronomiconPages {

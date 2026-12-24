@@ -1,10 +1,9 @@
 package com.shinoow.abyssalcraft.core.world;
 
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
-
-import com.shinoow.abyssalcraft.platform.ACRef;
 
 /** The dimensions of the mod. */
 public final class ACDimensions {

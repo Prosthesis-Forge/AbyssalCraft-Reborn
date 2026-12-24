@@ -1,11 +1,11 @@
 package com.shinoow.abyssalcraft.content.data;
 
-import java.util.List;
-import java.util.stream.IntStream;
-
 import com.shinoow.abyssalcraft.content.material.data.MaterialBlockData;
 import com.shinoow.abyssalcraft.core.datagen.ItemModels;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+import java.util.List;
+import java.util.stream.IntStream;
 
 /** The items that do not simply show the texture of their name, or that change with their contents. */
 final class ItemModelData {

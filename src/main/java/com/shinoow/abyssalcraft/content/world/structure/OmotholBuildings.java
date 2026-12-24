@@ -1,15 +1,14 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
-import java.util.Optional;
-import java.util.function.Consumer;
-
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
+import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * The buildings on the islands of Omothol. They stand on solid ground and keep away from the temple of J'zahar. Every

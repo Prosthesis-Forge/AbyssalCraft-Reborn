@@ -1,5 +1,8 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
+import com.shinoow.abyssalcraft.content.equipment.ToolItems;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
@@ -12,10 +15,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-
-import com.shinoow.abyssalcraft.content.equipment.ToolItems;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 
 /** Skeleton Goliath with sunlight behavior and its real Cudgel equipment. */
 public final class SkeletonGoliathMob extends EliteMob {

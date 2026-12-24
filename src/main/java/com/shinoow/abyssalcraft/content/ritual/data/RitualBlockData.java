@@ -1,13 +1,12 @@
 package com.shinoow.abyssalcraft.content.ritual.data;
 
-import java.util.Map;
-import java.util.TreeMap;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-
 import com.shinoow.abyssalcraft.content.ritual.AltarStone;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import java.util.Map;
+import java.util.TreeMap;
 
 /** The tags and the drops of the ritual blocks. */
 public final class RitualBlockData {

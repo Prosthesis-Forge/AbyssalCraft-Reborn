@@ -1,20 +1,18 @@
 package com.shinoow.abyssalcraft.compat.jei;
 
-import java.util.List;
-
+import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
+import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
-import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import java.util.List;
 
 /** What an anvil makes out of two items, and for how many levels. */
 final class AnvilPage extends Page<AnvilForgingRecipe> {

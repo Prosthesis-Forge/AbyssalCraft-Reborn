@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.building;
 
-import java.util.function.Supplier;
-
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -11,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SnowyDirtBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.core.config.ACConfig;
+import java.util.function.Supplier;
 
 /** Grass that spreads over its soil and dies where it is covered and dark. */
 public final class SpreadingGrassBlock extends SnowyDirtBlock {

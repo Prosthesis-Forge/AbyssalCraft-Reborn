@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -14,8 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 
 /** An invisible block that lets out one creature when a player comes near, and then is gone. */
 public final class EncounterSpawnerBlock extends Block implements EntityBlock {
