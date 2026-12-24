@@ -1,22 +1,25 @@
 package com.shinoow.abyssalcraft.core.energy;
 
-/** A collector/statue is tied to a deity; energy manipulation can be limited to matching deities. */
+import java.util.Locale;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.RandomSource;
+
+/** The Great Old Ones and Outer Gods. */
 public enum DeityType {
-    CTHULHU("Cthulhu"),
-    HASTUR("Hastur"),
-    JZAHAR("J'zahar"),
-    AZATHOTH("Azathoth"),
-    NYARLATHOTEP("Nyarlathotep"),
-    SHUBNIGGURATH("Shub-Niggurath"),
-    YOGSOTHOTH("Yog-Sothoth");
+    CTHULHU,
+    HASTUR,
+    JZAHAR,
+    AZATHOTH,
+    NYARLATHOTEP,
+    SHUBNIGGURATH,
+    YOGSOTHOTH;
 
-    private final String displayName;
-
-    DeityType(String displayName) {
-        this.displayName = displayName;
+    public Component displayName() {
+        return Component.translatable("deity.abyssalcraft." + name().toLowerCase(Locale.ROOT));
     }
 
-    public String displayName() {
-        return displayName;
+    public static DeityType random(RandomSource random) {
+        return values()[random.nextInt(values().length)];
     }
 }

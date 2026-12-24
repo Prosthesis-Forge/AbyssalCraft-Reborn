@@ -1,43 +1,41 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
-import com.shinoow.abyssalcraft.core.energy.IEnergyTransporterItem;
+import com.shinoow.abyssalcraft.core.energy.Manipulation;
 import com.shinoow.abyssalcraft.core.energy.ManipulatorState;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
-import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
+import com.shinoow.abyssalcraft.core.energy.place.IStructureBase;
 import com.shinoow.abyssalcraft.core.energy.place.IStructureComponent;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
+import java.util.List;
+import java.util.Objects;
 
-/** Persistent PE source and manipulator shared by all functional deity statues. */
+import javax.annotation.Nullable;
+
+/** Draws the energy of its deity and charges players, items and collectors around. */
 public class DeityStatueBlockEntity extends ACBlockEntity
     implements IEnergyManipulator, IStructureComponent, TickingBlockEntity {
 
     private static final int PLAYER_INTERVAL = 120;
-    private static final int COLLECTOR_SCAN_INTERVAL = 200;
-    private static final int DISRUPTION_TOLERANCE = 100;
+    private static final int TOLERANCE_LIMIT = 100;
 
-    private final ManipulatorState manipulatorState = new ManipulatorState();
+    private final ManipulatorState manipulator = new ManipulatorState(this::setChanged);
     private int timer;
+    /** The core of its Place of Power, or null. */
+    @Nullable
     private BlockPos basePosition;
 
     public DeityStatueBlockEntity(BlockPos pos, BlockState state) {
@@ -46,141 +44,73 @@ public class DeityStatueBlockEntity extends ACBlockEntity
 
     @Override
     public void serverTick() {
-        if (level == null) {
-            return;
+        if (!(level instanceof ServerLevel server) || !Manipulation.isBeat(server, worldPosition)) return;
+        if (canWork()) {
+            int range = (int) (7 + 4 * getSupport(server, worldPosition, AmplifierType.RANGE) + getAmplifier(AmplifierType.RANGE));
+            feedPlayers(server, range);
+            Manipulation.feedDroppedItems(server, worldPosition, this, range);
+            Manipulation.feedCollectors(server, worldPosition, this);
         }
-        float structureRange = PEUtils.getStructureAmplifier(level, this, AmplifierType.RANGE);
-        int blockRange = PEUtils.getBlockAmplifiers(level, worldPosition, AmplifierType.RANGE);
-        boolean canOperate = canOperate(level.canSeeSky(worldPosition.above()),
-            PEUtils.hasNoAdjacentManipulators(level, worldPosition), basePosition != null);
-        if (canOperate) {
-            int range = (int) (7 + (structureRange + blockRange) * 4 + getAmplifier(AmplifierType.RANGE));
-            if (level.getGameTime() % COLLECTOR_SCAN_INTERVAL == 0) {
-                PEUtils.locateCollectors(level, worldPosition, this);
-            }
-            chargeNearbyPlayers(range);
-            PEUtils.transferToDroppedItems(level, worldPosition, this, range);
-            PEUtils.transferToCollectors(level, this);
-        }
-        if (getTolerance() >= DISRUPTION_TOLERANCE) {
-            triggerDisruption();
+        if (basePosition == null && manipulator.overflows(TOLERANCE_LIMIT)) {
+            Manipulation.overload(server, worldPosition, getDeity());
         }
     }
 
-    public static boolean canOperate(boolean skyVisible, boolean noAdjacentManipulators, boolean inMultiblock) {
-        return inMultiblock || skyVisible && noAdjacentManipulators;
+    /** A statue alone needs the sky above it and no other one near it. */
+    public boolean canWork() {
+        return basePosition != null
+            || level.canSeeSky(worldPosition.above()) && Manipulation.standsAlone(level, worldPosition);
     }
 
-    public static boolean canDisrupt(boolean disruptionsDisabled, boolean inMultiblock, boolean inOmothol) {
-        return !disruptionsDisabled && !inMultiblock && !inOmothol;
-    }
-
-    private void chargeNearbyPlayers(int range) {
-        List<Player> players = level.getEntitiesOfClass(Player.class, new AABB(worldPosition).inflate(range),
-            player -> canAcceptPE(player.getMainHandItem()) || canAcceptPE(player.getOffhandItem()));
-        if (players.isEmpty()) {
-            return;
-        }
-        float duration = Math.max(getAmplifier(AmplifierType.DURATION), 1.0F)
-            + PEUtils.getStructureAmplifier(level, this, AmplifierType.DURATION);
-        if (++timer >= Math.max(1, (int) (PLAYER_INTERVAL / duration))) {
-            timer = level.random.nextInt(10);
-            for (Player player : players) {
-                float transferred = PEUtils.transferToItem(this,
-                    player.getItemInHand(InteractionHand.MAIN_HAND), isActive() ? 4 : 2);
-                transferred += PEUtils.transferToItem(this,
-                    player.getItemInHand(InteractionHand.OFF_HAND), isActive() ? 4 : 2);
-                if (transferred > 0.0F) {
-                    PEUtils.broadcastPEStream(level, worldPosition, player.blockPosition());
-                }
+    /** Charges what the players around hold in their hands. */
+    private void feedPlayers(ServerLevel level, int range) {
+        AABB area = new AABB(worldPosition).inflate(range);
+        List<ServerPlayer> players = level.getPlayers(player -> !player.isSpectator()
+            && player.getBoundingBox().intersects(area)
+            && (Manipulation.isChargeable(player.getMainHandItem()) || Manipulation.isChargeable(player.getOffhandItem())));
+        if (players.isEmpty()) return;
+        float speed = Math.max(getAmplifier(AmplifierType.DURATION), 1.0F) + getSupport(level, worldPosition, AmplifierType.DURATION);
+        timer += Manipulation.BEAT;
+        if (timer < PLAYER_INTERVAL / speed) return;
+        timer = level.random.nextInt(10);
+        for (ServerPlayer player : players) {
+            boolean main = Manipulation.feed(this, player.getMainHandItem());
+            if (Manipulation.feed(this, player.getOffhandItem()) || main) {
+                PEUtils.broadcastPEStream(level, worldPosition, player.blockPosition());
             }
         }
     }
 
-    private static boolean canAcceptPE(ItemStack stack) {
-        return stack.getItem() instanceof IEnergyTransporterItem item && item.canAcceptPE(stack);
+    @Override
+    public ManipulatorState manipulator() {
+        return manipulator;
     }
 
     @Override
     public float getEnergyQuanta() {
-        if (!isActive()) {
-            return 5.0F;
-        }
-        return 10.0F * (Math.max(getAmplifier(AmplifierType.POWER), 1.0F)
-            + PEUtils.getStructureAmplifier(level, this, AmplifierType.POWER));
-    }
-
-    @Override
-    public boolean canTransferPE() {
-        return true;
-    }
-
-    @Override
-    public Set<BlockPos> getEnergyCollectors() {
-        return manipulatorState.collectors();
-    }
-
-    @Override
-    public boolean isActive() {
-        return getActiveAmplifier() != null;
-    }
-
-    @Override
-    public void addTolerance(int amount) {
-        if (basePosition == null) {
-            setTolerance(getTolerance() + amount);
-        }
-    }
-
-    @Override
-    public int getTolerance() {
-        return manipulatorState.tolerance();
-    }
-
-    @Override
-    public void setTolerance(int tolerance) {
-        manipulatorState.setTolerance(tolerance);
-        setChanged();
+        if (!manipulator.isActive()) return 5.0F;
+        return 10.0F * (Math.max(getAmplifier(AmplifierType.POWER), 1.0F) + getSupport(level, worldPosition, AmplifierType.POWER));
     }
 
     @Override
     public DeityType getDeity() {
-        return getBlockState().getBlock() instanceof DeityStatueBlock statue ? statue.deity() : null;
+        return ((DeityStatueBlock) getBlockState().getBlock()).deity();
     }
 
     @Override
-    public DeityType getActiveDeity() {
-        return manipulatorState.activeDeity();
+    public float getSupport(Level level, BlockPos pos, AmplifierType type) {
+        float pillars = IEnergyManipulator.super.getSupport(level, pos, type);
+        if (basePosition == null) return pillars;
+        if (level.getBlockEntity(basePosition) instanceof IStructureBase base) return pillars + base.getAmplifier(type);
+        // The core is gone, so the statue stands alone from now on.
+        setBasePosition(null);
+        return pillars;
     }
 
+    /** A Place of Power bears any amount of energy. */
     @Override
-    public AmplifierType getActiveAmplifier() {
-        return manipulatorState.activeAmplifier();
-    }
-
-    @Override
-    public void setActiveDeity(DeityType deity) {
-        manipulatorState.setActiveDeity(deity);
-        setChanged();
-    }
-
-    @Override
-    public void setActiveAmplifier(AmplifierType amplifier) {
-        manipulatorState.setActiveAmplifier(amplifier);
-        setChanged();
-    }
-
-    @Override
-    public float getAmplifier(AmplifierType type) {
-        if (type != getActiveAmplifier()) {
-            return 0.0F;
-        }
-        boolean matchingDeity = getActiveDeity() == getDeity();
-        return switch (type) {
-            case DURATION -> matchingDeity ? 4.0F : 2.0F;
-            case POWER -> matchingDeity ? 2.5F : 1.5F;
-            case RANGE -> matchingDeity ? 6.0F : 4.0F;
-        };
+    public void addTolerance(int amount) {
+        if (basePosition == null) manipulator.addTolerance(amount);
     }
 
     @Override
@@ -198,31 +128,14 @@ public class DeityStatueBlockEntity extends ACBlockEntity
     @Override
     protected void saveData(DataWriter out) {
         out.putInt("Timer", timer);
-        manipulatorState.save(out);
+        manipulator.save(out);
         out.putPos("BasePosition", basePosition);
     }
 
     @Override
     protected void loadData(DataReader in) {
         timer = in.getInt("Timer");
-        manipulatorState.load(in);
+        manipulator.load(in);
         basePosition = in.getPos("BasePosition");
-    }
-
-    private void triggerDisruption() {
-        resetTolerance();
-        if (!canDisrupt(ACConfig.no_disruptions.get(), basePosition != null,
-            level.dimension().equals(ACDimensions.OMOTHOL))) {
-            return;
-        }
-        LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
-        if (lightning != null) {
-            lightning.moveTo(worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
-                worldPosition.getZ() + 0.5);
-            lightning.setVisualOnly(true);
-            level.addFreshEntity(lightning);
-        }
-        List<Player> players = level.getEntitiesOfClass(Player.class, new AABB(worldPosition).inflate(16.0));
-        DisruptionHandler.instance().generate(getDeity(), level, worldPosition, players);
     }
 }

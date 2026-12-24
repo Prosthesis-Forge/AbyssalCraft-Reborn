@@ -80,7 +80,7 @@ public final class NetworkSelfTest {
             new InterdimensionalCageMessage(42, InteractionHand.MAIN_HAND),
             new RitualMessage("cleansing", "", from, false),
             new RitualStartMessage(from, "cleansing", 42, 200),
-            new DisruptionMessage("CTHULHU", "lightning", from),
+            new DisruptionMessage("lightning", from),
             new EvilSheepMessage(uuid, "RRNet", 42),
             new KnowledgeUnlockMessage(KnowledgeTopic.ENTITY, "abyssalcraft:ghoul"),
             new KnowledgeUnlockMessage(KnowledgeTopic.ARTIFACT, "abyssalcraft:artifact_fixture"),

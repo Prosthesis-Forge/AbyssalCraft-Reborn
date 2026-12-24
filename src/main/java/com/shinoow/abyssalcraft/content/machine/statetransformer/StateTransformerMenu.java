@@ -3,30 +3,26 @@ package com.shinoow.abyssalcraft.content.machine.statetransformer;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class StateTransformerMenu extends ContainerMenuBase {
 
     private final Container transformer;
-    private final ContainerData data;
 
     public StateTransformerMenu(MenuType<?> type, int windowId, Inventory playerInventory,
-                                Container transformer, ContainerData data) {
+                                Container transformer, MenuValues values) {
         super(type, windowId, StateTransformerBlockEntity.SLOT_COUNT);
         checkContainerSize(transformer, StateTransformerBlockEntity.SLOT_COUNT);
-        checkContainerDataCount(data, StateTransformerBlockEntity.DATA_COUNT);
         this.transformer = transformer;
-        this.data = data;
 
         addSlot(new LockedProcessingSlot(transformer, StateTransformerBlockEntity.SLOT_TABLET, 8, 71) {
             @Override
@@ -47,39 +43,36 @@ public final class StateTransformerMenu extends ContainerMenuBase {
             }
         }
         addPlayerInventory(playerInventory, 156);
-        addDataSlots(data);
+        show(values);
     }
 
     public StateTransformerMenu(int windowId, Inventory inventory, FriendlyByteBuf ignored) {
         this(StateTransformers.STATE_TRANSFORMER_MENU.get(), windowId, inventory,
             new SimpleContainer(StateTransformerBlockEntity.SLOT_COUNT),
-            new SimpleContainerData(StateTransformerBlockEntity.DATA_COUNT));
+            new MenuValues(StateTransformerBlockEntity.DATA_COUNT));
     }
 
     public boolean processing() {
-        return data.get(StateTransformerBlockEntity.DATA_PROCESSING) > 0;
+        return processingTime() > 0;
     }
 
     public int processingTime() {
-        return data.get(StateTransformerBlockEntity.DATA_PROCESSING);
+        return value(StateTransformerBlockEntity.DATA_PROCESSING);
     }
 
     public int mode() {
-        return data.get(StateTransformerBlockEntity.DATA_MODE);
+        return value(StateTransformerBlockEntity.DATA_MODE);
     }
 
     public float progress() {
-        int duration = data.get(StateTransformerBlockEntity.DATA_DURATION);
-        return duration <= 0 ? 0.0F : Math.min(1.0F, (float) processingTime() / duration);
+        return Math.min(1.0F, (float) processingTime() / StateTransformerBlockEntity.PROCESS_DURATION);
     }
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (id < StateTransformerBlockEntity.MODE_INSERT || id > StateTransformerBlockEntity.MODE_EXTRACT
             || processing()) return false;
-        if (transformer instanceof StateTransformerBlockEntity blockEntity) return blockEntity.setMode(id);
-        data.set(StateTransformerBlockEntity.DATA_MODE, id);
-        return true;
+        return !(transformer instanceof StateTransformerBlockEntity blockEntity) || blockEntity.setMode(id);
     }
 
     @Override

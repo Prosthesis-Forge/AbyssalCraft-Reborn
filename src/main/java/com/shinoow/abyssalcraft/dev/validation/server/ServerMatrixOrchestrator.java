@@ -37,7 +37,7 @@ public final class ServerMatrixOrchestrator {
             server.getLevel(ACDimensions.ABYSSAL_WASTELAND), server.getLevel(ACDimensions.DREADLANDS))),
         new Fixture("structures", StructureGenerationFixture::run),
         new Fixture("portals", PortalFixture::run),
-        overworld("statues", DeityStatuePEFixture::run),
+        overworld("energy", EnergyFixture::run),
         new Fixture("altars", RitualAltarFormationFixture::run),
         new Fixture("entities", server -> EntityBehaviorSelfTest.run()),
         new Fixture("spawning", NaturalSpawnFixture::run),

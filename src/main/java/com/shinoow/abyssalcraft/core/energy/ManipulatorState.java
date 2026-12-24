@@ -6,18 +6,27 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.core.BlockPos;
 
-/** Persistent state shared by statue and depositioner PE manipulators. */
+/** What a statue or a depositioner remembers: the charm that works on it, the collectors it feeds and its tolerance. */
 public final class ManipulatorState {
 
-    private static final int MAX_COLLECTORS = 20;
-
+    private final Runnable changed;
     private final Set<BlockPos> collectors = new LinkedHashSet<>();
     private int tolerance;
-    private DeityType activeDeity;
-    private AmplifierType activeAmplifier;
+    @Nullable
+    private AmplifierType amplifier;
+    @Nullable
+    private DeityType deity;
 
+    /** @param changed is told that there is something to save */
+    public ManipulatorState(Runnable changed) {
+        this.changed = changed;
+    }
+
+    /** Where the collectors stand that it feeds. */
     public Set<BlockPos> collectors() {
         return collectors;
     }
@@ -26,52 +35,68 @@ public final class ManipulatorState {
         return tolerance;
     }
 
-    public void setTolerance(int tolerance) {
-        this.tolerance = Math.max(0, tolerance);
+    /** What the charm at work improves, or null without one. */
+    @Nullable
+    public AmplifierType amplifier() {
+        return amplifier;
     }
 
-    public DeityType activeDeity() {
-        return activeDeity;
+    /** The deity of the charm at work, or null. */
+    @Nullable
+    public DeityType deity() {
+        return deity;
     }
 
-    public void setActiveDeity(DeityType activeDeity) {
-        this.activeDeity = activeDeity;
+    public boolean isActive() {
+        return amplifier != null;
     }
 
-    public AmplifierType activeAmplifier() {
-        return activeAmplifier;
+    /** Puts a charm to work, unless there is one already. */
+    public boolean activate(AmplifierType newAmplifier, @Nullable DeityType newDeity) {
+        if (isActive()) return false;
+        setCharm(newAmplifier, newDeity);
+        return true;
     }
 
-    public void setActiveAmplifier(AmplifierType activeAmplifier) {
-        this.activeAmplifier = activeAmplifier;
+    /** Takes the charm away, if there is one. */
+    public boolean deactivate() {
+        if (!isActive()) return false;
+        setCharm(null, null);
+        return true;
+    }
+
+    private void setCharm(@Nullable AmplifierType newAmplifier, @Nullable DeityType newDeity) {
+        amplifier = newAmplifier;
+        deity = newDeity;
+        changed.run();
+    }
+
+    /** A transfer wears on it, twice as much while a charm is at work. */
+    public void addTolerance(int amount) {
+        tolerance += isActive() ? amount * 2 : amount;
+        changed.run();
+    }
+
+    /** Whether the tolerance has reached the limit. It then starts anew. */
+    public boolean overflows(int limit) {
+        if (tolerance < limit) return false;
+        tolerance = 0;
+        changed.run();
+        return true;
     }
 
     public void save(DataWriter out) {
         out.putInt("Tolerance", tolerance);
-        out.putString("ActiveDeity", activeDeity == null ? "" : activeDeity.name());
-        out.putString("ActiveAmplifier", activeAmplifier == null ? "" : activeAmplifier.name());
+        if (amplifier != null) out.putEnum("ActiveAmplifier", amplifier);
+        if (deity != null) out.putEnum("ActiveDeity", deity);
         out.putLongs("EnergyCollectors", collectors.stream().mapToLong(BlockPos::asLong).toArray());
     }
 
     public void load(DataReader in) {
-        setTolerance(in.getInt("Tolerance"));
-        activeDeity = parseEnum(DeityType.class, in.getString("ActiveDeity"));
-        activeAmplifier = parseEnum(AmplifierType.class, in.getString("ActiveAmplifier"));
+        tolerance = in.getInt("Tolerance");
+        amplifier = in.getEnum("ActiveAmplifier", AmplifierType.class, null);
+        deity = in.getEnum("ActiveDeity", DeityType.class, null);
         collectors.clear();
-        long[] positions = in.getLongs("EnergyCollectors");
-        for (int index = 0; index < Math.min(positions.length, MAX_COLLECTORS); index++) {
-            collectors.add(BlockPos.of(positions[index]));
-        }
-    }
-
-    private static <T extends Enum<T>> T parseEnum(Class<T> type, String name) {
-        if (name.isEmpty()) {
-            return null;
-        }
-        try {
-            return Enum.valueOf(type, name);
-        } catch (IllegalArgumentException ignored) {
-            return null;
-        }
+        for (long pos : in.getLongs("EnergyCollectors")) collectors.add(BlockPos.of(pos));
     }
 }

@@ -6,8 +6,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -22,15 +20,12 @@ public final class MachineMenu extends ContainerMenuBase {
 
     private final Machine machine;
     private final Container container;
-    private final ContainerData data;
 
-    public MachineMenu(Machine machine, int windowId, Inventory inventory, Container container, ContainerData data) {
+    public MachineMenu(Machine machine, int windowId, Inventory inventory, Container container, MenuValues values) {
         super(machine.menu().get(), windowId, MachineBlockEntity.SLOT_RESULT + machine.results());
         checkContainerSize(container, contentSlots);
-        checkContainerDataCount(data, MachineBlockEntity.DATA_COUNT);
         this.machine = machine;
         this.container = container;
-        this.data = data;
         addSlot(new Slot(container, MachineBlockEntity.SLOT_INPUT, 56, 17));
         addSlot(new Slot(container, MachineBlockEntity.SLOT_HELPER, 56, 53) {
             @Override
@@ -42,13 +37,13 @@ public final class MachineMenu extends ContainerMenuBase {
             addSlot(new MachineResultSlot(container, MachineBlockEntity.SLOT_RESULT + result, 116 + result * 18, 35));
         }
         addPlayerInventory(inventory, INVENTORY_Y);
-        addDataSlots(data);
+        show(values);
     }
 
     /** The menu of the client, which the server fills. */
     public MachineMenu(Machine machine, int windowId, Inventory inventory) {
         this(machine, windowId, inventory, new SimpleContainer(MachineBlockEntity.SLOT_RESULT + machine.results()),
-            new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
+            new MenuValues(MachineBlockEntity.DATA_COUNT));
     }
 
     public Machine machine() {
@@ -57,12 +52,12 @@ public final class MachineMenu extends ContainerMenuBase {
 
     /** How much of the work is done, from 0 to 1. */
     public float progress() {
-        return (float) data.get(MachineBlockEntity.DATA_PROGRESS) / MachineBlockEntity.WHOLE;
+        return (float) value(MachineBlockEntity.DATA_PROGRESS) / MachineBlockEntity.WHOLE;
     }
 
     /** How much of the fuel is left, from 0 to 1. */
     public float burn() {
-        return (float) data.get(MachineBlockEntity.DATA_BURN) / MachineBlockEntity.WHOLE;
+        return (float) value(MachineBlockEntity.DATA_BURN) / MachineBlockEntity.WHOLE;
     }
 
     @Override

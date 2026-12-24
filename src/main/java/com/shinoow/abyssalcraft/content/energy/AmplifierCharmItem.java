@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
+import com.shinoow.abyssalcraft.core.energy.ManipulatorState;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -59,9 +60,9 @@ public final class AmplifierCharmItem extends ItemCompat {
         };
     }
 
-    /** Apply this charm; returns whether the manipulator state changed. */
-    public boolean applyTo(IEnergyManipulator manipulator) {
-        return amplifier == null ? manipulator.clearActive() : manipulator.setActive(amplifier, deity);
+    /** Puts this charm to work on a statue, or stops the one at work if this one improves nothing. */
+    private boolean applyTo(ManipulatorState statue) {
+        return amplifier == null ? statue.deactivate() : statue.activate(amplifier, deity);
     }
 
     @Override
@@ -70,7 +71,7 @@ public final class AmplifierCharmItem extends ItemCompat {
         if (!(level.getBlockEntity(context.getClickedPos()) instanceof IEnergyManipulator manipulator)) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide() && applyTo(manipulator)) {
+        if (!level.isClientSide() && applyTo(manipulator.manipulator())) {
             if (amplifier != null && context.getPlayer() != null
                 && !context.getPlayer().getAbilities().instabuild) {
                 context.getItemInHand().shrink(1);

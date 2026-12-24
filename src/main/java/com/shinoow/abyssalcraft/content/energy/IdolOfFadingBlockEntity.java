@@ -1,28 +1,27 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import java.util.function.Supplier;
-
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import net.minecraft.world.entity.MobSpawnType;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.ShadowMob;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Persistent PE storage and spawn timer for the Idol of Fading. */
+/** Calls shadows in the dark until its energy is used up. */
 public final class IdolOfFadingBlockEntity extends EnergyBlockEntity implements TickingBlockEntity {
 
     public static final int MAX_ENERGY = 1000;
-    public static final int ACTIVATION_INTERVAL = 200;
-    public static final float ACTIVATION_GATE = 100.0F;
+    private static final int INTERVAL = 200;
+    private static final float LEAST_ENERGY = 100.0F;
+    private static final double PLAYER_RANGE = 32.0D;
 
     private int cooldown;
 
@@ -32,58 +31,31 @@ public final class IdolOfFadingBlockEntity extends EnergyBlockEntity implements 
 
     @Override
     public void serverTick() {
-        if (!(level instanceof ServerLevel server) || !isValidState(server)) {
-            return;
-        }
-        if (++cooldown >= ACTIVATION_INTERVAL && getContainedEnergy() >= ACTIVATION_GATE) {
-            cooldown = 0;
-            activate(server);
-            setChanged();
-        }
+        if (++cooldown < INTERVAL) return;
+        cooldown = 0;
+        if (level instanceof ServerLevel server && canSummon(server)) summon(server);
     }
 
-    private boolean isValidState(ServerLevel level) {
-        return level.getDifficulty() != Difficulty.PEACEFUL
+    private boolean canSummon(ServerLevel level) {
+        BlockPos above = worldPosition.above();
+        return getContainedEnergy() >= LEAST_ENERGY && level.getDifficulty() != Difficulty.PEACEFUL
             && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)
-            && !level.canSeeSky(worldPosition.above());
+            && !level.canSeeSky(above) && level.isEmptyBlock(above) && level.isEmptyBlock(above.above())
+            && level.hasNearbyAlivePlayer(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), PLAYER_RANGE);
     }
 
-    private void activate(ServerLevel level) {
-        if (level.getNearestPlayer(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
-            32.0, false) == null || !level.isEmptyBlock(worldPosition.above())
-            || !level.isEmptyBlock(worldPosition.above(2))) {
-            return;
-        }
-        int variant = selectVariant(level.random.nextInt(10), level.random.nextInt(3));
-        Supplier<EntityType<ShadowMob>> type = switch (variant) {
-            case 2 -> CommonEntities.SHADOW_BEAST;
-            case 1 -> CommonEntities.SHADOW_MONSTER;
-            default -> CommonEntities.SHADOW_CREATURE;
-        };
-        ShadowMob shadow = type.get().create(level);
-        if (shadow == null) {
-            return;
-        }
-        shadow.moveTo(worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(),
-            level.random.nextFloat() * 360.0F, 0.0F);
+    /** Calls a shadow. The larger ones come less often and cost more. */
+    public void summon(ServerLevel level) {
+        if (level.random.nextInt(10) == 0) summon(level, CommonEntities.SHADOW_BEAST.get(), 100.0F);
+        else if (level.random.nextInt(3) == 0) summon(level, CommonEntities.SHADOW_MONSTER.get(), 50.0F);
+        else summon(level, CommonEntities.SHADOW_CREATURE.get(), 25.0F);
+    }
+
+    private void summon(ServerLevel level, EntityType<? extends Mob> type, float cost) {
+        Mob shadow = type.create(level);
+        shadow.moveTo(worldPosition.above(), level.random.nextFloat() * 360.0F, 0.0F);
         MobSpawnCompat.finalizeSpawn(level, shadow, MobSpawnType.SPAWNER);
-        level.addFreshEntity(shadow);
-        consumeEnergy(energyCost(variant));
-    }
-
-    public static int selectVariant(int beastRoll, int monsterRoll) {
-        if (beastRoll == 0) {
-            return 2;
-        }
-        return monsterRoll == 0 ? 1 : 0;
-    }
-
-    public static float energyCost(int variant) {
-        return switch (variant) {
-            case 2 -> 100.0F;
-            case 1 -> 50.0F;
-            default -> 25.0F;
-        };
+        if (level.addFreshEntity(shadow)) consumeEnergy(cost);
     }
 
     @Override
@@ -93,6 +65,6 @@ public final class IdolOfFadingBlockEntity extends EnergyBlockEntity implements 
 
     @Override
     protected void loadEnergyData(DataReader in) {
-        cooldown = Math.max(0, in.getInt("Cooldown"));
+        cooldown = in.getInt("Cooldown");
     }
 }

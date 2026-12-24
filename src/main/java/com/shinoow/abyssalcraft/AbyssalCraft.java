@@ -11,6 +11,7 @@ import com.shinoow.abyssalcraft.content.network.NetworkMessages;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.world.WorldRituals;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
 
 /** Puts the modules together. The loader starts {@link com.shinoow.abyssalcraft.platform.ModEntrypoint}, which calls this. */
 public final class AbyssalCraft {
@@ -19,7 +20,7 @@ public final class AbyssalCraft {
 
     /** Fills the mod's own registries, which need nothing from the game. */
     public static void init() {
-        Disruptions.bootstrap();
+        DisruptionHandler.register(Disruptions.ALL);
         Rituals.bootstrap();
         PlacesOfPower.bootstrap();
         WorldRituals.bootstrap();

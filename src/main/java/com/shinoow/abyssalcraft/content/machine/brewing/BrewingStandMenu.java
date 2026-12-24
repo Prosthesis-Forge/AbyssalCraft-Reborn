@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.machine.brewing;
 
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
 
 import java.util.stream.IntStream;
@@ -9,8 +10,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -19,14 +18,11 @@ import net.minecraft.world.level.Level;
 public final class BrewingStandMenu extends ContainerMenuBase {
 
     private final Container stand;
-    private final ContainerData data;
 
-    public BrewingStandMenu(int windowId, Inventory inventory, Container stand, ContainerData data) {
+    public BrewingStandMenu(int windowId, Inventory inventory, Container stand, MenuValues values) {
         super(BrewingStands.BREWING_STAND_MENU.get(), windowId, BrewingStandBlockEntity.SLOT_COUNT);
         checkContainerSize(stand, BrewingStandBlockEntity.SLOT_COUNT);
-        checkContainerDataCount(data, BrewingStandBlockEntity.DATA_COUNT);
         this.stand = stand;
-        this.data = data;
         Level level = inventory.player.level();
         addSlot(new BrewingSlot(level, 0, 56, 51));
         addSlot(new BrewingSlot(level, 1, 79, 58));
@@ -37,13 +33,13 @@ public final class BrewingStandMenu extends ContainerMenuBase {
             addSlot(new BrewingSlot(level, BrewingStandBlockEntity.SLOT_FINISHED + potion, 152, 17 + potion * 18));
         }
         addPlayerInventory(inventory, 84);
-        addDataSlots(data);
+        show(values);
     }
 
     /** The menu of the client, which the server fills. */
     public BrewingStandMenu(int windowId, Inventory inventory) {
         this(windowId, inventory, new SimpleContainer(BrewingStandBlockEntity.SLOT_COUNT),
-            new SimpleContainerData(BrewingStandBlockEntity.DATA_COUNT));
+            new MenuValues(BrewingStandBlockEntity.DATA_COUNT));
     }
 
     private final class BrewingSlot extends Slot {
@@ -78,12 +74,12 @@ public final class BrewingStandMenu extends ContainerMenuBase {
     }
 
     public int fuel() {
-        return data.get(BrewingStandBlockEntity.DATA_FUEL);
+        return value(BrewingStandBlockEntity.DATA_FUEL);
     }
 
     /** The ticks that are left. */
     public int brewTime() {
-        return data.get(BrewingStandBlockEntity.DATA_BREW_TIME);
+        return value(BrewingStandBlockEntity.DATA_BREW_TIME);
     }
 
     /** Blaze powder is fuel first, although potions are brewed with it too. */

@@ -24,10 +24,21 @@ public abstract class ContainerMenuBase extends AbstractContainerMenu {
     protected final int contentSlots;
     /** The place in the inventory of the item whose menu this is. It stays there while the menu is open. */
     private int heldSlot = -1;
+    private MenuValues values;
 
     protected ContainerMenuBase(MenuType<?> type, int windowId, int contentSlots) {
         super(type, windowId);
         this.contentSlots = contentSlots;
+    }
+
+    /** Shows these numbers, which the screen asks for with {@link #value}. */
+    protected void show(MenuValues values) {
+        this.values = values;
+        addDataSlots(values);
+    }
+
+    protected int value(int index) {
+        return values.value(index);
     }
 
     /** Adds the player's inventory with its top row at {@code y}. */

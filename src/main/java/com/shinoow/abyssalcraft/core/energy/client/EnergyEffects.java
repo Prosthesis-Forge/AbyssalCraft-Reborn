@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.core.energy.client;
 
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
-import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
 
 import net.minecraft.client.Minecraft;
@@ -18,21 +17,19 @@ public final class EnergyEffects {
 
     private EnergyEffects() {}
 
-    public static void disruption(String deity, String name, BlockPos pos) {
+    public static void disruption(String name, BlockPos pos) {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
-        Disruption disruption = DisruptionHandler.instance().find(name);
-        if (level == null || minecraft.player == null || disruption == null
-            || minecraft.player.distanceToSqr(Vec3.atCenterOf(pos)) > 4096.0D) return;
-        minecraft.player.displayClientMessage(Component.translatable(
-            "message.abyssalcraft.disruption", Component.translatable(disruption.translationKey())), false);
+        if (level == null || minecraft.player == null) return;
+        minecraft.player.displayClientMessage(
+            Component.translatable("message.abyssalcraft.disruption", Disruption.displayName(name)), false);
         for (int index = 0; index < 24; index++) {
             double angle = index * Math.PI * 2.0D / 24.0D;
             level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5D, pos.getY() + 1.0D,
                 pos.getZ() + 0.5D, Math.cos(angle) * 0.08D, 0.04D, Math.sin(angle) * 0.08D);
         }
         level.playLocalSound(pos, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.BLOCKS,
-            0.35F, deity.isEmpty() ? 0.8F : 0.65F, false);
+            0.35F, 0.65F, false);
     }
 
     public static void peStream(BlockPos from, BlockPos to) {

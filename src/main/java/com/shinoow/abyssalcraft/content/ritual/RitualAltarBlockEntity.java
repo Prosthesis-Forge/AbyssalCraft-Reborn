@@ -9,7 +9,6 @@ import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.RitualStartMessage;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
@@ -171,11 +170,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity {
     }
 
     private void fail(ServerLevel level, String ritual, Player user) {
-        if (!ACConfig.no_disruptions.get()) {
-            List<Player> players = level.getEntitiesOfClass(Player.class, new AABB(worldPosition).inflate(16.0D));
-            DeityType deity = DeityType.values()[level.random.nextInt(DeityType.values().length)];
-            DisruptionHandler.instance().generate(deity, level, worldPosition, players);
-        }
+        DisruptionHandler.cause(level, worldPosition, DeityType.random(level.random));
         if (user != null) tell(user, "failed");
         sendToLevel(level, new RitualMessage(ritual, "", worldPosition, true));
         forgetRitual();

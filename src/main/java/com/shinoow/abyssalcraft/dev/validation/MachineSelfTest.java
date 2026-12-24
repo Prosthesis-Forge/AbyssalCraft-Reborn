@@ -21,6 +21,7 @@ import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
 import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 
 import java.util.List;
 
@@ -32,7 +33,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -94,7 +94,7 @@ public final class MachineSelfTest {
             Inventory inventory = new Inventory(null);
             inventory.setItem(9, new ItemStack(fuel));
             TestMachine block = new TestMachine(machine);
-            MachineMenu menu = new MachineMenu(machine, 1, inventory, block, new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
+            MachineMenu menu = new MachineMenu(machine, 1, inventory, block, new MenuValues(MachineBlockEntity.DATA_COUNT));
             require(menu.quickMoveStack(null, MachineBlockEntity.SLOT_RESULT + machine.results()).is(fuel)
                 && block.getItem(MachineBlockEntity.SLOT_HELPER).is(fuel),
                 machine.id() + " does not take its fuel by shift-click");

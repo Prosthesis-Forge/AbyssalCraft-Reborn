@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,7 +19,6 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -33,8 +33,7 @@ public class StateTransformerBlockEntity extends InventoryBlockEntity
     public static final int PROCESS_DURATION = 200;
     public static final int DATA_PROCESSING = 0;
     public static final int DATA_MODE = 1;
-    public static final int DATA_DURATION = 2;
-    public static final int DATA_COUNT = 3;
+    public static final int DATA_COUNT = 2;
 
     private static final int[] TABLET_SLOT = {SLOT_TABLET};
     private static final int[] ALL_SLOTS = IntStream.range(0, SLOT_COUNT).toArray();
@@ -42,28 +41,7 @@ public class StateTransformerBlockEntity extends InventoryBlockEntity
     private int processingTime;
     private int mode;
 
-    private final ContainerData dataAccess = new ContainerData() {
-        @Override
-        public int get(int index) {
-            return switch (index) {
-                case DATA_PROCESSING -> processingTime;
-                case DATA_MODE -> mode;
-                case DATA_DURATION -> PROCESS_DURATION;
-                default -> 0;
-            };
-        }
-
-        @Override
-        public void set(int index, int value) {
-            if (index == DATA_PROCESSING) processingTime = value;
-            else if (index == DATA_MODE) mode = value;
-        }
-
-        @Override
-        public int getCount() {
-            return DATA_COUNT;
-        }
-    };
+    private final MenuValues values = new MenuValues(() -> processingTime, () -> mode);
 
     public StateTransformerBlockEntity(BlockPos pos, BlockState state) {
         super(StateTransformers.STATE_TRANSFORMER_BE.get(), pos, state, SLOT_COUNT);
@@ -160,7 +138,7 @@ public class StateTransformerBlockEntity extends InventoryBlockEntity
     @Override
     public AbstractContainerMenu createMenu(int windowId, Inventory playerInventory, Player player) {
         return new StateTransformerMenu(StateTransformers.STATE_TRANSFORMER_MENU.get(), windowId,
-            playerInventory, this, dataAccess);
+            playerInventory, this, values);
     }
 
     @Override

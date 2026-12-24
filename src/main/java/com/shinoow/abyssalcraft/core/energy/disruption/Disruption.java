@@ -1,37 +1,29 @@
 package com.shinoow.abyssalcraft.core.energy.disruption;
 
-import java.util.List;
-
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 
+import java.util.List;
+
+import javax.annotation.Nullable;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 
-/** Something bad that happens when energy is drawn without a Place of Power. */
-public abstract class Disruption {
+/**
+ * Something bad that happens when energy is drawn without a Place of Power.
+ *
+ * @param deity the only one whose statues cause it, or null if all of them do
+ */
+public record Disruption(String name, @Nullable DeityType deity, Deed deed) {
 
-    private final String name;
-    private final DeityType deity; // null = any deity
-
-    protected Disruption(String name, DeityType deity) {
-        this.name = name;
-        this.deity = deity;
+    /** What happens at a place. The players are those within 16 blocks. */
+    public interface Deed {
+        void happen(ServerLevel level, BlockPos pos, List<? extends Player> players);
     }
 
-    public String name() {
-        return name;
+    public static Component displayName(String name) {
+        return Component.translatable("ac.disruption." + name);
     }
-
-    /** The deity this disruption is limited to, or {@code null} for any. */
-    public DeityType deity() {
-        return deity;
-    }
-
-    public String translationKey() {
-        return "ac.disruption." + name;
-    }
-
-    /** Where all the evil things happen. Runs server-side against players within ~16 blocks of {@code pos}. */
-    public abstract void disrupt(Level level, BlockPos pos, List<Player> players);
 }

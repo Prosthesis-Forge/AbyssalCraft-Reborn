@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.EnergyItemHolder;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -12,7 +13,6 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -21,15 +21,7 @@ public class EnergyContainerBlockEntity extends InventoryEnergyBlockEntity
     implements EnergyItemHolder, TickingBlockEntity, MenuProvider {
 
     private static final float ITEM_TRANSFER_QUANTA = 20.0F;
-    private final ContainerData dataAccess = new ContainerData() {
-        @Override public int get(int index) {
-            return index == 0 ? (int) getContainedEnergy() : getMaxEnergy();
-        }
-        @Override public void set(int index, int value) {
-            if (index == 0) setEnergy(value);
-        }
-        @Override public int getCount() { return 2; }
-    };
+    private final MenuValues values = new MenuValues(() -> (int) getContainedEnergy(), this::getMaxEnergy);
 
     public EnergyContainerBlockEntity(BlockPos pos, BlockState state) {
         super(EnergyBlocks.ENERGY_CONTAINER_BE.get(), pos, state, 2, capacity(state));
@@ -56,8 +48,7 @@ public class EnergyContainerBlockEntity extends InventoryEnergyBlockEntity
 
     @Override
     public AbstractContainerMenu createMenu(int windowId, Inventory inventory, Player player) {
-        return new EnergyContainerMenu(EnergyBlocks.ENERGY_CONTAINER_MENU.get(), windowId,
-            inventory, this, dataAccess);
+        return new EnergyContainerMenu(windowId, inventory, this, values);
     }
 
     private static int capacity(BlockState state) {

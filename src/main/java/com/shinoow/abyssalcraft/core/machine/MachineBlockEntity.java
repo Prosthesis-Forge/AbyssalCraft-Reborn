@@ -14,12 +14,12 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import com.shinoow.abyssalcraft.core.menu.MachineMenu;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
 import com.shinoow.abyssalcraft.core.recipe.RecipeFinder;
 import com.shinoow.abyssalcraft.core.save.DataReader;
@@ -61,20 +61,7 @@ public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyC
     private int burn;
     private int fuel;
 
-    private final ContainerData data = new ContainerData() {
-        @Override
-        public int get(int index) {
-            return index == DATA_PROGRESS ? share(progress, time) : share(burn, fuel);
-        }
-
-        @Override
-        public void set(int index, int value) {}
-
-        @Override
-        public int getCount() {
-            return DATA_COUNT;
-        }
-    };
+    private final MenuValues values = new MenuValues(() -> share(progress, time), () -> share(burn, fuel));
 
     public MachineBlockEntity(Machine machine, BlockPos pos, BlockState state) {
         super(machine.blockEntity(), pos, state, SLOT_RESULT + machine.results());
@@ -206,7 +193,7 @@ public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyC
 
     @Override
     public AbstractContainerMenu createMenu(int windowId, Inventory inventory, Player player) {
-        return new MachineMenu(machine, windowId, inventory, this, data);
+        return new MachineMenu(machine, windowId, inventory, this, values);
     }
 
     @Override

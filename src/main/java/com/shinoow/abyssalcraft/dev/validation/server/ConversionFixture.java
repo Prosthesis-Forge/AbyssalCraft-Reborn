@@ -12,10 +12,13 @@ import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.content.plague.DreadPlagueSpread;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
+import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
+import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 
 import net.minecraft.core.BlockPos;
@@ -34,6 +37,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -63,6 +67,7 @@ public final class ConversionFixture {
         loot(level, pos, shadow);
         nameTag(level, pos);
         armor(level, pos, shadow);
+        land(level, pos);
         System.out.println("RR_CONVERSION_OK");
     }
 
@@ -86,6 +91,18 @@ public final class ConversionFixture {
             return;
         }
         require(risen == null, change + " never changed");
+    }
+
+    /** The dread plague changes the land under an infected creature, and none farther away. */
+    private static void land(ServerLevel level, BlockPos pos) {
+        BlockPos far = pos.offset(0, 0, 8);
+        for (BlockPos place : List.of(pos, far)) BiomeMutationCompat.rewriteChunk(level, level.getChunkAt(place), biome -> Biomes.PLAINS);
+        DreadPlagueSpread.tick(level, pos, 1, 99);
+        require(level.getBiome(pos).is(Biomes.PLAINS), "the dread plague spreads at the wrong time");
+        DreadPlagueSpread.tick(level, pos, 1, 100);
+        require(level.getBiome(pos).is(ACBiomes.DREADLANDS) && level.getBiome(far).is(Biomes.PLAINS),
+            "the dread plague left " + level.getBiome(pos) + " and " + level.getBiome(far));
+        BiomeMutationCompat.rewriteChunk(level, level.getChunkAt(pos), biome -> Biomes.PLAINS);
     }
 
     private static void loot(ServerLevel level, BlockPos pos, DamageSource source) {

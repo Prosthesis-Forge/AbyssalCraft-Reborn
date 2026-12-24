@@ -7,31 +7,15 @@ import com.shinoow.abyssalcraft.platform.Platform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 
-/**
- * Server &rarr; client: announce a disruption caused by {@code deity} (display {@code name}) at {@code pos} for
- * client feedback.
- */
-public class DisruptionMessage implements NetworkChannel.ACPacket {
-
-    private final String deity;
-    private final String name;
-    private final BlockPos pos;
-
-    public DisruptionMessage(String deity, String name, BlockPos pos) {
-        this.deity = deity;
-        this.name = name;
-        this.pos = pos;
-    }
+/** Tells a player which disruption has happened, and where. */
+public record DisruptionMessage(String name, BlockPos pos) implements NetworkChannel.ACPacket {
 
     public DisruptionMessage(FriendlyByteBuf buf) {
-        this.deity = buf.readUtf();
-        this.name = buf.readUtf();
-        this.pos = buf.readBlockPos();
+        this(buf.readUtf(), buf.readBlockPos());
     }
 
     @Override
     public void write(FriendlyByteBuf buf) {
-        buf.writeUtf(deity);
         buf.writeUtf(name);
         buf.writeBlockPos(pos);
     }
@@ -39,7 +23,7 @@ public class DisruptionMessage implements NetworkChannel.ACPacket {
     @Override
     public void handle(NetworkChannel.Context ctx) {
         if (Platform.isPhysicalClient()) {
-            EnergyEffects.disruption(deity, name, pos);
+            EnergyEffects.disruption(name, pos);
         }
     }
 }

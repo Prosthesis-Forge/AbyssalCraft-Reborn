@@ -8,8 +8,6 @@ import com.shinoow.abyssalcraft.dev.validation.BookOfManyFacesSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ConfigSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.ContentSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.EnchantmentSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.EnergyGuiSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.EnergySelfTest;
 import com.shinoow.abyssalcraft.dev.validation.EntityBehaviorSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.KnowledgeSystemSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.MachineSelfTest;
@@ -47,8 +45,6 @@ public final class SelfTests {
         RendingPedestalSelfTest.run(registries);
         BookOfManyFacesSelfTest.run();
         KnowledgeSystemSelfTest.run();
-        EnergySelfTest.run();
-        EnergyGuiSelfTest.run(registries);
         PortalSelfTest.run();
         RitualAltarSyncSelfTest.run();
         RitualPedestalSyncSelfTest.run();

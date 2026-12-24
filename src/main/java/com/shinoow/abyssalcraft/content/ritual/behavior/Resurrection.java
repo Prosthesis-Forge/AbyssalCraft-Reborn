@@ -6,6 +6,7 @@ import java.util.function.Predicate;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.content.ritual.Ceremony;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
+import com.shinoow.abyssalcraft.core.world.Lightning;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
@@ -15,7 +16,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.ItemStack;
@@ -59,10 +59,7 @@ public final class Resurrection {
         dead.clearEntry(name);
         ceremony.altar().setCenterItem(ItemStack.EMPTY);
 
-        LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
-        ceremony.putOnAltar(lightning, 0.0F);
-        lightning.setVisualOnly(true);
-        level.addFreshEntity(lightning);
+        Lightning.strike(level, ceremony.pos().above(), true);
     }
 
     private static Mob revive(ServerLevel level, Mob original, int crystalSize, IntPredicate degrades) {

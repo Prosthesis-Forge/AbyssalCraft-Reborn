@@ -29,27 +29,20 @@ public final class MaterializerMenu extends ContainerMenuBase {
     public static final int RESULT_COUNT = 18;
     private final Container machine;
     private final SimpleContainer results = new SimpleContainer(RESULT_COUNT);
-    private final ContainerData pages;
+    /** The page that is shown, and the last one. */
+    private final ContainerData pages = new SimpleContainerData(2);
     private List<DataRecipeCompat.Entry<MaterializationRecipe>> visible = List.of();
     private int lastContents;
     private Object lastRecipes;
 
     public MaterializerMenu(int windowId, Inventory inventory, MaterializerBlockEntity machine) {
-        this(windowId, inventory, machine, new ContainerData() {
-            private int page;
-            private int maxPage;
-            @Override public int get(int index) { return index == 0 ? page : maxPage; }
-            @Override public void set(int index, int value) { if (index == 0) page = value; else maxPage = value; }
-            @Override public int getCount() { return 2; }
-        });
+        this(windowId, inventory, (Container) machine);
     }
 
-    private MaterializerMenu(int windowId, Inventory inventory, Container machine, ContainerData pages) {
+    private MaterializerMenu(int windowId, Inventory inventory, Container machine) {
         super(Materializers.MATERIALIZER_MENU.get(), windowId, MaterializerBlockEntity.SLOT_COUNT + RESULT_COUNT);
         checkContainerSize(machine, MaterializerBlockEntity.SLOT_COUNT);
-        checkContainerDataCount(pages, 2);
         this.machine = machine;
-        this.pages = pages;
         addSlot(new Slot(machine, MaterializerBlockEntity.SLOT_BAG, 14, 17) {
             @Override public boolean mayPlace(ItemStack stack) { return CrystalBagStorage.isBag(stack); }
             @Override public int getMaxStackSize() { return 1; }
@@ -68,7 +61,7 @@ public final class MaterializerMenu extends ContainerMenuBase {
     }
 
     public MaterializerMenu(int windowId, Inventory inventory, FriendlyByteBuf ignored) {
-        this(windowId, inventory, new SimpleContainer(MaterializerBlockEntity.SLOT_COUNT), new SimpleContainerData(2));
+        this(windowId, inventory, new SimpleContainer(MaterializerBlockEntity.SLOT_COUNT));
     }
 
     @Override public boolean stillValid(Player player) { return machine.stillValid(player); }

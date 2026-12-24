@@ -12,7 +12,6 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,6 +23,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
@@ -56,23 +56,7 @@ public final class BrewingStandBlockEntity extends InventoryBlockEntity
     /** Whether the potions react to the ingredient, or null after a change. */
     private Boolean canBrew;
 
-    private final ContainerData dataAccess = new ContainerData() {
-        @Override
-        public int get(int index) {
-            return index == DATA_BREW_TIME ? brewTime : fuel;
-        }
-
-        @Override
-        public void set(int index, int value) {
-            if (index == DATA_BREW_TIME) brewTime = value;
-            else fuel = value;
-        }
-
-        @Override
-        public int getCount() {
-            return DATA_COUNT;
-        }
-    };
+    private final MenuValues values = new MenuValues(() -> brewTime, () -> fuel);
 
     public BrewingStandBlockEntity(BlockPos pos, BlockState state) {
         super(BrewingStands.BREWING_STAND_BE.get(), pos, state, SLOT_COUNT);
@@ -190,7 +174,7 @@ public final class BrewingStandBlockEntity extends InventoryBlockEntity
 
     @Override
     public AbstractContainerMenu createMenu(int windowId, Inventory inventory, Player player) {
-        return new BrewingStandMenu(windowId, inventory, this, dataAccess);
+        return new BrewingStandMenu(windowId, inventory, this, values);
     }
 
     @Override

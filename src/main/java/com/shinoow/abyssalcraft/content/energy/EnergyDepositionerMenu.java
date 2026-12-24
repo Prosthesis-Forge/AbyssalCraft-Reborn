@@ -1,60 +1,68 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
-import com.shinoow.abyssalcraft.core.energy.DeityType;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+
+import javax.annotation.Nullable;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class EnergyDepositionerMenu extends EnergyStorageMenu {
 
-    public EnergyDepositionerMenu(int windowId, Inventory inventory, Container storage, ContainerData data) {
-        super(EnergyBlocks.ENERGY_DEPOSITIONER_MENU.get(), windowId, inventory, storage, data);
-        checkContainerDataCount(data, EnergyDepositionerBlockEntity.DATA_COUNT);
+    public EnergyDepositionerMenu(int windowId, Inventory inventory, Container storage, MenuValues values) {
+        super(EnergyBlocks.ENERGY_DEPOSITIONER_MENU.get(), windowId, inventory, storage, values);
     }
 
     public EnergyDepositionerMenu(int windowId, Inventory inventory, FriendlyByteBuf ignored) {
-        this(windowId, inventory, new SimpleContainer(2),
-            new SimpleContainerData(EnergyDepositionerBlockEntity.DATA_COUNT));
+        this(windowId, inventory, new SimpleContainer(2), new MenuValues(EnergyDepositionerBlockEntity.DATA_COUNT));
     }
 
     @Override
     protected Slot createInputSlot(Container container) {
-        return new Slot(container, 0, 44, 38) {
+        return new Slot(container, EnergyDepositionerBlockEntity.SLOT_TABLET, 44, 38) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.getItem() instanceof StoneTabletItem
-                    && StoneTabletStorage.hasInventory(stack) && !StoneTabletStorage.isCursed(stack);
+                return EnergyDepositionerBlockEntity.accepts(stack);
             }
-            @Override public int getMaxStackSize() { return 1; }
+
+            @Override
+            public int getMaxStackSize() {
+                return 1;
+            }
         };
     }
 
     @Override
     protected Slot createOutputSlot(Container container) {
-        return new Slot(container, 1, 116, 38) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+        return new Slot(container, EnergyDepositionerBlockEntity.SLOT_EMPTIED, 116, 38) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
         };
     }
 
-    public int processingTime() { return data.get(EnergyDepositionerBlockEntity.DATA_PROCESSING); }
-    public float progress() { return (float) processingTime() / EnergyDepositionerBlockEntity.PROCESS_DURATION; }
-    public int tolerance() { return data.get(EnergyDepositionerBlockEntity.DATA_TOLERANCE); }
-    public int collectorCount() { return data.get(EnergyDepositionerBlockEntity.DATA_COLLECTORS); }
-    public DeityType activeDeity() {
-        int value = data.get(EnergyDepositionerBlockEntity.DATA_DEITY);
-        return value < 0 || value >= DeityType.values().length ? null : DeityType.values()[value];
+    public float progress() {
+        return (float) value(EnergyDepositionerBlockEntity.DATA_PROCESSING) / EnergyDepositionerBlockEntity.PROCESS_DURATION;
     }
+
+    public int tolerance() {
+        return value(EnergyDepositionerBlockEntity.DATA_TOLERANCE);
+    }
+
+    public int collectorCount() {
+        return value(EnergyDepositionerBlockEntity.DATA_COLLECTORS);
+    }
+
+    /** The kind of charm at work, if there is one. */
+    @Nullable
     public AmplifierType activeAmplifier() {
-        int value = data.get(EnergyDepositionerBlockEntity.DATA_AMPLIFIER);
-        return value < 0 || value >= AmplifierType.values().length ? null : AmplifierType.values()[value];
+        int amplifier = value(EnergyDepositionerBlockEntity.DATA_AMPLIFIER);
+        return amplifier < 0 ? null : AmplifierType.values()[amplifier];
     }
 }

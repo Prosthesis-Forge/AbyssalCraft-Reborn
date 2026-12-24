@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature;
 
+import javax.annotation.Nullable;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -8,7 +10,6 @@ import com.shinoow.abyssalcraft.content.creature.demon.DemonAnimal;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
 
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ambient.AmbientCreature;
@@ -32,13 +33,11 @@ public final class CorruptionRegistry {
 
     private CorruptionRegistry() {}
 
-    public static int animalMappings() {
-        return ANIMALS.size();
-    }
-
-    public static Mob createAnimalReplacement(ServerLevel level, Animal animal) {
-        Supplier<? extends EntityType<? extends Mob>> target = ANIMALS.get(animal.getType());
-        return target == null ? null : target.get().create(level);
+    /** What a farm animal becomes when it turns evil, or null for all others. */
+    @Nullable
+    public static EntityType<? extends Mob> evilForm(EntityType<?> animal) {
+        Supplier<? extends EntityType<? extends Mob>> evil = ANIMALS.get(animal);
+        return evil == null ? null : evil.get();
     }
 
     public static boolean isSacrifice(Mob mob) {

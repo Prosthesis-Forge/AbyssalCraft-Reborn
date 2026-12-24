@@ -15,7 +15,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -26,6 +25,7 @@ import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
 import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
@@ -55,21 +55,8 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
     private List<RendingRecipe> energies = List.of();
     private int age;
 
-    private final ContainerData data = new ContainerData() {
-        @Override
-        public int get(int index) {
-            if (index == DATA_PE) return Mth.floor(getContainedEnergy());
-            return index < energies.size() ? Math.min(stored(energies.get(index).energy()), Short.MAX_VALUE) : 0;
-        }
-
-        @Override
-        public void set(int index, int value) {}
-
-        @Override
-        public int getCount() {
-            return DATA_COUNT;
-        }
-    };
+    private final MenuValues values = new MenuValues(
+        () -> shown(0), () -> shown(1), () -> shown(2), () -> shown(3), () -> Mth.floor(getContainedEnergy()));
 
     public RendingPedestalBlockEntity(BlockPos pos, BlockState state) {
         super(RendingPedestals.RENDING_PEDESTAL_BE.get(), pos, state, SLOT_COUNT, MAX_ENERGY);
@@ -192,6 +179,10 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
         return removed;
     }
 
+    private int shown(int energy) {
+        return energy < energies.size() ? stored(energies.get(energy).energy()) : 0;
+    }
+
     @Override
     public Component getDisplayName() {
         return Component.translatable("container.abyssalcraft.rending_pedestal");
@@ -199,7 +190,7 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
 
     @Override
     public AbstractContainerMenu createMenu(int windowId, Inventory inventory, Player player) {
-        return new RendingPedestalMenu(windowId, inventory, this, data);
+        return new RendingPedestalMenu(windowId, inventory, this, values);
     }
 
     @Override
