@@ -1,0 +1,96 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.abyssalcraft.skeleton_goliath_armor_inner",
+        "texture_width": 128,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
+      },
+      "bones": [
+        {
+          "name": "spine",
+          "pivot": [0, 18, 0],
+          "cubes": [
+            {
+              "origin": [-5, 16, -3],
+              "size": [10, 5, 6],
+              "inflate": 0.5,
+              "uv": [46, 20]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [0, 35, -1]
+        },
+        {
+          "name": "jaw1",
+          "parent": "head",
+          "pivot": [0, 37, -2],
+          "rotation": [8, 0, 0]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [-7, 33, 0]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [7, 33, 0]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [-3, 18, 0],
+          "cubes": [
+            {
+              "origin": [-5, 9, -2],
+              "size": [4, 9, 4],
+              "inflate": 0.4,
+              "uv": [16, 30]
+            },
+            {
+              "origin": [-5, 4, -2],
+              "size": [4, 5, 4],
+              "inflate": 0.3,
+              "uv": [32, 31]
+            },
+            {
+              "origin": [-5, 7.6, -3.3],
+              "size": [4, 3, 1],
+              "uv": [114, 5]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [3, 18, 0],
+          "cubes": [
+            {
+              "origin": [1, 9, -2],
+              "size": [4, 9, 4],
+              "inflate": 0.4,
+              "uv": [16, 30],
+              "mirror": true
+            },
+            {
+              "origin": [1, 4, -2],
+              "size": [4, 5, 4],
+              "inflate": 0.3,
+              "uv": [32, 31],
+              "mirror": true
+            },
+            {
+              "origin": [1, 7.6, -3.3],
+              "size": [4, 3, 1],
+              "uv": [114, 5],
+              "mirror": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

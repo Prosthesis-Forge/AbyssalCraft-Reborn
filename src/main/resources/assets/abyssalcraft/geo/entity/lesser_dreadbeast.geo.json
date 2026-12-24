@@ -3,231 +3,187 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.abyssalcraft.placeholder",
-        "texture_width": 32,
+        "identifier": "geometry.abyssalcraft.lesser_dreadbeast",
+        "texture_width": 64,
         "texture_height": 32,
-        "visible_bounds_width": 2,
-        "visible_bounds_height": 2,
-        "visible_bounds_offset": [
-          0,
-          1,
-          0
-        ]
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
       },
       "bones": [
         {
-          "name": "placeholder_root",
-          "pivot": [
-            0,
-            8,
-            0
-          ],
+          "name": "body",
+          "pivot": [0, 4, 0],
           "cubes": [
             {
-              "origin": [
-                -4,
-                4,
-                -4
-              ],
-              "size": [
-                8,
-                8,
-                8
-              ],
-              "uv": [
-                0,
-                0
-              ]
+              "origin": [-4, 2, -4],
+              "size": [8, 5, 8],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [-3, 7, -2],
+              "size": [6, 2, 6],
+              "uv": [32, 0]
+            },
+            {
+              "origin": [4, 3, -3],
+              "size": [1, 3, 5],
+              "uv": [32, 8]
+            },
+            {
+              "origin": [-5, 3, -3],
+              "size": [1, 3, 5],
+              "uv": [32, 8],
+              "mirror": true
             }
           ]
         },
         {
-          "name": "body",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "smallspike1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "smallspike2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "smallspike3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "smallspike4",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
           "name": "bigspike1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "body",
+          "pivot": [-2.5, 8, -1.5],
+          "rotation": [8, 0, -22],
+          "cubes": [
+            {
+              "origin": [-3, 8, -2],
+              "size": [1, 5, 1],
+              "uv": [56, 0]
+            }
           ]
         },
         {
           "name": "bigspike2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "body",
+          "pivot": [2.5, 8, -1.5],
+          "rotation": [8, 0, 22],
+          "cubes": [
+            {
+              "origin": [2, 8, -2],
+              "size": [1, 5, 1],
+              "uv": [56, 0]
+            }
           ]
         },
         {
           "name": "bigspike3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "body",
+          "pivot": [-2, 8, 2],
+          "rotation": [-22, 0, -20],
+          "cubes": [
+            {
+              "origin": [-2.5, 8, 1.5],
+              "size": [1, 5, 1],
+              "uv": [56, 0]
+            }
           ]
         },
         {
           "name": "bigspike4",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "body",
+          "pivot": [2, 8, 2],
+          "rotation": [-22, 0, 20],
+          "cubes": [
+            {
+              "origin": [1.5, 8, 1.5],
+              "size": [1, 5, 1],
+              "uv": [56, 0]
+            }
           ]
         },
         {
-          "name": "leftleg1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftleg2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftleg3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "backleg1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "backleg2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "backleg3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "frontleg_root",
+          "pivot": [-3, 4, -3],
+          "rotation": [0, -45, 0]
         },
         {
           "name": "frontleg1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "frontleg_root",
+          "pivot": [-3, 4, -3],
+          "cubes": [
+            {
+              "origin": [-8, 3, -4.5],
+              "size": [5, 2, 3],
+              "pivot": [-3, 4, -3],
+              "rotation": [0, 0, 25],
+              "uv": [44, 8]
+            },
+            {
+              "origin": [-9, 0, -4.5],
+              "size": [2, 6, 3],
+              "uv": [0, 13]
+            }
           ]
         },
         {
-          "name": "frontleg2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "leftleg_root",
+          "pivot": [-3, 4, 3],
+          "rotation": [0, 45, 0]
+        },
+        {
+          "name": "leftleg1",
+          "parent": "leftleg_root",
+          "pivot": [-3, 4, 3],
+          "cubes": [
+            {
+              "origin": [-8, 3, 1.5],
+              "size": [5, 2, 3],
+              "pivot": [-3, 4, 3],
+              "rotation": [0, 0, 25],
+              "uv": [44, 8]
+            },
+            {
+              "origin": [-9, 0, 1.5],
+              "size": [2, 6, 3],
+              "uv": [0, 13]
+            }
           ]
         },
         {
-          "name": "frontleg3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "rightleg_root",
+          "pivot": [3, 4, -3],
+          "rotation": [0, -135, 0]
         },
         {
           "name": "rightleg1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "rightleg_root",
+          "pivot": [3, 4, -3],
+          "cubes": [
+            {
+              "origin": [-2, 3, -4.5],
+              "size": [5, 2, 3],
+              "pivot": [3, 4, -3],
+              "rotation": [0, 0, 25],
+              "uv": [44, 8]
+            },
+            {
+              "origin": [-3, 0, -4.5],
+              "size": [2, 6, 3],
+              "uv": [0, 13]
+            }
           ]
         },
         {
-          "name": "rightleg2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "backleg_root",
+          "pivot": [3, 4, 3],
+          "rotation": [0, -225, 0]
         },
         {
-          "name": "rightleg3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "backleg1",
+          "parent": "backleg_root",
+          "pivot": [3, 4, 3],
+          "cubes": [
+            {
+              "origin": [-2, 3, 1.5],
+              "size": [5, 2, 3],
+              "pivot": [3, 4, 3],
+              "rotation": [0, 0, 25],
+              "uv": [44, 8]
+            },
+            {
+              "origin": [-3, 0, 1.5],
+              "size": [2, 6, 3],
+              "uv": [0, 13]
+            }
           ]
         }
       ]

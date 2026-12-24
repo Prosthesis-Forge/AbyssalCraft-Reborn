@@ -31,7 +31,6 @@ import com.shinoow.abyssalcraft.content.world.data.WorldBlockData;
 import com.shinoow.abyssalcraft.content.world.data.WorldRecipes;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
-import com.shinoow.abyssalcraft.core.datagen.FlatItemModels;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
@@ -59,7 +58,7 @@ public final class ModData {
         MaterialBlockData.models(models);
         BuildingModels.generate(sink);
         EnergyModels.generate(sink);
-        FlatItemModels.write(sink);
+        ItemModelData.write(sink);
     }
 
     private static void tags(Datagen.Sink sink) {

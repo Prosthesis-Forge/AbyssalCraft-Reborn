@@ -13,7 +13,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 /** Compact spell-inscription surface matching the legacy seven-slot layout. */
 public final class SpellbookScreen extends AbstractContainerScreen<SpellbookMenu> {
 
-    private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/spellcraft_test.png");
+    private static final ResourceLocation TEXTURE = ACRef.id("textures/gui/container/spellbook.png");
 
     public SpellbookScreen(SpellbookMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);

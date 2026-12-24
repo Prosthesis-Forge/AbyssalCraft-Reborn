@@ -1,7 +1,6 @@
 {
   "parent": "abyssalcraft:item/necronomicon_book",
   "textures": {
-    "0": "abyssalcraft:item/abyssalnomicon",
-    "1": "abyssalcraft:item/abyssalnomicon_back"
+    "0": "abyssalcraft:item/abyssalnomicon"
   }
 }

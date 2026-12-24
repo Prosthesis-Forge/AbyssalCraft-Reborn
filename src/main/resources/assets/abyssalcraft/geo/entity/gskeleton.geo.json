@@ -3,537 +3,141 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.abyssalcraft.placeholder",
+        "identifier": "geometry.abyssalcraft.gskeleton",
         "texture_width": 128,
         "texture_height": 64,
-        "visible_bounds_width": 2,
-        "visible_bounds_height": 2,
-        "visible_bounds_offset": [
-          0,
-          1,
-          0
-        ]
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 4.5,
+        "visible_bounds_offset": [0, 1.75, 0]
       },
       "bones": [
         {
-          "name": "placeholder_root",
-          "pivot": [
-            0,
-            8,
-            0
-          ],
+          "name": "spine",
+          "pivot": [0, 18, 0],
           "cubes": [
             {
-              "origin": [
-                -4,
-                4,
-                -4
-              ],
-              "size": [
-                8,
-                8,
-                8
-              ],
-              "uv": [
-                0,
-                0
-              ]
+              "origin": [-1.5, 20, -0.5],
+              "size": [3, 13, 3],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [-5, 16, -3],
+              "size": [10, 5, 6],
+              "uv": [12, 0]
+            },
+            {
+              "origin": [-7, 22, -4],
+              "size": [14, 12, 8],
+              "uv": [44, 0]
+            },
+            {
+              "origin": [-9, 33, -2],
+              "size": [18, 2, 4],
+              "uv": [0, 16]
             }
           ]
         },
         {
           "name": "head",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tooth4",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib13",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "jaw3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib5",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "pelvis",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib43",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib4",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib32",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib63",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightleg",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tooth1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tooth3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib6",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib52",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftleg",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib62",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightjaw",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib4",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftjaw",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib53",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "sternum",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftarm",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib6",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib3",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib33",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib62",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tooth2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib42",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib32",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "spine",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib13",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib33",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib22",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib12",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "shoulders",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib63",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib5",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib52",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib23",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib43",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightrib12",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "jaw2",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tooth5",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rightarm",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib23",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib42",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib22",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "leftrib53",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "pivot": [0, 35, -1],
+          "cubes": [
+            {
+              "origin": [-6, 37, -8],
+              "size": [12, 10, 11],
+              "uv": [44, 20]
+            }
           ]
         },
         {
           "name": "jaw1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "head",
+          "pivot": [0, 37, -2],
+          "rotation": [8, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5, 34, -8],
+              "size": [10, 3, 7],
+              "uv": [88, 0]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [-7, 33, 0],
+          "cubes": [
+            {
+              "origin": [-11, 27, -2],
+              "size": [4, 7, 4],
+              "uv": [90, 10]
+            },
+            {
+              "origin": [-11, 19, -2],
+              "size": [4, 8, 4],
+              "uv": [106, 10]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [7, 33, 0],
+          "cubes": [
+            {
+              "origin": [7, 27, -2],
+              "size": [4, 7, 4],
+              "uv": [90, 10],
+              "mirror": true
+            },
+            {
+              "origin": [7, 19, -2],
+              "size": [4, 8, 4],
+              "uv": [106, 10],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [-3, 18, 0],
+          "cubes": [
+            {
+              "origin": [-5, 9, -2],
+              "size": [4, 9, 4],
+              "uv": [90, 21]
+            },
+            {
+              "origin": [-5, 1, -2],
+              "size": [4, 8, 4],
+              "uv": [0, 22]
+            },
+            {
+              "origin": [-5.5, 0, -4.5],
+              "size": [5, 2, 7],
+              "uv": [16, 22]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [3, 18, 0],
+          "cubes": [
+            {
+              "origin": [1, 9, -2],
+              "size": [4, 9, 4],
+              "uv": [90, 21],
+              "mirror": true
+            },
+            {
+              "origin": [1, 1, -2],
+              "size": [4, 8, 4],
+              "uv": [0, 22],
+              "mirror": true
+            },
+            {
+              "origin": [0.5, 0, -4.5],
+              "size": [5, 2, 7],
+              "uv": [16, 22],
+              "mirror": true
+            }
           ]
         }
       ]

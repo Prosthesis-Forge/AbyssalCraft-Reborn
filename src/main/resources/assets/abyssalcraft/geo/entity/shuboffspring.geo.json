@@ -3,1176 +3,432 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.abyssalcraft.placeholder",
+        "identifier": "geometry.abyssalcraft.shuboffspring",
         "texture_width": 128,
-        "texture_height": 64,
-        "visible_bounds_width": 2,
-        "visible_bounds_height": 2,
-        "visible_bounds_offset": [
-          0,
-          1,
-          0
-        ]
+        "texture_height": 128,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 4.5,
+        "visible_bounds_offset": [0, 1.75, 0]
       },
       "bones": [
         {
-          "name": "placeholder_root",
-          "pivot": [
-            0,
-            8,
-            0
-          ],
+          "name": "body01",
+          "pivot": [0, 20, 0],
           "cubes": [
             {
-              "origin": [
-                -4,
-                4,
-                -4
-              ],
-              "size": [
-                8,
-                8,
-                8
-              ],
-              "uv": [
-                0,
-                0
-              ]
+              "origin": [-6, 17, -6],
+              "size": [12, 14, 12],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [-7, 13, -7],
+              "size": [14, 5, 14],
+              "uv": [48, 16]
             }
           ]
         },
         {
-          "name": "lTentacle02b04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rLeg01HoofClaw02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
           "name": "body02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle02b02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg02HoofClaw02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01Fur",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rLeg01Fur",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "fur04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHorn03d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle02b03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg02HoofClaw03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle01b02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "head",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle01b04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg0Fur",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lEar",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike03a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike05d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike02d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rEar",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike03d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike04b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01HoofClaw03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg02HoofClaw01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHorn03c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike04c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike05d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHorn04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike06d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike03b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHorn02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike06a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lTentacle02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHorn03a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike03c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHorn01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike04b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lTentacle01b01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike05b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHorn03d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike04d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "jawUpper02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike06d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01Hoof",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike05a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rLeg01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHorn03b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01HoofClaw03_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHorn03c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike05c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike06b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rLeg01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg02Hoof",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "jawUpper01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lTentacle01b03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike06c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle02b01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rLeg01HoofClaw01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike05b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike02d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "snout",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lTentacle01b02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike01d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01HoofClaw02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike03a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lTentacle02b01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "body01",
+          "pivot": [0, 30, 0],
+          "rotation": [8, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5, 30, -5],
+              "size": [10, 6, 10],
+              "uv": [48, 0]
+            }
           ]
         },
         {
           "name": "headJoint",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01HoofClaw01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle01b03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike03b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "pivot": [0, 34, -5],
+          "cubes": [
+            {
+              "origin": [-3, 32, -13],
+              "size": [6, 6, 9],
+              "uv": [88, 0]
+            },
+            {
+              "origin": [-1, 26, -11],
+              "size": [2, 4, 2],
+              "uv": [118, 0]
+            },
+            {
+              "origin": [-6, 36, -7],
+              "size": [3, 2, 2],
+              "uv": [118, 6]
+            },
+            {
+              "origin": [-7, 38, -7],
+              "size": [2, 6, 2],
+              "pivot": [-6, 38, -6],
+              "rotation": [20, 0, 0],
+              "uv": [104, 24]
+            },
+            {
+              "origin": [-6, 34, -6],
+              "size": [3, 1, 2],
+              "pivot": [-3, 34, -5],
+              "rotation": [0, 0, -20],
+              "uv": [118, 10]
+            },
+            {
+              "origin": [3, 36, -7],
+              "size": [3, 2, 2],
+              "uv": [118, 6],
+              "mirror": true
+            },
+            {
+              "origin": [5, 38, -7],
+              "size": [2, 6, 2],
+              "pivot": [6, 38, -6],
+              "rotation": [20, 0, 0],
+              "uv": [104, 24],
+              "mirror": true
+            },
+            {
+              "origin": [3, 34, -6],
+              "size": [3, 1, 2],
+              "pivot": [3, 34, -5],
+              "rotation": [0, 0, 20],
+              "uv": [118, 10],
+              "mirror": true
+            }
           ]
         },
         {
           "name": "jawLower",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "headJoint",
+          "pivot": [0, 32, -7],
+          "rotation": [18, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, 30, -12],
+              "size": [4, 2, 7],
+              "uv": [104, 15]
+            }
           ]
         },
         {
-          "name": "lspike05c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike04a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lTentacle01b04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike05a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rLeg01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle01b01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike01d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "fur01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike03d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike06b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lspike04c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike04a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rTentacle01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "rspike01a_root",
+          "pivot": [-4, 35, -3],
+          "rotation": [0, -40, 0]
         },
         {
           "name": "rspike01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "rspike01a_root",
+          "pivot": [-4, 35, -3]
+        },
+        {
+          "name": "rspike01a_tilt",
+          "parent": "rspike01a",
+          "pivot": [-4, 35, -3],
+          "rotation": [42, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5.5, 34, -4.5],
+              "size": [3, 9, 3],
+              "uv": [112, 24]
+            }
           ]
         },
         {
-          "name": "lTentacle01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "rspike01b",
+          "parent": "rspike01a_tilt",
+          "pivot": [-4, 42, -3],
+          "rotation": [-34, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5, 42, -4],
+              "size": [2, 7, 2],
+              "uv": [0, 26]
+            }
           ]
         },
         {
-          "name": "lspike06a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "rspike02a_root",
+          "pivot": [-4.5, 35, 1],
+          "rotation": [0, -90, 0]
+        },
+        {
+          "name": "rspike02a",
+          "parent": "rspike02a_root",
+          "pivot": [-4.5, 35, 1]
+        },
+        {
+          "name": "rspike02a_tilt",
+          "parent": "rspike02a",
+          "pivot": [-4.5, 35, 1],
+          "rotation": [42, 0, 0],
+          "cubes": [
+            {
+              "origin": [-6, 34, -0.5],
+              "size": [3, 9, 3],
+              "uv": [112, 24]
+            }
           ]
         },
         {
-          "name": "lLeg02HoofClaw04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "rspike02b",
+          "parent": "rspike02a_tilt",
+          "pivot": [-4.5, 42, 1],
+          "rotation": [-34, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5.5, 42, 0],
+              "size": [2, 9, 2],
+              "uv": [8, 26]
+            }
           ]
         },
         {
-          "name": "lspike04d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "rspike03a_root",
+          "pivot": [-2.5, 35, 4],
+          "rotation": [0, -140, 0]
+        },
+        {
+          "name": "rspike03a",
+          "parent": "rspike03a_root",
+          "pivot": [-2.5, 35, 4]
+        },
+        {
+          "name": "rspike03a_tilt",
+          "parent": "rspike03a",
+          "pivot": [-2.5, 35, 4],
+          "rotation": [42, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4, 34, 2.5],
+              "size": [3, 9, 3],
+              "uv": [112, 24]
+            }
           ]
         },
         {
-          "name": "lTentacle02b02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "rspike03b",
+          "parent": "rspike03a_tilt",
+          "pivot": [-2.5, 42, 4],
+          "rotation": [-34, 0, 0],
+          "cubes": [
+            {
+              "origin": [-3.5, 42, 3],
+              "size": [2, 7, 2],
+              "uv": [0, 26]
+            }
           ]
         },
         {
-          "name": "rLeg01Hoof",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lspike01a_root",
+          "pivot": [4, 35, -3],
+          "rotation": [0, 40, 0]
+        },
+        {
+          "name": "lspike01a",
+          "parent": "lspike01a_root",
+          "pivot": [4, 35, -3]
+        },
+        {
+          "name": "lspike01a_tilt",
+          "parent": "lspike01a",
+          "pivot": [4, 35, -3],
+          "rotation": [42, 0, 0],
+          "cubes": [
+            {
+              "origin": [2.5, 34, -4.5],
+              "size": [3, 9, 3],
+              "uv": [112, 24]
+            }
           ]
         },
         {
-          "name": "rTentacle02b04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lspike01b",
+          "parent": "lspike01a_tilt",
+          "pivot": [4, 42, -3],
+          "rotation": [-34, 0, 0],
+          "cubes": [
+            {
+              "origin": [3, 42, -4],
+              "size": [2, 7, 2],
+              "uv": [0, 26]
+            }
           ]
+        },
+        {
+          "name": "lspike02a_root",
+          "pivot": [4.5, 35, 1],
+          "rotation": [0, 90, 0]
+        },
+        {
+          "name": "lspike02a",
+          "parent": "lspike02a_root",
+          "pivot": [4.5, 35, 1]
+        },
+        {
+          "name": "lspike02a_tilt",
+          "parent": "lspike02a",
+          "pivot": [4.5, 35, 1],
+          "rotation": [42, 0, 0],
+          "cubes": [
+            {
+              "origin": [3, 34, -0.5],
+              "size": [3, 9, 3],
+              "uv": [112, 24]
+            }
+          ]
+        },
+        {
+          "name": "lspike02b",
+          "parent": "lspike02a_tilt",
+          "pivot": [4.5, 42, 1],
+          "rotation": [-34, 0, 0],
+          "cubes": [
+            {
+              "origin": [3.5, 42, 0],
+              "size": [2, 9, 2],
+              "uv": [8, 26]
+            }
+          ]
+        },
+        {
+          "name": "lspike03a_root",
+          "pivot": [2.5, 35, 4],
+          "rotation": [0, 140, 0]
+        },
+        {
+          "name": "lspike03a",
+          "parent": "lspike03a_root",
+          "pivot": [2.5, 35, 4]
+        },
+        {
+          "name": "lspike03a_tilt",
+          "parent": "lspike03a",
+          "pivot": [2.5, 35, 4],
+          "rotation": [42, 0, 0],
+          "cubes": [
+            {
+              "origin": [1, 34, 2.5],
+              "size": [3, 9, 3],
+              "uv": [112, 24]
+            }
+          ]
+        },
+        {
+          "name": "lspike03b",
+          "parent": "lspike03a_tilt",
+          "pivot": [2.5, 42, 4],
+          "rotation": [-34, 0, 0],
+          "cubes": [
+            {
+              "origin": [1.5, 42, 3],
+              "size": [2, 7, 2],
+              "uv": [0, 26]
+            }
+          ]
+        },
+        {
+          "name": "rLeg01a_root",
+          "pivot": [-5, 19, -4],
+          "rotation": [0, 45, 0]
+        },
+        {
+          "name": "rLeg01a",
+          "parent": "rLeg01a_root",
+          "pivot": [-5, 19, -4],
+          "cubes": [
+            {
+              "origin": [-7, 2, -12],
+              "size": [4, 9, 4],
+              "uv": [40, 35]
+            },
+            {
+              "origin": [-7.5, 0, -13.2],
+              "size": [5, 3, 5],
+              "uv": [56, 35]
+            }
+          ]
+        },
+        {
+          "name": "rLeg01a_thigh",
+          "parent": "rLeg01a",
+          "pivot": [-5, 19, -4],
+          "rotation": [-32, 0, 0],
+          "cubes": [
+            {
+              "origin": [-8, 9, -7],
+              "size": [6, 11, 6],
+              "uv": [16, 26]
+            }
+          ]
+        },
+        {
+          "name": "lLeg01a_root",
+          "pivot": [5, 19, -4],
+          "rotation": [0, -45, 0]
         },
         {
           "name": "lLeg01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "lLeg01a_root",
+          "pivot": [5, 19, -4],
+          "cubes": [
+            {
+              "origin": [3, 2, -12],
+              "size": [4, 9, 4],
+              "uv": [40, 35]
+            },
+            {
+              "origin": [2.5, 0, -13.2],
+              "size": [5, 3, 5],
+              "uv": [56, 35]
+            }
           ]
         },
         {
-          "name": "rTentacle02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lLeg01a_thigh",
+          "parent": "lLeg01a",
+          "pivot": [5, 19, -4],
+          "rotation": [-32, 0, 0],
+          "cubes": [
+            {
+              "origin": [2, 9, -7],
+              "size": [6, 11, 6],
+              "uv": [16, 26]
+            }
           ]
         },
         {
-          "name": "fur03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lLeg02a_root",
+          "pivot": [0, 19, 6],
+          "rotation": [0, -180, 0]
+        },
+        {
+          "name": "lLeg02a",
+          "parent": "lLeg02a_root",
+          "pivot": [0, 19, 6],
+          "cubes": [
+            {
+              "origin": [-2, 2, -2],
+              "size": [4, 9, 4],
+              "uv": [40, 35]
+            },
+            {
+              "origin": [-2.5, 0, -3.1999999999999993],
+              "size": [5, 3, 5],
+              "uv": [56, 35]
+            }
           ]
         },
         {
-          "name": "rLeg01HoofClaw04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHorn03a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHorn01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHorn02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "body01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike06c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lTentacle02b03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "fur02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "neck",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHorn04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHorn03b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lTentacle01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lLeg01HoofClaw04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rspike03c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lLeg02a_thigh",
+          "parent": "lLeg02a",
+          "pivot": [0, 19, 6],
+          "rotation": [-32, 0, 0],
+          "cubes": [
+            {
+              "origin": [-3, 9, 3],
+              "size": [6, 11, 6],
+              "uv": [16, 26]
+            }
           ]
         }
       ]

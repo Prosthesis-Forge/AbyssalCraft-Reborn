@@ -3,11 +3,19 @@ package com.shinoow.abyssalcraft.content.material.data;
 import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
+import java.util.Set;
+
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
+import com.shinoow.abyssalcraft.core.datagen.ItemModels;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
 
 /** The tags, the drops and the models of the ores and the crystal clusters, and the tags of the materials. */
 public final class MaterialBlockData {
+
+    /** The elements whose crystals do not look like metal. */
+    private static final Set<String> GASES = Set.of("hydrogen", "nitrogen", "oxygen", "methane", "nitrate");
+    private static final Set<String> COMPOUNDS = Set.of("silica", "alumina", "magnesia", "beryl");
+    private static final Set<String> POWDERS = Set.of("carbon", "sulfur", "phosphorus", "redstone", "blaze");
 
     private static final int CLUSTER_TOOL_LEVEL = 3;
 
@@ -46,5 +54,15 @@ public final class MaterialBlockData {
 
     public static void models(BlockModels models) {
         for (Crystals.Element element : Crystals.ELEMENTS) models.shared(element.cluster().get(), "crystal_cluster");
+    }
+
+    public static void models(ItemModels models) {
+        for (Crystals.Element element : Crystals.ELEMENTS) {
+            String look = GASES.contains(element.name()) ? "_gas" : COMPOUNDS.contains(element.name()) ? "_alloy"
+                : POWDERS.contains(element.name()) ? "" : "_metal";
+            models.flat("crystal_" + element.name(), "crystal" + look);
+            models.flat("crystal_shard_" + element.name(), "crystal_shard" + look);
+            models.flat("crystal_fragment_" + element.name(), "crystal_fragment");
+        }
     }
 }
