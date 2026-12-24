@@ -18,8 +18,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 
 /**
  * Checks the mod on a running server, then stops it. A failed check does not keep the others from running. With
@@ -65,10 +67,18 @@ public final class ServerMatrixOrchestrator {
             KnowledgeSystemSelfTest.run();
         }));
 
+    /** Where most checks in the overworld build and spawn what they need. */
+    private static final ChunkPos PLACE = new ChunkPos(new BlockPos(360, 0, 328));
+
     private ServerMatrixOrchestrator() {}
 
+    /** A check at the usual place. Entities can only be found there once the chunks around it are loaded. */
     private static Fixture overworld(String name, Consumer<ServerLevel> check) {
-        return new Fixture(name, server -> check.accept(server.overworld()));
+        return new Fixture(name, server -> {
+            ServerLevel level = server.overworld();
+            ChunkPos.rangeClosed(PLACE, 2).forEach(chunk -> level.getChunk(chunk.x, chunk.z));
+            check.accept(level);
+        });
     }
 
     public static void run(MinecraftServer server) {
