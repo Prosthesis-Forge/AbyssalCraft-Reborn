@@ -11,7 +11,7 @@ import net.minecraft.world.phys.AABB;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.content.creature.ghoul.AbstractGhoul;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
@@ -29,11 +29,11 @@ public final class TombstoneBlockEntity extends BlockEntityCompat {
                                   TombstoneBlockEntity tombstone) {
         if (level.getDifficulty() == Difficulty.PEACEFUL
                 || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) || level.isDay()) return;
-        if (++tombstone.timer < ContentConfigMatrix.tombstoneCooldown()) return;
+        if (++tombstone.timer < ACConfig.tombstoneCooldown.get()) return;
         tombstone.timer = 0;
-        int distance = ContentConfigMatrix.tombstoneGhoulDistance();
+        int distance = ACConfig.tombstoneGhoulDistance.get();
         if (level.getEntitiesOfClass(AbstractGhoul.class, new AABB(pos).inflate(distance)).size()
-                >= ContentConfigMatrix.tombstoneMaxSpawn()) return;
+                >= ACConfig.tombstoneMaxSpawn.get()) return;
         Mob ghoul = state.getBlock() instanceof TombstoneBlock block ? block.ghoul().create(level) : null;
         BlockPos spawn = findSpawn(level, pos);
         if (ghoul == null || spawn == null) return;

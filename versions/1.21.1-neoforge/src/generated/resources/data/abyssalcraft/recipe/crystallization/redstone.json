@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "item": "minecraft:redstone"
+  },
+  "result": {
+    "id": "abyssalcraft:crystal_redstone"
+  },
+  "time": 200
+}

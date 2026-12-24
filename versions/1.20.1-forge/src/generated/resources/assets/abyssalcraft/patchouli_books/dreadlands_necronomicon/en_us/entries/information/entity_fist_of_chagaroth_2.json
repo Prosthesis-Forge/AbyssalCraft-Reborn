@@ -1,0 +1,16 @@
+{
+  "advancement": "abyssalcraft:research/fist_of_chagaroth",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_fist_of_chagaroth_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_fist_of_chagaroth_2",
+      "text": "necronomicon.text.entity.chagarothfist.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_fist_of_chagaroth_2.title"
+    }
+  ],
+  "sortnum": 131
+}

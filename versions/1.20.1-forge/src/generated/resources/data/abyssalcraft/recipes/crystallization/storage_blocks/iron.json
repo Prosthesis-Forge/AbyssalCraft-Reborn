@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/iron"
+      }
+    }
+  ],
+  "experience": 0.9,
+  "input": {
+    "tag": "forge:storage_blocks/iron"
+  },
+  "result": {
+    "item": "abyssalcraft:iron_crystal_cluster"
+  },
+  "time": 200
+}

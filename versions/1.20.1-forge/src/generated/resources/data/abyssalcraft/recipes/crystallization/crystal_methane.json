@@ -1,0 +1,15 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "item": "abyssalcraft:crystal_methane"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_carbon"
+  },
+  "secondary_result": {
+    "count": 4,
+    "item": "abyssalcraft:crystal_hydrogen"
+  },
+  "time": 200
+}

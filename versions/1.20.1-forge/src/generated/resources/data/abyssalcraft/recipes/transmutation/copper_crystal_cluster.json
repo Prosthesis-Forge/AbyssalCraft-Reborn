@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": {
+    "item": "abyssalcraft:copper_crystal_cluster"
+  },
+  "result": {
+    "item": "minecraft:copper_ingot"
+  },
+  "time": 200
+}

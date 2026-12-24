@@ -1,0 +1,16 @@
+{
+  "advancement": "abyssalcraft:research/shoggoth",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_abyssal_shoggoth_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_abyssal_shoggoth_2",
+      "text": "necronomicon.text.entity.lessershoggoth.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_abyssal_shoggoth_2.title"
+    }
+  ],
+  "sortnum": 90
+}

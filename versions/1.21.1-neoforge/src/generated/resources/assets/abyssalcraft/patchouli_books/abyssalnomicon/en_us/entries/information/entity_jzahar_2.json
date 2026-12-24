@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_jzahar_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_jzahar_2",
+      "text": "necronomicon.text.entity.jzahar.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_jzahar_2.title"
+    }
+  ],
+  "sortnum": 176
+}

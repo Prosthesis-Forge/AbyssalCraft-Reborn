@@ -6,7 +6,6 @@
   "mixins": [
     "world.MineshaftCorridorMixin",
     "world.PlacedFeatureMixin",
-    "RecipeManagerCompatMixin",
     "world.StructurePieceMixin",
     "world.StructureStartMixin"
   ],

@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:ritual",
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.ritual_tut_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:ritual_tut_2",
+      "text": "necronomicon.text.rituals.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.ritual_tut_2.title"
+    }
+  ],
+  "sortnum": 225
+}

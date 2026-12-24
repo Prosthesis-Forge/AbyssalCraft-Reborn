@@ -16,7 +16,7 @@ import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
 import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
 import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.core.ritual.RitualIngredient;
 import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
@@ -24,10 +24,12 @@ import com.shinoow.abyssalcraft.core.spell.SpellIngredient;
 import com.shinoow.abyssalcraft.core.spell.SpellManifest;
 import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
 
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -77,7 +79,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
             return;
         }
         int lineY = y;
-        drawCentered(graphics, ritualTitle(ritual), lineY);
+        drawCentered(graphics, Component.translatable(NecronomiconPages.title(ritual)), lineY);
         lineY += 14;
         List<Component> details = new ArrayList<>();
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.ritual.kind",
@@ -88,7 +90,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.book_tier", ritual.bookType()));
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.dimension",
                 ritual.dimension() == null ? Component.translatable("gui.abyssalcraft.necronomicon.patchouli.any")
-                    : Component.literal(ritual.dimension().location().toString())));
+                    : Component.translatable(Util.makeDescriptionId("dimension", ritual.dimension().location()))));
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.sacrifice",
             Component.translatable(ritual.requiresSacrifice() ? "options.on" : "options.off")));
         if (ritual.result() != null) {
@@ -159,7 +161,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
         }
         int lineY = y;
         drawCentered(graphics, Component.translatable(
-            NecronomiconPageManifest.placeOfPowerTitleKey(structure)), lineY);
+            NecronomiconPages.title(structure)), lineY);
         lineY += 15;
         List<Component> details = new ArrayList<>();
         details.add(Component.translatable("gui.abyssalcraft.necronomicon.patchouli.book_tier",
@@ -197,9 +199,8 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
             return;
         }
         drawCentered(graphics, Component.translatable(research.getName()), y);
-        drawLines(graphics, List.of(Component.translatable(
-            ResearchAdvancements.conditionTranslationKey(research),
-            ResearchAdvancements.conditionTarget(research))), y + 18);
+        drawLines(graphics, List.of(Component.translatable(ResearchAdvancements.conditionKey(research),
+            ComponentUtils.formatList(ResearchAdvancements.conditionTargets(research), Component::translatable))), y + 18);
     }
 
     private static List<ItemStack> structureStacks(IPlaceOfPower structure) {
@@ -218,23 +219,6 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
         return new ArrayList<>(stacks.values());
     }
 
-    private static Component ritualTitle(RitualManifest ritual) {
-        if (ritual.result() == null) {
-            return Component.translatable(NecronomiconPageManifest.ritualTitleKey(ritual));
-        }
-        if (ritual.result() != null && BuiltInRegistries.ITEM.containsKey(ritual.result())) {
-            return BuiltInRegistries.ITEM.get(ritual.result()).getDescription();
-        }
-        if (ritual.actionTargets().size() == 1) {
-            ResourceLocation target = ritual.actionTargets().get(0);
-            if (BuiltInRegistries.ENTITY_TYPE.containsKey(target)) {
-                return BuiltInRegistries.ENTITY_TYPE.get(target).getDescription();
-            }
-        }
-        return Component.translatable("jei.abyssalcraft.ritual_kind."
-            + ritual.kind().name().toLowerCase(java.util.Locale.ROOT));
-    }
-
     private static Component registryDescription(ResourceLocation id) {
         if (BuiltInRegistries.ITEM.containsKey(id)) return BuiltInRegistries.ITEM.get(id).getDescription();
         if (BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
@@ -244,12 +228,7 @@ public final class PatchouliManifestComponent extends PageComponentCompat {
     }
 
     private static Component joinedDescriptions(List<ResourceLocation> ids) {
-        net.minecraft.network.chat.MutableComponent text = Component.empty();
-        for (int index = 0; index < ids.size(); index++) {
-            if (index > 0) text.append(", ");
-            text.append(registryDescription(ids.get(index)));
-        }
-        return text;
+        return ComponentUtils.formatList(ids, PatchouliManifestComponent::registryDescription);
     }
 
     private static void renderIngredient(GuiGraphics graphics, IComponentRenderContext context,

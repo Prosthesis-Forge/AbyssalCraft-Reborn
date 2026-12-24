@@ -1,0 +1,16 @@
+{
+  "advancement": "abyssalcraft:research/dreadguard",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_dreadguard_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_dreadguard_2",
+      "text": "necronomicon.text.entity.dreadguard.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_dreadguard_2.title"
+    }
+  ],
+  "sortnum": 133
+}

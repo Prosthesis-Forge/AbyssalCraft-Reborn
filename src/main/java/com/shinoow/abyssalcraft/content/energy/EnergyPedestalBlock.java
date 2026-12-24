@@ -114,7 +114,7 @@ public class EnergyPedestalBlock extends TieredEnergyBlock {
     }
 
     @Override
-    protected boolean skipsInteractionWhileSneaking() {
+    public boolean skipsInteractionWhileSneaking() {
         return true;
     }
 }

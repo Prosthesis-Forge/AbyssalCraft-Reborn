@@ -1,0 +1,14 @@
+{
+  "category": "abyssalcraft:ritual",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "item.abyssalcraft.basic_scroll",
+  "pages": [
+    {
+      "type": "abyssalcraft:manifest",
+      "id": "basic_scroll",
+      "kind": "ritual",
+      "page": "abyssalcraft:ritual/basic_scroll"
+    }
+  ],
+  "sortnum": 382
+}

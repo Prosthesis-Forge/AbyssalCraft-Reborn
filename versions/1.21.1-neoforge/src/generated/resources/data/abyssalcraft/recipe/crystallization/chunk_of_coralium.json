@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "item": "abyssalcraft:chunk_of_coralium"
+  },
+  "result": {
+    "id": "abyssalcraft:crystal_coralium"
+  },
+  "time": 200
+}

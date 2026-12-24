@@ -1,0 +1,19 @@
+{
+  "parent": "abyssalcraft:research/root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.description"
+    },
+    "icon": {
+      "item": "abyssalcraft:necronomicon"
+    },
+    "title": {
+      "translate": "gui.abyssalcraft.necronomicon.research.category.book"
+    }
+  }
+}

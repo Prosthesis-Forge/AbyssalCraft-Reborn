@@ -20,11 +20,8 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.Level;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
+
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
-import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
-import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
-import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 
@@ -109,7 +106,7 @@ public final class SpawnCandidateCompat {
         List<SpawnerData> addedSnapshotSpawners = List.of();
         if (abyssalWasteland || dreadlands) {
             if (!snapshot.isEmpty()) {
-                if (ContentConfigMatrix.purgeMobSpawns()) {
+                if (ACConfig.purgeMobSpawns.get()) {
                     for (SpawnerData spawner : List.copyOf(event.getSpawnerDataList())) {
                         event.removeSpawnerData(spawner);
                     }

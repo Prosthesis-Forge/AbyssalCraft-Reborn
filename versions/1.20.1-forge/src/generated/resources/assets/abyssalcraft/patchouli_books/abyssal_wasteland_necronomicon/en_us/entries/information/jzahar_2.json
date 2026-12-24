@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.jzahar_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:jzahar_2",
+      "text": "necronomicon.text.jzahar.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.jzahar_2.title"
+    }
+  ],
+  "sortnum": 14
+}

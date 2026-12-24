@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": {
+    "item": "abyssalcraft:abyssalnite_crystal_cluster"
+  },
+  "result": {
+    "item": "abyssalcraft:abyssalnite_ingot"
+  },
+  "time": 200
+}

@@ -1,0 +1,26 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 6,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_carbon"
+      }
+    },
+    {
+      "count": 10,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_hydrogen"
+      }
+    },
+    {
+      "count": 5,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_oxygen"
+      }
+    }
+  ],
+  "result": {
+    "id": "minecraft:dead_bush"
+  }
+}

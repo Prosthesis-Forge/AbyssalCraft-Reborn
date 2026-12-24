@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:progression",
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.progression_dreadlands_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:progression_dreadlands_2",
+      "text": "necronomicon.text.dreadlands.progression.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.progression_dreadlands_2.title"
+    }
+  ],
+  "sortnum": 120
+}

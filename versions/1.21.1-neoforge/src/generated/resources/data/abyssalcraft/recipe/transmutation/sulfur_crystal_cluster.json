@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": {
+    "item": "abyssalcraft:sulfur_crystal_cluster"
+  },
+  "result": {
+    "id": "abyssalcraft:sulfur"
+  },
+  "time": 200
+}

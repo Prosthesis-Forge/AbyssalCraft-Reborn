@@ -1,0 +1,23 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:decorative_cthulhu_statue": 1
+  },
+  "icon": "abyssalcraft:necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_cthulhu_statue.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_decorative_cthulhu_statue",
+      "text": "necronomicon.text.crafting.decorativecthulhustatue",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_cthulhu_statue.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:decorative_cthulhu_statue",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_cthulhu_statue.title"
+    }
+  ],
+  "sortnum": 283
+}

@@ -1,6 +1,8 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
@@ -11,6 +13,7 @@ import com.shinoow.abyssalcraft.core.knowledge.condition.KnowledgePredicate;
 import com.shinoow.abyssalcraft.core.knowledge.condition.NecronomiconCondition;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.player.AdvancementCompat;
+import net.minecraft.Util;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -20,7 +23,9 @@ public final class ResearchAdvancements {
     private static final String PREFIX = "research/";
     private static final String CATEGORY_PREFIX = PREFIX + "category/";
     private static final ResourceLocation ROOT = ACRef.id(PREFIX + "root");
-    private static final Set<String> CATEGORIES = Set.of("biome", "dimension", "entity", "misc", "book");
+    public static final List<String> CATEGORIES = List.of("biome", "dimension", "entity", "misc", "book");
+    private static final String[] BOOKS = {"necronomicon", "abyssal_wasteland_necronomicon", "dreadlands_necronomicon",
+        "omothol_necronomicon", "abyssalnomicon"};
     /** The players whose advancements this class is changing, whose events are not news. */
     private static final Set<UUID> UPDATING = new HashSet<>();
 
@@ -99,8 +104,20 @@ public final class ResearchAdvancements {
         };
     }
 
-    public static String conditionTranslationKey(IResearchItem research) {
-        String label = switch (research.getUnlockConditions()[0].getType()) {
+    /** The item that stands for a category. */
+    public static String icon(String category) {
+        return switch (category) {
+            case "biome" -> "minecraft:grass_block";
+            case "dimension" -> "minecraft:ender_eye";
+            case "entity" -> "minecraft:rotten_flesh";
+            case "book" -> "abyssalcraft:necronomicon";
+            default -> "minecraft:experience_bottle";
+        };
+    }
+
+    /** The translation key of the condition of the research. It takes the names of {@link #conditionTargets}. */
+    public static String conditionKey(IResearchItem research) {
+        return "gui.abyssalcraft.necronomicon.patchouli.research.condition." + switch (research.getUnlockConditions()[0].getType()) {
             case 0 -> "visit_biome";
             case 3, 5 -> "visit_any_biome";
             case 1 -> "defeat_entity";
@@ -110,16 +127,26 @@ public final class ResearchAdvancements {
             case 12 -> "open_book";
             default -> "experience";
         };
-        return "gui.abyssalcraft.necronomicon.patchouli.research.condition." + label;
     }
 
-    public static String conditionTarget(IResearchItem research) {
+    /** The translation keys of the names of what the condition asks for. */
+    public static List<String> conditionTargets(IResearchItem research) {
         IUnlockCondition condition = research.getUnlockConditions()[0];
+        if (condition instanceof NecronomiconCondition book) {
+            return List.of("item.abyssalcraft." + BOOKS[book.requiredBookType()]);
+        }
+        String kind = switch (category(research)) {
+            case "biome" -> "biome";
+            case "dimension" -> "dimension";
+            case "entity" -> "entity";
+            default -> "effect";
+        };
         Object target = condition.getConditionObject();
-        if (target instanceof String[] values) return String.join(", ", values);
-        if (target instanceof KnowledgePredicate predicate) return String.join(", ", new TreeSet<>(predicate.ids()));
-        if (condition instanceof NecronomiconCondition book) return Integer.toString(book.requiredBookType());
-        return String.valueOf(target);
+        Collection<String> ids = target instanceof String[] values ? List.of(values)
+            : target instanceof KnowledgePredicate predicate ? new TreeSet<>(predicate.ids())
+            : List.of(String.valueOf(target));
+        return ids.stream()
+            .map(id -> Util.makeDescriptionId(kind, id.indexOf(':') < 0 ? ACRef.id(id) : ACRef.parse(id))).toList();
     }
 
     private static void update(ServerPlayer player, Runnable action) {

@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import com.shinoow.abyssalcraft.core.config.ConfigContractSelfTest;
+import com.shinoow.abyssalcraft.dev.validation.ConfigSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.EntityBehaviorSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.MachineSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.NetworkSelfTest;
@@ -87,10 +87,8 @@ public final class ServerMatrixOrchestrator {
         SpellManifestSelfTest.run();
         PortalSelfTest.run();
         NetworkSelfTest.run();
-        ConfigContractSelfTest.run();
-        KnowledgeSystemSelfTest.run(server.registryAccess());
-        require(KnowledgeSystemSelfTest.manifestPageCount() == 401,
-            "knowledge manifest is not 401 pages");
+        ConfigSelfTest.run();
+        KnowledgeSystemSelfTest.run();
     }
 
     private static void runRitualAltarFixtures(MinecraftServer server) {

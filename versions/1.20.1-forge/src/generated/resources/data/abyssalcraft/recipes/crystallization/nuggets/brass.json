@@ -1,0 +1,25 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:nuggets/brass"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:nuggets/brass"
+  },
+  "result": {
+    "count": 3,
+    "item": "abyssalcraft:crystal_shard_copper"
+  },
+  "secondary_result": {
+    "count": 2,
+    "item": "abyssalcraft:crystal_shard_zinc"
+  },
+  "time": 200
+}

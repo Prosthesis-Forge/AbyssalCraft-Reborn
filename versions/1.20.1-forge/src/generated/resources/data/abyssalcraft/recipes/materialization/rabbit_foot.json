@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_phosphorus"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_calcium"
+      }
+    }
+  ],
+  "result": {
+    "item": "minecraft:rabbit_foot"
+  }
+}

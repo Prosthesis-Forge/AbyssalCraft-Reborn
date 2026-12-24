@@ -1,0 +1,32 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 14,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_hydrogen"
+      }
+    },
+    {
+      "count": 5,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_carbon"
+      }
+    },
+    {
+      "count": 6,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_oxygen"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_nitrogen"
+      }
+    }
+  ],
+  "result": {
+    "item": "minecraft:chicken"
+  }
+}

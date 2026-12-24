@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": {
+    "item": "abyssalcraft:redstone_crystal_cluster"
+  },
+  "result": {
+    "id": "minecraft:redstone"
+  },
+  "time": 200
+}

@@ -31,7 +31,7 @@ import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.IdolOfFadingBlockEntity;
-import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.creature.block.ShoggothBlocks;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
@@ -249,8 +249,8 @@ public final class LegacyTemplatePiece extends TemplateStructurePiece {
             if (random.nextBoolean()) {
                 BlockState crystal = random.nextInt(100) == 0
                     ? RitualBlocks.DREADLANDS_INFUSED_POWERSTONE.get().defaultBlockState()
-                    : CrystalClusterBlocks.CLUSTERS.get(random.nextInt(CrystalClusterBlocks.CLUSTERS.size()))
-                        .get().defaultBlockState();
+                    : Crystals.ELEMENTS.get(random.nextInt(Crystals.ELEMENTS.size()))
+                        .cluster().get().defaultBlockState();
                 level.setBlock(pos, crystal, 2);
             }
         } else if (metadata.startsWith("replacement:")) {

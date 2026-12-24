@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:dusts/aluminium"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:dusts/aluminium"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_aluminium"
+  },
+  "time": 200
+}

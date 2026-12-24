@@ -17,7 +17,7 @@ import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.GhoulHeadBlocks;
-import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
@@ -84,8 +84,7 @@ public final class ContentSelfTest {
         requireNonOccluding(EnergyBlocks.IDOL_OF_FADING.get());
         requireNonOccluding(EnergyBlocks.MONOLITH_PILLAR.get());
         GhoulHeadBlocks.ALL.forEach(block -> requireNonOccluding(block.get()));
-        CrystalClusterBlocks.CLUSTERS.forEach(block -> requireNonOccluding(block.get()));
-        CrystalClusterBlocks.MACHINE_COMPAT_CLUSTERS.forEach(block -> requireNonOccluding(block.get()));
+        Crystals.ELEMENTS.forEach(element -> requireNonOccluding(element.cluster().get()));
         requireNonOccluding(DecoBlocks.DECORATIVE_CTHULHU_STATUE.get());
         requireNonOccluding(DecoBlocks.ABYSSAL_SAND_GLASS.get());
         requireNonOccluding(DecoBlocks.MURAL.get());

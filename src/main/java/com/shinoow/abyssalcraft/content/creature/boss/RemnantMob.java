@@ -115,19 +115,6 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     }
 
     @Override
-    protected String lootTable() {
-        return switch (getProfession()) {
-            case 1 -> "remnant_librarian";
-            case 2 -> "remnant_priest";
-            case 3 -> "remnant_blacksmith";
-            case 4 -> "remnant_butcher";
-            case 5 -> "remnant_banker";
-            case 6 -> "remnant_master_blacksmith";
-            default -> "remnant";
-        };
-    }
-
-    @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
         tickRestock();

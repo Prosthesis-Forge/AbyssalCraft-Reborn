@@ -1,0 +1,23 @@
+{
+  "advancement": "abyssalcraft:research/shadow_monster",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_shadow_monster_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_shadow_monster_1",
+      "text": "necronomicon.text.entity.shadowmonster.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_shadow_monster_1.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/shadow-monster.png"
+      ],
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_shadow_monster_1.title"
+    }
+  ],
+  "sortnum": 36
+}

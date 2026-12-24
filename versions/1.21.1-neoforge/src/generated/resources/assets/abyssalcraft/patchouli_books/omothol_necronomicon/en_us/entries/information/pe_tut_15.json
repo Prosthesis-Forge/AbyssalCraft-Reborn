@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.pe_tut_15.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:pe_tut_15",
+      "text": "necronomicon.text.pe.15",
+      "title": "gui.abyssalcraft.necronomicon.entry.pe_tut_15.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/pe/energy_collector.png"
+      ],
+      "title": "gui.abyssalcraft.necronomicon.entry.pe_tut_15.title"
+    }
+  ],
+  "sortnum": 263
+}

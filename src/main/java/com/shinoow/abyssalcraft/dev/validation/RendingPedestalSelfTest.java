@@ -3,13 +3,13 @@ package com.shinoow.abyssalcraft.dev.validation;
 import java.util.Arrays;
 import java.util.List;
 
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlock;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlockEntity;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
-import com.shinoow.abyssalcraft.content.material.MaterialItems;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
@@ -17,6 +17,7 @@ import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.content.equipment.RendingEnergyType;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -70,7 +71,7 @@ public final class RendingPedestalSelfTest {
         }
         pedestal.setItem(2, ItemStack.EMPTY);
         pedestal.produceOutputs(recipes);
-        require(pedestal.getItem(2).is(MaterialItems.BASICS.get(22).get())
+        require(pedestal.getItem(2).is(BuiltInRegistries.ITEM.get(ACRef.id("shadow_gem")))
             && pedestal.getRendingEnergy(RendingEnergyType.SHADOW) == 7,
             "Shadow output did not preserve seven-point overflow");
 
@@ -106,7 +107,7 @@ public final class RendingPedestalSelfTest {
 
     private static List<RendingRecipe> recipes() {
         return List.of(
-            recipe(RendingEnergyType.SHADOW, MaterialItems.BASICS.get(22).get()),
+            recipe(RendingEnergyType.SHADOW, BuiltInRegistries.ITEM.get(ACRef.id("shadow_gem"))),
             recipe(RendingEnergyType.ABYSSAL, RitualItems.ABYSSAL_WASTELAND_ESSENCE.get()),
             recipe(RendingEnergyType.DREAD, RitualItems.DREADLANDS_ESSENCE.get()),
             recipe(RendingEnergyType.OMOTHOL, RitualItems.OMOTHOL_ESSENCE.get()));

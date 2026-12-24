@@ -23,7 +23,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
+
 import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -165,7 +165,7 @@ public class DimensionPortal extends ACSimpleEntity {
                 || !server.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) return;
         DimensionData data = getDimensionData();
         if (data == null || data.portalMob().isEmpty()) return;
-        if (ContentConfigMatrix.portalSpawnsNearPlayer()
+        if (ACConfig.portalSpawnsNearPlayer.get()
                 && server.getNearestPlayer(getX(), getY(), getZ(), 32.0D, false) == null) return;
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(data.portalMob().get()).orElse(null);
         if (type == null || server.getEntities(type, new AABB(blockPosition()).inflate(16.0D), Entity::isAlive).size() >= 10

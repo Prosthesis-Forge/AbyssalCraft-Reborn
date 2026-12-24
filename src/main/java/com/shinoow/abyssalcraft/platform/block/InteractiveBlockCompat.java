@@ -15,15 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Compat base for blocks that react to an empty-hand right click (vanilla axis).
- *
- * <p>1.21 renamed {@code use(...,InteractionHand,BlockHitResult)} (public) to {@code
- * useWithoutItem(...,BlockHitResult)} (protected, no hand) and split item interactions into {@code useItemOn}.
- * Subclasses implement the {@link #onUse}.
+ * A block that reacts to a right click. Up to 1.20 the game asks once for every click; since 1.21 it asks separately
+ * for a held item and for an empty hand.
  */
-// 1.20.1 marks BlockBehaviour.use as deprecated-for-override (a "don't call directly" signal); the
-// override here is intentional, so the deprecation warning is suppressed.
-/** A block that reacts to a right click with an empty hand. */
 @SuppressWarnings("deprecation")
 public abstract class InteractiveBlockCompat extends Block {
 
@@ -41,14 +35,10 @@ public abstract class InteractiveBlockCompat extends Block {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                                Player player, InteractionHand hand, BlockHitResult hit) {
-        if (skipsInteractionWhileSneaking() && player.isShiftKeyDown()) {
-            return ItemInteractionResult.CONSUME;
-        }
+        if (skipsInteractionWhileSneaking() && player.isShiftKeyDown()) return ItemInteractionResult.CONSUME;
         InteractionResult itemResult = onUseItem(stack, state, level, pos, player, hand);
         if (itemResult.consumesAction()) return ItemInteractionResult.sidedSuccess(level.isClientSide());
-        if (!invokesBlockForHeldItem(false, acceptsHeldItem())) {
-            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
-        }
+        if (!acceptsHeldItem()) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         return onUseAcceptedItem(stack, state, level, pos, player, hand).consumesAction()
             ? ItemInteractionResult.sidedSuccess(level.isClientSide())
             : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -59,53 +49,38 @@ public abstract class InteractiveBlockCompat extends Block {
         if (skipsInteractionWhileSneaking() && player.isShiftKeyDown()) return InteractionResult.CONSUME;
         InteractionResult itemResult = onUseItem(player.getItemInHand(hand), state, level, pos, player, hand);
         if (itemResult.consumesAction()) return itemResult;
-        if (!player.getItemInHand(hand).isEmpty()
-            && !invokesBlockForHeldItem(false, acceptsHeldItem())) {
-            return InteractionResult.PASS;
-        }
-        return player.getItemInHand(hand).isEmpty()
-            ? onUse(state, level, pos, player)
-            : onUseAcceptedItem(player.getItemInHand(hand), state, level, pos, player, hand);
+        ItemStack held = player.getItemInHand(hand);
+        if (held.isEmpty()) return onUse(state, level, pos, player);
+        return acceptsHeldItem() ? onUseAcceptedItem(held, state, level, pos, player, hand) : InteractionResult.PASS;
     }
     //?}
 
-    /** Version-neutral empty-hand interaction. */
+    /** The reaction to an empty hand. */
     protected abstract InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player);
 
-    /** Optional held-item command handled before the generic block interaction. */
+    /** What a held item does before the block reacts itself. */
     protected InteractionResult onUseItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand) {
         return InteractionResult.PASS;
     }
 
-    /** Generic block interaction for a held stack accepted by this block. */
+    /** The reaction to a held item, for blocks that accept one. */
     protected InteractionResult onUseAcceptedItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                                   Player player, InteractionHand hand) {
         return onUse(state, level, pos, player);
     }
 
-    /** Whether this block's {@link #onUse} also handles a held stack. */
+    /** Whether the block also reacts to a held item. */
     protected boolean acceptsHeldItem() {
         return false;
     }
 
-    /** Whether sneaking bypasses this block's interaction without running subclass logic. */
-    protected boolean skipsInteractionWhileSneaking() {
+    /** Whether the block ignores a sneaking player. */
+    public boolean skipsInteractionWhileSneaking() {
         return false;
     }
 
-    public final boolean bypassesInteractionWhileSneaking() {
-        return skipsInteractionWhileSneaking();
-    }
-
-    public static boolean invokesBlockForHeldItem(boolean itemCommandConsumed, boolean acceptsHeldItem) {
-        return !itemCommandConsumed && acceptsHeldItem;
-    }
-
-    public static boolean bypassesBlockInteraction(boolean sneaking, boolean skipsWhileSneaking) {
-        return sneaking && skipsWhileSneaking;
-    }
-
+    /** What a click does to a block that shows one item. */
     public static DisplayedItemAction displayedItemAction(boolean hasStoredItem, boolean hasHeldItem) {
         if (hasStoredItem) return DisplayedItemAction.TAKE;
         return hasHeldItem ? DisplayedItemAction.STORE : DisplayedItemAction.NONE;

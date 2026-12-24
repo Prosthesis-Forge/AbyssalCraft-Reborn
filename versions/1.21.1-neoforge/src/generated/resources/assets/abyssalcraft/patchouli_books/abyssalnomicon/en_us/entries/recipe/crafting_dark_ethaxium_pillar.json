@@ -1,0 +1,23 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:dark_ethaxium_pillar": 1
+  },
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_dark_ethaxium_pillar.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_dark_ethaxium_pillar",
+      "text": "necronomicon.text.crafting.darkethaxiumpillar",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dark_ethaxium_pillar.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:dark_ethaxium_pillar",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dark_ethaxium_pillar.title"
+    }
+  ],
+  "sortnum": 184
+}

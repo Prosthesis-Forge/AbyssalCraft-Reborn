@@ -1,0 +1,25 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ores/lapis"
+      }
+    }
+  ],
+  "experience": 0.15,
+  "input": {
+    "tag": "forge:ores/lapis"
+  },
+  "result": {
+    "count": 21,
+    "item": "abyssalcraft:crystal_silica"
+  },
+  "secondary_result": {
+    "count": 8,
+    "item": "abyssalcraft:crystal_potassium"
+  },
+  "time": 200
+}

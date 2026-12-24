@@ -1,0 +1,46 @@
+{
+  "parent": "abyssalcraft:mine_abyssal_ores",
+  "criteria": {
+    "dreaded_abyssalnite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:dreaded_abyssalnite_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dreadlands_abyssalnite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:dreadlands_abyssalnite_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.abyssalcraft.minedread.description"
+    },
+    "icon": {
+      "item": "abyssalcraft:dreaded_abyssalnite_ore"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.minedread.title"
+    }
+  },
+  "requirements": [
+    [
+      "dreadlands_abyssalnite_ore",
+      "dreaded_abyssalnite_ore"
+    ]
+  ]
+}

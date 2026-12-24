@@ -359,16 +359,13 @@ public abstract class AbstractShoggoth extends ACMob implements EntityPartCompat
 
     @Override
     protected String lootTable() {
-        String size = this instanceof LesserShoggoth ? "lesser_"
-            : this instanceof GreaterShoggoth ? "greater_" : "";
-        String variant = switch (getShoggothType()) {
+        return switch (getShoggothType()) {
             case 1 -> "abyssal_shoggoth";
             case 2 -> "dreaded_shoggoth";
             case 3 -> "omothol_shoggoth";
             case 4 -> "shadow_shoggoth";
-            default -> "shoggoth";
+            default -> "overworld_shoggoth";
         };
-        return size + variant;
     }
 
     protected abstract void performFoodAction();

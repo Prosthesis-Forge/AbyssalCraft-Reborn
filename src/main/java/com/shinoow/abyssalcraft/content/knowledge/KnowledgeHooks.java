@@ -1,12 +1,14 @@
 package com.shinoow.abyssalcraft.content.knowledge;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Stream;
 
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.knowledge.AdvancementKnowledge;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeSync;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
@@ -28,14 +30,19 @@ public final class KnowledgeHooks {
     private static final int ARTIFACT_INTERVAL = 20;
     private static final int BIOME_INTERVAL = 200;
 
+    /** The advancements that count as knowledge besides those of the research. */
+    private static final List<ResourceLocation> ADVANCEMENTS = Stream.of("root", "mine_abyssalnite", "mine_coralium",
+        "shadow_gems", "mine_abyssal_coralium", "mine_abyssal_ores", "mine_dreadlands_ores", "dreadium", "ethaxium")
+        .map(ACRef::id).toList();
+
     /** The ticks left until a player who joined, respawned or changed dimension gets all their knowledge sent. */
     private static final Map<UUID, Integer> SYNC_TIMERS = new HashMap<>();
 
     private KnowledgeHooks() {}
 
     public static void onLoggedIn(ServerPlayer player) {
-        for (AdvancementKnowledge.Entry entry : AdvancementKnowledge.ENTRIES) {
-            if (AdvancementCompat.isDone(player, entry.id())) onAdvancementEarned(player, entry.id());
+        for (ResourceLocation id : ADVANCEMENTS) {
+            if (AdvancementCompat.isDone(player, id)) onAdvancementEarned(player, id);
         }
         ResearchAdvancements.backfill(player);
         scheduleSync(player);
@@ -100,7 +107,7 @@ public final class KnowledgeHooks {
     /** Records an advancement of the mod and tells whether it was one the Necronomicon knows. */
     public static boolean onAdvancementEarned(ServerPlayer player, ResourceLocation id) {
         if (ResearchAdvancements.recordGranted(player, id)) return true;
-        if (!AdvancementKnowledge.contains(id)
+        if (!ADVANCEMENTS.contains(id)
             || !NecroData.of(player).learn(KnowledgeTopic.ADVANCEMENT, id.toString())) return false;
         KnowledgeSync.unlock(player, KnowledgeTopic.ADVANCEMENT, id.toString());
         KnowledgeSync.full(player);

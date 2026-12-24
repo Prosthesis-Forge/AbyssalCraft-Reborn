@@ -1,1 +1,0 @@
-{"type":"minecraft:crafting_shaped","category":"misc","pattern":["EOE","BAB","EOE"],"key":{"E":{"item":"abyssalcraft:ethaxium_bricks"},"O":{"item":"minecraft:obsidian"},"B":{"item":"abyssalcraft:block_of_ethaxium"},"A":{"item":"abyssalcraft:liquid_antimatter_bucket"}},"result":{"item":"abyssalcraft:materializer"}}

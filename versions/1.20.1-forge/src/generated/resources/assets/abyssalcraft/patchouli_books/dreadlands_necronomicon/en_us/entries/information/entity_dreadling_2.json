@@ -1,0 +1,16 @@
+{
+  "advancement": "abyssalcraft:research/dreadling",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_dreadling_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_dreadling_2",
+      "text": "necronomicon.text.entity.dreadling.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_dreadling_2.title"
+    }
+  ],
+  "sortnum": 123
+}

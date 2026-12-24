@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "forge:rods/wooden"
+    },
+    "%": {
+      "item": "abyssalcraft:darklands_oak_planks"
+    }
+  },
+  "pattern": [
+    "#%#",
+    "#%#"
+  ],
+  "result": {
+    "item": "abyssalcraft:darklands_oak_fence_gate"
+  }
+}

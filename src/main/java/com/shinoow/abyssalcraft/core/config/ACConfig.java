@@ -16,7 +16,6 @@ public final class ACConfig {
     public static Supplier<Boolean> destroyOcean;
     public static Supplier<Boolean> hardcoreMode;
     public static Supplier<Boolean> antiItemDisintegration;
-    public static Supplier<Boolean> smeltingRecipes;
     public static Supplier<Boolean> purgeMobSpawns;
     public static Supplier<Double> damageAmpl;
     public static Supplier<Boolean> mimicFire;
@@ -88,8 +87,7 @@ public final class ACConfig {
     public static Supplier<Integer> biomassShoggothDistance;
 
     // worldgen
-        public static Supplier<Integer> darklandsRegionWeight;
-        public static Supplier<Integer> worldgenConfigMigrationVersion;
+    public static Supplier<Integer> darklandsRegionWeight;
     public static Supplier<Boolean> generateDarklandsStructures;
     public static Supplier<Boolean> generateShoggothLairs;
     public static Supplier<Boolean> generateAbyssalWastelandPillars;
@@ -169,20 +167,20 @@ public final class ACConfig {
     public static Supplier<Integer> tombstoneGhoulDistance;
 
         // non-scalar legacy configuration
-        public static Supplier<List<? extends Integer>> startDimensionColors;
-        public static Supplier<List<? extends String>> interdimensionalCageBlacklist;
-        public static Supplier<List<? extends String>> itemTransportBlacklist;
-        public static Supplier<List<? extends String>> mobItemPickupBlacklist;
-        public static Supplier<List<? extends String>> dreadPlagueImmunityList;
-        public static Supplier<List<? extends String>> dreadPlagueCarrierList;
-        public static Supplier<List<? extends String>> coraliumPlagueImmunityList;
-        public static Supplier<List<? extends String>> coraliumPlagueCarrierList;
-        public static Supplier<List<? extends String>> demonAnimalTransformations;
-        public static Supplier<List<? extends String>> dimensionBookTypeMappings;
-        public static Supplier<List<? extends String>> blackHoleDimensionBlacklist;
-        public static Supplier<List<? extends String>> oreGenerationDimensionBlacklist;
-        public static Supplier<List<? extends String>> structureGenerationDimensionBlacklist;
-        public static Supplier<List<? extends Integer>> coraliumOreGeneration;
+    public static Supplier<List<? extends Integer>> startDimensionColors;
+    public static Supplier<List<? extends String>> interdimensionalCageBlacklist;
+    public static Supplier<List<? extends String>> itemTransportBlacklist;
+    public static Supplier<List<? extends String>> mobItemPickupBlacklist;
+    public static Supplier<List<? extends String>> dreadPlagueImmunityList;
+    public static Supplier<List<? extends String>> dreadPlagueCarrierList;
+    public static Supplier<List<? extends String>> coraliumPlagueImmunityList;
+    public static Supplier<List<? extends String>> coraliumPlagueCarrierList;
+    public static Supplier<List<? extends String>> demonAnimalTransformations;
+    public static Supplier<List<? extends String>> dimensionBookTypeMappings;
+    public static Supplier<List<? extends String>> blackHoleDimensionBlacklist;
+    public static Supplier<List<? extends String>> oreGenerationDimensionBlacklist;
+    public static Supplier<List<? extends String>> structureGenerationDimensionBlacklist;
+    public static Supplier<List<? extends Integer>> coraliumOreGeneration;
 
     private static ConfigCompat.Built common;
     private static ConfigCompat.Built client;
@@ -220,8 +218,6 @@ public final class ACConfig {
                 .defineBool("hardcore_mode", false);
         antiItemDisintegration = b.comment("Toggles whether or not Liquid Antimatter will disintegrate any items dropped into a pool of it.")
                 .defineBool("anti_item_disintegration", true);
-        smeltingRecipes = b.comment("Deprecated compatibility key. Armor recycling is now controlled by datapack recipes.")
-                .defineBool("smelting_recipes", true);
         purgeMobSpawns = b.comment("Toggles whether or not to clear and repopulate the monster spawn list of all dimension biomes to ensure no mob from another mod got in there.")
                 .defineBool("purge_mob_spawns", false);
         damageAmpl = b.comment("When Hardcore Mode is enabled, you can use this to amplify the armor-piercing damage mobs deal.\n[range: 1.0 ~ 10.0, default: 1.0]")
@@ -349,8 +345,6 @@ public final class ACConfig {
         b.push("worldgen");
         darklandsRegionWeight = b.comment("TerraBlender region weight for the Darklands and Coralium biomes in the Overworld. Higher values make these regions more common.\n[range: 1 ~ 20, default: 1]")
                 .defineInt("darklands_region_weight", 1, 1, 20);
-        worldgenConfigMigrationVersion = b.comment("Internal world generation configuration migration version.")
-                .defineInt("config_migration_version", 0, 0, 1);
         generateDarklandsStructures = b.comment("Toggles whether or not to generate random Darklands structures.")
                 .defineBool("generate_darklands_structures", true);
         generateShoggothLairs = b.comment("Toggles whether or not to generate Shoggoth Lairs (however, they will still generate in Omothol).")
@@ -530,10 +524,8 @@ public final class ACConfig {
         ConfigCompat.register(ConfigCompat.Type.CLIENT, client);
     }
 
-        /** Brings what is derived from the common configuration up to date after a configuration file was read. */
-        public static void onRead(Object spec) {
-                if (common == null || !common.matches(spec)) return;
-                if (WorldgenConfigMigration.migrate()) ConfigCompat.save(spec);
-                ComplexConfig.reload();
-        }
+    /** Brings what is derived from the common configuration up to date after a configuration file was read. */
+    public static void onRead(Object spec) {
+        if (common != null && common.matches(spec)) ComplexConfig.reload();
+    }
 }

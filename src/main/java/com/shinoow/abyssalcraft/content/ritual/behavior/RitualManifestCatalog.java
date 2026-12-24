@@ -29,6 +29,7 @@ import java.util.Set;
 import com.shinoow.abyssalcraft.core.ritual.RitualIngredient;
 import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.CommonTags;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 
 import net.minecraft.resources.ResourceKey;
@@ -124,7 +125,7 @@ public final class RitualManifestCatalog {
         add(entries, ritual(21, "book_of_many_faces", "facebook", INFUSION, 2, null, 2000)
             .center(mc("book")).result(acId("book_of_many_faces"))
             .layout(ac("crystal_carbon"), ac("crystal_hydrogen"), ac("crystal_nitrogen"), ac("crystal_oxygen"),
-                ac("crystal_phosphorus"), ac("crystal_sulfur"), mc("feather"), tag("minecraft:dyes")));
+                ac("crystal_phosphorus"), ac("crystal_sulfur"), mc("feather"), tag("c:dyes")));
         add(entries, ritual(22, "staff_of_the_gatekeeper", "jzaharStaff", INFUSION, 4,
                 ACDimensions.OMOTHOL, 15000)
             .center(acAny("gatewaykey", "gatewaykeydl", "gatewaykeyjzh"))
@@ -193,13 +194,13 @@ public final class RitualManifestCatalog {
             .center(ac("coin")).result(acId("token_of_jzahar"))
             .layout(ac("transmutation_gem"), EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY));
 
-        add(entries, charm(44, "cthulhu", "legacy/dye_cyan"));
-        add(entries, charm(45, "hastur", "legacy/dye_yellow"));
-        add(entries, charm(46, "jzahar", "legacy/dye_gray"));
-        add(entries, charm(47, "azathoth", "legacy/dye_purple"));
-        add(entries, charm(48, "nyarlathotep", "legacy/dye_blue"));
-        add(entries, charm(49, "yog_sothoth", "legacy/dye_orange"));
-        add(entries, charm(50, "shub_niggurath", "legacy/dye_black"));
+        add(entries, charm(44, "cthulhu", "cyan"));
+        add(entries, charm(45, "hastur", "yellow"));
+        add(entries, charm(46, "jzahar", "gray"));
+        add(entries, charm(47, "azathoth", "purple"));
+        add(entries, charm(48, "nyarlathotep", "blue"));
+        add(entries, charm(49, "yog_sothoth", "orange"));
+        add(entries, charm(50, "shub_niggurath", "black"));
 
         add(entries, ritual(51, "energy_container", "energyContainer", INFUSION, 0, null, 100)
             .center(ac("energypedestal")).result(acId("energycontainer"))
@@ -297,12 +298,12 @@ public final class RitualManifestCatalog {
             .layout(layout);
     }
 
-    private static Definition charm(int order, String deity, String dyeTag) {
+    private static Definition charm(int order, String deity, String dye) {
         String compact = deity.replace("_", "");
         String legacy = compact + "Charm";
         return ritual(order, deity + "_charm", legacy, INFUSION, 4, null, 2000)
             .center(ac("charm")).result(acId(compact + "charm"))
-            .layout(repeat(tag("abyssalcraft:" + dyeTag), 8));
+            .layout(repeat(tag("c:dyes/" + dye), 8));
     }
 
     private static RitualIngredient crystal(String element) {
@@ -333,7 +334,7 @@ public final class RitualManifestCatalog {
     }
 
     private static RitualIngredient tag(String id) {
-        return RitualIngredient.tag(id);
+        return RitualIngredient.tag(CommonTags.resolve(id));
     }
 
     private static RitualIngredient[] repeat(RitualIngredient ingredient, int count) {

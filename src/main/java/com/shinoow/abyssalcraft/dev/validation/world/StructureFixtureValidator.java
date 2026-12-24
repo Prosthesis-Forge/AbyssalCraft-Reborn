@@ -22,7 +22,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestalBlock;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.datagen.DataDirs;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.world.content.StructureNbtCompat;
 
 /** Checks that structure templates use only known blocks, items and markers. */
@@ -113,20 +113,8 @@ public final class StructureFixtureValidator {
         return null;
     }
 
-    /**
-     * Generate fixture adapter checklist for content owners.
-     * <p>
-     * Lists which markers require implementation and their expected content hosts.
-     * </p>
-     * @return CR requirements for blocked markers
-     */
-    public static String generateContentRequirements() {
-        return "# Structure Marker Content Requirements\n\n"
-            + "All converted marker metadata is handled by LegacyTemplatePiece.\n";
-    }
-
     private static String auditTemplate(String template, AuditCounts counts) {
-        String resource = "data/abyssalcraft/" + DataDirs.STRUCTURE + "/legacy/" + template + ".nbt";
+        String resource = Datagen.Kind.STRUCTURE.path("legacy/" + template);
         try (InputStream stream = StructureFixtureValidator.class.getClassLoader().getResourceAsStream(resource)) {
             if (stream == null) return "missing_resource";
             CompoundTag root = StructureNbtCompat.readCompressed(stream);

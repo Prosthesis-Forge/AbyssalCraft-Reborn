@@ -1,0 +1,72 @@
+{
+  "parent": "abyssalcraft:mine_abyssal_coralium",
+  "criteria": {
+    "abyssal_diamond_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_diamond_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_gold_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_gold_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_iron_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_iron_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_nitre_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_nitre_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.abyssalcraft.mineabyores.description"
+    },
+    "icon": {
+      "item": "abyssalcraft:abyssal_diamond_ore"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.mineabyores.title"
+    }
+  },
+  "requirements": [
+    [
+      "abyssal_diamond_ore",
+      "abyssal_gold_ore",
+      "abyssal_iron_ore",
+      "abyssal_nitre_ore"
+    ]
+  ]
+}

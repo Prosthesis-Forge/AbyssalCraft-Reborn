@@ -1,0 +1,23 @@
+{
+  "advancement": "abyssalcraft:research/spawn_of_chagaroth",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_spawn_of_chagaroth_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_spawn_of_chagaroth_1",
+      "text": "necronomicon.text.entity.chagarothspawn.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_spawn_of_chagaroth_1.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/spawn-of-chagaroth.png"
+      ],
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_spawn_of_chagaroth_1.title"
+    }
+  ],
+  "sortnum": 128
+}

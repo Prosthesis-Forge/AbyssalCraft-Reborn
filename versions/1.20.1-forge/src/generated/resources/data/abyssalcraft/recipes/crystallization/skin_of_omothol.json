@@ -1,0 +1,15 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.2,
+  "input": {
+    "item": "abyssalcraft:skin_of_omothol"
+  },
+  "result": {
+    "count": 8,
+    "item": "abyssalcraft:crystal_shard_phosphorus"
+  },
+  "secondary_result": {
+    "item": "abyssalcraft:omothol_essence"
+  },
+  "time": 200
+}

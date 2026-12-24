@@ -1,0 +1,33 @@
+{
+  "parent": "abyssalcraft:root",
+  "criteria": {
+    "abyssalnite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssalnite_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.abyssalcraft.mineaby.description"
+    },
+    "icon": {
+      "item": "abyssalcraft:abyssalnite_ore"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.mineaby.title"
+    }
+  },
+  "requirements": [
+    [
+      "abyssalnite_ore"
+    ]
+  ]
+}

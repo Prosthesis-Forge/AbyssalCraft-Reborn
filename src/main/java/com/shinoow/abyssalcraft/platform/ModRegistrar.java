@@ -21,6 +21,7 @@ public final class ModRegistrar<T> {
 
     private final DeferredRegister<T> delegate;
     private final List<Supplier<? extends T>> entries = new ArrayList<>();
+    private final List<String> names = new ArrayList<>();
 
     private ModRegistrar(DeferredRegister<T> delegate) {
         this.delegate = delegate;
@@ -35,16 +36,18 @@ public final class ModRegistrar<T> {
     public <U extends T> Supplier<U> register(String name, Supplier<? extends U> factory) {
         Supplier<U> registered = delegate.register(name, factory);
         entries.add(registered);
+        names.add(name);
         return registered;
     }
 
-    /**
-     * Every entry registered through this wrapper, in registration order. Lets the creative-tab relay
-     * ({@code registry/ModCreativeTabs}) fill category tabs without each content module exposing its
-     * own list. Loader-agnostic (plain suppliers); read-only view.
-     */
+    /** Every entry, in the order of registration. */
     public List<Supplier<? extends T>> entries() {
         return Collections.unmodifiableList(entries);
+    }
+
+    /** The names of the entries, in the order of registration. */
+    public List<String> names() {
+        return Collections.unmodifiableList(names);
     }
 
     /** Attach to the MOD event bus (called once, from the registry aggregator). */

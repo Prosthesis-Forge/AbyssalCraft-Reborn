@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:spell",
+  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.spell_tut_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:spell_tut_2",
+      "text": "necronomicon.text.spells.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.spell_tut_2.title"
+    }
+  ],
+  "sortnum": 290
+}

@@ -20,12 +20,21 @@ version = artifactVersion
 base.archivesName = "$modId-$loader"
 
 // Resources carry no Stonecutter conditions: every node reads them in place, only Java is preprocessed.
+val handWrittenResources = rootProject.file("src/main/resources")
 val stonecutterResources = layout.buildDirectory.dir("generated/stonecutter/main/resources").get().asFile
 sourceSets.main {
-    resources.setSrcDirs(resources.srcDirs.map { if (it == stonecutterResources) rootProject.file("src/main/resources") else it } +
-        rootProject.file("src/main/generated"))
+    resources.setSrcDirs(resources.srcDirs.map { if (it == stonecutterResources) handWrittenResources else it })
 }
-tasks.named<Sync>("stonecutterGenerate") { exclude("resources/**", "generated/**") }
+tasks.named<Sync>("stonecutterGenerate") { exclude("resources/**") }
+
+// Each node has its own generated data, because its form differs between Minecraft versions. A source set without
+// sources, whose resource output is the folder itself, joins the mod: the dev runs read the files where they lie.
+val generatedResources = file("src/generated/resources")
+val generated: SourceSet = sourceSets.create("generated") {
+    java.setSrcDirs(listOf<File>())
+    resources.setSrcDirs(listOf<File>())
+    output.setResourcesDir(generatedResources)
+}
 
 loom {
     silentMojangMappingsLicense()
@@ -33,17 +42,20 @@ loom {
         useLegacyMixinAp = true
         defaultRefmapName = "$modId.refmap.json"
     }
+    mods {
+        create(modId) {
+            sourceSet(sourceSets.main.get())
+            sourceSet(generated)
+        }
+    }
     // Loom's Forge runs do not read [[mixins]] from mods.toml: register the config here.
     forge { mixinConfig("$modId.mixins.json") }
 
     runs {
         create("data") {
             data()
-            programArgs(
-                "--all", "--mod", modId,
-                "--output", rootProject.file("src/main/generated").absolutePath,
-                "--existing", rootProject.file("src/main/resources").absolutePath,
-            )
+            programArgs("--all", "--mod", modId, "--output", generatedResources.absolutePath)
+            property("abyssalcraft.resources", handWrittenResources.absolutePath)
         }
         configureEach {
             runDir("../../$runDirectory")
@@ -124,14 +136,19 @@ tasks {
         filesMatching("assets/$modId/models/item/*.json") {
             filter { line -> line.replace("__LOADER__", loader) }
         }
-        exclude(".cache/**")
         exclude("META-INF/neoforge.mods.toml")
-        exclude("data/$modId/recipe/*_recycling.json", "data/$modId/recipes/*_recycling.json")
-        // 1.20.1 reads the plural datapack folders; the singular ones belong to 1.21 and later.
-        exclude("data/$modId/structure/**/*.nbt")
+        // The sources use the folder names of 1.21; 1.20.1 has other ones.
+        eachFile {
+            path = path.replace(Regex("^(data/[^/]+)/(structure|loot_table|tags/block|tags/entity_type)/"), "$1/$2s/")
+        }
+        includeEmptyDirs = false
     }
 
+    // Nothing to process: the output is the data generation folder itself.
+    named("processGeneratedResources") { enabled = false }
+
     jar {
+        from(generatedResources) { exclude(".cache/**") }
         from(rootProject.file("LICENSE")) { rename { "LICENSE_$modId" } }
         manifest.attributes("MixinConfigs" to "$modId.mixins.json")
     }

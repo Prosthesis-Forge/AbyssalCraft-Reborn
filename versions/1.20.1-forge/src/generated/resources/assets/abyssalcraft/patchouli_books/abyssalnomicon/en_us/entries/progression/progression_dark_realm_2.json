@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:progression",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.progression_dark_realm_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:progression_dark_realm_2",
+      "text": "necronomicon.text.darkrealm.progression.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.progression_dark_realm_2.title"
+    }
+  ],
+  "sortnum": 207
+}

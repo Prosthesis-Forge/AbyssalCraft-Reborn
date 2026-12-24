@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:recipe",
+  "icon": "abyssalcraft:necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_state_transformer_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_state_transformer_2",
+      "text": "necronomicon.text.crafting.statetransformer.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_state_transformer_2.title"
+    }
+  ],
+  "sortnum": 246
+}

@@ -1,0 +1,23 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:portal_anchor": 1
+  },
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_portal_anchor_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_portal_anchor_1",
+      "text": "necronomicon.text.crafting.portalanchor.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_portal_anchor_1.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:portal_anchor",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_portal_anchor_1.title"
+    }
+  ],
+  "sortnum": 222
+}

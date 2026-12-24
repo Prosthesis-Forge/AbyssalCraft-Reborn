@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:nuggets/gold"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:nuggets/gold"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_shard_gold"
+  },
+  "time": 200
+}

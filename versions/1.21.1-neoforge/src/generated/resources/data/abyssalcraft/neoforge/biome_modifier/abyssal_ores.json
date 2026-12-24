@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "abyssalcraft:abyssal_wastelands",
+    "abyssalcraft:abyssal_desert",
+    "abyssalcraft:abyssal_plateau",
+    "abyssalcraft:abyssal_swamp"
+  ],
+  "features": [
+    "abyssalcraft:ore_abyssal_coralium",
+    "abyssalcraft:ore_abyssal_iron",
+    "abyssalcraft:ore_abyssal_gold",
+    "abyssalcraft:ore_abyssal_diamond",
+    "abyssalcraft:ore_abyssal_nitre",
+    "abyssalcraft:ore_pearlescent_coralium",
+    "abyssalcraft:ore_liquified_coralium"
+  ],
+  "step": "underground_ores"
+}

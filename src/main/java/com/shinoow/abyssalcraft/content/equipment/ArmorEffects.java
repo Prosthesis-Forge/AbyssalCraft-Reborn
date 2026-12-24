@@ -7,7 +7,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 
 /** Server-authoritative legacy armor potion effects. */
@@ -16,7 +16,7 @@ public final class ArmorEffects {
     private ArmorEffects() {}
 
     public static void tick(ServerPlayer player) {
-        if (!ContentConfigMatrix.armorPotionEffects()) return;
+        if (!ACConfig.armorPotionEffects.get()) return;
         apply(player, player.getItemBySlot(EquipmentSlot.HEAD), true);
         apply(player, player.getItemBySlot(EquipmentSlot.FEET), false);
     }
@@ -28,7 +28,7 @@ public final class ArmorEffects {
         } else if (!helmet && id.equals("abyssalnite_boots")) {
             player.addEffect(MobEffectCompat.vanillaEffect(MobEffects.MOVEMENT_SPEED, 20, 0));
         } else if (helmet && id.equals("plated_coralium_helmet")) {
-            if (player.level().dimension().equals(Level.OVERWORLD) || ContentConfigMatrix.nightVisionEverywhere()) {
+            if (player.level().dimension().equals(Level.OVERWORLD) || ACConfig.nightVisionEverywhere.get()) {
                 player.addEffect(MobEffectCompat.vanillaEffect(MobEffects.NIGHT_VISION, 260, 0));
             }
         } else if (!helmet && id.equals("plated_coralium_boots")) {

@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:structure",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.graveyard.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:graveyard",
+      "text": "necronomicon.text.wip",
+      "title": "gui.abyssalcraft.necronomicon.entry.graveyard.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/structures/graveyard.png"
+      ],
+      "title": "gui.abyssalcraft.necronomicon.entry.graveyard.title"
+    }
+  ],
+  "sortnum": 64
+}

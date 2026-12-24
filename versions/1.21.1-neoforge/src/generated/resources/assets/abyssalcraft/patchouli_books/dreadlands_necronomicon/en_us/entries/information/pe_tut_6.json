@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.pe_tut_6.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:pe_tut_6",
+      "text": "necronomicon.text.pe.6",
+      "title": "gui.abyssalcraft.necronomicon.entry.pe_tut_6.title"
+    }
+  ],
+  "sortnum": 254
+}

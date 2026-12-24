@@ -1,0 +1,23 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:plated_coralium_boots": 1
+  },
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_boots.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_plated_coralium_boots",
+      "text": "necronomicon.text.crafting.corbootsp",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_boots.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:plated_coralium_boots",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_plated_coralium_boots.title"
+    }
+  ],
+  "sortnum": 101
+}

@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:recipe",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_energy_depositioner_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_energy_depositioner_2",
+      "text": "necronomicon.text.crafting.energydepositioner.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_energy_depositioner_2.title"
+    }
+  ],
+  "sortnum": 248
+}

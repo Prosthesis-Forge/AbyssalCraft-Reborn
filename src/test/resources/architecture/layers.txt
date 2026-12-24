@@ -2,7 +2,7 @@
 # lower layers. Modules of an open layer may also use each other, those of a closed layer may not.
 # A pattern is a package relative to com.shinoow.abyssalcraft: "pkg" is that package alone, "pkg.." its subtree,
 # "<root>" the root package. A class pattern wins over a package, a longer package over a shorter one.
-# The entry hands the data generation event to the generators; the runtime fixture compares loaded recipes with them.
+# The entry hands the data generation event to the generators.
 
 layer 0 open foundation
   platform              platform
@@ -13,6 +13,7 @@ layer 0 open foundation
   platform.data         platform.data
   platform.network      platform.network
   platform.datagen      platform.datagen
+  core.datagen          core.datagen
   platform.client       platform.client..
   platform.mixin        platform.mixin platform.mixin.client
   core                  core
@@ -75,6 +76,5 @@ layer 6 open outer
 not-data platform.data
 client-only compat.jei..
 
-# The entry hands the data generation event to the generators; the runtime fixture compares loaded recipes with them.
+# The entry hands the data generation event to the generators.
 data-wiring platform.ModEntrypoint
-data-wiring dev.validation.server.ServerRuntimeDataFixture

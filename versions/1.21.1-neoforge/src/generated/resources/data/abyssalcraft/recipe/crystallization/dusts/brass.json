@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/brass"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "tag": "c:dusts/brass"
+  },
+  "result": {
+    "count": 3,
+    "id": "abyssalcraft:crystal_copper"
+  },
+  "secondary_result": {
+    "count": 2,
+    "id": "abyssalcraft:crystal_zinc"
+  },
+  "time": 200
+}

@@ -17,7 +17,7 @@ public final class ClientVars {
 
     public static final int VERSION = 3;
     public static final int FIELD_COUNT = 94;
-    public static final int CRYSTAL_COLOR_COUNT = 26;
+    public static final int CRYSTAL_COLOR_COUNT = 28;
 
     private static final Gson GSON = new Gson();
     private static final Map<String, Field> CONTRACT_FIELDS = contractFields();
@@ -121,7 +121,8 @@ public final class ClientVars {
         crystalColors = new String[] {"0xD9D9D9", "0xF3CC3E", "0xF6FF00", "0x3D3D36", "0x00ffcc",
             "16777215", "16777215", "0x996A18", "0xD9D9D9", "0x1500FF", "0x19FC00", "0xFF0000",
             "0x4a1c89", "0x00FFEE", "0x880101", "0xFFCC00", "0x666666", "0xD9D9D9", "0xD9D9D9",
-            "0x666666", "0xD9D8D9", "16777215", "0xD7D8D9", "16777215", "0xD7D8D9", "0xD9D9D9"};
+            "0x666666", "0xD9D8D9", "16777215", "0xD7D8D9", "16777215", "0xD7D8D9", "0xD9D9D9", "0xD67C55",
+            "0xD9D9D9"};
         abyssalWastelandR = 0;
         abyssalWastelandG = 105;
         abyssalWastelandB = 45;
@@ -254,7 +255,7 @@ public final class ClientVars {
 
     private void validate() {
         if (crystalColors == null || crystalColors.length != CRYSTAL_COLOR_COUNT) {
-            throw new IllegalArgumentException("crystalColors must contain exactly 26 entries");
+            throw new IllegalArgumentException("crystalColors must contain exactly " + CRYSTAL_COLOR_COUNT + " entries");
         }
         for (int index = 0; index < crystalColors.length; index++) {
             decodeColor(crystalColors[index], "crystalColors[" + index + "]");

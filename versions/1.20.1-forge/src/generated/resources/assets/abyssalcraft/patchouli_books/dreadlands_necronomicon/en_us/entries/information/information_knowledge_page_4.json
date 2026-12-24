@@ -1,0 +1,17 @@
+{
+  "advancement": "abyssalcraft:research/always_locked",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.information_knowledge_page_4.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:information_knowledge_page_4",
+      "text": "necronomicon.text.knowledge.aklo",
+      "title": "gui.abyssalcraft.necronomicon.entry.information_knowledge_page_4.title"
+    }
+  ],
+  "secret": true,
+  "sortnum": 313
+}

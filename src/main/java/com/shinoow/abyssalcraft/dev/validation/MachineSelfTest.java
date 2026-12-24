@@ -16,13 +16,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagMenu;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
-import com.shinoow.abyssalcraft.content.material.MaterialItems;
 import com.shinoow.abyssalcraft.content.material.MachineContentItems;
 import com.shinoow.abyssalcraft.core.menu.MachineResultSlot;
 import com.shinoow.abyssalcraft.content.machine.crystallizer.CrystallizerBlockEntity;
@@ -50,13 +50,13 @@ public final class MachineSelfTest {
     public static void run(HolderLookup.Provider registries) {
         ItemStack bag = new ItemStack(CrystalBagItems.SMALL.get());
         NonNullList<ItemStack> contents = NonNullList.withSize(18, ItemStack.EMPTY);
-        contents.set(0, new ItemStack(MaterialItems.CRYSTALS.get(3).get(), 2));
-        contents.set(1, new ItemStack(MaterialItems.CRYSTALS.get(3).get(), 3));
+        contents.set(0, new ItemStack(Crystals.element("carbon").crystal().get(), 2));
+        contents.set(1, new ItemStack(Crystals.element("carbon").crystal().get(), 3));
         testContainerSnapshotReplacement(registries);
 
         CrystalBagStorage.save(bag, contents, registries);
 
-        CountedIngredient fiveShards = new CountedIngredient(Ingredient.of(MaterialItems.CRYSTALS.get(3).get()), 5);
+        CountedIngredient fiveShards = new CountedIngredient(Ingredient.of(Crystals.element("carbon").crystal().get()), 5);
         require(CrystalBagStorage.canConsume(bag, List.of(fiveShards), registries), "bag simulation failed");
         require(CrystalBagStorage.consume(bag, List.of(fiveShards), registries), "bag commit failed");
         require(CrystalBagStorage.load(bag, registries).stream().allMatch(ItemStack::isEmpty), "bag did not consume across slots");
@@ -82,7 +82,7 @@ public final class MachineSelfTest {
         require(MachineItemCompat.craftingRemainder(usedGem).isEmpty(),
             "spent transmutation gem returned from the machine");
         require(CrystallizerBlockEntity.fuelBurnTime(new ItemStack(
-            com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks.CLUSTERS.get(3).get())) == 1800,
+            Crystals.element("carbon").cluster().get())) == 1800,
             "carbon crystal cluster fuel mismatch");
         ItemStack liquidCoraliumBucket = new ItemStack(ModFluids.CORALIUM.bucket());
         require(MachineItemCompat.fluidAmount(liquidCoraliumBucket, ACRef.id("liquid_coralium")) == 1000,
@@ -178,11 +178,11 @@ public final class MachineSelfTest {
         Inventory bagInventory = new Inventory(null);
         bagInventory.selected = 0;
         bagInventory.setItem(0, new ItemStack(CrystalBagItems.SMALL.get()));
-        bagInventory.setItem(9, new ItemStack(MaterialItems.CRYSTALS.get(3).get()));
+        bagInventory.setItem(9, new ItemStack(Crystals.element("carbon").crystal().get()));
         SimpleContainer bagContents = new SimpleContainer(18);
         CrystalBagMenu bagMenu = new CrystalBagMenu(4, bagInventory, bagContents, InteractionHand.MAIN_HAND);
-        require(bagMenu.quickMoveStack(null, 18).is(MaterialItems.CRYSTALS.get(3).get())
-            && bagContents.getItem(0).is(MaterialItems.CRYSTALS.get(3).get()),
+        require(bagMenu.quickMoveStack(null, 18).is(Crystals.element("carbon").crystal().get())
+            && bagContents.getItem(0).is(Crystals.element("carbon").crystal().get()),
             "crystal bag shift-click did not route a crystal");
         require(bagMenu.quickMoveStack(null, 45).isEmpty()
             && bagInventory.getItem(0).is(CrystalBagItems.SMALL.get()),

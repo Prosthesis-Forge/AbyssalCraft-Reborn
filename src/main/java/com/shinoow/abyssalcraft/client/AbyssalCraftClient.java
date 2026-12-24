@@ -19,10 +19,9 @@ import com.shinoow.abyssalcraft.content.spell.client.SpellbookScreen;
 import com.shinoow.abyssalcraft.core.config.client.ACConfigScreen;
 import com.shinoow.abyssalcraft.content.ritual.client.ClientRitualEffects;
 import com.shinoow.abyssalcraft.core.client.hud.ClientVarsManager;
-import com.shinoow.abyssalcraft.content.material.MaterialItems;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
-import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlockEntity;
 import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStands;
@@ -84,19 +83,12 @@ public final class AbyssalCraftClient {
 
     /** Crystals share one grey texture; each element colours it. */
     private static void registerColors() {
-        for (int i = 0; i < MaterialItems.CRYSTAL_ELEMENTS.length; i++) {
-            int colorIndex = i;
+        for (int index = 0; index < Crystals.ELEMENTS.size(); index++) {
+            Crystals.Element element = Crystals.ELEMENTS.get(index);
+            int colorIndex = index;
             ClientColorCompat.queueDynamic(() -> ClientVarsManager.get().crystalColor(colorIndex),
-                MaterialItems.CRYSTALS.get(i), MaterialItems.CRYSTAL_SHARDS.get(i), MaterialItems.CRYSTAL_FRAGMENTS.get(i),
-                CrystalClusterBlocks.CLUSTERS.get(i));
-            ClientColorCompat.queueDynamicBlocks(() -> ClientVarsManager.get().crystalColor(colorIndex),
-                CrystalClusterBlocks.CLUSTERS.get(i));
-        }
-        for (int i = 0; i < MaterialItems.MACHINE_COMPAT_ELEMENTS.length; i++) {
-            int color = MaterialItems.MACHINE_COMPAT_COLORS[i];
-            ClientColorCompat.queue(color, MaterialItems.MACHINE_COMPAT_CRYSTALS.get(i),
-                MaterialItems.MACHINE_COMPAT_SHARDS.get(i), CrystalClusterBlocks.MACHINE_COMPAT_CLUSTERS.get(i));
-            ClientColorCompat.queueBlocks(color, CrystalClusterBlocks.MACHINE_COMPAT_CLUSTERS.get(i));
+                element.crystal(), element.shard(), element.fragment(), element.cluster());
+            ClientColorCompat.queueDynamicBlocks(() -> ClientVarsManager.get().crystalColor(colorIndex), element.cluster());
         }
         ClientColorCompat.queue(0x910000, DecoBlocks.DREADLANDS_GRASS);
         ClientColorCompat.queueBlocks(0x910000, DecoBlocks.DREADLANDS_GRASS);

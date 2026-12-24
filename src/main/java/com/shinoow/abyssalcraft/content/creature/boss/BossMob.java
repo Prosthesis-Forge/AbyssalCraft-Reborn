@@ -34,7 +34,7 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
+
 
 /** One of the four bosses with a health bar. */
 public class BossMob extends ACBossMob implements GeoEntity {
@@ -76,7 +76,7 @@ public class BossMob extends ACBossMob implements GeoEntity {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide() || !ContentConfigMatrix.showBossDialogs()) return;
+        if (level().isClientSide() || !ACConfig.showBossDialogs.get()) return;
         int phase = getTarget() == null ? 0 : getHealth() <= getMaxHealth() * 0.5F ? 2 : 1;
         if (phase > dialogPhase) {
             dialogPhase = phase;
@@ -99,7 +99,7 @@ public class BossMob extends ACBossMob implements GeoEntity {
         tickLegacyDeathEffects((ServerLevel) level(), acDeathTime);
         tickACDeath(acDeathTime);
         if (acDeathTime >= duration && !isRemoved()) {
-            if (ContentConfigMatrix.showBossDialogs()) broadcastDialog("defeated");
+            if (ACConfig.showBossDialogs.get()) broadcastDialog("defeated");
             level().broadcastEntityEvent(this, (byte) 60);
             remove(Entity.RemovalReason.KILLED);
         }

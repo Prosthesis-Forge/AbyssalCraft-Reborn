@@ -1,0 +1,15 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "abyssalcraft:dreadlands",
+    "abyssalcraft:dreadlands_forest",
+    "abyssalcraft:dreadlands_mountains",
+    "abyssalcraft:dreadlands_ocean"
+  ],
+  "features": [
+    "abyssalcraft:ore_dreadlands_abyssalnite",
+    "abyssalcraft:ore_dreaded_abyssalnite",
+    "abyssalcraft:ore_elysian_stone"
+  ],
+  "step": "underground_ores"
+}

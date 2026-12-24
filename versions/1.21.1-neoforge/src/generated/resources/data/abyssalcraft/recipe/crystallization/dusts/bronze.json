@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/bronze"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "tag": "c:dusts/bronze"
+  },
+  "result": {
+    "count": 3,
+    "id": "abyssalcraft:crystal_copper"
+  },
+  "secondary_result": {
+    "id": "abyssalcraft:crystal_tin"
+  },
+  "time": 200
+}

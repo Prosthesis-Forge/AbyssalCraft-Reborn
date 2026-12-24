@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 64,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_carbon"
+      }
+    }
+  ],
+  "result": {
+    "id": "minecraft:diamond"
+  }
+}

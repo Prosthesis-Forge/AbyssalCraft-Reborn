@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:progression",
+  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.pe_upgrading_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:pe_upgrading_1",
+      "text": "necronomicon.text.peupgrading.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.pe_upgrading_1.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/pe/rings.png"
+      ],
+      "title": "gui.abyssalcraft.necronomicon.entry.pe_upgrading_1.title"
+    }
+  ],
+  "sortnum": 320
+}

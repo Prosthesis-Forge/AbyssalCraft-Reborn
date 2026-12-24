@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.yog_sothoth_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:yog_sothoth_2",
+      "text": "necronomicon.text.yog-sothoth.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.yog_sothoth_2.title"
+    }
+  ],
+  "sortnum": 6
+}

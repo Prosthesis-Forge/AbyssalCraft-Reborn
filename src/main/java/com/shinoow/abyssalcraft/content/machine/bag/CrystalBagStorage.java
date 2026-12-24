@@ -1,14 +1,12 @@
 package com.shinoow.abyssalcraft.content.machine.bag;
 
 import java.util.List;
-import java.util.function.Supplier;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import com.shinoow.abyssalcraft.content.material.MaterialItems;
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
@@ -25,16 +23,7 @@ public final class CrystalBagStorage {
     }
 
     public static boolean isCrystal(ItemStack stack) {
-        return contains(MaterialItems.CRYSTALS, stack)
-            || contains(MaterialItems.CRYSTAL_SHARDS, stack)
-            || contains(MaterialItems.CRYSTAL_FRAGMENTS, stack);
-    }
-
-    private static boolean contains(List<? extends Supplier<? extends Item>> items, ItemStack stack) {
-        for (Supplier<? extends Item> item : items) {
-            if (stack.is(item.get())) return true;
-        }
-        return false;
+        return Crystals.isLoose(stack);
     }
 
     public static NonNullList<ItemStack> load(ItemStack bag, HolderLookup.Provider registries) {

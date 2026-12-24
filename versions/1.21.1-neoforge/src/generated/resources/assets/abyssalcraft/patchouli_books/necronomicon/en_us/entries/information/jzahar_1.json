@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.jzahar_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:jzahar_1",
+      "text": "necronomicon.text.jzahar.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.jzahar_1.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/j-zahar.png"
+      ],
+      "title": "gui.abyssalcraft.necronomicon.entry.jzahar_1.title"
+    }
+  ],
+  "sortnum": 13
+}

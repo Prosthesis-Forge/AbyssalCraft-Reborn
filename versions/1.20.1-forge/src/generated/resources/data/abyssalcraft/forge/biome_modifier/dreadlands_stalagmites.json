@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "abyssalcraft:dreadlands",
+    "abyssalcraft:dreadlands_forest",
+    "abyssalcraft:dreadlands_mountains",
+    "abyssalcraft:dreadlands_ocean"
+  ],
+  "features": [
+    "abyssalcraft:dreadlands_stalagmite"
+  ],
+  "step": "surface_structures"
+}

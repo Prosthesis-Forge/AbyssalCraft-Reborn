@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/zinc"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:ingots/zinc"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_zinc"
+  },
+  "time": 200
+}

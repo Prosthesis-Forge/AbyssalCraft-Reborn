@@ -187,7 +187,7 @@ public final class GameHooksCompat {
     private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!event.getEntity().isShiftKeyDown()) return;
         if (event.getLevel().getBlockState(event.getPos()).getBlock() instanceof InteractiveBlockCompat block
-                && block.bypassesInteractionWhileSneaking()) {
+                && block.skipsInteractionWhileSneaking()) {
             event.setCanceled(true);
         }
     }

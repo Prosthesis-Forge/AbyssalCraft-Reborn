@@ -23,8 +23,6 @@ public final class JEIAutomationCatalog {
         "abyssalcraft:coralium_gem_cluster_6", "abyssalcraft:coralium_gem_cluster_7",
         "abyssalcraft:coralium_gem_cluster_8", "abyssalcraft:coralium_gem_cluster_9",
         "abyssalcraft:coralium_pearl", "abyssalcraft:transmutation_gem", "abyssalcraft:chunk_of_coralium");
-    public static final Set<String> RENDING_RECIPES = Set.of(
-        "rending_abyssal", "rending_dread", "rending_omothol", "rending_shadow");
     public static final Set<String> DATA_RECIPE_TYPES = Set.of(
         "crystallization", "materialization", "transmutation", "anvil_forging", "rending");
 

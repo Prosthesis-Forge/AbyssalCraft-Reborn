@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:material",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.material_abyssalnite_stone_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:material_abyssalnite_stone_2",
+      "text": "necronomicon.text.materials.abyssalnitestone.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.material_abyssalnite_stone_2.title"
+    }
+  ],
+  "sortnum": 114
+}

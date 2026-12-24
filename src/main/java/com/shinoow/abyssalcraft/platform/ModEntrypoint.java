@@ -4,14 +4,14 @@ import com.shinoow.abyssalcraft.AbyssalCraft;
 import com.shinoow.abyssalcraft.client.AbyssalCraftClient;
 import com.shinoow.abyssalcraft.client.ClientItemProperties;
 import com.shinoow.abyssalcraft.client.render.ACEntityRenderers;
+import com.shinoow.abyssalcraft.content.data.ModData;
 import com.shinoow.abyssalcraft.content.ModRegistries;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest;
 import com.shinoow.abyssalcraft.content.world.client.ACDimensionSkies;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.dev.data.ACDataGenerators;
+import com.shinoow.abyssalcraft.dev.data.SelfTests;
 import com.shinoow.abyssalcraft.platform.client.ClientColorCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientItemPropertiesCompat;
@@ -23,7 +23,7 @@ import com.shinoow.abyssalcraft.platform.compat.IMCCompat;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnCandidateCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
-import com.shinoow.abyssalcraft.platform.datagen.DataGenCompat;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.dev.CommandCompat;
 import com.shinoow.abyssalcraft.platform.dev.EntityCatalogValidationCompat;
 import com.shinoow.abyssalcraft.platform.dev.WorldgenServerValidationCompat;
@@ -66,7 +66,6 @@ public final class ModEntrypoint {
         ModRegistries.ALL.forEach(registrar -> registrar.attach(modBus));
         AbyssalCraft.init();
         LifecycleCompat.onSetup(modBus, AbyssalCraft::setup);
-        LifecycleCompat.onServerStarted(server -> NecronomiconPageManifest.bootstrap(server.registryAccess()));
         PotionBrewingCompat.attach(modBus);
         MachineCapabilityCompat.attach(modBus);
         MenuHostCapabilityCompat.attach(modBus);
@@ -80,7 +79,7 @@ public final class ModEntrypoint {
         SpawnPlacementCompat.attach(modBus);
         ACNetwork.bootstrap(modBus);
         PlayerDataCompat.bootstrap(modBus);
-        EnchantmentCompat.bootstrap(modBus);
+        EnchantmentCompat.attach(modBus);
         GameHooksCompat.attach();
         IMCCompat.attach(modBus);
         SpawnCandidateCompat.attach();
@@ -88,7 +87,10 @@ public final class ModEntrypoint {
         WorldgenServerValidationCompat.attach();
         RitualTaskCompat.attach();
         CommandCompat.attach();
-        DataGenCompat.register(modBus, ACDataGenerators::gather);
+        Datagen.attach(modBus, () -> {
+            ModData.register();
+            SelfTests.register();
+        });
         if (Platform.isPhysicalClient()) {
             AbyssalCraftClient.init();
             ClientItemPropertiesCompat.attach(modBus, ClientItemProperties::register);

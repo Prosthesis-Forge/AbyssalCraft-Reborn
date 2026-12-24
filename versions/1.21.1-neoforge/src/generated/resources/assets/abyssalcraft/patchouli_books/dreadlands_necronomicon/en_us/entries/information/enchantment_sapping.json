@@ -1,0 +1,20 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "minecraft:enchanted_book",
+  "name": "gui.abyssalcraft.necronomicon.entry.enchantment_sapping.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:enchantment_sapping",
+      "text": "necronomicon.text.enchantment.sapping",
+      "title": "gui.abyssalcraft.necronomicon.entry.enchantment_sapping.title"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:enchanted_book",
+      "title": "gui.abyssalcraft.necronomicon.entry.enchantment_sapping.title"
+    }
+  ],
+  "sortnum": 279
+}

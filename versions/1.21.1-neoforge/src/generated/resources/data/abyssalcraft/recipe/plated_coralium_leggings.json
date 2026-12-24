@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:coralium_plate"
+    },
+    "%": {
+      "item": "abyssalcraft:refined_coralium_leggings"
+    },
+    "&": {
+      "item": "abyssalcraft:refined_coralium_ingot"
+    }
+  },
+  "pattern": [
+    "#%#",
+    "& &",
+    "& &"
+  ],
+  "result": {
+    "id": "abyssalcraft:plated_coralium_leggings"
+  }
+}

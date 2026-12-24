@@ -2,8 +2,7 @@ package com.shinoow.abyssalcraft.content.ritual.client;
 
 import java.util.List;
 
-import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
-import com.shinoow.abyssalcraft.content.material.MaterialItems;
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.ritual.item.BookOfManyFacesMenu;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
@@ -72,10 +71,11 @@ public final class BookOfManyFacesScreen extends AbstractContainerScreen<BookOfM
     }
 
     private static ItemStack crystalForSize(int size) {
+        Crystals.Element iron = Crystals.element("iron");
         return switch (size) {
-            case 1 -> new ItemStack(MaterialItems.CRYSTALS.get(0).get());
-            case 2 -> new ItemStack(CrystalClusterBlocks.CLUSTERS.get(0).get());
-            default -> new ItemStack(MaterialItems.CRYSTAL_SHARDS.get(0).get());
+            case 1 -> new ItemStack(iron.crystal().get());
+            case 2 -> new ItemStack(iron.cluster().get());
+            default -> new ItemStack(iron.shard().get());
         };
     }
 

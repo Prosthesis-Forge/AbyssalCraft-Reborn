@@ -38,7 +38,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
+
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.creature.misc.BlackHole;
 import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
@@ -290,7 +290,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
 
     private void tickFourthWallDialog() {
         if (creativeDialogCooldown > 0 || !fourthWallDialogEnabled(
-            ContentConfigMatrix.showBossDialogs(), ACConfig.jzaharBreaksFourthWall.get())) return;
+            ACConfig.showBossDialogs.get(), ACConfig.jzaharBreaksFourthWall.get())) return;
         Player player = level().getNearestPlayer(this, 5.0D);
         if (player == null || !player.isCreative()) return;
         creativeDialogCooldown = 1200;

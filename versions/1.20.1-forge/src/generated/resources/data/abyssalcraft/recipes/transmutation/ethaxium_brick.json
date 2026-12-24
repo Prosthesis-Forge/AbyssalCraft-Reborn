@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.0,
+  "input": {
+    "item": "abyssalcraft:ethaxium_brick"
+  },
+  "result": {
+    "item": "abyssalcraft:ethaxium"
+  },
+  "time": 200
+}

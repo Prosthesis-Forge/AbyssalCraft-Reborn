@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ores/abyssalnite"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "tag": "c:ores/abyssalnite"
+  },
+  "result": {
+    "count": 2,
+    "id": "abyssalcraft:crystal_abyssalnite"
+  },
+  "time": 200
+}

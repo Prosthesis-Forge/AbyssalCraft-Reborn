@@ -5,14 +5,15 @@ import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Client request to consume a displayed Necronomicon leaf page; the server validates the manifest entry. */
+/** Client request to consume a displayed Necronomicon leaf page; the server checks that the player may read the page. */
 public final class NecronomiconPageActionMessage implements NetworkChannel.ACPacket {
 
     private final ResourceLocation pageId;
@@ -36,7 +37,7 @@ public final class NecronomiconPageActionMessage implements NetworkChannel.ACPac
             return;
         }
         int bookType = heldBookType(player);
-        NecronomiconPageManifest.findActionable(pageId).filter(page -> canRead(player, page, bookType))
+        NecronomiconPages.find(pageId).filter(page -> canRead(player, page, bookType))
             .ifPresent(page -> KnowledgeHooks.onPageStudied(player, page.id().toString()));
     }
 
@@ -50,18 +51,18 @@ public final class NecronomiconPageActionMessage implements NetworkChannel.ACPac
         return stack.getItem() instanceof NecronomiconItem book ? book.bookType() : -1;
     }
 
-    private static boolean canRead(ServerPlayer player, NecronomiconPageManifest.PageEntry page, int bookType) {
-        if (!NecronomiconPageManifest.isAvailableForBook(page, bookType)) {
+    private static boolean canRead(ServerPlayer player, NecronomiconPage page, int bookType) {
+        if (!page.isIn(bookType)) {
             return false;
         }
         if (DimensionDataRegistry.instance().requiredBookType(player.level().dimension()).stream()
                 .noneMatch(required -> bookType >= required)) {
             return false;
         }
-        if (page.researchId() == null) {
+        if (page.research() == null) {
             return true;
         }
         NecroData data = NecroData.of(player);
-        return data.hasAllKnowledge() || data.knows(KnowledgeTopic.RESEARCH, page.researchId().toString());
+        return data.hasAllKnowledge() || data.knows(KnowledgeTopic.RESEARCH, page.research().toString());
     }
 }

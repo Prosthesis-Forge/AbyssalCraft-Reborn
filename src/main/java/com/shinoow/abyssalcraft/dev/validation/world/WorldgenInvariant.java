@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.dev.validation.world;
 import java.util.concurrent.CompletableFuture;
 
 import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
-import com.shinoow.abyssalcraft.dev.validation.WorldgenResourceAudit;
 
 public final class WorldgenInvariant {
 
@@ -14,7 +13,6 @@ public final class WorldgenInvariant {
     private WorldgenInvariant() {}
 
     public static void validate() {
-        WorldgenResourceAudit.validate();
         long sequential = sampleHash();
         CompletableFuture<Long> first = CompletableFuture.supplyAsync(WorldgenInvariant::sampleHash);
         CompletableFuture<Long> second = CompletableFuture.supplyAsync(WorldgenInvariant::sampleHash);

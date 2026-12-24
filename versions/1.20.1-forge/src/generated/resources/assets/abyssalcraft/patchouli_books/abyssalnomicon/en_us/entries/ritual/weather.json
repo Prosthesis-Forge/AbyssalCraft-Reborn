@@ -1,0 +1,14 @@
+{
+  "category": "abyssalcraft:ritual",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.ritual.weather.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:manifest",
+      "id": "weather",
+      "kind": "ritual",
+      "page": "abyssalcraft:ritual/weather"
+    }
+  ],
+  "sortnum": 353
+}

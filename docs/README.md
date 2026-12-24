@@ -26,7 +26,7 @@
 | [config.md](config.md) | 全部配置项与默认值 |
 | [integration.md](integration.md) | 必需与可选联动、插件接口、数据包扩展点 |
 
-`validation/` 存放校验脚本使用的数据和美术资产目录，不是设计文档。
+`validation/` 存放美术资产目录，不是设计文档。
 
 ## 约定
 

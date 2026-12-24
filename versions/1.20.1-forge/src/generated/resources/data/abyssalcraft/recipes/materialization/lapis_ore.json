@@ -1,0 +1,26 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 7,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_silica"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_sulfur"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_magnesia"
+      }
+    }
+  ],
+  "result": {
+    "item": "minecraft:lapis_ore"
+  }
+}

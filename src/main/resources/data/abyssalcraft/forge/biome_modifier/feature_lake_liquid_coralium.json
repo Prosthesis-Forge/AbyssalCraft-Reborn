@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": ["abyssalcraft:abyssal_swamp"],
-  "features": ["abyssalcraft:lake_liquid_coralium"],
-  "step": "lakes"
-}

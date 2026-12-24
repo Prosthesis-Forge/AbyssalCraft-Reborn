@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:research/category/entity",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.defeat_any_entity",
+      "with": [
+        {
+          "extra": [
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.greaterdreadspawn"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.lesserdreadbeast"
+            }
+          ],
+          "translate": "entity.abyssalcraft.dreadguard"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "ac.research.elite_dread_mob"
+    }
+  }
+}

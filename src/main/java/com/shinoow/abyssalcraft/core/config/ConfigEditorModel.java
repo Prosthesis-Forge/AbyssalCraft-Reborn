@@ -24,7 +24,7 @@ public final class ConfigEditorModel {
         reload();
     }
 
-    static ConfigEditorModel headless() {
+    public static ConfigEditorModel headless() {
         return new ConfigEditorModel(true);
     }
 

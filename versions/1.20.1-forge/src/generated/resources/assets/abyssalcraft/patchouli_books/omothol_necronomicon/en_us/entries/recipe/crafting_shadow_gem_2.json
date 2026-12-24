@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:recipe",
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_shadow_gem_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_shadow_gem_2",
+      "text": "necronomicon.text.crafting.shadowgem.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_shadow_gem_2.title"
+    }
+  ],
+  "sortnum": 53
+}

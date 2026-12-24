@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "item": "abyssalcraft:dreadium_ingot"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_dreadium"
+  },
+  "time": 200
+}

@@ -100,7 +100,7 @@ public final class SacrificialAltarBlock extends TieredEnergyBlock {
     }
 
     @Override
-    protected boolean skipsInteractionWhileSneaking() {
+    public boolean skipsInteractionWhileSneaking() {
         return true;
     }
 }

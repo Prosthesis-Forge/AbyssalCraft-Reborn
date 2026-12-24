@@ -1,0 +1,25 @@
+{
+  "parent": "abyssalcraft:research/category/dimension",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.visit_dimension",
+      "with": [
+        {
+          "translate": "dimension.abyssalcraft.dreadlands"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "ac.research.dreadlands"
+    }
+  }
+}

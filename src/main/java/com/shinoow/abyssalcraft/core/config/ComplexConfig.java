@@ -163,7 +163,7 @@ public final class ComplexConfig {
         return Set.copyOf(result);
     }
 
-    static Map<ResourceLocation, DimensionBookMapping> parseDimensionMappings(List<? extends String> rows) {
+    public static Map<ResourceLocation, DimensionBookMapping> parseDimensionMappings(List<? extends String> rows) {
         Map<ResourceLocation, DimensionBookMapping> result = new HashMap<>();
         for (String row : rows) {
             String[] fields = row.split(";", 3);

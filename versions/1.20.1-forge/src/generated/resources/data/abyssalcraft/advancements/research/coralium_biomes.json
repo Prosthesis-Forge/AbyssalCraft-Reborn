@@ -1,0 +1,57 @@
+{
+  "parent": "abyssalcraft:research/category/biome",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.visit_any_biome",
+      "with": [
+        {
+          "extra": [
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.abyssal_plateau"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.abyssal_swamp"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.abyssal_wastelands"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.coralium_infested_swamp"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.coralium_lake"
+            }
+          ],
+          "translate": "biome.abyssalcraft.abyssal_desert"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "item": "minecraft:grass_block"
+    },
+    "title": {
+      "translate": "ac.research.coralium_biomes"
+    }
+  }
+}

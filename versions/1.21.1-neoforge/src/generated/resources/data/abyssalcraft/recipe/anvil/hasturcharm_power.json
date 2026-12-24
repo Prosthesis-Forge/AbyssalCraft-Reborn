@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "ritual_charm",
+  "input1": {
+    "item": "abyssalcraft:hasturcharm"
+  },
+  "input2": {
+    "item": "minecraft:gunpowder"
+  },
+  "price": 1,
+  "result": {
+    "id": "abyssalcraft:hasturcharm_power"
+  }
+}

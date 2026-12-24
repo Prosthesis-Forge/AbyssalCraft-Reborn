@@ -67,7 +67,7 @@ public class RitualPedestalBlock extends InteractiveBlockCompat implements Entit
     }
 
     @Override
-    protected boolean skipsInteractionWhileSneaking() {
+    public boolean skipsInteractionWhileSneaking() {
         return true;
     }
 }

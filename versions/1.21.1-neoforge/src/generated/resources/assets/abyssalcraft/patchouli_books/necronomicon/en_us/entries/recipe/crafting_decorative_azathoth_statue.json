@@ -1,0 +1,23 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:decorative_azathoth_statue": 1
+  },
+  "icon": "abyssalcraft:necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_azathoth_statue.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_decorative_azathoth_statue",
+      "text": "necronomicon.text.crafting.decorativeazathothstatue",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_azathoth_statue.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:decorative_azathoth_statue",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_azathoth_statue.title"
+    }
+  ],
+  "sortnum": 282
+}

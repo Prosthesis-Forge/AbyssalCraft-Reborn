@@ -9,17 +9,17 @@ const ROOT = path.resolve(__dirname, '..');
 const PROPERTIES = parseProperties(path.join(ROOT, 'gradle.properties'));
 const NODES = [
   {
-    id: '1.20.1-forge', loader: 'forge', minecraft: '1.20.1', metadata: 'META-INF/mods.toml',
+    id: '1.20.1-forge', script: 'build.gradle.kts', minecraft: '1.20.1', metadata: 'META-INF/mods.toml',
     otherMetadata: 'META-INF/neoforge.mods.toml', structure: 'data/abyssalcraft/structures/',
     otherStructure: 'data/abyssalcraft/structure/', dependencies: ['forge', 'minecraft', 'terrablender', 'geckolib'],
   },
   {
-    id: '1.21.1-neoforge', loader: 'neoforge', minecraft: '1.21.1', metadata: 'META-INF/neoforge.mods.toml',
+    id: '1.21.1-neoforge', script: 'build-neoforge.gradle.kts', minecraft: '1.21.1', metadata: 'META-INF/neoforge.mods.toml',
     otherMetadata: 'META-INF/mods.toml', structure: 'data/abyssalcraft/structure/',
     otherStructure: 'data/abyssalcraft/structures/', dependencies: ['neoforge', 'minecraft', 'terrablender', 'geckolib'],
   },
 ];
-const RELEASE_INPUTS = ['src/main/java', 'src/main/resources', 'src/main/generated', 'build.gradle.kts', 'build-neoforge.gradle.kts', 'gradle.properties'];
+const RELEASE_INPUTS = ['src/main/java', 'src/main/resources', 'gradle.properties'];
 const DEV_ONLY = [
   /^\.git(?:hub)?\//, /^\.idea\//, /^\.vscode\//, /^run\//, /^build\//, /^scripts\//, /^docs\//,
   /(?:^|\/)\.cache\//, /(?:^|\/)Thumbs\.db$/i, /(?:^|\/)desktop\.ini$/i, /(?:^|\/)\.DS_Store$/,
@@ -38,6 +38,10 @@ function walk(target) {
   const stat = fs.statSync(target);
   if (stat.isFile()) return [target];
   return fs.readdirSync(target, { withFileTypes: true }).flatMap(entry => walk(path.join(target, entry.name)));
+}
+
+function generatedResources(node) {
+  return path.join('versions', node.id, 'src', 'generated', 'resources');
 }
 
 function productionJar(node) {
@@ -85,15 +89,19 @@ if (licenseFiles.length === 0) {
   failures.push(`license: declared '${licenseDeclaration || '<missing>'}' but repository has no LICENSE/LICENCE/COPYING file`);
 }
 
-const inputFiles = RELEASE_INPUTS.flatMap(input => walk(path.join(ROOT, input)));
-const newestInput = inputFiles.reduce((newest, file) => fs.statSync(file).mtimeMs > fs.statSync(newest).mtimeMs ? file : newest);
+function newestInput(node) {
+  return [...RELEASE_INPUTS, generatedResources(node), node.script].flatMap(input => walk(path.join(ROOT, input)))
+    .reduce((newest, file) => fs.statSync(file).mtimeMs > fs.statSync(newest).mtimeMs ? file : newest);
+}
+
 const results = [];
 for (const node of NODES) {
   const jar = productionJar(node);
   if (!jar) continue;
   const jarStat = fs.statSync(jar);
-  if (jarStat.mtimeMs < fs.statSync(newestInput).mtimeMs) {
-    failures.push(`${node.id}: stale JAR ${path.relative(ROOT, jar)} older than ${path.relative(ROOT, newestInput)}`);
+  const newest = newestInput(node);
+  if (jarStat.mtimeMs < fs.statSync(newest).mtimeMs) {
+    failures.push(`${node.id}: stale JAR ${path.relative(ROOT, jar)} older than ${path.relative(ROOT, newest)}`);
   }
   if (!path.basename(jar).includes(`-${PROPERTIES['mod.version']}+${node.minecraft}.jar`)) {
     failures.push(`${node.id}: production JAR filename does not contain mod and Minecraft versions`);
@@ -124,6 +132,10 @@ for (const node of NODES) {
   const wrongStructures = zip.names.filter(name => name.startsWith(node.otherStructure) && name.endsWith('.nbt')).length;
   if (structures === 0) failures.push(`${node.id}: no structures in ${node.structure}`);
   if (wrongStructures !== 0) failures.push(`${node.id}: wrong structure directory contains ${wrongStructures} NBT files`);
+  const generatedRoot = path.join(ROOT, generatedResources(node));
+  const absent = walk(generatedRoot).map(file => path.relative(generatedRoot, file).replaceAll('\\', '/'))
+    .filter(name => !name.startsWith('.cache/') && !zip.entries.has(name));
+  if (absent.length) failures.push(`${node.id}: ${absent.length} generated files are not in the JAR, such as ${absent[0]}`);
   const devOnly = zip.names.filter(name => DEV_ONLY.some(pattern => pattern.test(name)));
   if (devOnly.length) failures.push(`${node.id}: dev-only JAR entries ${devOnly.slice(0, 8).join(', ')}`);
   const unresolvedModelLoaders = zip.names.filter(name => /^assets\/abyssalcraft\/models\/.+\.json$/.test(name))
@@ -136,11 +148,11 @@ for (const node of NODES) {
 }
 
 if (failures.length) {
-  console.error(`R8_RELEASE_JAR_AUDIT_FAILED failures=${failures.length}`);
+  console.error(`RELEASE_JAR_AUDIT_FAILED failures=${failures.length}`);
   failures.forEach(failure => console.error(`- ${failure}`));
   results.forEach(result => console.error(`- SHA256 ${result.node} ${result.sha256} ${result.jar}`));
   process.exitCode = 1;
 } else {
-  results.forEach(result => console.log(`R8_RELEASE_JAR_SHA256 node=${result.node} sha256=${result.sha256} jar=${result.jar}`));
-  console.log(`R8_RELEASE_JAR_AUDIT_OK nodes=${results.length} entries=${results.reduce((sum, result) => sum + result.entries, 0)} structures=${results.reduce((sum, result) => sum + result.structures, 0)}`);
+  results.forEach(result => console.log(`RELEASE_JAR_SHA256 node=${result.node} sha256=${result.sha256} jar=${result.jar}`));
+  console.log(`RELEASE_JAR_AUDIT_OK nodes=${results.length} entries=${results.reduce((sum, result) => sum + result.entries, 0)} structures=${results.reduce((sum, result) => sum + result.structures, 0)}`);
 }

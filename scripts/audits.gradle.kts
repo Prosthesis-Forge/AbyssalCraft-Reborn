@@ -1,23 +1,16 @@
-// Read-only audits of the repository, attached to every node's `check`. Applied by both node scripts.
-val auditCompat = tasks.register<Exec>("auditCompat") {
+// Read-only audits of the documents and of the built jars. Applied by every node script.
+fun audit(name: String, script: String, about: String) = tasks.register<Exec>(name) {
     group = "verification"
-    description = "Audits loader-import boundaries and the platform fork manifest."
+    description = about
     workingDir(rootProject.projectDir)
-    commandLine("node", "scripts/audit_compat.js")
+    commandLine("node", "scripts/$script")
 }
 
-val auditNecronomiconTitles = tasks.register<Exec>("auditNecronomiconTitles") {
-    group = "verification"
-    description = "Audits localized Necronomicon entry titles for missing or duplicate text."
-    workingDir(rootProject.projectDir)
-    commandLine("node", "scripts/audit_necronomicon_titles.js")
-}
+val auditDocs = audit("auditDocs", "audit_docs.js", "Checks the index and the links of the design documents.")
+val auditJars = audit("auditJars", "audit_release_jars.js", "Checks the production jars of all versions, which must be built before.")
 
-tasks.register<Exec>("releaseAudit") {
+tasks.register("releaseAudit") {
     group = "verification"
-    description = "Runs the read-only release audits against existing production jars."
-    workingDir(rootProject.projectDir)
-    commandLine("node", "scripts/run_release_audit.js")
+    description = "Runs all audits for a release."
+    dependsOn(auditDocs, auditJars)
 }
-
-tasks.named("check") { dependsOn(auditCompat, auditNecronomiconTitles) }

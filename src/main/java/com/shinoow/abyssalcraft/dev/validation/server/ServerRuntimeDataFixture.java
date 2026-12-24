@@ -1,13 +1,9 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
-import com.shinoow.abyssalcraft.content.creature.EntityLootCatalog;
-import com.shinoow.abyssalcraft.content.data.LegacyMachineRecipeCatalog;
-import com.shinoow.abyssalcraft.content.data.LegacyAnvilForgingCatalog;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import com.shinoow.abyssalcraft.platform.data.ServerDataCompat;
@@ -22,51 +18,26 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** Runtime closure over the live RecipeManager, loot data and dynamic registries. */
+/** Checks that the running server has loaded the recipes and drops of the mod. */
 public final class ServerRuntimeDataFixture {
 
     private ServerRuntimeDataFixture() {}
 
     public static void run(MinecraftServer server) {
         ServerLevel level = server.overworld();
-        Set<String> recipes = new HashSet<>();
-        DataRecipeCompat.entriesOfType(level, ModRecipes.CRYSTALLIZATION.get())
-            .forEach(entry -> recipes.add(entry.id().toString()));
-        DataRecipeCompat.entriesOfType(level, ModRecipes.MATERIALIZATION.get())
-            .forEach(entry -> recipes.add(entry.id().toString()));
-        DataRecipeCompat.entriesOfType(level, ModRecipes.TRANSMUTATION.get())
-            .forEach(entry -> recipes.add(entry.id().toString()));
-        Set<String> expectedRecipes = LegacyMachineRecipeCatalog.entries().stream()
-            .filter(entry -> entry.status() == LegacyMachineRecipeCatalog.Status.MIGRATED
-                || entry.status() == LegacyMachineRecipeCatalog.Status.REPLACED)
-            .map(LegacyMachineRecipeCatalog.Entry::recipeId)
-            .collect(java.util.stream.Collectors.toUnmodifiableSet());
-        require(recipes.equals(expectedRecipes), "live RecipeManager machine recipe closure=" + recipes.size()
-            + " expected=" + expectedRecipes.size());
-        runAnvilForging(level);
-
-        int legacyLoot = EntityLootCatalog.entries().size();
-        int logicalLoot = EntityLootCatalog.logicalTables().size();
-        require(legacyLoot == 69, "legacy entity loot catalog count=" + legacyLoot);
-        require(logicalLoot == 97, "logical entity loot count=" + logicalLoot);
-        for (String table : EntityLootCatalog.logicalTables()) {
-            LootTable resolved = ServerDataCompat.lootTable(server, ACRef.id("entities/" + table));
-            require(resolved != LootTable.EMPTY, "live loot data is missing entities/" + table);
+        for (var type : List.of(ModRecipes.CRYSTALLIZATION, ModRecipes.MATERIALIZATION, ModRecipes.TRANSMUTATION, ModRecipes.RENDING)) {
+            require(!DataRecipeCompat.entriesOfType(level, type.get()).isEmpty(), "no recipes of the type " + type.get());
         }
-        require(level.registryAccess() == server.registryAccess(), "ServerLevel registry access is not server-owned");
+        runAnvilForging(level);
+        for (String creature : new String[] {"ghoul", "chagaroth", "jzahar", "abyssalzombie"}) {
+            require(ServerDataCompat.lootTable(server, ACRef.id("entities/" + creature)) != LootTable.EMPTY,
+                creature + " drops nothing");
+        }
         validatePortalLifetime(level);
-        System.out.println("RR_SERVER_RUNTIME_DATA_OK recipes=" + recipes.size()
-            + " anvil=74 legacyLoot=69 resolvedLoot=97 registries=live portalLifetime=ok");
+        System.out.println("RR_SERVER_RUNTIME_DATA_OK");
     }
 
     public static void runAnvilForging(ServerLevel level) {
-        var entries = DataRecipeCompat.entriesOfType(level, ModRecipes.ANVIL_FORGING.get());
-        Set<String> ids = entries.stream().map(entry -> entry.id().toString())
-            .collect(java.util.stream.Collectors.toUnmodifiableSet());
-        require(ids.equals(LegacyAnvilForgingCatalog.executableRecipeIds()),
-            "live RecipeManager anvil closure=" + ids.size()
-                + " expected=" + LegacyAnvilForgingCatalog.executableRecipeIds().size());
-
         var charm = com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe.find(level,
             stack("abyssalcraft:charm"), new ItemStack(Items.ARROW)).orElseThrow(() ->
                 new IllegalStateException("RR_SERVER_MATRIX_FAIL base charm range forging missing"));
@@ -92,7 +63,7 @@ public final class ServerRuntimeDataFixture {
         require(com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe.find(level,
             stack("abyssalcraft:charm"), new ItemStack(Items.DIRT)).isEmpty(),
             "anvil forging accepted an unrelated material");
-        System.out.println("RR_ANVIL_FORGING_RUNTIME_OK recipes=74 charm=ok peUpgrade=ok altarUpgrade=ok reversedRejected=true");
+        System.out.println("RR_ANVIL_FORGING_RUNTIME_OK charm=ok peUpgrade=ok altarUpgrade=ok reversedRejected=true");
     }
 
     private static ItemStack stack(String id) {

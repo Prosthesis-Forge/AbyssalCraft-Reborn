@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "necronomicon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:necronomicon"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "abyssalcraft:textures/block/darkstone.png",
+    "description": {
+      "translate": "advancements.abyssalcraft.necro.description"
+    },
+    "icon": {
+      "item": "abyssalcraft:necronomicon"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.necro.title"
+    }
+  },
+  "requirements": [
+    [
+      "necronomicon"
+    ]
+  ]
+}

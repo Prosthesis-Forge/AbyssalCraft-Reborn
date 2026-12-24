@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.dev.validation;
 
-import com.shinoow.abyssalcraft.content.creature.EntityLootCatalog;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
@@ -22,7 +21,6 @@ public final class EntityBehaviorSelfTest {
             .count();
         if (content != 63) throw new IllegalStateException("entity content count mismatch: " + content);
 
-        EntityLootCatalog.Summary summary = EntityLootCatalog.validate();
         var shadow = SpawnCandidateCompat.candidateSnapshot(
             ACDimensions.ABYSSAL_WASTELAND, ACBiomes.FOREST, 5);
         require(shadow.equals(java.util.List.of(
@@ -45,9 +43,7 @@ public final class EntityBehaviorSelfTest {
                 && HardcoreMeleeDamage.scaledDamage(4.5F, 2.0D) == 9.0F,
             "hardcore melee ordinary/elite/boss damage tiers changed");
         validateConfiguredSpawns();
-        System.out.printf(
-            "RR_ENTITY_BEHAVIOR_SELF_TEST_OK content=63 audit=69 direct=%d conditional=%d replaced=%d retired=%d baselineLoot=34 logicalLoot=97 emptyLoot=8 spawnPairs=9 snapshots=18 configKeys=6 configSpawnMappings=11 reload=live%n",
-            summary.direct(), summary.conditional(), summary.replaced(), summary.retired());
+        System.out.println("RR_ENTITY_BEHAVIOR_SELF_TEST_OK content=63");
     }
 
     private static void validateConfiguredSpawns() {

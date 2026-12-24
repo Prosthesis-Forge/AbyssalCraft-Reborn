@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.3,
+  "input": {
+    "item": "abyssalcraft:anti_beef"
+  },
+  "result": {
+    "id": "minecraft:cooked_beef"
+  },
+  "time": 200
+}

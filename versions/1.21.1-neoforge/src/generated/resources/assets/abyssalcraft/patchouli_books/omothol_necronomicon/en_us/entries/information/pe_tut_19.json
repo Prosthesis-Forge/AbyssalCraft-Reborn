@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.pe_tut_19.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:pe_tut_19",
+      "text": "necronomicon.text.pe.19",
+      "title": "gui.abyssalcraft.necronomicon.entry.pe_tut_19.title"
+    }
+  ],
+  "sortnum": 267
+}

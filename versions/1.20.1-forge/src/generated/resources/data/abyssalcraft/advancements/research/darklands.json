@@ -1,0 +1,51 @@
+{
+  "parent": "abyssalcraft:research/category/biome",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.visit_any_biome",
+      "with": [
+        {
+          "extra": [
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.darklands_forest"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.darklands_hills"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.darklands_mountains"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "biome.abyssalcraft.darklands_plains"
+            }
+          ],
+          "translate": "biome.abyssalcraft.darklands"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "item": "minecraft:grass_block"
+    },
+    "title": {
+      "translate": "ac.research.darklands"
+    }
+  }
+}

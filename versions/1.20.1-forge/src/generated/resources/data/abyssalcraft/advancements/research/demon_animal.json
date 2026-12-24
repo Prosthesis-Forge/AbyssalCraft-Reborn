@@ -1,0 +1,45 @@
+{
+  "parent": "abyssalcraft:research/category/entity",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.defeat_any_entity",
+      "with": [
+        {
+          "extra": [
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.demon_cow"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.demon_pig"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.demon_sheep"
+            }
+          ],
+          "translate": "entity.abyssalcraft.demon_chicken"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "ac.research.demon_animal"
+    }
+  }
+}

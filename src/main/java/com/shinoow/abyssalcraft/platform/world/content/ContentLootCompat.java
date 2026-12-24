@@ -29,19 +29,19 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 *///?}
 
 import com.shinoow.abyssalcraft.core.ModInfo;
-import com.shinoow.abyssalcraft.core.config.ContentConfigMatrix;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
 
-/** Loader registry bridge for the server-side legacy vanilla chest loot injection. */
+/** Adds materials of the mod to the chests of vanilla dungeons and mineshafts. */
 public final class ContentLootCompat {
 
     //? if forge {
     public static final ModRegistrar<Codec<? extends IGlobalLootModifier>> MODIFIERS = registrar();
-    public static final Supplier<Codec<LegacyChestLootModifier>> LEGACY_CHESTS =
-        MODIFIERS.register("legacy_chest_content", () -> LegacyChestLootModifier.CODEC);
+    public static final Supplier<Codec<VanillaChestLootModifier>> VANILLA_CHESTS =
+        MODIFIERS.register("vanilla_chests", () -> VanillaChestLootModifier.CODEC);
     //?} else {
     /*public static final ModRegistrar<MapCodec<? extends IGlobalLootModifier>> MODIFIERS = registrar();
-    public static final Supplier<MapCodec<LegacyChestLootModifier>> LEGACY_CHESTS =
-        MODIFIERS.register("legacy_chest_content", () -> LegacyChestLootModifier.CODEC);
+    public static final Supplier<MapCodec<VanillaChestLootModifier>> VANILLA_CHESTS =
+        MODIFIERS.register("vanilla_chests", () -> VanillaChestLootModifier.CODEC);
     *///?}
 
     private ContentLootCompat() {}
@@ -56,27 +56,27 @@ public final class ContentLootCompat {
     }
     *///?}
 
-    public static final class LegacyChestLootModifier extends LootModifier {
+    public static final class VanillaChestLootModifier extends LootModifier {
 
         //? if forge {
-        static final Codec<LegacyChestLootModifier> CODEC = RecordCodecBuilder.create(instance ->
-            codecStart(instance).apply(instance, LegacyChestLootModifier::new));
+        static final Codec<VanillaChestLootModifier> CODEC = RecordCodecBuilder.create(instance ->
+            codecStart(instance).apply(instance, VanillaChestLootModifier::new));
         //?} else {
-        /*static final MapCodec<LegacyChestLootModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
-            codecStart(instance).apply(instance, LegacyChestLootModifier::new));
+        /*static final MapCodec<VanillaChestLootModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
+            codecStart(instance).apply(instance, VanillaChestLootModifier::new));
         *///?}
         private static final ResourceLocation[] ITEMS = {
             ACRef.id("abyssalnite_ingot"), ACRef.id("coralium_gem"), ACRef.id("shadow_fragment")
         };
 
-        private LegacyChestLootModifier(LootItemCondition[] conditions) {
+        private VanillaChestLootModifier(LootItemCondition[] conditions) {
             super(conditions);
         }
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot,
                                                       LootContext context) {
-            if (!ContentConfigMatrix.lootTableContent() || context.getRandom().nextInt(4) != 0) {
+            if (!ACConfig.lootTableContent.get() || context.getRandom().nextInt(4) != 0) {
                 return generatedLoot;
             }
             ResourceLocation id = ITEMS[context.getRandom().nextInt(ITEMS.length)];

@@ -1,0 +1,43 @@
+package com.shinoow.abyssalcraft.content.guide;
+
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * A page of the Necronomicon.
+ *
+ * @param title    the translation key of its title
+ * @param text     the translation key of its text, or an empty string
+ * @param subject  what the page shows, by its {@link Kind}
+ * @param research the research that the page needs, or {@code null}
+ * @param book     the first of the five books that has the page, from 0 to 4
+ */
+public record NecronomiconPage(ResourceLocation id, Category category, Kind kind, String title, String text,
+                               String subject, ResourceLocation research, int book) {
+
+    /** The chapters, in the order of the book. */
+    public enum Category {
+        INFORMATION, RECIPE, RITUAL, SPELL, PLACE_OF_POWER, PROGRESSION, MATERIAL, STRUCTURE
+    }
+
+    /** What a page shows besides its text. */
+    public enum Kind {
+        /** Nothing. */
+        TEXT,
+        /** A texture; the subject is its file. */
+        IMAGE,
+        /** An item; the subject is its id. */
+        ITEM,
+        /** A crafting recipe; the subject is its id, which is also the one of its result. */
+        RECIPE,
+        /** A ritual; the subject is its name. */
+        RITUAL,
+        /** A spell; the subject is its name. */
+        SPELL,
+        /** A Place of Power; the subject is its name. */
+        PLACE_OF_POWER
+    }
+
+    public boolean isIn(int bookType) {
+        return bookType >= book;
+    }
+}

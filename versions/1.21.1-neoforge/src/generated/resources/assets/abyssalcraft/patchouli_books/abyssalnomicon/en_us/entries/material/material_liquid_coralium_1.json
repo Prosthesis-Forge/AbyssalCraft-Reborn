@@ -1,0 +1,20 @@
+{
+  "category": "abyssalcraft:material",
+  "icon": "abyssalcraft:liquid_coralium_bucket",
+  "name": "gui.abyssalcraft.necronomicon.entry.material_liquid_coralium_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:material_liquid_coralium_1",
+      "text": "necronomicon.text.materials.liquidcoralium.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.material_liquid_coralium_1.title"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssalcraft:liquid_coralium_bucket",
+      "title": "gui.abyssalcraft.necronomicon.entry.material_liquid_coralium_1.title"
+    }
+  ],
+  "sortnum": 75
+}

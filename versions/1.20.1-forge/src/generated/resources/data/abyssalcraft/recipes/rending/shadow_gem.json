@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:rending",
+  "dimension": -1,
+  "entity": "#abyssalcraft:shadow",
+  "max_energy": 200,
+  "name": "Shadow",
+  "result": {
+    "item": "abyssalcraft:shadow_gem"
+  }
+}

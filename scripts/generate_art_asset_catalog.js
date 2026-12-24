@@ -6,7 +6,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const ASSET_ROOTS = [
     path.join(ROOT, 'src/main/resources/assets/abyssalcraft'),
-    path.join(ROOT, 'src/main/generated/assets/abyssalcraft'),
+    path.join(ROOT, 'versions/1.21.1-neoforge/src/generated/resources/assets/abyssalcraft'),
 ];
 const ASSET_DIRECTORIES = ['textures', 'models', 'geo', 'animations', 'particles', 'font', 'shaders'];
 const LANGUAGE_FILE = path.join(ASSET_ROOTS[0], 'lang/zh_cn.json');

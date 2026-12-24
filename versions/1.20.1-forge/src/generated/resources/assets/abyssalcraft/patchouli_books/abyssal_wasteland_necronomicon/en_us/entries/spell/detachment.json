@@ -1,0 +1,14 @@
+{
+  "category": "abyssalcraft:spell",
+  "icon": "abyssalcraft:abyssal_wasteland_necronomicon",
+  "name": "ac.spell.detachment",
+  "pages": [
+    {
+      "type": "abyssalcraft:manifest",
+      "id": "detachment",
+      "kind": "spell",
+      "page": "abyssalcraft:spell/detachment"
+    }
+  ],
+  "sortnum": 390
+}

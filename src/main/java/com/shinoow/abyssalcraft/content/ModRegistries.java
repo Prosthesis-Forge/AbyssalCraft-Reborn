@@ -9,7 +9,7 @@ import com.shinoow.abyssalcraft.content.creature.block.DemonBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.GhoulHeadBlocks;
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
-import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.world.ModWorldgen;
 import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
@@ -91,8 +91,8 @@ public final class ModRegistries {
         BaseBlocks.ITEMS,
         MaterialItems.ITEMS,
         MachineContentItems.ITEMS,
-        CrystalClusterBlocks.BLOCKS,
-        CrystalClusterBlocks.ITEMS,
+        Crystals.BLOCKS,
+        Crystals.ITEMS,
         CrystalBagItems.ITEMS,
         DecoBlocks.BLOCKS,
         DecoBlocks.ITEMS,

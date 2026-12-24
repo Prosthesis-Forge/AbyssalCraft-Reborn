@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "ritual_charm",
+  "input1": {
+    "item": "abyssalcraft:jzaharcharm"
+  },
+  "input2": {
+    "item": "minecraft:arrow"
+  },
+  "price": 1,
+  "result": {
+    "item": "abyssalcraft:jzaharcharm_range"
+  }
+}

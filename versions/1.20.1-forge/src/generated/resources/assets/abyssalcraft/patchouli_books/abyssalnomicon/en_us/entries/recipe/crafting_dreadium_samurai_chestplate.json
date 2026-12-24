@@ -1,0 +1,23 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:dreadium_samurai_chestplate": 1
+  },
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_samurai_chestplate.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_dreadium_samurai_chestplate",
+      "text": "necronomicon.text.crafting.dreadiumsplate",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_samurai_chestplate.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:dreadium_samurai_chestplate",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_samurai_chestplate.title"
+    }
+  ],
+  "sortnum": 151
+}

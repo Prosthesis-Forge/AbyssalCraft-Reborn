@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_silica"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_beryl"
+      }
+    }
+  ],
+  "result": {
+    "id": "minecraft:prismarine"
+  }
+}

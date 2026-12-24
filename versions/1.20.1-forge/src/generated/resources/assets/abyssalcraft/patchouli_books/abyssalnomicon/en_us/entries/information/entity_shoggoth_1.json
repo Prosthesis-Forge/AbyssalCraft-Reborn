@@ -1,0 +1,23 @@
+{
+  "advancement": "abyssalcraft:research/shoggoth",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_shoggoth_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_shoggoth_1",
+      "text": "necronomicon.text.entity.lessershoggoth.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_shoggoth_1.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/lesser-shoggoth.png"
+      ],
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_shoggoth_1.title"
+    }
+  ],
+  "sortnum": 48
+}

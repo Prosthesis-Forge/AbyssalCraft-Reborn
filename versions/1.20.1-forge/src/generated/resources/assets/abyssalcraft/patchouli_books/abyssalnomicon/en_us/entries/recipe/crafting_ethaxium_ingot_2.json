@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:recipe",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_ethaxium_ingot_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_ethaxium_ingot_2",
+      "text": "necronomicon.text.crafting.ethaxiumingot.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_ethaxium_ingot_2.title"
+    }
+  ],
+  "sortnum": 182
+}

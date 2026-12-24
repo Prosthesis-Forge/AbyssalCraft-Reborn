@@ -27,7 +27,7 @@ import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.energy.EnergyItems;
 import com.shinoow.abyssalcraft.content.material.MaterialItems;
 import com.shinoow.abyssalcraft.content.material.MachineContentItems;
-import com.shinoow.abyssalcraft.content.material.CrystalClusterBlocks;
+import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.content.world.portal.PortalItems;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
@@ -96,9 +96,9 @@ public final class ModCreativeTabs {
     public static final Supplier<CreativeModeTab> ITEMS = TABS.register("items", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.items"))
-            .icon(() -> new ItemStack(MaterialItems.BASICS.get(0).get()))
+            .icon(() -> new ItemStack(MaterialItems.ALL.get(0).get()))
             .displayItems((params, output) -> {
-                acceptAll(output, MaterialItems.BASICS);
+                acceptAll(output, MaterialItems.ALL);
                 acceptAll(output, CrystalBagItems.ALL);
                 output.accept(ModFluids.CORALIUM.bucket());
                 output.accept(ModFluids.ANTIMATTER.bucket());
@@ -172,15 +172,12 @@ public final class ModCreativeTabs {
     public static final Supplier<CreativeModeTab> CRYSTALS = TABS.register("crystals", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.abyssalcraft.crystals"))
-            .icon(() -> new ItemStack(MaterialItems.CRYSTALS.get(13).get()))
+            .icon(() -> new ItemStack(Crystals.element("coralium").crystal().get()))
             .displayItems((params, output) -> {
-                acceptAll(output, MaterialItems.CRYSTALS);
-                acceptAll(output, MaterialItems.CRYSTAL_SHARDS);
-                acceptAll(output, MaterialItems.CRYSTAL_FRAGMENTS);
-                acceptAll(output, CrystalClusterBlocks.CLUSTERS);
-                acceptAll(output, MaterialItems.MACHINE_COMPAT_CRYSTALS);
-                acceptAll(output, MaterialItems.MACHINE_COMPAT_SHARDS);
-                acceptAll(output, CrystalClusterBlocks.MACHINE_COMPAT_CLUSTERS);
+                for (Crystals.Element element : Crystals.ELEMENTS) output.accept(element.crystal().get());
+                for (Crystals.Element element : Crystals.ELEMENTS) output.accept(element.shard().get());
+                for (Crystals.Element element : Crystals.ELEMENTS) output.accept(element.fragment().get());
+                for (Crystals.Element element : Crystals.ELEMENTS) output.accept(element.cluster().get());
             })
             .build());
 

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "forge:dusts/saltpeter"
+    },
+    "%": {
+      "tag": "forge:dusts/sulfur"
+    },
+    "&": {
+      "item": "minecraft:charcoal"
+    }
+  },
+  "pattern": [
+    "#%#",
+    "#&#",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "item": "minecraft:gunpowder"
+  }
+}

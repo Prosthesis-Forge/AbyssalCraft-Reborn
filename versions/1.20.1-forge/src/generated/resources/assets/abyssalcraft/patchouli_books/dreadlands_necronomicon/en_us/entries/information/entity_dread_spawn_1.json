@@ -1,0 +1,23 @@
+{
+  "advancement": "abyssalcraft:research/dread_spawn",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:dreadlands_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_dread_spawn_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_dread_spawn_1",
+      "text": "necronomicon.text.entity.dreadspawn.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_dread_spawn_1.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/dread-spawn.png"
+      ],
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_dread_spawn_1.title"
+    }
+  ],
+  "sortnum": 124
+}

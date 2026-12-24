@@ -3,128 +3,88 @@ package com.shinoow.abyssalcraft.platform.equipment;
 //? if forge {
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.item.enchantment.DamageEnchantment;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 
-import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
-//?}
+import com.shinoow.abyssalcraft.content.equipment.enchant.ACEnchantments;
+import com.shinoow.abyssalcraft.core.ModInfo;
+//?} else {
+/*import net.neoforged.bus.api.IEventBus;
+*///?}
 
-/** Registers the enchantments where they are code. On newer versions they are JSON. */
+/** Registers the enchantments on 1.20.1, where they are code. Newer versions read them from the generated data. */
 public final class EnchantmentCompat {
 
     private EnchantmentCompat() {}
 
-    //? if forge {
-    private static final DeferredRegister<Enchantment> ENCHANTMENTS =
-            DeferredRegister.create(Registries.ENCHANTMENT, ModInfo.MOD_ID);
-
-        /** Custom category matching the production Staff of Rending item family. */
-    private static final EnchantmentCategory STAFF_OF_RENDING =
-                EnchantmentCategory.create("abyssalcraft_staff_of_rending", StaffOfRendingItem.class::isInstance);
-
-    static {
-        register("blinding_light", Enchantment.Rarity.COMMON, EnchantmentCategory.BREAKABLE, EquipmentSlot.OFFHAND, 14, 0, 30, 1);
-        register("iron_wall", Enchantment.Rarity.UNCOMMON, EnchantmentCategory.ARMOR_CHEST, EquipmentSlot.CHEST, 14, 0, 30, 1);
-        register("light_pierce", Enchantment.Rarity.COMMON, EnchantmentCategory.WEAPON, EquipmentSlot.MAINHAND, 5, 8, 20, 5);
-        register("multi_rend", Enchantment.Rarity.RARE, STAFF_OF_RENDING, EquipmentSlot.MAINHAND, 20, 0, 20, 1);
-        register("sapping", Enchantment.Rarity.UNCOMMON, STAFF_OF_RENDING, EquipmentSlot.MAINHAND, 12, 8, 20, 3);
-    }
-
-    private static void register(String name, Enchantment.Rarity rarity, EnchantmentCategory cat,
-            EquipmentSlot slot, int minBase, int minPerLevel, int costRange, int maxLevel) {
-        ENCHANTMENTS.register(name,
-            () -> new AbyssalEnchantment(name, rarity, cat, new EquipmentSlot[] {slot}, minBase, minPerLevel, costRange, maxLevel));
-    }
-
-    public static void bootstrap(Object modBus) {
-        ENCHANTMENTS.register((IEventBus) modBus);
-    }
-
-    public static ItemStack enchantedBook(net.minecraft.core.HolderLookup.Provider registries,
-            net.minecraft.resources.ResourceKey<Enchantment> key, int level) {
-        Enchantment enchantment = net.minecraft.core.registries.BuiltInRegistries.ENCHANTMENT.get(key.location());
-        if (enchantment == null) {
-            throw new IllegalStateException("missing enchantment " + key.location());
+    public static void attach(IEventBus modBus) {
+        //? if forge {
+        DeferredRegister<Enchantment> enchantments = DeferredRegister.create(Registries.ENCHANTMENT, ModInfo.MOD_ID);
+        for (ACEnchantments.Definition enchantment : ACEnchantments.ALL) {
+            enchantments.register(enchantment.id(), () -> new DefinedEnchantment(enchantment));
         }
-        ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
-        net.minecraft.world.item.EnchantedBookItem.addEnchantment(stack,
-            new net.minecraft.world.item.enchantment.EnchantmentInstance(enchantment, level));
-        return stack;
+        enchantments.register(modBus);
+        //?}
     }
 
-    public static boolean hasEnchantment(net.minecraft.core.HolderLookup.Provider registries,
-            net.minecraft.resources.ResourceKey<Enchantment> key) {
-        return net.minecraft.core.registries.BuiltInRegistries.ENCHANTMENT.get(key.location()) != null;
-    }
+    //? if forge {
+    private static final class DefinedEnchantment extends Enchantment {
 
-    private static final class AbyssalEnchantment extends Enchantment {
-        private final String name;
-        private final int minBase;
-        private final int minPerLevel;
-        private final int costRange;
-        private final int maxLvl;
+        private static final EnchantmentCategory SHIELD =
+            EnchantmentCategory.create("abyssalcraft_shield", ShieldItem.class::isInstance);
+        private static final EnchantmentCategory STAFF_OF_RENDING =
+            EnchantmentCategory.create("abyssalcraft_staff_of_rending", StaffOfRendingItem.class::isInstance);
 
-        AbyssalEnchantment(String name, Rarity rarity, EnchantmentCategory cat, EquipmentSlot[] slots,
-                int minBase, int minPerLevel, int costRange, int maxLvl) {
-            super(rarity, cat, slots);
-            this.name = name;
-            this.minBase = minBase;
-            this.minPerLevel = minPerLevel;
-            this.costRange = costRange;
-            this.maxLvl = maxLvl;
+        private final ACEnchantments.Definition definition;
+
+        DefinedEnchantment(ACEnchantments.Definition definition) {
+            super(Rarity.valueOf(definition.rarity().name()), category(definition.target()),
+                new EquipmentSlot[] {slot(definition.target())});
+            this.definition = definition;
+        }
+
+        private static EnchantmentCategory category(ACEnchantments.Target target) {
+            return switch (target) {
+                case SHIELD -> SHIELD;
+                case CHEST_ARMOR -> EnchantmentCategory.ARMOR_CHEST;
+                case WEAPON -> EnchantmentCategory.WEAPON;
+                case STAFF_OF_RENDING -> STAFF_OF_RENDING;
+            };
+        }
+
+        private static EquipmentSlot slot(ACEnchantments.Target target) {
+            return switch (target) {
+                case SHIELD -> EquipmentSlot.OFFHAND;
+                case CHEST_ARMOR -> EquipmentSlot.CHEST;
+                case WEAPON, STAFF_OF_RENDING -> EquipmentSlot.MAINHAND;
+            };
         }
 
         @Override
         public int getMinCost(int level) {
-            return minBase + (level - 1) * minPerLevel;
+            return definition.cost() + (level - 1) * definition.costPerLevel();
         }
 
         @Override
         public int getMaxCost(int level) {
-            return getMinCost(level) + costRange;
+            return getMinCost(level) + definition.costRange();
         }
 
         @Override
         public int getMaxLevel() {
-            return maxLvl;
+            return definition.levels();
         }
 
         @Override
         protected boolean checkCompatibility(Enchantment other) {
-            return !(name.equals("light_pierce")
-                && other instanceof net.minecraft.world.item.enchantment.DamageEnchantment)
-                && super.checkCompatibility(other);
+            return super.checkCompatibility(other)
+                && !(definition.replacesDamage() && other instanceof DamageEnchantment);
         }
     }
-    //?} else {
-    /*public static void bootstrap(Object modBus) {
-        // NeoForge 1.21: enchantments are datapack-driven (data/abyssalcraft/enchantment/*.json).
-        // Nothing to register in code; the ResourceKeys in ACEnchantments reference the loaded entries.
-    }
-
-    public static net.minecraft.world.item.ItemStack enchantedBook(net.minecraft.core.HolderLookup.Provider registries,
-            net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> key, int level) {
-        var registry = registries.lookupOrThrow(
-            net.minecraft.core.registries.Registries.ENCHANTMENT);
-        var holder = registry.get(key);
-        var stack = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK);
-        if (holder.isEmpty()) return stack;
-        var enchantments = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(
-            net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
-        enchantments.set(holder.get(), level);
-        stack.set(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS, enchantments.toImmutable());
-        return stack;
-    }
-
-    public static boolean hasEnchantment(net.minecraft.core.HolderLookup.Provider registries,
-            net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> key) {
-        return registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
-            .get(key).isPresent();
-    }
-    *///?}
+    //?}
 }

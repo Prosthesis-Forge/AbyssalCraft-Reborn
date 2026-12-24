@@ -22,12 +22,21 @@ val artifactVersion = "${prop("mod.version")}+$mcVersion"
 val splitDatagen = stonecutter.current.parsed >= "1.21.4"
 
 // Resources carry no Stonecutter conditions: every node reads them in place, only Java is preprocessed.
+val handWrittenResources = rootProject.file("src/main/resources")
 val stonecutterResources = layout.buildDirectory.dir("generated/stonecutter/main/resources").get().asFile
 sourceSets.main {
-    resources.setSrcDirs(resources.srcDirs.map { if (it == stonecutterResources) rootProject.file("src/main/resources") else it } +
-        rootProject.file("src/main/generated"))
+    resources.setSrcDirs(resources.srcDirs.map { if (it == stonecutterResources) handWrittenResources else it })
 }
-tasks.named<Sync>("stonecutterGenerate") { exclude("resources/**", "generated/**") }
+tasks.named<Sync>("stonecutterGenerate") { exclude("resources/**") }
+
+// Each node has its own generated data, because its form differs between Minecraft versions. A source set without
+// sources, whose resource output is the folder itself, joins the mod: the dev runs read the files where they lie.
+val generatedResources = file("src/generated/resources")
+val generated: SourceSet = sourceSets.create("generated") {
+    java.setSrcDirs(listOf<File>())
+    resources.setSrcDirs(listOf<File>())
+    output.setResourcesDir(generatedResources)
+}
 
 // Plain JUnit tests need the game classes; ModDevGradle only puts them on main.
 sourceSets.test {
@@ -54,15 +63,13 @@ modstitch {
         defaultRuns()
 
         configureNeoForge {
+            mods.configureEach { sourceSet(generated) }
             runs {
                 register("data") {
                     if (splitDatagen) clientData() else data()
                     ideName = "Minecraft Data ($nodeName)"
-                    programArguments.addAll(
-                        "--all", "--mod", prop("mod.id"),
-                        "--output", rootProject.file("src/main/generated").absolutePath,
-                        "--existing", rootProject.file("src/main/resources").absolutePath,
-                    )
+                    programArguments.addAll("--all", "--mod", modId, "--output", generatedResources.absolutePath)
+                    systemProperty("abyssalcraft.resources", handWrittenResources.absolutePath)
                 }
                 configureEach {
                     gameDirectory = rootProject.file(runDirectory)
@@ -136,11 +143,7 @@ tasks {
         filesMatching("assets/$modId/models/item/*.json") {
             filter { line -> line.replace("__LOADER__", "neoforge") }
         }
-        exclude(".cache/**")
         exclude("META-INF/mods.toml")
-        exclude("data/$modId/recipe/*_recycling.json", "data/$modId/recipes/*_recycling.json")
-        // 1.21 and later read the singular datapack folders; the plural ones belong to 1.20.1.
-        exclude("data/$modId/structures/**/*.nbt")
     }
 
     // ModStitch always rewrites the processed neoforge.mods.toml, which makes every build copy all resources
@@ -151,7 +154,11 @@ tasks {
         }
     }
 
+    // Nothing to process: the output is the data generation folder itself.
+    named("processGeneratedResources") { enabled = false }
+
     jar {
+        from(generatedResources) { exclude(".cache/**") }
         from(rootProject.file("LICENSE")) { rename { "LICENSE_$modId" } }
     }
 }

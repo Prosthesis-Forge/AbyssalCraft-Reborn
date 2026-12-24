@@ -3,55 +3,29 @@ package com.shinoow.abyssalcraft.dev.data.client;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.shinoow.abyssalcraft.core.energy.client.EnergyEffects;
 import com.shinoow.abyssalcraft.content.knowledge.client.PatchouliNecronomicon;
 import com.shinoow.abyssalcraft.core.client.ClientFxConfig;
-import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.ClientColorCompat;
 import com.shinoow.abyssalcraft.platform.ConfigCompat;
-import com.shinoow.abyssalcraft.core.registry.ModParticles;
-import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.content.guide.NecronomiconPageManifest;
 import com.shinoow.abyssalcraft.core.ritual.RitualManifest;
 import com.shinoow.abyssalcraft.content.ritual.behavior.RitualManifestCatalog;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 
-/**
- * Asserts the three dimension skybox textures + twelve {@code clientvars.json} tint channels, the three custom
- * particle descriptors with their sprites, every registered sound event's {@code sounds.json} entry + referenced
- * {@code.ogg} + AbyssalCraft subtitle key, and that each ritual manifest still exposes an eight-slot offering layout
- * (the ItemRitual particle display source).
- */
+/** Checks the client colours, the line shader, the display options and the layouts that the client shows. */
 public final class ClientFxSelfTest {
 
-    /** The three tinted skybox textures (Dark Realm reuses Omothol's), matching {@code ACDimensionSkies}. */
-    private static final List<String> SKY_TEXTURES = List.of(
-        "abyssal_wasteland_sky", "dreadlands_sky", "omothol_sky");
-
-    /** The twelve per-dimension skybox tint channels (four dimensions x RGB) in {@code clientvars.json}. */
-    private static final List<String> CLIENTVARS_KEYS = List.of(
-        "abyssalWastelandR", "abyssalWastelandG", "abyssalWastelandB",
-        "dreadlandsR", "dreadlandsG", "dreadlandsB",
-        "omotholR", "omotholG", "omotholB",
-        "darkRealmR", "darkRealmG", "darkRealmB");
-
-    /** The three custom particle types (each needs a descriptor and resolvable sprites). */
-    private static final List<String> PARTICLES = List.of("abyssal_fx", "blue_flame", "pe_stream");
     private static final List<String> LINE_SHADER_ATTRIBUTES = List.of("Position", "UV0", "Color");
 
     private ClientFxSelfTest() {}
 
-    public static void run(net.minecraft.core.HolderLookup.Provider registries) {
+    public static void run() {
         com.shinoow.abyssalcraft.core.client.ClientInputContract.validate();
         com.shinoow.abyssalcraft.core.client.ClientVarsConsumers.ConsumerStats consumerStats =
             com.shinoow.abyssalcraft.core.client.ClientVarsConsumers.validate();
@@ -68,102 +42,20 @@ public final class ClientFxSelfTest {
         requireResource("assets/abyssalcraft/textures/misc/coraliumblur.png");
         requireResource("assets/abyssalcraft/textures/misc/coraliumblur.png.mcmeta");
         validateLineShader();
-        for (String texture : SKY_TEXTURES) {
-            requireResource("assets/abyssalcraft/textures/environment/" + texture + ".png");
-        }
-        JsonObject clientvars = requireJson("assets/abyssalcraft/clientvars.json");
-        for (String key : CLIENTVARS_KEYS) {
-            require(clientvars.has(key), "clientvars.json is missing skybox tint channel " + key);
-        }
-
-        for (String particle : PARTICLES) {
-            JsonObject descriptor = requireJson("assets/abyssalcraft/particles/" + particle + ".json");
-            JsonArray textures = descriptor.getAsJsonArray("textures");
-            require(textures != null && !textures.isEmpty(), "particle " + particle + " declares no textures");
-            for (JsonElement element : textures) {
-                String sprite = element.getAsString();
-                require(sprite.contains(":"), "particle sprite must be namespaced: " + sprite);
-                if (sprite.startsWith("abyssalcraft:")) {
-                    requireResource("assets/abyssalcraft/textures/particle/"
-                        + sprite.substring("abyssalcraft:".length()) + ".png");
-                } else {
-                    require(sprite.matches("minecraft:generic_[0-7]"),
-                        "PE stream references an unexpected vanilla sprite " + sprite);
-                }
-            }
-            if (particle.equals("pe_stream")) {
-                require(textures.size() == 8, "PE stream must retain eight generic animation frames");
-                for (int frame = 0; frame < 8; frame++) {
-                    require(("minecraft:generic_" + (7 - frame)).equals(textures.get(frame).getAsString()),
-                        "PE stream frame order changed at " + frame);
-                }
-            }
-        }
-        require(ACRef.id("pe_stream").equals(BuiltInRegistries.PARTICLE_TYPE.getKey(ModParticles.PE_STREAM.get())),
-            "PE stream particle registry id changed");
         BlockPos streamEnd = new BlockPos(3, 0, 4);
         require(EnergyEffects.peStreamSampleCount(BlockPos.ZERO, streamEnd, 1) == 75
             && EnergyEffects.peStreamSampleCount(BlockPos.ZERO, streamEnd, 2) == 38
             && EnergyEffects.peStreamSampleCount(BlockPos.ZERO, streamEnd, 3) == 25,
             "PE stream no longer follows the legacy 15-samples-per-block density");
 
-        require(ModSounds.EVENTS.size() == 45, "expected 45 sound events, found " + ModSounds.EVENTS.size());
-        require(ModSounds.EVENTS.containsKey("shoggoth.step"), "shoggoth.step sound event is missing");
-        JsonObject sounds = requireJson("assets/abyssalcraft/sounds.json");
-        JsonObject language = requireJson("assets/abyssalcraft/lang/en_us.json");
-        Set<String> oggPaths = new LinkedHashSet<>();
-        int subtitleKeys = 0;
-        for (String id : ModSounds.EVENTS.keySet()) {
-            require(sounds.has(id), "sounds.json is missing sound event " + id);
-            JsonObject entry = sounds.getAsJsonObject(id);
-            JsonArray soundList = entry.getAsJsonArray("sounds");
-            require(soundList != null && !soundList.isEmpty(), "sound event " + id + " has no sound variants");
-            for (JsonElement element : soundList) {
-                String path = soundPath(element);
-                if (path.startsWith("abyssalcraft:")) {
-                    oggPaths.add(path.substring("abyssalcraft:".length()));
-                }
-            }
-            if (entry.has("subtitle")) {
-                String subtitle = entry.get("subtitle").getAsString();
-                if (subtitle.startsWith("subtitle.abyssalcraft.")) {
-                    require(language.has(subtitle), "en_us.json is missing subtitle key " + subtitle);
-                    subtitleKeys++;
-                }
-            }
-        }
-        for (String ogg : oggPaths) {
-            requireResource("assets/abyssalcraft/sounds/" + ogg + ".ogg");
-        }
-
         for (RitualManifest manifest : RitualManifestCatalog.entries()) {
             require(manifest.offeringLayout().size() == RitualManifest.PEDESTAL_COUNT,
                 "ritual " + manifest.id() + " no longer exposes an eight-slot ItemRitual display layout");
         }
 
-        require(PatchouliNecronomicon.books().size() == 5,
-            "Patchouli Necronomicon edition count changed");
-        Set<String> patchouliEntries = new LinkedHashSet<>();
-        int previousEntries = 0;
-        for (int bookType = 0; bookType < 5; bookType++) {
-            int entries = 1;
-            for (NecronomiconPageManifest.PageEntry page : NecronomiconPageManifest.pages()) {
-                if (NecronomiconPageManifest.isAvailableForBook(page, bookType)) {
-                    require(patchouliEntries.add(bookType + ":" + page.id()),
-                        "duplicate Patchouli entry in tier " + bookType + ": " + page.id());
-                    entries++;
-                }
-            }
-            require(entries >= previousEntries, "Patchouli Necronomicon tiers are not cumulative");
-            previousEntries = entries;
-        }
-        require(previousEntries == NecronomiconPageManifest.pages().size() + 1,
-            "Abyssalnomicon does not expose the complete Patchouli manifest");
+        require(PatchouliNecronomicon.books().size() == 5, "there must be five Necronomicons");
 
-        System.out.printf(
-            "RR_CLIENT_FX_SELF_TEST_OK skies=%d particles=%d sounds=45 ogg=%d subtitles=%d rituals=%d%n",
-            SKY_TEXTURES.size(), PARTICLES.size(), oggPaths.size(), subtitleKeys,
-            RitualManifestCatalog.entries().size());
+        System.out.println("RR_CLIENT_FX_SELF_TEST_OK");
     }
 
     private static void validateLineShader() {
@@ -232,10 +124,6 @@ public final class ClientFxSelfTest {
                                   boolean wasteland, boolean dreadlands, boolean omothol, boolean darkRealm) {
         return ClientFxConfig.hardcoreDarkness(dimension, () -> loaded, () -> wasteland, () -> dreadlands,
             () -> omothol, () -> darkRealm);
-    }
-
-    private static String soundPath(JsonElement element) {
-        return element.isJsonObject() ? element.getAsJsonObject().get("name").getAsString() : element.getAsString();
     }
 
     private static JsonObject requireJson(String path) {

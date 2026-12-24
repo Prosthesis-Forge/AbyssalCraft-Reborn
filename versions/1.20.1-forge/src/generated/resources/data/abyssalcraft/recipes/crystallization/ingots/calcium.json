@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/calcium"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:ingots/calcium"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_calcium"
+  },
+  "time": 200
+}

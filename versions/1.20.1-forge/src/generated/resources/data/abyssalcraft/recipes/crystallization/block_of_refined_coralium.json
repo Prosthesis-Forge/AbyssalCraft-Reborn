@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.9,
+  "input": {
+    "item": "abyssalcraft:block_of_refined_coralium"
+  },
+  "result": {
+    "item": "abyssalcraft:coralium_crystal_cluster"
+  },
+  "time": 200
+}

@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:omothol_necronomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_asorah_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_asorah_2",
+      "text": "necronomicon.text.entity.asorah.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_asorah_2.title"
+    }
+  ],
+  "sortnum": 86
+}

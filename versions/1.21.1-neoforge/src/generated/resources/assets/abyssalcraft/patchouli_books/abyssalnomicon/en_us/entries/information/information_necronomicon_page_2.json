@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.information_necronomicon_page_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:information_necronomicon_page_2",
+      "text": "necronomicon.text.necronomicon.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.information_necronomicon_page_2.title"
+    }
+  ],
+  "sortnum": 305
+}

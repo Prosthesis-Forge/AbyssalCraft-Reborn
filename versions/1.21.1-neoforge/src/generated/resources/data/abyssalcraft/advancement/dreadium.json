@@ -1,0 +1,33 @@
+{
+  "parent": "abyssalcraft:mine_dreadlands_ores",
+  "criteria": {
+    "dreadium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:dreadium_ingot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.abyssalcraft.dreadium.description"
+    },
+    "icon": {
+      "id": "abyssalcraft:dreadium_ingot"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.dreadium.title"
+    }
+  },
+  "requirements": [
+    [
+      "dreadium_ingot"
+    ]
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "parent": "abyssalcraft:shadow_gems",
+  "criteria": {
+    "abyssal_coralium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_coralium_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "liquified_coralium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:liquified_coralium_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pearlescent_coralium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:pearlescent_coralium_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.abyssalcraft.minecor.description"
+    },
+    "icon": {
+      "id": "abyssalcraft:abyssal_coralium_ore"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.minecor.title"
+    }
+  },
+  "requirements": [
+    [
+      "abyssal_coralium_ore",
+      "pearlescent_coralium_ore",
+      "liquified_coralium_ore"
+    ]
+  ]
+}

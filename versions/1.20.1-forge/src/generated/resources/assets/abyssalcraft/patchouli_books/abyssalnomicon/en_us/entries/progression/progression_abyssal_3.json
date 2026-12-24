@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:progression",
+  "icon": "abyssalcraft:abyssalnomicon",
+  "name": "gui.abyssalcraft.necronomicon.entry.progression_abyssal_3.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:progression_abyssal_3",
+      "text": "necronomicon.text.abyssal.progression.3",
+      "title": "gui.abyssalcraft.necronomicon.entry.progression_abyssal_3.title"
+    }
+  ],
+  "sortnum": 80
+}

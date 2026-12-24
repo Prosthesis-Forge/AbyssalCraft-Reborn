@@ -1,0 +1,128 @@
+package com.shinoow.abyssalcraft.dev.data;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.MatchResult;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.content.spell.SpellManifestCatalog;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+
+/** Checks that every language has the same texts, and that no name or page lacks one. */
+final class LanguageCheck {
+
+    private static final Pattern PLACEHOLDER = Pattern.compile("%(?:\\d+\\$)?[-#+ 0,(<]*\\d*(?:\\.\\d+)?[a-zA-Z%]");
+
+    private final List<String> languages = languages();
+    private final JsonObject reference = ResourceFiles.assetJson("lang/en_us.json");
+    private final Problems problems = new Problems();
+
+    private LanguageCheck() {}
+
+    static void run(ResourceFiles files) {
+        LanguageCheck check = new LanguageCheck();
+        check.languages.forEach(check::language);
+        check.names();
+        check.pages();
+        check.titles(files);
+        files.all(Datagen.Kind.ADVANCEMENT).values().forEach(check::translations);
+        check.problems.finish("The language check");
+    }
+
+    private static List<String> languages() {
+        try (Stream<Path> files = Files.list(ResourceFiles.asset("lang"))) {
+            return files.map(file -> file.getFileName().toString()).sorted().toList();
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
+    }
+
+    private void language(String name) {
+        JsonObject texts = ResourceFiles.assetJson("lang/" + name);
+        for (String key : reference.keySet()) {
+            if (!texts.has(key)) {
+                problems.require(false, name + " lacks " + key);
+                continue;
+            }
+            String text = texts.get(key).getAsString();
+            problems.require(!text.isBlank() && text.indexOf('\uFFFD') < 0, name + " has a broken text for " + key);
+            problems.require(placeholders(text).equals(placeholders(reference.get(key).getAsString())),
+                name + " has other placeholders in " + key);
+        }
+        for (String key : texts.keySet()) problems.require(reference.has(key), name + " has the unknown key " + key);
+    }
+
+    private static List<String> placeholders(String text) {
+        return PLACEHOLDER.matcher(text).results().map(MatchResult::group).toList();
+    }
+
+    private void names() {
+        BuiltInRegistries.BLOCK.entrySet().forEach(entry ->
+            name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
+        BuiltInRegistries.ITEM.entrySet().forEach(entry ->
+            name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
+        BuiltInRegistries.ENTITY_TYPE.entrySet().forEach(entry ->
+            name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
+        SpellManifestCatalog.entries().forEach(spell -> text("ac.spell." + spell.id()));
+    }
+
+    private void name(String namespace, String key) {
+        if (namespace.equals(ModInfo.MOD_ID)) text(key);
+    }
+
+    private void pages() {
+        for (NecronomiconPage page : NecronomiconPages.all()) {
+            text(page.title());
+            if (!page.text().isEmpty()) text(page.text());
+        }
+    }
+
+    /** Readers find an entry by its title, so no two entries of a book may share one. */
+    private void titles(ResourceFiles files) {
+        for (String language : languages) {
+            JsonObject texts = ResourceFiles.assetJson("lang/" + language);
+            files.bookEntries().forEach((book, entries) -> {
+                Map<String, String> byTitle = new HashMap<>();
+                entries.forEach((id, entry) -> {
+                    String key = entry.get("name").getAsString();
+                    if (!texts.has(key)) {
+                        problems.require(false, "No title for the entry " + id + " of " + book + " in " + language);
+                        return;
+                    }
+                    String other = byTitle.put(texts.get(key).getAsString(), id);
+                    problems.require(other == null, "The entries " + other + " and " + id + " of " + book + " share a title in " + language);
+                });
+            });
+        }
+    }
+
+    /** The texts that an advancement shows. */
+    private void translations(JsonElement json) {
+        if (json.isJsonArray()) {
+            json.getAsJsonArray().forEach(this::translations);
+        } else if (json.isJsonObject()) {
+            json.getAsJsonObject().entrySet().forEach(entry -> {
+                if (entry.getKey().equals("translate")) text(entry.getValue().getAsString());
+                else translations(entry.getValue());
+            });
+        }
+    }
+
+    private void text(String key) {
+        problems.require(reference.has(key) || key.contains(".minecraft."), "No text for " + key);
+    }
+}

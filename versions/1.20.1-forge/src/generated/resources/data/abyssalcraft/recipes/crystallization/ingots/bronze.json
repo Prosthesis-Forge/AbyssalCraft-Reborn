@@ -1,0 +1,24 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/bronze"
+      }
+    }
+  ],
+  "experience": 0.4,
+  "input": {
+    "tag": "forge:ingots/bronze"
+  },
+  "result": {
+    "count": 3,
+    "item": "abyssalcraft:crystal_copper"
+  },
+  "secondary_result": {
+    "item": "abyssalcraft:crystal_tin"
+  },
+  "time": 200
+}

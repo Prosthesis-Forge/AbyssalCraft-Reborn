@@ -112,7 +112,7 @@ public final class RendingPedestalBlock extends EnergyDropBlock implements Entit
     }
 
     @Override
-    protected boolean skipsInteractionWhileSneaking() {
+    public boolean skipsInteractionWhileSneaking() {
         return true;
     }
 
