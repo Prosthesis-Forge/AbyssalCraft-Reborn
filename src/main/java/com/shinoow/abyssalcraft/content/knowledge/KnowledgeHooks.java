@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Stream;
 
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
@@ -89,7 +90,7 @@ public final class KnowledgeHooks {
         if (!(player instanceof ServerPlayer serverPlayer)) return;
         String id = dimension.location().toString();
         if (NecroData.of(player).learn(KnowledgeTopic.DIMENSION, id)) {
-            KnowledgeContent.completeAvailable(serverPlayer, -1);
+            KnowledgeGate.completeAvailable(serverPlayer);
             KnowledgeSync.unlock(serverPlayer, KnowledgeTopic.DIMENSION, id);
         }
         scheduleSync(serverPlayer);
@@ -99,7 +100,7 @@ public final class KnowledgeHooks {
     public static void onBookOpened(ServerPlayer player, int bookType) {
         String whisper = "book/" + bookType;
         boolean isNew = NecroData.of(player).learn(KnowledgeTopic.WHISPER, whisper);
-        int completed = KnowledgeContent.completeAvailable(player, bookType);
+        int completed = KnowledgeGate.completeAvailable(player, bookType);
         if (isNew) KnowledgeSync.unlock(player, KnowledgeTopic.WHISPER, whisper);
         if (completed > 0 || ACConfig.syncDataOnBookOpening.get()) KnowledgeSync.full(player);
     }
@@ -114,8 +115,9 @@ public final class KnowledgeHooks {
         return true;
     }
 
+    /** @param plague the id of the research about it */
     public static void onPlagueTick(ServerPlayer player, String plague) {
-        learn(player, KnowledgeTopic.MISC, plague);
+        learn(player, KnowledgeTopic.MISC, ACRef.id(plague).toString());
     }
 
     /** Records an item of the mod the player owns. */
@@ -129,10 +131,6 @@ public final class KnowledgeHooks {
         return learn(player, KnowledgeTopic.PAGE, page);
     }
 
-    public static boolean onWhisper(ServerPlayer player, String whisper) {
-        return learn(player, KnowledgeTopic.WHISPER, whisper);
-    }
-
     /** Records an action the player started from the book. */
     public static boolean onAction(ServerPlayer player, String action) {
         return learn(player, KnowledgeTopic.MISC, "action/" + action);
@@ -141,7 +139,7 @@ public final class KnowledgeHooks {
     /** Records something new, completes the research it unlocks and tells the client. */
     private static boolean learn(ServerPlayer player, KnowledgeTopic topic, String name) {
         if (!NecroData.of(player).learn(topic, name)) return false;
-        KnowledgeContent.completeAvailable(player, -1);
+        KnowledgeGate.completeAvailable(player);
         KnowledgeSync.unlock(player, topic, name);
         KnowledgeSync.full(player);
         return true;

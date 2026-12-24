@@ -61,7 +61,7 @@ public final class ServerMatrixOrchestrator {
             "resurrection fixture did not complete after restart");
         state.setPhase(0);
         server.saveEverything(true, true, true);
-        System.out.println("RR_SERVER_MATRIX_OK phases=2 entityLoot=69 resolvedLoot=97 network=23 config=145 knowledge=401 restart=ok");
+        System.out.println("RR_SERVER_MATRIX_OK phases=2 entityLoot=69 resolvedLoot=97 network=22 config=145 knowledge=401 restart=ok");
         server.halt(false);
     }
 
@@ -90,6 +90,7 @@ public final class ServerMatrixOrchestrator {
         FoodInteractionFixture.run(server.overworld());
         SpellFixture.run(server.overworld());
         RitualFixture.run(server);
+        TransferFixture.run(server.overworld());
         MachineSelfTest.run(server.registryAccess());
         RitualSelfTest.run();
         SpellSelfTest.run();

@@ -39,8 +39,4 @@ public final class SwarmDisruption extends Disruption {
             }
         }
     }
-
-    public int totalCount() {
-        return entityTypes.size() * PER_TYPE;
-    }
 }

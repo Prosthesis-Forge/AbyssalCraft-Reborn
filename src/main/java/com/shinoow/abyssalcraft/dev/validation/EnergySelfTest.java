@@ -21,9 +21,7 @@ import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.ManipulatorState;
 import com.shinoow.abyssalcraft.core.energy.PEUtils;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
-import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
-import com.shinoow.abyssalcraft.core.energy.place.StructureHandler;
+import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
 import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
 import com.shinoow.abyssalcraft.content.energy.SacrificialAltarBlockEntity;
 import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
@@ -96,21 +94,8 @@ public final class EnergySelfTest {
             BuiltInRegistries.BLOCK.getKey(EnergyBlocks.PLACE_OF_POWER_BASE.get())),
             "Place of Power master registry id changed");
 
-        EnergyStructures.bootstrap();
-        String[] structureIds = {"basic", "totempole", "archway"};
-        float[] structureRanges = {2.0F, 3.0F, 1.0F};
-        BlockPos[] activationPoints = {new BlockPos(1, 2, 1), BlockPos.ZERO, new BlockPos(2, 0, 0)};
-        require(EnergyStructures.ALL.size() == 3, "Place of Power catalog size changed");
-        for (int index = 0; index < structureIds.length; index++) {
-            IPlaceOfPower place = EnergyStructures.ALL.get(index);
-            require(place.getIdentifier().equals(structureIds[index]) && place.getBookType() == 0
-                && place.getAmplifier(AmplifierType.RANGE) == structureRanges[index]
-                && place.getAmplifier(AmplifierType.POWER) == 0.0F
-                && place.getActivationPointForRender().equals(activationPoints[index])
-                && place.getRenderData().length > 0
-                && StructureHandler.instance().getStructureByName(structureIds[index]) == place,
-                "Place of Power contract changed: " + structureIds[index]);
-        }
+        require(PlacesOfPower.ALL.stream().map(place -> place.id() + " " + place.range()).toList()
+            .equals(List.of("basic 2", "totempole 3", "archway 1")), "the places of power changed");
 
             DisruptionAudit.validate(DisruptionHandler.instance());
             require(CorruptionRegistry.animalMappings() == 4, "animal corruption mapping count changed");

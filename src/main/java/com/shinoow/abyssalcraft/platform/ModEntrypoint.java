@@ -37,7 +37,6 @@ import com.shinoow.abyssalcraft.platform.machine.content.MenuHostCapabilityCompa
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
 import com.shinoow.abyssalcraft.platform.ritual.RitualTaskCompat;
-import com.shinoow.abyssalcraft.platform.transfer.ItemTransferAttachmentCompat;
 import com.shinoow.abyssalcraft.platform.world.DimensionLoadingCompat;
 import com.shinoow.abyssalcraft.platform.world.content.DarklandsWorldgenCompat;
 import com.shinoow.abyssalcraft.platform.world.content.client.DimensionEffectsCompat;
@@ -71,7 +70,6 @@ public final class ModEntrypoint {
         PotionBrewingCompat.attach(modBus);
         MachineCapabilityCompat.attach(modBus);
         MenuHostCapabilityCompat.attach(modBus);
-        ItemTransferAttachmentCompat.attach(modBus);
         //? if neoforge {
         /*ModFluid.attach(modBus);
         *///?}

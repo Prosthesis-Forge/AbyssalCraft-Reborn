@@ -3,30 +3,29 @@ package com.shinoow.abyssalcraft.content.guide.client;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Supplier;
 
-import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
+import com.shinoow.abyssalcraft.content.energy.place.PlaceOfPower;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
 import com.shinoow.abyssalcraft.content.spell.Spell;
 import com.shinoow.abyssalcraft.content.spell.Spells;
-import com.shinoow.abyssalcraft.core.energy.AmplifierType;
-import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
-import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.content.ritual.Ritual;
+import com.shinoow.abyssalcraft.platform.ACRef;
 
 import net.minecraft.Util;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Block;
 
 /**
  * The pages about rituals, spells, Places of Power and researches, which the mod writes itself. A subject has a page with
@@ -49,7 +48,7 @@ public final class SubjectPages {
         switch (kind) {
             case "ritual" -> ritual(Rituals.get(id), pen);
             case "spell" -> spell(Spells.get(id), pen);
-            case "place_of_power" -> place(place(id), pen);
+            case "place_of_power" -> place(PlacesOfPower.get(id), pen);
             case "research" -> research(id, pen);
             default -> throw new IllegalArgumentException("Nothing is known about " + kind + " " + id);
         }
@@ -72,7 +71,7 @@ public final class SubjectPages {
                 while (reagents.size() < Spell.REAGENTS) reagents.add(Requirement.NOTHING);
                 ring(pen, ScrollItem.inscribe(scroll, spell), reagents);
             }
-            case "place_of_power" -> layers(place(id), pen);
+            case "place_of_power" -> layers(PlacesOfPower.get(id), pen);
             default -> throw new IllegalArgumentException("There is no picture of " + kind + " " + id);
         }
     }
@@ -101,28 +100,18 @@ public final class SubjectPages {
             text("spell.charging", onOff(spell.charged()))));
     }
 
-    private static IPlaceOfPower place(String id) {
-        return EnergyStructures.ALL.stream().filter(place -> place.getIdentifier().equals(id)).findFirst().orElseThrow();
-    }
-
-    private static void place(IPlaceOfPower place, PagePen pen) {
-        List<Component> facts = new ArrayList<>();
-        facts.add(text("book_tier", place.getBookType()));
-        facts.add(text("structure.blocks", Component.translatable(place.getRequiredBlockNamesKey())));
-        for (AmplifierType type : AmplifierType.values()) {
-            float amplifier = place.getAmplifier(type);
-            if (amplifier != 0.0F) facts.add(text("structure.amplifier",
-                text("amplifier." + type.name().toLowerCase(Locale.ROOT)), number(amplifier)));
-        }
-        facts.add(text("structure.activation"));
-        write(pen, Component.translatable(NecronomiconPages.title(place)), facts);
+    private static void place(PlaceOfPower place, PagePen pen) {
+        write(pen, Component.translatable(NecronomiconPages.title(place)), List.of(
+            text("book_tier", 0),
+            text("structure.blocks", Component.translatable("ac.structure." + place.id() + ".blocks")),
+            text("structure.amplifier", text("amplifier.range"), place.range()),
+            text("structure.activation")));
     }
 
     private static void research(String id, PagePen pen) {
-        IResearchItem research = KnowledgeContent.researches().stream()
-            .filter(candidate -> candidate.getID().getPath().equals(id)).findFirst().orElseThrow();
-        pen.text(List.of(Component.translatable(ResearchAdvancements.conditionKey(research),
-            ComponentUtils.formatList(ResearchAdvancements.conditionTargets(research), Component::translatable))), 16);
+        Research research = Researches.get(ACRef.id(id));
+        pen.text(List.of(Component.translatable(research.deedKey(),
+            ComponentUtils.formatList(research.targetNames(), Component::translatable))), 16);
     }
 
     private static void write(PagePen pen, Component title, List<Component> facts) {
@@ -141,20 +130,22 @@ public final class SubjectPages {
     }
 
     /** Shows the layers of a place one after the other from above and marks the block that forms it. */
-    private static void layers(IPlaceOfPower place, PagePen pen) {
-        BlockState[][][] layers = place.getRenderData();
-        int layer = turn(layers.length);
-        pen.title(text("structure.layer", layer + 1, layers.length), 0);
-        BlockState[][] rows = layers[layer];
-        int columns = rows[0].length;
-        int cell = Math.min(LARGEST_CELL, PagePen.WIDTH / Math.max(rows.length, columns));
-        int left = CENTER - rows.length * cell / 2;
-        int top = RING_Y - columns * cell / 2;
-        BlockPos activation = place.getActivationPointForRender();
-        for (int x = 0; x < rows.length; x++) {
-            for (int z = 0; z < columns; z++) {
-                if (rows[x][z] != null) pen.item(new ItemStack(rows[x][z].getBlock()), left + x * cell + 2, top + z * cell + 2, cell - 4);
-                if (activation.equals(new BlockPos(x, layer, z))) pen.frame(left + x * cell + 1, top + z * cell + 1, cell - 2, FRAME);
+    private static void layers(PlaceOfPower place, PagePen pen) {
+        int layer = turn(place.layers().size());
+        pen.title(text("structure.layer", layer + 1, place.layers().size()), 0);
+        List<String> rows = place.layers().get(layer);
+        int columns = rows.get(0).length();
+        int cell = Math.min(LARGEST_CELL, PagePen.WIDTH / Math.max(rows.size(), columns));
+        int left = CENTER - columns * cell / 2;
+        int top = RING_Y - rows.size() * cell / 2;
+        for (int z = 0; z < rows.size(); z++) {
+            for (int x = 0; x < columns; x++) {
+                char sign = rows.get(z).charAt(x);
+                List<? extends Supplier<? extends Block>> blocks = PlaceOfPower.examples(sign);
+                if (!blocks.isEmpty()) {
+                    pen.item(new ItemStack(blocks.get(turn(blocks.size())).get()), left + x * cell + 2, top + z * cell + 2, cell - 4);
+                }
+                if (sign == PlaceOfPower.CORE) pen.frame(left + x * cell + 1, top + z * cell + 1, cell - 2, FRAME);
             }
         }
     }

@@ -13,7 +13,6 @@ import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
-import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 import com.shinoow.abyssalcraft.core.energy.network.DisruptionMessage;
 import com.shinoow.abyssalcraft.core.energy.network.PEStreamMessage;
 import com.shinoow.abyssalcraft.core.knowledge.network.KnowledgeUnlockMessage;
@@ -33,7 +32,6 @@ public final class NetworkMessages {
     /** Called once, before the channel is bound to the mod bus. */
     public static void register() {
         toServer(FireMessage.class, FireMessage::new);
-        toServer(ToggleStateMessage.class, ToggleStateMessage::new);
         toServer(RendMessage.class, RendMessage::new);
         toServer(StaffModeMessage.class, StaffModeMessage::new);
         toServer(SpiritTabletMessage.class, SpiritTabletMessage::new);

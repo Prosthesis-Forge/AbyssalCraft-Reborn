@@ -6,116 +6,95 @@ import java.util.List;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 import com.shinoow.abyssalcraft.platform.entity.ItemEntityCompat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * Spirit item, the floating item that ferries an ItemStack along a route during spirit-altar crafting. Route,
- * progress and destination side survive save/reload; delivery uses the item capability view shared by the modern
- * transfer engine.
- */
-public class SpiritItem extends ItemEntityCompat {
+/** An item that flies along a route of the spirit altar and through everything on its way, into the last inventory. */
+public final class SpiritItem extends ItemEntityCompat {
+
+    private static final double SPEED = 0.1D;
+    private static final double RISE = 0.05D;
 
     private final List<BlockPos> route = new ArrayList<>();
-    private Direction facing = Direction.DOWN;
-    private int pathIndex;
+    private Direction side = Direction.DOWN;
+    private int next;
 
     public SpiritItem(EntityType<? extends ItemEntity> type, Level level) {
         super(type, level);
         setNoGravity(true);
         setNeverPickUp();
         setUnlimitedLifetime();
-        noPhysics = true;
+        setInvulnerable(true);
     }
 
-    public SpiritItem configure(ItemStack stack, List<BlockPos> positions, Direction destinationSide) {
-        setItem(stack.copy());
-        route.clear();
-        positions.forEach(pos -> route.add(pos.immutable()));
-        facing = destinationSide == null ? Direction.DOWN : destinationSide;
-        pathIndex = 0;
-        return this;
+    /** Sends an item from the first point of a route to the last one, where it enters through {@code side}. */
+    public static void send(Level level, ItemStack stack, List<BlockPos> route, Direction side) {
+        SpiritItem spirit = new SpiritItem(MiscEntities.SPIRIT_ITEM.get(), level);
+        spirit.setItem(stack);
+        spirit.route.addAll(route);
+        spirit.side = side;
+        spirit.setPos(place(route.get(0)));
+        level.addFreshEntity(spirit);
     }
 
     @Override
     public void tick() {
         super.tick();
-        setNoGravity(true);
-        if (level().isClientSide() || route.isEmpty() || getItem().isEmpty()) return;
-        if (!ACConfig.spirit_items.get()) {
-            dropAndDiscard();
+        if (level().isClientSide() || isRemoved()) return;
+        if (route.isEmpty() || !ACConfig.spirit_items.get()) {
+            drop(getItem());
             return;
         }
-
-        pathIndex = Math.min(pathIndex, route.size() - 1);
-        BlockPos target = route.get(pathIndex);
-        Vec3 destination = Vec3.atLowerCornerOf(target).add(0.5D, 0.2D, 0.5D);
-        Vec3 delta = destination.subtract(position());
-        if (delta.lengthSqr() <= 1.0D) {
-            if (pathIndex == route.size() - 1) {
-                deliver(target);
-                return;
-            }
-            pathIndex++;
-            setDeltaMovement(Vec3.ZERO);
-            return;
+        Vec3 way = place(route.get(next)).subtract(position());
+        if (way.lengthSqr() > 1.0D) {
+            setDeltaMovement(Mth.clamp(way.x, -SPEED, SPEED), Mth.clamp(way.y, -RISE, RISE), Mth.clamp(way.z, -SPEED, SPEED));
+        } else if (++next == route.size()) {
+            CapabilityAccess.ItemView inventory = CapabilityAccess.itemView(level(), route.get(next - 1), side);
+            drop(inventory == null ? getItem() : inventory.insert(getItem().copy(), false));
         }
-        setDeltaMovement(
-            Math.max(-0.1D, Math.min(0.1D, delta.x)),
-            Math.max(-0.05D, Math.min(0.05D, delta.y)),
-            Math.max(-0.1D, Math.min(0.1D, delta.z)));
     }
 
-    private void deliver(BlockPos target) {
-        if (ComplexConfig.itemTransportBlacklist().contains(
-                BuiltInRegistries.ITEM.getKey(getItem().getItem()))) {
-            dropAndDiscard();
-            return;
-        }
-        CapabilityAccess.ItemView inventory = CapabilityAccess.itemView(level(), target, facing);
-        if (inventory == null) {
-            dropAndDiscard();
-            return;
-        }
-        ItemStack remaining = getItem().copy();
-        for (int slot = 0; slot < inventory.size() && !remaining.isEmpty(); slot++) {
-            remaining = inventory.insert(slot, remaining, false);
-        }
-        if (!remaining.isEmpty()) spawnAtLocation(remaining);
+    private void drop(ItemStack rest) {
+        if (!rest.isEmpty()) spawnAtLocation(rest.copy());
         discard();
     }
 
-    private void dropAndDiscard() {
-        if (!getItem().isEmpty()) spawnAtLocation(getItem().copy());
-        discard();
+    private static Vec3 place(BlockPos pos) {
+        return new Vec3(pos.getX() + 0.5D, pos.getY() + 0.2D, pos.getZ() + 0.5D);
     }
+
+    @Override
+    public void move(MoverType type, Vec3 movement) {
+        setPos(position().add(movement));
+    }
+
+    @Override
+    protected void moveTowardsClosestSpace(double x, double y, double z) {}
 
     @Override
     protected void saveData(DataWriter out) {
         out.putLongs("Route", route.stream().mapToLong(BlockPos::asLong).toArray());
-        out.putInt("PathIndex", pathIndex);
-        out.putInt("Facing", facing.get3DDataValue());
+        out.putInt("Next", next);
+        out.putEnum("Side", side);
     }
 
     @Override
     protected void loadData(DataReader in) {
         route.clear();
         for (long position : in.getLongs("Route")) route.add(BlockPos.of(position));
-        pathIndex = Math.max(0, in.getInt("PathIndex"));
-        facing = Direction.from3DDataValue(in.getInt("Facing"));
-        setNoGravity(true);
+        next = Mth.clamp(in.getInt("Next"), 0, Math.max(0, route.size() - 1));
+        side = in.getEnum("Side", Direction.class, Direction.DOWN);
         setNeverPickUp();
         setUnlimitedLifetime();
-        noPhysics = true;
     }
 }

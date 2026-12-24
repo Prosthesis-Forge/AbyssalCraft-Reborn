@@ -2,66 +2,31 @@ package com.shinoow.abyssalcraft.dev.validation;
 
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeTopic;
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconActions;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeType;
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-import com.shinoow.abyssalcraft.core.knowledge.condition.ConditionProcessorRegistry;
-import com.shinoow.abyssalcraft.core.knowledge.condition.IUnlockCondition;
-import com.shinoow.abyssalcraft.core.knowledge.condition.KnowledgePredicate;
-import com.shinoow.abyssalcraft.core.knowledge.condition.NecronomiconCondition;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
-import com.shinoow.abyssalcraft.core.knowledge.condition.EntityPredicateCondition;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 
 public final class KnowledgeSystemSelfTest {
 
     private KnowledgeSystemSelfTest() {}
 
     public static void run() {
-        KnowledgeContent.bootstrap();
-        KnowledgeContent.bootstrapOfferings();
-        require(KnowledgeContent.researches().size() == 42, "research catalog is not 42");
-        require(KnowledgeContent.conditions().size() == 42, "condition catalog is not 42");
-
-        Set<String> researchIds = new HashSet<>();
-        for (IResearchItem research : KnowledgeContent.researches()) {
-            require(researchIds.add(research.getID().toString()), "duplicate research " + research.getID());
-            require(research.getRequiredLevel() == 0 && research.getPointsCost() == 0,
-                "research economy changed for " + research.getID());
-            require(research.getUnlockConditions().length == 1,
-                "research must have one catalog condition " + research.getID());
-        }
-
-        ConditionProcessorRegistry processors = ConditionProcessorRegistry.instance();
-        for (IUnlockCondition condition : KnowledgeContent.conditions()) {
-            if (condition.getType() >= 0 && condition.getType() != NecronomiconCondition.TYPE) {
-                require(processors.hasProcessor(condition.getType()), "missing processor " + condition.getType());
-            }
-            validateEntityIds(condition);
-        }
-
-        int offerings = 0;
-        for (KnowledgeType type : KnowledgeType.values()) {
-            offerings += ResearchRegistry.instance().getOfferingsForType(type).size();
-        }
-        require(offerings == 11, "offering catalog is not 11");
+        validateResearches();
 
         NecroData data = new NecroData();
         require(data.learn(KnowledgeTopic.ENTITY, "abyssalcraft:ghoul"), "first mutation was ignored");
@@ -77,21 +42,6 @@ public final class KnowledgeSystemSelfTest {
         require(reconnected.learned(KnowledgeTopic.RESEARCH).isEmpty() && !reconnected.hasAllKnowledge(),
             "knowledge appeared from nowhere");
 
-        require(processors.hasProcessor(5) && processors.hasProcessor(6), "predicate processors are not permanent");
-        require(!ConditionProcessorRegistry.matchesRegistered(KnowledgePredicate.DARKLANDS_BIOMES,
-            "abyssalcraft:not_registered", BuiltInRegistries.ITEM), "stale type 5 registry id matched");
-        require(!ConditionProcessorRegistry.matchesRegistered(KnowledgePredicate.DREAD_ENTITIES,
-            "abyssalcraft:not_registered", BuiltInRegistries.ENTITY_TYPE), "stale type 6 entity matched registry");
-        NecroData predicateData = new NecroData();
-        predicateData.learn(KnowledgeTopic.ENTITY, "abyssalcraft:dreadling");
-        require(processors.getProcessor(6).processUnlock(
-            new EntityPredicateCondition(
-                KnowledgePredicate.DREAD_ENTITIES), predicateData, null), "registered type 6 entity did not match");
-        NecroData stalePredicateData = new NecroData();
-        stalePredicateData.learn(KnowledgeTopic.ENTITY, "abyssalcraft:not_registered");
-        require(!processors.getProcessor(6).processUnlock(
-            new EntityPredicateCondition(
-                KnowledgePredicate.DREAD_ENTITIES), stalePredicateData, null), "stale type 6 entity matched");
         require(NecronomiconActions.actionIds().equals(List.of("create_altar", "ritual", "place_of_power")),
             "Necronomicon action registry changed");
 
@@ -115,9 +65,29 @@ public final class KnowledgeSystemSelfTest {
 
         validatePages();
 
-        System.out.printf("RR_KNOWLEDGE_SELF_TEST_OK research=%d conditions=%d offerings=%d pages=%d%n",
-            KnowledgeContent.researches().size(), KnowledgeContent.conditions().size(), offerings,
-            NecronomiconPages.all().size());
+        System.out.println("RR_KNOWLEDGE_SELF_TEST_OK research=" + Researches.ALL.size() + " pages=" + NecronomiconPages.all().size());
+    }
+
+    private static void validateResearches() {
+        require(Researches.ALL.size() == 42, "there are " + Researches.ALL.size() + " researches instead of 42");
+        for (Research research : Researches.ALL) {
+            require(Researches.get(research.id()) == research, "two researches are called " + research.id());
+            require(!research.isDone(new NecroData(), -1), research.id() + " is known from the start");
+            if (research.category() == Research.Category.ENTITY) {
+                research.targets().forEach(id -> require(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "missing entity " + id));
+            }
+        }
+        NecroData data = new NecroData();
+        data.learn(KnowledgeTopic.ENTITY, "abyssalcraft:dreadling");
+        data.learn(KnowledgeTopic.ENTITY, "abyssalcraft:jzahar");
+        require(isDone("dreadling", data, -1) && isDone("dread_mob", data, -1), "a defeated dreadling completes nothing");
+        require(!isDone("ghoul", data, -1) && !isDone("kill_all_bosses", data, -1), "one creature completes too much");
+        require(!isDone("dreadlands_necro", data, 1) && isDone("dreadlands_necro", data, 2) && isDone("dreadlands_necro", data, 3),
+            "the wrong books complete the research about the Dreadlands Necronomicon");
+    }
+
+    private static boolean isDone(String research, NecroData data, int bookType) {
+        return Researches.get(ACRef.id(research)).isDone(data, bookType);
     }
 
     /** Each book has the pages of the one before it and more, and the last one has them all. */
@@ -133,25 +103,6 @@ public final class KnowledgeSystemSelfTest {
         require(previous == pages.size(), "the Abyssalnomicon lacks a page");
         require(pages.stream().noneMatch(page -> page.isIn(-1)), "a page can be read without a book");
         require(NecronomiconPages.find(ACRef.id("not_a_page")).isEmpty(), "an unknown page was found");
-    }
-
-    private static void validateEntityIds(IUnlockCondition condition) {
-        Object value = condition.getConditionObject();
-        if (condition.getType() == 1) {
-            requireEntity((String) value);
-        } else if (condition.getType() == 4 || condition.getType() == 11) {
-            for (String id : (String[]) value) {
-                requireEntity(id);
-            }
-        } else if (condition.getType() == 6) {
-            for (String id : ((KnowledgePredicate) value).ids()) {
-                requireEntity(id);
-            }
-        }
-    }
-
-    private static void requireEntity(String id) {
-        require(BuiltInRegistries.ENTITY_TYPE.containsKey(ACRef.parse(id)), "missing entity " + id);
     }
 
     private static void require(boolean condition, String message) {

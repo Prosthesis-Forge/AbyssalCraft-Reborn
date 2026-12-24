@@ -25,10 +25,10 @@ public final class SpiritTabletMenu extends AbstractContainerMenu {
         this.filter = filter;
         this.hand = hand;
         this.tablet = tablet;
-        checkContainerSize(filter, SpiritTabletStorage.FILTER_SIZE);
+        checkContainerSize(filter, TransferRoute.Filter.SIZE);
         subtype.set(SpiritTabletStorage.ignoreSubtypes(tablet) ? 1 : 0);
         components.set(SpiritTabletStorage.matchComponents(tablet) ? 1 : 0);
-        for (int slot = 0; slot < SpiritTabletStorage.FILTER_SIZE; slot++) {
+        for (int slot = 0; slot < TransferRoute.Filter.SIZE; slot++) {
             addSlot(new Slot(filter, slot, 44 + slot * 18, 17) {
                 @Override public boolean mayPlace(ItemStack stack) { return filter.canPlaceItem(getSlotIndex(), stack); }
             });
@@ -52,7 +52,7 @@ public final class SpiritTabletMenu extends AbstractContainerMenu {
     }
 
     public SpiritTabletMenu(int windowId, Inventory playerInventory, FriendlyByteBuf data) {
-        this(windowId, playerInventory, new SimpleContainer(SpiritTabletStorage.FILTER_SIZE),
+        this(windowId, playerInventory, new SimpleContainer(TransferRoute.Filter.SIZE),
             data.readBoolean() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND,
             ItemStack.EMPTY);
     }
@@ -81,7 +81,7 @@ public final class SpiritTabletMenu extends AbstractContainerMenu {
         if (slot == null || !slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
-        int playerStart = SpiritTabletStorage.FILTER_SIZE;
+        int playerStart = TransferRoute.Filter.SIZE;
         if (index < playerStart) {
             if (!moveItemStackTo(stack, playerStart, slots.size(), true)) return ItemStack.EMPTY;
         } else if (filter.canPlaceItem(0, stack)) {

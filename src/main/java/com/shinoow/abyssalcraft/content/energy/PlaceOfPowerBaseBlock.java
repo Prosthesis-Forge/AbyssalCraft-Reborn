@@ -50,7 +50,7 @@ public final class PlaceOfPowerBaseBlock extends PickBlockCompat implements Enti
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (state.getBlock() != newState.getBlock()
             && level.getBlockEntity(pos) instanceof PlaceOfPowerBaseBlockEntity base) {
-            base.detachComponents();
+            base.onRemoved();
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

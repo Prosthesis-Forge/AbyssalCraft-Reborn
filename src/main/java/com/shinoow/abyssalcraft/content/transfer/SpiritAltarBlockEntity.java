@@ -1,27 +1,45 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
-import java.util.HashSet;
-import java.util.Set;
-import java.util.function.Consumer;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.content.creature.misc.SpiritItem;
+import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.platform.transfer.ItemTransferAttachmentCompat;
+import com.shinoow.abyssalcraft.core.network.ACNetwork;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+
+/** Sends items along the routes that start at the inventories around it. */
 public final class SpiritAltarBlockEntity extends ACBlockEntity implements TickingBlockEntity {
 
     private static final int RANGE = 16;
-    private final Set<BlockPos> hosts = new HashSet<>();
+    private static final int SCAN_INTERVAL = 400;
+    private static final int SEND_INTERVAL = 20;
+
+    private record Source(BlockEntity inventory, List<TransferRoute> routes) {}
+
+    /** Null as long as nobody has looked for them. */
+    private List<Source> sources;
     private boolean enabled;
+    private int age;
 
     public SpiritAltarBlockEntity(BlockPos pos, BlockState state) {
         super(TransferContent.SPIRIT_ALTAR_BE.get(), pos, state);
@@ -33,90 +51,76 @@ public final class SpiritAltarBlockEntity extends ACBlockEntity implements Ticki
 
     @Override
     public void serverTick() {
-        if (level == null) return;
-        long time = level.getGameTime();
-        if (hosts.isEmpty() || time % 400L == 0L) {
-            scan();
-        }
-        if (!enabled || time % 20L != 0L) return;
-        hosts.removeIf(pos -> !level.isLoaded(pos));
-        for (BlockPos hostPos : hosts) {
-            BlockEntity blockEntity = level.getBlockEntity(hostPos);
-            if (blockEntity == null) continue;
-            ItemTransferHost host = ItemTransferAttachmentCompat.get(blockEntity);
-            if (host != null && host.isTransferRunning()) {
-                ItemTransfer.run(level, host);
-            }
+        if (!enabled || !ACConfig.spirit_items.get()) return;
+        age++;
+        if (sources == null || age % SCAN_INTERVAL == 0) scan();
+        if (age % SEND_INTERVAL != 0) return;
+        for (Source source : sources) {
+            if (!source.inventory().isRemoved()) source.routes().forEach(this::send);
         }
     }
 
-    public void handleTablet(Player player, ItemStack tablet) {
-        int mode = SpiritTabletStorage.mode(tablet);
-        if (player.isShiftKeyDown()) {
-            scan();
-            feedback(player, "message.abyssalcraft.spirit_altar.routes", routeCount());
+    /** Sends off the first item that may take the route and fits into the inventory at its end. */
+    private void send(TransferRoute route) {
+        if (!level.isLoaded(route.end())) return;
+        CapabilityAccess.ItemView from = CapabilityAccess.itemView(level, route.start(), route.exit());
+        CapabilityAccess.ItemView to = CapabilityAccess.itemView(level, route.end(), route.entry());
+        if (from == null || to == null) return;
+        for (int slot = 0; slot < from.size(); slot++) {
+            ItemStack stack = from.extract(slot, 1, true);
+            if (stack.isEmpty() || !mayFly(stack) || !route.filter().lets(stack) || !to.insert(stack, true).isEmpty()) continue;
+            SpiritItem.send(level, from.extract(slot, 1, false), route.points(), route.entry());
             return;
         }
-        if (mode == 0) {
-            scan();
-            feedback(player, "message.abyssalcraft.spirit_altar.scanned", hosts.size());
-        } else if (mode == 1) {
-            setEnabled(!enabled);
-            forEachHost(host -> host.setTransferRunning(enabled));
-            feedback(player, enabled ? "message.abyssalcraft.spirit_altar.enabled"
-                : "message.abyssalcraft.spirit_altar.disabled", hosts.size());
-        } else {
-            forEachHost(ItemTransferHost::clearConfigurations);
-            feedback(player, "message.abyssalcraft.spirit_altar.cleared", hosts.size());
-        }
+    }
+
+    private static boolean mayFly(ItemStack stack) {
+        return !PortableContainerItem.isContainer(stack)
+            && !ComplexConfig.itemTransportBlacklist().contains(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
     private void scan() {
-        if (level == null) return;
-        hosts.clear();
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        for (int x = worldPosition.getX() - RANGE; x <= worldPosition.getX() + RANGE; x++)
-            for (int y = worldPosition.getY() - RANGE; y <= worldPosition.getY() + RANGE; y++)
-                for (int z = worldPosition.getZ() - RANGE; z <= worldPosition.getZ() + RANGE; z++) {
-                    cursor.set(x, y, z);
-                    if (!level.isLoaded(cursor)) continue;
-                    BlockEntity blockEntity = level.getBlockEntity(cursor);
-                    if (blockEntity == null || blockEntity == this) continue;
-                    ItemTransferHost host = ItemTransferAttachmentCompat.get(blockEntity);
-                    if (host != null && !host.getTransferConfigurations().isEmpty()) {
-                        if (enabled) {
-                            host.setTransferRunning(true);
-                        }
-                        hosts.add(cursor.immutable());
-                    }
-                }
+        sources = around(level, worldPosition).map(inventory -> new Source(inventory, TransferRoute.of(inventory)))
+            .filter(source -> !source.routes().isEmpty()).toList();
     }
 
-    private int routeCount() {
-        final int[] count = {0};
-        forEachHost(host -> count[0] += host.getTransferConfigurations().size());
-        return count[0];
+    /** Makes the altars around an inventory look for routes again. */
+    static void routesChanged(Level level, BlockPos pos) {
+        around(level, pos).forEach(blockEntity -> {
+            if (blockEntity instanceof SpiritAltarBlockEntity altar) altar.sources = null;
+        });
     }
 
-    private void forEachHost(Consumer<ItemTransferHost> consumer) {
-        if (level == null) return;
-        hosts.removeIf(pos -> !level.isLoaded(pos));
-        for (BlockPos pos : hosts) {
-            BlockEntity blockEntity = level.getBlockEntity(pos);
-            ItemTransferHost host = blockEntity == null ? null : ItemTransferAttachmentCompat.get(blockEntity);
-            if (host != null) consumer.accept(host);
-        }
+    /** The block entities in reach, without loading a chunk. */
+    private static Stream<BlockEntity> around(Level level, BlockPos pos) {
+        BoundingBox reach = new BoundingBox(pos).inflatedBy(RANGE);
+        return ChunkPos.rangeClosed(new ChunkPos(pos), 1).map(chunk -> level.getChunkSource().getChunkNow(chunk.x, chunk.z))
+            .filter(Objects::nonNull).flatMap(chunk -> List.copyOf(chunk.getBlockEntities().values()).stream())
+            .filter(blockEntity -> reach.isInside(blockEntity.getBlockPos()));
     }
 
-    public void setEnabled(boolean enabled) {
-        if (this.enabled != enabled) {
-            this.enabled = enabled;
-            markUpdated();
-        }
-    }
-
-    private static void feedback(Player player, String key, Object... args) {
-        player.displayClientMessage(Component.translatable(key, args), true);
+    /** Depending on its mode, a Spirit Tablet shows the routes in reach, starts or stops the altar, or clears the routes. */
+    void useTablet(ServerPlayer player, SpiritTabletStorage.Mode mode) {
+        scan();
+        int found = sources.size();
+        String done = switch (mode) {
+            case RECORD -> {
+                sources.forEach(source -> source.routes().forEach(route ->
+                    ACNetwork.sendToPlayer(player, new DisplayRouteMessage(route.points()))));
+                yield "scanned";
+            }
+            case APPLY -> {
+                enabled = !enabled;
+                markUpdated();
+                yield enabled ? "enabled" : "disabled";
+            }
+            case CLEAR -> {
+                sources.forEach(source -> TransferRoute.clear(source.inventory()));
+                sources = null;
+                yield "cleared";
+            }
+        };
+        player.displayClientMessage(Component.translatable("message.abyssalcraft.spirit_altar." + done, found), true);
     }
 
     @Override

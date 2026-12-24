@@ -9,7 +9,7 @@ import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 
-/** Shows a player the route on the Spirit Tablet they opened. */
+/** Shows a player a route near the Spirit Altar that they used a Spirit Tablet on. */
 public record DisplayRouteMessage(List<BlockPos> route) implements NetworkChannel.ACPacket {
 
     /** Longer routes are shown up to this point. */

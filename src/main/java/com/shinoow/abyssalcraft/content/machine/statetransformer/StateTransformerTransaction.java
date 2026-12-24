@@ -6,9 +6,7 @@ import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.ShulkerBoxBlock;
 
 /** Atomic Stone Tablet insert/extract operations for the State Transformer. */
 public final class StateTransformerTransaction {
@@ -48,12 +46,7 @@ public final class StateTransformerTransaction {
     }
 
     public static boolean isContentAllowed(ItemStack stack) {
-        if (stack.isEmpty() || stack.getItem() instanceof StoneTabletItem
-            || stack.getItem() instanceof PortableContainerItem) {
-            return false;
-        }
-        return !(stack.getItem() instanceof BlockItem blockItem
-            && blockItem.getBlock() instanceof ShulkerBoxBlock);
+        return !stack.isEmpty() && !(stack.getItem() instanceof StoneTabletItem) && !PortableContainerItem.isContainer(stack);
     }
 
     private static boolean insert(NonNullList<ItemStack> machine, HolderLookup.Provider registries) {

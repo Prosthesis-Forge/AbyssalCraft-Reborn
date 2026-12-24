@@ -14,9 +14,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
@@ -158,7 +158,7 @@ final class DataCheck {
         String owner = "the page " + page.id();
         ResourceLocation research = page.research();
         problems.require(research == null || research.getPath().equals("always_locked")
-            || KnowledgeContent.researches().stream().anyMatch(known -> known.getID().equals(research)),
+            || Researches.get(research) != null,
             "No research " + research + " for " + owner);
         switch (page.kind()) {
             case IMAGE -> problems.require(Datagen.isHandWritten("assets/" + page.subject().replace(':', '/')),

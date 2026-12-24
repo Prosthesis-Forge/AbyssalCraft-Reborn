@@ -37,7 +37,6 @@ public class StateTransformerBlockEntity extends InventoryBlockEntity
     public static final int DATA_COUNT = 3;
 
     private static final int[] TABLET_SLOT = {SLOT_TABLET};
-    private static final int[] CONTENT_SLOTS = IntStream.range(FIRST_CONTENT_SLOT, SLOT_COUNT).toArray();
     private static final int[] ALL_SLOTS = IntStream.range(0, SLOT_COUNT).toArray();
 
     private int processingTime;

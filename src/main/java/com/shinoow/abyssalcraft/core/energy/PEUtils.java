@@ -176,17 +176,12 @@ public final class PEUtils {
         return true;
     }
 
-    /** Read a valid Place of Power bonus, clearing stale component membership. */
+    /** What its Place of Power adds to a statue. A statue whose core is gone stands alone from then on. */
     public static float getStructureAmplifier(Level level, IStructureComponent component, AmplifierType type) {
-        BlockPos basePos = component.getBasePosition();
-        if (component.isInMultiblock() && basePos != null
-            && level.getBlockEntity(basePos) instanceof IStructureBase base) {
-            return base.getAmplifier(type);
-        }
-        if (component.isInMultiblock() || basePos != null) {
-            component.setInMultiblock(false);
-            component.setBasePosition(null);
-        }
+        BlockPos core = component.getBasePosition();
+        if (core == null) return 0.0F;
+        if (level.getBlockEntity(core) instanceof IStructureBase base) return base.getAmplifier(type);
+        component.setBasePosition(null);
         return 0.0F;
     }
 

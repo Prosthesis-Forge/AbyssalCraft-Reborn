@@ -8,15 +8,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.core.client.font.AkloFont;
-import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchItemTags;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 
 /** Shows names in the runes of Aklo until the local player has done the research that explains them. */
@@ -42,8 +40,8 @@ public final class HiddenNames {
     }
 
     private static boolean isKnown(ResourceLocation id) {
-        IResearchItem research = id == null ? null : ResearchRegistry.instance().getResearchItemById(id);
+        Research research = Researches.get(id);
         Player player = Minecraft.getInstance().player;
-        return research == null || player == null || KnowledgeGate.isUnlocked(NecroData.of(player), research, player);
+        return research == null || player == null || KnowledgeGate.isUnlocked(player, research);
     }
 }

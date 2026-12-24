@@ -6,8 +6,7 @@ import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
 import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.energy.disruption.Disruptions;
-import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
+import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
 import com.shinoow.abyssalcraft.content.network.NetworkMessages;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.world.WorldRituals;
@@ -20,10 +19,9 @@ public final class AbyssalCraft {
 
     /** Fills the mod's own registries, which need nothing from the game. */
     public static void init() {
-        KnowledgeContent.bootstrap();
         Disruptions.bootstrap();
-        EnergyStructures.bootstrap();
         Rituals.bootstrap();
+        PlacesOfPower.bootstrap();
         WorldRituals.bootstrap();
         DimensionTeleport.setAnchorBuilder(PortalAnchorBlock::build);
         NetworkMessages.register();
@@ -34,6 +32,5 @@ public final class AbyssalCraft {
         ComplexConfig.reload();
         BaseBlocks.setFlammable();
         DungeonMobCompat.register(DungeonMobs.WEIGHTS);
-        KnowledgeContent.bootstrapOfferings();
     }
 }

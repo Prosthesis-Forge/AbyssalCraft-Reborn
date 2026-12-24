@@ -5,10 +5,10 @@ import java.util.List;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.core.datagen.Advancements;
 import com.shinoow.abyssalcraft.core.datagen.Json;
-import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
@@ -33,21 +33,21 @@ public final class ResearchAdvancementData {
             .parent("root").granted().write(sink, "research/root");
         new Advancements("minecraft:barrier", BOOK_KEYS + "patchouli.locked.title", BOOK_KEYS + "patchouli.locked.description")
             .parent("research/root").silent().granted().write(sink, "research/always_locked");
-        for (String category : ResearchAdvancements.CATEGORIES) {
-            new Advancements(ResearchAdvancements.icon(category), BOOK_KEYS + "research.category." + category, RESEARCH_TEXT)
-                .parent("research/root").granted().write(sink, "research/category/" + category);
+        for (Research.Category category : Research.Category.values()) {
+            new Advancements(category.icon(), BOOK_KEYS + "research.category." + category.id(), RESEARCH_TEXT)
+                .parent("research/root").granted().write(sink, "research/category/" + category.id());
         }
-        for (IResearchItem research : KnowledgeContent.researches()) {
-            String category = ResearchAdvancements.category(research);
-            new Advancements(ResearchAdvancements.icon(category), research.getName(), RESEARCH_TEXT)
-                .description(condition(research)).goal().parent("research/category/" + category).granted()
+        for (Research research : Researches.ALL) {
+            Research.Category category = research.category();
+            new Advancements(category.icon(), research.nameKey(), RESEARCH_TEXT)
+                .description(condition(research)).goal().parent("research/category/" + category.id()).granted()
                 .write(sink, ResearchAdvancements.advancementId(research).toString());
         }
     }
 
     /** What the research asks for, with the names in one text. */
-    private static JsonObject condition(IResearchItem research) {
-        List<String> targets = ResearchAdvancements.conditionTargets(research);
+    private static JsonObject condition(Research research) {
+        List<String> targets = research.targetNames();
         JsonObject names = Advancements.translated(targets.get(0));
         JsonArray more = new JsonArray();
         for (String target : targets.subList(1, targets.size())) {
@@ -55,6 +55,6 @@ public final class ResearchAdvancementData {
             more.add(Advancements.translated(target));
         }
         if (!more.isEmpty()) names.add("extra", more);
-        return Json.object("translate", ResearchAdvancements.conditionKey(research), "with", Json.array(names));
+        return Json.object("translate", research.deedKey(), "with", Json.array(names));
     }
 }

@@ -3,10 +3,9 @@ package com.shinoow.abyssalcraft.content.transfer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -17,9 +16,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 
-public final class SpiritAltarBlock extends InteractiveBlockCompat implements EntityBlock {
+public final class SpiritAltarBlock extends Block implements EntityBlock {
 
     private static final VoxelShape SHAPE = box(2.4, 0.0, 2.4, 13.6, 10.4, 13.6);
 
@@ -54,11 +52,5 @@ public final class SpiritAltarBlock extends InteractiveBlockCompat implements En
             return null;
         }
         return TickingBlockEntity.serverTicker();
-    }
-
-    @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos,
-                                                            Player player) {
-        return InteractionResult.PASS;
     }
 }

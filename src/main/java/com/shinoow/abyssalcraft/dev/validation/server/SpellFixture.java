@@ -80,7 +80,8 @@ public final class SpellFixture {
         require(cast("undeathtodust") && zombie.isRemoved(), "the zombie is no dust");
 
         Wolf wolf = (Wolf) creature(EntityType.WOLF);
-        require(cast("sirenssong") && wolf.isOwnedBy(caster) && wolf.getHealth() == wolf.getMaxHealth(), "the wolf was not tamed");
+        require(cast("sirenssong") && caster.getUUID().equals(wolf.getOwnerUUID())
+            && wolf.getHealth() == wolf.getMaxHealth(), "the wolf was not tamed");
         wolf.discard();
 
         Mob calf = creature(EntityType.COW);

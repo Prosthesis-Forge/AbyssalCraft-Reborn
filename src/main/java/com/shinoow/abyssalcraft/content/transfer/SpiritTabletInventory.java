@@ -9,8 +9,6 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.level.block.ShulkerBoxBlock;
 
 public final class SpiritTabletInventory implements Container {
 
@@ -26,7 +24,7 @@ public final class SpiritTabletInventory implements Container {
         this.filter = SpiritTabletStorage.loadFilter(tablet, owner.level().registryAccess());
     }
 
-    @Override public int getContainerSize() { return SpiritTabletStorage.FILTER_SIZE; }
+    @Override public int getContainerSize() { return TransferRoute.Filter.SIZE; }
     @Override public boolean isEmpty() { return filter.stream().allMatch(ItemStack::isEmpty); }
     @Override public ItemStack getItem(int slot) { return filter.get(slot); }
 
@@ -54,9 +52,7 @@ public final class SpiritTabletInventory implements Container {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return !(stack.getItem() instanceof PortableContainerItem)
-            && (!(stack.getItem() instanceof BlockItem blockItem)
-                || !(blockItem.getBlock() instanceof ShulkerBoxBlock));
+        return !PortableContainerItem.isContainer(stack);
     }
 
     @Override

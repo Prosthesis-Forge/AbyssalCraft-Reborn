@@ -55,14 +55,6 @@ public class PrimedODB extends ACSimpleEntity {
         return fuse;
     }
 
-    public int getInitialFuse() {
-        return core ? 40 : 200;
-    }
-
-    public boolean isCore() {
-        return core;
-    }
-
     public PrimedODB setOwner(LivingEntity owner) {
         ownerUuid = owner == null ? null : owner.getUUID();
         return this;

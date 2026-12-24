@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.energy;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
@@ -37,7 +38,6 @@ public class DeityStatueBlockEntity extends ACBlockEntity
 
     private final ManipulatorState manipulatorState = new ManipulatorState();
     private int timer;
-    private boolean inMultiblock;
     private BlockPos basePosition;
 
     public DeityStatueBlockEntity(BlockPos pos, BlockState state) {
@@ -52,7 +52,7 @@ public class DeityStatueBlockEntity extends ACBlockEntity
         float structureRange = PEUtils.getStructureAmplifier(level, this, AmplifierType.RANGE);
         int blockRange = PEUtils.getBlockAmplifiers(level, worldPosition, AmplifierType.RANGE);
         boolean canOperate = canOperate(level.canSeeSky(worldPosition.above()),
-            PEUtils.hasNoAdjacentManipulators(level, worldPosition), inMultiblock);
+            PEUtils.hasNoAdjacentManipulators(level, worldPosition), basePosition != null);
         if (canOperate) {
             int range = (int) (7 + (structureRange + blockRange) * 4 + getAmplifier(AmplifierType.RANGE));
             if (level.getGameTime() % COLLECTOR_SCAN_INTERVAL == 0) {
@@ -127,7 +127,7 @@ public class DeityStatueBlockEntity extends ACBlockEntity
 
     @Override
     public void addTolerance(int amount) {
-        if (!inMultiblock) {
+        if (basePosition == null) {
             setTolerance(getTolerance() + amount);
         }
     }
@@ -184,23 +184,13 @@ public class DeityStatueBlockEntity extends ACBlockEntity
     }
 
     @Override
-    public boolean isInMultiblock() {
-        return inMultiblock;
-    }
-
-    @Override
-    public void setInMultiblock(boolean inMultiblock) {
-        this.inMultiblock = inMultiblock;
-        setChanged();
-    }
-
-    @Override
     public BlockPos getBasePosition() {
         return basePosition;
     }
 
     @Override
     public void setBasePosition(BlockPos basePosition) {
+        if (Objects.equals(this.basePosition, basePosition)) return;
         this.basePosition = basePosition;
         setChanged();
     }
@@ -209,7 +199,6 @@ public class DeityStatueBlockEntity extends ACBlockEntity
     protected void saveData(DataWriter out) {
         out.putInt("Timer", timer);
         manipulatorState.save(out);
-        out.putBoolean("IsMultiblock", inMultiblock);
         out.putPos("BasePosition", basePosition);
     }
 
@@ -217,13 +206,12 @@ public class DeityStatueBlockEntity extends ACBlockEntity
     protected void loadData(DataReader in) {
         timer = in.getInt("Timer");
         manipulatorState.load(in);
-        inMultiblock = in.getBoolean("IsMultiblock");
         basePosition = in.getPos("BasePosition");
     }
 
     private void triggerDisruption() {
         resetTolerance();
-        if (!canDisrupt(ACConfig.no_disruptions.get(), inMultiblock,
+        if (!canDisrupt(ACConfig.no_disruptions.get(), basePosition != null,
             level.dimension().equals(ACDimensions.OMOTHOL))) {
             return;
         }

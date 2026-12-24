@@ -14,6 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
@@ -59,8 +60,6 @@ import com.shinoow.abyssalcraft.content.world.portal.PortalItems;
 import com.shinoow.abyssalcraft.content.world.structure.StructureContent;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
-import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
@@ -91,8 +90,8 @@ public final class ModCreativeTabs {
                 shelf.add(items, BLOCK.negate());
             }
             shelf.add(BookItems.ITEMS, item -> item != BookItems.LOST_PAGE.get());
-            ResearchRegistry.instance().getResearchItems().stream()
-                .filter(research -> !KnowledgeGate.mustBeEarned(research)).map(LostPageItem::of).forEach(shelf::add);
+            Researches.ALL.stream()
+                .filter(research -> !research.mustBeEarned()).map(LostPageItem::of).forEach(shelf::add);
             for (ModRegistrar<Item> eggs : List.of(CommonEntities.ITEMS, DemonEntities.ITEMS, AntiEntities.ITEMS,
                     GhoulEntities.ITEMS, ShoggothEntities.ITEMS, BossEntities.ITEMS)) {
                 shelf.add(eggs, ANY);

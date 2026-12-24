@@ -10,11 +10,11 @@ import com.google.gson.JsonObject;
 
 import net.minecraft.resources.ResourceLocation;
 
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.content.knowledge.KnowledgeContent;
 import com.shinoow.abyssalcraft.core.datagen.Json;
-import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 
@@ -84,7 +84,7 @@ public final class BookData {
             order++;
             if (page.isIn(book.ordinal())) page(page, order);
         }
-        for (IResearchItem research : KnowledgeContent.researches()) research(research);
+        Researches.ALL.forEach(this::research);
     }
 
     /** The kinds of pages that the mod draws itself. */
@@ -115,12 +115,10 @@ public final class BookData {
         String description = KEYS + "patchouli.research.description";
         file("categories/research", Json.object("name", KEYS + "research.title", "description", description,
             "icon", "minecraft:experience_bottle", "sortnum", categories.length));
-        List<String> researches = ResearchAdvancements.CATEGORIES;
-        for (int index = 0; index < researches.size(); index++) {
-            String category = researches.get(index);
-            file("categories/research/" + category, Json.object("name", KEYS + "research.category." + category,
-                "description", description, "icon", ResearchAdvancements.icon(category),
-                "parent", Datagen.id("research"), "sortnum", index));
+        for (Research.Category category : Research.Category.values()) {
+            file("categories/research/" + category.id(), Json.object("name", KEYS + "research.category." + category.id(),
+                "description", description, "icon", category.icon(),
+                "parent", Datagen.id("research"), "sortnum", category.ordinal()));
         }
     }
 
@@ -152,14 +150,14 @@ public final class BookData {
         entry(page.entry().getPath(), entry);
     }
 
-    private void research(IResearchItem research) {
-        String category = ResearchAdvancements.category(research);
+    private void research(Research research) {
+        Research.Category category = research.category();
         JsonObject quest = Json.object("type", "patchouli:quest",
             "trigger", ResearchAdvancements.advancementId(research).toString(),
-            "title", research.getName(), "text", KEYS + "patchouli.research.description");
-        String name = research.getID().getPath();
-        entry("research/" + name, Json.object("name", research.getName(), "category", Datagen.id("research/" + category),
-            "icon", ResearchAdvancements.icon(category), "read_by_default", true,
+            "title", research.nameKey(), "text", KEYS + "patchouli.research.description");
+        String name = research.id().getPath();
+        entry("research/" + name, Json.object("name", research.nameKey(), "category", Datagen.id("research/" + category.id()),
+            "icon", category.icon(), "read_by_default", true,
             "pages", Json.array(quest, facts("research", name, ""))));
     }
 

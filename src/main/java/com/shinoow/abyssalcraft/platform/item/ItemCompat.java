@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 /** An item whose right click, use time and tooltip are written the same way on every Minecraft version. */
@@ -23,6 +24,16 @@ public class ItemCompat extends Item {
     /** Right click that is not used on a block, on both sides. {@code null} leaves it to the vanilla item. */
     protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
         return null;
+    }
+
+    /** Right click on a block, on both sides and before the block itself. {@code PASS} leaves it to the block. */
+    protected InteractionResult onUseFirst(UseOnContext context) {
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    public final InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        return onUseFirst(context);
     }
 
     /** How long the button is held until the use is finished, or 0 to leave it to the vanilla item. */

@@ -5,7 +5,7 @@ import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -22,14 +22,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
-import com.shinoow.abyssalcraft.platform.transfer.ItemTransferAttachmentCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
-import com.shinoow.abyssalcraft.core.network.ACNetwork;
-import com.shinoow.abyssalcraft.content.transfer.network.DisplayRouteMessage;
-import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
-import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage.Action;
-import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 
 public final class SpiritTabletItem extends ItemCompat implements PortableContainerItem {
 
@@ -39,95 +33,72 @@ public final class SpiritTabletItem extends ItemCompat implements PortableContai
 
     @Override
     protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
-        if (level.isClientSide()) {
-            ACNetwork.sendToServer(new SpiritTabletMessage(!player.isShiftKeyDown() ? Action.OPEN_FILTER
-                : player.isSprinting() ? Action.CLEAR_ROUTE : Action.NEXT_MODE));
+        if (player instanceof ServerPlayer user) {
+            ItemStack tablet = player.getItemInHand(hand);
+            if (player.isShiftKeyDown()) SpiritTabletStorage.nextMode(tablet);
+            else openMenu(user, hand, tablet);
         }
         return InteractionCompat.success(level);
     }
 
     public static void openMenu(ServerPlayer player, InteractionHand hand, ItemStack tablet) {
-        if (!(tablet.getItem() instanceof SpiritTabletItem) || player.getItemInHand(hand) != tablet) return;
-        SimpleMenuProvider provider = new SimpleMenuProvider(
-            (windowId, inventory, ignored) -> new SpiritTabletMenu(windowId, inventory,
-                new SpiritTabletInventory(player, hand, tablet), hand, tablet),
-            Component.translatable("container.abyssalcraft.spirit_tablet"));
-        MenuCompat.open(player, provider, buffer -> buffer.writeBoolean(hand == InteractionHand.MAIN_HAND));
-        List<BlockPos> route = SpiritTabletStorage.route(tablet);
-        if (!route.isEmpty()) ACNetwork.sendToPlayer(player, new DisplayRouteMessage(route));
+        MenuCompat.open(player, new SimpleMenuProvider((windowId, inventory, ignored) -> new SpiritTabletMenu(windowId, inventory,
+            new SpiritTabletInventory(player, hand, tablet), hand, tablet),
+            Component.translatable("container.abyssalcraft.spirit_tablet")),
+            buffer -> buffer.writeBoolean(hand == InteractionHand.MAIN_HAND));
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
-        Level level = context.getLevel();
+    protected InteractionResult onUseFirst(UseOnContext context) {
         Player player = context.getPlayer();
-        ItemStack tablet = context.getItemInHand();
-        if (player == null) {
-            return InteractionCompat.success(level);
+        if (player == null || player.isShiftKeyDown()) return InteractionResult.PASS;
+        BlockPos beside = context.getClickedPos().relative(context.getClickedFace());
+        if (player instanceof ServerPlayer user && user.mayUseItemAt(beside, context.getClickedFace(), context.getItemInHand())) {
+            useOnBlock(user, context);
         }
+        return InteractionCompat.success(context.getLevel());
+    }
+
+    private static void useOnBlock(ServerPlayer player, UseOnContext context) {
+        Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
-        if (player.isShiftKeyDown()) {
-            if (level.isClientSide()) ACNetwork.sendToServer(new ToggleStateMessage(pos));
-            return InteractionCompat.success(level);
-        }
-        if (level.isClientSide()) return InteractionResult.sidedSuccess(true);
-        if (!player.mayUseItemAt(pos.relative(context.getClickedFace()), context.getClickedFace(), tablet)) {
-            return InteractionResult.FAIL;
-        }
-        if (level.getBlockEntity(pos) instanceof SpiritAltarBlockEntity altar) {
-            altar.handleTablet(player, tablet);
-            return InteractionResult.CONSUME;
-        }
-        int mode = SpiritTabletStorage.mode(tablet);
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (mode == 0) {
-            boolean inventory = blockEntity != null
-                && CapabilityAccess.itemView(level, pos, context.getClickedFace()) != null;
-            SpiritTabletStorage.appendRoute(tablet, inventory ? pos : pos.above(), context.getClickedFace(),
+        ItemStack tablet = context.getItemInHand();
+        BlockEntity block = level.getBlockEntity(pos);
+        boolean isInventory = CapabilityAccess.itemView(level, pos, context.getClickedFace()) != null;
+        SpiritTabletStorage.Mode mode = SpiritTabletStorage.mode(tablet);
+        if (block instanceof SpiritAltarBlockEntity altar) {
+            altar.useTablet(player, mode);
+        } else if (mode == SpiritTabletStorage.Mode.RECORD) {
+            SpiritTabletStorage.appendRoute(tablet, isInventory ? pos : pos.above(), context.getClickedFace(),
                 level.dimension().location());
-            feedback(player, inventory ? "message.abyssalcraft.spirit_tablet.path_added"
-                : "message.abyssalcraft.spirit_tablet.waypoint_added");
-            return InteractionResult.CONSUME;
+            tell(player, isInventory ? "path_added" : "waypoint_added");
+        } else if (block == null || !isInventory) {
+            tell(player, "no_inventory");
+        } else if (mode == SpiritTabletStorage.Mode.APPLY) {
+            tell(player, applyRoute(tablet, block, context.getClickedFace()));
+        } else {
+            TransferRoute.clear(block);
+            SpiritAltarBlockEntity.routesChanged(level, pos);
+            tell(player, "cleared");
         }
-        if (blockEntity == null) {
-            feedback(player, "message.abyssalcraft.spirit_tablet.no_host");
-            return InteractionResult.FAIL;
+    }
+
+    /** Lets the route on the tablet start at an inventory, and returns what to tell the player. */
+    private static String applyRoute(ItemStack tablet, BlockEntity inventory, Direction exit) {
+        Level level = inventory.getLevel();
+        List<BlockPos> points = new ArrayList<>(SpiritTabletStorage.route(tablet));
+        if (points.isEmpty() || !SpiritTabletStorage.isRouteDimension(tablet, level.dimension().location())) return "bad_route";
+        BlockPos end = points.get(points.size() - 1);
+        if (end.equals(inventory.getBlockPos()) || !level.isLoaded(end)
+            || CapabilityAccess.itemView(level, end, SpiritTabletStorage.entrySide(tablet)) == null) {
+            return "no_destination";
         }
-        if (mode == 1 && CapabilityAccess.itemView(level, pos, context.getClickedFace()) == null) {
-            feedback(player, "message.abyssalcraft.spirit_tablet.no_inventory");
-            return InteractionResult.FAIL;
-        }
-        ItemTransferHost host = ItemTransferAttachmentCompat.getOrCreate(blockEntity);
-        if (mode == 2) {
-            host.clearConfigurations();
-            feedback(player, "message.abyssalcraft.spirit_tablet.cleared");
-            return InteractionResult.CONSUME;
-        }
-        List<BlockPos> route = SpiritTabletStorage.route(tablet);
-        if (route.isEmpty() || !SpiritTabletStorage.isRouteDimension(tablet, level.dimension().location())) {
-            feedback(player, "message.abyssalcraft.spirit_tablet.bad_route");
-            return InteractionResult.FAIL;
-        }
-        BlockPos destination = route.get(route.size() - 1);
-        if (!level.isLoaded(destination)
-                || CapabilityAccess.itemView(level, destination, SpiritTabletStorage.entrySide(tablet)) == null) {
-            feedback(player, "message.abyssalcraft.spirit_tablet.no_destination");
-            return InteractionResult.FAIL;
-        }
-        List<BlockPos> fullRoute = new ArrayList<>(route.size() + 1);
-        fullRoute.add(pos);
-        fullRoute.addAll(route);
-        ItemTransferConfiguration configuration = new ItemTransferConfiguration(fullRoute)
-            .exitSide(context.getClickedFace())
-            .entrySide(SpiritTabletStorage.entrySide(tablet))
-            .ignoreSubtypes(SpiritTabletStorage.ignoreSubtypes(tablet))
-            .matchComponents(SpiritTabletStorage.matchComponents(tablet));
-        NonNullList<ItemStack> filter = SpiritTabletStorage.loadFilter(tablet, level.registryAccess());
-        for (int slot = 0; slot < filter.size(); slot++) configuration.filterSlot(slot, filter.get(slot));
-        host.addTransferConfiguration(configuration);
+        points.add(0, inventory.getBlockPos());
+        new TransferRoute(points, exit, SpiritTabletStorage.entrySide(tablet), SpiritTabletStorage.filter(tablet, level.registryAccess()))
+            .addTo(inventory);
         SpiritTabletStorage.clearRoute(tablet);
-        feedback(player, "message.abyssalcraft.spirit_tablet.applied");
-        return InteractionResult.CONSUME;
+        SpiritAltarBlockEntity.routesChanged(level, inventory.getBlockPos());
+        return "applied";
     }
 
     @Override
@@ -138,7 +109,7 @@ public final class SpiritTabletItem extends ItemCompat implements PortableContai
             SpiritTabletStorage.route(stack).size()).withStyle(ChatFormatting.GRAY));
     }
 
-    private static void feedback(Player player, String key) {
-        player.displayClientMessage(Component.translatable(key), true);
+    private static void tell(Player player, String key) {
+        player.displayClientMessage(Component.translatable("message.abyssalcraft.spirit_tablet." + key), true);
     }
 }

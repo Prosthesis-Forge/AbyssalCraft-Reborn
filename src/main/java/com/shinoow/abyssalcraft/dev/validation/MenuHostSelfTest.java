@@ -25,9 +25,8 @@ import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStandMenu;
 import com.shinoow.abyssalcraft.content.machine.brewing.BrewingStands;
 import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTableMenu;
 import com.shinoow.abyssalcraft.content.machine.researchtable.ResearchTables;
+import com.shinoow.abyssalcraft.content.transfer.TransferRoute;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.content.transfer.ItemTransferConfiguration;
-import com.shinoow.abyssalcraft.content.transfer.ItemTransferHost;
 
 public final class MenuHostSelfTest {
 
@@ -82,14 +81,15 @@ public final class MenuHostSelfTest {
 
     private static void testTabletStorage(HolderLookup.Provider registries) {
         ItemStack tablet = new ItemStack(TransferContent.SPIRIT_TABLET.get());
-        SpiritTabletStorage.setMode(tablet, 2);
+        SpiritTabletStorage.nextMode(tablet);
+        SpiritTabletStorage.nextMode(tablet);
         ResourceLocation dimension = ACRef.parse("minecraft:overworld");
         SpiritTabletStorage.appendRoute(tablet, new BlockPos(3, 4, 5), Direction.WEST, dimension);
         SpiritTabletStorage.appendRoute(tablet, new BlockPos(8, 9, 10), Direction.DOWN, dimension);
-        NonNullList<ItemStack> filter = NonNullList.withSize(SpiritTabletStorage.FILTER_SIZE, ItemStack.EMPTY);
+        NonNullList<ItemStack> filter = NonNullList.withSize(TransferRoute.Filter.SIZE, ItemStack.EMPTY);
         filter.set(0, new ItemStack(Items.DIAMOND));
         SpiritTabletStorage.saveFilter(tablet, filter, registries);
-        require(SpiritTabletStorage.mode(tablet) == 2
+        require(SpiritTabletStorage.mode(tablet) == SpiritTabletStorage.Mode.CLEAR
             && SpiritTabletStorage.route(tablet).equals(List.of(new BlockPos(3, 4, 5), new BlockPos(8, 9, 10)))
             && SpiritTabletStorage.entrySide(tablet) == Direction.DOWN
             && SpiritTabletStorage.isRouteDimension(tablet, dimension)
@@ -102,42 +102,32 @@ public final class MenuHostSelfTest {
 
         Inventory offhandInventory = new Inventory(null);
         SpiritTabletMenu offhandMenu = new SpiritTabletMenu(3, offhandInventory,
-            new SimpleContainer(SpiritTabletStorage.FILTER_SIZE), InteractionHand.OFF_HAND, tablet);
+            new SimpleContainer(TransferRoute.Filter.SIZE), InteractionHand.OFF_HAND, tablet);
         require(offhandMenu.slots.size() == 41 && offhandMenu.ignoreSubtypes()
             && offhandMenu.matchComponents(),
             "offhand spirit tablet menu did not bind the persisted filter flags");
     }
 
     private static void testTransferRoundTrip(HolderLookup.Provider registries) {
-        ItemTransferConfiguration configuration = new ItemTransferConfiguration(List.of(
-            new BlockPos(1, 2, 3), new BlockPos(4, 5, 6), new BlockPos(7, 8, 9)))
-            .exitSide(Direction.EAST).entrySide(Direction.DOWN)
-            .ignoreSubtypes(true).matchComponents(false)
-            .filterSlot(0, new ItemStack(Items.DIAMOND));
-        ItemTransferHost original = new ItemTransferHost(() -> { });
-        original.addTransferConfiguration(configuration);
-        original.setTransferRunning(true);
-        DataReader saved = DataCompat.written(registries, original::save);
-        ItemTransferHost restored = new ItemTransferHost(() -> { });
-        restored.load(saved);
-        require(restored.isTransferRunning() && restored.transferRate() == 1
-            && restored.getTransferConfigurations().size() == 1,
-            "transfer holder state did not round-trip");
-        ItemTransferConfiguration route = restored.getTransferConfigurations().get(0);
-        require(route.route().equals(configuration.route()) && route.exitSide() == Direction.EAST
-            && route.entrySide() == Direction.DOWN && route.ignoreSubtypes() && !route.matchComponents()
-            && route.matches(new ItemStack(Items.DIAMOND)) && !route.matches(new ItemStack(Items.COAL)),
-            "transfer route/filter/facing did not round-trip");
+        TransferRoute route = new TransferRoute(List.of(new BlockPos(1, 2, 3), new BlockPos(4, 5, 6), new BlockPos(7, 8, 9)),
+            Direction.EAST, Direction.DOWN, filter(new ItemStack(Items.DIAMOND), true, false));
+        TransferRoute restored = TransferRoute.load(DataCompat.written(registries, route::save));
+        require(restored.points().equals(route.points()) && restored.exit() == Direction.EAST && restored.entry() == Direction.DOWN
+            && restored.filter().ignoreSubtypes() && !restored.filter().matchComponents()
+            && restored.filter().lets(new ItemStack(Items.DIAMOND)) && !restored.filter().lets(new ItemStack(Items.COAL)),
+            "a transfer route did not round-trip");
 
-        ItemStack filterPickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
-        filterPickaxe.setDamageValue(1);
-        ItemStack candidatePickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
-        candidatePickaxe.setDamageValue(20);
-        ItemTransferConfiguration wildcardDamage = new ItemTransferConfiguration(
-            BlockPos.ZERO, BlockPos.ZERO.east()).ignoreSubtypes(true).matchComponents(true)
-            .filterSlot(0, filterPickaxe);
-        require(wildcardDamage.matches(candidatePickaxe),
-            "ignore-subtypes filter still compared the damage component");
+        ItemStack worn = new ItemStack(Items.DIAMOND_PICKAXE);
+        worn.setDamageValue(20);
+        require(filter(new ItemStack(Items.DIAMOND_PICKAXE), true, true).lets(worn), "a filter that ignores damage stops a worn tool");
+        require(!filter(new ItemStack(Items.DIAMOND_PICKAXE), false, false).lets(worn), "a filter lets a worn tool through");
+        require(filter(ItemStack.EMPTY, false, true).lets(worn), "an empty filter stops items");
+    }
+
+    private static TransferRoute.Filter filter(ItemStack item, boolean ignoreSubtypes, boolean matchComponents) {
+        NonNullList<ItemStack> items = NonNullList.withSize(TransferRoute.Filter.SIZE, ItemStack.EMPTY);
+        items.set(0, item);
+        return new TransferRoute.Filter(items, ignoreSubtypes, matchComponents);
     }
 
     private static void require(boolean condition, String message) {

@@ -1,15 +1,13 @@
 package com.shinoow.abyssalcraft.content.guide.network;
 
-import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
-import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
-import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -58,12 +56,7 @@ public final class NecronomiconPageActionMessage implements NetworkChannel.ACPac
         if (!page.isIn(bookType)) {
             return false;
         }
-        if (DimensionDataRegistry.instance().requiredBookType(player.level().dimension()).stream()
-                .noneMatch(required -> bookType >= required)) {
-            return false;
-        }
-        IResearchItem research = page.research() == null ? null
-            : ResearchRegistry.instance().getResearchItemById(page.research());
-        return research == null || KnowledgeGate.isKnown(NecroData.of(player), research);
+        Research research = Researches.get(page.research());
+        return KnowledgeGate.canRead(player, bookType) && (research == null || KnowledgeGate.isKnown(player, research));
     }
 }

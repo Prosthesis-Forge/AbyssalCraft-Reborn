@@ -1,81 +1,57 @@
 package com.shinoow.abyssalcraft.core.knowledge;
 
-import java.util.Arrays;
-
-import com.shinoow.abyssalcraft.core.knowledge.condition.ConditionProcessorRegistry;
-import com.shinoow.abyssalcraft.core.knowledge.condition.IUnlockCondition;
-import com.shinoow.abyssalcraft.core.knowledge.condition.NecronomiconCondition;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Decides whether a player has unlocked something in the Necronomicon. Research that passes is recorded for good. With
- * all knowledge unlocked every condition holds, except the one that asks for a whole group of creatures.
+ * Decides what a player knows. Whoever has all knowledge knows every research, except the ones that {@link
+ * Research#mustBeEarned must be earned}.
  */
 public final class KnowledgeGate {
 
-    /** The type of a condition that asks for a whole group of creatures. */
-    private static final int ALL_OF_A_GROUP = 11;
+    /** Stands for the lack of a book. */
+    private static final int NO_BOOK = -1;
 
     private KnowledgeGate() {}
 
-    /** Whether a single condition is satisfied by {@code data}. */
-    public static boolean isUnlocked(NecroData data, IUnlockCondition cond, Player player) {
-        return isUnlocked(data, cond, player, -1);
+    /** Whether the player has completed the research or knows everything there is to teach. */
+    public static boolean isKnown(Player player, Research research) {
+        NecroData data = NecroData.of(player);
+        return data.knows(KnowledgeTopic.RESEARCH, research.id().toString()) || data.hasAllKnowledge() && !research.mustBeEarned();
     }
 
-    /** Evaluate a condition with the tier of the Necronomicon currently being used. */
-    public static boolean isUnlocked(NecroData data, IUnlockCondition cond, Player player, int bookType) {
-        if (cond.getType() == -2) {
-            return false;
-        }
-        if (!isBookAllowedInDimension(player, bookType)) {
-            return false;
-        }
-        if (cond instanceof NecronomiconCondition bookCondition) {
-            return bookType >= bookCondition.requiredBookType();
-        }
-        if (cond.getType() == -1 || data.hasAllKnowledge() && cond.getType() != ALL_OF_A_GROUP) {
-            return true;
-        }
-        return ConditionProcessorRegistry.instance().getProcessor(cond.getType()).processUnlock(cond, data, player);
+    /** Whether the player knows the research or has done its deed, which completes it. */
+    public static boolean isUnlocked(Player player, Research research) {
+        return isUnlocked(player, research, NO_BOOK);
     }
 
-    /** Whether the player has done the research or knows everything there is to teach. */
-    public static boolean isKnown(NecroData data, IResearchItem research) {
-        return data.knows(KnowledgeTopic.RESEARCH, research.getID().toString())
-            || data.hasAllKnowledge() && !mustBeEarned(research);
+    /** Completes everything that the player has done the deed for, and returns how much that was. */
+    public static int completeAvailable(Player player) {
+        return completeAvailable(player, NO_BOOK);
     }
 
-    /** Whether only the player's own deeds complete the research, which no writing and no command can replace. */
-    public static boolean mustBeEarned(IResearchItem research) {
-        return Arrays.stream(research.getUnlockConditions()).anyMatch(condition -> condition.getType() == ALL_OF_A_GROUP);
+    /** Like {@link #completeAvailable(Player)} for someone who reads a Necronomicon. */
+    public static int completeAvailable(Player player, int bookType) {
+        NecroData data = NecroData.of(player);
+        int before = data.learned(KnowledgeTopic.RESEARCH).size();
+        if (canRead(player, bookType)) Researches.ALL.forEach(research -> isUnlocked(player, research, bookType));
+        return data.learned(KnowledgeTopic.RESEARCH).size() - before;
     }
 
-    /** Whether a research is unlocked (all conditions met); auto-completes it in {@code data} when it is. */
-    public static boolean isUnlocked(NecroData data, IResearchItem research, Player player) {
-        return isUnlocked(data, research, player, -1);
+    /** Whether a book is good enough for the dimension the player is in. */
+    public static boolean canRead(Player player, int bookType) {
+        return bookType == NO_BOOK || DimensionDataRegistry.instance().requiredBookType(player.level().dimension()).stream()
+            .anyMatch(required -> bookType >= required);
     }
 
-    /** Evaluate and auto-complete research in the context of a specific book tier. */
-    public static boolean isUnlocked(NecroData data, IResearchItem research, Player player, int bookType) {
-        if (research.getRequiredLevel() == -2 || !isBookAllowedInDimension(player, bookType)) return false;
-        if (isKnown(data, research)) return true;
-        if (research.getRequiredLevel() != -1) {
-            for (IUnlockCondition condition : research.getUnlockConditions()) {
-                if (!isUnlocked(data, condition, player, bookType)) return false;
-            }
-        }
-        data.learn(KnowledgeTopic.RESEARCH, research.getID().toString());
+    private static boolean isUnlocked(Player player, Research research, int bookType) {
+        if (isKnown(player, research)) return true;
+        NecroData data = NecroData.of(player);
+        if (!research.isDone(data, bookType)) return false;
+        data.learn(KnowledgeTopic.RESEARCH, research.id().toString());
         if (player instanceof ServerPlayer serverPlayer) ResearchAdvancements.award(serverPlayer, research);
         return true;
-    }
-
-    private static boolean isBookAllowedInDimension(Player player, int bookType) {
-        if (bookType < 0) return true;
-        return DimensionDataRegistry.instance().requiredBookType(player.level().dimension()).stream()
-            .anyMatch(required -> bookType >= required);
     }
 }

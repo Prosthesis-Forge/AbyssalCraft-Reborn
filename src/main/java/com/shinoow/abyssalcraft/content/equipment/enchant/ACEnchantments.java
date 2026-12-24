@@ -11,32 +11,24 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 /** The enchantments of the mod. Their effects are in {@link EnchantmentEffects}. */
 public final class ACEnchantments {
 
-    private static final Definition BLINDING_LIGHT_VALUES =
+    private static final Definition BLINDING_LIGHT =
         new Definition("blinding_light", Target.SHIELD, Rarity.COMMON, 1, 14, 0, 30, Group.NONE);
-    private static final Definition CORALIUM_INFUSION_VALUES =
+    private static final Definition CORALIUM_INFUSION =
         new Definition("coralium_infusion", Target.WEAPON, Rarity.RARE, 1, 14, 0, 27, Group.INFUSION);
-    private static final Definition DREAD_INFUSION_VALUES =
+    private static final Definition DREAD_INFUSION =
         new Definition("dread_infusion", Target.WEAPON, Rarity.RARE, 1, 14, 0, 27, Group.INFUSION);
-    private static final Definition IRON_WALL_VALUES =
+    private static final Definition IRON_WALL =
         new Definition("iron_wall", Target.CHEST_ARMOR, Rarity.UNCOMMON, 1, 14, 0, 30, Group.NONE);
-    private static final Definition LIGHT_PIERCE_VALUES =
+    private static final Definition LIGHT_PIERCE =
         new Definition("light_pierce", Target.WEAPON, Rarity.COMMON, 5, 5, 8, 20, Group.DAMAGE);
-    private static final Definition MULTI_REND_VALUES =
+    private static final Definition MULTI_REND =
         new Definition("multi_rend", Target.STAFF_OF_RENDING, Rarity.RARE, 1, 20, 0, 20, Group.NONE);
-    private static final Definition SAPPING_VALUES =
+    private static final Definition SAPPING =
         new Definition("sapping", Target.STAFF_OF_RENDING, Rarity.UNCOMMON, 3, 12, 8, 20, Group.NONE);
 
     public static final List<Definition> ALL = List.of(
-        BLINDING_LIGHT_VALUES, CORALIUM_INFUSION_VALUES, DREAD_INFUSION_VALUES, IRON_WALL_VALUES, LIGHT_PIERCE_VALUES,
-        MULTI_REND_VALUES, SAPPING_VALUES);
-
-    public static final ResourceKey<Enchantment> BLINDING_LIGHT = BLINDING_LIGHT_VALUES.key();
-    public static final ResourceKey<Enchantment> CORALIUM_INFUSION = CORALIUM_INFUSION_VALUES.key();
-    public static final ResourceKey<Enchantment> DREAD_INFUSION = DREAD_INFUSION_VALUES.key();
-    public static final ResourceKey<Enchantment> IRON_WALL = IRON_WALL_VALUES.key();
-    public static final ResourceKey<Enchantment> LIGHT_PIERCE = LIGHT_PIERCE_VALUES.key();
-    public static final ResourceKey<Enchantment> MULTI_REND = MULTI_REND_VALUES.key();
-    public static final ResourceKey<Enchantment> SAPPING = SAPPING_VALUES.key();
+        BLINDING_LIGHT, CORALIUM_INFUSION, DREAD_INFUSION, IRON_WALL, LIGHT_PIERCE,
+        MULTI_REND, SAPPING);
 
     private ACEnchantments() {}
 

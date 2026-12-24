@@ -18,12 +18,12 @@ import com.google.gson.Gson;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
-import com.shinoow.abyssalcraft.content.energy.place.EnergyStructures;
+import com.shinoow.abyssalcraft.content.energy.place.PlaceOfPower;
+import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Category;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage.Kind;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.spell.Spells;
-import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
 import com.shinoow.abyssalcraft.content.ritual.Ritual;
 import com.shinoow.abyssalcraft.platform.ACRef;
 
@@ -62,10 +62,7 @@ public final class NecronomiconPages {
         }
         Spells.ALL.forEach(spell -> pages.add(entry(Category.SPELL, Kind.SPELL, spell.id(),
             spell.translationKey(), null, spell.book())));
-        for (IPlaceOfPower place : EnergyStructures.ALL) {
-            pages.add(entry(Category.PLACE_OF_POWER, Kind.PLACE_OF_POWER, place.getIdentifier(), title(place),
-                place.getResearchId(), place.getBookType()));
-        }
+        PlacesOfPower.ALL.forEach(place -> pages.add(entry(Category.PLACE_OF_POWER, Kind.PLACE_OF_POWER, place.id(), title(place), null, 0)));
         return pages;
     }
 
@@ -82,8 +79,8 @@ public final class NecronomiconPages {
         return KEYS + "ritual." + ritual.id() + ".title";
     }
 
-    public static String title(IPlaceOfPower place) {
-        return KEYS + "place_of_power." + place.getIdentifier() + ".title";
+    public static String title(PlaceOfPower place) {
+        return KEYS + "place_of_power." + place.id() + ".title";
     }
 
     private static Written[] written() {

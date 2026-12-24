@@ -11,9 +11,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
-import com.shinoow.abyssalcraft.core.knowledge.NecroData;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
@@ -45,8 +44,7 @@ public final class OblivionCatalystItem extends ItemCompat {
 
     @Override
     protected InteractionResult onUse(Level level, Player player, InteractionHand hand) {
-        if (!KnowledgeGate.isUnlocked(NecroData.of(player),
-            ResearchRegistry.instance().getResearchItemById(ALL_BOSSES), player)) return InteractionResult.PASS;
+        if (!KnowledgeGate.isUnlocked(player, Researches.get(ALL_BOSSES))) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             for (MobEffectInstance effect : EFFECTS) player.addEffect(new MobEffectInstance(effect));
             if (!player.getAbilities().instabuild) player.getItemInHand(hand).shrink(1);

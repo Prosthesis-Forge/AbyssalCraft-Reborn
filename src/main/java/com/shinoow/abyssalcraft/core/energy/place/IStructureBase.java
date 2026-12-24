@@ -2,13 +2,9 @@ package com.shinoow.abyssalcraft.core.energy.place;
 
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 
-/** The block entity that holds a Place of Power together. */
+/** The core of a Place of Power. */
 public interface IStructureBase {
 
-    IPlaceOfPower getMultiblock();
-
-    void setMultiblock(IPlaceOfPower multiblock);
-
-    /** Bridge to {@link IPlaceOfPower#getAmplifier(AmplifierType)}. */
+    /** What it adds to the statues that belong to it. */
     float getAmplifier(AmplifierType type);
 }

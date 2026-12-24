@@ -5,15 +5,15 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.core.client.font.AkloFont;
-import com.shinoow.abyssalcraft.core.knowledge.IResearchItem;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchAdvancements;
-import com.shinoow.abyssalcraft.core.knowledge.ResearchRegistry;
 
 /** Writes the titles of locked pages in the runes of Aklo, with a hint about the research that they need. */
 public final class LockedPages {
@@ -40,13 +40,8 @@ public final class LockedPages {
     }
 
     private static Component hint(ResourceLocation id) {
-        IResearchItem research = ResearchRegistry.instance().getResearchItemById(id);
+        Research research = Researches.get(id);
         if (research == null) return Component.translatable(NEVER);
-        MutableComponent names = Component.empty();
-        for (String target : ResearchAdvancements.conditionTargets(research)) {
-            if (!names.getSiblings().isEmpty()) names.append(", ");
-            names.append(Component.translatable(target));
-        }
-        return Component.translatable(ResearchAdvancements.conditionKey(research), names);
+        return Component.translatable(research.deedKey(), ComponentUtils.formatList(research.targetNames(), Component::translatable));
     }
 }

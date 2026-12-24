@@ -57,12 +57,4 @@ public final class EnergyEffects {
                 direction.x * 0.1D, 0.15D, direction.z * 0.1D);
         }
     }
-
-    private static int peStreamSampleCount(BlockPos from, BlockPos to, int increment) {
-        if (increment < 1) return 0;
-        double distance = Math.sqrt(to.distSqr(from));
-        int samples = 0;
-        for (int index = 0; index < distance * 15.0D; index += increment) samples++;
-        return samples;
-    }
 }

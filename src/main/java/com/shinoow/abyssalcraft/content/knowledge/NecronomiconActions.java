@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.core.energy.place.StructureHandler;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,16 +13,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
- * What a Necronomicon does to the block it is used on. The first action whose condition holds runs. Modules
- * register theirs in order at start-up; forming a Place of Power is tried after all of them.
+ * What a Necronomicon does to the block it is used on. The first action whose condition holds runs. The
+ * modules register theirs at start-up in the order in which they are tried.
  */
 public final class NecronomiconActions {
 
     private static final List<Action> REGISTERED = new ArrayList<>();
-    private static final Action PLACE_OF_POWER = new Action("place_of_power",
-        (player, level, pos, bookType) -> StructureHandler.instance().canFormStructure(level, pos, bookType, player),
-        (player, level, pos, bookType, hand) ->
-            StructureHandler.instance().formStructure(level, pos, bookType, player));
 
     private NecronomiconActions() {}
 
@@ -40,8 +35,7 @@ public final class NecronomiconActions {
                 return run(action, player, level, pos, bookType, hand);
             }
         }
-        return PLACE_OF_POWER.condition().test(player, level, pos, bookType)
-            ? run(PLACE_OF_POWER, player, level, pos, bookType, hand) : InteractionResult.PASS;
+        return InteractionResult.PASS;
     }
 
     private static InteractionResult run(Action action, Player player, Level level, BlockPos pos, int bookType,
@@ -55,10 +49,7 @@ public final class NecronomiconActions {
 
     /** The ids in the order the actions are tried. */
     public static List<String> actionIds() {
-        List<String> ids = new ArrayList<>();
-        REGISTERED.forEach(action -> ids.add(action.id()));
-        ids.add(PLACE_OF_POWER.id());
-        return List.copyOf(ids);
+        return REGISTERED.stream().map(Action::id).toList();
     }
 
     private record Action(String id, Condition condition, Executor executor) {}

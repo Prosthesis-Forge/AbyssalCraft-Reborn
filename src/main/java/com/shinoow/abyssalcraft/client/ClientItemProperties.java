@@ -39,7 +39,7 @@ public final class ClientItemProperties {
         ItemProperties.register(SoulReaperItems.SOUL_REAPER_BLADE.get(), ACRef.id("level"),
             (stack, level, entity, seed) -> soulReaperLevel(SoulReaperItem.souls(stack)));
         ItemProperties.register(TransferContent.SPIRIT_TABLET.get(), ACRef.id("mode"),
-            (stack, level, entity, seed) -> SpiritTabletStorage.mode(stack) / 2.0F);
+            (stack, level, entity, seed) -> SpiritTabletStorage.mode(stack).ordinal() / 2.0F);
         ItemProperties.register(ToolItems.CORALIUM_LONGBOW.get(), ACRef.vanilla("pull"),
             (stack, level, entity, seed) -> entity != null && entity.getUseItem() == stack
                 ? entity.getTicksUsingItem() / 20.0F : 0.0F);

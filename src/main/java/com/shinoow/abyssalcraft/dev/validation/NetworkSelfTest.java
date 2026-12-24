@@ -30,7 +30,6 @@ import com.shinoow.abyssalcraft.content.guide.network.NecronomiconPageActionMess
 import com.shinoow.abyssalcraft.content.transfer.network.SpiritTabletMessage;
 import com.shinoow.abyssalcraft.content.ritual.network.StaffModeMessage;
 import com.shinoow.abyssalcraft.content.equipment.network.RendMessage;
-import com.shinoow.abyssalcraft.content.transfer.network.ToggleStateMessage;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import io.netty.buffer.Unpooled;
@@ -74,7 +73,6 @@ public final class NetworkSelfTest {
         knowledge.learn(KnowledgeTopic.RESEARCH, "abyssalcraft:default");
         List<NetworkChannel.ACPacket> samples = List.of(
             new FireMessage(from),
-            new ToggleStateMessage(from),
             new RendMessage(42, InteractionHand.OFF_HAND),
             new StaffModeMessage(),
             new SpiritTabletMessage(SpiritTabletMessage.Action.CLEAR_ROUTE),

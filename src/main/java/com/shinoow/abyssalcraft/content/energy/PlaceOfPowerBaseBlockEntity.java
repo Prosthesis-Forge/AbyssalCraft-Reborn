@@ -1,71 +1,57 @@
 package com.shinoow.abyssalcraft.content.energy;
 
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.content.energy.place.PlaceOfPower;
+import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
+import com.shinoow.abyssalcraft.core.energy.AmplifierType;
+import com.shinoow.abyssalcraft.core.energy.place.IStructureBase;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
 import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
-import com.shinoow.abyssalcraft.core.energy.AmplifierType;
-import com.shinoow.abyssalcraft.core.energy.place.IPlaceOfPower;
-import com.shinoow.abyssalcraft.core.energy.place.IStructureBase;
-import com.shinoow.abyssalcraft.core.energy.place.StructureHandler;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Persistent master state for an activated Place of Power. */
-public final class PlaceOfPowerBaseBlockEntity extends ACBlockEntity
-    implements IStructureBase, TickingBlockEntity {
+/** The core of a Place of Power. Its statues belong to it as long as the whole structure stands. */
+public final class PlaceOfPowerBaseBlockEntity extends ACBlockEntity implements IStructureBase, TickingBlockEntity {
 
-    private static final int VALIDATION_INTERVAL = 100;
+    private static final int CHECK_INTERVAL = 100;
 
-    private IPlaceOfPower place;
+    private PlaceOfPower place;
 
     public PlaceOfPowerBaseBlockEntity(BlockPos pos, BlockState state) {
         super(EnergyBlocks.PLACE_OF_POWER_BASE_BE.get(), pos, state);
     }
 
-    @Override
-    public void serverTick() {
-        if (level != null && place != null && level.getGameTime() % VALIDATION_INTERVAL == 0) {
-            place.validate(level, worldPosition);
-            int ambientCooldown = place.getAmbientEffectCooldown();
-            if (ambientCooldown > 0 && level.getGameTime() % ambientCooldown == 0) {
-                place.triggerAmbientEffect(level, worldPosition);
-            }
-        }
-    }
-
-    @Override
-    public IPlaceOfPower getMultiblock() {
-        return place;
-    }
-
-    @Override
-    public void setMultiblock(IPlaceOfPower multiblock) {
-        place = multiblock;
+    public void form(PlaceOfPower place) {
+        this.place = place;
+        place.own(level, worldPosition, worldPosition);
         setChanged();
     }
 
     @Override
-    public float getAmplifier(AmplifierType type) {
-        return place == null ? 0.0F : place.getAmplifier(type);
+    public void serverTick() {
+        if (place != null && level.getGameTime() % CHECK_INTERVAL == 0) {
+            place.own(level, worldPosition, place.stands(level, worldPosition) ? worldPosition : null);
+        }
     }
 
-    public void detachComponents() {
-        if (level != null && place != null) {
-            place.detach(level, worldPosition);
-        }
+    void onRemoved() {
+        if (place != null) place.own(level, worldPosition, null);
+    }
+
+    @Override
+    public float getAmplifier(AmplifierType type) {
+        return place != null && type == AmplifierType.RANGE ? place.range() : 0.0F;
     }
 
     @Override
     protected void saveData(DataWriter out) {
-        if (place != null) {
-            out.putString("Structure", place.getIdentifier());
-        }
+        if (place != null) out.putString("Structure", place.id());
     }
 
     @Override
     protected void loadData(DataReader in) {
-        place = StructureHandler.instance().getStructureByName(in.getString("Structure"));
+        place = PlacesOfPower.get(in.getString("Structure"));
     }
 }

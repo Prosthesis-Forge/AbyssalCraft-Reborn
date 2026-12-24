@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.transfer;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 
@@ -16,8 +17,8 @@ import net.minecraft.world.item.ItemStack;
 /** The mode, the route being drawn and the filter on a Spirit Tablet. */
 public final class SpiritTabletStorage {
 
-    public static final int FILTER_SIZE = 5;
-    private static final List<String> MODES = List.of("record", "apply", "clear");
+    public enum Mode { RECORD, APPLY, CLEAR }
+
     private static final String MODE = "Mode";
     private static final String ROUTE = "Route";
     private static final String ROUTE_DIMENSION = "RouteDimension";
@@ -28,20 +29,16 @@ public final class SpiritTabletStorage {
 
     private SpiritTabletStorage() {}
 
-    public static int mode(ItemStack tablet) {
-        return Math.floorMod(ItemDataCompat.getInt(tablet, MODE, 0), MODES.size());
+    public static Mode mode(ItemStack tablet) {
+        return Mode.values()[Math.floorMod(ItemDataCompat.getInt(tablet, MODE, 0), Mode.values().length)];
     }
 
     public static Component modeName(ItemStack tablet) {
-        return Component.translatable("gui.abyssalcraft.spirit_tablet.mode." + MODES.get(mode(tablet)));
+        return Component.translatable("gui.abyssalcraft.spirit_tablet.mode." + mode(tablet).name().toLowerCase(Locale.ROOT));
     }
 
     public static void nextMode(ItemStack tablet) {
-        setMode(tablet, mode(tablet) + 1);
-    }
-
-    public static void setMode(ItemStack tablet, int mode) {
-        ItemDataCompat.putInt(tablet, MODE, Math.floorMod(mode, MODES.size()));
+        ItemDataCompat.putInt(tablet, MODE, mode(tablet).ordinal() + 1);
     }
 
     public static List<BlockPos> route(ItemStack tablet) {
@@ -101,9 +98,13 @@ public final class SpiritTabletStorage {
     }
 
     public static NonNullList<ItemStack> loadFilter(ItemStack tablet, HolderLookup.Provider registries) {
-        NonNullList<ItemStack> filter = NonNullList.withSize(FILTER_SIZE, ItemStack.EMPTY);
+        NonNullList<ItemStack> filter = NonNullList.withSize(TransferRoute.Filter.SIZE, ItemStack.EMPTY);
         ItemDataCompat.read(tablet, registries).child(FILTER).getItems(filter);
         return filter;
+    }
+
+    public static TransferRoute.Filter filter(ItemStack tablet, HolderLookup.Provider registries) {
+        return new TransferRoute.Filter(loadFilter(tablet, registries), ignoreSubtypes(tablet), matchComponents(tablet));
     }
 
     public static int filterCount(ItemStack tablet) {
