@@ -50,6 +50,10 @@
 | `evil_animal_spawns`（群系） | 邪恶动物的生成位置 |
 | `has_coralium_ore_*`（群系） | 珊瑚矿石的三种分布 |
 | `has_structure/*`（群系） | 每种结构的生成位置 |
+| `shadow_creatures`、`omothol_dwellers`（生物） | 撕裂配方引用的生物，也可以在配方中改用其他标签 |
+| `coralium_plague_carriers`、`dread_plague_carriers`（生物） | 传播瘟疫并对其免疫的生物 |
+| `engravings`、`coins`、`engraved_coins`（物品） | 雕刻机的雕版，可以熔炼的铸币，刻有图案的铸币 |
+| `research/<研究 ID>`（物品） | 完成该项研究之前，名称显示为阿克罗文字的物品 |
 
 工具等级、矿物、木材、石材、食物等使用加载器的通用标签，与其他模组的材料互通。
 

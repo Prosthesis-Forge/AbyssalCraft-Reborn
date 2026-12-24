@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.client;
 
+import com.shinoow.abyssalcraft.core.knowledge.client.HiddenNames;
 import com.shinoow.abyssalcraft.core.client.particle.ACFadeParticle;
 import com.shinoow.abyssalcraft.core.client.particle.PEStreamParticle;
 import com.shinoow.abyssalcraft.content.energy.client.EnergyContainerScreen;
@@ -65,6 +66,7 @@ public final class AbyssalCraftClient {
         SpiritTabletKeys.register();
         ClientHooksCompat.queueClientTick(ClientRitualEffects::tick);
         DarkRealmSmoke.register();
+        HiddenNames.register();
         ClientTitleScreenSmoke.register();
         CreatureGallery.register();
     }

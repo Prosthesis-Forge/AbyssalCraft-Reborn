@@ -3,12 +3,14 @@ package com.shinoow.abyssalcraft.platform.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
 
 //? if forge {
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
@@ -16,14 +18,17 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 *///?}
 
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Registers HUD overlays, resource reload listeners, key mappings and client ticks. Forge and NeoForge differ in
@@ -42,6 +47,7 @@ public final class ClientHooksCompat {
     private static final List<Overlay> OVERLAYS = new ArrayList<>();
     private static final List<PreparableReloadListener> RELOAD_LISTENERS = new ArrayList<>();
     private static final List<Runnable> CLIENT_TICKS = new ArrayList<>();
+    private static final List<BiConsumer<ItemStack, List<Component>>> TOOLTIPS = new ArrayList<>();
     private static final List<KeyMapping> KEY_MAPPINGS = new ArrayList<>();
 
     private ClientHooksCompat() {}
@@ -59,6 +65,11 @@ public final class ClientHooksCompat {
     /** Queue work that runs once after each client game tick. */
     public static void queueClientTick(Runnable tick) {
         CLIENT_TICKS.add(tick);
+    }
+
+    /** Queue a change to the finished tooltip of every item. */
+    public static void queueTooltip(BiConsumer<ItemStack, List<Component>> change) {
+        TOOLTIPS.add(change);
     }
 
     /** Queue a client key mapping for the loader's registration event. */
@@ -84,6 +95,8 @@ public final class ClientHooksCompat {
     public static void attach(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent event) ->
             KEY_MAPPINGS.forEach(event::register));
+        EventBuses.game().addListener((ItemTooltipEvent event) ->
+            TOOLTIPS.forEach(change -> change.accept(event.getItemStack(), event.getToolTip())));
         //? if forge {
         EventBuses.game().addListener((TickEvent.ClientTickEvent event) -> {
             if (event.phase == TickEvent.Phase.END) {

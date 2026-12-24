@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.content.creature.mob.LegacyEntities;
 import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.content.machine.Machines;
@@ -50,7 +51,7 @@ public final class MachineFixture {
                 .orElseGet(() -> machine.fuels().examples().get(0)));
 
             int ticks = 0;
-            while (!block.getItem(MachineBlockEntity.SLOT_INPUT).isEmpty() && ticks <= recipe.time()) {
+            while (block.getItem(MachineBlockEntity.SLOT_RESULT).isEmpty() && ticks <= recipe.time()) {
                 tick(level, pos, machine, block);
                 ticks++;
             }
@@ -60,6 +61,9 @@ public final class MachineFixture {
             require(machine.results() == 1
                 || ItemStack.matches(block.getItem(MachineBlockEntity.SLOT_RESULT + 1), recipe.secondaryResult()),
                 entry.id() + " makes the wrong second result");
+            ItemStack left = MachineItemCompat.craftingRemainder(inputs[0]);
+            require(ItemStack.matches(block.getItem(MachineBlockEntity.SLOT_INPUT), left), entry.id() + " leaves "
+                + block.getItem(MachineBlockEntity.SLOT_INPUT) + " instead of " + left);
             require(recipe.tool().isEmpty() || block.getItem(MachineBlockEntity.SLOT_HELPER).getDamageValue() == 1,
                 entry.id() + " does not wear its tool");
             block.clearContent();

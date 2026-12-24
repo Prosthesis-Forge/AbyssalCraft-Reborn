@@ -13,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.core.knowledge.client.HiddenNames;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
@@ -68,7 +70,7 @@ final class SpellPage extends Page<SpellManifest> {
     public void createRecipeExtras(IRecipeExtrasBuilder builder, SpellManifest spell, IFocusGroup focuses) {
         builder.addRecipeArrow().setPosition(26, 23);
         addLines(builder, 1, TEXT_Y, List.of(
-            Component.translatable("ac.spell." + spell.id()),
+            HiddenNames.of(Component.translatable("ac.spell." + spell.id()), ACRef.id(spell.id()), spell.research()),
             Component.translatable("jei.abyssalcraft.ritual_book_type", spell.bookType()),
             Component.translatable("jei.abyssalcraft.spell_energy", (int) spell.requiredEnergy()),
             Component.translatable("jei.abyssalcraft.spell_target." + spell.targetType().name().toLowerCase(Locale.ROOT))));

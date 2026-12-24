@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.data;
 
+import com.shinoow.abyssalcraft.content.knowledge.data.ResearchTags;
 import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
 import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.content.building.data.BuildingBlockData;
@@ -72,6 +73,7 @@ public final class ModData {
         RitualBlockData.tags(tags);
         WorldBlockData.tags(tags);
         EquipmentTags.write(tags);
+        ResearchTags.write(tags);
         tags.write(sink);
     }
 

@@ -1,6 +1,10 @@
 package com.shinoow.abyssalcraft.content.guide;
 
+import java.util.Locale;
+
 import net.minecraft.resources.ResourceLocation;
+
+import com.shinoow.abyssalcraft.platform.ACRef;
 
 /**
  * A page of the Necronomicon.
@@ -16,7 +20,12 @@ public record NecronomiconPage(ResourceLocation id, Category category, Kind kind
 
     /** The chapters, in the order of the book. */
     public enum Category {
-        INFORMATION, RECIPE, RITUAL, SPELL, PLACE_OF_POWER, PROGRESSION, MATERIAL, STRUCTURE
+        INFORMATION, RECIPE, RITUAL, SPELL, PLACE_OF_POWER, PROGRESSION, MATERIAL, STRUCTURE;
+
+        /** The name of the chapter in files and language keys. */
+        public String id() {
+            return name().toLowerCase(Locale.ROOT);
+        }
     }
 
     /** What a page shows besides its text. */
@@ -35,6 +44,11 @@ public record NecronomiconPage(ResourceLocation id, Category category, Kind kind
         SPELL,
         /** A Place of Power; the subject is its name. */
         PLACE_OF_POWER
+    }
+
+    /** The entry of the books that shows the page. */
+    public ResourceLocation entry() {
+        return id.getPath().indexOf('/') < 0 ? ACRef.id(category.id() + "/" + id.getPath()) : id;
     }
 
     public boolean isIn(int bookType) {

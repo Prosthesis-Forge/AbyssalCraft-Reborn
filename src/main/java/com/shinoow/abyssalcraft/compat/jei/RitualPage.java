@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import com.shinoow.abyssalcraft.core.knowledge.client.HiddenNames;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.content.knowledge.BookItems;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
@@ -91,7 +92,7 @@ final class RitualPage extends Page<RitualManifest> {
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RitualManifest ritual, IFocusGroup focuses) {
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable(NecronomiconPages.title(ritual)));
+        lines.add(HiddenNames.of(Component.translatable(NecronomiconPages.title(ritual)), ACRef.id(ritual.id()), ritual.research()));
         lines.add(Component.translatable("jei.abyssalcraft.ritual_book_type", ritual.bookType()));
         lines.add(Component.translatable("jei.abyssalcraft.ritual_energy", (int) ritual.requiredEnergy()));
         if (ritual.dimension() != null) {

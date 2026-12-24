@@ -12,7 +12,8 @@
     "world.StructureStartMixin"
   ],
   "client": [
-    "client.BiomeColorMixin"
+    "client.BiomeColorMixin",
+    "client.guide.LockedEntryMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -27,7 +27,6 @@ public final class BookData {
     private static final String KEYS = "gui.abyssalcraft.necronomicon.";
     private static final String COMPONENTS = "com.shinoow.abyssalcraft.content.guide.client.";
     private static final String SPELLBOOK = "container.abyssalcraft.spellbook";
-    private static final String ALWAYS_LOCKED = "always_locked";
 
     private enum Book {
         NECRONOMICON("brown"),
@@ -103,8 +102,8 @@ public final class BookData {
     private void categories() {
         NecronomiconPage.Category[] categories = NecronomiconPage.Category.values();
         for (NecronomiconPage.Category category : categories) {
-            String key = KEYS + "catalog." + folder(category);
-            file("categories/" + folder(category), Json.object("name", key, "description", key,
+            String key = KEYS + "catalog." + category.id();
+            file("categories/" + category.id(), Json.object("name", key, "description", key,
                 "icon", Datagen.id(book.id()), "sortnum", category.ordinal()));
         }
         String description = KEYS + "patchouli.research.description";
@@ -134,18 +133,14 @@ public final class BookData {
             default -> { }
         }
         String icon = page.kind() == NecronomiconPage.Kind.ITEM ? page.subject() : Datagen.id(book.id());
-        JsonObject entry = Json.object("name", page.title(), "category", Datagen.id(folder(page.category())),
+        JsonObject entry = Json.object("name", page.title(), "category", Datagen.id(page.category().id()),
             "icon", icon, "sortnum", order, "pages", pages);
         ResourceLocation research = page.research();
-        if (research != null) {
-            entry.addProperty("advancement", Datagen.id("research/" + research.getPath()));
-            if (research.getPath().equals(ALWAYS_LOCKED)) entry.addProperty("secret", true);
-        }
+        if (research != null) entry.addProperty("advancement", Datagen.id("research/" + research.getPath()));
         if (page.kind() == NecronomiconPage.Kind.RECIPE) {
             entry.add("extra_recipe_mappings", Json.object(page.subject(), 1));
         }
-        String path = page.id().getPath();
-        entry(path.indexOf('/') < 0 ? folder(page.category()) + "/" + path : path, entry);
+        entry(page.entry().getPath(), entry);
     }
 
     private void research(IResearchItem research) {
@@ -175,9 +170,5 @@ public final class BookData {
 
     private static JsonObject manifest(String kind, String id, String page) {
         return Json.object("type", Datagen.id("manifest"), "kind", kind, "id", id, "page", page);
-    }
-
-    private static String folder(NecronomiconPage.Category category) {
-        return category.name().toLowerCase(Locale.ROOT);
     }
 }
