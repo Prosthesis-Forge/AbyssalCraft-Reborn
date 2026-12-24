@@ -273,36 +273,36 @@ item/dreadium_samurai_boots,16x16,1,物品-护甲,4,已绘制待确认,,恐惧�
 item/dreadium_samurai_chestplate,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士胸甲,
 item/dreadium_samurai_helmet,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士头盔,
 item/dreadium_samurai_leggings,16x16,1,物品-护甲,4,已绘制待确认,,恐惧素武士护腿,
-block/liquid_antimatter_flow,32x512,16,方块-流体,5,占位,,液态反物质（流动）,动画，mcmeta 目前锁定首帧
-block/liquid_antimatter_still,16x320,20,方块-流体,5,占位,,液态反物质,动画，mcmeta 目前锁定首帧
-block/liquid_coralium_flow,32x1024,32,方块-流体,5,占位,,液态珊瑚（流动）,动画，mcmeta 目前锁定首帧
-block/liquid_coralium_still,16x512,32,方块-流体,5,占位,,液态珊瑚,动画，mcmeta 目前锁定首帧
-block/darklands_oak_door_bottom,16x16,1,方块-植被木材地表,5,占位,,黑暗之地橡木门（底部）,
-block/darklands_oak_door_top,16x16,1,方块-植被木材地表,5,占位,,黑暗之地橡木门（顶部）,
-block/darklands_oak_leaves,16x16,1,方块-植被木材地表,5,占位,,黑暗之地橡木树叶,
-block/darklands_oak_log,16x16,1,方块-植被木材地表,5,占位,,黑暗之地橡木原木,所用模型为占位，需先重做模型
-block/darklands_oak_log_overlay,16x512,1,方块-植被木材地表,5,占位,,黑暗之地橡木原木,所用模型为占位，需先重做模型
-block/darklands_oak_log_top,16x16,1,方块-植被木材地表,5,占位,,黑暗之地橡木原木,所用模型为占位，需先重做模型
-block/darklands_oak_planks,16x16,1,方块-植被木材地表,5,占位,,黑暗之地橡木按钮、黑暗之地橡木栅栏门、黑暗之地橡木木板、黑暗之地橡木压力板 等 6 项,
-block/darklands_oak_sapling,16x16,1,方块-植被木材地表,5,占位,,黑暗之地橡树树苗,
-block/dead_tree,16x16,1,方块-植被木材地表,5,占位,,枯木原木,
-block/dead_tree_top,16x16,1,方块-植被木材地表,5,占位,,枯木原木,
-block/dreadlands_dirt,16x16,1,方块-植被木材地表,5,占位,,恐惧之土、恐惧之地草方块,
-block/dreadlands_grass_side,16x16,1,方块-植被木材地表,5,占位,,恐惧之地草方块,
-block/dreadlands_grass_side_snowed,16x16,1,方块-植被木材地表,5,占位,,恐惧之地草方块（侧面、覆雪）,
-block/dreadlands_grass_top,16x16,1,方块-植被木材地表,5,占位,,恐惧之地草方块（顶部）,
-block/dreadlands_muck,16x16,1,方块-植被木材地表,5,占位,,恐惧之地淤泥,
-block/dreadwood_door_bottom,16x16,1,方块-植被木材地表,5,占位,,恐惧之地木门（底部）,
-block/dreadwood_door_top,16x16,1,方块-植被木材地表,5,占位,,恐惧之地木门（顶部）,
-block/dreadwood_leaves,16x16,1,方块-植被木材地表,5,占位,,恐惧木树叶,
-block/dreadwood_log,16x16,1,方块-植被木材地表,5,占位,,恐惧木原木,
-block/dreadwood_log_top,16x16,1,方块-植被木材地表,5,占位,,恐惧木原木,
-block/dreadwood_planks,16x16,1,方块-植被木材地表,5,占位,,恐惧木按钮、恐惧木栅栏门、恐惧木木板、恐惧木压力板 等 6 项,
-block/dreadwood_sapling,16x16,1,方块-植被木材地表,5,占位,,恐惧木树苗,
-block/luminous_thistle,16x16,1,方块-植被木材地表,5,占位,,发光蓟,
-block/wastelands_thorn,16x16,1,方块-植被木材地表,5,占位,,荒原之刺,
-item/darklands_oak_door,16x16,1,物品-材料,5,占位,,黑暗之地橡木门,
-item/dreadwood_door,16x16,1,物品-材料,5,占位,,恐惧之地木门,
+block/liquid_antimatter_flow,32x512,16,方块-流体,5,已绘制待确认,,液态反物质（流动）,
+block/liquid_antimatter_still,16x320,20,方块-流体,5,已绘制待确认,,液态反物质,
+block/liquid_coralium_flow,32x1024,32,方块-流体,5,已绘制待确认,,液态珊瑚（流动）,
+block/liquid_coralium_still,16x512,32,方块-流体,5,已绘制待确认,,液态珊瑚,
+block/darklands_oak_door_bottom,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木门（底部）,
+block/darklands_oak_door_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木门（顶部）,
+block/darklands_oak_leaves,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木树叶,
+block/darklands_oak_log,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木,所用模型为占位，需先重做模型
+block/darklands_oak_log_overlay,16x512,32,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木,所用模型为占位，需先重做模型
+block/darklands_oak_log_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木原木,所用模型为占位，需先重做模型
+block/darklands_oak_planks,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡木按钮、黑暗之地橡木栅栏门、黑暗之地橡木木板、黑暗之地橡木压力板 等 6 项,
+block/darklands_oak_sapling,16x16,1,方块-植被木材地表,5,已绘制待确认,,黑暗之地橡树树苗,
+block/dead_tree,16x16,1,方块-植被木材地表,5,已绘制待确认,,枯木原木,
+block/dead_tree_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,枯木原木,
+block/dreadlands_dirt,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧之土、恐惧之地草方块,
+block/dreadlands_grass_side,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧之地草方块,
+block/dreadlands_grass_side_snowed,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧之地草方块（侧面、覆雪）,
+block/dreadlands_grass_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧之地草方块（顶部）,
+block/dreadlands_muck,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧之地淤泥,
+block/dreadwood_door_bottom,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧之地木门（底部）,
+block/dreadwood_door_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧之地木门（顶部）,
+block/dreadwood_leaves,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧木树叶,
+block/dreadwood_log,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧木原木,
+block/dreadwood_log_top,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧木原木,
+block/dreadwood_planks,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧木按钮、恐惧木栅栏门、恐惧木木板、恐惧木压力板 等 6 项,
+block/dreadwood_sapling,16x16,1,方块-植被木材地表,5,已绘制待确认,,恐惧木树苗,
+block/luminous_thistle,16x16,1,方块-植被木材地表,5,已绘制待确认,,发光蓟,
+block/wastelands_thorn,16x16,1,方块-植被木材地表,5,已绘制待确认,,荒原之刺,
+item/darklands_oak_door,16x16,1,物品-材料,5,已绘制待确认,,黑暗之地橡木门,
+item/dreadwood_door,16x16,1,物品-材料,5,已绘制待确认,,恐惧之地木门,
 item/spell_overlay,16x16,1,物品-材料,6,已绘制待确认,,法术覆盖层物品纹理,
 item/abyssal_wasteland_necronomicon_back,16x16,1,物品-典籍符咒,6,占位,,深渊荒原死灵之书,所用模型为占位，需先重做模型
 item/abyssalnomicon_back,16x16,1,物品-典籍符咒,6,占位,,深渊之书,所用模型为占位，需先重做模型
@@ -345,7 +345,7 @@ mob_effect/coralium_antidote,18x18,1,状态效果图标,6,已绘制待确认,,�
 mob_effect/coralium_plague,18x18,1,状态效果图标,6,已绘制待确认,,珊瑚瘟疫,
 mob_effect/dread_antidote,18x18,1,状态效果图标,6,已绘制待确认,,恐惧瘟疫解药,
 mob_effect/dread_plague,18x18,1,状态效果图标,6,已绘制待确认,,恐惧瘟疫,
-block/dghead,16x16,1,方块-雕像头颅,7,占位,,深渊食尸鬼头颅,
+block/dghead,16x16,1,方块-雕像头颅,7,已绘制待确认,,深渊食尸鬼头颅,
 block/ghoul_head/depths_ghoul,128x128,1,方块-雕像头颅,7,占位,,深渊食尸鬼头颅,所用模型为占位，需先重做模型
 block/ghoul_head/depths_ghoul_orange,128x128,1,方块-雕像头颅,7,占位,,奥兰治医生的头颅,所用模型为占位，需先重做模型
 block/ghoul_head/depths_ghoul_pete,128x128,1,方块-雕像头颅,7,占位,,皮特的头颅,所用模型为占位，需先重做模型
@@ -353,8 +353,8 @@ block/ghoul_head/depths_ghoul_wilson,128x128,1,方块-雕像头颅,7,占位,,威
 block/legacy_obj/cudgel,32x32,1,方块-雕像头颅,7,占位,,棍棒,
 block/legacy_obj/katana,32x32,1,方块-雕像头颅,7,占位,,恐惧素武士刀,
 block/legacy_obj/staff,32x32,1,方块-雕像头颅,7,占位,,守门人之杖,
-block/ohead,16x16,1,方块-雕像头颅,7,占位,,奥兰治医生的头颅,
-block/phead,16x16,1,方块-雕像头颅,7,占位,,皮特的头颅,
+block/ohead,16x16,1,方块-雕像头颅,7,已绘制待确认,,奥兰治医生的头颅,
+block/phead,16x16,1,方块-雕像头颅,7,已绘制待确认,,皮特的头颅,
 block/statue/azathoth,32x32,1,方块-雕像头颅,7,占位,,阿撒托斯方块纹理,
 block/statue/cthulhu,64x64,1,方块-雕像头颅,7,占位,,克苏鲁方块纹理,
 block/statue/hastur,64x64,1,方块-雕像头颅,7,占位,,哈斯塔方块纹理,
@@ -362,12 +362,12 @@ block/statue/jzahar,32x32,1,方块-雕像头颅,7,占位,,扎哈尔,
 block/statue/nyarlathotep,32x32,1,方块-雕像头颅,7,占位,,奈亚拉托提普方块纹理,
 block/statue/shub_niggurath,64x64,1,方块-雕像头颅,7,占位,,莎布尼古拉丝方块纹理,
 block/statue/yog_sothoth,32x32,1,方块-雕像头颅,7,占位,,犹格索托斯方块纹理,
-block/whead,16x16,1,方块-雕像头颅,7,占位,,威尔逊先生的头颅,
-block/crate,16x16,1,方块-机器仪式,7,占位,,木制板条箱,
-block/crystallizer_front,16x16,1,方块-机器仪式,7,占位,,结晶器,
-block/crystallizer_front_active,16x16,1,方块-机器仪式,7,占位,,结晶器（正面、工作中）,
-block/crystallizer_side,16x16,1,方块-机器仪式,7,占位,,结晶器,
-block/crystallizer_top,16x16,1,方块-机器仪式,7,占位,,结晶器,
+block/whead,16x16,1,方块-雕像头颅,7,已绘制待确认,,威尔逊先生的头颅,
+block/crate,16x16,1,方块-机器仪式,7,已绘制待确认,,木制板条箱,
+block/crystallizer_front,16x16,1,方块-机器仪式,7,已绘制待确认,,结晶器,
+block/crystallizer_front_active,16x16,1,方块-机器仪式,7,已绘制待确认,,结晶器（正面、工作中）,
+block/crystallizer_side,16x16,1,方块-机器仪式,7,已绘制待确认,,结晶器,
+block/crystallizer_top,16x16,1,方块-机器仪式,7,已绘制待确认,,结晶器,
 block/energy_glow,16x16,1,方块-机器仪式,7,占位,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 15 项,所用模型为占位，需先重做模型
 block/energy_pedestal/overlay,16x16,1,方块-机器仪式,7,占位,,PE基座,
 block/energy_trim,16x16,1,方块-机器仪式,7,占位,,深渊荒原PE收集器、深渊荒原PE容器、深渊荒原PE中继器、恐惧之地PE收集器 等 12 项,所用模型为占位，需先重做模型
@@ -375,12 +375,12 @@ block/energycollector,16x16,1,方块-机器仪式,7,占位,,深渊荒原PE收集
 block/energycontainer,16x16,1,方块-机器仪式,7,占位,,深渊荒原PE容器、恐惧之地PE容器、PE容器、奥穆索PE容器 等 5 项,所用模型为占位，需先重做模型
 block/energydepositioner,16x16,1,方块-机器仪式,7,占位,,PE沉积器,所用模型为占位，需先重做模型
 block/legacy_obj/odb,128x128,1,方块-机器仪式,7,占位,,湮灭死亡炸弹,
-block/materializer_front,16x16,1,方块-机器仪式,7,占位,,物质化器,
-block/materializer_side,16x16,1,方块-机器仪式,7,占位,,物质化器,
-block/materializer_top,16x16,1,方块-机器仪式,7,占位,,物质化器,
-block/multi_block,16x16,1,方块-机器仪式,7,占位,,力量之地核心,
-block/odb_core,16x16,1,方块-机器仪式,7,占位,,湮灭死亡炸弹核心,
-block/odb_core_end,16x16,1,方块-机器仪式,7,占位,,湮灭死亡炸弹核心,
+block/materializer_front,16x16,1,方块-机器仪式,7,已绘制待确认,,物质化器,
+block/materializer_side,16x16,1,方块-机器仪式,7,已绘制待确认,,物质化器,
+block/materializer_top,16x16,1,方块-机器仪式,7,已绘制待确认,,物质化器,
+block/multi_block,16x16,1,方块-机器仪式,7,已绘制待确认,,力量之地核心,
+block/odb_core,16x16,1,方块-机器仪式,7,已绘制待确认,,湮灭死亡炸弹核心,方块模型仍为占位，按立方体贴图绘制，重做模型后才会显示
+block/odb_core_end,16x16,1,方块-机器仪式,7,已绘制待确认,,湮灭死亡炸弹核心,方块模型仍为占位，按立方体贴图绘制，重做模型后才会显示
 block/portal_anchor/glyphs,16x16,1,方块-机器仪式,7,占位,,传送门之锚,
 block/portal_anchor/glyphs_2,16x16,1,方块-机器仪式,7,占位,,传送门之锚,未找到引用，需确认是否仍在使用
 block/research_table_misc,16x16,1,方块-机器仪式,7,占位,,研究台,未找到引用，需确认是否仍在使用
@@ -397,10 +397,10 @@ block/ritual_pedestal/overlay3,16x16,1,方块-机器仪式,7,占位,,仪式基�
 block/sealing_lock_misc,16x16,1,方块-机器仪式,7,占位,,封印锁,未找到引用，需确认是否仍在使用
 block/statetransformer,16x16,1,方块-机器仪式,7,占位,,物态转换器,
 block/statetransformer_front,16x16,1,方块-机器仪式,7,占位,,物态转换器（正面）,未找到引用，需确认是否仍在使用
-block/transmutator_front,16x16,1,方块-机器仪式,7,占位,,嬗变器,
-block/transmutator_front_active,16x16,1,方块-机器仪式,7,占位,,嬗变器（正面、工作中）,
-block/transmutator_side,16x16,1,方块-机器仪式,7,占位,,嬗变器,
-block/transmutator_top,16x16,1,方块-机器仪式,7,占位,,嬗变器,
+block/transmutator_front,16x16,1,方块-机器仪式,7,已绘制待确认,,嬗变器,
+block/transmutator_front_active,16x16,1,方块-机器仪式,7,已绘制待确认,,嬗变器（正面、工作中）,
+block/transmutator_side,16x16,1,方块-机器仪式,7,已绘制待确认,,嬗变器,
+block/transmutator_top,16x16,1,方块-机器仪式,7,已绘制待确认,,嬗变器,
 gui/abyssalnomicon,256x256,1,界面,8,占位,,深渊之书,
 gui/container/crystalbag,256x256,1,界面,8,占位,,晶体袋,
 gui/container/crystallizer,256x256,1,界面,8,占位,,结晶器,
