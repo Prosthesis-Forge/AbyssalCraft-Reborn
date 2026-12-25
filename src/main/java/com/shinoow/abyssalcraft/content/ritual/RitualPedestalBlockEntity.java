@@ -6,6 +6,8 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -33,12 +35,9 @@ public class RitualPedestalBlockEntity extends ACBlockEntity {
         markUpdated();
     }
 
-    public ItemStack removeOffering() {
-        ItemStack offering = items.get(0);
-        if (offering.isEmpty()) return ItemStack.EMPTY;
-        items.set(0, ItemStack.EMPTY);
-        markUpdated();
-        return offering;
+    @Override
+    protected void onBroken(ServerLevel level) {
+        Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), getOffering());
     }
 
     @Override

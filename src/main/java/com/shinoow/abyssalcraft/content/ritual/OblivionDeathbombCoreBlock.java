@@ -4,7 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.content.creature.misc.PrimedODB;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import net.minecraft.core.BlockPos;
@@ -27,7 +27,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Redstone-, fire- and projectile-primed ODB core backed by the persistent PrimedODB entity. */
-public final class OblivionDeathbombCoreBlock extends InteractiveBlockCompat {
+public final class OblivionDeathbombCoreBlock extends BlockCompat {
 
     private static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 16.0D, 12.0D);
 
@@ -46,8 +46,7 @@ public final class OblivionDeathbombCoreBlock extends InteractiveBlockCompat {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
-                                BlockPos neighbor, boolean movedByPiston) {
+    protected void onNeighborUpdate(Level level, BlockPos pos) {
         if (level.hasNeighborSignal(pos)) prime(level, pos, null);
     }
 

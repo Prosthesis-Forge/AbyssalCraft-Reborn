@@ -3,11 +3,15 @@ package com.shinoow.abyssalcraft.content.creature.boss;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -54,6 +58,21 @@ public abstract class BossMob extends ACBossMob {
             dialogPhase = phase;
             announcePhase(phase == 1 ? "engage" : "phase");
         }
+    }
+
+    /** A boss that falls out of the world is gone without a trace. The kill command overcomes its protection. */
+    @Override
+    protected final boolean takeDamage(DamageSource source, float amount) {
+        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() < LevelCompat.bottom(level())) {
+            discard();
+            return false;
+        }
+        return source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) ? super.takeDamage(source, amount) : takeBlow(source, amount);
+    }
+
+    /** Takes damage that the boss may be protected from. */
+    protected boolean takeBlow(DamageSource source, float amount) {
+        return super.takeDamage(source, amount);
     }
 
     @Override

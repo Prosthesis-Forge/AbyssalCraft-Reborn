@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
-import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -13,12 +12,6 @@ public class AntiZombie extends Zombie implements AntiEntity {
 
     public AntiZombie(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
-    }
-
-    @Override
-    public boolean doHurtTarget(Entity target) {
-        Hardcore.pierce(this, target, 1.5F);
-        return super.doHurtTarget(target);
     }
 
     @Override

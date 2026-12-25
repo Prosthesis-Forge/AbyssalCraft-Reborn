@@ -26,7 +26,7 @@ public final class ItemDataCompat {
     }
 
     public static DataReader read(ItemStack stack, HolderLookup.Provider registries) {
-        return DataCompat.reader(view(stack), registries);
+        return DataCompat.read(view(stack), registries);
     }
 
     public static void update(ItemStack stack, Consumer<DataWriter> change) {
@@ -35,7 +35,7 @@ public final class ItemDataCompat {
 
     /** Adds what {@code change} writes to the data of the stack. */
     public static void update(ItemStack stack, HolderLookup.Provider registries, Consumer<DataWriter> change) {
-        edit(stack, tag -> change.accept(DataCompat.writer(tag, registries)));
+        edit(stack, tag -> DataCompat.add(tag, registries, change));
     }
 
     public static void remove(ItemStack stack, String... keys) {

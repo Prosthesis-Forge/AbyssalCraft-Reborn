@@ -1,8 +1,10 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
+import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.entity.StrikingMob;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
@@ -19,10 +21,15 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** Shared identity and normal-counterpart annihilation for all anti-matter entities. */
-public interface AntiEntity {
+public interface AntiEntity extends StrikingMob {
 
     /** The entity type tag {@code counterparts/<creature>} names what each creature annihilates itself with. */
     Map<EntityType<?>, TagKey<EntityType<?>>> COUNTERPARTS = new ConcurrentHashMap<>();
+
+    @Override
+    default void beforeBlow(Entity target) {
+        Hardcore.pierce((Mob) this, target, 1.5F);
+    }
 
     default boolean annihilateOnContact(Entity other) {
         Entity self = (Entity) this;

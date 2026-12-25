@@ -28,14 +28,11 @@ public class OmotholGhoul extends AbstractGhoul {
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
-        boolean flag = super.doHurtTarget(target);
-        if (flag && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100));
-            living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 20));
-            living.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20));
-        }
-        return flag;
+    public void afterBlow(Entity target) {
+        if (!(target instanceof LivingEntity living)) return;
+        living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100));
+        living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 20));
+        living.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20));
     }
 
     public static AttributeSupplier.Builder createAttributes() {

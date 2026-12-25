@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.platform.knowledge;
 
 import com.shinoow.abyssalcraft.core.knowledge.NecroData;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 
 //? if forge {
@@ -30,6 +29,12 @@ import net.neoforged.neoforge.attachment.IAttachmentSerializer;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 *///?}
+//? if >=26.1 {
+/*import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+*///?} else {
+import net.minecraft.nbt.CompoundTag;
+//?}
 
 /** Keeps the {@link NecroData} of every player: saved with the player and kept through death. */
 public final class PlayerDataCompat {
@@ -56,7 +61,7 @@ public final class PlayerDataCompat {
 
         @Override
         public void deserializeNBT(CompoundTag tag) {
-            data.load(DataCompat.reader(tag, null));
+            data.load(DataCompat.read(tag, null));
         }
     }
 
@@ -81,12 +86,29 @@ public final class PlayerDataCompat {
     private static final Supplier<AttachmentType<NecroData>> NECRO_DATA = ATTACHMENTS.register("necrodata",
         () -> AttachmentType.builder(NecroData::new).serialize(new Serializer()).copyOnDeath().build());
 
+    //? if >=26.1 {
+    /^private static final class Serializer implements IAttachmentSerializer<NecroData> {
+
+        @Override
+        public NecroData read(IAttachmentHolder holder, ValueInput input) {
+            NecroData data = new NecroData();
+            data.load(DataCompat.reader(input));
+            return data;
+        }
+
+        @Override
+        public boolean write(NecroData data, ValueOutput output) {
+            data.save(DataCompat.writer(output));
+            return true;
+        }
+    }
+    ^///?} else {
     private static final class Serializer implements IAttachmentSerializer<CompoundTag, NecroData> {
 
         @Override
         public NecroData read(IAttachmentHolder holder, CompoundTag tag, HolderLookup.Provider registries) {
             NecroData data = new NecroData();
-            data.load(DataCompat.reader(tag, registries));
+            data.load(DataCompat.read(tag, registries));
             return data;
         }
 
@@ -95,6 +117,7 @@ public final class PlayerDataCompat {
             return DataCompat.write(registries, data::save);
         }
     }
+    //?}
 
     public static void bootstrap(IEventBus modBus) {
         ATTACHMENTS.register(modBus);

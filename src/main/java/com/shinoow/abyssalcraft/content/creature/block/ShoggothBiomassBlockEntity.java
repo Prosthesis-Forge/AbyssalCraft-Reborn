@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /** Persistent implementation of the original Shoggoth biomass spawning cycle. */
-public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
+public final class ShoggothBiomassBlockEntity extends BlockEntityCompat implements TickingBlockEntity {
 
     private int cooldown;
     private int spawnedShoggoths;
@@ -34,30 +35,31 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
         cooldown = Math.floorMod(pos.hashCode(), 100);
     }
 
-    public static void serverTick(ServerLevel level, BlockPos pos, BlockState state,
-                                  ShoggothBiomassBlockEntity biomass) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL || !LevelCompat.canMobsSpawn(level)) return;
-        biomass.cooldown++;
-        biomass.setChanged();
-        if (biomass.cooldown < ACConfig.biomassCooldown.get()) return;
+    @Override
+    public void serverTick() {
+        if (!(this.level instanceof ServerLevel level) || level.getDifficulty() == Difficulty.PEACEFUL
+            || !LevelCompat.canMobsSpawn(level)) return;
+        cooldown++;
+        setChanged();
+        if (cooldown < ACConfig.biomassCooldown.get()) return;
 
-        biomass.cooldown = level.getRandom().nextInt(10);
-        biomass.resetNearbyBiomass(true);
-        if (level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(),
+        cooldown = level.getRandom().nextInt(10);
+        resetNearbyBiomass(true);
+        if (level.getNearestPlayer(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
                 ACConfig.biomassPlayerDistance.get(), false) == null) return;
         double range = ACConfig.biomassShoggothDistance.get();
-        if (level.getEntitiesOfClass(Shoggoth.class, new AABB(pos).inflate(range)).size()
+        if (level.getEntitiesOfClass(Shoggoth.class, new AABB(worldPosition).inflate(range)).size()
                 >= ACConfig.biomassMaxSpawn.get()) return;
 
-        Shoggoth shoggoth = biomass.createShoggoth(level);
+        Shoggoth shoggoth = createShoggoth(level);
         if (shoggoth == null) return;
-        biomass.setPosition(level, shoggoth);
+        setPosition(level, shoggoth);
         MobSpawnCompat.finalizeSpawn(level, shoggoth, MobSpawnType.SPAWNER);
         if (!level.addFreshEntity(shoggoth)) return;
-        if (++biomass.spawnedShoggoths >= 5) {
-            level.setBlock(pos, BaseBlocks.MONOLITH_STONE.get().defaultBlockState(), 2);
+        if (++spawnedShoggoths >= 5) {
+            level.setBlock(worldPosition, BaseBlocks.MONOLITH_STONE.get().defaultBlockState(), 2);
         } else {
-            biomass.setChanged();
+            setChanged();
         }
     }
 

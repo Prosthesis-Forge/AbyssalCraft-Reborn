@@ -5,7 +5,6 @@ import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
-import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import com.shinoow.abyssalcraft.platform.entity.ZombieCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
@@ -48,15 +47,13 @@ public final class AbyssalZombie extends ZombieCompat {
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
+    public void beforeBlow(Entity target) {
         Hardcore.pierce(this, target, 1.5F);
-        boolean hurt = super.doHurtTarget(target);
-        if (hurt) Infection.byCarrierOfCoralium(target);
-        if (hurt && getMainHandItem().isEmpty() && isOnFire()
-                && getRandom().nextFloat() < level().getDifficulty().getId() * 0.3F) {
-            IgniteCompat.ignite(target, 2 * level().getDifficulty().getId());
-        }
-        return hurt;
+    }
+
+    @Override
+    public void afterBlow(Entity target) {
+        Infection.byCarrierOfCoralium(target);
     }
 
     @Override
@@ -66,9 +63,8 @@ public final class AbyssalZombie extends ZombieCompat {
     }
 
     @Override
-    public boolean wantsToPickUp(ItemStack stack) {
-        return !ComplexConfig.mobItemPickupBlacklist().contains(BuiltInRegistries.ITEM.getKey(stack.getItem()))
-            && super.wantsToPickUp(stack);
+    protected boolean mayPickUp(ItemStack stack) {
+        return !ComplexConfig.mobItemPickupBlacklist().contains(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
     @Override

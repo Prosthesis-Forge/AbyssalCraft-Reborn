@@ -1,17 +1,15 @@
 package com.shinoow.abyssalcraft.dev.client;
 
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.shinoow.abyssalcraft.content.creature.boss.Dragon;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
+import com.shinoow.abyssalcraft.platform.dev.EntityDevCompat;
 import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -149,19 +147,11 @@ final class CreatureGallery extends ScreenCompat {
             for (float angle : ANGLES) {
                 Entity entity = MobSpawnCompat.create(type, minecraft.level);
                 if (entity == null) continue;
-                if (!data.isEmpty()) entity.load(parse(data));
+                if (!data.isEmpty()) EntityDevCompat.load(entity, data);
                 entity.setPos(0.5D, DARK - entity.getEyeHeight(), 0.5D);
                 setup.accept(entity);
                 turn(entity, angle);
                 views.add(entity);
-            }
-        }
-
-        private static CompoundTag parse(String data) {
-            try {
-                return TagParser.parseTag(data);
-            } catch (CommandSyntaxException e) {
-                throw new IllegalArgumentException(data, e);
             }
         }
 

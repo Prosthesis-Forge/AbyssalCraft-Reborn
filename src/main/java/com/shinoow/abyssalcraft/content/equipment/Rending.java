@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.core.world.Sight;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.network.chat.Component;
@@ -70,7 +71,7 @@ public enum Rending {
         List<RendingRecipe> energies = RendingRecipe.all(player.level()).stream()
             .filter(energy -> matches(energy, target)).toList();
         int amount = drainAmount(stack);
-        if (energies.isEmpty() || !target.hurt(player.damageSources().playerAttack(player), amount)) return false;
+        if (energies.isEmpty() || !DamageCompat.hurt(target, player.damageSources().playerAttack(player), amount)) return false;
         for (RendingRecipe energy : energies) store(stack, energy.energy(), stored(stack, energy.energy()) + amount);
         return true;
     }

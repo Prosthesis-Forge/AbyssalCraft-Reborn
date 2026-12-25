@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.building;
 
+import com.shinoow.abyssalcraft.platform.block.BlockCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -8,7 +9,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A plant that also grows on the sand of the wasteland. A thorn pricks bare feet. */
-public final class WastelandPlantBlock extends Block {
+public final class WastelandPlantBlock extends BlockCompat {
 
     private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0);
     private final boolean thorn;
@@ -40,15 +40,12 @@ public final class WastelandPlantBlock extends Block {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return direction == Direction.DOWN && !state.canSurvive(level, pos)
-            ? Blocks.AIR.defaultBlockState()
-            : super.updateShape(state, direction, neighbor, level, pos, neighborPos);
+    protected BlockState afterNeighborChange(BlockState state, LevelReader level, BlockPos pos, Direction side, BlockState neighbor) {
+        return side == Direction.DOWN && !state.canSurvive(level, pos) ? Blocks.AIR.defaultBlockState() : state;
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    protected void onTouch(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (thorn && entity instanceof LivingEntity victim && victim.getItemBySlot(EquipmentSlot.FEET).isEmpty()
             && victim.getItemBySlot(EquipmentSlot.LEGS).isEmpty()) {
             victim.hurt(level.damageSources().cactus(), 1.0F);

@@ -114,8 +114,8 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void serverStep() {
+        super.serverStep();
         tickRestock();
         if (angerTime > 0 && --angerTime == 0) {
             enemy = null;
@@ -144,10 +144,10 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (!level().isClientSide() && source.getEntity() instanceof LivingEntity attacker && attacker != this
+    protected boolean takeDamage(DamageSource source, float amount) {
+        if (source.getEntity() instanceof LivingEntity attacker && attacker != this
             && (attacker != getTarget() || getRandom().nextInt(10) == 0)) callForHelp(this, attacker);
-        return super.hurt(source, amount);
+        return super.takeDamage(source, amount);
     }
 
     @Override

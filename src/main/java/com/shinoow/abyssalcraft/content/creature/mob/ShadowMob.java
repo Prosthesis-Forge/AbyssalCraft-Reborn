@@ -60,12 +60,12 @@ public final class ShadowMob extends ModeledMob {
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
+    public void beforeBlow(Entity target) {
         if (size == Size.BEAST) {
             swing(InteractionHand.MAIN_HAND);
             swing(InteractionHand.OFF_HAND);
         }
-        return super.doHurtTarget(target);
+        super.beforeBlow(target);
     }
 
     @Override

@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.block.LayerBlockCompat;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -15,18 +16,17 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Layered Shoggoth ooze that slows intruders and recedes under strong light. */
-public final class ShoggothOozeBlock extends SnowLayerBlock {
+public final class ShoggothOozeBlock extends LayerBlockCompat {
 
     public ShoggothOozeBlock(Properties properties) {
         super(properties);
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    protected void onTouch(Level level, Entity entity) {
         if (entity instanceof Shoggoth) return;
         entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.4D, 1.0D, 0.4D));
         if (!level.isClientSide() && entity instanceof LivingEntity living) {

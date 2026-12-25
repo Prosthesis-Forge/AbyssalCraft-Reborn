@@ -84,11 +84,6 @@ public final class DreadSpawn extends DreadMob implements RangedAttackMob {
     }
 
     @Override
-    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
-        return false;
-    }
-
-    @Override
     protected float piercingDamage() {
         return size == Size.LESSER_BEAST ? 3.0F : 1.5F;
     }

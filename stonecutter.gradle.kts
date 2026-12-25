@@ -38,6 +38,7 @@ stonecutter parameters {
         listOf("BLOCK", "ENCHANTMENT", "ENTITY_TYPE", "FLUID", "ITEM", "MOB_EFFECT")
             .forEach { replace("BuiltInRegistries.$it.get(", "BuiltInRegistries.$it.getValue(") }
         replace("absMoveTo(", "absSnapTo(")
+        replace("TagParser.parseTag(", "TagParser.parseCompoundFully(")
         /** Classes that moved from one package to another, each named with its new place. */
         fun moved(from: String, to: String, vararg classes: String) = classes.forEach {
             replace("$from.${it.substringAfterLast('.')};", "$to.$it;")

@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.world.portal;
 
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
@@ -21,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.UUID;
 
 /** Keeps the portal above an open anchor in place. */
-public final class PortalAnchorBlockEntity extends BlockEntityCompat implements ReturnAnchor {
+public final class PortalAnchorBlockEntity extends BlockEntityCompat implements ReturnAnchor, TickingBlockEntity {
 
     private static final int CHECK_INTERVAL = 20;
     private static final int WHITE = 0xFFFFFF;
@@ -64,12 +65,13 @@ public final class PortalAnchorBlockEntity extends BlockEntityCompat implements 
 
     /** Closes the anchor and its portal. */
     public void close() {
-        removePortal();
+        if (level instanceof ServerLevel server) onBroken(server);
         setOpen(false);
     }
 
-    void removePortal() {
-        if (!(level instanceof ServerLevel server)) return;
+    /** Takes the portal away. */
+    @Override
+    protected void onBroken(ServerLevel server) {
         PortalAnchorIndex.get(server).remove(worldPosition);
         if (portal != null && server.getEntity(portal) instanceof DimensionPortal opened) opened.discard();
         portal = null;
@@ -89,9 +91,9 @@ public final class PortalAnchorBlockEntity extends BlockEntityCompat implements 
         setChanged();
     }
 
-    static void serverTick(Level level, BlockPos pos, BlockState state, PortalAnchorBlockEntity anchor) {
-        if (state.getValue(PortalAnchorBlock.ACTIVE) && level.getGameTime() % CHECK_INTERVAL == 0
-            && level instanceof ServerLevel server) anchor.check(server);
+    @Override
+    public void serverTick() {
+        if (isOpen() && level instanceof ServerLevel server && server.getGameTime() % CHECK_INTERVAL == 0) check(server);
     }
 
     private void check(ServerLevel server) {

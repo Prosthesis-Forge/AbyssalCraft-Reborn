@@ -57,8 +57,8 @@ public class ACMob extends MonsterCompat {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void serverStep() {
+        super.serverStep();
         if (breath != null) breath.tick();
     }
 
@@ -81,9 +81,8 @@ public class ACMob extends MonsterCompat {
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
+    public void beforeBlow(Entity target) {
         Hardcore.pierce(this, target, piercingDamage());
-        return super.doHurtTarget(target);
     }
 
     /** What its steps sound like, or null for the sound of the ground. */

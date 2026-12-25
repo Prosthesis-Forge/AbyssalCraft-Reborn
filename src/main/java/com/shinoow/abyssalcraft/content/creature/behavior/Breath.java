@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -162,7 +163,7 @@ public final class Breath {
             boolean aimedAt = victim == target;
             if (!aimedAt && random.nextInt(3) != 0) continue;
             float amount = (kind.strength - owner.distanceTo(victim)) * kind.damage;
-            if (amount > 0.0F && victim.hurt(source, amount)) kind.effect.apply(victim, aimedAt);
+            if (amount > 0.0F && DamageCompat.hurt(victim, source, amount)) kind.effect.apply(victim, aimedAt);
         }
     }
 

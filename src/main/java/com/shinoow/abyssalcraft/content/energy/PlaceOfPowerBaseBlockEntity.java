@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** The core of a Place of Power. Its statues belong to it as long as the whole structure stands. */
@@ -35,7 +36,8 @@ public final class PlaceOfPowerBaseBlockEntity extends ACBlockEntity implements 
         }
     }
 
-    void onRemoved() {
+    @Override
+    protected void onBroken(ServerLevel level) {
         if (place != null) place.own(level, worldPosition, null);
     }
 

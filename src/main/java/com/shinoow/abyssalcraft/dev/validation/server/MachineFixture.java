@@ -33,6 +33,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -40,10 +41,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -62,6 +62,7 @@ public final class MachineFixture {
             runPedestal(level, pos);
             brew(level, pos);
             clickBlocks(level, pos);
+            breakBlocks(level, pos);
         } finally {
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
@@ -81,7 +82,7 @@ public final class MachineFixture {
 
             int ticks = 0;
             while (block.getItem(MachineBlockEntity.SLOT_RESULT).isEmpty() && ticks <= recipe.time()) {
-                tick(level, pos, machine, block);
+                block.serverTick();
                 ticks++;
             }
             require(ticks == recipe.time(), entry.id() + " takes " + ticks + " ticks instead of " + recipe.time());
@@ -100,13 +101,6 @@ public final class MachineFixture {
         }
         require(recipes > 0, machine.id() + " has no recipes");
         System.out.println("RR_MACHINE_OK " + machine.id() + " recipes=" + recipes);
-    }
-
-    @SuppressWarnings("unchecked")
-    private static void tick(ServerLevel level, BlockPos pos, Machine machine, MachineBlockEntity block) {
-        BlockEntityTicker<MachineBlockEntity> ticker = (BlockEntityTicker<MachineBlockEntity>) machine.block()
-            .getTicker(level, block.getBlockState(), (BlockEntityType<MachineBlockEntity>) block.getType());
-        ticker.tick(level, pos, block.getBlockState(), block);
     }
 
     private static void runPedestal(ServerLevel level, BlockPos pos) {
@@ -208,6 +202,25 @@ public final class MachineFixture {
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         require(menus >= Machines.ALL.size() + 8, "only " + menus + " blocks have a menu");
         System.out.println("RR_MENUS_OK " + menus);
+    }
+
+    /** Every block with an inventory drops what lies in it. */
+    private static void breakBlocks(ServerLevel level, BlockPos pos) {
+        Item content = BuiltInRegistries.ITEM.get(ACRef.id("crystalbag_small"));
+        int inventories = 0;
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (!(block instanceof EntityBlock) || !BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(ModInfo.MOD_ID)) continue;
+            level.setBlockAndUpdate(pos, block.defaultBlockState());
+            if (!(level.getBlockEntity(pos) instanceof Container inventory)) continue;
+            inventory.setItem(0, new ItemStack(content));
+            level.removeBlock(pos, false);
+            List<ItemEntity> dropped = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2.0D), item -> item.getItem().is(content));
+            require(dropped.size() == 1, block + " drops " + dropped.size() + " of its items");
+            dropped.forEach(ItemEntity::discard);
+            inventories++;
+        }
+        require(inventories >= Machines.ALL.size() + 8, "only " + inventories + " blocks have an inventory");
+        System.out.println("RR_INVENTORIES_OK " + inventories);
     }
 
     private static LivingEntity creature(ServerLevel level, BlockPos pos, EntityType<? extends LivingEntity> type) {

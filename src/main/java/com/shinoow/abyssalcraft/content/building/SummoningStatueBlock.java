@@ -1,7 +1,7 @@
 package com.shinoow.abyssalcraft.content.building;
 
+import com.shinoow.abyssalcraft.core.block.FacingBlock;
 import com.shinoow.abyssalcraft.core.block.FacingShape;
-import com.shinoow.abyssalcraft.platform.block.HorizontalBlockCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Locale;
 
 /** A statue of three blocks that stand and fall together. */
-public final class SummoningStatueBlock extends HorizontalBlockCompat {
+public final class SummoningStatueBlock extends FacingBlock {
 
     /** The parts from the ground up. */
     public enum Part implements StringRepresentable {
@@ -76,12 +76,10 @@ public final class SummoningStatueBlock extends HorizontalBlockCompat {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        int next = state.getValue(PART).ordinal() + direction.getStepY();
-        boolean belongs = direction.getAxis().isVertical() && next >= 0 && next < PARTS.length;
-        return belongs && !isPart(neighbor, PARTS[next]) ? Blocks.AIR.defaultBlockState()
-            : super.updateShape(state, direction, neighbor, level, pos, neighborPos);
+    protected BlockState afterNeighborChange(BlockState state, LevelReader level, BlockPos pos, Direction side, BlockState neighbor) {
+        int next = state.getValue(PART).ordinal() + side.getStepY();
+        boolean belongs = side.getAxis().isVertical() && next >= 0 && next < PARTS.length;
+        return belongs && !isPart(neighbor, PARTS[next]) ? Blocks.AIR.defaultBlockState() : state;
     }
 
     /** Only the lowest part drops the statue, so it has to go first and with the tool of the player. */

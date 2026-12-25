@@ -14,6 +14,8 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
@@ -107,11 +109,11 @@ public final class CreatureFixture {
         Mob victim = add(level, pos.south(6), type);
         Mob ally = add(level, pos.south(9), friend);
         try {
-            require(!victim.hurt(level.damageSources().mobAttack(ally), 1.0F), "a " + EntityType.getKey(friend) + " hurts its own kind");
-            require(!victim.hurt(ACDamageTypes.source(level, damage), 1.0F), EntityType.getKey(type) + " is hurt by " + ACRef.of(damage));
-            require(victim.hurt(level.damageSources().mobAttack(stranger), 1.0F), "a zombie cannot hurt a " + EntityType.getKey(type));
+            require(!DamageCompat.hurt(victim, level.damageSources().mobAttack(ally), 1.0F), "a " + EntityType.getKey(friend) + " hurts its own kind");
+            require(!DamageCompat.hurt(victim, ACDamageTypes.source(level, damage), 1.0F), EntityType.getKey(type) + " is hurt by " + ACRef.of(damage));
+            require(DamageCompat.hurt(victim, level.damageSources().mobAttack(stranger), 1.0F), "a zombie cannot hurt a " + EntityType.getKey(type));
             stranger.invulnerableTime = 0;
-            require(stranger.hurt(ACDamageTypes.source(level, damage), 0.5F), "a zombie is not hurt by " + ACRef.of(damage));
+            require(DamageCompat.hurt(stranger, ACDamageTypes.source(level, damage), 0.5F), "a zombie is not hurt by " + ACRef.of(damage));
         } finally {
             victim.discard();
             ally.discard();
@@ -169,8 +171,8 @@ public final class CreatureFixture {
         try {
             require(target(pure) == dreaded && target(friend) == dreaded, "abyssalnite golems spare the dreaded ones");
             require(target(dreaded) instanceof Golem, "dreaded golems spare the pure ones");
-            dreaded.doHurtTarget(pure);
-            pure.doHurtTarget(dreaded);
+            DamageCompat.strike(dreaded, pure);
+            DamageCompat.strike(pure, dreaded);
             require(MobEffectCompat.hasEffect(pure, ACEffects.DREAD_PLAGUE), "a dreaded golem passes on no plague");
             require(!MobEffectCompat.hasEffect(dreaded, ACEffects.DREAD_PLAGUE), "a dreaded golem caught the plague");
             require(dreaded.getHealth() == dreaded.getMaxHealth() - 4.0F, "a golem deals the wrong damage");
@@ -225,11 +227,10 @@ public final class CreatureFixture {
                 require(tough.getHealth() == health * 2.0F && attack(tough) == attack(plain) * 2.0D,
                     EntityType.getKey(type) + " has " + tough.getHealth() + " health and " + attack(tough)
                         + " attack in hardcore mode, otherwise " + health + " and " + attack(plain));
-                CompoundTag saved = new CompoundTag();
-                tough.saveWithoutId(saved);
+                CompoundTag saved = EntityDataCompat.save(tough);
                 tough.discard();
                 Mob loaded = MobSpawnCompat.create(type, level);
-                loaded.load(saved);
+                EntityDataCompat.load(loaded, saved);
                 level.addFreshEntity(loaded);
                 creatures.add(loaded);
                 require(loaded.getHealth() == health * 2.0F && loaded.getMaxHealth() == health * 2.0F,

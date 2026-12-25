@@ -1,30 +1,21 @@
 package com.shinoow.abyssalcraft.content.energy;
 
+import com.shinoow.abyssalcraft.core.block.FacingBlock;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 
 /** A statue of a Great Old One that charges the energy items of players near it. */
-public class DeityStatueBlock extends Block implements EntityBlock {
+public class DeityStatueBlock extends FacingBlock implements TickingBlock {
 
     private final DeityType deity;
 
     public DeityStatueBlock(BlockBehaviour.Properties properties, DeityType deity) {
         super(properties);
         this.deity = deity;
-        registerDefaultState(stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
     }
 
     /** The deity this statue channels. */
@@ -35,24 +26,5 @@ public class DeityStatueBlock extends Block implements EntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new DeityStatueBlockEntity(pos, state);
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(HorizontalDirectionalBlock.FACING);
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,
-            context.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide() || type != EnergyBlocks.DEITY_STATUE_BE.get()) {
-            return null;
-        }
-        return TickingBlockEntity.serverTicker();
     }
 }

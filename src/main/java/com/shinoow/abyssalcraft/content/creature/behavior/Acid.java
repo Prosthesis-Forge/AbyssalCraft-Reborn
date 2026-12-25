@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.behavior;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
@@ -40,7 +41,7 @@ public final class Acid {
             }
             victim.stopUsingItem();
         }
-        if (!victim.hurt(acid, damage)) return;
+        if (!DamageCompat.hurt(victim, acid, damage)) return;
         for (EquipmentSlot slot : ARMOR) {
             ItemStack armor = victim.getItemBySlot(slot);
             if (!armor.is(PROOF_ARMOR)) DurabilityCompat.damage(armor, corrosion, victim, slot);

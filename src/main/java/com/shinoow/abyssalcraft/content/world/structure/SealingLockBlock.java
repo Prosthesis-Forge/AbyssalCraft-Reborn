@@ -3,7 +3,7 @@ package com.shinoow.abyssalcraft.content.world.structure;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockCompat;
 import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Map;
 
 /** The lock at the entrance to the lair of Cha'garoth. A Sealing Key opens it once and is used up. */
-public final class SealingLockBlock extends InteractiveBlockCompat {
+public final class SealingLockBlock extends BlockCompat {
 
     public static final BooleanProperty LOCKED = BooleanProperty.create("locked");
     private static final VoxelShape SHAPE = box(3.2D, 0.0D, 3.2D, 12.8D, 15.2D, 12.8D);

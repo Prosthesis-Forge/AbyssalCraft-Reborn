@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
@@ -65,9 +66,8 @@ abstract class StageFixture {
 
     /** Changes something in the saved data of an entity. */
     static void load(Entity entity, Consumer<CompoundTag> change) {
-        CompoundTag tag = new CompoundTag();
-        entity.saveWithoutId(tag);
-        change.accept(tag);
-        entity.load(tag);
+        CompoundTag data = EntityDataCompat.save(entity);
+        change.accept(data);
+        EntityDataCompat.load(entity, data);
     }
 }

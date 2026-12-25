@@ -22,6 +22,7 @@ import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
@@ -250,7 +251,7 @@ public final class RitualFixture {
         require(altar.isPerformingRitual(), ritual.id() + " did not begin in " + ACRef.of(level.dimension()));
         for (int tick = 0; tick < LONGEST && altar.isPerformingRitual(); tick++) {
             tick(altar);
-            if (victim != null && tick == 2) victim.kill();
+            if (victim != null && tick == 2) DamageCompat.kill(victim);
         }
         float used = ENERGY - energy().getContainedEnergy(book);
         require(!altar.isPerformingRitual() && Math.abs(used - ritual.energy()) < 0.1F, ritual.id() + " used " + used);
@@ -272,7 +273,7 @@ public final class RitualFixture {
     }
 
     private void tick(RitualAltarBlockEntity altar) {
-        RitualAltarBlockEntity.serverTick(level, pos, altar.getBlockState(), altar);
+        altar.serverTick();
     }
 
     private IEnergyContainerItem energy() {

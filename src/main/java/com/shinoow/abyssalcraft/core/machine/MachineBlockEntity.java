@@ -33,7 +33,7 @@ import java.util.Objects;
  * The work of a {@link Machine}. Pipes and hoppers put the input in from above and the helper from the sides, and take
  * the results and what is left of the fuel from below.
  */
-public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyContainer, MenuProvider {
+public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyContainer, MenuProvider, TickingBlockEntity {
 
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_HELPER = 1;
@@ -72,7 +72,8 @@ public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyC
         bottomSlots[machine.results()] = SLOT_HELPER;
     }
 
-    void tick() {
+    @Override
+    public void serverTick() {
         boolean moved = false;
         boolean counted = burn > 0;
         if (burn > 0) burn--;
@@ -170,12 +171,14 @@ public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyC
         }
     }
 
-    void dropExperience(ServerLevel level) {
+    @Override
+    protected void onBroken(ServerLevel level) {
         float total = 0.0F;
         for (int result = 0; result < experience.length; result++) {
             total += experience[result] * items.get(SLOT_RESULT + result).getCount();
         }
         award(level, Vec3.atCenterOf(worldPosition), total);
+        super.onBroken(level);
     }
 
     /** A fraction of a point is a chance for a whole one. */

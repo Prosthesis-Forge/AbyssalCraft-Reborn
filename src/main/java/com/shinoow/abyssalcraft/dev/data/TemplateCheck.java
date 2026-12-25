@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.dev.data;
 
 import com.shinoow.abyssalcraft.content.world.structure.StructureMarkers;
+import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 
+import java.util.List;
 import java.util.Map;
 
 /** Checks that the structure templates only hold blocks, markers and chests that exist. */
@@ -25,29 +24,26 @@ final class TemplateCheck {
 
     static void run(ResourceFiles files) {
         TemplateCheck check = new TemplateCheck(files);
-        Map<String, CompoundTag> templates = files.templates();
+        Map<String, DataReader> templates = files.templates();
         check.problems.require(!templates.isEmpty(), "No structure templates");
         templates.forEach(check::template);
         check.problems.finish("The template check");
     }
 
-    private void template(String name, CompoundTag template) {
+    private void template(String name, DataReader template) {
         String owner = "the template " + name;
-        ListTag palette = template.getList("palette", Tag.TAG_COMPOUND);
-        for (int index = 0; index < palette.size(); index++) {
-            registered(BuiltInRegistries.BLOCK, palette.getCompound(index).getString("Name"), owner);
-        }
-        for (Tag entry : template.getList("blocks", Tag.TAG_COMPOUND)) {
-            CompoundTag block = (CompoundTag) entry;
-            String id = palette.getCompound(block.getInt("state")).getString("Name");
-            CompoundTag data = block.getCompound("nbt");
+        List<DataReader> palette = template.list("palette");
+        for (DataReader state : palette) registered(BuiltInRegistries.BLOCK, state.getString("Name"), owner);
+        for (DataReader block : template.list("blocks")) {
+            String id = palette.get(block.getInt("state")).getString("Name");
+            DataReader data = block.child("nbt");
             if (id.equals(MARKER_BLOCK)) {
                 String marker = data.getString("metadata");
                 problems.require(StructureMarkers.isKnown(marker), "Unknown marker " + marker + " in " + owner);
-            } else if (data.contains("id")) {
+            } else if (data.has("id")) {
                 registered(BuiltInRegistries.BLOCK_ENTITY_TYPE, data.getString("id"), owner);
             }
-            if (data.contains("LootTable")) {
+            if (data.has("LootTable")) {
                 String loot = data.getString("LootTable");
                 problems.require(files.exists(Datagen.Kind.LOOT_TABLE, loot), "No loot table " + loot + " for " + owner);
             }

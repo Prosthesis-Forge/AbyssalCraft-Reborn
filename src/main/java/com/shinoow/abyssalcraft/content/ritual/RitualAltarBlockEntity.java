@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
 import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
@@ -33,7 +34,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.slf4j.Logger;
@@ -43,7 +43,7 @@ import java.util.List;
 import java.util.UUID;
 
 /** Holds the item in the middle of a ritual and carries the ritual out. */
-public class RitualAltarBlockEntity extends ACBlockEntity {
+public class RitualAltarBlockEntity extends ACBlockEntity implements TickingBlockEntity {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String[] CHANTS = {"chant.cthulhu", "chant.yog_sothoth_1", "chant.yog_sothoth_2",
@@ -117,8 +117,9 @@ public class RitualAltarBlockEntity extends ACBlockEntity {
         return SECOND * Math.max(1, Math.min(LONGEST_CHANT, (int) Math.ceil(energy * 10.0 / Math.max(1, bookCapacity))));
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, RitualAltarBlockEntity altar) {
-        if (altar.isPerformingRitual() && level instanceof ServerLevel server && !altar.goOn(server)) altar.fail(server, altar.ritualId, altar.leader);
+    @Override
+    public void serverTick() {
+        if (isPerformingRitual() && level instanceof ServerLevel server && !goOn(server)) fail(server, ritualId, leader);
     }
 
     /** Returns false if the ritual fails. */
@@ -192,7 +193,8 @@ public class RitualAltarBlockEntity extends ACBlockEntity {
     }
 
     /** The altar is gone: its ritual fails, and what lies on it falls down. */
-    void onBroken(ServerLevel level) {
+    @Override
+    protected void onBroken(ServerLevel level) {
         if (isPerformingRitual()) fail(level, ritualId, leader);
         Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), takeCenterItem());
     }

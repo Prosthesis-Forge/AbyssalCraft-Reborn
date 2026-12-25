@@ -3,9 +3,10 @@ package com.shinoow.abyssalcraft.dev.data;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.world.content.StructureNbtCompat;
-import net.minecraft.nbt.CompoundTag;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -62,13 +63,13 @@ public final class ResourceFiles {
     }
 
     /** The structure templates, by their names. */
-    Map<String, CompoundTag> templates() {
+    Map<String, DataReader> templates() {
         Path folder = Datagen.resources().resolve(Datagen.Kind.STRUCTURE.sourcePath("any")).getParent();
-        Map<String, CompoundTag> templates = new TreeMap<>();
+        Map<String, DataReader> templates = new TreeMap<>();
         try (Stream<Path> paths = Files.walk(folder)) {
             for (Path path : (Iterable<Path>) paths.filter(Files::isRegularFile)::iterator) {
                 try (InputStream stream = Files.newInputStream(path)) {
-                    templates.put(name(folder, path), StructureNbtCompat.readCompressed(stream));
+                    templates.put(name(folder, path), DataCompat.read(StructureNbtCompat.readCompressed(stream), null));
                 }
             }
         } catch (IOException exception) {

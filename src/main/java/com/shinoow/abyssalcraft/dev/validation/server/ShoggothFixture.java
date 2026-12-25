@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -44,7 +45,7 @@ public final class ShoggothFixture extends StageFixture {
         Shoggoth lesser = add(ShoggothEntities.LESSER_SHOGGOTH.get(), pos);
         require(lesser.kind() == ShoggothKind.OVERWORLD, "a shoggoth of the overworld is " + lesser.kind());
         load(lesser, tag -> tag.putInt("ShoggothType", ShoggothKind.SHADOW.ordinal()));
-        lesser.killedEntity(level, add(EntityType.ZOMBIE, pos.east(6)));
+        lesser.onKill(add(EntityType.ZOMBIE, pos.east(6)));
         eat(lesser, 1);
         require(!lesser.isRemoved(), "a lesser shoggoth grew after one cow");
         eat(lesser, 1);
@@ -58,7 +59,7 @@ public final class ShoggothFixture extends StageFixture {
     }
 
     private void eat(Shoggoth shoggoth, int cows) {
-        for (int cow = 0; cow < cows; cow++) shoggoth.killedEntity(level, add(EntityType.COW, pos.east(6)));
+        for (int cow = 0; cow < cows; cow++) shoggoth.onKill(add(EntityType.COW, pos.east(6)));
         tick(shoggoth, 20);
     }
 
@@ -75,7 +76,7 @@ public final class ShoggothFixture extends StageFixture {
         level.setBlockAndUpdate(top.south(), Blocks.CHEST.defaultBlockState());
         level.setBlockAndUpdate(top.south().west(), BaseBlocks.MONOLITH_STONE.get().defaultBlockState());
         level.setBlockAndUpdate(pos.west(), Blocks.DIRT.defaultBlockState());
-        require(shoggoth.hurt(level.damageSources().inWall(), 1.0F), "a shoggoth in a wall takes no damage");
+        require(DamageCompat.hurt(shoggoth, level.damageSources().inWall(), 1.0F), "a shoggoth in a wall takes no damage");
         require(level.isEmptyBlock(top.west()) && !level.isEmptyBlock(pos.west()), "acid dissolved the wrong layer");
         require(!level.isEmptyBlock(top.north()) && !level.isEmptyBlock(top.south()) && !level.isEmptyBlock(top.south().west()),
             "acid dissolved obsidian, a chest or a monolith");
@@ -84,8 +85,8 @@ public final class ShoggothFixture extends StageFixture {
             "acid wore off " + helmet.getDamageValue() + " of iron and " + boots.getDamageValue() + " of ethaxium");
         level.setBlockAndUpdate(pos, BaseBlocks.MONOLITH_STONE.get().defaultBlockState());
         shoggoth.invulnerableTime = 0;
-        require(!shoggoth.hurt(level.damageSources().inWall(), 1.0F), "a monolith hurts the shoggoth inside");
-        require(!shoggoth.hurt(level.damageSources().cactus(), 1.0F), "a cactus hurts a shoggoth");
+        require(!DamageCompat.hurt(shoggoth, level.damageSources().inWall(), 1.0F), "a monolith hurts the shoggoth inside");
+        require(!DamageCompat.hurt(shoggoth, level.damageSources().cactus(), 1.0F), "a cactus hurts a shoggoth");
     }
 
     /** One drop of acid melts one block and is gone. */

@@ -20,10 +20,8 @@ public class DreadedGhoul extends AbstractGhoul {
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
-        boolean hurt = super.doHurtTarget(target);
-        if (hurt) Infection.dread(target);
-        return hurt;
+    public void afterBlow(Entity target) {
+        Infection.dread(target);
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.platform.entity;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.damagesource.DamageSource;
@@ -16,6 +15,13 @@ import net.minecraftforge.entity.PartEntity;
 import net.minecraft.server.level.ServerEntity;
 import net.neoforged.neoforge.entity.PartEntity;
 *///?}
+//? if >=26.1 {
+/*import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+*///?} else {
+import net.minecraft.nbt.CompoundTag;
+//?}
 
 /** Loader-neutral multipart entity boundary for Shoggoths and dragons. */
 public final class EntityPartCompat {
@@ -28,6 +34,7 @@ public final class EntityPartCompat {
     }
 
     public interface Parent {
+        /** Damages the whole by a blow against one part, on the server. */
         boolean hurtPart(Part<?> part, DamageSource source, float amount);
     }
 
@@ -55,11 +62,29 @@ public final class EntityPartCompat {
         protected void defineSynchedData(SynchedEntityData.Builder builder) {}
         *///?}
 
+        //? if >=26.1 {
+        /*@Override
+        protected void readAdditionalSaveData(ValueInput input) {}
+
+        @Override
+        protected void addAdditionalSaveData(ValueOutput output) {}
+
+        @Override
+        public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+            return !isInvulnerableToBase(source) && getParent().hurtPart(this, source, amount);
+        }
+        *///?} else {
         @Override
         protected void readAdditionalSaveData(CompoundTag tag) {}
 
         @Override
         protected void addAdditionalSaveData(CompoundTag tag) {}
+
+        @Override
+        public boolean hurt(DamageSource source, float amount) {
+            return !level().isClientSide() && !isInvulnerableTo(source) && getParent().hurtPart(this, source, amount);
+        }
+        //?}
 
         @Override
         public boolean isPickable() {
@@ -69,11 +94,6 @@ public final class EntityPartCompat {
         @Override
         public ItemStack getPickResult() {
             return getParent().getPickResult();
-        }
-
-        @Override
-        public boolean hurt(DamageSource source, float amount) {
-            return !isInvulnerableTo(source) && getParent().hurtPart(this, source, amount);
         }
 
         @Override

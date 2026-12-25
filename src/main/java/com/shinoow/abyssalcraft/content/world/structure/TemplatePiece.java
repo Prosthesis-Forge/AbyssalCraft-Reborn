@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece;
+import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
@@ -36,7 +37,7 @@ public final class TemplatePiece extends TemplateStructurePiece implements Groun
     }
 
     public TemplatePiece(StructurePieceSerializationContext context, CompoundTag tag) {
-        this(context, tag, DataCompat.reader(tag, null));
+        this(context, tag, DataCompat.read(tag, null));
     }
 
     private TemplatePiece(StructurePieceSerializationContext context, CompoundTag tag, DataReader in) {
@@ -54,10 +55,12 @@ public final class TemplatePiece extends TemplateStructurePiece implements Groun
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
         super.addAdditionalSaveData(context, tag);
-        tag.putString("Rotation", placeSettings.getRotation().name());
-        tag.putString("Bedding", bedding.name());
-        tag.putInt("SunkenLayers", sunkenLayers);
-        tag.putBoolean("TreasurePlaced", treasurePlaced);
+        DataCompat.add(tag, null, out -> {
+            out.putEnum("Rotation", placeSettings.getRotation());
+            out.putEnum("Bedding", bedding);
+            out.putInt("SunkenLayers", sunkenLayers);
+            out.putBoolean("TreasurePlaced", treasurePlaced);
+        });
     }
 
     @Override

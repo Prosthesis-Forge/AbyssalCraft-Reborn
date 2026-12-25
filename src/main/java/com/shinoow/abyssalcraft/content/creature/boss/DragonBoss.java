@@ -72,12 +72,11 @@ public final class DragonBoss extends BossMob implements EntityPartCompat.Parent
     public boolean hurtPart(EntityPartCompat.Part<?> part, DamageSource source, float amount) {
         if (!(source.getEntity() instanceof Player) && !source.is(DamageTypes.EXPLOSION)
                 && !source.is(DamageTypes.PLAYER_EXPLOSION)) return false;
-        return super.hurt(source, dragon.adjustedPartDamage(part, amount));
+        return super.takeBlow(source, dragon.adjustedPartDamage(part, amount));
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide()) discard();
+    protected boolean takeBlow(DamageSource source, float amount) {
         return false;
     }
 

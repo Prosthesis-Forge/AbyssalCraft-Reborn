@@ -36,20 +36,16 @@ public final class SacthothBoss extends BossMob {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void serverStep() {
+        super.serverStep();
         regenerate(ACConfig.sacthothHealingPace, ACConfig.sacthothHealingAmount);
         applyBlindnessAura();
         trackDistantPlayer();
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
-        boolean hurt = super.doHurtTarget(target);
-        if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 60));
-        }
-        return hurt;
+    public void afterBlow(Entity target) {
+        if (target instanceof LivingEntity living) living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 60));
     }
 
     @Override
@@ -58,19 +54,15 @@ public final class SacthothBoss extends BossMob {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    protected boolean takeBlow(DamageSource source, float amount) {
         if (source.is(DamageTypes.IN_WALL)) {
             teleportRandomly();
             return false;
         }
         if (source.is(DamageTypes.EXPLOSION) || source.is(DamageTypes.PLAYER_EXPLOSION)
                 || source.getDirectEntity() instanceof Projectile) return false;
-        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide()) {
-            discard();
-            return false;
-        }
         if (amount > 30.0F) amount = 10.0F + getRandom().nextInt(10);
-        return super.hurt(source, amount);
+        return super.takeBlow(source, amount);
     }
 
     @Override

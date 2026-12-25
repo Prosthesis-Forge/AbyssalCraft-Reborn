@@ -12,7 +12,6 @@ import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -109,10 +108,5 @@ public class BlackHole extends ACSimpleEntity {
     protected void loadData(DataReader in) {
         ownerUuid = in.getUuid("Owner");
         speed = in.getDouble("PullSpeed", 0.05D);
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        return false;
     }
 }

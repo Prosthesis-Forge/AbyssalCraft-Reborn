@@ -10,6 +10,7 @@ import com.shinoow.abyssalcraft.core.menu.MenuValues;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -96,7 +97,7 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
             if (getContainedEnergy() < cost) continue;
             for (RendingRecipe energy : energies) {
                 if (!Rending.matches(energy, target)) continue;
-                if (target.hurt(target.damageSources().generic(), amount)) {
+                if (DamageCompat.hurt(target, target.damageSources().generic(), amount)) {
                     consumeEnergy(cost);
                     store(energy.energy(), stored(energy.energy()) + amount);
                 }

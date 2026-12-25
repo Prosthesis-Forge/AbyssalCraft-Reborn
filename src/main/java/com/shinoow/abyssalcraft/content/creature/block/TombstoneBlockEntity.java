@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.block;
 
 import com.shinoow.abyssalcraft.content.creature.ghoul.AbstractGhoul;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /** Counts down to the next ghoul of a tombstone. */
-public final class TombstoneBlockEntity extends BlockEntityCompat {
+public final class TombstoneBlockEntity extends BlockEntityCompat implements TickingBlockEntity {
 
     private int timer;
 
@@ -24,16 +25,17 @@ public final class TombstoneBlockEntity extends BlockEntityCompat {
         super(TombstoneBlocks.BLOCK_ENTITY.get(), pos, state);
     }
 
-    public static void serverTick(ServerLevel level, BlockPos pos, BlockState state,
-                                  TombstoneBlockEntity tombstone) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL || !LevelCompat.canMobsSpawn(level) || LevelCompat.isDay(level)) return;
-        if (++tombstone.timer < ACConfig.tombstoneCooldown.get()) return;
-        tombstone.timer = 0;
+    @Override
+    public void serverTick() {
+        if (!(this.level instanceof ServerLevel level) || level.getDifficulty() == Difficulty.PEACEFUL
+            || !LevelCompat.canMobsSpawn(level) || LevelCompat.isDay(level)) return;
+        if (++timer < ACConfig.tombstoneCooldown.get()) return;
+        timer = 0;
         int distance = ACConfig.tombstoneGhoulDistance.get();
-        if (level.getEntitiesOfClass(AbstractGhoul.class, new AABB(pos).inflate(distance)).size()
+        if (level.getEntitiesOfClass(AbstractGhoul.class, new AABB(worldPosition).inflate(distance)).size()
                 >= ACConfig.tombstoneMaxSpawn.get()) return;
-        Mob ghoul = state.getBlock() instanceof TombstoneBlock block ? MobSpawnCompat.create(block.ghoul(), level) : null;
-        BlockPos spawn = findSpawn(level, pos);
+        Mob ghoul = getBlockState().getBlock() instanceof TombstoneBlock block ? MobSpawnCompat.create(block.ghoul(), level) : null;
+        BlockPos spawn = findSpawn(level, worldPosition);
         if (ghoul == null || spawn == null) return;
         ghoul.absMoveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D,
             level.getRandom().nextFloat() * 360.0F, 0.0F);

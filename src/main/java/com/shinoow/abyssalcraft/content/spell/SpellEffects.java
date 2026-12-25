@@ -11,6 +11,7 @@ import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.TamableCompat;
@@ -264,6 +265,6 @@ final class SpellEffects {
     }
 
     private static boolean harm(SpellCast cast, float amount) {
-        return cast.target().hurt(ACDamageTypes.source(cast.caster(), ACDamageTypes.SPELL), amount);
+        return DamageCompat.hurt(cast.target(), ACDamageTypes.source(cast.caster(), ACDamageTypes.SPELL), amount);
     }
 }

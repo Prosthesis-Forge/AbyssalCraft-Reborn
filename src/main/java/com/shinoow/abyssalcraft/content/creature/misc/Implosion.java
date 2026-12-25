@@ -7,7 +7,6 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -83,10 +82,5 @@ public class Implosion extends ACSimpleEntity {
     @Override
     protected void loadData(DataReader in) {
         ownerUuid = in.getUuid("Owner");
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        return false;
     }
 }

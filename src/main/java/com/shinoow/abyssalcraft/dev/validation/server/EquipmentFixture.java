@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
@@ -84,7 +85,7 @@ public final class EquipmentFixture {
             Mob victim = mob(level, EntityType.COW);
             attacker.setItemSlot(EquipmentSlot.MAINHAND, EnchantmentDataCompat.apply(stack("minecraft:iron_sword"),
                 Map.of(ACRef.id(plague + "_infusion"), 1), level.registryAccess()));
-            attacker.doHurtTarget(victim);
+            DamageCompat.strike(attacker, victim);
             require(MobEffectCompat.hasEffect(victim, ACEffects.CORALIUM_PLAGUE) == plague.equals("coralium")
                 && MobEffectCompat.hasEffect(victim, ACEffects.DREAD_PLAGUE) == plague.equals("dread"),
                 "a weapon with " + plague + "_infusion passed on the wrong plagues");

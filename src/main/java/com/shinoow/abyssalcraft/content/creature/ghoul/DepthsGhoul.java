@@ -133,9 +133,7 @@ public class DepthsGhoul extends AbstractGhoul {
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
-        boolean hurt = super.doHurtTarget(target);
-        if (hurt) Infection.byCarrierOfCoralium(target);
-        return hurt;
+    public void afterBlow(Entity target) {
+        Infection.byCarrierOfCoralium(target);
     }
 }

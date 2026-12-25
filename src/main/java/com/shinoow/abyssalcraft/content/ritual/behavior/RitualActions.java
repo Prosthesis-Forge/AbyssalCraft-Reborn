@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
@@ -145,7 +146,7 @@ public final class RitualActions {
             join(evil, victim, false);
             victim.discard();
         } else if (victim instanceof Horse || victim instanceof Ocelot || victim instanceof Wolf || victim instanceof Rabbit) {
-            victim.kill();
+            DamageCompat.kill(victim);
         }
     }
 

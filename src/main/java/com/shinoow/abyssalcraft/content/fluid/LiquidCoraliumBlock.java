@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.block.LiquidBlockCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -11,16 +12,14 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
 
 /**
  * Liquid coralium turns the liquids and stones beside it at once, and what stone is left slowly becomes coralium stone.
  */
-public final class LiquidCoraliumBlock extends LiquidBlock {
+public final class LiquidCoraliumBlock extends LiquidBlockCompat {
 
     /** The chance of each stone to become coralium stone in a random tick. */
     private static final float CORALIZING_CHANCE = 0.3F;
@@ -64,13 +63,8 @@ public final class LiquidCoraliumBlock extends LiquidBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (level instanceof Level actualLevel && !actualLevel.isClientSide()
-            && (direction != Direction.UP || ACConfig.breakLogic.get())) {
-            transmute(actualLevel, neighborPos);
-        }
-        return super.updateShape(state, direction, neighbor, level, pos, neighborPos);
+    protected void onNeighborChange(Level level, BlockPos pos, Direction side) {
+        if (side != Direction.UP || ACConfig.breakLogic.get()) transmute(level, pos.relative(side));
     }
 
     private static void transmuteNeighbors(Level level, BlockPos pos) {

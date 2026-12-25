@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;

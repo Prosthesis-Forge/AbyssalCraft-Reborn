@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades.Profession;
+import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
@@ -56,10 +57,9 @@ public final class TradeFixture {
             for (int tick = 0; tick < 60; tick++) banker.aiStep();
             require(banker.getOffers().size() == 2, "a remnant makes new offers without a trade");
 
-            CompoundTag saved = new CompoundTag();
-            banker.saveWithoutId(saved);
+            CompoundTag saved = EntityDataCompat.save(banker);
             RemnantMob loaded = (RemnantMob) MobSpawnCompat.create(BossEntities.REMNANT.get(), level);
-            loaded.load(saved);
+            EntityDataCompat.load(loaded, saved);
             require(loaded.getProfession() == Profession.BANKER && loaded.getOffers().size() == 2,
                 "a loaded remnant is a " + loaded.getProfession() + " with " + loaded.getOffers().size() + " offers");
         } finally {

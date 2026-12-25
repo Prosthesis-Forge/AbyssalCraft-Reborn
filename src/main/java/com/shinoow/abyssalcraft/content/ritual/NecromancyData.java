@@ -17,7 +17,7 @@ import java.util.List;
 /** The last twenty named creatures that died in a world, kept until a ritual brings one of them back. */
 public final class NecromancyData extends SavedDataCompat {
 
-    private static final String DATA_NAME = "abyssalcraft_necromancy";
+    private static final String DATA_NAME = "necromancy";
     private static final int MAX_ENTRIES = 20;
 
     /** A dead creature: its name, the size of the crystals its ritual needs and all its data. */

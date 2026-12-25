@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.core.world;
 
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;

@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.ChunkColumns;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,7 @@ import java.util.stream.Collectors;
  */
 public final class BiomeRitualTasks extends SavedDataCompat {
 
-    private static final String DATA_NAME = "abyssalcraft_biome_rituals";
+    private static final String DATA_NAME = "biome_rituals";
     /** How many chunks a tick looks at until it finds a loaded one, which it changes. */
     private static final int LOOKS_PER_TICK = 16;
     private static final Set<ResourceKey<Biome>> DARKLANDS = Set.of(
@@ -222,13 +223,13 @@ public final class BiomeRitualTasks extends SavedDataCompat {
     private static void clearDreadCarriers(ServerLevel level, LevelChunk chunk) {
         AABB area = chunkArea(level, chunk);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area,
-                entity -> entity.isAlive() && EffectHooks.isDreadCarrier(entity))) entity.kill();
+                entity -> entity.isAlive() && EffectHooks.isDreadCarrier(entity))) DamageCompat.kill(entity);
     }
 
     private static void purge(ServerLevel level, LevelChunk chunk, ChunkColumns columns) {
         AABB area = chunkArea(level, chunk);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area,
-                entity -> entity.isAlive() && !(entity instanceof Player))) entity.kill();
+                entity -> entity.isAlive() && !(entity instanceof Player))) DamageCompat.kill(entity);
         BlockState stone = DecoBlocks.CALCIFIED_STONE.get().defaultBlockState();
         columns.change(level, chunk, state -> !state.isAir(), (state, pos) -> {
             if (state.hasBlockEntity() || state.getDestroySpeed(level, pos) < 0) return null;

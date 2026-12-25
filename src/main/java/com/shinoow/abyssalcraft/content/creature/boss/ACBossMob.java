@@ -48,8 +48,8 @@ public abstract class ACBossMob extends ModeledMob {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void serverStep() {
+        super.serverStep();
         float health = getHealth() / getMaxHealth();
         bossEvent.setProgress(health);
         bossEvent.setColor(health > 0.75F ? BossEvent.BossBarColor.BLUE
@@ -60,8 +60,8 @@ public abstract class ACBossMob extends ModeledMob {
 
     /** The way through the mod leads past its bosses, in a peaceful world too. */
     @Override
-    protected boolean shouldDespawnInPeaceful() {
-        return false;
+    protected boolean staysInPeaceful() {
+        return true;
     }
 
     @Override

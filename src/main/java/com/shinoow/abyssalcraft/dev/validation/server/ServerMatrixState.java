@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 
 public final class ServerMatrixState extends SavedDataCompat {
 
-    private static final String DATA_NAME = "abyssalcraft_rr_server_matrix";
+    private static final String DATA_NAME = "rr_server_matrix";
 
     private int phase;
 

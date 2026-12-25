@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
@@ -67,12 +68,12 @@ public final class DragonMinion extends EliteMob implements EntityPartCompat.Par
     public boolean hurtPart(EntityPartCompat.Part<?> part, DamageSource source, float amount) {
         if (!(source.getEntity() instanceof Player) && !source.is(DamageTypes.EXPLOSION)
                 && !source.is(DamageTypes.PLAYER_EXPLOSION)) return false;
-        return super.hurt(source, dragon.adjustedPartDamage(part, amount));
+        return super.takeDamage(source, dragon.adjustedPartDamage(part, amount));
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        return false;
+    protected boolean takeDamage(DamageSource source, float amount) {
+        return source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && super.takeDamage(source, amount);
     }
 
     @Override

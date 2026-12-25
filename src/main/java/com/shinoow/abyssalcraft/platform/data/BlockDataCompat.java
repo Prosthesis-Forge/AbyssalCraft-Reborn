@@ -12,7 +12,7 @@ public final class BlockDataCompat {
     private BlockDataCompat() {}
 
     public static DataReader read(BlockEntity blockEntity, String key) {
-        return DataCompat.reader(blockEntity.getPersistentData().getCompound(key), blockEntity.getLevel().registryAccess());
+        return DataCompat.read(blockEntity.getPersistentData(), blockEntity.getLevel().registryAccess()).child(key);
     }
 
     public static void write(BlockEntity blockEntity, String key, Consumer<DataWriter> body) {

@@ -1,9 +1,8 @@
 package com.shinoow.abyssalcraft.content.ritual;
 
 import com.shinoow.abyssalcraft.core.block.DisplayedItem;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockCompat;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -16,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 /** Holds one offering for a ritual altar. */
-public class RitualPedestalBlock extends InteractiveBlockCompat implements EntityBlock {
+public class RitualPedestalBlock extends BlockCompat implements EntityBlock {
 
     public RitualPedestalBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -26,14 +25,6 @@ public class RitualPedestalBlock extends InteractiveBlockCompat implements Entit
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AltarStone.PROPERTY);
-    }
-
-    @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof RitualPedestalBlockEntity pedestal) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), pedestal.removeOffering());
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override

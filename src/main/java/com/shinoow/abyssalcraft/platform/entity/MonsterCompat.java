@@ -4,9 +4,11 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.Monster;
@@ -22,9 +24,15 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
 *///?}
+//? if >=26.1 {
+/*import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+*///?} else {
+import net.minecraft.nbt.CompoundTag;
+//?}
 
 /** A monster with one set of hooks for the methods whose form depends on the Minecraft version. */
-public abstract class MonsterCompat extends Monster {
+public abstract class MonsterCompat extends Monster implements StrikingMob {
 
     protected MonsterCompat(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -40,10 +48,102 @@ public abstract class MonsterCompat extends Monster {
     /** Runs once when the monster enters the world for the first time. */
     protected void onSpawn(ServerLevelAccessor level, DifficultyInstance difficulty) {}
 
+    /** Runs every tick on the server while the monster lives, after its goals. */
+    protected void serverStep() {}
+
+    /** The monster killed somebody. */
+    public void onKill(LivingEntity victim) {}
+
+    /** Takes damage and returns whether it hurt. */
+    protected boolean takeDamage(DamageSource source, float amount) {
+        //? if >=26.1 {
+        /*return super.hurtServer((ServerLevel) level(), source, amount);
+        *///?} else {
+        return super.hurt(source, amount);
+        //?}
+    }
+
+    /** Whether the monster stays in a peaceful world. From 26.1 on its entity type decides, see {@link EntityTypeCompat#monster}. */
+    protected boolean staysInPeaceful() {
+        return false;
+    }
+
     /** The loot table under {@code entities/} to use in place of the one of the type, or {@code null}. */
     protected String lootTable() {
         return null;
     }
+
+    //? if >=26.1 {
+    /*@Override
+    protected final void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
+        serverStep();
+    }
+
+    @Override
+    public final boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        return takeDamage(source, amount);
+    }
+
+    @Override
+    public final boolean killedEntity(ServerLevel level, LivingEntity victim, DamageSource source) {
+        onKill(victim);
+        return super.killedEntity(level, victim, source);
+    }
+
+    @Override
+    protected final void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKilled) {
+        String table = lootTable();
+        if (table == null) super.dropFromLootTable(level, source, playerKilled);
+        else dropFromLootTable(level, source, playerKilled, ResourceKey.create(Registries.LOOT_TABLE, ACRef.id("entities/" + table)));
+    }
+
+    @Override
+    protected final void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        saveData(DataCompat.writer(output));
+    }
+
+    @Override
+    protected final void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        loadData(DataCompat.reader(input));
+    }
+    *///?} else {
+    @Override
+    protected final void customServerAiStep() {
+        super.customServerAiStep();
+        serverStep();
+    }
+
+    @Override
+    public final boolean hurt(DamageSource source, float amount) {
+        return takeDamage(source, amount);
+    }
+
+    @Override
+    public final boolean killedEntity(ServerLevel level, LivingEntity victim) {
+        onKill(victim);
+        return super.killedEntity(level, victim);
+    }
+
+    @Override
+    protected final boolean shouldDespawnInPeaceful() {
+        return !staysInPeaceful() && super.shouldDespawnInPeaceful();
+    }
+
+    @Override
+    public final void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        saveData(DataCompat.writer(tag, level().registryAccess()));
+    }
+
+    @Override
+    public final void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        loadData(DataCompat.reader(tag, level().registryAccess()));
+    }
+    //?}
 
     //? if <1.21 {
     @Override
@@ -89,24 +189,14 @@ public abstract class MonsterCompat extends Monster {
         onSpawn(level, difficulty);
         return result;
     }
+    *///?}
 
-    @Override
+    //? if >=1.21 && <26.1 {
+    /*@Override
     protected final ResourceKey<LootTable> getDefaultLootTable() {
         String table = lootTable();
         return table == null ? super.getDefaultLootTable()
             : ResourceKey.create(Registries.LOOT_TABLE, ACRef.id("entities/" + table));
     }
     *///?}
-
-    @Override
-    public final void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        saveData(DataCompat.writer(tag, level().registryAccess()));
-    }
-
-    @Override
-    public final void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        loadData(DataCompat.reader(tag, level().registryAccess()));
-    }
 }

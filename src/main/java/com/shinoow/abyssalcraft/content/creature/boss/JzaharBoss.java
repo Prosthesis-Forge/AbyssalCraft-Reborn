@@ -110,8 +110,8 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void serverStep() {
+        super.serverStep();
         regenerate(ACConfig.jzaharHealingPace, ACConfig.jzaharHealingAmount);
         if (invulnerable > 0) invulnerable--;
         if (silence > 0) silence--;
@@ -264,16 +264,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
     }
 
     @Override
-    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
-        return false;
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide()) {
-            discard();
-            return false;
-        }
+    protected boolean takeBlow(DamageSource source, float amount) {
         if (source.is(DamageTypes.IN_FIRE) || source.is(DamageTypes.ON_FIRE)
                 || source.is(DamageTypes.LAVA) || source.is(DamageTypes.EXPLOSION)
                 || source.is(DamageTypes.PLAYER_EXPLOSION) || source.is(DamageTypes.MAGIC)
@@ -281,7 +272,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
         if (invulnerable > 10) return false;
         if (amount >= 20.0F) amount = 5.0F + getRandom().nextInt(5);
         if (amount > 0.0F) invulnerable = 30;
-        return super.hurt(source, amount);
+        return super.takeBlow(source, amount);
     }
 
     // Death

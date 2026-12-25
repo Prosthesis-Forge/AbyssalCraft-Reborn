@@ -11,6 +11,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -41,6 +44,10 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
+*///?}
+//? if >=26.1 {
+/*import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 *///?}
 
 /** A block entity that saves through {@link DataWriter} and offers its inventory, if it has sides, to the pipes of any mod. */
@@ -81,7 +88,19 @@ public abstract class BlockEntityCompat extends BlockEntity {
         });
     }
 
-    //? if >=1.21 {
+    //? if >=26.1 {
+    /*@Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        saveData(DataCompat.writer(output));
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        loadData(DataCompat.reader(input));
+    }
+    *///?} else if >=1.21 {
     /*@Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
@@ -104,6 +123,24 @@ public abstract class BlockEntityCompat extends BlockEntity {
     public void load(CompoundTag tag) {
         super.load(tag);
         loadData(DataCompat.reader(tag, null));
+    }
+    //?}
+
+    /** The block is being broken or replaced: what lies in the inventory falls down. */
+    protected void onBroken(ServerLevel level) {
+        if (this instanceof Container inventory) Containers.dropContents(level, worldPosition, inventory);
+    }
+
+    //? if >=26.1 {
+    /*@Override
+    public final void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (level instanceof ServerLevel server) onBroken(server);
+    }
+    *///?} else {
+    static void breakAt(ServerLevel level, BlockPos pos) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof BlockEntityCompat broken) broken.onBroken(level);
+        else if (blockEntity instanceof Container inventory) Containers.dropContents(level, pos, inventory);
     }
     //?}
 

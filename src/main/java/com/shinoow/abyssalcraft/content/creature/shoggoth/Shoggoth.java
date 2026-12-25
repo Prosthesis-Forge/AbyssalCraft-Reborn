@@ -157,8 +157,8 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void serverStep() {
+        super.serverStep();
         monolithTimer++;
         if (ACConfig.shoggothOoze.get()) leaveOoze();
         if (tickCount % 20 == 0 && food >= MEAL) useMeal((ServerLevel) level());
@@ -170,9 +170,8 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
     // Food
 
     @Override
-    public boolean killedEntity(ServerLevel level, LivingEntity victim) {
+    public void onKill(LivingEntity victim) {
         if (isFood(victim)) eat(Mth.ceil(victim.getBbHeight() * victim.getBbWidth() * 4.0F));
-        return super.killedEntity(level, victim);
     }
 
     private void eat(int points) {
@@ -261,10 +260,8 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
     // Damage
 
     @Override
-    public boolean doHurtTarget(Entity target) {
-        boolean hurt = super.doHurtTarget(target);
-        if (hurt && target instanceof LivingEntity victim) kind().blow.accept(victim);
-        return hurt;
+    public void afterBlow(Entity target) {
+        if (target instanceof LivingEntity victim) kind().blow.accept(victim);
     }
 
     @Override
@@ -274,24 +271,23 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
 
     /** Solid ground cannot hold a shoggoth: it dissolves what it is stuck in, unless that is a monolith. */
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.IN_WALL) && !level().isClientSide()) {
+    protected boolean takeDamage(DamageSource source, float amount) {
+        if (isImmuneTo(source)) return false;
+        if (source.is(DamageTypes.IN_WALL)) {
             if (!mayDissolve() || level().getBlockState(blockPosition()).is(BaseBlocks.MONOLITH_STONE.get())) return false;
             if (invulnerableTime <= 10) sprayAcid(true);
         }
-        return super.hurt(source, amount);
+        return super.takeDamage(source, amount);
     }
 
     @Override
     public boolean hurtPart(EntityPartCompat.Part<?> part, DamageSource source, float amount) {
-        return hurt(source, amount);
+        return takeDamage(source, amount);
     }
 
-    @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    private static boolean isImmuneTo(DamageSource source) {
         return source.is(DamageTypes.CACTUS)
-            || source.is(DamageTypeTags.IS_PROJECTILE) && !ACConfig.no_projectile_damage_immunity.get()
-            || super.isInvulnerableTo(source);
+            || source.is(DamageTypeTags.IS_PROJECTILE) && !ACConfig.no_projectile_damage_immunity.get();
     }
 
     @Override

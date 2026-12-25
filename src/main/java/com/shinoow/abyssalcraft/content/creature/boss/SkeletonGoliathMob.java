@@ -31,8 +31,8 @@ public final class SkeletonGoliathMob extends EliteMob {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void serverStep() {
+        super.serverStep();
         if (isSunBurnTick()) IgniteCompat.ignite(this, 8);
     }
 

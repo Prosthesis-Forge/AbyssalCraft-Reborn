@@ -8,7 +8,6 @@ import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -62,10 +61,9 @@ public final class Resurrection {
     }
 
     private static Mob revive(ServerLevel level, Mob original, int crystalSize, IntPredicate degrades) {
-        CompoundTag data = original.getPersistentData();
-        int times = data.getInt(TIMES);
+        int times = EntityDataCompat.count(original, TIMES);
         if (!degrades.test(times)) {
-            data.putInt(TIMES, times + 1);
+            EntityDataCompat.setCount(original, TIMES, times + 1);
             return original;
         }
         EntityType<? extends Mob> type = switch (crystalSize) {

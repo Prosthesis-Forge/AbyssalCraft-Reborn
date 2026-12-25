@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.content.building;
 
 import com.shinoow.abyssalcraft.platform.block.BlockFactory;
-
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 

@@ -5,7 +5,7 @@ import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -27,7 +27,7 @@ import java.util.Map;
  * One half of the dread altar. Using the upper half on the lower one raises a new lair of Cha'garoth, but only in the
  * mountains of the dreadlands.
  */
-public final class DreadAltarBlock extends InteractiveBlockCompat {
+public final class DreadAltarBlock extends BlockCompat {
 
     private static final VoxelShape TOP = box(3.0D, 0.0D, 2.5D, 13.0D, 11.0D, 13.0D);
     /** A bit smaller than the block, so that whoever stands on it or leans against it touches it. */
@@ -51,7 +51,7 @@ public final class DreadAltarBlock extends InteractiveBlockCompat {
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    protected void onTouch(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide()) Infection.dread(entity);
     }
 

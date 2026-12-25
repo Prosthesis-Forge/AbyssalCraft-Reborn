@@ -2,11 +2,10 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
 import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
-import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlock;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -15,10 +14,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -30,7 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
 
-public final class RendingPedestalBlock extends EnergyDropBlock implements EntityBlock {
+public final class RendingPedestalBlock extends EnergyDropBlock implements TickingBlock {
 
     public static final BooleanProperty TILTED = BooleanProperty.create("tilted");
     private static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 16.0D, 12.0D);
@@ -62,13 +58,6 @@ public final class RendingPedestalBlock extends EnergyDropBlock implements Entit
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
-                                                                  BlockEntityType<T> type) {
-        return level.isClientSide() || type != RendingPedestals.RENDING_PEDESTAL_BE.get()
-            ? null : TickingBlockEntity.serverTicker();
-    }
-
-    @Override
     protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
         return MenuCompat.openAt(level, pos, player);
     }
@@ -84,15 +73,5 @@ public final class RendingPedestalBlock extends EnergyDropBlock implements Entit
         ItemStack stack = stackWithEnergy(state, pedestal.getContainedEnergy());
         pedestal.stored().forEach((energy, amount) -> Rending.store(stack, energy, amount));
         return stack;
-    }
-
-    @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock())
-            && level.getBlockEntity(pos) instanceof RendingPedestalBlockEntity pedestal) {
-            Containers.dropContents(level, pos, pedestal);
-            level.updateNeighbourForOutputSignal(pos, this);
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 }

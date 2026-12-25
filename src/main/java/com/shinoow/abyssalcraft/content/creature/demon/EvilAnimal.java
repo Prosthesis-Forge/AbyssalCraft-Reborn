@@ -53,13 +53,11 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
-        boolean hurt = super.doHurtTarget(target);
-        if (hurt && kind == AnimalKind.SHEEP && target instanceof Player player && !player.isAlive()) {
+    public void afterBlow(Entity target) {
+        if (kind == AnimalKind.SHEEP && target instanceof Player player && !player.isAlive()) {
             setKilledPlayer(player.getUUID(), player.getGameProfile().getName());
             syncKilledPlayer();
         }
-        return hurt;
     }
 
     @Override

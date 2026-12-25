@@ -31,6 +31,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 
@@ -214,7 +215,13 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
         return processingStack;
     }
 
-    ItemStack removeProcessingStack() {
+    @Override
+    protected void onBroken(ServerLevel level) {
+        super.onBroken(level);
+        Block.popResource(level, worldPosition, removeProcessingStack());
+    }
+
+    private ItemStack removeProcessingStack() {
         ItemStack stack = processingStack;
         processingStack = ItemStack.EMPTY;
         processingTime = 0;

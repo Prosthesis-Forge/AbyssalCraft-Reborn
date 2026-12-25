@@ -17,7 +17,7 @@ import java.util.Map;
 /** The open portal anchors of a dimension, so that travellers find them without loading chunks. */
 public final class PortalAnchorIndex extends SavedDataCompat {
 
-    private static final String DATA_NAME = "abyssalcraft_portal_anchors";
+    private static final String DATA_NAME = "portal_anchors";
 
     private final Map<BlockPos, ResourceKey<Level>> destinations = new HashMap<>();
 

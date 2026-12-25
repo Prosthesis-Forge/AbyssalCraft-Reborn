@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -48,8 +47,8 @@ public final class ChagarothBoss extends BossMob {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void serverStep() {
+        super.serverStep();
         setDeltaMovement(0.0D, Math.min(0.0D, getDeltaMovement().y), 0.0D);
         setSprinting(false);
         regenerate(ACConfig.chagarothHealingPace, ACConfig.chagarothHealingAmount);
@@ -58,10 +57,8 @@ public final class ChagarothBoss extends BossMob {
     }
 
     @Override
-    public boolean doHurtTarget(Entity target) {
-        boolean hurt = super.doHurtTarget(target);
-        if (hurt) Infection.dread(target);
-        return hurt;
+    public void afterBlow(Entity target) {
+        Infection.dread(target);
     }
 
     @Override
@@ -70,13 +67,9 @@ public final class ChagarothBoss extends BossMob {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.FELL_OUT_OF_WORLD) && getY() <= 0.0D && !level().isClientSide()) {
-            discard();
-            return false;
-        }
+    protected boolean takeBlow(DamageSource source, float amount) {
         if (amount > 30.0F) amount = 10.0F + getRandom().nextInt(10);
-        return super.hurt(source, amount);
+        return super.takeBlow(source, amount);
     }
 
     @Override

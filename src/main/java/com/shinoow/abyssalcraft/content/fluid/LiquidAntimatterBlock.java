@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.block.LiquidBlockCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,22 +13,20 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluids;
 
 /** Liquid Antimatter contact effects used by naturally generated lakes. */
-public final class LiquidAntimatterBlock extends LiquidBlock {
+public final class LiquidAntimatterBlock extends LiquidBlockCompat {
 
     public LiquidAntimatterBlock(FlowingFluid fluid, Properties properties) {
         super(fluid, properties);
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    protected void onTouch(Level level, Entity entity) {
         if (level.isClientSide()) return;
         if (entity instanceof ItemEntity && ACConfig.antiItemDisintegration.get()) {
             entity.discard();
@@ -50,12 +49,8 @@ public final class LiquidAntimatterBlock extends LiquidBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (level instanceof Level actualLevel && !actualLevel.isClientSide() && solidify(actualLevel, neighborPos)) {
-            return state;
-        }
-        return super.updateShape(state, direction, neighbor, level, pos, neighborPos);
+    protected void onNeighborChange(Level level, BlockPos pos, Direction side) {
+        solidify(level, pos.relative(side));
     }
 
     private static boolean solidifyNeighbors(Level level, BlockPos pos) {
