@@ -15,13 +15,11 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * The blocks and chests that turn a vanilla stronghold or mineshaft into one of the mod. A palette holds for the
+ * The blocks and chests that turn a vanilla mineshaft into one of the mod. A palette holds for the
  * structure that the current thread is placing.
  */
 public enum StructurePalette {
-    DREADLANDS_MINESHAFT(StructurePalette::dreadwood, Map.of("chests/abandoned_mineshaft", "chests/mineshaft")),
-    ABYSSAL_STRONGHOLD(StructurePalette::abyssalStone, Map.of(
-        "chests/stronghold_corridor", "chests/stronghold_corridor", "chests/stronghold_crossing", "chests/stronghold_crossing"));
+    DREADLANDS_MINESHAFT(StructurePalette::dreadwood, Map.of("chests/abandoned_mineshaft", "chests/mineshaft"));
 
     private static final ThreadLocal<StructurePalette> ACTIVE = new ThreadLocal<>();
 
@@ -78,22 +76,5 @@ public enum StructurePalette {
         blocks.put(Blocks.DARK_OAK_PLANKS, BaseBlocks.DREADWOOD_PLANKS.get());
         blocks.put(Blocks.OAK_FENCE, BaseBlocks.DREADWOOD_FENCE.get());
         blocks.put(Blocks.DARK_OAK_FENCE, BaseBlocks.DREADWOOD_FENCE.get());
-    }
-
-    private static void abyssalStone(Map<Block, Block> blocks) {
-        for (Block brick : new Block[] {Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.INFESTED_STONE_BRICKS,
-            Blocks.INFESTED_MOSSY_STONE_BRICKS, Blocks.INFESTED_CHISELED_STONE_BRICKS}) {
-            blocks.put(brick, BaseBlocks.ABYSSAL_STONE_BRICK.get());
-        }
-        blocks.put(Blocks.CRACKED_STONE_BRICKS, BaseBlocks.CRACKED_ABYSSAL_STONE_BRICK.get());
-        blocks.put(Blocks.INFESTED_CRACKED_STONE_BRICKS, BaseBlocks.CRACKED_ABYSSAL_STONE_BRICK.get());
-        blocks.put(Blocks.STONE_BRICK_SLAB, BaseBlocks.ABYSSAL_STONE_BRICK_SLAB.get());
-        blocks.put(Blocks.STONE_BRICK_STAIRS, BaseBlocks.ABYSSAL_STONE_BRICK_STAIRS.get());
-        blocks.put(Blocks.COBBLESTONE_STAIRS, BaseBlocks.ABYSSAL_COBBLESTONE_STAIRS.get());
-        blocks.put(Blocks.IRON_BARS, BaseBlocks.ABYSSAL_STONE_BRICK_FENCE.get());
-        blocks.put(Blocks.STONE_BUTTON, BaseBlocks.ABYSSAL_STONE_BUTTON.get());
-        blocks.put(Blocks.OAK_DOOR, BaseBlocks.DARKLANDS_OAK_DOOR.get());
-        blocks.put(Blocks.OAK_PLANKS, BaseBlocks.DARKLANDS_OAK_PLANKS.get());
-        blocks.put(Blocks.LAVA, ModFluids.CORALIUM.block());
     }
 }

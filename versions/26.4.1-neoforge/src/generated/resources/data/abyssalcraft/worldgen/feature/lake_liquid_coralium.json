@@ -1,29 +1,15 @@
 {
-  "type": "minecraft:lake",
-  "barrier": {
-    "id": "abyssalcraft:abyssal_stone"
+  "type": "abyssalcraft:pool",
+  "crust": {
+    "id": "abyssalcraft:coralium_stone"
   },
-  "can_place_feature": {
-    "type": "minecraft:true"
-  },
-  "can_replace_with_air_or_fluid": {
-    "type": "minecraft:not",
-    "predicate": {
-      "type": "minecraft:matching_block_tag",
-      "tag": "minecraft:features_cannot_replace"
-    }
-  },
-  "can_replace_with_barrier": {
-    "type": "minecraft:not",
-    "predicate": {
-      "type": "minecraft:matching_block_tag",
-      "tag": "minecraft:lava_pool_stone_cannot_replace"
-    }
-  },
-  "fluid": {
+  "liquid": {
     "id": "abyssalcraft:liquid_coralium",
     "properties": {
       "level": "0"
     }
+  },
+  "rim": {
+    "id": "abyssalcraft:abyssal_stone"
   }
 }

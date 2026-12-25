@@ -7,24 +7,24 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
-          "biome": "abyssalcraft:abyssal_wastelands",
+          "biome": "abyssalcraft:coralium_lake",
           "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
-            "continentalness": 0.05,
-            "erosion": 0.0,
-            "depth": 0.0,
-            "weirdness": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "abyssalcraft:abyssal_desert",
-          "parameters": {
-            "temperature": 0.7,
-            "humidity": -0.7,
-            "continentalness": 0.1,
-            "erosion": 0.0,
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              -0.42
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
             "depth": 0.0,
             "weirdness": 0.0,
             "offset": 0.0
@@ -33,10 +33,70 @@
         {
           "biome": "abyssalcraft:abyssal_swamp",
           "parameters": {
-            "temperature": -0.3,
-            "humidity": 0.7,
-            "continentalness": -0.1,
-            "erosion": 0.0,
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -0.42,
+              -0.24
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:abyssal_wastelands",
+          "parameters": {
+            "temperature": [
+              -2,
+              0.18
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -0.24,
+              0.22
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:abyssal_desert",
+          "parameters": {
+            "temperature": [
+              0.18,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -0.24,
+              0.22
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
             "depth": 0.0,
             "weirdness": 0.0,
             "offset": 0.0
@@ -45,22 +105,70 @@
         {
           "biome": "abyssalcraft:abyssal_plateau",
           "parameters": {
-            "temperature": 0.5,
-            "humidity": 0.5,
-            "continentalness": 0.85,
-            "erosion": 0.0,
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              0.22,
+              2
+            ],
+            "erosion": [
+              -0.08,
+              2
+            ],
             "depth": 0.0,
             "weirdness": 0.0,
             "offset": 0.0
           }
         },
         {
-          "biome": "abyssalcraft:coralium_lake",
+          "biome": "abyssalcraft:abyssal_desert",
           "parameters": {
-            "temperature": -0.7,
-            "humidity": -0.3,
-            "continentalness": -0.85,
-            "erosion": 0.0,
+            "temperature": [
+              0.18,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              0.22,
+              2
+            ],
+            "erosion": [
+              -2,
+              -0.08
+            ],
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:abyssal_wastelands",
+          "parameters": {
+            "temperature": [
+              -2,
+              0.18
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              0.22,
+              2
+            ],
+            "erosion": [
+              -2,
+              -0.08
+            ],
             "depth": 0.0,
             "weirdness": 0.0,
             "offset": 0.0

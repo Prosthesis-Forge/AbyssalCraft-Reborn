@@ -5,7 +5,9 @@ import com.google.gson.JsonElement;
 //? if >=26.4 {
 /*import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.mojang.serialization.JsonOps;
 import com.shinoow.abyssalcraft.core.datagen.Json;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 *///?}
 
 /**
@@ -16,8 +18,8 @@ import com.shinoow.abyssalcraft.core.datagen.Json;
  *   the {@code type};</li>
  *   <li>a block state has an {@code id}, and stands for the provider that always gives it;</li>
  *   <li>a spawner has one {@code count}, and the spawners of a biome are an attribute;</li>
- *   <li>a dimension has a rule for its material that also names its plain stone, and density functions have other
- *   names.</li>
+ *   <li>a dimension has a rule for its material that also names its plain stone, density functions have other names,
+ *   and noises other numbers.</li>
  * </ul>
  */
 final class WorldgenFormat {
@@ -35,6 +37,8 @@ final class WorldgenFormat {
     /^* A file with the path that it has up to 26.1. ^/
     static JsonElement json(String path, JsonElement json) {
         if (path.contains("worldgen/noise_settings/")) return noiseSettings(json.getAsJsonObject());
+        if (path.contains("worldgen/density_function/")) return density(json, 0, 0);
+        if (path.contains("worldgen/noise/")) return noise(json.getAsJsonObject());
         JsonElement converted = json(json);
         if (path.contains(CARVERS)) return carver(converted.getAsJsonObject());
         if (path.contains(FEATURES)) return feature(converted.getAsJsonObject());
@@ -141,15 +145,16 @@ final class WorldgenFormat {
         int width = noise.remove("size_horizontal").getAsInt() * 4;
         int height = noise.remove("size_vertical").getAsInt() * 4;
         JsonObject router = settings.getAsJsonObject("noise_router");
-        for (String old : new String[] {"barrier", "fluid_level_floodedness", "fluid_level_spread", "lava", "vein_toggle", "vein_ridged", "vein_gap"}) {
-            router.remove(old);
-        }
-        rename(router, "preliminary_surface_level", "chunk_surface_level");
         router.entrySet().forEach(function -> function.setValue(density(function.getValue(), width, height)));
+        JsonElement surface = router.remove("preliminary_surface_level");
+        JsonObject aquifers = Json.object("surface_level", surface.deepCopy(), "exclusion", 0.0F);
+        for (String fluid : new String[] {"barrier", "fluid_level_floodedness", "fluid_level_spread", "lava"}) aquifers.add(fluid, router.remove(fluid));
+        for (String vein : new String[] {"vein_toggle", "vein_ridged", "vein_gap"}) router.remove(vein);
+        if (settings.remove("aquifers_enabled").getAsBoolean()) settings.add("aquifers", aquifers);
+        router.add("chunk_surface_level", upscale(surface, 16, 1));
         router.add("final_density", Json.object("type", "minecraft:add",
             "left", router.get("final_density"), "right", Json.object("type", "minecraft:beardifier")));
 
-        settings.remove("aquifers_enabled");
         settings.remove("ore_veins_enabled");
         settings.add("default_fluid", json(settings.get("default_fluid")));
         settings.add("material_rule", Json.object("type", "minecraft:sequence", "sequence", Json.array(
@@ -160,12 +165,19 @@ final class WorldgenFormat {
 
     /^* Converts a density function for terrain that is measured at the corners of cells. ^/
     private static JsonElement density(JsonElement json, int width, int height) {
+        if (json.isJsonArray()) {
+            JsonArray list = new JsonArray();
+            json.getAsJsonArray().forEach(element -> list.add(density(element, width, height)));
+            return list;
+        }
         if (!json.isJsonObject()) return json;
         JsonObject function = json.getAsJsonObject();
         function.entrySet().forEach(member -> member.setValue(density(member.getValue(), width, height)));
         rename(function, "argument", "input");
         rename(function, "argument1", "left");
         rename(function, "argument2", "right");
+        // The points of a spline have no type.
+        if (!function.has("type")) return function;
         switch (function.get("type").getAsString()) {
             case "minecraft:shifted_noise" -> function.addProperty("type", "minecraft:noise");
             case "minecraft:y_clamped_gradient" -> {
@@ -175,14 +187,24 @@ final class WorldgenFormat {
                 rename(function, "to_y", "to_coordinate");
             }
             case "minecraft:interpolated" -> {
-                function.addProperty("type", "minecraft:upscale");
-                function.add("x", cell(width));
-                function.add("y", cell(height));
-                function.add("z", cell(width));
+                return upscale(function.get("input"), width, height);
             }
+            case "minecraft:flat_cache", "minecraft:cache_2d", "minecraft:cache_once" -> function.addProperty("type", "minecraft:cache");
             default -> { }
         }
         return function;
+    }
+
+    /^* Measures a function at the corners of cells only. A file of its own does not know the cells of its dimension. ^/
+    private static JsonObject upscale(JsonElement function, int width, int height) {
+        if (width == 0) throw new IllegalArgumentException("Interpolate in the noise settings: " + function);
+        return Json.object("type", "minecraft:upscale", "input", function, "x", cell(width), "y", cell(height), "z", cell(width));
+    }
+
+    /^* The strength of the octaves is spelled out differently; the noise stays the same. ^/
+    private static JsonElement noise(JsonObject noise) {
+        double[] amplitudes = noise.getAsJsonArray("amplitudes").asList().stream().mapToDouble(JsonElement::getAsDouble).toArray();
+        return NormalNoise.DIRECT_CODEC.encodeStart(JsonOps.INSTANCE, NormalNoise.createParity(noise.get("firstOctave").getAsInt(), amplitudes)).getOrThrow();
     }
 
     private static JsonObject cell(int size) {

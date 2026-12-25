@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:patch",
+  "plants": [
+    {
+      "id": "abyssalcraft:wastelands_thorn"
+    }
+  ],
+  "spread": 3,
+  "tries": 12
+}

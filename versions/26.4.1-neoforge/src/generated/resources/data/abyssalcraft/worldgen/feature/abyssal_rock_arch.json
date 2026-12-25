@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:rock_arch",
+  "rock": {
+    "id": "abyssalcraft:abyssal_stone"
+  },
+  "vein": {
+    "id": "abyssalcraft:coralium_stone"
+  }
+}

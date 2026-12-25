@@ -25,7 +25,7 @@ import java.util.stream.Stream;
  *   <li>a biome lists its carvers without their step, and pumpkins before sugar cane, as vanilla's biomes do: all biomes
  *   must agree on the order;</li>
  *   <li>a tree has a rule for the ground below it;</li>
- *   <li>noise settings name the first guess of the surface differently.</li>
+ *   <li>the first guess of the surface is a height, no longer the density that ends there.</li>
  * </ul>
  * What changes from 26.4 on is up to {@link WorldgenFormat} and {@link LootFormat}.
  ^/
@@ -38,8 +38,12 @@ final class HandWrittenData {
         "worldgen/biome", HandWrittenData::biome,
         "worldgen/configured_carver", UnaryOperator.identity(),
         "worldgen/configured_feature", HandWrittenData::feature,
+        "worldgen/density_function", UnaryOperator.identity(),
+        "worldgen/noise", UnaryOperator.identity(),
         "worldgen/noise_settings", HandWrittenData::noiseSettings,
         "worldgen/placed_feature", UnaryOperator.identity());
+    /^* The surface was where the first guess of the density rose above this. ^/
+    private static final double SURFACE_DENSITY = 0.390625D;
     private static final List<String> BIOME_COLORS = List.of("sky_color", "fog_color", "water_fog_color");
 
     private HandWrittenData() {}
@@ -151,7 +155,13 @@ final class HandWrittenData {
 
     private static JsonObject noiseSettings(JsonObject settings) {
         JsonObject router = settings.getAsJsonObject("noise_router");
-        router.add("preliminary_surface_level", router.remove("initial_density_without_jaggedness"));
+        JsonObject noise = settings.getAsJsonObject("noise");
+        JsonElement density = router.remove("initial_density_without_jaggedness");
+        int bottom = noise.get("min_y").getAsInt();
+        router.add("preliminary_surface_level", density.isJsonPrimitive() ? density : Json.object(
+            "type", "minecraft:find_top_surface",
+            "density", Json.object("type", "minecraft:add", "argument1", density, "argument2", -SURFACE_DENSITY),
+            "lower_bound", bottom, "upper_bound", bottom + noise.get("height").getAsInt(), "cell_height", 8));
         return settings;
     }
 }

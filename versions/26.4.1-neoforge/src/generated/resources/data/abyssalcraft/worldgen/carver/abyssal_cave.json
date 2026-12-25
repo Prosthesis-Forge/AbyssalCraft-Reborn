@@ -7,7 +7,7 @@
   },
   "floor_level": -0.7,
   "horizontal_radius_multiplier": 1.0,
-  "probability": 0.14,
+  "probability": 0.1,
   "room_vertical_radius_multiplier": 0.5,
   "thickness": {
     "type": "minecraft:trapezoid",
@@ -20,7 +20,7 @@
   "y": {
     "type": "minecraft:uniform",
     "max_inclusive": {
-      "absolute": 180
+      "absolute": 110
     },
     "min_inclusive": {
       "above_bottom": 8

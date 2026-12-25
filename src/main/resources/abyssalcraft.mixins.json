@@ -6,9 +6,9 @@
   "mixins": [
     "block.FireBlockInvoker",
     "entity.MobBlowMixin",
+    "world.AquiferMixin",
     "world.EntityFallMixin",
     "world.MineshaftCorridorMixin",
-    "world.StrongholdPortalRoomMixin",
     "world.StructurePieceMixin",
     "world.StructureStartMixin"
   ],

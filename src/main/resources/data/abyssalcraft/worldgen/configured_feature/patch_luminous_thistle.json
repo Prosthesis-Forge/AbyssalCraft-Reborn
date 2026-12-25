@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:patch",
+  "config": {
+    "plants": [
+      {
+        "Name": "abyssalcraft:luminous_thistle"
+      }
+    ],
+    "tries": 14,
+    "spread": 3
+  }
+}

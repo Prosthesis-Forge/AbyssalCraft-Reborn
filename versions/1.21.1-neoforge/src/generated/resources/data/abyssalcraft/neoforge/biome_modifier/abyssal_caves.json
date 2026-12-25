@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "abyssalcraft:abyssal_wastelands",
+    "abyssalcraft:abyssal_desert",
+    "abyssalcraft:abyssal_plateau",
+    "abyssalcraft:abyssal_swamp",
+    "abyssalcraft:coralium_lake"
+  ],
+  "features": [
+    "abyssalcraft:abyssal_cave_stalagmite",
+    "abyssalcraft:abyssal_cave_stalactite"
+  ],
+  "step": "underground_decoration"
+}

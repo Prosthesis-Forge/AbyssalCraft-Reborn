@@ -43,10 +43,14 @@ public final class StructureLayout {
         return add(template, x, y, z, Bedding.NONE, 0);
     }
 
+    /** Adds a template at a place of the level; neither the corner nor the template turns with the building. */
+    StructureLayout addAt(BlockPos corner, String template, Rotation own, Bedding bedding, int sunkenLayers) {
+        output.accept(new TemplatePiece(templates, template, own, corner, bedding, sunkenLayers));
+        return this;
+    }
+
     /** Adds a template with its lowest corner at this offset. */
     StructureLayout add(String template, int x, int y, int z, Bedding bedding, int sunkenLayers) {
-        BlockPos corner = origin.offset(new BlockPos(x, y, z).rotate(rotation));
-        output.accept(new TemplatePiece(templates, template, rotation, corner, bedding, sunkenLayers));
-        return this;
+        return addAt(origin.offset(new BlockPos(x, y, z).rotate(rotation)), template, rotation, bedding, sunkenLayers);
     }
 }

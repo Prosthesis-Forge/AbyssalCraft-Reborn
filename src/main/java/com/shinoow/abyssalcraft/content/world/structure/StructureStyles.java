@@ -38,7 +38,7 @@ final class StructureStyles {
         if (template.startsWith("chagaroth_lair/")) {
             return List.of(cracking(BaseBlocks.DREADSTONE_BRICK.get(), BaseBlocks.CRACKED_DREADSTONE_BRICK.get(), 0.4F));
         }
-        if (template.startsWith("abyssal_stronghold/")) {
+        if (template.startsWith("abyssal_stronghold/") || template.startsWith("abyssal_ruins/")) {
             return List.of(cracking(BaseBlocks.ABYSSAL_STONE_BRICK.get(), BaseBlocks.CRACKED_ABYSSAL_STONE_BRICK.get(), 0.2F));
         }
         if (template.startsWith("darklands/")) return List.of(darklands(level, site));

@@ -1,7 +1,8 @@
 {
-  "type": "minecraft:stronghold",
+  "type": "abyssalcraft:template",
+  "kind": "abyssal_stronghold",
   "biomes": "#abyssalcraft:has_structure/abyssal_stronghold",
-  "spawn_overrides": {},
   "step": "surface_structures",
+  "spawn_overrides": {},
   "terrain_adaptation": "bury"
 }

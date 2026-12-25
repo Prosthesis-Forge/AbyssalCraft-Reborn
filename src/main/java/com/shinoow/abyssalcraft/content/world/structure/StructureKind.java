@@ -7,6 +7,7 @@ import net.minecraft.util.StringRepresentable;
 public enum StructureKind implements StringRepresentable {
     GRAVEYARD("graveyard", Graveyards::find),
     ABYSSAL_RUINS("abyssal_ruins", AbyssalRuins::find),
+    ABYSSAL_STRONGHOLD("abyssal_stronghold", AbyssalStronghold::find),
     /** The shrines and ritual grounds of the vanilla biomes. */
     DARK_SHRINE("dark_shrine", DarklandsRuins::findInVanillaBiomes),
     DARKLANDS_RUINS("darklands_ruins", DarklandsRuins::findInDarklands),

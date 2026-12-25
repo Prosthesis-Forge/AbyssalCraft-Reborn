@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
+import javax.annotation.Nullable;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -38,18 +39,26 @@ public final class WindingTree {
     /** What a tree is made of, and the ground that it grows on. */
     public enum Species implements StringRepresentable {
         DARKLANDS_OAK(BaseBlocks.DARKLANDS_OAK_LOG, BaseBlocks.DARKLANDS_OAK_LEAVES,
-            List.of(() -> Blocks.DIRT, DecoBlocks.DARKLANDS_GRASS, () -> Blocks.GRASS_BLOCK));
+            List.of(() -> Blocks.DIRT, DecoBlocks.DARKLANDS_GRASS, () -> Blocks.GRASS_BLOCK)),
+        /** What is left of the trees that grew at the shores of the Abyssal Wasteland. */
+        DEAD_TREE(BaseBlocks.DEAD_TREE_LOG, null, List.of(DecoBlocks.ABYSSAL_SAND, DecoBlocks.FUSED_ABYSSAL_SAND));
 
         static final Codec<Species> CODEC = StringRepresentable.fromEnum(Species::values);
 
         private final Supplier<? extends Block> log;
+        /** {@code null} for a tree that has none in any form. */
+        @Nullable
         private final Supplier<? extends Block> leaves;
         private final List<Supplier<? extends Block>> soils;
 
-        Species(Supplier<? extends Block> log, Supplier<? extends Block> leaves, List<Supplier<? extends Block>> soils) {
+        Species(Supplier<? extends Block> log, @Nullable Supplier<? extends Block> leaves, List<Supplier<? extends Block>> soils) {
             this.log = log;
             this.leaves = leaves;
             this.soils = soils;
+        }
+
+        private boolean growsOn(BlockState ground) {
+            return soils.stream().anyMatch(soil -> ground.is(soil.get()));
         }
 
         @Override
@@ -65,6 +74,8 @@ public final class WindingTree {
         COMMON,
         /** An old tree without leaves. */
         DEAD,
+        /** A trunk that broke off, with a bough or two. */
+        SNAG,
         /** A stump with its trunk beside it. */
         FALLEN,
         BUSH;
@@ -98,31 +109,33 @@ public final class WindingTree {
     /** Leaves that are further from the wood than this wither. */
     private static final int LEAF_REACH = LeavesBlock.DECAY_DISTANCE - 1;
 
+    private final Species species;
     private final RandomSource random;
     private final Grain grain;
     /** The logs with their axis, and the places of leaves, seen from the first block above the ground. */
     private final Map<BlockPos, Direction.Axis> wood = new LinkedHashMap<>();
     private final Set<BlockPos> crown = new HashSet<>();
 
-    private WindingTree(RandomSource random) {
+    private WindingTree(Species species, RandomSource random) {
+        this.species = species;
         this.random = random;
         this.grain = new Grain(random);
     }
 
     public static boolean place(WorldGenLevel level, RandomSource random, BlockPos origin, Settings settings) {
-        BlockState ground = level.getBlockState(origin.below());
-        if (settings.species().soils.stream().noneMatch(soil -> ground.is(soil.get()))) return false;
-        WindingTree tree = new WindingTree(random);
+        if (!settings.species().growsOn(level.getBlockState(origin.below()))) return false;
+        WindingTree tree = new WindingTree(settings.species(), random);
         Form form = settings.pick(random);
         switch (form) {
             case OLD -> tree.old(true);
             case COMMON -> tree.common();
             case DEAD -> tree.old(false);
+            case SNAG -> tree.snag();
             case FALLEN -> tree.fallen();
             case BUSH -> tree.bush();
         }
-        if (form == Form.FALLEN && !tree.liesFlat(level, origin) || !tree.place(level, origin, settings.species())) return false;
-        if (form == Form.FALLEN) tree.growMushrooms(level, origin);
+        if (form == Form.FALLEN && !tree.liesFlat(level, origin) || !tree.place(level, origin)) return false;
+        if (form == Form.FALLEN && settings.species().leaves != null) tree.growMushrooms(level, origin);
         return true;
     }
 
@@ -181,6 +194,28 @@ public final class WindingTree {
             cushion(bough(new Tip(x * part, y, z * part, angle), 0.5D, 0.1D, 2 + random.nextInt(2)), between(1.7D, 2.3D), 1.3D, 0.15F);
         }
         cushion(new Tip(x, height + 0.2D, z, 0.0D), between(2.0D, 2.6D), 1.6D, 0.1F);
+    }
+
+    private void snag() {
+        int height = 3 + random.nextInt(4);
+        double lean = between(0.0D, FULL_TURN);
+        double x = 0.0D;
+        double z = 0.0D;
+        for (int y = -1; y <= height; y++) {
+            if (y > 0) {
+                x += Math.cos(lean) * 0.3D;
+                z += Math.sin(lean) * 0.3D;
+            }
+            BlockPos pos = at(x, y, z);
+            log(pos, Direction.Axis.Y);
+            if (y <= height / 3) log(pos.east(), Direction.Axis.Y);
+        }
+        roots(4, 1.8D);
+        int boughs = 1 + random.nextInt(2);
+        for (int index = 0; index < boughs; index++) {
+            double part = between(0.5D, 0.9D);
+            bough(new Tip(x * part, height * part, z * part, between(0.0D, FULL_TURN)), between(0.2D, 0.7D), 0.1D, 2 + random.nextInt(2));
+        }
     }
 
     private void fallen() {
@@ -268,7 +303,7 @@ public final class WindingTree {
             .allMatch(pos -> gives(level.getBlockState(pos), false) && !gives(level.getBlockState(pos.below()), false));
     }
 
-    private boolean place(WorldGenLevel level, BlockPos origin, Species species) {
+    private boolean place(WorldGenLevel level, BlockPos origin) {
         int top = wood.keySet().stream().mapToInt(BlockPos::getY).max().orElse(0) + 4;
         if (origin.getY() + top >= LevelCompat.top(level)) return false;
         for (BlockPos pos : wood.keySet()) {
@@ -277,6 +312,7 @@ public final class WindingTree {
 
         BlockState log = species.log.get().defaultBlockState();
         wood.forEach((pos, axis) -> set(level, origin.offset(pos), log.setValue(RotatedPillarBlock.AXIS, axis), pos.getY() <= 0));
+        if (species.leaves == null) return true;
         BlockState leaves = species.leaves.get().defaultBlockState();
         distances().forEach((pos, distance) ->
             set(level, origin.offset(pos), leaves.setValue(LeavesBlock.DISTANCE, distance), false));
@@ -310,13 +346,14 @@ public final class WindingTree {
         return distances;
     }
 
-    private static void set(WorldGenLevel level, BlockPos pos, BlockState state, boolean inGround) {
+    private void set(WorldGenLevel level, BlockPos pos, BlockState state, boolean inGround) {
         if (gives(level.getBlockState(pos), inGround)) level.setBlock(pos, state, Block.UPDATE_CLIENTS);
     }
 
     /** Whether a block makes room for a tree. */
-    private static boolean gives(BlockState state, boolean inGround) {
-        return state.isAir() || state.is(BlockTags.REPLACEABLE_BY_TREES) || state.is(BlockTags.SAPLINGS) || inGround && state.is(BlockTags.DIRT);
+    private boolean gives(BlockState state, boolean inGround) {
+        return state.isAir() || state.is(BlockTags.REPLACEABLE_BY_TREES) || state.is(BlockTags.SAPLINGS)
+            || inGround && (state.is(BlockTags.DIRT) || species.growsOn(state));
     }
 
     private void log(BlockPos pos, Direction.Axis axis) {

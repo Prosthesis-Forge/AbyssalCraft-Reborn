@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.world.feature;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -29,7 +28,7 @@ public final class OutcropFeature {
     private OutcropFeature() {}
 
     public static boolean place(WorldGenLevel level, RandomSource random, BlockPos origin, Settings settings) {
-        if (!isRockOrSoil(level, origin.below())) return false;
+        if (!Ground.carries(level, origin.below())) return false;
         Grain grain = new Grain(random);
         double size = 1.6D + random.nextDouble() * 1.6D;
         double stretch = 0.75D + random.nextDouble() * 0.55D;
@@ -55,13 +54,8 @@ public final class OutcropFeature {
 
     private static void piece(WorldGenLevel level, BlockPos column, BlockState piece) {
         BlockPos pos = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, column);
-        if (Math.abs(pos.getY() - column.getY()) <= DEPTH && level.isEmptyBlock(pos) && isRockOrSoil(level, pos.below())) {
+        if (Math.abs(pos.getY() - column.getY()) <= DEPTH && level.isEmptyBlock(pos) && Ground.carries(level, pos.below())) {
             level.setBlock(pos, piece, Block.UPDATE_CLIENTS);
         }
-    }
-
-    private static boolean isRockOrSoil(WorldGenLevel level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        return state.isFaceSturdy(level, pos, Direction.UP) && state.getFluidState().isEmpty();
     }
 }

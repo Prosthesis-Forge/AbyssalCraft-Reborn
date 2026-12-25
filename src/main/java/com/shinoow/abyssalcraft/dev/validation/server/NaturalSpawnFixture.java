@@ -49,7 +49,7 @@ public final class NaturalSpawnFixture {
 
         for (ResourceKey<Level> dimension : List.of(ACDimensions.ABYSSAL_WASTELAND, ACDimensions.DREADLANDS)) {
             ServerLevel level = server.getLevel(dimension);
-            List<Choice> deep = expect(level, new BlockPos(8, 5, 8),
+            List<Choice> deep = expect(level, new BlockPos(8, LevelCompat.bottom(level) + 5, 8),
                 Map.of("shadowcreature", 60, "shadowmonster", 40, "shadowbeast", 10, "shadow_ghoul", 1));
             require(deep.size() == 7, "at the bottom of " + ACRef.of(dimension) + " live " + deep);
         }

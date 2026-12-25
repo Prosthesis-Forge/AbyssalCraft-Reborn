@@ -42,6 +42,8 @@ public final class StructureMarkers {
         DecoBlocks.DECORATIVE_YOG_SOTHOTH_STATUE, DecoBlocks.DECORATIVE_SHUB_NIGGURATH_STATUE);
 
     private static final Map<String, Marker> MARKERS = Map.ofEntries(
+        // A door of a room, see RoomPlan.
+        Map.entry("door", (spot, value) -> {}),
         Map.entry("tombstone", StructureMarkers::tombstone),
         Map.entry("treasure", StructureMarkers::treasure),
         Map.entry("shrine_statue", StructureMarkers::shrineStatue),

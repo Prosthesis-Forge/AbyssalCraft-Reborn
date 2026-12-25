@@ -1,4 +1,11 @@
 {
-  "type": "abyssalcraft:dead_tree",
-  "config": {}
+  "type": "abyssalcraft:winding_tree",
+  "config": {
+    "species": "dead_tree",
+    "forms": {
+      "dead": 3,
+      "snag": 4,
+      "fallen": 2
+    }
+  }
 }

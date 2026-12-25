@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:rock_arch",
+  "config": {
+    "rock": {
+      "Name": "abyssalcraft:abyssal_stone"
+    },
+    "vein": {
+      "Name": "abyssalcraft:coralium_stone"
+    }
+  }
+}

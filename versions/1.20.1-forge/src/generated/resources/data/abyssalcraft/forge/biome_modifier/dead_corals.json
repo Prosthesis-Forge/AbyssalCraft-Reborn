@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "abyssalcraft:abyssal_swamp"
+  ],
+  "features": [
+    "abyssalcraft:patch_dead_coral"
+  ],
+  "step": "vegetal_decoration"
+}

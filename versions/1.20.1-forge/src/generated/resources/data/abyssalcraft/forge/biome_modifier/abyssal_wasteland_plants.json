@@ -5,7 +5,8 @@
     "abyssalcraft:abyssal_swamp"
   ],
   "features": [
-    "abyssalcraft:abyssal_wasteland_plants"
+    "abyssalcraft:patch_luminous_thistle",
+    "abyssalcraft:patch_wastelands_thorn"
   ],
   "step": "vegetal_decoration"
 }

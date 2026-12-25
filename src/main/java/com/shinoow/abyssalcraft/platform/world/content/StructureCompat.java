@@ -1,17 +1,20 @@
 package com.shinoow.abyssalcraft.platform.world.content;
 
 import com.mojang.serialization.MapCodec;
+import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
@@ -19,6 +22,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 /*import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 *///?}
+
+import java.util.function.BiConsumer;
 
 /** What structures and their templates are asked, and the loot of generated containers. */
 public final class StructureCompat {
@@ -51,6 +56,13 @@ public final class StructureCompat {
             if (state != null && (state.isAir() || !state.getFluidState().isEmpty())) return false;
         }
         return true;
+    }
+
+    /** Visits the data markers of a template that is not turned; their places are seen from its lowest corner. */
+    public static void markers(StructureTemplate template, BiConsumer<BlockPos, String> visitor) {
+        template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.STRUCTURE_BLOCK).forEach(marker -> {
+            if (marker.nbt() != null) visitor.accept(marker.pos(), DataCompat.read(marker.nbt(), null).getString("metadata"));
+        });
     }
 
     /** The biome of a cell of 4 x 4 x 4 blocks in a level that is not generated there yet. */

@@ -1,6 +1,10 @@
 {
-  "type": "abyssalcraft:stalagmite",
-  "state": {
+  "type": "abyssalcraft:spire",
+  "rock": {
     "id": "abyssalcraft:abyssal_stone"
+  },
+  "tallest": 16,
+  "vein": {
+    "id": "abyssalcraft:coralium_stone"
   }
 }

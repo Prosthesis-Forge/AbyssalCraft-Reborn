@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:patch",
+  "plants": [
+    {
+      "id": "abyssalcraft:luminous_thistle"
+    }
+  ],
+  "spread": 3,
+  "tries": 14
+}

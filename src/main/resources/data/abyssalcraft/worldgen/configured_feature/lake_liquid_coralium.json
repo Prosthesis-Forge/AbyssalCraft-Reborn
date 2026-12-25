@@ -1,20 +1,17 @@
 {
-  "type": "minecraft:lake",
+  "type": "abyssalcraft:pool",
   "config": {
-    "fluid": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "abyssalcraft:liquid_coralium",
-        "Properties": {
-          "level": "0"
-        }
+    "liquid": {
+      "Name": "abyssalcraft:liquid_coralium",
+      "Properties": {
+        "level": "0"
       }
     },
-    "barrier": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "abyssalcraft:abyssal_stone"
-      }
+    "rim": {
+      "Name": "abyssalcraft:abyssal_stone"
+    },
+    "crust": {
+      "Name": "abyssalcraft:coralium_stone"
     }
   }
 }

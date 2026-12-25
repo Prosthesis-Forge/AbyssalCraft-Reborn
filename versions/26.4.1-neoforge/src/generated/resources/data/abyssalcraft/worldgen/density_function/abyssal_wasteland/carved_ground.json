@@ -1,0 +1,119 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": "abyssalcraft:abyssal_wasteland/ground",
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:cache",
+          "input": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "abyssalcraft:abyssal_wasteland/canyon",
+                "points": [
+                  {
+                    "derivative": 0.0,
+                    "location": 0.0,
+                    "value": 1.0
+                  },
+                  {
+                    "derivative": 0.0,
+                    "location": 0.034,
+                    "value": 1.0
+                  },
+                  {
+                    "derivative": -22,
+                    "location": 0.058,
+                    "value": 0.5
+                  },
+                  {
+                    "derivative": 0.0,
+                    "location": 0.09,
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "right": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "abyssalcraft:abyssal_wasteland/land",
+                "points": [
+                  {
+                    "derivative": 0.0,
+                    "location": -0.36,
+                    "value": 0.0
+                  },
+                  {
+                    "derivative": 0.0,
+                    "location": -0.2,
+                    "value": 1.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "right": {
+          "type": "minecraft:min",
+          "left": 0,
+          "right": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:add",
+              "left": 59,
+              "right": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:mul",
+                  "left": 9,
+                  "right": {
+                    "type": "minecraft:noise",
+                    "noise": "abyssalcraft:abyssal_wasteland/dune",
+                    "xz_scale": 0.6,
+                    "y_scale": 0.0
+                  }
+                },
+                "right": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": "abyssalcraft:abyssal_wasteland/land",
+                    "points": [
+                      {
+                        "derivative": 0.0,
+                        "location": 0.1,
+                        "value": 0.0
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": 0.5,
+                        "value": 8.0
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": -1,
+              "right": "abyssalcraft:abyssal_wasteland/ground"
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": 18.0,
+      "right": {
+        "type": "abyssalcraft:configurable_amplified_offset"
+      }
+    }
+  }
+}

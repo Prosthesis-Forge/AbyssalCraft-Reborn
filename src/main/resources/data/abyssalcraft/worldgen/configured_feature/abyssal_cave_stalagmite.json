@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:spire",
+  "config": {
+    "rock": {
+      "Name": "abyssalcraft:abyssal_stone"
+    },
+    "vein": {
+      "Name": "abyssalcraft:calcified_stone"
+    },
+    "tallest": 6
+  }
+}

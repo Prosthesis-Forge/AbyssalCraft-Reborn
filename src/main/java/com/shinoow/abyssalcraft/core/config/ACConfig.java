@@ -345,7 +345,7 @@ public final class ACConfig {
                 .defineBool("generate_darklands_structures", true);
         generateShoggothLairs = b.comment("Toggles whether or not to generate Shoggoth Lairs (however, they will still generate in Omothol).")
                 .defineBool("generate_shoggoth_lairs", true);
-        feature(b, "generate_abyssal_wasteland_pillars", "Toggles whether or not to generate Tall Obsidian Pillars in the Abyssal Wasteland.");
+        feature(b, "generate_abyssal_wasteland_pillars", "Toggles whether or not to generate the great chains in the Abyssal Wasteland.");
         generateAbyssalWastelandRuins = b.comment("Toggles whether or not to generate small ruins in the Abyssal Wasteland.")
                 .defineBool("generate_abyssal_wasteland_ruins", true);
         feature(b, "generate_antimatter_lake", "Toggles whether or not to generate Liquid Antimatter Lakes in Coralium Infested Swamps.");

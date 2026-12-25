@@ -30,8 +30,8 @@ import net.minecraft.world.level.biome.Biome;
 /** Changes which creatures appear by themselves, where the options or the depth decide and not just the biome. */
 public final class NaturalSpawns {
 
-    /** From this height down, the creatures of the Dark Realm rise into the wasteland and the Dreadlands. */
-    private static final int DARK_REALM_BELOW = 5;
+    /** This far above the bottom, the creatures of the Dark Realm rise into the wasteland and the Dreadlands. */
+    private static final int DARK_REALM_RISE = 24;
 
     private static final TagKey<Biome> EVIL_ANIMALS = biomes("evil_animal_spawns");
     private static final TagKey<Biome> WATERSIDE = biomes("dictionary_aquatic_spawns");
@@ -46,7 +46,7 @@ public final class NaturalSpawns {
         if (category == MobCategory.MONSTER) {
             boolean wasteland = dimension == ACDimensions.ABYSSAL_WASTELAND;
             boolean dreadlands = dimension == ACDimensions.DREADLANDS;
-            if ((wasteland || dreadlands) && pos.getY() <= DARK_REALM_BELOW) {
+            if ((wasteland || dreadlands) && pos.getY() <= LevelCompat.bottom(level) + DARK_REALM_RISE) {
                 pool.removeIf(type -> true);
                 pool.addAll(biome(level, ACBiomes.DARK_REALM));
             } else if (dreadlands && level.getBiome(pos).is(ACBiomes.DARKLANDS)) {

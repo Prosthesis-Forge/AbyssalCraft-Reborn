@@ -14,6 +14,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -38,8 +39,12 @@ record StructureSite(Structure.GenerationContext context) {
         return context.random();
     }
 
+    StructureTemplate template(String path) {
+        return StructureCompat.template(context.structureTemplateManager(), ACRef.id(path));
+    }
+
     Vec3i sizeOf(String template) {
-        return StructureCompat.template(context.structureTemplateManager(), ACRef.id(template)).getSize();
+        return template(template).getSize();
     }
 
     /**

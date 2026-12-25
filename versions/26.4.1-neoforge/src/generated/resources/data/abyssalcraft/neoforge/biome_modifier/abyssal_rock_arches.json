@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "abyssalcraft:abyssal_wastelands",
+    "abyssalcraft:abyssal_desert",
+    "abyssalcraft:abyssal_plateau",
+    "abyssalcraft:abyssal_swamp"
+  ],
+  "features": [
+    "abyssalcraft:abyssal_rock_arch"
+  ],
+  "step": "local_modifications"
+}

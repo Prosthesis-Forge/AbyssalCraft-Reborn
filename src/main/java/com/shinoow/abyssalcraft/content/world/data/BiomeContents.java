@@ -22,6 +22,7 @@ public final class BiomeContents {
     private static final String ORES = "underground_ores";
     private static final String LAKES = "lakes";
     private static final String ROCKS = "local_modifications";
+    private static final String CAVES = "underground_decoration";
     private static final String STRUCTURES = "surface_structures";
     private static final String PLANTS = "vegetal_decoration";
 
@@ -58,10 +59,15 @@ public final class BiomeContents {
         features("darkstone_hills", biomes("darklands_hills"), ROCKS, "darkstone_outcrop_common");
         features("coralium_lakes", biomes("abyssal_swamp"), LAKES, "lake_liquid_coralium");
         features("abyssal_stalagmites", biomes(WASTELAND), STRUCTURES, "abyssal_stalagmite");
+        features("abyssal_rock_arches", biomes(WASTELAND_AND_SWAMP), ROCKS, "abyssal_rock_arch");
+        features("abyssal_caves", biomes("abyssal_wastelands", "abyssal_desert", "abyssal_plateau", "abyssal_swamp", "coralium_lake"), CAVES,
+            "abyssal_cave_stalagmite", "abyssal_cave_stalactite");
         features("abyssal_wasteland_pillars", biomes(WASTELAND), STRUCTURES, "abyssal_wasteland_pillars");
         features("dreadlands_stalagmites", biomes(DREADLANDS_AND_OCEAN), STRUCTURES, "dreadlands_stalagmite");
         features("shoggoth_monoliths", biomes("omothol"), STRUCTURES, "shoggoth_monolith");
-        features("abyssal_wasteland_plants", biomes("abyssal_wastelands", "abyssal_swamp"), PLANTS, "abyssal_wasteland_plants");
+        features("abyssal_wasteland_plants", biomes("abyssal_wastelands", "abyssal_swamp"), PLANTS,
+            "patch_luminous_thistle", "patch_wastelands_thorn");
+        features("dead_corals", biomes("abyssal_swamp"), PLANTS, "patch_dead_coral");
         features("dead_trees", biomes("abyssal_swamp"), PLANTS, "dead_tree");
         features("darklands_trees", biomes("darklands"), PLANTS, "darklands_tree_base");
         features("darklands_forest_trees", biomes("darklands_forest"), PLANTS, "darklands_tree_forest");
