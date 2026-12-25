@@ -40,7 +40,7 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat implemen
         if (!(this.level instanceof ServerLevel level) || level.getDifficulty() == Difficulty.PEACEFUL
             || !LevelCompat.canMobsSpawn(level)) return;
         cooldown++;
-        setChanged();
+        level.blockEntityChanged(worldPosition);
         if (cooldown < ACConfig.biomassCooldown.get()) return;
 
         cooldown = level.getRandom().nextInt(10);

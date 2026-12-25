@@ -1,12 +1,28 @@
 package com.shinoow.abyssalcraft.platform.dev;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.util.ArrayList;
+import java.util.List;
+
+//? if >=1.21 {
+/*import net.minecraft.nbt.NbtAccounter;
+*///?}
 
 //? if >=26.1 {
 /*import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -78,5 +94,23 @@ public final class LevelDevCompat {
         rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, server);
         rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
         //?}
+    }
+
+    /** The structure templates of the mod whose data have the form of another version. */
+    public static List<ResourceLocation> oldTemplates(MinecraftServer server) {
+        int current = SharedConstants.getCurrentVersion()./*? if >=26.1 {*//*dataVersion().version*//*?} else {*/getDataVersion().getVersion/*?}*/();
+        List<ResourceLocation> old = new ArrayList<>();
+        var templates = server.getResourceManager().listResources(/*? if >=1.21 {*//*"structure"*//*?} else {*/"structures"/*?}*/,
+            path -> path.getNamespace().equals(ModInfo.MOD_ID));
+        if (templates.isEmpty()) throw new IllegalStateException("There are no structure templates");
+        templates.forEach((path, template) -> {
+            try (InputStream in = template.open()) {
+                CompoundTag tag = NbtIo.readCompressed(in/*? if >=1.21 {*//*, NbtAccounter.unlimitedHeap()*//*?}*/);
+                if (NbtUtils.getDataVersion(tag, 0) != current) old.add(path);
+            } catch (IOException exception) {
+                throw new UncheckedIOException(exception);
+            }
+        });
+        return old;
     }
 }

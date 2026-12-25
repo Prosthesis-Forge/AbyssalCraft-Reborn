@@ -4,16 +4,20 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.dev.validation.ContentTests;
 import com.shinoow.abyssalcraft.dev.validation.ResurrectionLiveFixture;
 import com.shinoow.abyssalcraft.dev.validation.world.StructureGenerationFixture;
+import com.shinoow.abyssalcraft.dev.validation.world.WorldgenBenchmark;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenFinalMatrix;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
 /**
  * Checks the mod on a running server, then stops it. A failed check does not keep the others from running. With
@@ -51,10 +55,24 @@ public final class ServerMatrixOrchestrator {
         overworld("transfer", TransferFixture::run),
         new Fixture("self_tests", server -> ContentTests.run(server.registryAccess())));
 
+    /** They check nothing and take long, so they only run when they are asked for by name. */
+    private static final List<Fixture> BENCHMARKS = List.of(
+        world("overworld", Level.OVERWORLD),
+        world("abyssal_wasteland", ACDimensions.ABYSSAL_WASTELAND),
+        world("dreadlands", ACDimensions.DREADLANDS),
+        world("omothol", ACDimensions.OMOTHOL),
+        world("dark_realm", ACDimensions.DARK_REALM),
+        overworld("perf_blocks", TickBenchmark::blocks),
+        overworld("perf_creatures", TickBenchmark::creatures));
+
     /** Where most checks in the overworld build and spawn what they need. */
     private static final BlockPos PLACE = new BlockPos(360, 0, 328);
 
     private ServerMatrixOrchestrator() {}
+
+    private static Fixture world(String name, ResourceKey<Level> dimension) {
+        return new Fixture("perf_" + name, server -> WorldgenBenchmark.run(server.getLevel(dimension)));
+    }
 
     /** A check at the usual place. Entities can only be found there once the chunks around it are loaded. */
     private static Fixture overworld(String name, Consumer<ServerLevel> check) {
@@ -89,7 +107,8 @@ public final class ServerMatrixOrchestrator {
 
     /** @param only the names of the checks to run, or nothing for all */
     private static void runFixtures(MinecraftServer server, Set<String> only) {
-        List<Fixture> chosen = FIXTURES.stream().filter(fixture -> only.isEmpty() || only.contains(fixture.name())).toList();
+        List<Fixture> chosen = only.isEmpty() ? FIXTURES
+            : Stream.concat(FIXTURES.stream(), BENCHMARKS.stream()).filter(fixture -> only.contains(fixture.name())).toList();
         if (chosen.size() < only.size()) throw new IllegalArgumentException("Unknown check in " + only);
         List<RuntimeException> failures = new ArrayList<>();
         for (Fixture fixture : chosen) {

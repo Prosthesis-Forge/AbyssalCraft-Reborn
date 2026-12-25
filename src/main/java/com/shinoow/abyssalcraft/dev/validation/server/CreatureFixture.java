@@ -33,9 +33,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +52,8 @@ public final class CreatureFixture {
 
     public static void run(ServerLevel level) {
         BlockPos pos = new BlockPos(360, LevelCompat.top(level) - 8, 328);
+        living(level, pos);
+        dragonFlight(level, pos.below(24));
         hunting(level, pos);
         factions(level, pos);
         annihilation(level, pos);
@@ -57,6 +62,52 @@ public final class CreatureFixture {
         dreadSpawn(level, pos);
         hardcore(level, pos);
         System.out.println("RR_CREATURE_OK");
+    }
+
+    /** Every creature lives through its first ticks, in which it looks at all of its goals. */
+    private static void living(ServerLevel level, BlockPos pos) {
+        List<String> failures = new ArrayList<>();
+        for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+            if (!EntityType.getKey(type).getNamespace().equals(ModInfo.MOD_ID)
+                || !(MobSpawnCompat.create(type, level) instanceof Mob)) continue;
+            Mob creature = add(level, pos, mob(type));
+            try {
+                StageFixture.tick(creature, 3);
+            } catch (RuntimeException failure) {
+                failures.add(EntityType.getKey(type) + ": " + failure.getMessage());
+            } finally {
+                creature.discard();
+            }
+        }
+        require(failures.isEmpty(), "creatures cannot live: " + failures);
+    }
+
+    /** A dragon moves by its own rules, but a single block still stops it, and nothing else does. */
+    private static void dragonFlight(ServerLevel level, BlockPos pos) {
+        Mob dragon = add(level, pos, BossEntities.DRAGON_BOSS.get());
+        AABB start = dragon.getBoundingBox();
+        BlockPos wall = BlockPos.containing(start.maxX + 3.0D, start.minY + 2.0D, pos.getZ());
+        BlockPos fence = BlockPos.containing(start.minX + 1.0D, start.minY - 3.0D, pos.getZ());
+        try {
+            level.setBlockAndUpdate(wall, Blocks.STONE.defaultBlockState());
+            level.setBlockAndUpdate(fence, Blocks.OAK_FENCE.defaultBlockState());
+            dragon.move(MoverType.SELF, new Vec3(8.0D, 0.0D, 1.0D));
+            AABB box = dragon.getBoundingBox();
+            require(dragon.horizontalCollision && !dragon.verticalCollision && Math.abs(box.maxX - wall.getX()) < 1.0E-5D
+                && Math.abs(box.minZ - start.minZ - 1.0D) < 1.0E-5D, "a dragon at a wall went from " + start + " to " + box);
+            dragon.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+            dragon.move(MoverType.SELF, new Vec3(0.0D, -8.0D, 0.0D));
+            box = dragon.getBoundingBox();
+            require(dragon.verticalCollision && dragon.onGround() && !dragon.horizontalCollision
+                && Math.abs(box.minY - fence.getY() - 1.5D) < 1.0E-5D, "a dragon above a fence went from " + start + " to " + box);
+            dragon.move(MoverType.SELF, new Vec3(-2.0D, 3.0D, 0.0D));
+            require(!dragon.verticalCollision && !dragon.horizontalCollision && !dragon.onGround()
+                && Math.abs(dragon.getBoundingBox().minY - box.minY - 3.0D) < 1.0E-5D, "a dragon does not get off the ground");
+        } finally {
+            dragon.discard();
+            level.setBlockAndUpdate(wall, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(fence, Blocks.AIR.defaultBlockState());
+        }
     }
 
     /** Every creature with a tag of prey attacks each kind in it. */

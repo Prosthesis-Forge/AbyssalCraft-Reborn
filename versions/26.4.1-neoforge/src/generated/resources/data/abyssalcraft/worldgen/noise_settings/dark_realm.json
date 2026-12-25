@@ -77,7 +77,22 @@
                 "type": "abyssalcraft:configurable_amplified_offset"
               }
             },
-            "right": "minecraft:overworld/base_3d_noise"
+            "right": {
+              "type": "minecraft:upscale",
+              "input": "minecraft:overworld/base_3d_noise",
+              "x": {
+                "cell_size": 4,
+                "mode": "interpolate_linear"
+              },
+              "y": {
+                "cell_size": 8,
+                "mode": "interpolate_linear"
+              },
+              "z": {
+                "cell_size": 4,
+                "mode": "interpolate_linear"
+              }
+            }
           }
         }
       },
