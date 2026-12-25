@@ -14,6 +14,10 @@ import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 *///?}
 
+//? if >=26.4 {
+/*import net.minecraft.world.entity.EntitySpawnRequest;
+*///?}
+
 /** Whole creatures as data, and the data that this mod keeps with creatures of any mod. */
 public final class EntityDataCompat {
 

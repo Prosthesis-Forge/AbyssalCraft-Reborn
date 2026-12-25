@@ -15,7 +15,15 @@ import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+*///?}
+
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.particle.ParticleResources;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+*///?} else if >=1.21 {
+/*import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 *///?}
 
 /** Registers what draws the particles. */
@@ -29,13 +37,9 @@ public final class ParticleCompat {
     }
 
     /** Takes what draws the particles. */
-    public static final class Drawings {
+    public abstract static class Drawings {
 
-        private final RegisterParticleProvidersEvent event;
-
-        private Drawings(RegisterParticleProvidersEvent event) {
-            this.event = event;
-        }
+        private Drawings() {}
 
         public void register(SimpleParticleType type, Factory factory) {
             add(type, sprites -> (options, level, x, y, z, vx, vy, vz/*? if >=26.1 {*//*, random*//*?}*/) ->
@@ -47,15 +51,31 @@ public final class ParticleCompat {
             add(type, FlameParticle.Provider::new);
         }
 
-        private void add(ParticleType<SimpleParticleType> type,
-                         Function<SpriteSet, ParticleProvider<SimpleParticleType>> provider) {
-            event.registerSpriteSet(type, provider::apply);
-        }
+        abstract void add(ParticleType<SimpleParticleType> type,
+                          Function<SpriteSet, ParticleProvider<SimpleParticleType>> provider);
     }
 
     private ParticleCompat() {}
 
     public static void attach(IEventBus modBus, Consumer<Drawings> drawings) {
-        modBus.addListener((RegisterParticleProvidersEvent event) -> drawings.accept(new Drawings(event)));
+        //? if >=26.4 {
+        /*modBus.addListener((RegisterEvent event) -> event.register(ClientRegistries.PARTICLE_PROVIDER, registry ->
+            drawings.accept(new Drawings() {
+                @Override
+                void add(ParticleType<SimpleParticleType> type,
+                         Function<SpriteSet, ParticleProvider<SimpleParticleType>> provider) {
+                    registry.register(BuiltInRegistries.PARTICLE_TYPE.getKey(type),
+                        ParticleResources.instantiateSpriteParticleRegistration(type, provider::apply));
+                }
+            })));
+        *///?} else {
+        modBus.addListener((RegisterParticleProvidersEvent event) -> drawings.accept(new Drawings() {
+            @Override
+            void add(ParticleType<SimpleParticleType> type,
+                     Function<SpriteSet, ParticleProvider<SimpleParticleType>> provider) {
+                event.registerSpriteSet(type, provider::apply);
+            }
+        }));
+        //?}
     }
 }

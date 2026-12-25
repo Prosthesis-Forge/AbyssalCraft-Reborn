@@ -32,7 +32,8 @@ stonecutter parameters {
     replacements.string(current.parsed >= "26.1") {
         replace("ResourceLocation", "Identifier")
         replace("MobSpawnType", "EntitySpawnReason")
-        replace("GuiGraphics", "GuiGraphicsExtractor")
+        // With what follows the name, because the method getGuiGraphics() has kept its name.
+        listOf(";", " ").forEach { replace("GuiGraphics$it", "GuiGraphicsExtractor$it") }
         replace("net.minecraft.world.item.UseAnim", "net.minecraft.world.item.ItemUseAnimation")
         replace("UseAnim getUseAnimation", "ItemUseAnimation getUseAnimation")
         listOf("BOW", "DRINK", "NONE").forEach { replace("UseAnim.$it", "ItemUseAnimation.$it") }

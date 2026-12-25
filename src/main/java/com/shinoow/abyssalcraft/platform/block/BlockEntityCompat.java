@@ -35,7 +35,7 @@ import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 //?} else {
 /*import com.shinoow.abyssalcraft.core.ModInfo;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core./^? if >=26.4 {^//^HolderGetter^//^?} else {^/HolderLookup/^?}^/;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.WorldlyContainer;
 import net.neoforged.bus.api.IEventBus;

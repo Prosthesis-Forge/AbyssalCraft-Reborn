@@ -150,7 +150,7 @@ public final class AnimalRenderer<T extends Mob> extends MobRenderer<T, EntityMo
                 WorldCanvas canvas = new WorldCanvas(light);
                 canvas.shape(RenderTypeCompat.cutout(skin == null ? look.wool : skin), (place, vertices) -> {
                     shape.setupAnim(animal);
-                    shape.renderToBuffer(place, vertices, light, LivingEntityRenderer.getOverlayCoords(animal, 0.0F));
+                    shape.renderToBuffer(place, vertices, light, LivingEntityRenderer.getOverlayCoords(animal, 0.0F), -1);
                 });
                 canvas.submit(pose, collector);
             }

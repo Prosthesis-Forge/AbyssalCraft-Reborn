@@ -12,6 +12,27 @@ import org.joml.Vector4f;
 
 import java.util.Map;
 
+//? if >=26.4 {
+/*import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import net.minecraft.client.renderer.SkyRenderer;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.texture.TextureHandle;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+*///?} else if >=26.1 {
+/*import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.blaze3d.systems.RenderPass;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
+*///?}
+
 //? if forge {
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
@@ -25,24 +46,16 @@ import net.minecraftforge.eventbus.api.IEventBus;
 *///?}
 
 //? if >=26.1 {
-/*import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+/*import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.EventBuses;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.world.level.material.FogType;
 import net.neoforged.neoforge.client.CustomSkyboxRenderer;
-import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import org.joml.Matrix4fc;
-import java.util.OptionalDouble;
-import java.util.OptionalInt;
 *///?} else {
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.Tesselator;
@@ -102,8 +115,13 @@ public final class SceneryCompat {
     //? if >=26.1 {
     /*/^* Takes the scenery of dimension types, which name it as their custom skybox. ^/
     public static void attach(IEventBus modBus, Map<ResourceLocation, Scenery> sceneries) {
+        /^? if >=26.4 {^/
+        /^modBus.addListener((RegisterEvent event) -> event.register(NeoForgeClientRegistries.Keys.CUSTOM_SKYBOX_RENDERER, registry ->
+            sceneries.forEach((dimensionType, scenery) -> registry.register(dimensionType, new Sky(scenery)))));
+        ^//^?} else {^/
         modBus.addListener((RegisterCustomEnvironmentEffectRendererEvent event) ->
             sceneries.forEach((dimensionType, scenery) -> event.registerSkyboxRenderer(dimensionType, new Sky(scenery))));
+        /^?}^/
         EventBuses.game().addListener((ViewportEvent.ComputeFogColor event) -> {
             Scenery scenery = around(event, sceneries);
             if (scenery == null) return;
@@ -124,7 +142,7 @@ public final class SceneryCompat {
 
     /^* The scenery that the camera sees, or none inside a fluid. ^/
     private static Scenery around(ViewportEvent event, Map<ResourceLocation, Scenery> sceneries) {
-        if (event.getCamera().getFluidInCamera() != FogType.NONE) return null;
+        if (event.getCamera()./^? if >=26.4 {^//^getFogType^//^?} else {^/getFluidInCamera/^?}^/() != FogType.NONE) return null;
         return Minecraft.getInstance().level.dimensionTypeRegistration().unwrapKey()
             .map(key -> sceneries.get(ACRef.of(key))).orElse(null);
     }
@@ -145,7 +163,7 @@ public final class SceneryCompat {
             if (cube != null) return cube;
             VertexFormat format = DefaultVertexFormat.POSITION_TEX_COLOR;
             try (ByteBufferBuilder bytes = ByteBufferBuilder.exactlySized(6 * 4 * format.getVertexSize())) {
-                BufferBuilder buffer = new BufferBuilder(bytes, VertexFormat.Mode.QUADS, format);
+                BufferBuilder buffer = new BufferBuilder(bytes, /^? if >=26.4 {^//^PrimitiveTopology^//^?} else {^/VertexFormat.Mode/^?}^/.QUADS, format);
                 build(buffer, new Matrix4f());
                 try (MeshData mesh = buffer.buildOrThrow()) {
                     cube = RenderSystem.getDevice().createBuffer(() -> "AbyssalCraft sky", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
@@ -154,10 +172,26 @@ public final class SceneryCompat {
             return cube;
         }
 
+        /^? if >=26.4 {^/
+        /^@Override
+        public boolean renderSky(RenderPass pass, LevelRenderState level, SkyRenderState sky, Matrix4fc view) {
+            RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
+            GpuBuffer indexBuffer = indices.getBuffer(INDICES);
+            TextureHandle texture = Minecraft.getInstance().getTextureManager().getTexture(scenery.skyTexture());
+            pass.setPipeline(RenderSystem.getCompiledPipeline(
+                RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.END_SKY)), pass.activeSubpass()));
+            RenderSystem.bindDefaultUniforms(pass);
+            pass.setUniform("DynamicTransforms", transforms(view));
+            pass.setUniform("Sampler0", texture.textureView(), texture.sampler());
+            pass.setVertexBuffer(0, cube().slice());
+            pass.setIndexBuffer(indexBuffer, indices.type());
+            pass.drawIndexed(INDICES, 1, 0, 0, 0);
+            return true;
+        }
+        ^//^?} else {^/
         @Override
         public boolean renderSky(LevelRenderState level, SkyRenderState sky, Matrix4fc view, Runnable setupFog) {
-            GpuBufferSlice transforms = RenderSystem.getDynamicUniforms().writeTransform(view,
-                new Vector4f(scenery.skyColor(), 1.0F), new Vector3f(), new Matrix4f());
+            GpuBufferSlice transforms = transforms(view);
             RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
             GpuBuffer indexBuffer = indices.getBuffer(INDICES);
             GpuBuffer vertices = cube();
@@ -174,6 +208,13 @@ public final class SceneryCompat {
                 pass.drawIndexed(0, 0, INDICES, 1);
             }
             return true;
+        }
+        /^?}^/
+
+        /^* The view and the tint of the sky. ^/
+        private GpuBufferSlice transforms(Matrix4fc view) {
+            return RenderSystem.getDynamicUniforms().writeTransform(new Matrix4f(view),
+                new Vector4f(scenery.skyColor(), 1.0F), new Vector3f(), new Matrix4f());
         }
     }
     *///?} else {

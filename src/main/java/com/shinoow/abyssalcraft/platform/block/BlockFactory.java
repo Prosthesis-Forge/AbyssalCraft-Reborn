@@ -109,7 +109,7 @@ public final class BlockFactory {
     /** Glass, which hides the faces towards its own kind and lets nothing spawn or suffocate. */
     public static Block glass(BlockBehaviour.Properties props) {
         props.noOcclusion().isValidSpawn((state, level, pos, type) -> false).isRedstoneConductor((state, level, pos) -> false)
-            .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false);
+            .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos/*? if >=26.4 {*//*, eyes*//*?}*/) -> false);
         //? if >=1.21 {
         /*return new TransparentBlock(props) {};
         *///?} else {

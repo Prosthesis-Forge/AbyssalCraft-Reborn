@@ -79,7 +79,11 @@ public final class RecipeKind<R extends DataRecipe> {
     /** Lets the server send the recipes to the clients. Before 26.1 the game itself sends all recipes. */
     public static void attach() {
         //? if >=26.1 {
-        /*NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> ALL.forEach(kind -> event.sendRecipes(kind.type())));
+        /*NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> {
+            ALL.forEach(kind -> event.sendRecipes(kind.type()));
+            // The Necronomicon shows how things are crafted.
+            event.sendRecipes(RecipeType.CRAFTING);
+        });
         if (Platform.isPhysicalClient()) {
             NeoForge.EVENT_BUS.addListener((RecipesReceivedEvent event) -> received = event.getRecipeMap());
             NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> received = RecipeMap.EMPTY);
@@ -96,10 +100,16 @@ public final class RecipeKind<R extends DataRecipe> {
         //?}
     }
 
+    //? if >=26.1 {
+    /*/^* The recipes as far as this side knows them. ^/
+    static RecipeMap recipes(Level level) {
+        return level instanceof ServerLevel server ? server.recipeAccess().recipeMap() : received;
+    }
+    *///?}
+
     public List<Entry<R>> entries(Level level) {
         //? if >=26.1 {
-        /*RecipeMap recipes = level instanceof ServerLevel server ? server.recipeAccess().recipeMap() : received;
-        return recipes.byType(type()).stream().map(holder -> new Entry<>(holder.id().identifier(), holder.value())).toList();
+        /*return recipes(level).byType(type()).stream().map(holder -> new Entry<>(holder.id().identifier(), holder.value())).toList();
         *///?} else if >=1.21 {
         /*return level.getRecipeManager().getAllRecipesFor(type()).stream()
             .map(holder -> new Entry<>(holder.id(), holder.value())).toList();

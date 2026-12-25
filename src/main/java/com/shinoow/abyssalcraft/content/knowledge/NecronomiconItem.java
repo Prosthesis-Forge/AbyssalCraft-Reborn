@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.content.knowledge;
 
-import com.shinoow.abyssalcraft.content.knowledge.client.PatchouliNecronomicon;
+import com.shinoow.abyssalcraft.content.knowledge.client.NecronomiconScreens;
 import com.shinoow.abyssalcraft.core.energy.EnergyItemInteractions;
 import com.shinoow.abyssalcraft.core.energy.IEnergyTransporterItem;
 import com.shinoow.abyssalcraft.platform.Platform;
@@ -53,7 +53,7 @@ public class NecronomiconItem extends ItemCompat implements IEnergyTransporterIt
         }
         if (level.isClientSide()) {
             if (Platform.isPhysicalClient()) {
-                PatchouliNecronomicon.open(bookType);
+                NecronomiconScreens.open(bookType);
             }
         } else if (player instanceof ServerPlayer serverPlayer) {
             KnowledgeHooks.onBookOpened(serverPlayer, bookType);

@@ -15,7 +15,14 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?}
+
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+*///?} else if >=1.21 {
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 *///?}
 
 /** Registers the screens of menus. */
@@ -39,29 +46,26 @@ public final class ClientScreenCompat {
     public static void attach(IEventBus modBus) {
         //? if forge {
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ClientScreenCompat::registerAll));
-        //?} else {
-        /*modBus.addListener((RegisterMenuScreensEvent event) -> registerAll(event));
+        //?} else if >=26.4 {
+        /*modBus.addListener((RegisterEvent event) -> event.register(ClientRegistries.MENU_SCREEN, registry ->
+            ENTRIES.forEach(entry -> registry.register(BuiltInRegistries.MENU.getKey(entry.type().get()), entry.factory()))));
+        *///?} else {
+        /*modBus.addListener((RegisterMenuScreensEvent event) -> ENTRIES.forEach(entry -> register(event, entry)));
         *///?}
     }
 
     //? if forge {
     private static void registerAll() {
-        for (Entry<?> entry : ENTRIES) {
-            registerOne(entry);
-        }
+        ENTRIES.forEach(ClientScreenCompat::register);
     }
 
-    private static <M extends AbstractContainerMenu> void registerOne(Entry<M> entry) {
+    private static <M extends AbstractContainerMenu> void register(Entry<M> entry) {
         MenuScreens.register(entry.type().get(), entry.factory());
     }
-    //?} else {
-    /*private static void registerAll(RegisterMenuScreensEvent event) {
-        for (Entry<?> entry : ENTRIES) {
-            registerOne(event, entry);
-        }
-    }
+    //?}
 
-    private static <M extends AbstractContainerMenu> void registerOne(RegisterMenuScreensEvent event, Entry<M> entry) {
+    //? if neoforge && <26.4 {
+    /*private static <M extends AbstractContainerMenu> void register(RegisterMenuScreensEvent event, Entry<M> entry) {
         event.register(entry.type().get(), entry.factory());
     }
     *///?}

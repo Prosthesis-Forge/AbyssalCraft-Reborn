@@ -9,14 +9,18 @@ import com.shinoow.abyssalcraft.content.spell.ScrollItem;
 import com.shinoow.abyssalcraft.content.spell.ScrollItems;
 import com.shinoow.abyssalcraft.content.spell.Spell;
 import com.shinoow.abyssalcraft.content.spell.Spells;
+import com.shinoow.abyssalcraft.core.knowledge.KnowledgeGate;
 import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.recipe.CraftingGrid;
 import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -32,12 +36,21 @@ import java.util.function.Supplier;
  */
 public final class SubjectPages {
 
+    public static final MutableComponent SPELLBOOK = Component.translatable("container.abyssalcraft.spellbook");
+
     private static final String KEYS = "gui.abyssalcraft.necronomicon.patchouli.";
     private static final int CENTER = PagePen.WIDTH / 2;
     private static final int RING_Y = 66;
     private static final int RING = 40;
     private static final int ITEM = 16;
+    private static final int LARGE_ITEM = 32;
+    private static final int ILLUSTRATION = 100;
     private static final int LARGEST_CELL = 20;
+    /** The places of a crafting grid. */
+    private static final int CELL = 17;
+    private static final int GRID_X = 11;
+    private static final int RESULT_X = 87;
+    private static final int CELL_FRAME = 0x80604030;
     private static final int FRAME = 0xFF8A2BE2;
     private static final long TURN_MILLIS = 1500L;
 
@@ -48,7 +61,7 @@ public final class SubjectPages {
             case "ritual" -> ritual(Rituals.get(id), pen);
             case "spell" -> spell(Spells.get(id), pen);
             case "place_of_power" -> place(PlacesOfPower.get(id), pen);
-            case "research" -> research(id, pen);
+            case "research" -> deed(Researches.get(ACRef.id(id)), pen);
             default -> throw new IllegalArgumentException("Nothing is known about " + kind + " " + id);
         }
     }
@@ -107,10 +120,51 @@ public final class SubjectPages {
             text("structure.activation")));
     }
 
-    private static void research(String id, PagePen pen) {
-        Research research = Researches.get(ACRef.id(id));
+    /** What to do for a research. */
+    private static void deed(Research research, PagePen pen) {
         pen.text(List.of(Component.translatable(research.deedKey(),
             ComponentUtils.formatList(research.targetNames(), Component::translatable))), 16);
+    }
+
+    /** What to do for a research, and whether the reader has done it. */
+    static void research(Research research, PagePen pen) {
+        boolean isKnown = KnowledgeGate.isKnown(Minecraft.getInstance().player, research);
+        pen.title(text(isKnown ? "research.known" : "research.unknown"), 0);
+        deed(research, pen);
+    }
+
+    static void picture(ResourceLocation file, PagePen pen) {
+        pen.illustration(file, (PagePen.WIDTH - ILLUSTRATION) / 2, (PagePen.HEIGHT - ILLUSTRATION) / 2);
+    }
+
+    /** Shows one item in large. */
+    static void item(ItemStack stack, PagePen pen) {
+        pen.title(stack.getHoverName(), 0);
+        pen.item(stack, CENTER - LARGE_ITEM / 2, RING_Y - LARGE_ITEM / 2, LARGE_ITEM);
+    }
+
+    /** Shows a crafting recipe, or only what it makes if the game does not know the recipe. */
+    static void recipe(ResourceLocation id, PagePen pen) {
+        CraftingGrid recipe = CraftingGrid.of(Minecraft.getInstance().level, id).orElse(null);
+        if (recipe == null) {
+            item(new ItemStack(BuiltInRegistries.ITEM.get(id)), pen);
+            return;
+        }
+        pen.title(recipe.result().getHoverName(), 0);
+        for (int place = 0; place < recipe.cells().size(); place++) {
+            int x = GRID_X + place % 3 * CELL;
+            int y = RING_Y + (place / 3 - 1) * CELL - ITEM / 2;
+            List<ItemStack> examples = recipe.cells().get(place);
+            pen.frame(x, y, ITEM, CELL_FRAME);
+            if (!examples.isEmpty()) pen.item(examples.get(turn(examples.size())), x, y, ITEM);
+        }
+        pen.arrow(GRID_X + 3 * CELL + 5, RING_Y - 4);
+        pen.frame(RESULT_X, RING_Y - ITEM / 2, ITEM, CELL_FRAME);
+        pen.item(recipe.result(), RESULT_X, RING_Y - ITEM / 2, ITEM);
+        if (recipe.result().getCount() > 1) {
+            pen.line(Component.literal("\u00d7" + recipe.result().getCount()), RESULT_X, RING_Y + ITEM / 2 + 4);
+        }
+        if (!recipe.shaped()) pen.line(text("recipe.shapeless"), GRID_X, RING_Y + 2 * CELL);
     }
 
     private static void write(PagePen pen, Component title, List<Component> facts) {

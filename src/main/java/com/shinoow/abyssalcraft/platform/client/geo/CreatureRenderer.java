@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.shinoow.abyssalcraft.platform.client.RenderTypeCompat;
 import com.shinoow.abyssalcraft.platform.client.WorldCanvas;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -32,6 +31,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 *///?} else {
+import net.minecraft.client.renderer.MultiBufferSource;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.core.object.Color;
 //?}

@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.guide.data;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconBook;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.core.datagen.Json;
@@ -11,10 +12,8 @@ import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 
 /**
  * The five Necronomicons as books of Patchouli. Each book has the pages of the ones before it. Every entry starts with
@@ -23,51 +22,31 @@ import java.util.Set;
 public final class BookData {
 
     private static final String KEYS = "gui.abyssalcraft.necronomicon.";
-    private static final String COMPONENTS = "com.shinoow.abyssalcraft.content.guide.client.";
+    private static final String COMPONENTS = "com.shinoow.abyssalcraft.content.guide.client.patchouli.";
     private static final String SPELLBOOK = "container.abyssalcraft.spellbook";
 
-    private enum Book {
-        NECRONOMICON("brown"),
-        ABYSSAL_WASTELAND_NECRONOMICON("green"),
-        DREADLANDS_NECRONOMICON("red"),
-        OMOTHOL_NECRONOMICON("purple"),
-        ABYSSALNOMICON("gray");
-
-        private final String cover;
-
-        Book(String cover) {
-            this.cover = cover;
-        }
-
-        private String id() {
-            return name().toLowerCase(Locale.ROOT);
-        }
-    }
-
     private final Datagen.Sink sink;
-    private final Book book;
-    /** The titles of the entries, which must differ because the book lists them by title. */
-    private final Set<String> titles = new HashSet<>();
+    private final NecronomiconBook book;
 
-    private BookData(Datagen.Sink sink, Book book) {
+    private BookData(Datagen.Sink sink, NecronomiconBook book) {
         this.sink = sink;
         this.book = book;
     }
 
     public static void write(Datagen.Sink sink) {
-        for (Book book : Book.values()) new BookData(sink, book).write();
+        for (NecronomiconBook book : NecronomiconBook.values()) new BookData(sink, book).write();
     }
 
     private void write() {
-        sink.json(Datagen.Kind.DATA, "patchouli_books/" + book.id() + "/book", Json.object(
-            "name", "item.abyssalcraft." + book.id(),
+        sink.json(Datagen.Kind.DATA, "patchouli_books/" + book.id().getPath() + "/book", Json.object(
+            "name", book.title(),
             "landing_text", KEYS + "intro.text",
             "version", 1,
             "use_resource_pack", true,
             "i18n", true,
             "dont_generate_book", true,
-            "custom_book_item", Datagen.id(book.id()),
-            "book_texture", "patchouli:textures/gui/book_" + book.cover + ".png",
+            "custom_book_item", book.id().toString(),
+            "book_texture", "patchouli:textures/gui/book_" + book.cover() + ".png",
             "show_progress", true,
             "show_toasts", true,
             "advancements_tab", Datagen.id("root"),
@@ -80,7 +59,7 @@ public final class BookData {
         int order = 0;
         for (NecronomiconPage page : NecronomiconPages.all()) {
             order++;
-            if (page.isIn(book.ordinal())) page(page, order);
+            if (book.has(page)) page(page, order);
         }
         Researches.ALL.forEach(this::research);
     }
@@ -90,16 +69,16 @@ public final class BookData {
         file("templates/action", Json.object("components", Json.array(
             Json.object("type", "patchouli:header", "text", "#title", "x", -1, "y", -1),
             Json.object("type", "patchouli:text", "text", "#text", "x", 0, "y", 20, "max_width", 100),
-            Json.object("type", "patchouli:custom", "class", COMPONENTS + "PatchouliActionComponent", "x", 0, "y", 140,
+            Json.object("type", "patchouli:custom", "class", COMPONENTS + "ActionComponent", "x", 0, "y", 140,
                 "action", "#action", "page", "#page"))));
         file("templates/facts", Json.object("components", Json.array(subject(false))));
         file("templates/layout", Json.object("components", Json.array(subject(true),
-            Json.object("type", "patchouli:custom", "class", COMPONENTS + "PatchouliActionComponent", "x", 8, "y", 134,
+            Json.object("type", "patchouli:custom", "class", COMPONENTS + "ActionComponent", "x", 8, "y", 134,
                 "action", "#action", "page", ""))));
     }
 
     private static JsonObject subject(boolean layout) {
-        return Json.object("type", "patchouli:custom", "class", COMPONENTS + "PatchouliSubjectComponent", "x", 0, "y", 0,
+        return Json.object("type", "patchouli:custom", "class", COMPONENTS + "SubjectComponent", "x", 0, "y", 0,
             "kind", "#kind", "id", "#id", "page", layout ? "" : "#page", "layout", layout);
     }
 
@@ -160,13 +139,11 @@ public final class BookData {
     }
 
     private void entry(String path, JsonObject entry) {
-        String title = entry.get("name").getAsString();
-        if (!titles.add(title)) throw new IllegalStateException("Two entries of " + book.id() + " are called " + title);
         file("entries/" + path, entry);
     }
 
     private void file(String path, JsonObject json) {
-        sink.json(Datagen.Kind.ASSET, "patchouli_books/" + book.id() + "/en_us/" + path, json);
+        sink.json(Datagen.Kind.ASSET, "patchouli_books/" + book.id().getPath() + "/en_us/" + path, json);
     }
 
     private static JsonObject action(String title, String text, String action, String page) {

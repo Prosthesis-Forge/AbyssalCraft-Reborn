@@ -1,18 +1,25 @@
 package com.shinoow.abyssalcraft.dev.client;
 
+import com.shinoow.abyssalcraft.content.guide.NecronomiconBook;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.content.guide.client.NecronomiconScreen;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
 import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.guide.GuideBooks;
 import com.shinoow.abyssalcraft.platform.player.PermissionCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -20,25 +27,22 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import vazkii.patchouli.api.PatchouliAPI;
-import vazkii.patchouli.client.book.gui.GuiBookCategory;
-import vazkii.patchouli.common.book.Book;
-import vazkii.patchouli.common.book.BookRegistry;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.TreeMap;
+import java.util.function.Consumer;
 
 /** Every screen of the mod with something in it, and one page of every kind in the Necronomicon. */
 final class ScreenGallery {
 
     private static final int WAIT = 15;
     private static final BlockPos SITE = new BlockPos(2, -60, 2);
-    private static final ResourceLocation BOOK = ACRef.id("abyssalnomicon");
+    private static final NecronomiconBook BOOK = NecronomiconBook.ABYSSALNOMICON;
     private static final List<String> LONG_TITLES = List.of("recipe/crafting_necronomicon_c", "ritual/abyssal_wasteland_staff_of_rending",
         "ritual/resurrection", "ritual/portal", "spell/compass");
-    private static final String ENTRIES = "patchouli_books/abyssalnomicon/en_us/entries";
 
     private ScreenGallery() {}
 
@@ -60,23 +64,18 @@ final class ScreenGallery {
         }
         pictures.add(picture("spellbook", hold("abyssalnomicon"), () -> ACNetwork.sendToServer(new OpenSpellbookMessage())));
         pictures.add(picture("spirit_tablet_overlay", hold("spirit_tablet"), () -> {}));
-        pictures.add(picture("chapter-locked", () -> openChapter("information")));
+        pictures.add(picture("chapter-locked", () -> NecronomiconScreen.openChapter(BOOK, "information")));
         pictures.add(picture("unlocked", onServer(player -> player.level().getServer().getCommands()
             .performPrefixedCommand(PermissionCompat.withCheats(player.createCommandSourceStack()), "acunlockallknowledge"))));
-        pictures.add(picture("chapter-information", () -> openChapter("information")));
-        pictures.add(picture("chapter-recipe", () -> openChapter("recipe")));
-        entries().forEach((kind, entry) -> pictures.add(picture("entry-" + kind, () -> openEntry(entry))));
-        for (String entry : LONG_TITLES) pictures.add(picture("entry-" + entry.replace('/', '-'), () -> openEntry(entry)));
+        if (Platform.HAS_PATCHOULI) {
+            book(pictures, "patchouli", chapter -> GuideBooks.openChapter(BOOK, chapter), entry -> GuideBooks.openEntry(BOOK, ACRef.id(entry)));
+        }
+        for (NecronomiconBook book : NecronomiconBook.values()) {
+            pictures.add(picture("book-" + book.id().getPath(), () -> NecronomiconScreen.open(book)));
+        }
+        book(pictures, "book", chapter -> NecronomiconScreen.openChapter(BOOK, chapter),
+            entry -> NecronomiconScreen.openEntry(BOOK, ACRef.id(entry)));
         return pictures;
-    }
-
-    private static void openEntry(String entry) {
-        PatchouliAPI.get().openBookEntry(BOOK, ACRef.id(entry), 0);
-    }
-
-    private static void openChapter(String chapter) {
-        Book book = BookRegistry.INSTANCE.books.get(BOOK);
-        book.getContents().openLexiconGui(new GuiBookCategory(book, book.getContents().categories.get(ACRef.id(chapter))), false);
     }
 
     private static Gallery.Picture picture(String name, Runnable... steps) {
@@ -87,15 +86,26 @@ final class ScreenGallery {
         return new Gallery.Picture(name, WAIT, all);
     }
 
-    /** The first entry of every kind. */
+    /** The first entry of every kind of page and of every chapter of researches. */
     private static Map<String, String> entries() {
-        Map<String, String> entries = new LinkedHashMap<>();
-        Minecraft.getInstance().getResourceManager().listResources(ENTRIES, file -> file.getPath().endsWith(".json")).keySet()
-            .stream().map(ResourceLocation::getPath).sorted().forEach(path -> {
-                String entry = path.substring(ENTRIES.length() + 1, path.length() - ".json".length());
-                entries.putIfAbsent(entry.substring(0, entry.lastIndexOf('/')).replace('/', '-'), entry);
-            });
+        Map<String, String> entries = new TreeMap<>();
+        entries.put("spellbook", "information/spellbook");
+        for (NecronomiconPage page : NecronomiconPages.all()) {
+            entries.putIfAbsent(page.category().id() + "-" + page.kind().name().toLowerCase(Locale.ROOT), page.entry().getPath());
+        }
+        for (Research research : Researches.ALL) {
+            entries.putIfAbsent("research-" + research.category().id(), "research/" + research.id().getPath());
+        }
         return entries;
+    }
+
+    /** Pages of a Necronomicon, on the screen that players get or on the mod's own one. */
+    private static void book(List<Gallery.Picture> pictures, String name, Consumer<String> chapters, Consumer<String> entries) {
+        for (String chapter : List.of("information", "recipe", "research", "research/entity")) {
+            pictures.add(picture(name + "-chapter-" + chapter.replace('/', '-'), () -> chapters.accept(chapter)));
+        }
+        entries().forEach((kind, entry) -> pictures.add(picture(name + "-" + kind, () -> entries.accept(entry))));
+        for (String entry : LONG_TITLES) pictures.add(picture(name + "-" + entry.replace('/', '-'), () -> entries.accept(entry)));
     }
 
     private interface Task {

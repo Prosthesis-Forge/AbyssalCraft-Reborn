@@ -13,9 +13,9 @@
     "world.StructureStartMixin"
   ],
   "client": [
-    "client.BiomeColorMixin",
-    "client.guide.BookTitleMixin",
-    "client.guide.EntryButtonMixin"
+    "client.patchouli.BookTitleMixin",
+    "client.patchouli.EntryButtonMixin",
+    "client.BiomeColorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

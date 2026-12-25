@@ -47,7 +47,14 @@ public final class MachineItemCompat {
     public static int fluidAmount(ItemStack stack, ResourceLocation fluid) {
         if (stack.isEmpty()) return 0;
         if (stack.getItem() instanceof BucketItem bucket) {
-            return fluid.equals(BuiltInRegistries.FLUID.getKey(/*? if >=1.21 {*//*bucket.content*//*?} else {*/bucket.getFluid()/*?}*/)) ? 1000 : 0;
+            //? if >=26.4 {
+            /*Fluid held = bucket.getContent();
+            *///?} else if >=1.21 {
+            /*Fluid held = bucket.content;
+            *///?} else {
+            Fluid held = bucket.getFluid();
+            //?}
+            return fluid.equals(BuiltInRegistries.FLUID.getKey(held)) ? 1000 : 0;
         }
         //? if >=26.1 {
         /*FluidStack content = FluidUtil.getFirstStackContained(stack);

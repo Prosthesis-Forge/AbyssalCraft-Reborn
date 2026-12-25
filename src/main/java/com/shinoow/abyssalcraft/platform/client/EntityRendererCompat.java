@@ -25,6 +25,11 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 *///?}
 
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.ClientRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+*///?}
+
 //? if >=26.1 {
 /*import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 *///?} else {
@@ -67,6 +72,28 @@ public final class EntityRendererCompat {
     }
 
     public static void attach(IEventBus modBus, Consumer<Renderers> renderers) {
+        //? if >=26.4 {
+        /*modBus.addListener((RegisterEvent event) -> {
+            event.register(ClientRegistries.ENTITY_RENDERER, registry -> renderers.accept(new Renderers() {
+                @Override
+                public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
+                    registry.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+                }
+
+                @Override
+                public <T extends BlockEntity> void blockPicture(BlockEntityType<T> type, Picture<? super T> picture) {}
+            }));
+            event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, registry -> renderers.accept(new Renderers() {
+                @Override
+                public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {}
+
+                @Override
+                public <T extends BlockEntity> void blockPicture(BlockEntityType<T> type, Picture<? super T> picture) {
+                    registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), Picture.<T>ofBlock(picture));
+                }
+            }));
+        });
+        *///?} else {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> renderers.accept(new Renderers() {
             @Override
             public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
@@ -78,6 +105,7 @@ public final class EntityRendererCompat {
                 event.registerBlockEntityRenderer(type, Picture.<T>ofBlock(picture));
             }
         }));
+        //?}
         modBus.addListener((EntityRenderersEvent.AddLayers event) -> {
             for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) addArmorShells(renderer(event, type));
             for (var skin : event.getSkins()) {

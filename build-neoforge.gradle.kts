@@ -132,6 +132,15 @@ tasks {
         dependsOn("stonecutterGenerate")
     }
 
+    // Where Patchouli has no release, everything that needs it stays out: the packages called "patchouli" and
+    // their mixins.
+    if (optionalProp("deps.patchouli") == null) {
+        compileJava { exclude("**/patchouli/**") }
+        processResources {
+            filesMatching("$modId.mixins.json") { filter { line -> line.takeUnless { "patchouli" in it } } }
+        }
+    }
+
     test {
         useJUnitPlatform()
     }

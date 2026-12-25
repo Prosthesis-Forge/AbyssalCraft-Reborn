@@ -8,6 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.List;
+
 //? if <26.1 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?}
@@ -49,12 +51,17 @@ public record Canvas(GuiGraphics graphics) {
 
     /** Draws a part of a picture for screens. */
     public void picture(ResourceLocation texture, int x, int y, int u, int v, int width, int height) {
+        picture(texture, x, y, u, v, width, height, PICTURE, PICTURE);
+    }
+
+    /** Draws a part of a picture that is {@code pictureWidth} wide and {@code pictureHeight} high. */
+    public void picture(ResourceLocation texture, int x, int y, int u, int v, int width, int height, int pictureWidth, int pictureHeight) {
         //? if >=26.4 {
-        /*graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, PICTURE, PICTURE);
+        /*graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, pictureWidth, pictureHeight);
         *///?} else if >=26.1 {
-        /*graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, PICTURE, PICTURE);
+        /*graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, pictureWidth, pictureHeight);
         *///?} else {
-        graphics.blit(texture, x, y, u, v, width, height, PICTURE, PICTURE);
+        graphics.blit(texture, x, y, u, v, width, height, pictureWidth, pictureHeight);
         //?}
     }
 
@@ -111,6 +118,15 @@ public record Canvas(GuiGraphics graphics) {
         /*graphics.item(stack, x, y);
         *///?} else {
         graphics.renderItem(stack, x, y);
+        //?}
+    }
+
+    public void tooltip(List<Component> lines, int x, int y) {
+        Font font = Minecraft.getInstance().font;
+        //? if >=26.1 {
+        /*graphics.setComponentTooltipForNextFrame(font, lines, x, y);
+        *///?} else {
+        graphics.renderComponentTooltip(font, lines, x, y);
         //?}
     }
 

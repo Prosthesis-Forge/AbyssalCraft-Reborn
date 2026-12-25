@@ -78,19 +78,6 @@ public final class ResourceFiles {
         return templates;
     }
 
-    /** The entries of every Necronomicon, by book and by name. */
-    Map<String, Map<String, JsonObject>> bookEntries() {
-        Path books = generated.resolve("assets/" + ModInfo.MOD_ID + "/patchouli_books");
-        Map<String, Map<String, JsonObject>> entries = new TreeMap<>();
-        try (Stream<Path> paths = Files.list(books)) {
-            paths.forEach(book -> collect(book.resolve("en_us/entries"),
-                entries.computeIfAbsent(book.getFileName().toString(), name -> new TreeMap<>())));
-        } catch (IOException exception) {
-            throw new UncheckedIOException(exception);
-        }
-        return entries;
-    }
-
     private void collect(Path folder, Map<String, JsonObject> files) {
         if (!Files.isDirectory(folder)) return;
         try (Stream<Path> paths = Files.walk(folder)) {

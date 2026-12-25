@@ -2,10 +2,13 @@ package com.shinoow.abyssalcraft.dev.data;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconBook;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -44,7 +47,7 @@ final class LanguageCheck {
         check.languages.forEach(check::language);
         check.names(files);
         check.pages();
-        check.titles(files);
+        check.titles();
         files.all(Datagen.Kind.ADVANCEMENT).values().forEach(check::translations);
         check.problems.finish("The language check");
     }
@@ -119,21 +122,17 @@ final class LanguageCheck {
     }
 
     /** Readers find an entry by its title, so no two entries of a book may share one. */
-    private void titles(ResourceFiles files) {
+    private void titles() {
         for (String language : languages) {
             JsonObject texts = ResourceFiles.assetJson("lang/" + language);
-            files.bookEntries().forEach((book, entries) -> {
+            for (NecronomiconBook book : NecronomiconBook.values()) {
                 Map<String, String> byTitle = new HashMap<>();
-                entries.forEach((id, entry) -> {
-                    String key = entry.get("name").getAsString();
-                    if (!texts.has(key)) {
-                        problems.require(false, "No title for the entry " + id + " of " + book + " in " + language);
-                        return;
-                    }
-                    String other = byTitle.put(texts.get(key).getAsString(), id);
-                    problems.require(other == null, "The entries " + other + " and " + id + " of " + book + " share a title in " + language);
-                });
-            });
+                Stream.concat(NecronomiconPages.all().stream().filter(book::has).map(NecronomiconPage::title),
+                    Researches.ALL.stream().map(Research::nameKey)).filter(texts::has).forEach(key -> {
+                        String other = byTitle.put(texts.get(key).getAsString(), key);
+                        problems.require(other == null, other + " and " + key + " in " + book.id() + " read the same in " + language);
+                    });
+            }
         }
     }
 

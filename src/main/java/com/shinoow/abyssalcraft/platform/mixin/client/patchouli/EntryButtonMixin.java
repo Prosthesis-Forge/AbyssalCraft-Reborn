@@ -1,4 +1,4 @@
-package com.shinoow.abyssalcraft.platform.mixin.client.guide;
+package com.shinoow.abyssalcraft.platform.mixin.client.patchouli;
 
 import com.shinoow.abyssalcraft.content.guide.client.LockedPages;
 import com.shinoow.abyssalcraft.content.guide.client.PagePen;

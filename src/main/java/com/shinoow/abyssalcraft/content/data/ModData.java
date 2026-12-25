@@ -35,6 +35,7 @@ import com.shinoow.abyssalcraft.content.world.data.WorldRecipes;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
+import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.item.FurnaceFuelCompat;
@@ -57,7 +58,7 @@ public final class ModData {
         Datagen.add("Biome contents", BiomeContents::write);
         Datagen.add("Progress tree", ProgressTree::write);
         Datagen.add("Research", ResearchAdvancementData::write);
-        Datagen.add("Necronomicon", BookData::write);
+        if (Platform.HAS_PATCHOULI) Datagen.add("Necronomicon", BookData::write);
     }
 
     private static void models(Datagen.Sink sink) {

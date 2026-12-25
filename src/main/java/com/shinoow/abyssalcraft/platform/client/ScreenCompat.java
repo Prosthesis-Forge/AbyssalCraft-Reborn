@@ -11,17 +11,46 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 
 //? if >=26.1 {
-/*import net.minecraft.network.chat.FontDescription;
+/*import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.FontDescription;
 *///?}
 
 /** A screen without a menu. What it draws itself lies over the background and the buttons. */
 public abstract class ScreenCompat extends Screen {
+
+    private int mouseX;
+    private int mouseY;
 
     protected ScreenCompat(Component title) {
         super(title);
     }
 
     protected abstract void drawContents(Canvas canvas);
+
+    /** Where the mouse was when the screen was drawn. */
+    protected final int mouseX() {
+        return mouseX;
+    }
+
+    protected final int mouseY() {
+        return mouseY;
+    }
+
+    /** Whether the screen itself did something on a click. If not, its buttons get it. */
+    protected boolean onClick(boolean isLeft) {
+        return false;
+    }
+
+    /** Whether the screen itself did something when the wheel was turned. {@code up} is negative for down. */
+    protected boolean onScroll(double up) {
+        return false;
+    }
+
+    private void draw(GuiGraphics graphics, int mouseX, int mouseY) {
+        this.mouseX = mouseX;
+        this.mouseY = mouseY;
+        drawContents(new Canvas(graphics));
+    }
 
     /** The open screen, or {@code null} in the world. */
     @Nullable
@@ -50,13 +79,23 @@ public abstract class ScreenCompat extends Screen {
     /*@Override
     public final void extractRenderState(GuiGraphics graphics) {
         super.extractRenderState(graphics);
-        drawContents(new Canvas(graphics));
+        draw(graphics, graphics.mouseX(), graphics.mouseY());
+    }
+
+    @Override
+    public final boolean mouseClicked(MouseButtonEvent event, boolean isDouble) {
+        return onClick(event.isLeftMouse()) || super.mouseClicked(event, isDouble);
     }
     *///?} else if >=26.1 {
     /*@Override
     public final void extractRenderState(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        drawContents(new Canvas(graphics));
+        draw(graphics, mouseX, mouseY);
+    }
+
+    @Override
+    public final boolean mouseClicked(MouseButtonEvent event, boolean isDouble) {
+        return onClick(event.button() == 0) || super.mouseClicked(event, isDouble);
     }
     *///?} else {
     @Override
@@ -65,7 +104,17 @@ public abstract class ScreenCompat extends Screen {
         renderBackground(graphics);
         //?}
         super.render(graphics, mouseX, mouseY, partialTick);
-        drawContents(new Canvas(graphics));
+        draw(graphics, mouseX, mouseY);
+    }
+
+    @Override
+    public final boolean mouseClicked(double mouseX, double mouseY, int button) {
+        return onClick(button == 0) || super.mouseClicked(mouseX, mouseY, button);
     }
     //?}
+
+    @Override
+    public final boolean mouseScrolled(double mouseX, double mouseY, /*? if >=1.21 {*//*double right, *//*?}*/double up) {
+        return onScroll(up) || super.mouseScrolled(mouseX, mouseY, /*? if >=1.21 {*//*right, *//*?}*/up);
+    }
 }
