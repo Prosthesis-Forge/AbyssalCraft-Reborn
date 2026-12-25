@@ -17,7 +17,7 @@ public final class DarklandsGloom {
     private DarklandsGloom() {}
 
     public static void tick(ServerPlayer player) {
-        if (player.getRandom().nextInt(CHANCE) != 0 || !ACConfig.darkness.get() || hasHelmet(player)
+        if (player.getRandom().nextInt(CHANCE) != 0 || !ACConfig.darkness.get() || player.isSpectator() || hasHelmet(player)
             || !player.level().getBiome(player.blockPosition()).is(ACBiomes.IS_DARKLANDS)) return;
         player.addEffect(MobEffectCompat.vanillaEffect(MobEffects.BLINDNESS, 100, 0));
     }
