@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.datagen;
 
+import com.google.common.hash.Hashing;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -10,6 +11,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -123,6 +126,9 @@ public final class Datagen {
 
         /** Writes a hand-written file in the form of the running version, which replaces the source. */
         void converted(String path, JsonElement json);
+
+        /** The same for a file that is no text. */
+        void converted(String path, byte[] bytes);
 
         /** The registries of the data run. */
         HolderLookup.Provider registries();
@@ -395,6 +401,9 @@ public final class Datagen {
 
     /** Hooks the generators into the data run; {@code generators} adds them. */
     public static void attach(IEventBus modBus, Runnable generators) {
+        //? if >=1.21 {
+        /*add("Structure templates", CurrentTemplates::write);
+        *///?}
         //? if >=26.1 {
         /*add("Hand-written data", HandWrittenData::write);
         modBus.addListener((GatherDataEvent.Client event) -> {
@@ -434,6 +443,16 @@ public final class Datagen {
                         @Override
                         public void converted(String path, JsonElement json) {
                             write(path, json);
+                        }
+
+                        @Override
+                        public void converted(String path, byte[] bytes) {
+                            WRITTEN.add(path);
+                            try {
+                                cache.writeIfNeeded(output.resolve(path), bytes, Hashing.sha256().hashBytes(bytes));
+                            } catch (IOException exception) {
+                                throw new UncheckedIOException(exception);
+                            }
                         }
 
                         private void write(String path, JsonElement json) {

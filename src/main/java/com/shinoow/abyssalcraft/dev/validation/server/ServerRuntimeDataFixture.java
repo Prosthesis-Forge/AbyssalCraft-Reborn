@@ -47,6 +47,8 @@ public final class ServerRuntimeDataFixture {
         }
         runCreativeTabs(level);
         runChestLoot(level);
+        List<ResourceLocation> old = LevelDevCompat.oldTemplates(server);
+        require(old.isEmpty(), "the game has to upgrade structure templates while it runs: " + old);
         for (String fuel : new String[] {"methane", "abyssalnite_ore", "abyssal_abyssalnite_ore", "dreadlands_abyssalnite_ore"}) {
             require(LevelDevCompat.isFuel(level, new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id(fuel)))), fuel + " does not burn");
         }
