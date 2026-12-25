@@ -1,8 +1,7 @@
 package com.shinoow.abyssalcraft.platform.item;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
-
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -64,14 +63,14 @@ public final class EnchantmentDataCompat {
     }
 
     public static ItemStack apply(ItemStack target, Map<ResourceLocation, Integer> enchantments,
-                                  RegistryAccess registries) {
+                                  HolderLookup.Provider registries) {
         ItemStack result = target.is(Items.BOOK) ? new ItemStack(Items.ENCHANTED_BOOK) : target.copy();
         //? if >=1.21 {
-        /*var registry = registries.registryOrThrow(Registries.ENCHANTMENT);
+        /*var registry = registries.lookupOrThrow(Registries.ENCHANTMENT);
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
         for (Map.Entry<ResourceLocation, Integer> entry : enchantments.entrySet()) {
             ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT, entry.getKey());
-            mutable.set(registry.getHolderOrThrow(key), entry.getValue());
+            mutable.set(registry.getOrThrow(key), entry.getValue());
         }
         EnchantmentHelper.setEnchantments(result, mutable.toImmutable());
         *///?} else {

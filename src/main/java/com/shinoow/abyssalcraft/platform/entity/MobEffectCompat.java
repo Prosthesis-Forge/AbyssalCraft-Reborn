@@ -8,6 +8,10 @@ import net.minecraft.world.entity.LivingEntity;
 
 import java.util.function.Supplier;
 
+//? if >=26.1 {
+/*import net.minecraft.server.level.ServerLevel;
+*///?}
+
 /** Effects, and creating, reading and removing them. */
 public final class MobEffectCompat {
 
@@ -39,7 +43,7 @@ public final class MobEffectCompat {
         }
         //?} else {
         /*@Override
-        public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+        public boolean applyEffectTick(/^? if >=26.1 {^//^ServerLevel level, ^//^?}^/LivingEntity entity, int amplifier) {
             tick.apply(entity, amplifier);
             return true;
         }

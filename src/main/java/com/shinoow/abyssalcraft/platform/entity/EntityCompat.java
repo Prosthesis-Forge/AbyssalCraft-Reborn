@@ -11,12 +11,12 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.UUID;
 import java.util.function.Predicate;
 
 //? if >=26.1 {
 /*import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 *///?}
 
 /** What entities do under another name in another Minecraft version. */
@@ -50,7 +50,7 @@ public final class EntityCompat {
 
     /** The bar over the screen that shows how a boss is doing. It darkens the sky. */
     public static ServerBossEvent bossBar(Component name) {
-        ServerBossEvent bar = new ServerBossEvent(/*? if >=26.1 {*//*Mth.createInsecureUUID(), *//*?}*/name,
+        ServerBossEvent bar = new ServerBossEvent(/*? if >=26.1 {*//*UUID.randomUUID(), *//*?}*/name,
             BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
         bar.setDarkenScreen(true);
         return bar;

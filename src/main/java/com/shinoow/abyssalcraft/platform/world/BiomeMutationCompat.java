@@ -37,10 +37,10 @@ public final class BiomeMutationCompat {
             ResourceKey<Biome> target = mapping.apply(key);
             if (target == key) return current;
             changed[0] = true;
-            return registry.getHolderOrThrow(target);
+            return RegistryCompat.holder(registry, target);
         }, level.getChunkSource().randomState().sampler());
         if (changed[0]) {
-            chunk.setUnsaved(true);
+            chunk./*? if >=26.1 {*//*markUnsaved()*//*?} else {*/setUnsaved(true)/*?}*/;
             level.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));
         }
         return changed[0];

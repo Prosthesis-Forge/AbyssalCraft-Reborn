@@ -1679,6 +1679,3 @@
 "abyssalcraft:particles/blue_flame.json","蓝焰粒子","粒子定义"
 "abyssalcraft:particles/pe_stream.json","潜能流粒子","粒子定义"
 "abyssalcraft:font/aklo.json","阿克洛字体","字体定义"
-"abyssalcraft:shaders/core/rendertype_line.json","线条渲染着色器配置","着色器配置"
-"abyssalcraft:shaders/core/rendertype_line.vsh","线条渲染顶点着色器","顶点着色器"
-"abyssalcraft:shaders/core/rendertype_line.fsh","线条渲染片元着色器","片元着色器"

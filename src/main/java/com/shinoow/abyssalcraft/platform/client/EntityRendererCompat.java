@@ -1,110 +1,113 @@
 package com.shinoow.abyssalcraft.platform.client;
 
-import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
+import java.util.function.Predicate;
 
 //? if forge {
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 *///?}
 
-/** Registers entity renderers, model layers and the layers added to the player renderer. */
+//? if >=26.1 {
+/*import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+*///?} else {
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+//?}
+
+/** Registers the renderers of entities and block entities, and what is drawn on players and other wearers of armor. */
 public final class EntityRendererCompat {
+
+    /** Takes the renderers. */
+    public interface Renderers {
+
+        <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider);
+
+        <T extends BlockEntity> void blockPicture(BlockEntityType<T> type, Picture<? super T> picture);
+
+        default <T extends Entity> void picture(EntityType<T> type, float shadow, Picture<? super T> picture) {
+            register(type, Picture.<T>ofEntity(shadow, picture));
+        }
+    }
+
+    private static final List<Picture<AbstractClientPlayer>> ON_PLAYER_HEADS = new ArrayList<>();
+    private static final List<HumanoidLayers.ArmorShell> ARMOR_SHELLS = new ArrayList<>();
 
     private EntityRendererCompat() {}
 
-    /** Entity-renderer sink. */
-    public interface Renderers {
-        <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider);
-
-        /** BlockEntity-renderer sink: registered in the same {@code RegisterRenderers} event. */
-        <T extends BlockEntity> void registerBlockEntity(BlockEntityType<T> type,
-                                                         BlockEntityRendererProvider<T> provider);
+    /** Queues something that players have on their heads, in the space of the vanilla model. */
+    public static void queueOnPlayerHeads(Picture<AbstractClientPlayer> picture) {
+        ON_PLAYER_HEADS.add(picture);
     }
 
-    /** Loader-neutral model-layer sink. */
-    public interface Layers {
-        void register(ModelLayerLocation location, Supplier<LayerDefinition> definition);
+    /**
+     * Queues a second, thicker layer that some armor has on everyone who can wear it.
+     *
+     * @param legs the texture of the leggings
+     * @param rest the texture of the other pieces
+     */
+    public static void queueArmorShell(Predicate<ItemStack> worn, ResourceLocation legs, ResourceLocation rest) {
+        ARMOR_SHELLS.add(new HumanoidLayers.ArmorShell(worn, legs, rest));
     }
 
-    /** Loader-neutral access to the default + slim player renderers during AddLayers. */
-    public interface LayerTargets {
-        void forEachPlayer(PlayerLayerConsumer consumer);
+    public static void attach(IEventBus modBus, Consumer<Renderers> renderers) {
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> renderers.accept(new Renderers() {
+            @Override
+            public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
+                event.registerEntityRenderer(type, provider);
+            }
 
-        void forHumanoid(EntityType<?> type, HumanoidLayerConsumer consumer);
+            @Override
+            public <T extends BlockEntity> void blockPicture(BlockEntityType<T> type, Picture<? super T> picture) {
+                event.registerBlockEntityRenderer(type, Picture.<T>ofBlock(picture));
+            }
+        }));
+        modBus.addListener((EntityRenderersEvent.AddLayers event) -> {
+            for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) addArmorShells(renderer(event, type));
+            for (var skin : event.getSkins()) {
+                //? if >=26.1 {
+                /*var renderer = event.getPlayerRenderer(skin);
+                if (renderer == null) continue;
+                addArmorShells(renderer);
+                renderer.addLayer(new HumanoidLayers.OnHead(renderer));
+                *///?} else {
+                if (!(event.getSkin(skin) instanceof PlayerRenderer renderer)) continue;
+                addArmorShells(renderer);
+                ON_PLAYER_HEADS.forEach(picture -> renderer.addLayer(new HumanoidLayers.OnHead(renderer, picture)));
+                //?}
+            }
+        });
+        //? if >=26.1 {
+        /*modBus.addListener((RegisterRenderStateModifiersEvent event) -> ON_PLAYER_HEADS.forEach(picture ->
+            event.registerAvatarEntityModifier(HumanoidLayers.drawOnHead(picture))));
+        *///?}
     }
 
-    @FunctionalInterface
-    public interface PlayerLayerConsumer {
-        void accept(PlayerRenderer renderer, EntityModelSet models);
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static Object renderer(EntityRenderersEvent.AddLayers event, EntityType type) {
+        return event.getRenderer(type);
     }
 
-    @FunctionalInterface
-    public interface HumanoidLayerConsumer {
-        void accept(LivingEntityRenderer<?, ?> renderer, EntityModelSet models);
-    }
-
-    /** The callbacks fire inside the matching {@code EntityRenderersEvent} (registry frozen) with a sink. */
-    public static void attach(IEventBus modBus, Consumer<Renderers> renderers, Consumer<Layers> layers,
-                              Consumer<LayerTargets> layerTargets) {
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
-            renderers.accept(new Renderers() {
-                @Override
-                public <T extends Entity> void register(EntityType<? extends T> type,
-                                                        EntityRendererProvider<T> provider) {
-                    event.registerEntityRenderer(type, provider);
-                }
-
-                @Override
-                public <T extends BlockEntity> void registerBlockEntity(BlockEntityType<T> type,
-                                                                        BlockEntityRendererProvider<T> provider) {
-                    event.registerBlockEntityRenderer(type, provider);
-                }
-            }));
-        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
-            layers.accept(event::registerLayerDefinition));
-        modBus.addListener((EntityRenderersEvent.AddLayers event) ->
-            layerTargets.accept(new LayerTargets() {
-                @Override
-                public void forEachPlayer(PlayerLayerConsumer consumer) {
-                //? if forge {
-                    for (String skin : event.getSkins()) {
-                        if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
-                            consumer.accept(renderer, event.getEntityModels());
-                        }
-                    }
-                //?} else {
-                    /*for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
-                        if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
-                            consumer.accept(renderer, event.getEntityModels());
-                        }
-                    }
-                    *///?}
-                }
-
-                @Override
-                @SuppressWarnings({"rawtypes", "unchecked"})
-                public void forHumanoid(EntityType<?> type, HumanoidLayerConsumer consumer) {
-                    Object renderer = event.getRenderer((EntityType) type);
-                    if (renderer instanceof LivingEntityRenderer<?, ?> livingRenderer) {
-                        consumer.accept(livingRenderer, event.getEntityModels());
-                    }
-                }
-            }));
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static void addArmorShells(Object renderer) {
+        if (renderer instanceof LivingEntityRenderer living && living.getModel() instanceof HumanoidModel) {
+            ARMOR_SHELLS.forEach(shell -> living.addLayer(new HumanoidLayers.Shell(living, shell)));
+        }
     }
 }

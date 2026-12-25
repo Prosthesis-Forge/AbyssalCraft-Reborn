@@ -13,38 +13,26 @@ import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import com.shinoow.abyssalcraft.content.tablet.TabletItems;
 import com.shinoow.abyssalcraft.content.transfer.SpiritTabletStorage;
 import com.shinoow.abyssalcraft.content.transfer.TransferContent;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import net.minecraft.client.renderer.item.ItemProperties;
+import com.shinoow.abyssalcraft.platform.client.ItemPropertyCompat;
+
+import java.util.function.Supplier;
 
 /** The properties that item models choose between. */
-public final class ClientItemProperties {
+final class ClientItemProperties {
 
     private ClientItemProperties() {}
 
-    public static void register() {
-        for (var scroll : ScrollItems.ALL) {
-            ItemProperties.register(scroll.get(), ACRef.id("inscribed"),
-                (stack, level, entity, seed) -> ScrollItem.spell(stack) == null ? 0.0F : 1.0F);
-        }
-        ItemProperties.register(TabletItems.STONE_TABLET.get(), ACRef.id("cursed"),
-            (stack, level, entity, seed) -> StoneTabletStorage.isCursed(stack) ? 1.0F : 0.0F);
-        var content = ACRef.id("content");
-        ItemProperties.register(FoodItems.CORALIUM_ANTIDOTE.get(), content,
-            (stack, level, entity, seed) -> AntidoteItem.visualContent(stack));
-        ItemProperties.register(FoodItems.DREAD_ANTIDOTE.get(), content,
-            (stack, level, entity, seed) -> AntidoteItem.visualContent(stack));
-        ItemProperties.register(RitualItems.INTERDIMENSIONAL_CAGE.get(), ACRef.id("captured"),
-            (stack, level, entity, seed) -> InterdimensionalCageItem.hasCreature(stack) ? 1.0F : 0.0F);
-        ItemProperties.register(SoulReaperItems.SOUL_REAPER_BLADE.get(), ACRef.id("level"),
-            (stack, level, entity, seed) -> soulReaperLevel(SoulReaperItem.souls(stack)));
-        ItemProperties.register(TransferContent.SPIRIT_TABLET.get(), ACRef.id("mode"),
-            (stack, level, entity, seed) -> SpiritTabletStorage.mode(stack).ordinal() / 2.0F);
-        ItemProperties.register(ToolItems.CORALIUM_LONGBOW.get(), ACRef.vanilla("pull"),
-            (stack, level, entity, seed) -> entity != null && entity.getUseItem() == stack
-                ? entity.getTicksUsingItem() / 20.0F : 0.0F);
-        ItemProperties.register(ToolItems.CORALIUM_LONGBOW.get(), ACRef.vanilla("pulling"),
-            (stack, level, entity, seed) -> entity != null && entity.isUsingItem()
-                && entity.getUseItem() == stack ? 1.0F : 0.0F);
+    @SuppressWarnings("unchecked")
+    static void queue() {
+        ItemPropertyCompat.queue("inscribed", stack -> ScrollItem.spell(stack) == null ? 0.0F : 1.0F,
+            ScrollItems.ALL.toArray(Supplier[]::new));
+        ItemPropertyCompat.queue("cursed", stack -> StoneTabletStorage.isCursed(stack) ? 1.0F : 0.0F, TabletItems.STONE_TABLET);
+        ItemPropertyCompat.queue("content", AntidoteItem::visualContent, FoodItems.CORALIUM_ANTIDOTE, FoodItems.DREAD_ANTIDOTE);
+        ItemPropertyCompat.queue("captured", stack -> InterdimensionalCageItem.hasCreature(stack) ? 1.0F : 0.0F,
+            RitualItems.INTERDIMENSIONAL_CAGE);
+        ItemPropertyCompat.queue("level", stack -> soulReaperLevel(SoulReaperItem.souls(stack)), SoulReaperItems.SOUL_REAPER_BLADE);
+        ItemPropertyCompat.queue("mode", stack -> SpiritTabletStorage.mode(stack).ordinal() / 2.0F, TransferContent.SPIRIT_TABLET);
+        ItemPropertyCompat.queueBow(ToolItems.CORALIUM_LONGBOW);
     }
 
     private static float soulReaperLevel(int souls) {

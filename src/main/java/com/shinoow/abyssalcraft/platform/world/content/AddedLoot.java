@@ -18,6 +18,11 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 /*import com.mojang.serialization.MapCodec;
 *///?}
 
+//? if >=26.4 {
+/*import net.minecraft.core.Holder;
+import java.util.Optional;
+*///?}
+
 //? if forge {
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.common.loot.LootModifier;
@@ -51,8 +56,9 @@ public final class AddedLoot extends LootModifier {
 
     private final ResourceLocation table;
 
-    private AddedLoot(LootItemCondition[] conditions, ResourceLocation table) {
-        super(conditions);
+    private AddedLoot(/*? if >=26.4 {*//*Optional<Holder<LootItemCondition>>*//*?} else {*/LootItemCondition[]/*?}*/ conditions,
+                      /*? if >=26.1 {*//*int priority, *//*?}*/ResourceLocation table) {
+        super(conditions/*? if >=26.1 {*//*, priority*//*?}*/);
         this.table = table;
     }
 
@@ -62,7 +68,8 @@ public final class AddedLoot extends LootModifier {
         //? if forge {
         LootTable added = context.getResolver().getLootTable(table);
         //?} else {
-        /*LootTable added = context.getResolver().get(Registries.LOOT_TABLE, ResourceKey.create(Registries.LOOT_TABLE, table))
+        /*ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, table);
+        LootTable added = context.getResolver().get(/^? if <26.1 {^/Registries.LOOT_TABLE, /^?}^/key)
             .map(holder -> holder.value()).orElse(LootTable.EMPTY);
         *///?}
         added.getRandomItemsRaw(context, LootTable.createStackSplitter(context.getLevel(), loot::add));

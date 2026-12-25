@@ -2,27 +2,25 @@ package com.shinoow.abyssalcraft.platform;
 
 import com.shinoow.abyssalcraft.AbyssalCraft;
 import com.shinoow.abyssalcraft.client.AbyssalCraftClient;
-import com.shinoow.abyssalcraft.client.ClientItemProperties;
 import com.shinoow.abyssalcraft.client.render.ACEntityRenderers;
 import com.shinoow.abyssalcraft.content.ModRegistries;
 import com.shinoow.abyssalcraft.content.creature.NaturalSpawns;
 import com.shinoow.abyssalcraft.content.data.ModData;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
-import com.shinoow.abyssalcraft.content.world.client.ACDimensionEffects;
+import com.shinoow.abyssalcraft.content.world.client.DimensionScenery;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.dev.data.SelfTests;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
-import com.shinoow.abyssalcraft.platform.client.ClientColorCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
-import com.shinoow.abyssalcraft.platform.client.ClientItemPropertiesCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
-import com.shinoow.abyssalcraft.platform.client.LineRenderCompat;
+import com.shinoow.abyssalcraft.platform.client.ItemPropertyCompat;
 import com.shinoow.abyssalcraft.platform.client.ParticleCompat;
+import com.shinoow.abyssalcraft.platform.client.TintCompat;
 import com.shinoow.abyssalcraft.platform.compat.IMCCompat;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
@@ -30,7 +28,6 @@ import com.shinoow.abyssalcraft.platform.creature.SpawnPool;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.dev.WorldgenServerValidationCompat;
 import com.shinoow.abyssalcraft.platform.equipment.EnchantmentCompat;
-import com.shinoow.abyssalcraft.platform.equipment.client.ArmorClientCompat;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 import com.shinoow.abyssalcraft.platform.fluid.client.FluidRenderCompat;
 import com.shinoow.abyssalcraft.platform.hooks.GameHooksCompat;
@@ -41,7 +38,7 @@ import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import com.shinoow.abyssalcraft.platform.ritual.RitualTaskCompat;
 import com.shinoow.abyssalcraft.platform.world.DimensionLoadingCompat;
 import com.shinoow.abyssalcraft.platform.world.content.DarklandsWorldgenCompat;
-import com.shinoow.abyssalcraft.platform.world.content.client.DimensionEffectsCompat;
+import com.shinoow.abyssalcraft.platform.world.content.client.SceneryCompat;
 
 //? if forge {
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -94,15 +91,12 @@ public final class ModEntrypoint {
         });
         if (Platform.isPhysicalClient()) {
             AbyssalCraftClient.init();
-            ClientItemPropertiesCompat.attach(modBus, ClientItemProperties::register);
+            ItemPropertyCompat.attach(modBus);
             ClientScreenCompat.attach(modBus);
-            ClientColorCompat.attach(modBus);
-            ArmorClientCompat.attach(modBus);
-            EntityRendererCompat.attach(modBus, ACEntityRenderers::registerRenderers,
-                ACEntityRenderers::registerLayers, ACEntityRenderers::registerPlayerLayers);
-            DimensionEffectsCompat.attach(modBus, ACDimensionEffects::register);
+            TintCompat.attach(modBus);
+            EntityRendererCompat.attach(modBus, ACEntityRenderers::register);
+            SceneryCompat.attach(modBus, DimensionScenery.all());
             ParticleCompat.attach(modBus, AbyssalCraftClient::registerParticles);
-            LineRenderCompat.attach(modBus);
             FluidRenderCompat.attach(modBus);
             ClientHooksCompat.attach(modBus);
         }

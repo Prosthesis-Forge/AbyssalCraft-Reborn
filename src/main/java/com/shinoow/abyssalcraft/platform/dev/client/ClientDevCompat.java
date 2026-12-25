@@ -1,24 +1,31 @@
 package com.shinoow.abyssalcraft.platform.dev.client;
 
-import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
+
+//? if >=26.1 {
+/*import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+*///?} else {
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.world.level.GameRules;
+//?}
 
 /** What the development tools need from the client. */
 public final class ClientDevCompat {
@@ -28,10 +35,15 @@ public final class ClientDevCompat {
     /** Creates a creative world and joins it. */
     public static void createWorld(String name, ResourceKey<WorldPreset> preset) {
         Minecraft minecraft = Minecraft.getInstance();
+        //? if >=26.1 {
+        /*LevelSettings settings = new LevelSettings(name, GameType.CREATIVE,
+            new LevelSettings.DifficultySettings(Difficulty.NORMAL, false, false), true, WorldDataConfiguration.DEFAULT);
+        *///?} else {
         LevelSettings settings = new LevelSettings(name, GameType.CREATIVE, false, Difficulty.NORMAL, true,
             new GameRules(), WorldDataConfiguration.DEFAULT);
+        //?}
         minecraft.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(0L, true, false),
-            registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(preset)
+            registries -> registries.lookup(Registries.WORLD_PRESET).orElseThrow().getOrThrow(preset)
                 .value().createWorldDimensions()/*? if >=1.21 {*//*, minecraft.screen*//*?}*/);
     }
 
@@ -44,6 +56,13 @@ public final class ClientDevCompat {
 
     /** Draws an entity on a screen with its feet at the given place. */
     public static void draw(Canvas canvas, Entity entity, int x, int y, float pixelsPerBlock, float pitch) {
+        //? if >=26.1 {
+        /*EntityRenderState state = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity).createRenderState(entity, 1.0F);
+        state.shadowPieces.clear();
+        int reach = Math.round(pixelsPerBlock * 2.0F * Math.max(entity.getBbHeight(), entity.getBbWidth()));
+        Quaternionf turn = new Quaternionf().rotateZ((float) Math.PI).rotateX((float) Math.toRadians(pitch));
+        canvas.graphics().entity(state, pixelsPerBlock, new Vector3f(), turn, null, x - reach, y - reach, x + reach, y + reach);
+        *///?} else {
         GuiGraphics graphics = canvas.graphics();
         PoseStack poseStack = graphics.pose();
         poseStack.pushPose();
@@ -65,5 +84,6 @@ public final class ClientDevCompat {
         dispatcher.setRenderShadow(true);
         poseStack.popPose();
         Lighting.setupFor3DItems();
+        //?}
     }
 }

@@ -31,7 +31,7 @@ public final class PatchouliActionComponent extends PageComponentCompat {
         if (!"spellbook".equals(action)) return;
         boolean hovered = context.isAreaHovered(mouseX, mouseY, x, y, 100, 18);
         canvas.fill(x, y, x + 100, y + 18, hovered ? 0xB0705040 : 0x90604030);
-        canvas.centered(Component.translatable("container.abyssalcraft.spellbook").withStyle(context.getFont()),
+        canvas.centered(Component.translatable("container.abyssalcraft.spellbook").withStyle(font(context)),
             x + 50, y + 5, hovered ? 0xFFF2CF : 0xE8D8B0);
     }
 
@@ -44,14 +44,10 @@ public final class PatchouliActionComponent extends PageComponentCompat {
     }
 
     @Override
-    public boolean mouseClicked(IComponentRenderContext context, double mouseX, double mouseY,
-                                int mouseButton) {
-        if (mouseButton == 0 && "spellbook".equals(action)
-            && context.isAreaHovered((int) mouseX, (int) mouseY, x, y, 100, 18)) {
-            ACNetwork.sendToServer(new OpenSpellbookMessage());
-            return true;
-        }
-        return false;
+    protected boolean click(IComponentRenderContext context, int mouseX, int mouseY) {
+        if (!"spellbook".equals(action) || !context.isAreaHovered(mouseX, mouseY, x, y, 100, 18)) return false;
+        ACNetwork.sendToServer(new OpenSpellbookMessage());
+        return true;
     }
 
     @Override

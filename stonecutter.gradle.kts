@@ -61,7 +61,7 @@ stonecutter parameters {
             "hurtingprojectile.LargeFireball", "hurtingprojectile.WitherSkull")
         val model = "net.minecraft.client.model"
         moved(model, model, "animal.chicken.ChickenModel", "animal.cow.CowModel", "animal.pig.PigModel", "animal.sheep.SheepFurModel",
-            "animal.sheep.SheepModel", "animal.squid.SquidModel", "object.armorstand.ArmorStandArmorModel", "player.PlayerModel")
+            "animal.sheep.SheepModel", "animal.squid.SquidModel", "monster.zombie.ZombieModel", "player.PlayerModel")
         moved("net.minecraft.client.renderer", "net.minecraft.client.renderer", "rendertype.RenderType")
         moved("net.minecraft.world.level", "net.minecraft.world.level", "gamerules.GameRules")
         moved("net.minecraft", "net.minecraft.util", "Util")
@@ -69,6 +69,7 @@ stonecutter parameters {
         moved("$gecko.animatable", "com.geckolib.animatable", "GeoEntity", "GeoItem", "SingletonGeoAnimatable")
         moved("$gecko.animatable.client", "com.geckolib.animatable.client", "GeoRenderProvider")
         geckoLib.forEach { (first, second, third) -> replace("$gecko.${if (movedOnce) second else first};", "com.geckolib.$third;") }
+        moved("$gecko.cache.object", "com.geckolib.cache.model", "BakedGeoModel", "GeoBone")
         moved("$gecko.model", "com.geckolib.model", "GeoModel")
         moved("$gecko.renderer", "com.geckolib.renderer", "GeoArmorRenderer", "GeoEntityRenderer", "GeoObjectRenderer", "base.GeoRenderer")
         moved("$gecko.renderer.layer", "com.geckolib.renderer.layer", "GeoRenderLayer")

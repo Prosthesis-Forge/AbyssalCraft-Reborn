@@ -56,7 +56,7 @@ public final class MobSpawnCompat {
 
     /** Takes a dying entity out of the world as soon as the game has dropped its loot. */
     public static void vanish(ServerLevel level, Entity entity) {
-        level.getServer().tell(new TickTask(level.getServer().getTickCount(), entity::discard));
+        level.getServer()./*? if >=26.1 {*//*schedule*//*?} else {*/tell/*?}*/(new TickTask(level.getServer().getTickCount(), entity::discard));
     }
 
     /** Spawns a creature at a free place at most 16 blocks away. */

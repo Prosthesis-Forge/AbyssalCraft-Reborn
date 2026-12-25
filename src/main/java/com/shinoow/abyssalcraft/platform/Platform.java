@@ -18,7 +18,7 @@ public final class Platform {
      * names a client class outside a client package must be inside an {@code if} with this condition.
      */
     public static boolean isPhysicalClient() {
-        return FMLEnvironment.dist.isClient();
+        return FMLEnvironment./*? if >=26.1 {*//*getDist()*//*?} else {*/dist/*?}*/.isClient();
     }
 
     public static boolean isModLoaded(String modId) {

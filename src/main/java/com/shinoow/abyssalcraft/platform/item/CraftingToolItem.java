@@ -36,10 +36,10 @@ public class CraftingToolItem extends Item {
         left.setDamageValue(stack.getDamageValue() + 1);
         return left;
     }
-    //?}
 
     @Override
     public boolean isEnchantable(ItemStack stack) {
         return false;
     }
+    //?}
 }

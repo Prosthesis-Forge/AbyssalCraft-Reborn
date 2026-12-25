@@ -102,11 +102,11 @@ public final class ItemDataCompat {
         return isSame(firstRepaired, secondRepaired);
     }
 
-    /** The data itself, not a copy: only for reading. */
+    /** Only for reading, because it can be the data itself. */
     private static CompoundTag view(ItemStack stack) {
         //? if >=1.21 {
         /*CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? NONE : data.getUnsafe();
+        return data == null ? NONE : data./^? if >=26.1 {^//^copyTag^//^?} else {^/getUnsafe/^?}^/();
         *///?} else {
         CompoundTag tag = stack.getTag();
         return tag == null ? NONE : tag;

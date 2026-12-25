@@ -156,12 +156,12 @@ public final class ArmorCompat {
         //? if forge {
         @Override
         public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-            if (Platform.isPhysicalClient()) consumer.accept(ArmorClientCompat.samuraiExtension());
+            if (Platform.isPhysicalClient()) consumer.accept(ArmorClientCompat.samurai());
         }
         //?} else {
         /*@Override
         public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
-            if (Platform.isPhysicalClient()) consumer.accept(ArmorClientCompat.samuraiGeoProvider());
+            if (Platform.isPhysicalClient()) consumer.accept(ArmorClientCompat.samurai());
         }
         *///?}
 

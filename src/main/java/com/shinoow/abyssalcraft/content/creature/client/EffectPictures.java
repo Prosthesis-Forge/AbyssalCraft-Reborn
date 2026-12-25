@@ -1,0 +1,155 @@
+package com.shinoow.abyssalcraft.content.creature.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
+import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
+import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.content.creature.misc.PrimedODB;
+import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
+import com.shinoow.abyssalcraft.core.client.ClientColors;
+import com.shinoow.abyssalcraft.core.world.DimensionData;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
+import com.shinoow.abyssalcraft.platform.client.Picture;
+import com.shinoow.abyssalcraft.platform.client.VanillaSkins;
+import com.shinoow.abyssalcraft.platform.client.WorldCanvas;
+import net.minecraft.client.renderer.entity.ItemEntityRenderer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+
+import java.util.function.Supplier;
+
+/** What portals, black holes, bombs, projectiles and other entities look like that are no creatures. */
+public final class EffectPictures {
+
+    private static final ResourceLocation BLACK_HOLE = ACRef.id("textures/model/black_hole.png");
+    private static final ResourceLocation PORTAL = ACRef.id("textures/model/portal.png");
+    /** Large effects grow to their full size within this many ticks. */
+    private static final float APPEARING = 30.0F;
+    private static final float TENTACLE_SCALE = 2.4F;
+
+    private EffectPictures() {}
+
+    public static void register(EntityRendererCompat.Renderers renderers) {
+        renderers.picture(MiscEntities.BLACK_HOLE.get(), 0.0F, EffectPictures::blackHole);
+        renderers.picture(MiscEntities.IMPLOSION.get(), 0.0F, EffectPictures::implosion);
+        renderers.picture(MiscEntities.PORTAL.get(), 0.0F, EffectPictures::portal);
+        renderers.picture(MiscEntities.SINGLE_PORTAL.get(), 0.0F, EffectPictures::portal);
+        renderers.picture(MiscEntities.POWERSTONE_TRACKER.get(), 0.0F, flat("powerstone_tracker", 0.5F));
+        renderers.picture(MiscEntities.COMPASS_TENTACLE.get(), 0.25F, (tentacle, partialTick, canvas) -> {
+            canvas.pose().mulPose(Axis.YP.rotationDegrees(-tentacle.getYRot()));
+            canvas.pose().scale(TENTACLE_SCALE, TENTACLE_SCALE, TENTACLE_SCALE);
+            DreadTentacle.COMPASS.draw(canvas, tentacle, partialTick);
+        });
+        renderers.register(MiscEntities.SPIRIT_ITEM.get(), ItemEntityRenderer::new);
+        renderers.register(MiscEntities.GATEKEEPER_ESSENCE.get(), ItemEntityRenderer::new);
+        renderers.register(ProjectileEntities.CORALIUM_ARROW.get(), VanillaSkins.arrow(ACRef.id("textures/model/corarrow.png")));
+        renderers.picture(ProjectileEntities.ACID_PROJECTILE.get(), 0.0F, flat("coralium_fireball", 0.75F));
+        renderers.picture(ProjectileEntities.DREADED_CHARGE.get(), 0.0F, flat("dreaded_fireball", 2.0F));
+        renderers.picture(ProjectileEntities.DREAD_SLUG.get(), 0.0F,
+            thrown(BuiltInRegistries.ITEM.get(ACRef.id("dread_fragment"))));
+        renderers.picture(ProjectileEntities.INK_PROJECTILE.get(), 0.0F, thrown(Items.INK_SAC));
+    }
+
+    private static float age(Entity entity, float partialTick) {
+        return entity.tickCount + partialTick;
+    }
+
+    private static void toMiddle(Entity entity, WorldCanvas canvas) {
+        canvas.pose().translate(0.0F, entity.getBbHeight() * 0.5F, 0.0F);
+    }
+
+    /** A texture that always faces the viewer. */
+    private static Picture<Entity> flat(String texture, float size) {
+        ResourceLocation id = ACRef.id("textures/model/" + texture + ".png");
+        return (entity, partialTick, canvas) -> {
+            toMiddle(entity, canvas);
+            canvas.faceCamera();
+            canvas.pose().scale(size, size, size);
+            canvas.picture(id, canvas.light(), WorldCanvas.WHITE);
+        };
+    }
+
+    /** An item that always faces the viewer. */
+    private static Picture<Entity> thrown(Item item) {
+        ItemStack stack = item.getDefaultInstance();
+        return (entity, partialTick, canvas) -> {
+            toMiddle(entity, canvas);
+            canvas.faceCamera();
+            canvas.pose().scale(0.5F, 0.5F, 0.5F);
+            canvas.item(stack, ItemDisplayContext.GROUND, WorldCanvas.FULL_LIGHT, null, entity.level(), entity.getId());
+        };
+    }
+
+    /** The block that a lit bomb was. It swells before it blows up. */
+    public static Picture<PrimedODB> litBomb(Supplier<? extends Block> block) {
+        return (bomb, partialTick, canvas) -> {
+            float remaining = bomb.getFuse() - partialTick + 1.0F;
+            float swelling = 1.0F - Mth.clamp(remaining / 10.0F, 0.0F, 1.0F);
+            float scale = 1.0F + swelling * swelling * swelling * swelling * 0.3F;
+            canvas.pose().translate(0.0F, 0.5F, 0.0F);
+            canvas.pose().scale(scale, scale, scale);
+            canvas.pose().translate(-0.5F, -0.5F, -0.5F);
+            canvas.block(block.get().defaultBlockState(), bomb.getFuse() / 5 % 2 == 0);
+        };
+    }
+
+    private static void blackHole(Entity hole, float partialTick, WorldCanvas canvas) {
+        float age = age(hole, partialTick);
+        toMiddle(hole, canvas);
+        canvas.faceCamera();
+        canvas.pose().mulPose(Axis.ZP.rotationDegrees(age * 2.0F));
+        breathe(canvas.pose(), age, 4.0F * appeared(age, APPEARING), 1.0F);
+        canvas.picture(BLACK_HOLE, canvas.light(), WorldCanvas.WHITE);
+    }
+
+    /** Three crossed pictures that turn around each other. */
+    private static void implosion(Entity implosion, float partialTick, WorldCanvas canvas) {
+        float age = age(implosion, partialTick);
+        float scale = 2.0F + age / 60.0F;
+        int color = 0xFF000000 | ClientColors.current().get("lights/implosion");
+        toMiddle(implosion, canvas);
+        canvas.pose().mulPose(Axis.YP.rotationDegrees(age * 2.0F));
+        for (int index = 0; index < 3; index++) {
+            canvas.pose().pushPose();
+            canvas.pose().mulPose(Axis.YP.rotationDegrees(index * 60.0F));
+            canvas.pose().mulPose(Axis.ZP.rotationDegrees(index * 37.0F + age));
+            canvas.pose().scale(scale, scale, scale);
+            canvas.picture(BLACK_HOLE, WorldCanvas.FULL_LIGHT, color);
+            canvas.pose().popPose();
+        }
+    }
+
+    /** Takes the colour of the dimension behind it, which can add a picture of its own. */
+    private static void portal(DimensionPortal portal, float partialTick, WorldCanvas canvas) {
+        float age = age(portal, partialTick);
+        float scale = portal.isSingleUse() ? 1.2F * appeared(age, 45.0F) : 2.0F * appeared(age, APPEARING);
+        DimensionData destination = portal.getDestination();
+        toMiddle(portal, canvas);
+        canvas.faceCamera();
+        canvas.pose().mulPose(Axis.ZP.rotationDegrees(age));
+        breathe(canvas.pose(), age, scale, 1.5F);
+        canvas.picture(PORTAL, WorldCanvas.FULL_LIGHT, destination == null ? WorldCanvas.WHITE : destination.color());
+        if (destination != null && destination.overlay().isPresent()) {
+            canvas.picture(destination.overlay().get(), WorldCanvas.FULL_LIGHT, WorldCanvas.WHITE);
+        }
+    }
+
+    private static float appeared(float age, float duration) {
+        return Mth.clamp(age / duration, 0.05F, 1.0F);
+    }
+
+    /** Sets the size, and makes the width and the height swing against each other. */
+    private static void breathe(PoseStack pose, float age, float scale, float height) {
+        float wave = Mth.sin(age / 10.0F) * 0.05F;
+        pose.scale(scale * (1.0F + wave), scale * height * (1.0F - wave), scale);
+    }
+}

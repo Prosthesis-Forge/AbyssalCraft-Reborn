@@ -4,9 +4,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -18,6 +20,7 @@ import java.util.function.BiConsumer;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -35,10 +38,16 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 *///?}
 
 //? if >=26.1 {
-/*import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+/*import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 *///?} else if >=1.21 {
-/*import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-*///?}
+/*import net.minecraft.client.renderer.MultiBufferSource;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+*///?} else {
+import net.minecraft.client.renderer.MultiBufferSource;
+//?}
 
 /**
  * Registers HUD overlays, resource reload listeners, key mappings and client ticks. Forge and NeoForge differ in
@@ -52,6 +61,12 @@ public final class ClientHooksCompat {
         void render(Canvas canvas);
     }
 
+    /** Draws in the world, on a canvas that starts at the origin of the world. */
+    @FunctionalInterface
+    public interface WorldRenderer {
+        void render(WorldCanvas canvas, float partialTick);
+    }
+
     private record Overlay(String id, HudRenderer renderer) {}
 
     //? if >=26.1 {
@@ -61,6 +76,7 @@ public final class ClientHooksCompat {
     //?}
 
     private static final List<Overlay> OVERLAYS = new ArrayList<>();
+    private static final List<WorldRenderer> WORLD_DRAWINGS = new ArrayList<>();
     private static final Map<String, PreparableReloadListener> RELOAD_LISTENERS = new LinkedHashMap<>();
     private static final List<Runnable> CLIENT_TICKS = new ArrayList<>();
     private static final List<BiConsumer<ItemStack, List<Component>>> TOOLTIPS = new ArrayList<>();
@@ -71,6 +87,11 @@ public final class ClientHooksCompat {
     /** Queue a HUD overlay (client-side, before {@link #attach}). */
     public static void queueOverlay(String id, HudRenderer renderer) {
         OVERLAYS.add(new Overlay(id, renderer));
+    }
+
+    /** Queue something that is drawn in the world and belongs to no entity or block. */
+    public static void queueWorldDrawing(WorldRenderer renderer) {
+        WORLD_DRAWINGS.add(renderer);
     }
 
     /** Queue a client resource-reload listener (client-side, before {@link #attach}). */
@@ -139,8 +160,33 @@ public final class ClientHooksCompat {
         //? if >=26.1 {
         /*modBus.addListener((AddClientReloadListenersEvent event) ->
             RELOAD_LISTENERS.forEach((id, listener) -> event.addListener(ACRef.id(id), listener)));
+        EventBuses.game().addListener((SubmitCustomGeometryEvent event) -> {
+            CameraRenderState camera = event.getLevelRenderState().cameraRenderState;
+            WorldCanvas canvas = new WorldCanvas(WorldCanvas.FULL_LIGHT);
+            drawInWorld(canvas, camera.pos, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true));
+            canvas.submit(event.getPoseStack(), event.getSubmitNodeCollector(), camera);
+        });
         *///?} else {
         modBus.addListener((RegisterClientReloadListenersEvent event) -> RELOAD_LISTENERS.values().forEach(event::registerReloadListener));
+        EventBuses.game().addListener((RenderLevelStageEvent event) -> {
+            if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
+            MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+            //? if >=1.21 {
+            /*float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+            *///?} else {
+            float partialTick = event.getPartialTick();
+            //?}
+            event.getPoseStack().pushPose();
+            drawInWorld(new WorldCanvas(event.getPoseStack(), buffers, WorldCanvas.FULL_LIGHT),
+                event.getCamera().getPosition(), partialTick);
+            event.getPoseStack().popPose();
+            buffers.endBatch(RenderTypeCompat.colors());
+        });
         //?}
+    }
+
+    private static void drawInWorld(WorldCanvas canvas, Vec3 camera, float partialTick) {
+        canvas.pose().translate(-camera.x(), -camera.y(), -camera.z());
+        WORLD_DRAWINGS.forEach(drawing -> drawing.render(canvas, partialTick));
     }
 }

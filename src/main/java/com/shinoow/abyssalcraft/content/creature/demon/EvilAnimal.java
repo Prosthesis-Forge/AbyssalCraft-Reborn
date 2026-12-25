@@ -27,14 +27,19 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** A hostile farm animal that turns into its demon form when it is killed or sheared. */
+/**
+ * A hostile farm animal that turns into its demon form when it is killed or sheared. A sheep that has killed a player
+ * wears the skin of the last one instead of its wool.
+ */
 public class EvilAnimal extends ACMob implements ShearableCompat {
 
     private final AnimalKind kind;
+    @Nullable
     private UUID killedPlayerId;
     private String killedPlayerName = "";
 
@@ -45,6 +50,15 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
 
     public AnimalKind kind() {
         return kind;
+    }
+
+    @Nullable
+    public UUID killedPlayerId() {
+        return killedPlayerId;
+    }
+
+    public String killedPlayerName() {
+        return killedPlayerName;
     }
 
     public void setKilledPlayer(UUID playerId, String playerName) {
@@ -148,7 +162,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
             case CHICKEN -> Items.FEATHER;
             case COW -> Items.LEATHER;
             case PIG -> Items.PORKCHOP;
-            case SHEEP -> Items.WHITE_WOOL;
+            case SHEEP -> killedPlayerId == null ? Items.WHITE_WOOL : Items.ROTTEN_FLESH;
         };
     }
 }

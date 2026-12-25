@@ -38,11 +38,11 @@ public final class AdvancementCompat {
 
     //? if <1.21 {
     private static Advancement find(ServerPlayer player, ResourceLocation id) {
-        return player.server.getAdvancements().getAdvancement(id);
+        return player.level().getServer().getAdvancements().getAdvancement(id);
     }
     //?} else {
     /*private static AdvancementHolder find(ServerPlayer player, ResourceLocation id) {
-        return player.server.getAdvancements().get(id);
+        return player.level().getServer().getAdvancements().get(id);
     }
     *///?}
 }

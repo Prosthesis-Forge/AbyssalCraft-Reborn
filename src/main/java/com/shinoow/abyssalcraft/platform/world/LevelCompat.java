@@ -25,12 +25,12 @@ public final class LevelCompat {
 
     /** The lowest y that can hold a block. */
     public static int bottom(LevelHeightAccessor level) {
-        return level.getMinBuildHeight();
+        return level./*? if >=26.1 {*//*getMinY*//*?} else {*/getMinBuildHeight/*?}*/();
     }
 
     /** The first y above the highest block. */
     public static int top(LevelHeightAccessor level) {
-        return level.getMaxBuildHeight();
+        return level./*? if >=26.1 {*//*getMaxY() + 1*//*?} else {*/getMaxBuildHeight()/*?}*/;
     }
 
     public static ChunkPos chunkPos(BlockPos pos) {

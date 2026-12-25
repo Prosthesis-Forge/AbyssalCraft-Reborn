@@ -144,7 +144,7 @@ public final class GameHooksCompat {
         EventBuses.game().addListener((EntityTeleportEvent.EnderEntity event) -> {
             if (Omothol.holds(event.getEntityLiving(), 0.0F)) event.setCanceled(true);
         });
-        EventBuses.game().addListener((EntityTeleportEvent.ChorusFruit event) -> {
+        EventBuses.game().addListener((EntityTeleportEvent./*? if >=26.1 {*//*ItemConsumption*//*?} else {*/ChorusFruit/*?}*/ event) -> {
             if (Omothol.holds(event.getEntityLiving(), 0.0F)) event.setCanceled(true);
         });
         //? if forge {
@@ -192,7 +192,7 @@ public final class GameHooksCompat {
             if (forged.isEmpty()) return;
             event.setOutput(forged);
             event.setMaterialCost(left.getCount());
-            event.setCost(recipe.price() * left.getCount());
+            event./*? if >=26.1 {*//*setXpCost*//*?} else {*/setCost/*?}*/(recipe.price() * left.getCount());
         });
     }
 
@@ -263,7 +263,7 @@ public final class GameHooksCompat {
         if (event.getNewSpawn() == null || !(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        ServerLevel level = player.getServer().getLevel(event.getSpawnLevel());
+        ServerLevel level = player.level().getServer().getLevel(event.getSpawnLevel());
         if (level != null && PurgeHooks
                 .isPurged(level, event.getNewSpawn())) {
             event.setCanceled(true);
@@ -279,7 +279,7 @@ public final class GameHooksCompat {
     //?} else {
     /*private static void onSleep(CanPlayerSleepEvent event) {
         if (PurgeHooks.isPurged(event.getLevel(), event.getPos())) {
-            event.setProblem(Player.BedSleepingProblem.NOT_POSSIBLE_HERE);
+            event.setProblem(Player.BedSleepingProblem./^? if >=26.1 {^//^OTHER_PROBLEM^//^?} else {^/NOT_POSSIBLE_HERE/^?}^/);
         }
     }
     *///?}

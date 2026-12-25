@@ -1,9 +1,11 @@
 package com.shinoow.abyssalcraft.client;
 
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
+import com.shinoow.abyssalcraft.content.creature.client.StarSpawnTentacles;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.client.EnergyContainerScreen;
 import com.shinoow.abyssalcraft.content.energy.client.EnergyDepositionerScreen;
+import com.shinoow.abyssalcraft.content.equipment.client.DepthsArmorShell;
 import com.shinoow.abyssalcraft.content.equipment.client.DepthsHelmetOverlay;
 import com.shinoow.abyssalcraft.content.machine.Machines;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
@@ -34,9 +36,9 @@ import com.shinoow.abyssalcraft.content.world.client.DarkRealmSmoke;
 import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlockEntity;
 import com.shinoow.abyssalcraft.content.world.portal.PortalBlocks;
 import com.shinoow.abyssalcraft.core.client.ClientColors;
-import com.shinoow.abyssalcraft.core.client.particle.ACFadeParticle;
-import com.shinoow.abyssalcraft.core.client.particle.BlueFlameParticle;
-import com.shinoow.abyssalcraft.core.client.particle.PEStreamParticle;
+import com.shinoow.abyssalcraft.core.client.particle.EnergyParticle;
+import com.shinoow.abyssalcraft.core.client.particle.SparkParticle;
+import com.shinoow.abyssalcraft.core.client.render.Beams;
 import com.shinoow.abyssalcraft.core.config.client.ACConfigScreen;
 import com.shinoow.abyssalcraft.core.energy.client.EnergyMeter;
 import com.shinoow.abyssalcraft.core.knowledge.client.HiddenNames;
@@ -44,15 +46,18 @@ import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
 import com.shinoow.abyssalcraft.dev.client.ClientTitleScreenSmoke;
 import com.shinoow.abyssalcraft.dev.client.Gallery;
-import com.shinoow.abyssalcraft.platform.client.ClientColorCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import com.shinoow.abyssalcraft.platform.client.ClientScreenCompat;
 import com.shinoow.abyssalcraft.platform.client.ConfigScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 import com.shinoow.abyssalcraft.platform.client.ParticleCompat;
+import com.shinoow.abyssalcraft.platform.client.TintCompat;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 
 /** What the mod adds on the side of the player: screens, colours, overlays, particles and keys. */
 public final class AbyssalCraftClient {
+
+    private static final int DREADLANDS_GRASS = 0x910000;
 
     private AbyssalCraftClient() {}
 
@@ -61,10 +66,14 @@ public final class AbyssalCraftClient {
         ConfigScreenCompat.register(ACConfigScreen::new);
         registerScreens();
         registerColors();
+        ClientItemProperties.queue();
         registerOverlays();
         RitualKeys.register();
         SpiritTabletKeys.register();
         ClientHooksCompat.queueClientTick(ClientRitualEffects::tick);
+        ClientHooksCompat.queueWorldDrawing(Beams::draw);
+        EntityRendererCompat.queueOnPlayerHeads(StarSpawnTentacles::draw);
+        DepthsArmorShell.register();
         DarkRealmSmoke.register();
         HiddenNames.register();
         ClientTitleScreenSmoke.register();
@@ -91,23 +100,21 @@ public final class AbyssalCraftClient {
         ClientHooksCompat.queueReloadListener("colors", (ResourceManagerReloadListener) ClientColors::load);
         for (Crystals.Element element : Crystals.ELEMENTS) {
             String color = "crystals/" + element.name();
-            ClientColorCompat.queueDynamic(() -> ClientColors.current().get(color),
+            TintCompat.queueItems(() -> ClientColors.current().get(color),
                 element.crystal(), element.shard(), element.fragment(), element.cluster());
-            ClientColorCompat.queueDynamicBlocks(() -> ClientColors.current().get(color), element.cluster());
+            TintCompat.queueBlocks(0, (level, pos) -> ClientColors.current().get(color), element.cluster());
         }
-        ClientColorCompat.queue(0x910000, DecoBlocks.DREADLANDS_GRASS);
-        ClientColorCompat.queueBlocks(0x910000, DecoBlocks.DREADLANDS_GRASS);
-        ClientColorCompat.queueDynamicBlocks((state, level, pos, tintIndex) -> {
-            if (tintIndex != 1 || level == null || pos == null) return 0xFFFFFF;
-            return level.getBlockEntity(pos) instanceof PortalAnchorBlockEntity anchor
-                ? anchor.color() : 0xFFFFFF;
-        }, PortalBlocks.PORTAL_ANCHOR, PortalBlocks.UNCHAINED_PORTAL_ANCHOR);
+        TintCompat.queueItems(() -> DREADLANDS_GRASS, DecoBlocks.DREADLANDS_GRASS);
+        TintCompat.queueBlocks(0, (level, pos) -> DREADLANDS_GRASS, DecoBlocks.DREADLANDS_GRASS);
+        TintCompat.queueBlocks(1, (level, pos) -> level != null && pos != null
+            && level.getBlockEntity(pos) instanceof PortalAnchorBlockEntity anchor ? anchor.color() : 0xFFFFFF,
+            PortalBlocks.PORTAL_ANCHOR, PortalBlocks.UNCHAINED_PORTAL_ANCHOR);
     }
 
-    public static void registerParticles(ParticleCompat.Providers providers) {
-        providers.registerSpriteSet(ModParticles.ABYSSAL_FX.get(), ACFadeParticle.Provider::new);
-        providers.registerSpriteSet(ModParticles.BLUE_FLAME.get(), BlueFlameParticle.Provider::new);
-        providers.registerSpriteSet(ModParticles.PE_STREAM.get(), PEStreamParticle.Provider::new);
+    public static void registerParticles(ParticleCompat.Drawings drawings) {
+        drawings.register(ModParticles.ABYSSAL_FX.get(), SparkParticle::new);
+        drawings.flame(ModParticles.BLUE_FLAME.get());
+        drawings.register(ModParticles.PE_STREAM.get(), EnergyParticle::new);
     }
 
     /** What is drawn over the game, in this order. */

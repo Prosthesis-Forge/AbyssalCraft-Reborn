@@ -1,6 +1,6 @@
 package com.shinoow.abyssalcraft.core.network;
 
-import com.shinoow.abyssalcraft.core.client.render.LineEffectRenderer;
+import com.shinoow.abyssalcraft.core.client.render.Beams;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.network.FriendlyByteBuf;
@@ -45,7 +45,7 @@ public final class LineEffectMessage implements NetworkChannel.ACPacket {
     @Override
     public void handle(NetworkChannel.Context ctx) {
         if (Platform.isPhysicalClient()) {
-            LineEffectRenderer.add(
+            Beams.add(
                 start, end, startColor, endColor, durationTicks);
         }
     }
