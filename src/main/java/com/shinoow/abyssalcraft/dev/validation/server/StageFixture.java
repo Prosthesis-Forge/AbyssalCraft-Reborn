@@ -40,7 +40,7 @@ abstract class StageFixture {
         }
     }
 
-    private void fill(int from, int to, Block block) {
+    final void fill(int from, int to, Block block) {
         BlockPos.betweenClosed(pos.offset(-FLOOR, from, -FLOOR), pos.offset(FLOOR, to, FLOOR))
             .forEach(place -> level.setBlock(place, block.defaultBlockState(), Block.UPDATE_CLIENTS));
     }
