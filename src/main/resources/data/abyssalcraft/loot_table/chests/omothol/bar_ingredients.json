@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blaze_powder"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "abyssalcraft:wastelands_thorn"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "abyssalcraft:anti_plagued_flesh"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "abyssalcraft:dreaded_shoggoth_flesh"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "abyssalcraft:dread_fragment"
+        }
+      ]
+    }
+  ]
+}

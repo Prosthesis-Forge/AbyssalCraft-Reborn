@@ -10,7 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.List;
 import java.util.Map;
 
-/** Checks that the structure templates only hold blocks, markers and chests that exist. */
+/** Checks that the structure templates only hold blocks, items, creatures, markers and loot that exist. */
 final class TemplateCheck {
 
     private static final String MARKER_BLOCK = "minecraft:structure_block";
@@ -42,6 +42,11 @@ final class TemplateCheck {
                 problems.require(StructureMarkers.isKnown(marker), "Unknown marker " + marker + " in " + owner);
             } else if (data.has("id")) {
                 registered(BuiltInRegistries.BLOCK_ENTITY_TYPE, data.getString("id"), owner);
+            }
+            for (DataReader item : data.list("Items")) registered(BuiltInRegistries.ITEM, item.getString("id"), owner);
+            if (data.has("SpawnData")) {
+                String creature = data.child("SpawnData").child("entity").getString("id");
+                registered(BuiltInRegistries.ENTITY_TYPE, creature, owner);
             }
             if (data.has("LootTable")) {
                 String loot = data.getString("LootTable");
