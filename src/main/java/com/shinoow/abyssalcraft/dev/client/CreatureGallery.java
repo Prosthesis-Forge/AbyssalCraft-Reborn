@@ -139,6 +139,7 @@ final class CreatureGallery extends ScreenCompat {
         private static final float[] ANGLES = {25.0F, 90.0F, 205.0F, -30.0F};
         private static final int WALKING = 1;
         private static final int STRIKING = 3;
+        private static int lastId;
 
         private final String label;
         private final List<Entity> views = new ArrayList<>();
@@ -148,6 +149,8 @@ final class CreatureGallery extends ScreenCompat {
             for (float angle : ANGLES) {
                 Entity entity = MobSpawnCompat.create(type, minecraft.level);
                 if (entity == null) continue;
+                // From 26.4 on a creature gets its id when it enters a world, which these never do.
+                entity.setId(--lastId);
                 if (!data.isEmpty()) EntityDevCompat.load(entity, data);
                 entity.setPos(0.5D, DARK - entity.getEyeHeight(), 0.5D);
                 setup.accept(entity);
