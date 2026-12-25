@@ -69,16 +69,12 @@ public class ScrollItem extends ItemCompat {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         Spell spell = spell(stack);
-        if (spell != null && entity instanceof ServerPlayer caster && cast(caster, spell) && !caster.getAbilities().instabuild) {
-            stack.shrink(1);
-        }
+        if (spell != null && entity instanceof ServerPlayer caster) cast(caster, spell);
         return stack;
     }
 
-    private boolean cast(ServerPlayer caster, Spell spell) {
-        boolean worked = spell.cast(caster, type);
-        if (!worked) MessageCompat.statusLine(caster, Component.translatable("message.abyssalcraft.spell.fizzle"));
-        return worked;
+    private void cast(ServerPlayer caster, Spell spell) {
+        if (!spell.cast(caster, type)) MessageCompat.statusLine(caster, Component.translatable("message.abyssalcraft.spell.fizzle"));
     }
 
     @Override

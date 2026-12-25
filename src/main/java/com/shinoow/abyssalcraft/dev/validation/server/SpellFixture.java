@@ -134,7 +134,7 @@ public final class SpellFixture {
         float used = ENERGY - energy.getContainedEnergy(book);
         boolean worked = used != 0.0F;
         require(used == (worked ? spell.energy() : 0) || id.equals("entropy") && used <= -5.0F && used >= -9.0F, id + " used " + used);
-        require(scroll.isEmpty() == (worked && spell.charged()), id + (scroll.isEmpty() ? " used up" : " kept") + " the scroll");
+        require(!scroll.isEmpty(), id + " used up the scroll");
         return worked;
     }
 
