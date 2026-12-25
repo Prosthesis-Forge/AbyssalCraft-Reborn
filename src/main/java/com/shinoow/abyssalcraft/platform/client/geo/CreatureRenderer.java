@@ -175,7 +175,7 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
             if (info.renderState().isInvisible) return;
             Appearance appearance = info.getGeckolibData(APPEARANCE);
             if (look.overlay != null) {
-                drawAgain(info, collector, RenderTypes.armorCutoutNoCull(look.overlay), info.packedLight(), WorldCanvas.WHITE);
+                drawAgain(info, collector, RenderTypeCompat.cutout(look.overlay), info.packedLight(), WorldCanvas.WHITE);
             }
             if (appearance.eyes() != null) {
                 drawAgain(info, collector, RenderTypeCompat.glowingEyes(appearance.eyes()), WorldCanvas.FULL_LIGHT,
@@ -261,7 +261,7 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
                     partialTick, packedLight, WorldCanvas.WHITE);
             }
             if (look.overlay != null) {
-                drawAgain(pose, creature, model, buffers, RenderType.armorCutoutNoCull(look.overlay), partialTick,
+                drawAgain(pose, creature, model, buffers, RenderTypeCompat.cutout(look.overlay), partialTick,
                     packedLight, WorldCanvas.WHITE);
             }
             ResourceLocation eyes = look.eyes.apply(creature);

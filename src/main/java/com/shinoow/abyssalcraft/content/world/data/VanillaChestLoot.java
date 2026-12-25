@@ -6,9 +6,10 @@ import com.shinoow.abyssalcraft.core.datagen.Loot;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.world.content.AddedLoot;
 
-import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 /** Writes what the mod adds to the chests of vanilla structures. */
@@ -17,7 +18,7 @@ public final class VanillaChestLoot {
     private static final String FOLDER = "chests/vanilla/";
 
     private final Datagen.Sink sink;
-    private final List<String> modifiers = new ArrayList<>();
+    private final Map<String, JsonObject> modifiers = new LinkedHashMap<>();
 
     private VanillaChestLoot(Datagen.Sink sink) {
         this.sink = sink;
@@ -37,8 +38,7 @@ public final class VanillaChestLoot {
             stack("abyssalnite_pickaxe", 2, 1), stack("abyssalnite_helmet", 2, 1), stack("abyssalnite_chestplate", 2, 1),
             stack("abyssalnite_leggings", 2, 1), stack("abyssalnite_boots", 2, 1),
             stack("refined_coralium_pickaxe", 1, 1), stack("oblivion_catalyst", 1, 1)));
-        sink.json(Datagen.Kind.LOOT_MODIFIER, Datagen.loader("global_loot_modifiers"),
-            Json.object("replace", false, "entries", Json.strings(loot.modifiers)));
+        Datagen.lootModifiers(sink, loot.modifiers);
     }
 
     private void add(String chest, JsonObject... stacks) {
@@ -47,9 +47,8 @@ public final class VanillaChestLoot {
         pool.add("rolls", Loot.between(1, 3));
         sink.json(Datagen.Kind.LOOT_TABLE, table, Loot.table("minecraft:chest", pool));
         JsonObject inChest = Json.object("condition", Datagen.loader("loot_table_id"), "loot_table_id", "minecraft:chests/" + chest);
-        sink.json(Datagen.Kind.LOOT_MODIFIER, table, Json.object("type", Datagen.id(AddedLoot.TYPE),
+        modifiers.put(table, Json.object("type", Datagen.id(AddedLoot.TYPE),
             "conditions", Json.array(inChest), "table", Datagen.id(table)));
-        modifiers.add(Datagen.id(table));
     }
 
     private static JsonObject[] materials() {

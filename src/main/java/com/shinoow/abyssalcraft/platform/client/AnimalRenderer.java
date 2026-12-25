@@ -16,13 +16,11 @@ import javax.annotation.Nullable;
 import java.util.function.Function;
 
 //? if >=26.1 {
-/*import com.shinoow.abyssalcraft.platform.ACRef;
-import net.minecraft.client.model.animal.chicken.AdultChickenModel;
+/*import net.minecraft.client.model.animal.chicken.AdultChickenModel;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.state.ChickenRenderState;
-import net.minecraft.util.context.ContextKey;
 *///?} else {
 import net.minecraft.client.model.ChickenModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -82,8 +80,11 @@ public final class AnimalRenderer<T extends Mob> extends MobRenderer<T, EntityMo
     }
 
     //? if >=26.1 {
-    /*private static final ContextKey<WorldCanvas> ON_BACK = new ContextKey<>(ACRef.id("on_back"));
-    private static final ContextKey<ResourceLocation> WORN = new ContextKey<>(ACRef.id("worn_skin"));
+    /*/^* What the additions need to know. Render data would be cleared before the animal is drawn. ^/
+    private static final class State extends ChickenRenderState {
+        private ResourceLocation worn;
+        private WorldCanvas onBack;
+    }
 
     private static EntityModel<ChickenRenderState> model(AnimalBody body, ModelPart root) {
         return body == AnimalBody.CHICKEN ? new AdultChickenModel(root) : new Quadruped(root);
@@ -101,20 +102,20 @@ public final class AnimalRenderer<T extends Mob> extends MobRenderer<T, EntityMo
 
     @Override
     public ChickenRenderState createRenderState() {
-        return new ChickenRenderState();
+        return new State();
     }
 
     @Override
     public void extractRenderState(T animal, ChickenRenderState state, float partialTick) {
         super.extractRenderState(animal, state, partialTick);
-        state.setRenderData(WORN, look.worn.apply(animal));
+        State additions = (State) state;
+        additions.worn = look.worn.apply(animal);
         // Wings flap only in the air.
         state.flap = state.ageInTicks;
         state.flapSpeed = animal.onGround() ? 0.0F : 1.0F;
         if (look.onBack != null) {
-            WorldCanvas canvas = new WorldCanvas(state.lightCoords);
-            look.onBack.draw(animal, partialTick, canvas);
-            state.setRenderData(ON_BACK, canvas);
+            additions.onBack = new WorldCanvas(state.lightCoords);
+            look.onBack.draw(animal, partialTick, additions.onBack);
         }
     }
 
@@ -142,8 +143,9 @@ public final class AnimalRenderer<T extends Mob> extends MobRenderer<T, EntityMo
         public void submit(PoseStack pose, SubmitNodeCollector collector, int light, ChickenRenderState animal,
                            float yaw, float pitch) {
             if (animal.isInvisible) return;
+            State additions = (State) animal;
             if (wool != null) {
-                ResourceLocation skin = animal.getRenderData(WORN);
+                ResourceLocation skin = additions.worn;
                 Quadruped shape = skin == null ? wool : worn;
                 WorldCanvas canvas = new WorldCanvas(light);
                 canvas.shape(RenderTypeCompat.cutout(skin == null ? look.wool : skin), (place, vertices) -> {
@@ -152,8 +154,7 @@ public final class AnimalRenderer<T extends Mob> extends MobRenderer<T, EntityMo
                 });
                 canvas.submit(pose, collector);
             }
-            WorldCanvas onBack = animal.getRenderData(ON_BACK);
-            if (onBack != null) onBack.submit(pose, collector);
+            if (additions.onBack != null) additions.onBack.submit(pose, collector);
         }
     }
     *///?} else {

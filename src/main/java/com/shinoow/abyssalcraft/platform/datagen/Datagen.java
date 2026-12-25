@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.platform.data.CommonTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
@@ -15,6 +16,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
@@ -171,6 +173,15 @@ public final class Datagen {
         //?} else {
         /*return "neoforge:" + path;
         *///?}
+    }
+
+    /** Writes loot modifiers by their ids. Up to 1.21.1 only those that a common list names have an effect. */
+    public static void lootModifiers(Sink sink, Map<String, JsonObject> modifiers) {
+        modifiers.forEach((id, modifier) -> sink.json(Kind.LOOT_MODIFIER, id, modifier));
+        //? if <26.1 {
+        sink.json(Kind.LOOT_MODIFIER, loader("global_loot_modifiers"),
+            Json.object("replace", false, "entries", Json.strings(modifiers.keySet().stream().map(Datagen::id).toList())));
+        //?}
     }
 
     /** A recipe ingredient: an item, or a tag written as {@code #tag}. */

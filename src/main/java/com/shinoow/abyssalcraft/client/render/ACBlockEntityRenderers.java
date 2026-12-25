@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.client.render;
 
+import com.google.common.base.Suppliers;
 import com.mojang.math.Axis;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.EnergyPedestalBlockEntity;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** The pedestals and altars show the item that lies on them, and the research table has a feather. */
 public final class ACBlockEntityRenderers {
@@ -64,7 +66,8 @@ public final class ACBlockEntityRenderers {
     }
 
     private static Picture<BlockEntity> feather() {
-        ItemStack feather = new ItemStack(Items.FEATHER);
+        // Renderers are made before items know their components.
+        Supplier<ItemStack> feather = Suppliers.memoize(Items.FEATHER::getDefaultInstance);
         return (table, partialTick, canvas) -> {
             float turned = switch (table.getBlockState().getValue(ResearchTableBlock.FACING)) {
                 case EAST -> 45.0F;
@@ -77,7 +80,7 @@ public final class ACBlockEntityRenderers {
             canvas.pose().mulPose(Axis.YP.rotationDegrees(turned));
             canvas.pose().mulPose(Axis.ZP.rotationDegrees(45.0F));
             canvas.pose().translate(-0.32F, -0.5F, -0.45F);
-            item(table, feather, canvas);
+            item(table, feather.get(), canvas);
         };
     }
 

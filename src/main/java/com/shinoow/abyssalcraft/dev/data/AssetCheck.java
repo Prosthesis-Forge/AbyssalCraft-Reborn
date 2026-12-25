@@ -13,6 +13,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -27,9 +28,15 @@ final class AssetCheck {
     private final Problems problems = new Problems();
     private final Set<String> models = new HashSet<>();
     private final Set<String> textures = new HashSet<>();
+    /** The files of the pictures that stand on the block atlas under another name. */
+    private final Map<String, String> atlas = new HashMap<>();
 
     private AssetCheck(ResourceFiles files) {
         this.files = files;
+        for (JsonElement source : ResourceFiles.blockAtlas().getAsJsonArray("sources")) {
+            JsonObject picture = source.getAsJsonObject();
+            atlas.put(picture.get("sprite").getAsString(), picture.get("resource").getAsString());
+        }
     }
 
     static void run(ResourceFiles files) {
@@ -78,7 +85,7 @@ final class AssetCheck {
 
     private void texture(String texture, String owner) {
         if (!texture.startsWith(OWN) || !textures.add(texture)) return;
-        String path = texture.substring(OWN.length());
+        String path = atlas.getOrDefault(texture, texture).substring(OWN.length());
         image("textures/" + (path.endsWith(".png") ? path : path + ".png"), owner);
     }
 

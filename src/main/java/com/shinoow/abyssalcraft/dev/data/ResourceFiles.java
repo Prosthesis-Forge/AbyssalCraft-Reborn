@@ -117,6 +117,11 @@ public final class ResourceFiles {
         return Datagen.resources().resolve("assets/" + ModInfo.MOD_ID + "/" + path);
     }
 
+    /** What the mod adds to the pictures that blocks may show. */
+    static JsonObject blockAtlas() {
+        return read(Datagen.resources().resolve("assets/minecraft/atlases/blocks.json"));
+    }
+
     public static JsonObject assetJson(String path) {
         return read(asset(path));
     }

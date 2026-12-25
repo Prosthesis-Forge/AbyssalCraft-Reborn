@@ -12,6 +12,14 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 /*import net.minecraft.world.entity.InsideBlockEffectApplier;
 *///?}
 
+//? if >=26.1 && <26.4 {
+/*import net.minecraft.world.item.crafting.RecipeType;
+*///?}
+
+//? if >=26.4 {
+/*import net.minecraft.core.component.DataComponents;
+*///?}
+
 /** Sets the time and the rules of a world in which something is checked. */
 public final class LevelDevCompat {
 
@@ -47,7 +55,7 @@ public final class LevelDevCompat {
         //? if >=26.4 {
         /*return stack.has(DataComponents.COOKING_FUEL);
         *///?} else if >=26.1 {
-        /*return level.fuelValues().isFuel(stack);
+        /*return stack.getBurnTime(RecipeType.SMELTING, level.fuelValues()) > 0;
         *///?} else {
         return AbstractFurnaceBlockEntity.isFuel(stack);
         //?}

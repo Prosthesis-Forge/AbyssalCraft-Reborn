@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.building;
 import com.shinoow.abyssalcraft.platform.block.BlockCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,7 +35,7 @@ public final class WastelandPlantBlock extends BlockCompat {
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState ground = level.getBlockState(pos.below());
         return ground.is(DecoBlocks.ABYSSAL_SAND.get()) || ground.is(DecoBlocks.FUSED_ABYSSAL_SAND.get())
-            || ground.is(BlockTags.DIRT) || ground.is(Blocks.FARMLAND);
+            || isSoil(ground);
     }
 
     @Override

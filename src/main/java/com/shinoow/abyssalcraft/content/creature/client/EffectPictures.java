@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.client;
 
+import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
@@ -80,12 +81,13 @@ public final class EffectPictures {
 
     /** An item that always faces the viewer. */
     private static Picture<Entity> thrown(Item item) {
-        ItemStack stack = item.getDefaultInstance();
+        // Renderers are made before items know their components.
+        Supplier<ItemStack> stack = Suppliers.memoize(item::getDefaultInstance);
         return (entity, partialTick, canvas) -> {
             toMiddle(entity, canvas);
             canvas.faceCamera();
             canvas.pose().scale(0.5F, 0.5F, 0.5F);
-            canvas.item(stack, ItemDisplayContext.GROUND, WorldCanvas.FULL_LIGHT, null, entity.level(), entity.getId());
+            canvas.item(stack.get(), ItemDisplayContext.GROUND, WorldCanvas.FULL_LIGHT, null, entity.level(), entity.getId());
         };
     }
 

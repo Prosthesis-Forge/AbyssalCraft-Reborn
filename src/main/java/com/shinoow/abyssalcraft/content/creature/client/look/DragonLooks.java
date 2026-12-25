@@ -31,6 +31,7 @@ final class DragonLooks {
         return DragonLooks.<BossMob>look("boss/dragonboss")
             .scale(2.0F)
             .shadow(1.5F)
+            .diesUpright()
             .dissolve(ACRef.id("textures/model/boss/dragonboss_exploding.png"), DragonLooks::dying)
             .deathRays("body", 0.75F, 60, () -> ClientColors.current().get("lights/asorah_death"), 10.0F, 2.0F, true,
                 DragonLooks::dying);

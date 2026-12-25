@@ -10,8 +10,7 @@ import java.util.Random;
 
 //? if >=26.1 {
 /*import net.minecraft.client.renderer.rendertype.RenderTypes;
-*///?} else {
-//?}
+*///?}
 
 /** The rays of light that break out of a dying boss in all directions. */
 public final class DeathRays {
@@ -54,12 +53,8 @@ public final class DeathRays {
         };
         //? if >=26.1 {
         /*canvas.shape(RenderTypes.dragonRays(), rays);
-        //? if <26.4 {
-        canvas.shape(RenderTypes.dragonRaysDepth(), rays);
-        //?}
         *///?} else if >=1.21 {
         /*canvas.shape(RenderType.dragonRays(), rays);
-        canvas.shape(RenderType.dragonRaysDepth(), rays);
         *///?} else {
         canvas.shape(RenderType.lightning(), rays);
         //?}

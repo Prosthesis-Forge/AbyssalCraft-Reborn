@@ -25,6 +25,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 *///?}
 //? if >=26.1 {
@@ -189,13 +190,14 @@ public final class NetworkChannel {
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(Integer.toString(PROTOCOL));
-        registrar.playBidirectional(Envelope.TYPE, Envelope.STREAM_CODEC, (envelope, ctx) -> {
-            Direction direction = ctx.flow() == PacketFlow.SERVERBOUND
-                ? Direction.SERVER_BOUND : Direction.CLIENT_BOUND;
-            dispatch(envelope.id(), envelope.body(), direction, new Context() {
-                    @Override public Player player() { return ctx.player(); }
-                    @Override public void enqueue(Runnable task) { ctx.enqueueWork(task); }
-            });
+        registrar.playBidirectional(Envelope.TYPE, Envelope.STREAM_CODEC, this::receive/^? if >=26.1 {^//^, this::receive^//^?}^/);
+    }
+
+    private void receive(Envelope envelope, IPayloadContext ctx) {
+        Direction direction = ctx.flow() == PacketFlow.SERVERBOUND ? Direction.SERVER_BOUND : Direction.CLIENT_BOUND;
+        dispatch(envelope.id(), envelope.body(), direction, new Context() {
+            @Override public Player player() { return ctx.player(); }
+            @Override public void enqueue(Runnable task) { ctx.enqueueWork(task); }
         });
     }
 

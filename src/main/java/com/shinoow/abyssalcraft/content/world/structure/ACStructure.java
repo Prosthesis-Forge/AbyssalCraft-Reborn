@@ -32,7 +32,8 @@ public final class ACStructure extends Structure {
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        return kind.finder().find(new StructureSite(context));
+        StructureSite site = new StructureSite(context);
+        return site.hasFittingBiome() ? kind.finder().find(site) : Optional.empty();
     }
 
     @Override

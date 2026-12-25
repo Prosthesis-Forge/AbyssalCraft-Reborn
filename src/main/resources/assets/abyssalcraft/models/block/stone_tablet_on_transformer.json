@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "abyssalcraft:item/stone_tablet",
-    "tablet": "abyssalcraft:item/stone_tablet"
+    "particle": "abyssalcraft:block/stone_tablet",
+    "tablet": "abyssalcraft:block/stone_tablet"
   },
   "elements": [
     {

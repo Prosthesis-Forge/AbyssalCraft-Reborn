@@ -4,6 +4,7 @@ package com.shinoow.abyssalcraft.platform.datagen;
 /*import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonParser;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import org.joml.Vector3f;
@@ -21,7 +22,8 @@ import java.util.stream.Stream;
  * Converts the hand-written data, which have the form of 1.21.1, for the running version:
  * <ul>
  *   <li>dimension types and biomes describe rules, sounds and colours as attributes;</li>
- *   <li>a biome lists its carvers without their step;</li>
+ *   <li>a biome lists its carvers without their step, and pumpkins before sugar cane, as vanilla's biomes do: all biomes
+ *   must agree on the order;</li>
  *   <li>a tree has a rule for the ground below it;</li>
  *   <li>noise settings name the first guess of the surface differently.</li>
  * </ul>
@@ -118,7 +120,18 @@ final class HandWrittenData {
         JsonArray carvers = new JsonArray();
         biome.getAsJsonObject("carvers").entrySet().forEach(step -> carvers.addAll(step.getValue().getAsJsonArray()));
         biome.add("carvers", carvers);
+        biome.getAsJsonArray("features").forEach(step -> swap(step.getAsJsonArray(), "minecraft:patch_sugar_cane", "minecraft:patch_pumpkin"));
         return biome;
+    }
+
+    /^* Brings the second feature before the first, where a step has both. ^/
+    private static void swap(JsonArray step, String first, String second) {
+        List<String> features = step.asList().stream().map(JsonElement::getAsString).toList();
+        int from = features.indexOf(first);
+        int to = features.indexOf(second);
+        if (from < 0 || to < from) return;
+        step.set(from, new JsonPrimitive(second));
+        step.set(to, new JsonPrimitive(first));
     }
 
     private static JsonObject feature(JsonObject feature) {

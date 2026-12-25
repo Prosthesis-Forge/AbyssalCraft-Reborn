@@ -139,7 +139,7 @@ public final class CreatureLook<T extends LivingEntity & GeoEntity> {
         return this;
     }
 
-    /** The creature stays upright when it dies. */
+    /** The creature neither falls over nor turns red when it dies. */
     public CreatureLook<T> diesUpright() {
         this.fallsOver = false;
         return this;

@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.platform.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -64,6 +66,15 @@ public abstract class BlockCompat extends Block {
     /** What the middle mouse button gives. */
     protected ItemStack pickedItem() {
         return new ItemStack(this);
+    }
+
+    /** Whether the plants of the overworld grow on a block. */
+    protected static boolean isSoil(BlockState ground) {
+        //? if >=26.1 {
+        /*return ground.is(BlockTags.SUPPORTS_VEGETATION);
+        *///?} else {
+        return ground.is(BlockTags.DIRT) || ground.is(Blocks.FARMLAND);
+        //?}
     }
 
     /** Whether a comparator reads the block. */

@@ -16,6 +16,7 @@ import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -161,7 +162,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         }
 
         private void change(ServerLevel level, LevelChunk chunk) {
-            ChunkColumns columns = affectedColumns(level, chunk);
+            ChunkColumns columns = affectedColumns(chunk);
             if (!BiomeMutationCompat.rewriteChunk(level, chunk, key -> applies(kind, key) ? target(key) : key)) return;
             switch (kind) {
                 case CLEANSING -> DarklandsBlocks.cleanse(level, chunk, columns);
@@ -173,12 +174,14 @@ public final class BiomeRitualTasks extends SavedDataCompat {
             }
         }
 
-        private ChunkColumns affectedColumns(ServerLevel level, LevelChunk chunk) {
+        /** The columns whose biome the ritual changes. The level would blur it with chunks that have changed before. */
+        private ChunkColumns affectedColumns(LevelChunk chunk) {
             ChunkColumns affected = new ChunkColumns();
             for (int x = 0; x < 16; x++) {
                 for (int z = 0; z < 16; z++) {
                     BlockPos column = chunk.getPos().getBlockAt(x, center.getY(), z);
-                    ResourceKey<Biome> key = level.getBiome(column).unwrapKey().orElse(null);
+                    ResourceKey<Biome> key = chunk.getNoiseBiome(QuartPos.fromBlock(column.getX()), QuartPos.fromBlock(column.getY()),
+                        QuartPos.fromBlock(column.getZ())).unwrapKey().orElse(null);
                     if (key != null && applies(kind, key)) affected.add(column);
                 }
             }
