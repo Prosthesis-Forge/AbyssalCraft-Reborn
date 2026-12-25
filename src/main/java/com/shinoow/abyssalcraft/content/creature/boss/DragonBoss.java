@@ -59,6 +59,11 @@ public final class DragonBoss extends BossMob implements EntityPartCompat.Parent
     }
 
     @Override
+    protected boolean isFlyingGiant() {
+        return true;
+    }
+
+    @Override
     public boolean isMultipartEntity() {
         return true;
     }

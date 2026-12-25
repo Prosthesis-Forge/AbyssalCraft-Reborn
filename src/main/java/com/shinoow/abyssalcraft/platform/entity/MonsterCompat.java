@@ -5,15 +5,18 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.Vec3;
 
 //? if <1.21 {
 import net.minecraft.resources.ResourceLocation;
@@ -84,6 +87,33 @@ public abstract class MonsterCompat extends Monster implements StrikingMob {
         return false;
     }
 
+    /**
+     * Whether this is a flying giant: blocks stop it, but neither they nor fluids do anything else to it. The game goes
+     * several times a tick through all blocks that a body touches, which takes milliseconds when there are thousands.
+     */
+    protected boolean isFlyingGiant() {
+        return false;
+    }
+
+    @Override
+    public void move(MoverType mover, Vec3 wanted) {
+        if (!isFlyingGiant() || noPhysics) {
+            super.move(mover, wanted);
+            return;
+        }
+        Vec3 way = GiantCollision.collide(this, wanted);
+        noPhysics = true;
+        super.move(mover, way);
+        noPhysics = false;
+        horizontalCollision = !Mth.equal(way.x, wanted.x) || !Mth.equal(way.z, wanted.z);
+        verticalCollision = way.y != wanted.y;
+        verticalCollisionBelow = verticalCollision && wanted.y < 0.0D;
+        setOnGround(verticalCollisionBelow);
+        Vec3 speed = getDeltaMovement();
+        setDeltaMovement(Mth.equal(way.x, wanted.x) ? speed.x : 0.0D, verticalCollision ? 0.0D : speed.y,
+            Mth.equal(way.z, wanted.z) ? speed.z : 0.0D);
+    }
+
     /** The loot table under {@code entities/} to use in place of the one of the type, or {@code null}. */
     protected String lootTable() {
         return null;
@@ -91,6 +121,16 @@ public abstract class MonsterCompat extends Monster implements StrikingMob {
 
     //? if >=26.1 {
     /*@Override
+    protected boolean isAffectedByBlocks() {
+        return !isFlyingGiant() && super.isAffectedByBlocks();
+    }
+
+    @Override
+    protected boolean updateFluidInteraction() {
+        return !isFlyingGiant() && super.updateFluidInteraction();
+    }
+
+    @Override
     protected final void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         serverStep();
@@ -126,6 +166,11 @@ public abstract class MonsterCompat extends Monster implements StrikingMob {
         loadData(DataCompat.reader(input));
     }
     *///?} else {
+    @Override
+    protected boolean updateInWaterStateAndDoFluidPushing() {
+        return !isFlyingGiant() && super.updateInWaterStateAndDoFluidPushing();
+    }
+
     @Override
     protected final void customServerAiStep() {
         super.customServerAiStep();

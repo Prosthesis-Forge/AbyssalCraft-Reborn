@@ -55,6 +55,11 @@ public final class DragonMinion extends EliteMob implements EntityPartCompat.Par
     }
 
     @Override
+    protected boolean isFlyingGiant() {
+        return true;
+    }
+
+    @Override
     public boolean isMultipartEntity() {
         return true;
     }
