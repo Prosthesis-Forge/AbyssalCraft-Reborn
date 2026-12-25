@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.platform.dev.client;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -16,7 +15,6 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 
 import java.lang.reflect.Field;
-import java.util.Map;
 
 //? if >=26.1 {
 /*import net.minecraft.client.input.CharacterEvent;
@@ -62,8 +60,8 @@ public final class ClientDevCompat {
     }
 
     /**
-     * Hides the window of the game, which goes on drawing. A test calls this every tick: a window that nobody sees is
-     * never active, and only an active one takes hold of the mouse of the computer.
+     * Hides the window of the game, which goes on drawing, and tells the game that the window is not active, because only
+     * then it leaves the mouse of the computer alone. A test calls this every tick.
      */
     public static void hideWindow() {
         Minecraft minecraft = Minecraft.getInstance();
@@ -73,6 +71,11 @@ public final class ClientDevCompat {
         *///?} else {
         long window = minecraft.getWindow()./*? if >=26.1 {*//*handle()*//*?} else {*/getWindow()/*?}*/;
         if (GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_VISIBLE) == GLFW.GLFW_TRUE) GLFW.glfwHideWindow(window);
+        //?}
+        //? if >=26.1 {
+        /*set(minecraft.getWindow(), "focused", false);
+        *///?} else {
+        minecraft.setWindowActive(false);
         //?}
         if (minecraft.mouseHandler.isMouseGrabbed()) throw new IllegalStateException("The test has taken hold of the mouse");
     }
@@ -97,14 +100,18 @@ public final class ClientDevCompat {
     public static void pointAt(int x, int y) {
         Minecraft minecraft = Minecraft.getInstance();
         double scale = minecraft.getWindow().getGuiScale();
+        set(minecraft.mouseHandler, "xpos", x * scale);
+        set(minecraft.mouseHandler, "ypos", y * scale);
+    }
+
+    /** Sets a private field of the game; the development runs keep the names of the source. */
+    private static void set(Object owner, String name, Object value) {
         try {
-            for (Map.Entry<String, Double> place : Map.of("xpos", x * scale, "ypos", y * scale).entrySet()) {
-                Field field = MouseHandler.class.getDeclaredField(place.getKey());
-                field.setAccessible(true);
-                field.setDouble(minecraft.mouseHandler, place.getValue());
-            }
+            Field field = owner.getClass().getDeclaredField(name);
+            field.setAccessible(true);
+            field.set(owner, value);
         } catch (ReflectiveOperationException exception) {
-            throw new IllegalStateException("The mouse cannot be moved", exception);
+            throw new IllegalStateException("The game has no field " + name, exception);
         }
     }
 
