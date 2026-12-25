@@ -51,9 +51,10 @@ public final class Gallery {
     }
 
     private void tick() {
+        ClientDevCompat.hideWindow();
         Minecraft minecraft = Minecraft.getInstance();
         if (!joined) {
-            if (!(ScreenCompat.current() instanceof TitleScreen)) return;
+            if (minecraft.isWindowActive() || !(ScreenCompat.current() instanceof TitleScreen)) return;
             joined = true;
             minecraft.getWindow().setWindowed(1600, 960);
             ClientDevCompat.createWorld("gallery", show.equals("structures") ? WorldPresets.NORMAL : WorldPresets.FLAT);

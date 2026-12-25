@@ -35,6 +35,12 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.world.level.GameRules;
 //?}
 
+//? if >=26.4 {
+/*import org.lwjgl.sdl.SDLVideo;
+*///?} else {
+import org.lwjgl.glfw.GLFW;
+//?}
+
 /** What the development tools need from the client. */
 public final class ClientDevCompat {
 
@@ -53,6 +59,22 @@ public final class ClientDevCompat {
         minecraft.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(0L, true, false),
             registries -> registries.lookup(Registries.WORLD_PRESET).orElseThrow().getOrThrow(preset)
                 .value().createWorldDimensions()/*? if >=1.21 {*//*, ScreenCompat.current()*//*?}*/);
+    }
+
+    /**
+     * Hides the window of the game, which goes on drawing. A test calls this every tick: a window that nobody sees is
+     * never active, and only an active one takes hold of the mouse of the computer.
+     */
+    public static void hideWindow() {
+        Minecraft minecraft = Minecraft.getInstance();
+        //? if >=26.4 {
+        /*long window = minecraft.getWindow().handle();
+        if ((SDLVideo.SDL_GetWindowFlags(window) & SDLVideo.SDL_WINDOW_HIDDEN) == 0) SDLVideo.SDL_HideWindow(window);
+        *///?} else {
+        long window = minecraft.getWindow()./*? if >=26.1 {*//*handle()*//*?} else {*/getWindow()/*?}*/;
+        if (GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_VISIBLE) == GLFW.GLFW_TRUE) GLFW.glfwHideWindow(window);
+        //?}
+        if (minecraft.mouseHandler.isMouseGrabbed()) throw new IllegalStateException("The test has taken hold of the mouse");
     }
 
     /** Takes the hotbar and the hand out of the picture. */
