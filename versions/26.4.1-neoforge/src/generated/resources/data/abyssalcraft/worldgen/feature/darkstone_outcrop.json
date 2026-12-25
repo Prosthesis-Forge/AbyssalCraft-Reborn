@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:outcrop",
+  "pieces": {
+    "id": "abyssalcraft:darkstone_cobblestone_slab"
+  },
+  "rock": {
+    "id": "abyssalcraft:darkstone"
+  },
+  "rubble": {
+    "id": "abyssalcraft:darkstone_cobblestone"
+  }
+}

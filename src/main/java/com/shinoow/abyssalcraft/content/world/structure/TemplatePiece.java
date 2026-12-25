@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece;
 import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -67,8 +68,15 @@ public final class TemplatePiece extends TemplateStructurePiece implements Groun
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
                             RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pivot) {
         placeSettings.clearProcessors();
-        StructureStyles.of(path(), level).forEach(placeSettings::addProcessor);
+        StructureStyles.of(path(), level, site(box)).forEach(placeSettings::addProcessor);
         super.postProcess(level, structures, generator, random, box, chunk, pivot);
+    }
+
+    /** The column of this piece that is nearest to the middle of the part that is placed now. */
+    private BlockPos site(BoundingBox part) {
+        BlockPos middle = part.getCenter();
+        return new BlockPos(Mth.clamp(middle.getX(), boundingBox.minX(), boundingBox.maxX()), boundingBox.maxY(),
+            Mth.clamp(middle.getZ(), boundingBox.minZ(), boundingBox.maxZ()));
     }
 
     @Override

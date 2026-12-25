@@ -5,8 +5,8 @@ import com.google.gson.JsonParser;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.platform.datagen.CurrentTemplates;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
-import com.shinoow.abyssalcraft.platform.world.content.StructureNbtCompat;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -69,7 +69,7 @@ public final class ResourceFiles {
         try (Stream<Path> paths = Files.walk(folder)) {
             for (Path path : (Iterable<Path>) paths.filter(Files::isRegularFile)::iterator) {
                 try (InputStream stream = Files.newInputStream(path)) {
-                    templates.put(name(folder, path), DataCompat.read(StructureNbtCompat.readCompressed(stream), null));
+                    templates.put(name(folder, path), DataCompat.read(CurrentTemplates.read(stream), null));
                 }
             }
         } catch (IOException exception) {

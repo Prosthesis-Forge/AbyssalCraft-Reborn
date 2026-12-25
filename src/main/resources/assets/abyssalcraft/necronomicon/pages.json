@@ -61,6 +61,7 @@
   {"id": "crafting_sequential_brewing_stand_1", "category": "recipe", "text": "necronomicon.text.crafting.sequential_brewing_stand.1", "recipe": "sequential_brewing_stand"},
   {"id": "crafting_sequential_brewing_stand_2", "category": "recipe", "text": "necronomicon.text.crafting.sequential_brewing_stand.2"},
   {"id": "information_overworld", "category": "information", "text": "necronomicon.text.overworld"},
+  {"id": "information_darklands", "category": "information", "text": "necronomicon.text.darklands"},
   {"id": "shoggoth_lair", "category": "structure", "text": "necronomicon.text.structure.shoggoth_lair", "image": "textures/gui/necronomicon/structures/shoggoth_lair.png"},
   {"id": "graveyard", "category": "structure", "text": "necronomicon.text.structure.graveyard", "image": "textures/gui/necronomicon/structures/graveyard.png"},
   {"id": "dark_shrine", "category": "structure", "text": "necronomicon.text.structure.dark_shrine", "image": "textures/gui/necronomicon/structures/dark_shrine.png"},

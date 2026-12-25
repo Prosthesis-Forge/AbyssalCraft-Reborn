@@ -4,7 +4,8 @@
     "abyssalcraft:coralium_infested_swamp"
   ],
   "features": [
-    "abyssalcraft:lake_liquid_antimatter"
+    "abyssalcraft:lake_liquid_antimatter",
+    "abyssalcraft:antimatter_crater"
   ],
   "step": "lakes"
 }

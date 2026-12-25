@@ -1,7 +1,7 @@
 {
   "type": "minecraft:lake",
   "barrier": {
-    "id": "minecraft:stone"
+    "id": "minecraft:blackstone"
   },
   "can_place_feature": {
     "type": "minecraft:true"

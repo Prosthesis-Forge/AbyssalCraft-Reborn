@@ -21,6 +21,7 @@ public final class BiomeContents {
 
     private static final String ORES = "underground_ores";
     private static final String LAKES = "lakes";
+    private static final String ROCKS = "local_modifications";
     private static final String STRUCTURES = "surface_structures";
     private static final String PLANTS = "vegetal_decoration";
 
@@ -52,7 +53,9 @@ public final class BiomeContents {
     }
 
     private void landscape() {
-        features("antimatter_lakes", biomes("coralium_infested_swamp"), LAKES, "lake_liquid_antimatter");
+        features("antimatter_lakes", biomes("coralium_infested_swamp"), LAKES, "lake_liquid_antimatter", "antimatter_crater");
+        features("darkstone_outcrops", biomes("darklands", "darklands_forest", "darklands_plains"), ROCKS, "darkstone_outcrop");
+        features("darkstone_hills", biomes("darklands_hills"), ROCKS, "darkstone_outcrop_common");
         features("coralium_lakes", biomes("abyssal_swamp"), LAKES, "lake_liquid_coralium");
         features("abyssal_stalagmites", biomes(WASTELAND), STRUCTURES, "abyssal_stalagmite");
         features("abyssal_wasteland_pillars", biomes(WASTELAND), STRUCTURES, "abyssal_wasteland_pillars");

@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.dev.data;
 import com.shinoow.abyssalcraft.content.world.structure.StructureMarkers;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.datagen.CurrentTemplates;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,9 +34,9 @@ final class TemplateCheck {
     private void template(String name, DataReader template) {
         String owner = "the template " + name;
         List<DataReader> palette = template.list("palette");
-        for (DataReader state : palette) registered(BuiltInRegistries.BLOCK, state.getString("Name"), owner);
+        for (DataReader state : palette) registered(BuiltInRegistries.BLOCK, state.getString(CurrentTemplates.BLOCK), owner);
         for (DataReader block : template.list("blocks")) {
-            String id = palette.get(block.getInt("state")).getString("Name");
+            String id = palette.get(block.getInt("state")).getString(CurrentTemplates.BLOCK);
             DataReader data = block.child("nbt");
             if (id.equals(MARKER_BLOCK)) {
                 String marker = data.getString("metadata");

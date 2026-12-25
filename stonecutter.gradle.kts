@@ -91,7 +91,7 @@ stonecutter parameters {
         replace("SurfaceRules.RuleSource", "$material.rule.MaterialRule")
         replace("SurfaceRules.ConditionSource", "$material.condition.MaterialCondition")
         replace("SurfaceRules.noiseCondition(", "MaterialRules.noiseCondition2d(")
-        listOf("abovePreliminarySurface", "ifTrue", "sequence", "state", "stoneDepthCheck", "waterBlockCheck", "yBlockCheck")
+        listOf("abovePreliminarySurface", "ifTrue", "not", "sequence", "state", "stoneDepthCheck", "waterBlockCheck", "yBlockCheck")
             .forEach { replace("SurfaceRules.$it(", "MaterialRules.$it(") }
         replace("Mth.clamp(", "Math.clamp(")
         replace("BlockPos.withinManhattan(", "BlockPos.withinBoxByManhattanDistance(")

@@ -4,11 +4,14 @@ import com.shinoow.abyssalcraft.content.building.Monolith;
 import com.shinoow.abyssalcraft.content.world.density.ConfigurableAmplifiedOffset;
 import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
 import com.shinoow.abyssalcraft.content.world.feature.AbyssalWastelandPlantsFeature;
+import com.shinoow.abyssalcraft.content.world.feature.AntimatterCraterFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ChainsFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ConfigFilter;
-import com.shinoow.abyssalcraft.content.world.feature.CoraliumSwampOreFeature;
+import com.shinoow.abyssalcraft.content.world.feature.CoraliumOreFeature;
 import com.shinoow.abyssalcraft.content.world.feature.DeadTreeFeature;
+import com.shinoow.abyssalcraft.content.world.feature.OutcropFeature;
 import com.shinoow.abyssalcraft.content.world.feature.StalagmiteFeature;
+import com.shinoow.abyssalcraft.content.world.feature.WindingTree;
 import com.shinoow.abyssalcraft.content.world.structure.ACStructure;
 import com.shinoow.abyssalcraft.content.world.structure.ConfiguredSpread;
 import com.shinoow.abyssalcraft.content.world.structure.TemplatePiece;
@@ -44,7 +47,10 @@ public final class ModWorldgen {
             return true;
         });
         FeatureCompat.register("dead_tree", DeadTreeFeature::place);
-        FeatureCompat.register("coralium_swamp_ores", CoraliumSwampOreFeature.Settings.CODEC, CoraliumSwampOreFeature::place);
+        FeatureCompat.register("winding_tree", WindingTree.Settings.CODEC, WindingTree::place);
+        FeatureCompat.register("outcrop", OutcropFeature.Settings.CODEC, OutcropFeature::place);
+        FeatureCompat.register("antimatter_crater", AntimatterCraterFeature::place);
+        FeatureCompat.register("coralium_ore", CoraliumOreFeature.Settings.CODEC, CoraliumOreFeature::place);
         FeatureCompat.register("abyssal_wasteland_plants", AbyssalWastelandPlantsFeature::place);
         FeatureCompat.register("chains", ChainsFeature::place);
     }

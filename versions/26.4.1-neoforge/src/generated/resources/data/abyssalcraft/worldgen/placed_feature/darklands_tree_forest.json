@@ -1,9 +1,9 @@
 {
-  "feature": "abyssalcraft:darklands_tree",
+  "feature": "abyssalcraft:darklands_woods",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 10
+      "count": 14
     },
     {
       "type": "minecraft:in_square"

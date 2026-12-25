@@ -1,6 +1,4 @@
 {
-  "type": "abyssalcraft:coralium_swamp_ores",
-  "attempt_divisor": 1,
-  "replace_existing_ores": false,
-  "y_offset": 0
+  "type": "abyssalcraft:coralium_ore",
+  "depth": 40
 }

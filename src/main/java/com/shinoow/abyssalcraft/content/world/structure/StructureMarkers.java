@@ -9,7 +9,6 @@ import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.IdolOfFadingBlockEntity;
 import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
-import com.shinoow.abyssalcraft.content.world.feature.BranchedTree;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -24,7 +23,6 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SnowyDirtBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
@@ -47,10 +45,8 @@ public final class StructureMarkers {
         Map.entry("tree", StructureMarkers::tree),
         Map.entry("treasure", StructureMarkers::treasure),
         Map.entry("shrine_statue", StructureMarkers::shrineStatue),
-        Map.entry("bookshelf", (spot, value) -> spot.either(Blocks.OAK_PLANKS, Blocks.BOOKSHELF)),
+        Map.entry("bookshelf", (spot, value) -> spot.either(BaseBlocks.DARKLANDS_OAK_PLANKS.get(), Blocks.BOOKSHELF)),
         Map.entry("enchanting_table", (spot, value) -> spot.either(Blocks.OBSIDIAN, Blocks.ENCHANTING_TABLE)),
-        Map.entry("scion_grass", StructureMarkers::scionGrass),
-        Map.entry("scion_tree", StructureMarkers::scionTree),
         Map.entry("statue", (spot, value) -> spot.facing(spot.pick(EnergyBlocks.DEITY_STATUES), value)),
         Map.entry("lair_statue", StructureMarkers::lairStatue),
         Map.entry("remnant", StructureMarkers::remnant),
@@ -113,18 +109,6 @@ public final class StructureMarkers {
         }
         above.set(EnergyBlocks.IDOL_OF_FADING.get());
         if (spot.level.getBlockEntity(above.pos) instanceof IdolOfFadingBlockEntity idol) idol.setEnergy(idol.getMaxEnergy());
-    }
-
-    /** The ground around the scion rises by one block where it is covered with grass. */
-    private static void scionGrass(Spot spot, String value) {
-        BlockState ground = spot.level.getBlockState(spot.pos.below());
-        if (ground.getBlock() instanceof SnowyDirtBlock) spot.set(ground.getBlock());
-    }
-
-    private static void scionTree(Spot spot, String value) {
-        if (spot.random.nextInt(10) != 0) return;
-        spot.set(Blocks.DIRT);
-        BranchedTree.darklandsOak().place(spot.level, spot.pos.above(), spot.random);
     }
 
     private static void lairStatue(Spot spot, String facing) {

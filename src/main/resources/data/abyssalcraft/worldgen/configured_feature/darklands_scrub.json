@@ -1,0 +1,13 @@
+{
+  "type": "abyssalcraft:winding_tree",
+  "config": {
+    "species": "darklands_oak",
+    "forms": {
+      "old": 2,
+      "common": 2,
+      "dead": 2,
+      "fallen": 1,
+      "bush": 7
+    }
+  }
+}
