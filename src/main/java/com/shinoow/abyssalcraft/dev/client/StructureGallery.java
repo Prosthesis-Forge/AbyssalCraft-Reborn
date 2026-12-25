@@ -42,6 +42,7 @@ final class StructureGallery {
     private static final int DISTANCE = 512;
     private static final int SKY = 220;
     private static final int WAIT = 60;
+    private static final int BUILD = 140;
     private static final int TRAVEL = 200;
     private static final int SEARCH = 60;
     private static final int MARGIN = 3;
@@ -72,7 +73,7 @@ final class StructureGallery {
         StructureCompat.templates(server.overworld()).listTemplates().filter(id -> id.getNamespace().equals(ModInfo.MOD_ID)).sorted()
             .forEach(id -> {
                 BlockPos site = new BlockPos(pictures.size() * DISTANCE, SKY, 0);
-                add(pictures, id, WAIT, () -> place(server.overworld(), id, site));
+                add(pictures, id, BUILD, () -> place(server.overworld(), id, site));
             });
         return pictures;
     }
