@@ -13,8 +13,6 @@
     "world.StructureStartMixin"
   ],
   "client": [
-    "client.patchouli.BookTitleMixin",
-    "client.patchouli.EntryButtonMixin",
     "client.BiomeColorMixin"
   ],
   "injectors": {

@@ -8,7 +8,7 @@
   "display": {
     "announce_to_chat": false,
     "description": {
-      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.visit_biome",
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.visit_biome",
       "with": [
         {
           "translate": "biome.abyssalcraft.coralium_infested_swamp"

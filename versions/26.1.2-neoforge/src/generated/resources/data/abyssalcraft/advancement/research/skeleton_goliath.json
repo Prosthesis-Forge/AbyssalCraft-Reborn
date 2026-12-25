@@ -8,7 +8,7 @@
   "display": {
     "announce_to_chat": false,
     "description": {
-      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.defeat_entity",
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.defeat_entity",
       "with": [
         {
           "translate": "entity.abyssalcraft.gskeleton"

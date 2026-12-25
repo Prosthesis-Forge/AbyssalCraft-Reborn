@@ -78,7 +78,7 @@ function expectedMetadata(node) {
     description: PROPERTIES['mod.description'], license: PROPERTIES['mod.license'],
     loaderRange: nodeProperties['vers.loaderRange'], loaderDepRange: nodeProperties['vers.loaderDepRange'],
     minecraftRange: nodeProperties['vers.minecraftRange'], terrablenderRange: nodeProperties['vers.terrablender'],
-    patchouliRange: nodeProperties['vers.patchouli'], geckolibRange: nodeProperties['vers.geckolib'],
+    geckolibRange: nodeProperties['vers.geckolib'],
   };
   return source.replace(/\$\{([^}]+)\}/g, (placeholder, key) => key in values ? values[key] : placeholder)
     .replace(/\r\n/g, '\n');

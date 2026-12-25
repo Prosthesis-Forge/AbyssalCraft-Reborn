@@ -8,7 +8,7 @@
   "display": {
     "announce_to_chat": false,
     "description": {
-      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.description"
+      "translate": "gui.abyssalcraft.necronomicon.page.research.description"
     },
     "icon": {
       "item": "minecraft:ender_eye"

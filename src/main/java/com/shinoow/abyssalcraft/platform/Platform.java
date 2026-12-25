@@ -11,9 +11,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
 /** What the mod is running on. */
 public final class Platform {
 
-    /** Whether Patchouli has a release for this version. Where it has none, all packages called {@code patchouli} are left out. */
-    public static final boolean HAS_PATCHOULI = /*? if >=26.4 {*//*false*//*?} else {*/true/*?}*/;
-
     private Platform() {}
 
     /**

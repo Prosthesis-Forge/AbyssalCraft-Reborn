@@ -34,11 +34,11 @@ import java.util.function.Supplier;
  * The pages about rituals, spells, Places of Power and researches, which the mod writes itself. A subject has a page with
  * the facts and, except for a research, one that shows what it is made of.
  */
-public final class SubjectPages {
+final class SubjectPages {
 
-    public static final MutableComponent SPELLBOOK = Component.translatable("container.abyssalcraft.spellbook");
+    static final MutableComponent SPELLBOOK = Component.translatable("container.abyssalcraft.spellbook");
 
-    private static final String KEYS = "gui.abyssalcraft.necronomicon.patchouli.";
+    private static final String KEYS = "gui.abyssalcraft.necronomicon.page.";
     private static final int CENTER = PagePen.WIDTH / 2;
     private static final int RING_Y = 66;
     private static final int RING = 40;
@@ -55,7 +55,7 @@ public final class SubjectPages {
 
     private SubjectPages() {}
 
-    public static void facts(String kind, String id, PagePen pen) {
+    static void facts(String kind, String id, PagePen pen) {
         switch (kind) {
             case "ritual" -> ritual(Rituals.get(id), pen);
             case "spell" -> spell(Spells.get(id), pen);
@@ -65,7 +65,7 @@ public final class SubjectPages {
         }
     }
 
-    public static void layout(String kind, String id, PagePen pen) {
+    static void layout(String kind, String id, PagePen pen) {
         switch (kind) {
             case "ritual" -> {
                 Ritual ritual = Rituals.get(id);

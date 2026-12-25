@@ -13,7 +13,6 @@ import com.shinoow.abyssalcraft.content.equipment.data.EnchantmentData;
 import com.shinoow.abyssalcraft.content.equipment.data.EquipmentRecipes;
 import com.shinoow.abyssalcraft.content.equipment.data.EquipmentTags;
 import com.shinoow.abyssalcraft.content.food.data.FoodData;
-import com.shinoow.abyssalcraft.content.guide.data.BookData;
 import com.shinoow.abyssalcraft.content.knowledge.data.KnowledgeRecipes;
 import com.shinoow.abyssalcraft.content.knowledge.data.ResearchAdvancementData;
 import com.shinoow.abyssalcraft.content.knowledge.data.ResearchTags;
@@ -35,7 +34,6 @@ import com.shinoow.abyssalcraft.content.world.data.WorldRecipes;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.BlockModels;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
-import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
@@ -59,7 +57,6 @@ public final class ModData {
         Datagen.add("Biome contents", BiomeContents::write);
         Datagen.add("Progress tree", ProgressTree::write);
         Datagen.add("Research", ResearchAdvancementData::write);
-        if (Platform.HAS_PATCHOULI) Datagen.add("Necronomicon", BookData::write);
     }
 
     private static void models(Datagen.Sink sink) {

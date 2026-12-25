@@ -15,7 +15,7 @@ import java.util.Locale;
  */
 public record Research(ResourceLocation id, Deed deed, List<ResourceLocation> targets) {
 
-    private static final String CONDITION = "gui.abyssalcraft.necronomicon.patchouli.research.condition.";
+    private static final String CONDITION = "gui.abyssalcraft.necronomicon.page.research.condition.";
     private static final List<ResourceLocation> BOOKS = List.of(ACRef.id("necronomicon"), ACRef.id("abyssal_wasteland_necronomicon"),
         ACRef.id("dreadlands_necronomicon"), ACRef.id("omothol_necronomicon"), ACRef.id("abyssalnomicon"));
 

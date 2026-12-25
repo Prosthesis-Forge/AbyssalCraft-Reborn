@@ -79,7 +79,6 @@ dependencies {
 
     // Forge mod jars are SRG-named: always use Loom's mod* configurations so they get remapped.
     "modImplementation"(prop("deps.terrablender"))
-    "modImplementation"(prop("deps.patchouli"))
     "modImplementation"(prop("deps.geckolib"))
     // GeckoLib 4.8 jar-in-jars its math library, which Forge's locator skips in a dev launch.
     "forgeRuntimeLibrary"("com.eliotlash.mclib:mclib:20")
@@ -122,7 +121,6 @@ tasks {
             "loaderDepRange" to prop("vers.loaderDepRange"),
             "minecraftRange" to prop("vers.minecraftRange"),
             "terrablenderRange" to prop("vers.terrablender"),
-            "patchouliRange" to prop("vers.patchouli"),
             "geckolibRange" to prop("vers.geckolib"),
             "packFormat" to "\"pack_format\": ${prop("vers.packFormat")}",
         )

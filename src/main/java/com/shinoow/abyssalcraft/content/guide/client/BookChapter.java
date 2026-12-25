@@ -57,7 +57,7 @@ record BookChapter(String id, Component title, Component description, ItemStack 
 
     private static Entry spellbook() {
         return new Entry(ACRef.id("information/spellbook"), SubjectPages.SPELLBOOK, item("minecraft:paper"), null, null,
-            pen -> written(pen, SubjectPages.SPELLBOOK, text("patchouli.spellbook")), pen -> {}, true);
+            pen -> written(pen, SubjectPages.SPELLBOOK, text("page.spellbook")), pen -> {}, true);
     }
 
     private static Entry entry(NecronomiconPage page) {
@@ -85,7 +85,7 @@ record BookChapter(String id, Component title, Component description, ItemStack 
     }
 
     private static BookChapter research() {
-        Component description = text("patchouli.research.description");
+        Component description = text("page.research.description");
         List<BookChapter> parts = new ArrayList<>();
         for (Research.Category category : Research.Category.values()) {
             List<Entry> entries = new ArrayList<>();

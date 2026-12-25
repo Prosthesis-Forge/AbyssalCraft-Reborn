@@ -87,8 +87,7 @@ fun packFormat(format: Int): String =
     if (format <= 64) "\"pack_format\": $format" else "\"min_format\": $format,\n    \"max_format\": $format"
 
 /** The mods that this one needs, as far as they exist for the Minecraft version of the node. */
-fun libraries(): String = listOf("terrablender", "patchouli", "geckolib")
-    .filter { optionalProp("vers.$it") != null }
+fun libraries(): String = listOf("terrablender", "geckolib")
     .joinToString("") {
         "\n\n[[dependencies.$modId]]\nmodId = \"$it\"\ntype = \"required\"\n" +
             "versionRange = \"${prop("vers.$it")}\"\nordering = \"AFTER\"\nside = \"BOTH\""
@@ -109,7 +108,6 @@ dependencies {
 
     // NeoForge mod jars are Mojang-named: plain configurations, no remapping.
     implementation(prop("deps.terrablender"))
-    optionalProp("deps.patchouli")?.let { implementation(it) }
     implementation(prop("deps.geckolib"))
 
     // JEI is optional: compile against the API, run the full mod in dev.
@@ -132,14 +130,6 @@ tasks {
         dependsOn("stonecutterGenerate")
     }
 
-    // Where Patchouli has no release, everything that needs it stays out: the packages called "patchouli" and
-    // their mixins.
-    if (optionalProp("deps.patchouli") == null) {
-        compileJava { exclude("**/patchouli/**") }
-        processResources {
-            filesMatching("$modId.mixins.json") { filter { line -> line.takeUnless { "patchouli" in it } } }
-        }
-    }
 
     test {
         useJUnitPlatform()

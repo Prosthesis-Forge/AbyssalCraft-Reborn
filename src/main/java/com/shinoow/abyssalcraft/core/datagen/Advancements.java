@@ -44,13 +44,6 @@ public final class Advancements {
         return this;
     }
 
-    /** Neither shown before it is reached nor after. */
-    public Advancements silent() {
-        display.addProperty("hidden", true);
-        display.addProperty("show_toast", false);
-        return this;
-    }
-
     public Advancements description(JsonObject description) {
         display.add("description", description);
         return this;

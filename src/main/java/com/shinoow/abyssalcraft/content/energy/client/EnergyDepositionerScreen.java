@@ -31,7 +31,7 @@ public final class EnergyDepositionerScreen extends MenuScreenCompat<EnergyDepos
         super.drawLabels(canvas);
         middle(canvas, Component.literal(menu.potentialEnergy() + "/" + menu.maxPotentialEnergy() + " PE"), 20);
         Component amplifier = menu.activeAmplifier() == null ? Component.translatable("gui.abyssalcraft.none")
-            : Component.translatable("gui.abyssalcraft.necronomicon.patchouli.amplifier."
+            : Component.translatable("gui.abyssalcraft.necronomicon.page.amplifier."
                 + menu.activeAmplifier().name().toLowerCase(Locale.ROOT));
         middle(canvas, Component.translatable("gui.abyssalcraft.energy_depositioner.state",
             menu.tolerance(), menu.collectorCount(), amplifier), 60);

@@ -15,18 +15,18 @@ import java.util.List;
 import java.util.Map;
 
 /** Writes the titles of locked pages in the runes of Aklo, with a hint about the research that they need. */
-public final class LockedPages {
+final class LockedPages {
 
     /** The name in the list of entries, and the tooltip that tells how to unlock the page. */
-    public record Look(MutableComponent name, List<Component> hint) {}
+    record Look(MutableComponent name, List<Component> hint) {}
 
-    private static final String NEVER = "gui.abyssalcraft.necronomicon.patchouli.locked.description";
+    private static final String NEVER = "gui.abyssalcraft.necronomicon.page.locked.description";
     private static Map<ResourceLocation, Look> looks;
 
     private LockedPages() {}
 
     /** How to show an entry of a book, or {@code null} if it needs no research. */
-    public static Look look(ResourceLocation entry) {
+    static Look look(ResourceLocation entry) {
         if (looks == null) {
             looks = new HashMap<>();
             for (NecronomiconPage page : NecronomiconPages.all()) {

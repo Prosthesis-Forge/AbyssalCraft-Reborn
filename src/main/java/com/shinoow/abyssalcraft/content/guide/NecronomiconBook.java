@@ -7,21 +7,19 @@ import java.util.Locale;
 
 /** The five Necronomicons in the order of their tiers. Each one has the pages of those before it. */
 public enum NecronomiconBook {
-    NECRONOMICON("necronomicon", "brown"),
-    ABYSSAL_WASTELAND_NECRONOMICON("necronomicon_cor", "green"),
-    DREADLANDS_NECRONOMICON("necronomicon_dre", "red"),
-    OMOTHOL_NECRONOMICON("necronomicon_omt", "purple"),
-    ABYSSALNOMICON("abyssalnomicon", "gray");
+    NECRONOMICON("necronomicon"),
+    ABYSSAL_WASTELAND_NECRONOMICON("necronomicon_cor"),
+    DREADLANDS_NECRONOMICON("necronomicon_dre"),
+    OMOTHOL_NECRONOMICON("necronomicon_omt"),
+    ABYSSALNOMICON("abyssalnomicon");
 
     private final ResourceLocation picture;
-    private final String cover;
 
-    NecronomiconBook(String picture, String cover) {
+    NecronomiconBook(String picture) {
         this.picture = ACRef.id("textures/gui/" + picture + ".png");
-        this.cover = cover;
     }
 
-    /** The id of the item, which is also the one of the book in Patchouli. */
+    /** The id of the item. */
     public ResourceLocation id() {
         return ACRef.id(name().toLowerCase(Locale.ROOT));
     }
@@ -31,14 +29,9 @@ public enum NecronomiconBook {
         return "item.abyssalcraft." + id().getPath();
     }
 
-    /** The open book, on the mod's own screen. */
+    /** The open book. */
     public ResourceLocation picture() {
         return picture;
-    }
-
-    /** The colour of its cover in Patchouli. */
-    public String cover() {
-        return cover;
     }
 
     public boolean has(NecronomiconPage page) {

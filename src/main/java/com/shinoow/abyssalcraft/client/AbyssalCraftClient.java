@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.content.energy.client.EnergyDepositionerScreen;
 import com.shinoow.abyssalcraft.content.equipment.client.DepthsArmorShell;
 import com.shinoow.abyssalcraft.content.equipment.client.DepthsHelmetOverlay;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconBook;
+import com.shinoow.abyssalcraft.content.guide.client.NecronomiconScreen;
 import com.shinoow.abyssalcraft.content.knowledge.client.NecronomiconScreens;
 import com.shinoow.abyssalcraft.content.machine.Machines;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagItems;
@@ -54,7 +55,6 @@ import com.shinoow.abyssalcraft.platform.client.ConfigScreenCompat;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 import com.shinoow.abyssalcraft.platform.client.ParticleCompat;
 import com.shinoow.abyssalcraft.platform.client.TintCompat;
-import com.shinoow.abyssalcraft.platform.client.guide.GuideBooks;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 
 /** What the mod adds on the side of the player: screens, colours, overlays, particles and keys. */
@@ -79,7 +79,7 @@ public final class AbyssalCraftClient {
         DepthsArmorShell.register();
         DarkRealmSmoke.register();
         HiddenNames.register();
-        NecronomiconScreens.openWith(bookType -> GuideBooks.open(NecronomiconBook.values()[bookType]));
+        NecronomiconScreens.openWith(bookType -> NecronomiconScreen.open(NecronomiconBook.values()[bookType]));
         ClientTitleScreenSmoke.register();
         Gallery.register();
     }

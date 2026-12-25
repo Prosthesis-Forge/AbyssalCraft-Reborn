@@ -15,7 +15,7 @@ import java.util.List;
 public final class ResearchAdvancementData {
 
     private static final String BOOK_KEYS = "gui.abyssalcraft.necronomicon.";
-    private static final String RESEARCH_TEXT = BOOK_KEYS + "patchouli.research.description";
+    private static final String RESEARCH_TEXT = BOOK_KEYS + "page.research.description";
 
     private final Datagen.Sink sink;
 
@@ -30,8 +30,6 @@ public final class ResearchAdvancementData {
     private void research() {
         new Advancements("necronomicon", BOOK_KEYS + "research.title", RESEARCH_TEXT)
             .parent("root").granted().write(sink, "research/root");
-        new Advancements("minecraft:barrier", BOOK_KEYS + "patchouli.locked.title", BOOK_KEYS + "patchouli.locked.description")
-            .parent("research/root").silent().granted().write(sink, "research/always_locked");
         for (Research.Category category : Research.Category.values()) {
             new Advancements(category.icon(), BOOK_KEYS + "research.category." + category.id(), RESEARCH_TEXT)
                 .parent("research/root").granted().write(sink, "research/category/" + category.id());

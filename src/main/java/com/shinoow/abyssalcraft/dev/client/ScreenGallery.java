@@ -11,9 +11,7 @@ import com.shinoow.abyssalcraft.core.knowledge.Research;
 import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
-import com.shinoow.abyssalcraft.platform.client.guide.GuideBooks;
 import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
 import com.shinoow.abyssalcraft.platform.player.PermissionCompat;
 import net.minecraft.client.Minecraft;
@@ -36,7 +34,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 /** Every screen of the mod with something in it, and one page of every kind in the Necronomicon. */
 final class ScreenGallery {
@@ -70,9 +67,6 @@ final class ScreenGallery {
         pictures.add(picture("chapter-locked", () -> NecronomiconScreen.openChapter(BOOK, "information")));
         pictures.add(picture("unlocked", onServer(player -> player.level().getServer().getCommands()
             .performPrefixedCommand(PermissionCompat.withCheats(player.createCommandSourceStack()), "acunlockallknowledge"))));
-        if (Platform.HAS_PATCHOULI) {
-            book(pictures, "patchouli", chapter -> GuideBooks.openChapter(BOOK, chapter), entry -> GuideBooks.openEntry(BOOK, ACRef.id(entry)));
-        }
         for (NecronomiconBook book : NecronomiconBook.values()) {
             pictures.add(picture("book-" + book.id().getPath(), () -> NecronomiconScreen.open(book)));
         }
@@ -85,8 +79,13 @@ final class ScreenGallery {
         pictures.add(picture("book-start", staff, atArrowBack, clickArrowBack, clickArrowBack));
         pictures.add(picture("book-search", staff, atArrowBack, clickArrowBack, clickArrowBack,
             () -> onBook(35, 164, ClientDevCompat::click), () -> ClientDevCompat.type("staff")));
-        book(pictures, "book", chapter -> NecronomiconScreen.openChapter(BOOK, chapter),
-            entry -> NecronomiconScreen.openEntry(BOOK, ACRef.id(entry)));
+        for (String chapter : List.of("information", "recipe", "research", "research/entity")) {
+            pictures.add(picture("book-chapter-" + chapter.replace('/', '-'), () -> NecronomiconScreen.openChapter(BOOK, chapter)));
+        }
+        entries().forEach((kind, entry) -> pictures.add(picture("book-" + kind, () -> NecronomiconScreen.openEntry(BOOK, ACRef.id(entry)))));
+        for (String entry : LONG_TITLES) {
+            pictures.add(picture("book-" + entry.replace('/', '-'), () -> NecronomiconScreen.openEntry(BOOK, ACRef.id(entry))));
+        }
         return pictures;
     }
 
@@ -115,15 +114,6 @@ final class ScreenGallery {
     private static void onBook(int x, int y, BiConsumer<Integer, Integer> action) {
         Screen screen = ScreenCompat.current();
         action.accept((screen.width - 272) / 2 + x, (screen.height - 180) / 2 + y);
-    }
-
-    /** Pages of a Necronomicon, on the screen that players get or on the mod's own one. */
-    private static void book(List<Gallery.Picture> pictures, String name, Consumer<String> chapters, Consumer<String> entries) {
-        for (String chapter : List.of("information", "recipe", "research", "research/entity")) {
-            pictures.add(picture(name + "-chapter-" + chapter.replace('/', '-'), () -> chapters.accept(chapter)));
-        }
-        entries().forEach((kind, entry) -> pictures.add(picture(name + "-" + kind, () -> entries.accept(entry))));
-        for (String entry : LONG_TITLES) pictures.add(picture(name + "-" + entry.replace('/', '-'), () -> entries.accept(entry)));
     }
 
     private interface Task {

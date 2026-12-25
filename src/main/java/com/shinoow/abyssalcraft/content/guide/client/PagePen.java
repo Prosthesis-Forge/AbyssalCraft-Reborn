@@ -12,13 +12,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Writes and draws on a page of a Necronomicon, whatever book shows it. All places are measured from the top left
- * corner of the page.
+ * Writes and draws on a page of a Necronomicon. All places are measured from the top left corner of the page.
  */
-public record PagePen(Canvas canvas, int left, int top, Book book) {
+record PagePen(Canvas canvas, int left, int top, Book book) {
 
     /** The book around the page. Its places are those of the canvas. */
-    public interface Book {
+    interface Book {
 
         boolean isMouseOver(int x, int y, int width, int height);
 
@@ -27,12 +26,12 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
 
         BookColors colors();
 
-        /** Draws an ornament below a title, if the book has one. */
-        default void underline(Canvas canvas, int x, int y) {}
+        /** Draws the ornament below a title. */
+        void underline(Canvas canvas, int x, int y);
     }
 
-    public static final int WIDTH = 116;
-    public static final int HEIGHT = 156;
+    static final int WIDTH = 116;
+    static final int HEIGHT = 156;
     /** Where the text below a title begins. */
     static final int BODY = 18;
     private static final int INK = 0x333333;
@@ -42,7 +41,7 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
     private static final float SMALLEST = 0.4F;
 
     /** Draws a line of text from {@code x} on, or around it. It gets smaller where it would be wider than {@code width}. */
-    public static void line(Canvas canvas, FormattedCharSequence text, float x, float y, int width, int color, boolean centered) {
+    private static void line(Canvas canvas, FormattedCharSequence text, float x, float y, int width, int color, boolean centered) {
         Font font = Minecraft.getInstance().font;
         int length = font.width(text);
         float scale = Math.min(1.0F, width / (float) Math.max(1, length));
@@ -138,13 +137,9 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
         return over;
     }
 
-    public boolean isOverButton(int x, int y) {
-        return isMouseOver(x, y, BUTTON_WIDTH, BUTTON_HEIGHT);
-    }
-
     /** Draws a button, and tells whether the mouse is over it. */
-    public boolean button(Component text, int x, int y) {
-        boolean over = isOverButton(x, y);
+    boolean button(Component text, int x, int y) {
+        boolean over = isMouseOver(x, y, BUTTON_WIDTH, BUTTON_HEIGHT);
         BookColors colors = book.colors();
         canvas.fill(left + x, top + y, left + x + BUTTON_WIDTH, top + y + BUTTON_HEIGHT,
             over ? colors.buttonUnderMouse() : colors.button());

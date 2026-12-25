@@ -64,7 +64,6 @@ public final class Datagen {
         ITEM_DEFINITION("assets", "items", "items"),
         /** The textures of worn armor, from 26.1 on. */
         WORN_ARMOR("assets", "equipment", "equipment"),
-        ASSET("assets", "", ""),
         RECIPE("data", "recipes", "recipe"),
         ADVANCEMENT("data", "advancements", "advancement"),
         LOOT_TABLE("data", "loot_tables", "loot_table"),
