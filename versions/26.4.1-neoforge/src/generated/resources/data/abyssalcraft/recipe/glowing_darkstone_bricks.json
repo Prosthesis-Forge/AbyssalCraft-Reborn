@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:darkstone_brick",
+    "%": "minecraft:diamond",
+    "&": "minecraft:obsidian",
+    "@": "minecraft:glowstone"
+  },
+  "pattern": [
+    "#%#",
+    "&@&",
+    "#&#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:glowing_darkstone_bricks"
+  }
+}

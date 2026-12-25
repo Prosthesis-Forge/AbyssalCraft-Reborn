@@ -1,0 +1,6 @@
+{
+  "parent": "abyssalcraft:block/ritual_altar",
+  "textures": {
+    "stone": "abyssalcraft:block/ethaxium_bricks/bricks_base"
+  }
+}

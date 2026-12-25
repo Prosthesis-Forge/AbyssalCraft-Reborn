@@ -1,0 +1,26 @@
+{
+  "parent": "abyssalcraft:research/category/biome",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.visit_biome",
+      "with": [
+        {
+          "translate": "biome.abyssalcraft.coralium_infested_swamp"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "item": "minecraft:grass_block"
+    },
+    "title": {
+      "translate": "ac.research.coralium_infused_swamp"
+    }
+  }
+}

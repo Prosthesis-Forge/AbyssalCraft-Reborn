@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:coralium_brick"
+    },
+    "%": {
+      "item": "abyssalcraft:block_of_refined_coralium"
+    },
+    "&": {
+      "item": "abyssalcraft:transmutation_gem"
+    },
+    "@": {
+      "item": "abyssalcraft:liquid_coralium_bucket"
+    }
+  },
+  "pattern": [
+    "#%#",
+    "%&%",
+    "#@#"
+  ],
+  "result": {
+    "id": "abyssalcraft:transmutator"
+  }
+}

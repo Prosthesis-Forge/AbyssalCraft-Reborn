@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "default",
+  "input1": "abyssalcraft:overworld_sacrificial_altar",
+  "input2": "abyssalcraft:ring_omothol",
+  "price": 1,
+  "result": {
+    "id": "abyssalcraft:omothol_sacrificial_altar"
+  }
+}

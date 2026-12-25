@@ -1,0 +1,94 @@
+package com.shinoow.abyssalcraft.content.creature.anti;
+
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
+import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
+import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
+
+import java.util.function.Supplier;
+
+/** The anti-matter creatures, their attributes and spawn eggs. */
+public final class AntiEntities {
+
+    private AntiEntities() {}
+
+    /** {@code minecraft:entity_type} registrar in the AbyssalCraft namespace for the anti family. */
+    public static final ModRegistrar<EntityType<?>> ENTITIES =
+        ModRegistrar.of(Registries.ENTITY_TYPE, ModInfo.MOD_ID);
+    /** {@code minecraft:item} registrar for the anti spawn eggs. */
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
+
+    // Entity types
+    public static final Supplier<EntityType<AntiZombie>> ANTI_ZOMBIE = EntityTypeCompat.register(ENTITIES, "antizombie",
+        EntityTypeCompat.monster(AntiZombie::new, 0.6F, 1.95F));
+    public static final Supplier<EntityType<AntiAbyssalZombie>> ANTI_ABYSSAL_ZOMBIE = EntityTypeCompat.register(ENTITIES, "antiabyssalzombie",
+        EntityTypeCompat.monster(AntiAbyssalZombie::new, 0.6F, 1.95F));
+    public static final Supplier<EntityType<AntiCreeper>> ANTI_CREEPER = EntityTypeCompat.register(ENTITIES, "anticreeper",
+        EntityTypeCompat.monster(AntiCreeper::new, 0.6F, 1.7F));
+    public static final Supplier<EntityType<AntiSkeleton>> ANTI_SKELETON = EntityTypeCompat.register(ENTITIES, "antiskeleton",
+        EntityTypeCompat.monster(AntiSkeleton::new, 0.6F, 1.99F));
+    public static final Supplier<EntityType<AntiSpider>> ANTI_SPIDER = EntityTypeCompat.register(ENTITIES, "antispider",
+        EntityTypeCompat.monster(AntiSpider::new, 1.4F, 0.9F));
+    public static final Supplier<EntityType<AntiGhoul>> ANTI_GHOUL = EntityTypeCompat.register(ENTITIES, "antighoul",
+        EntityTypeCompat.monster(AntiGhoul::new, 0.6F, 1.95F));
+    public static final Supplier<EntityType<AntiPlayer>> ANTI_PLAYER = EntityTypeCompat.register(ENTITIES, "antiplayer",
+        EntityTypeCompat.monster(AntiPlayer::new, 0.6F, 1.95F));
+    public static final Supplier<EntityType<AntiCow>> ANTI_COW = EntityTypeCompat.register(ENTITIES, "anticow",
+        EntityType.Builder.<AntiCow>of(AntiCow::new, MobCategory.CREATURE).sized(0.9F, 1.4F));
+    public static final Supplier<EntityType<AntiPig>> ANTI_PIG = EntityTypeCompat.register(ENTITIES, "antipig",
+        EntityType.Builder.<AntiPig>of(AntiPig::new, MobCategory.CREATURE).sized(0.9F, 0.9F));
+    public static final Supplier<EntityType<AntiChicken>> ANTI_CHICKEN = EntityTypeCompat.register(ENTITIES, "antichicken",
+        EntityType.Builder.<AntiChicken>of(AntiChicken::new, MobCategory.CREATURE).sized(0.4F, 0.7F));
+    public static final Supplier<EntityType<AntiBat>> ANTI_BAT = EntityTypeCompat.register(ENTITIES, "antibat",
+        EntityType.Builder.<AntiBat>of(AntiBat::new, MobCategory.AMBIENT).sized(0.5F, 0.9F));
+
+    // Spawn eggs
+    public static final Supplier<Item> ANTI_ZOMBIE_EGG = egg("antizombie_spawn_egg", ANTI_ZOMBIE);
+    public static final Supplier<Item> ANTI_ABYSSAL_ZOMBIE_EGG = egg("antiabyssalzombie_spawn_egg", ANTI_ABYSSAL_ZOMBIE);
+    public static final Supplier<Item> ANTI_CREEPER_EGG = egg("anticreeper_spawn_egg", ANTI_CREEPER);
+    public static final Supplier<Item> ANTI_SKELETON_EGG = egg("antiskeleton_spawn_egg", ANTI_SKELETON);
+    public static final Supplier<Item> ANTI_SPIDER_EGG = egg("antispider_spawn_egg", ANTI_SPIDER);
+    public static final Supplier<Item> ANTI_GHOUL_EGG = egg("antighoul_spawn_egg", ANTI_GHOUL);
+    public static final Supplier<Item> ANTI_PLAYER_EGG = egg("antiplayer_spawn_egg", ANTI_PLAYER);
+    public static final Supplier<Item> ANTI_COW_EGG = egg("anticow_spawn_egg", ANTI_COW);
+    public static final Supplier<Item> ANTI_PIG_EGG = egg("antipig_spawn_egg", ANTI_PIG);
+    public static final Supplier<Item> ANTI_CHICKEN_EGG = egg("antichicken_spawn_egg", ANTI_CHICKEN);
+    public static final Supplier<Item> ANTI_BAT_EGG = egg("antibat_spawn_egg", ANTI_BAT);
+
+    static {
+        // Publish base attributes to the mod-bus creation event (attach() already wired by the main class).
+        EntityAttributeCompat.register(ANTI_ZOMBIE, AntiZombie::createAttributes);
+        EntityAttributeCompat.register(ANTI_ABYSSAL_ZOMBIE, AntiAbyssalZombie::createAttributes);
+        EntityAttributeCompat.register(ANTI_CREEPER, AntiCreeper::createAttributes);
+        EntityAttributeCompat.register(ANTI_SKELETON, AntiSkeleton::createAttributes);
+        EntityAttributeCompat.register(ANTI_SPIDER, AntiSpider::createAttributes);
+        EntityAttributeCompat.register(ANTI_GHOUL, AntiGhoul::createAttributes);
+        EntityAttributeCompat.register(ANTI_PLAYER, AntiPlayer::createAttributes);
+        EntityAttributeCompat.register(ANTI_COW, AntiCow::createAttributes);
+        EntityAttributeCompat.register(ANTI_PIG, AntiPig::createAttributes);
+        EntityAttributeCompat.register(ANTI_CHICKEN, AntiChicken::createAttributes);
+        EntityAttributeCompat.register(ANTI_BAT, AntiBat::createAttributes);
+        SpawnPlacementCompat.registerGroundMonster(ANTI_ZOMBIE);
+        SpawnPlacementCompat.registerGroundMonster(ANTI_ABYSSAL_ZOMBIE);
+        SpawnPlacementCompat.registerGroundMonster(ANTI_CREEPER);
+        SpawnPlacementCompat.registerGroundMonster(ANTI_SKELETON);
+        SpawnPlacementCompat.registerGroundMonster(ANTI_SPIDER);
+        SpawnPlacementCompat.registerGroundMonster(ANTI_GHOUL);
+        SpawnPlacementCompat.registerGroundMonster(ANTI_PLAYER);
+        SpawnPlacementCompat.registerGroundAnimal(ANTI_COW);
+        SpawnPlacementCompat.registerGroundAnimal(ANTI_PIG);
+        SpawnPlacementCompat.registerGroundAnimal(ANTI_CHICKEN);
+        SpawnPlacementCompat.registerAmbientBat(ANTI_BAT);
+    }
+
+    private static Supplier<Item> egg(String name, Supplier<? extends EntityType<? extends Mob>> type) {
+        return ITEMS.register(name, () -> SpawnEggCompat.create(type, 0xFFFFFF, 0xFFFFFF));
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:dreadium_plate",
+    "%": "abyssalcraft:dreadium_leggings",
+    "&": "abyssalcraft:dread_cloth"
+  },
+  "pattern": [
+    "#%#",
+    "&&&"
+  ],
+  "result": {
+    "id": "abyssalcraft:dreadium_samurai_leggings"
+  },
+  "upgraded": "abyssalcraft:dreadium_leggings"
+}

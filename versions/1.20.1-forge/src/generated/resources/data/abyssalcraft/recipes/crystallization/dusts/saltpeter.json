@@ -1,0 +1,23 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:dusts/saltpeter"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:dusts/saltpeter"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_potassium"
+  },
+  "secondary_result": {
+    "item": "abyssalcraft:crystal_nitrate"
+  },
+  "time": 200
+}

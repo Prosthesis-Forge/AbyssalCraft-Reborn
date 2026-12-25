@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_phosphorus"
+    }
+  ],
+  "result": {
+    "id": "minecraft:rabbit_hide"
+  }
+}

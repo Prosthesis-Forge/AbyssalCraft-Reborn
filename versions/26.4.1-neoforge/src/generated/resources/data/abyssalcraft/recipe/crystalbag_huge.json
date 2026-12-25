@@ -1,0 +1,17 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:skin_of_omothol",
+    "%": "abyssalcraft:crystalbag_large"
+  },
+  "pattern": [
+    "###",
+    "#%#",
+    "###"
+  ],
+  "result": {
+    "id": "abyssalcraft:crystalbag_huge"
+  },
+  "upgraded": "abyssalcraft:crystalbag_large"
+}

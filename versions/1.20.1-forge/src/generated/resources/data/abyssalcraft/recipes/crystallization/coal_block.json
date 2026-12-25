@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.9,
+  "input": {
+    "item": "minecraft:coal_block"
+  },
+  "result": {
+    "item": "abyssalcraft:carbon_crystal_cluster"
+  },
+  "time": 200
+}

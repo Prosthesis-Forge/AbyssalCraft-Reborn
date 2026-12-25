@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:ethaxium_brick",
+    "%": "abyssalcraft:oblivion_catalyst"
+  },
+  "pattern": [
+    " # ",
+    "#%#",
+    " # "
+  ],
+  "result": {
+    "id": "abyssalcraft:ethaxium_ingot"
+  }
+}

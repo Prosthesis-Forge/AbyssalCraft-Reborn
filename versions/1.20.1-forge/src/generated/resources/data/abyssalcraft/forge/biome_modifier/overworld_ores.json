@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "abyssalcraft:ore_nitre",
+    "abyssalcraft:ore_abyssalnite"
+  ],
+  "step": "underground_ores"
+}

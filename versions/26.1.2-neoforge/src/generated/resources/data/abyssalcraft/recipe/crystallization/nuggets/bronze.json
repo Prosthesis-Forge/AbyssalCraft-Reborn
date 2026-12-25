@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/bronze"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "#c:nuggets/bronze",
+  "result": {
+    "count": 3,
+    "id": "abyssalcraft:crystal_shard_copper"
+  },
+  "secondary_result": {
+    "id": "abyssalcraft:crystal_shard_tin"
+  },
+  "time": 200
+}

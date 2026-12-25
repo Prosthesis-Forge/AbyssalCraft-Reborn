@@ -1,105 +1,68 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
-import com.shinoow.abyssalcraft.content.item.ritual.StaffOfRendingItem;
-import com.shinoow.abyssalcraft.content.menu.base.ContainerMenuBase;
-import com.shinoow.abyssalcraft.system.energy.IEnergyContainerItem;
-import com.shinoow.abyssalcraft.system.rending.RendingEnergyType;
-
-import net.minecraft.network.FriendlyByteBuf;
+import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.stream.IntStream;
+
+/** The staff, the item it draws energy from, and the results. */
 public final class RendingPedestalMenu extends ContainerMenuBase {
 
+    private static final int[] RESULT_X = {73, 94, 114, 135};
+
     private final Container pedestal;
-    private final ContainerData data;
 
-    public RendingPedestalMenu(MenuType<?> type, int windowId, Inventory playerInventory,
-                               Container pedestal, ContainerData data) {
-        super(type, windowId, RendingPedestalBlockEntity.SLOT_COUNT);
+    public RendingPedestalMenu(int windowId, Inventory inventory, Container pedestal, MenuValues values) {
+        super(RendingPedestals.RENDING_PEDESTAL_MENU.get(), windowId, RendingPedestalBlockEntity.SLOT_COUNT);
         checkContainerSize(pedestal, RendingPedestalBlockEntity.SLOT_COUNT);
-        checkContainerDataCount(data, RendingPedestalBlockEntity.DATA_COUNT);
         this.pedestal = pedestal;
-        this.data = data;
-        addSlot(new Slot(pedestal, RendingPedestalBlockEntity.SLOT_ENERGY, 26, 52) {
-            @Override public boolean mayPlace(ItemStack stack) {
-                return stack.getItem() instanceof IEnergyContainerItem;
-            }
-        });
-        addSlot(new Slot(pedestal, RendingPedestalBlockEntity.SLOT_STAFF, 26, 21) {
-            @Override public boolean mayPlace(ItemStack stack) {
-                return stack.getItem() instanceof StaffOfRendingItem;
-            }
-            @Override public int getMaxStackSize() { return 1; }
-        });
-        addSlot(outputSlot(pedestal, 2, 73));
-        addSlot(outputSlot(pedestal, 3, 94));
-        addSlot(outputSlot(pedestal, 4, 114));
-        addSlot(outputSlot(pedestal, 5, 135));
-        addPlayerInventory(playerInventory, 84);
-        addDataSlots(data);
+        addSlot(new PedestalSlot(RendingPedestalBlockEntity.SLOT_ENERGY, 26, 52));
+        addSlot(new PedestalSlot(RendingPedestalBlockEntity.SLOT_STAFF, 26, 21));
+        for (int result = 0; result < RendingPedestalBlockEntity.RESULTS; result++) {
+            addSlot(new PedestalSlot(RendingPedestalBlockEntity.SLOT_RESULT + result, RESULT_X[result], 52));
+        }
+        addPlayerInventory(inventory, 84);
+        show(values);
     }
 
-    public RendingPedestalMenu(int windowId, Inventory inventory, FriendlyByteBuf ignored) {
-        this(RendingPedestals.RENDING_PEDESTAL_MENU.get(), windowId, inventory,
-            new SimpleContainer(RendingPedestalBlockEntity.SLOT_COUNT),
-            new SimpleContainerData(RendingPedestalBlockEntity.DATA_COUNT));
+    /** The menu of the client, which the server fills. */
+    public RendingPedestalMenu(int windowId, Inventory inventory) {
+        this(windowId, inventory, new SimpleContainer(RendingPedestalBlockEntity.SLOT_COUNT),
+            new MenuValues(RendingPedestalBlockEntity.DATA_COUNT));
     }
 
-    private static Slot outputSlot(Container container, int slot, int x) {
-        return new Slot(container, slot, x, 52) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
-        };
+    private final class PedestalSlot extends MenuSlot {
+
+        PedestalSlot(int index, int x, int y) {
+            super(index >= RendingPedestalBlockEntity.SLOT_RESULT ? SlotUse.RESULT : SlotUse.INPUT, pedestal, index, x, y);
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return RendingPedestalBlockEntity.accepts(getContainerSlot(), stack);
+        }
     }
 
-    public int rendingEnergy(RendingEnergyType type) {
-        return data.get(type.ordinal());
+    /** What the pedestal holds of the energy with the given place in the list. */
+    public int stored(int energy) {
+        return value(energy);
     }
 
     public int potentialEnergy() {
-        return data.get(RendingPedestalBlockEntity.DATA_PE);
+        return value(RendingPedestalBlockEntity.DATA_PE);
     }
 
-    public int maxPotentialEnergy() {
-        return data.get(RendingPedestalBlockEntity.DATA_MAX_PE);
-    }
-
+    /** A staff holds Potential Energy too, so it is tried as the staff first. */
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
-        Slot slot = slots.get(index);
-        if (slot == null || !slot.hasItem()) return ItemStack.EMPTY;
-        ItemStack stack = slot.getItem();
-        ItemStack original = stack.copy();
-        if (index < RendingPedestalBlockEntity.SLOT_COUNT) {
-            if (!moveItemStackTo(stack, RendingPedestalBlockEntity.SLOT_COUNT, slots.size(), true)) {
-                return ItemStack.EMPTY;
-            }
-        } else if (stack.getItem() instanceof StaffOfRendingItem) {
-            if (!moveItemStackTo(stack, RendingPedestalBlockEntity.SLOT_STAFF,
-                RendingPedestalBlockEntity.SLOT_STAFF + 1, false)) return ItemStack.EMPTY;
-        } else if (stack.getItem() instanceof IEnergyContainerItem) {
-            if (!moveItemStackTo(stack, RendingPedestalBlockEntity.SLOT_ENERGY,
-                RendingPedestalBlockEntity.SLOT_ENERGY + 1, false)) return ItemStack.EMPTY;
-        } else {
-            int hotbarStart = RendingPedestalBlockEntity.SLOT_COUNT + 27;
-            if (index < hotbarStart) {
-                if (!moveItemStackTo(stack, hotbarStart, slots.size(), false)) return ItemStack.EMPTY;
-            } else if (!moveItemStackTo(stack, RendingPedestalBlockEntity.SLOT_COUNT,
-                hotbarStart, false)) return ItemStack.EMPTY;
-        }
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
-        else slot.setChanged();
-        if (stack.getCount() == original.getCount()) return ItemStack.EMPTY;
-        slot.onTake(player, original);
-        return original;
+    protected IntStream quickMoveOrder() {
+        return IntStream.of(RendingPedestalBlockEntity.SLOT_STAFF, RendingPedestalBlockEntity.SLOT_ENERGY);
     }
 
     @Override

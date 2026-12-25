@@ -1,0 +1,6 @@
+{
+  "parent": "abyssalcraft:block/ritual_altar",
+  "textures": {
+    "stone": "abyssalcraft:block/dreadstone_cobblestone"
+  }
+}

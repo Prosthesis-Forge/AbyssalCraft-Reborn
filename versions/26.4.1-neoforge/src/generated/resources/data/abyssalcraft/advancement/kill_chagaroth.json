@@ -1,0 +1,35 @@
+{
+  "parent": "abyssalcraft:enter_chagaroth_lair",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:chagaroth"
+          }
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.kill",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.chagaroth"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "abyssalcraft:dreadkey"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.kill_chagaroth"
+    }
+  }
+}

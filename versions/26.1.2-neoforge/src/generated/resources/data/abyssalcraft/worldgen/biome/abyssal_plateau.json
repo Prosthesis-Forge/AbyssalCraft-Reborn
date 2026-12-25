@@ -1,0 +1,113 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/fog_color": 1715742,
+    "minecraft:visual/sky_color": 26925,
+    "minecraft:visual/water_fog_color": 2424707
+  },
+  "carvers": [
+    "abyssalcraft:abyssal_cave",
+    "abyssalcraft:abyssal_ravine"
+  ],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": 3047015,
+    "grass_color": 3047015,
+    "water_color": 2424707
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:zombie",
+        "maxCount": 5,
+        "minCount": 1,
+        "weight": 50
+      },
+      {
+        "type": "minecraft:skeleton",
+        "maxCount": 5,
+        "minCount": 1,
+        "weight": 50
+      },
+      {
+        "type": "abyssalcraft:depths_ghoul",
+        "maxCount": 5,
+        "minCount": 1,
+        "weight": 1
+      },
+      {
+        "type": "abyssalcraft:abyssalzombie",
+        "maxCount": 5,
+        "minCount": 1,
+        "weight": 60
+      },
+      {
+        "type": "abyssalcraft:gskeleton",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 15
+      },
+      {
+        "type": "abyssalcraft:dragonminion",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      },
+      {
+        "type": "abyssalcraft:lesser_shoggoth",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 3
+      },
+      {
+        "type": "abyssalcraft:shoggoth",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 3
+      },
+      {
+        "type": "abyssalcraft:greater_shoggoth",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": [
+      {
+        "type": "abyssalcraft:coraliumsquid",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      }
+    ]
+  },
+  "temperature": 0.5
+}

@@ -1,8 +1,8 @@
 package com.shinoow.abyssalcraft.platform;
 
+import com.shinoow.abyssalcraft.core.ModInfo;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-
-import com.shinoow.abyssalcraft.AbyssalCraft;
 
 /**
  * Compat: ResourceLocation construction (vanilla axis).
@@ -21,9 +21,9 @@ public final class ACRef {
     /** ResourceLocation in the mod namespace ({@code abyssalcraft:<path>}). */
     public static ResourceLocation id(String path) {
         //? if >=1.21 {
-        /*return ResourceLocation.fromNamespaceAndPath(AbyssalCraft.MODID, path);
+        /*return ResourceLocation.fromNamespaceAndPath(ModInfo.MOD_ID, path);
         *///?} else {
-        return new ResourceLocation(AbyssalCraft.MODID, path);
+        return new ResourceLocation(ModInfo.MOD_ID, path);
         //?}
     }
 
@@ -33,6 +33,15 @@ public final class ACRef {
         /*return ResourceLocation.fromNamespaceAndPath(namespace, path);
         *///?} else {
         return new ResourceLocation(namespace, path);
+        //?}
+    }
+
+    /** The id of an entry of a registry. */
+    public static ResourceLocation of(ResourceKey<?> key) {
+        //? if >=26.1 {
+        /*return key.identifier();
+        *///?} else {
+        return key.location();
         //?}
     }
 

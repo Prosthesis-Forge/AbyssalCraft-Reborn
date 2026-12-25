@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "abyssalcraft:refined_coralium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "abyssalcraft:refined_coralium"
+      }
+    ]
+  }
+}

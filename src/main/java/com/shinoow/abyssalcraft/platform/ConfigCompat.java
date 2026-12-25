@@ -2,11 +2,12 @@ package com.shinoow.abyssalcraft.platform;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Deque;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import java.util.List;
 
 //? if forge {
 import net.minecraftforge.common.ForgeConfigSpec;
@@ -18,17 +19,15 @@ import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.config.ModConfig;
 *///?}
 
-/**
- * Compat: mod config spec building + registration (loader axis).
- *
- * <p>Forge uses {@code ForgeConfigSpec}; NeoForge {@code ModConfigSpec}. The two share an identical
- * builder surface and their value handles both implement {@link Supplier}. Business code (the
- * {@code config/} package) builds specs through this shim and stores options as plain
- * {@code Supplier<T>}, so no forked config API leaks outside {@code platform/}.
- */
+//? if >=26.4 {
+/*import com.shinoow.abyssalcraft.core.ModInfo;
+import java.util.Locale;
+*///?}
+
+/** Builds and registers the option files. */
 public final class ConfigCompat {
 
-    public enum ValueType { BOOLEAN, INTEGER, DOUBLE, STRING_LIST, INTEGER_LIST }
+    public enum ValueType { BOOLEAN, INTEGER, DOUBLE, STRING, STRING_LIST, INTEGER_LIST }
 
     public static final class Entry<T> implements Supplier<T> {
         private Type configType = Type.COMMON;
@@ -76,6 +75,7 @@ public final class ConfigCompat {
                     case BOOLEAN -> parseBoolean(text);
                     case INTEGER -> checkedNumber(Integer.parseInt(text.trim()));
                     case DOUBLE -> checkedNumber(Double.parseDouble(text.trim()));
+                    case STRING -> text.trim();
                     case STRING_LIST -> text.isBlank() ? List.of() : List.of(text.split("\\s*,\\s*"));
                     case INTEGER_LIST -> parseIntegerList(text);
                 };
@@ -106,7 +106,7 @@ public final class ConfigCompat {
         private static List<Integer> parseIntegerList(String text) {
             if (text.isBlank()) return List.of();
             try {
-                return java.util.Arrays.stream(text.split("\\s*,\\s*")).map(Integer::valueOf).toList();
+                return Arrays.stream(text.split("\\s*,\\s*")).map(Integer::valueOf).toList();
             } catch (NumberFormatException ex) {
                 throw new IllegalArgumentException("Expected comma-separated integers");
             }
@@ -157,12 +157,16 @@ public final class ConfigCompat {
         BUILT_SPECS.add(built);
         ModConfig.Type t = switch (type) {
             case CLIENT -> ModConfig.Type.CLIENT;
-            case SERVER -> ModConfig.Type.SERVER;
-            default -> ModConfig.Type.COMMON;
+            case SERVER -> ModConfig.Type./*? if >=26.4 {*//*SYNCED*//*?} else {*/SERVER/*?}*/;
+            default -> ModConfig.Type./*? if >=26.4 {*//*LOCAL*//*?} else {*/COMMON/*?}*/;
         };
         //? if forge {
         ModLoadingContext.get().registerConfig(t, built.spec);
-        //?} else {
+        //?} else if >=26.4 {
+        /*// The kinds have new names there. The files keep the names that they have in the older versions.
+        ModLoadingContext.get().getActiveContainer().registerConfig(t, built.spec,
+            ModInfo.MOD_ID + "-" + type.name().toLowerCase(Locale.ROOT) + ".toml");
+        *///?} else {
         /*ModLoadingContext.get().getActiveContainer().registerConfig(t, built.spec);
         *///?}
     }
@@ -183,7 +187,7 @@ public final class ConfigCompat {
             .save();
     }
 
-    /** Thin wrapper over the loader's config-spec builder; exposes only non-forked types. */
+    /** Thin wrapper over the loader's config-spec builder. */
     public static final class Builder {
         //? if forge {
         private final ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -223,12 +227,20 @@ public final class ConfigCompat {
 
         /** Define an int option clamped to {@code [min, max]}. */
         public Supplier<Integer> defineInt(String path, int defaultValue, int min, int max) {
+            describe(defaultValue, min, max);
             var value = b.defineInRange(path, defaultValue, min, max);
             return add(path, ValueType.INTEGER, value, value::set, defaultValue, min, max);
         }
 
+        /** Define a text option. */
+        public Supplier<String> defineString(String path, String defaultValue) {
+            var value = b.define(path, defaultValue);
+            return add(path, ValueType.STRING, value, value::set, defaultValue, 0, 0);
+        }
+
         /** Define a double option clamped to {@code [min, max]}. */
         public Supplier<Double> defineDouble(String path, double defaultValue, double min, double max) {
+            describe(defaultValue, min, max);
             var value = b.defineInRange(path, defaultValue, min, max);
             return add(path, ValueType.DOUBLE, value, value::set, defaultValue, min, max);
         }
@@ -245,6 +257,11 @@ public final class ConfigCompat {
             var value = b.defineListAllowEmpty(path, defaults, element -> element instanceof Integer);
             return (Supplier<List<? extends Integer>>) (Supplier<?>) add(path, ValueType.INTEGER_LIST,
                 value, value::set, List.copyOf(defaults), 0, 0);
+        }
+
+        /** Tells the config screen the limits of a number. The files get them from the loader. */
+        private void describe(Number defaultValue, Number min, Number max) {
+            pendingComment += "\n[range: " + min + " ~ " + max + ", default: " + defaultValue + "]";
         }
 
         private <T> Entry<T> add(String name, ValueType valueType, Supplier<T> getter,

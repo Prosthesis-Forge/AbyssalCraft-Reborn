@@ -1,15 +1,11 @@
 package com.shinoow.abyssalcraft.content.machine.statetransformer;
 
-import com.shinoow.abyssalcraft.content.item.bag.CrystalBagItem;
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletItem;
-import com.shinoow.abyssalcraft.content.item.tablet.StoneTabletStorage;
-import com.shinoow.abyssalcraft.content.item.transfer.SpiritTabletItem;
-
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
+import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
+import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.ShulkerBoxBlock;
 
 /** Atomic Stone Tablet insert/extract operations for the State Transformer. */
 public final class StateTransformerTransaction {
@@ -49,12 +45,7 @@ public final class StateTransformerTransaction {
     }
 
     public static boolean isContentAllowed(ItemStack stack) {
-        if (stack.isEmpty() || stack.getItem() instanceof StoneTabletItem
-            || stack.getItem() instanceof SpiritTabletItem || stack.getItem() instanceof CrystalBagItem) {
-            return false;
-        }
-        return !(stack.getItem() instanceof BlockItem blockItem
-            && blockItem.getBlock() instanceof ShulkerBoxBlock);
+        return !stack.isEmpty() && !(stack.getItem() instanceof StoneTabletItem) && !PortableContainerItem.isContainer(stack);
     }
 
     private static boolean insert(NonNullList<ItemStack> machine, HolderLookup.Provider registries) {
@@ -80,13 +71,8 @@ public final class StateTransformerTransaction {
 
     private static boolean extract(NonNullList<ItemStack> machine, HolderLookup.Provider registries) {
         ItemStack transformedTablet = machine.get(StateTransformerBlockEntity.SLOT_TABLET).copy();
-        final NonNullList<ItemStack> payload;
-        try {
-            payload = StoneTabletStorage.load(transformedTablet, registries);
-        } catch (RuntimeException malformedPayload) {
-            return false;
-        }
-        if (payload.size() != StoneTabletStorage.INVENTORY_SIZE) return false;
+        NonNullList<ItemStack> payload = StoneTabletStorage.load(transformedTablet, registries);
+        if (payload == null) return false;
 
         StoneTabletStorage.clear(transformedTablet);
         machine.set(StateTransformerBlockEntity.SLOT_TABLET, transformedTablet);

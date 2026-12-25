@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:root",
+  "criteria": {
+    "abyssal_wasteland_necronomicon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_wasteland_necronomicon"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.abyssal_wasteland_necronomicon"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:abyssal_wasteland_necronomicon"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.necronomicon_abyssal_wasteland"
+    }
+  },
+  "requirements": [
+    [
+      "abyssal_wasteland_necronomicon"
+    ]
+  ]
+}

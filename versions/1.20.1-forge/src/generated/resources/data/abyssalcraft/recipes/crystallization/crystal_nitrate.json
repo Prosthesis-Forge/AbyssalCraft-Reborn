@@ -1,0 +1,15 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "item": "abyssalcraft:crystal_nitrate"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_nitrogen"
+  },
+  "secondary_result": {
+    "count": 3,
+    "item": "abyssalcraft:crystal_oxygen"
+  },
+  "time": 200
+}

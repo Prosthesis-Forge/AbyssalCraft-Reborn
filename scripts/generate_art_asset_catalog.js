@@ -6,7 +6,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const ASSET_ROOTS = [
     path.join(ROOT, 'src/main/resources/assets/abyssalcraft'),
-    path.join(ROOT, 'src/main/generated/assets/abyssalcraft'),
+    path.join(ROOT, 'versions/1.21.1-neoforge/src/generated/resources/assets/abyssalcraft'),
 ];
 const ASSET_DIRECTORIES = ['textures', 'models', 'geo', 'animations', 'particles', 'font', 'shaders'];
 const LANGUAGE_FILE = path.join(ASSET_ROOTS[0], 'lang/zh_cn.json');
@@ -40,9 +40,6 @@ const SPECIAL_NAMES = new Map([
     ['particles/blue_flame.json', '蓝焰粒子'],
     ['particles/pe_stream.json', '潜能流粒子'],
     ['font/aklo.json', '阿克洛字体'],
-    ['shaders/core/rendertype_line.json', '线条渲染着色器配置'],
-    ['shaders/core/rendertype_line.vsh', '线条渲染顶点着色器'],
-    ['shaders/core/rendertype_line.fsh', '线条渲染片元着色器'],
     ['geo/player/star_spawn_tentacles.geo.json', '星之眷族触手模型'],
     ['geo/effect/dread_tentacle.geo.json', '恐惧触手模型'],
     ['geo/armor/dreadium_samurai_inner.geo.json', '恐惧武士盔甲内层模型'],
@@ -136,6 +133,8 @@ const TOKEN_NAMES = new Map(Object.entries({
     jei: 'JEI', nei: 'NEI', pe: 'PE', test: '测试', range: '范围', power: '力量', duration: '持续时间',
     iron: '铁', gold: '金', diamond: '钻石', infused: '注能', liquified: '液化', pearlescent: '珍珠质',
     dreaded: '恐惧', renderer: '渲染器', generated: '生成', default: '默认',
+    cluster: '簇', frame: '框', copper: '铜', tin: '锡', engraving: '铭文', spawn: '生成', egg: '蛋',
+    encounter: '遭遇战', spawner: '刷怪笼', deity: '神祇', tablet: '石板',
 }));
 
 const VARIANT_TOKENS = new Set([

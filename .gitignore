@@ -22,7 +22,7 @@ logs/
 crash-reports/
 
 # ---- Datagen: keep generated assets/data, drop the hash cache ----
-src/main/generated/.cache/
+**/src/generated/resources/.cache/
 
 # ---- Compiled output ----
 *.class

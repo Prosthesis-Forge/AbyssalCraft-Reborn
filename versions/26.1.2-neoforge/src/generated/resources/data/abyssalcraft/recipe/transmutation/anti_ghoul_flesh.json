@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.3,
+  "input": "abyssalcraft:anti_ghoul_flesh",
+  "result": {
+    "count": 2,
+    "id": "abyssalcraft:ghoul_flesh"
+  },
+  "time": 200
+}

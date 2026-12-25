@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:dreadium_shovel"
+    },
+    {
+      "item": "abyssalcraft:ethaxium_upgrade_kit"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:ethaxium_shovel"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:dreadium_shovel"
+  }
+}

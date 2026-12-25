@@ -1,5 +1,8 @@
 {
-  "type": "abyssalcraft:structure", "kind": "jzahar_temple",
-  "biomes": "#abyssalcraft:has_structure/jzahar_temple", "step": "underground_structures",
-  "spawn_overrides": {}, "terrain_adaptation": "bury"
+  "type": "abyssalcraft:template",
+  "kind": "jzahar_temple",
+  "biomes": "#abyssalcraft:has_structure/jzahar_temple",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
 }

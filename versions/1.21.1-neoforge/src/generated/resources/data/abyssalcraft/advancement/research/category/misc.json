@@ -1,0 +1,20 @@
+{
+  "parent": "abyssalcraft:research/root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.page.research.description"
+    },
+    "icon": {
+      "id": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "gui.abyssalcraft.necronomicon.research.category.misc"
+    }
+  }
+}

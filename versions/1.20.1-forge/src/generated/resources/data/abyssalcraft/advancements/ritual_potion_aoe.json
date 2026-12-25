@@ -1,0 +1,25 @@
+{
+  "parent": "abyssalcraft:ritual_altar",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "event": {
+          "kind": "potion_aoe"
+        }
+      },
+      "trigger": "abyssalcraft:ritual_performed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.ritual_potion_aoe"
+    },
+    "icon": {
+      "item": "minecraft:splash_potion"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.ritual_potion_aoe"
+    }
+  }
+}

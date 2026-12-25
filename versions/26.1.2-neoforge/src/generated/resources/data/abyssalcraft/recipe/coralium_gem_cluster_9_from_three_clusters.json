@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:coralium_gem_cluster_3",
+    "abyssalcraft:coralium_gem_cluster_3",
+    "abyssalcraft:coralium_gem_cluster_3"
+  ],
+  "result": {
+    "id": "abyssalcraft:coralium_gem_cluster_9"
+  }
+}

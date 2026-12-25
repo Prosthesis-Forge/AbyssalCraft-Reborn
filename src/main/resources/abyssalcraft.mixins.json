@@ -1,18 +1,19 @@
 {
   "required": true,
   "minVersion": "0.8.5",
-  "package": "com.shinoow.abyssalcraft.mixin",
+  "package": "com.shinoow.abyssalcraft.platform.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "MineshaftCorridorMixin",
-    "PlacedFeatureMixin",
-    "RecipeManagerCompatMixin",
-    "StructurePieceMixin",
-    "StructureStartMixin"
+    "block.FireBlockInvoker",
+    "entity.MobBlowMixin",
+    "world.EntityFallMixin",
+    "world.MineshaftCorridorMixin",
+    "world.StrongholdPortalRoomMixin",
+    "world.StructurePieceMixin",
+    "world.StructureStartMixin"
   ],
   "client": [
-    "client.BiomeClientVarsMixin",
-    "client.MobEffectClientVarsMixin"
+    "client.BiomeColorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "abyssalcraft:item/staff_of_rending_in_hand"
+  }
+}

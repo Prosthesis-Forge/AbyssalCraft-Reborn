@@ -1,208 +1,154 @@
 package com.shinoow.abyssalcraft.content.machine.brewing;
 
+import com.shinoow.abyssalcraft.core.machine.InventoryBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.CapabilityAccess;
+import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
+import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
-import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.InventoryBlockEntity;
-import com.shinoow.abyssalcraft.content.blockentity.base.TickingBlockEntity;
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.BrewingHooksCompat;
-import com.shinoow.abyssalcraft.platform.MachineItemCompat;
-import com.shinoow.abyssalcraft.platform.PotionBrewingCompat;
+import java.util.stream.IntStream;
 
-/**
- * Sequential Brewing Stand block entity (owned by PC-8, Stage C2a).
- *
- * <p>Ports the 1.12.2 {@code TileEntitySequentialBrewingStand}: 8 slots -- three potion slots (0,1,2),
- * an ingredient (3) and fuel (4) driving vanilla brewing, plus three transfer-out slots (5,6,7). The
- * distinctive "sequential" behaviour: once per second the transfer-out slots are pushed into the input
- * slots of the neighbouring stand this one faces, so brewed potions flow down a chain of stands. Built
- * on the PC-1 {@link InventoryBlockEntity} (the 8-slot container) + {@link TickingBlockEntity}; the
- * vanilla-brewing version fork lives in {@link PotionBrewingCompat}, so this class is {@code //?}-free.
- */
-public class BrewingStandBlockEntity extends InventoryBlockEntity
+/** A brewing stand that pushes its finished potions into the inventory in front of it, such as the next stand. */
+public final class BrewingStandBlockEntity extends InventoryBlockEntity
         implements MenuProvider, TickingBlockEntity, WorldlyContainer {
 
-    public static final int SLOT_COUNT = 8;
-    public static final int SLOT_INGREDIENT = 3;
+    static final int POTIONS = 3;
+    public static final int SLOT_INGREDIENT = POTIONS;
     public static final int SLOT_FUEL = 4;
+    public static final int SLOT_FINISHED = 5;
+    public static final int SLOT_COUNT = SLOT_FINISHED + POTIONS;
     private static final int[] SLOTS_UP = {SLOT_INGREDIENT};
     private static final int[] SLOTS_DOWN = {5, 6, 7};
     private static final int[] SLOTS_SIDE = {0, 1, 2, SLOT_FUEL};
     private static final int FUEL_PER_POWDER = 20;
-    private static final int BREW_DURATION = 400;
+    static final int BREW_DURATION = 400;
+    private static final int PUSH_INTERVAL = 20;
 
-    public static final int DATA_BREW_TIME = 0;
-    public static final int DATA_FUEL = 1;
-    public static final int DATA_COUNT = 2;
+    static final int DATA_BREW_TIME = 0;
+    static final int DATA_FUEL = 1;
+    static final int DATA_COUNT = 2;
 
     private int brewTime;
     private int fuel;
     private Item ingredient;
+    /** Whether the potions react to the ingredient, or null after a change. */
+    private Boolean canBrew;
 
-    private final ContainerData dataAccess = new ContainerData() {
-        @Override
-        public int get(int index) {
-            return index == DATA_BREW_TIME ? brewTime : fuel;
-        }
-
-        @Override
-        public void set(int index, int value) {
-            if (index == DATA_BREW_TIME) {
-                brewTime = value;
-            } else {
-                fuel = value;
-            }
-        }
-
-        @Override
-        public int getCount() {
-            return DATA_COUNT;
-        }
-    };
+    private final MenuValues values = new MenuValues(() -> brewTime, () -> fuel);
 
     public BrewingStandBlockEntity(BlockPos pos, BlockState state) {
         super(BrewingStands.BREWING_STAND_BE.get(), pos, state, SLOT_COUNT);
     }
 
-    private Direction facing() {
-        BlockState state = getBlockState();
-        return state.hasProperty(BrewingStandBlock.FACING) ? state.getValue(BrewingStandBlock.FACING) : Direction.NORTH;
+    static boolean holdsPotion(int slot) {
+        return slot < POTIONS || slot >= SLOT_FINISHED;
+    }
+
+    static boolean accepts(Level level, int slot, ItemStack stack) {
+        if (slot == SLOT_FUEL) return stack.is(Items.BLAZE_POWDER);
+        return slot == SLOT_INGREDIENT ? PotionBrewingCompat.isIngredient(level, stack) : PotionBrewingCompat.isInput(level, stack);
     }
 
     @Override
     public void serverTick() {
-        if (level == null) {
-            return;
-        }
-
-        ItemStack fuelStack = getItem(SLOT_FUEL);
-        if (fuel <= 0 && fuelStack.is(Items.BLAZE_POWDER)) {
+        ItemStack powder = getItem(SLOT_FUEL);
+        if (fuel <= 0 && powder.is(Items.BLAZE_POWDER)) {
             fuel = FUEL_PER_POWDER;
-            fuelStack.shrink(1);
+            powder.shrink(1);
             setChanged();
         }
-
-        boolean canBrew = canBrew();
-        boolean brewing = brewTime > 0;
-        ItemStack ingredientStack = getItem(SLOT_INGREDIENT);
-
-        if (brewing) {
-            brewTime--;
-            if (brewTime == 0 && canBrew) {
-                brewPotions();
-                setChanged();
-            } else if (!canBrew || ingredient != ingredientStack.getItem()) {
+        if (brewTime > 0) {
+            if (!canBrew() || ingredient != getItem(SLOT_INGREDIENT).getItem()) {
                 brewTime = 0;
                 setChanged();
+            } else if (--brewTime == 0) {
+                brew();
             }
-        } else if (canBrew && fuel > 0) {
+        } else if (fuel > 0 && canBrew()) {
             fuel--;
             brewTime = BREW_DURATION;
-            ingredient = ingredientStack.getItem();
+            ingredient = getItem(SLOT_INGREDIENT).getItem();
             setChanged();
         }
-
-        // Sequential chaining: once per second push the transfer-out slots (5,6,7) into the input slots
-        // (0,1,2) of the neighbouring stand this one faces -- potions flow down the chain.
-        if (level.getGameTime() % 20L == 0L) {
-            BlockEntity neighbour = level.getBlockEntity(worldPosition.relative(facing()));
-            if (neighbour instanceof BrewingStandBlockEntity stand) {
-                for (int slot = 5; slot <= 7; slot++) {
-                    ItemStack output = getItem(slot);
-                    int targetSlot = slot - 5;
-                    if (!output.isEmpty() && stand.getItem(targetSlot).isEmpty()
-                            && stand.canPlaceItem(targetSlot, output)) {
-                        stand.setItem(targetSlot, removeItem(slot, output.getCount()));
-                    }
-                }
-            }
-        }
+        if (level.getGameTime() % PUSH_INTERVAL == 0) pushPotions();
     }
 
+    @Override
+    public void setChanged() {
+        canBrew = null;
+        super.setChanged();
+    }
+
+    /** Whether any potion reacts to the ingredient, and each that does has room to go. */
     private boolean canBrew() {
-        ItemStack ingredientStack = getItem(SLOT_INGREDIENT);
-        if (ingredientStack.isEmpty() || !PotionBrewingCompat.isIngredient(level, ingredientStack)) {
-            return false;
+        if (canBrew == null) {
+            int[] reacting = IntStream.range(0, POTIONS).filter(this::reacts).toArray();
+            canBrew = reacting.length > 0 && IntStream.of(reacting).allMatch(slot -> getItem(SLOT_FINISHED + slot).isEmpty());
         }
-        boolean hasMix = false;
-        for (int i = 0; i < 3; i++) {
-            ItemStack potion = getItem(i);
-            if (!potion.isEmpty() && PotionBrewingCompat.hasMix(level, potion, ingredientStack)) {
-                if (!getItem(i + 5).isEmpty()) {
-                    return false;
-                }
-                hasMix = true;
-            }
-        }
-        return hasMix;
+        return canBrew;
     }
 
-    private void brewPotions() {
-        if (BrewingHooksCompat.onAttempt(items)) {
-            return;
+    private boolean reacts(int slot) {
+        return PotionBrewingCompat.hasMix(level, getItem(slot), getItem(SLOT_INGREDIENT));
+    }
+
+    private void brew() {
+        if (BrewingHooksCompat.onAttempt(items)) return;
+        ItemStack used = getItem(SLOT_INGREDIENT);
+        for (int slot = 0; slot < POTIONS; slot++) {
+            if (reacts(slot)) items.set(slot, PotionBrewingCompat.mix(level, used, getItem(slot)));
         }
-        ItemStack ingredientStack = getItem(SLOT_INGREDIENT);
-        for (int i = 0; i < 3; i++) {
-            ItemStack potion = getItem(i);
-            if (!potion.isEmpty() && PotionBrewingCompat.hasMix(level, potion, ingredientStack)) {
-                items.set(i, PotionBrewingCompat.mix(level, ingredientStack, potion));
-            }
-        }
-        ItemStack consumedIngredient = ingredientStack.copyWithCount(1);
-        ingredientStack.shrink(1);
-        ItemStack remainder = MachineItemCompat.craftingRemainder(consumedIngredient);
-        if (!remainder.isEmpty()) {
-            if (ingredientStack.isEmpty()) {
-                items.set(SLOT_INGREDIENT, remainder);
-            } else {
-                Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(),
-                    worldPosition.getZ(), remainder);
-            }
-        }
+        ItemStack remainder = MachineItemCompat.craftingRemainder(used.copyWithCount(1));
+        used.shrink(1);
+        if (used.isEmpty()) items.set(SLOT_INGREDIENT, remainder);
+        else Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), remainder);
         BrewingHooksCompat.onBrewed(items);
-        // Move finished potions (0,1,2) into the transfer-out slots (5,6,7) so the chain can carry them.
-        for (int slot = 5; slot <= 7; slot++) {
-            if (getItem(slot).isEmpty() && !getItem(slot - 5).isEmpty()) {
-                setItem(slot, removeItemNoUpdate(slot - 5));
-            }
+        for (int slot = 0; slot < POTIONS; slot++) {
+            if (getItem(SLOT_FINISHED + slot).isEmpty()) items.set(SLOT_FINISHED + slot, removeItemNoUpdate(slot));
         }
-        level.levelEvent(1035, worldPosition, 0);
+        setChanged();
+        level.levelEvent(LevelEvent.SOUND_BREWING_STAND_BREW, worldPosition, 0);
+    }
+
+    private void pushPotions() {
+        CapabilityAccess.ItemView front = null;
+        for (int slot = SLOT_FINISHED; slot < SLOT_COUNT; slot++) {
+            ItemStack potion = getItem(slot);
+            if (potion.isEmpty()) continue;
+            if (front == null) {
+                Direction facing = getBlockState().getValue(BrewingStandBlock.FACING);
+                front = CapabilityAccess.itemView(level, worldPosition.relative(facing), facing.getOpposite());
+                if (front == null) return;
+            }
+            ItemStack rest = front.insert(potion.copy(), false);
+            if (rest.getCount() < potion.getCount()) setItem(slot, rest);
+        }
     }
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
-        if (slot == SLOT_FUEL) {
-            return stack.is(Items.BLAZE_POWDER);
-        }
-        if (level == null) {
-            return false;
-        }
-        if (slot == SLOT_INGREDIENT) {
-            return PotionBrewingCompat.isIngredient(level, stack);
-        }
-        return (slot >= 0 && slot <= 2 || slot >= 5 && slot <= 7)
-            && getItem(slot).isEmpty() && PotionBrewingCompat.isInput(level, stack);
+        return accepts(level, slot, stack) && (!holdsPotion(slot) || getItem(slot).isEmpty());
     }
 
     @Override
@@ -217,11 +163,8 @@ public class BrewingStandBlockEntity extends InventoryBlockEntity
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return slot == SLOT_INGREDIENT && stack.is(Items.GLASS_BOTTLE)
-            || side == Direction.DOWN && slot >= 5 && slot <= 7;
+        return slot == SLOT_INGREDIENT && stack.is(Items.GLASS_BOTTLE) || side == Direction.DOWN && slot >= SLOT_FINISHED;
     }
-
-    // --- MenuProvider ---
 
     @Override
     public Component getDisplayName() {
@@ -229,28 +172,25 @@ public class BrewingStandBlockEntity extends InventoryBlockEntity
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int windowId, Inventory playerInv, Player player) {
-        return new BrewingStandMenu(BrewingStands.BREWING_STAND_MENU.get(), windowId, playerInv, this, dataAccess);
-    }
-
-    // --- persistence (super handles the 8 item stacks) ---
-
-    @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveData(tag, registries);
-        tag.putShort("BrewTime", (short) brewTime);
-        tag.putByte("Fuel", (byte) fuel);
-        if (ingredient != null) {
-            tag.putString("Ingredient", BuiltInRegistries.ITEM.getKey(ingredient).toString());
-        }
+    public AbstractContainerMenu createMenu(int windowId, Inventory inventory, Player player) {
+        return new BrewingStandMenu(windowId, inventory, this, values);
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadData(tag, registries);
-        brewTime = tag.getShort("BrewTime");
-        fuel = tag.getByte("Fuel");
-        ingredient = tag.contains("Ingredient", Tag.TAG_STRING)
-            ? BuiltInRegistries.ITEM.get(ACRef.parse(tag.getString("Ingredient"))) : null;
+    protected void saveData(DataWriter out) {
+        super.saveData(out);
+        out.putInt("BrewTime", brewTime);
+        out.putInt("Fuel", fuel);
+        if (ingredient != null) out.putString("Ingredient", BuiltInRegistries.ITEM.getKey(ingredient).toString());
+    }
+
+    @Override
+    protected void loadData(DataReader in) {
+        super.loadData(in);
+        brewTime = in.getInt("BrewTime");
+        fuel = in.getInt("Fuel");
+        ingredient = in.has("Ingredient")
+            ? BuiltInRegistries.ITEM.getOptional(ACRef.parse(in.getString("Ingredient"))).orElse(null) : null;
+        canBrew = null;
     }
 }

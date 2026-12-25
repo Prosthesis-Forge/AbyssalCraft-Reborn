@@ -1,0 +1,22 @@
+package com.shinoow.abyssalcraft.content.creature.block;
+
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
+
+import java.util.function.Supplier;
+
+public final class DemonBlocks {
+
+    public static final ModRegistrar<Block> BLOCKS = ModRegistrar.of(Registries.BLOCK, ModInfo.MOD_ID);
+
+    public static final Supplier<Block> MIMIC_FIRE = BLOCKS.register("mimic_fire", () ->
+        new MimicFireBlock(BlockFactory.properties().mapColor(MapColor.FIRE).noCollission().instabreak().randomTicks()
+            .lightLevel(state -> 15).sound(SoundType.WOOL).noLootTable()));
+
+    private DemonBlocks() {}
+}

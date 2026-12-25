@@ -1,0 +1,166 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "abyssalcraft:block/house",
+    "particle": "abyssalcraft:block/block_of_ethaxium"
+  },
+  "texture_size": [64, 64],
+  "elements": [
+    {
+      "name": "ground",
+      "from": [3, 0, 3],
+      "to": [13, 1, 13],
+      "faces": {
+        "east": {
+          "uv": [0, 2.5, 2.5, 2.75],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [2.5, 2.5, 5, 2.75],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [5, 2.5, 7.5, 2.75],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [7.5, 2.5, 10, 2.75],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [5, 2.5, 2.5, 0],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [7.5, 0, 5, 2.5],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "walls",
+      "from": [4, 1, 4],
+      "to": [12, 7, 12],
+      "faces": {
+        "east": {
+          "uv": [0, 4.75, 2, 6.25],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [2, 4.75, 4, 6.25],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [4, 4.75, 6, 6.25],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [6, 4.75, 8, 6.25],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [4, 4.75, 2, 2.75],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [6, 2.75, 4, 4.75],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "eaves",
+      "from": [3, 7, 3],
+      "to": [13, 9, 13],
+      "faces": {
+        "east": {
+          "uv": [0, 8.75, 2.5, 9.25],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [2.5, 8.75, 5, 9.25],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [5, 8.75, 7.5, 9.25],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [7.5, 8.75, 10, 9.25],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [5, 8.75, 2.5, 6.25],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [7.5, 6.25, 5, 8.75],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "roof",
+      "from": [5, 9, 3],
+      "to": [11, 11, 13],
+      "faces": {
+        "east": {
+          "uv": [8, 5.25, 10.5, 5.75],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [10.5, 5.25, 12, 5.75],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [12, 5.25, 14.5, 5.75],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [14.5, 5.25, 16, 5.75],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [12, 5.25, 10.5, 2.75],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [13.5, 2.75, 12, 5.25],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ridge",
+      "from": [7, 11, 3],
+      "to": [9, 13, 13],
+      "faces": {
+        "east": {
+          "uv": [10, 8.25, 12.5, 8.75],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [12.5, 8.25, 13, 8.75],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [13, 8.25, 15.5, 8.75],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [15.5, 8.25, 16, 8.75],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [13, 8.25, 12.5, 5.75],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [13.5, 5.75, 13, 8.25],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 1.0,
+  "input": "minecraft:lapis_block",
+  "result": {
+    "count": 6,
+    "id": "abyssalcraft:silica_crystal_cluster"
+  },
+  "secondary_result": {
+    "count": 4,
+    "id": "abyssalcraft:sulfur_crystal_cluster"
+  },
+  "time": 200
+}

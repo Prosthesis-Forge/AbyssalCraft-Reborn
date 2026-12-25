@@ -1,0 +1,13 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.2,
+  "input": "abyssalcraft:dreaded_shard_of_abyssalnite",
+  "result": {
+    "id": "abyssalcraft:crystal_shard_abyssalnite"
+  },
+  "secondary_result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_dreadium"
+  },
+  "time": 200
+}

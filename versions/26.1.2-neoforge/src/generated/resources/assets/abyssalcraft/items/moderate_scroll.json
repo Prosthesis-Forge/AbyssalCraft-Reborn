@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "abyssalcraft:item/moderate_scroll_inscribed"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "abyssalcraft:item/moderate_scroll"
+    },
+    "property": "abyssalcraft:inscribed"
+  }
+}

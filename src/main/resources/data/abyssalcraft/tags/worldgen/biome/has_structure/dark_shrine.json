@@ -1,19 +1,13 @@
 {
   "values": [
-    "abyssalcraft:darklands",
-    "abyssalcraft:darklands_forest",
-    "abyssalcraft:darklands_plains",
-    "abyssalcraft:darklands_hills",
-    "abyssalcraft:darklands_mountains",
-    "abyssalcraft:dark_realm",
     "minecraft:plains",
     "minecraft:forest",
-    "minecraft:swamp",
-    "minecraft:desert",
-    "minecraft:snowy_slopes",
-    "minecraft:snowy_plains",
     "minecraft:dark_forest",
     "minecraft:birch_forest",
-    "minecraft:taiga"
+    "minecraft:taiga",
+    "minecraft:swamp",
+    "minecraft:desert",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_slopes"
   ]
 }

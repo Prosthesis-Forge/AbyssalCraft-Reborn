@@ -1,0 +1,9 @@
+{
+  "parent": "abyssalcraft:block/energy_relay",
+  "render_type": "cutout",
+  "textures": {
+    "0": "abyssalcraft:block/monolith_stone",
+    "2": "abyssalcraft:block/energy_glow",
+    "particle": "abyssalcraft:block/monolith_stone"
+  }
+}

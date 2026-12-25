@@ -1,0 +1,35 @@
+{
+  "parent": "abyssalcraft:locate_jzahar",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:jzahar"
+          }
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.kill",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.jzahar"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "abyssalcraft:essence_of_the_gatekeeper"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.kill_jzahar"
+    }
+  }
+}

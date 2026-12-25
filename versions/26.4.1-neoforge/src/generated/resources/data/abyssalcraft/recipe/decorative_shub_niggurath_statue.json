@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:monolith_stone",
+    "minecraft:clay_ball",
+    "#c:dyes/black"
+  ],
+  "result": {
+    "id": "abyssalcraft:decorative_shub_niggurath_statue"
+  }
+}

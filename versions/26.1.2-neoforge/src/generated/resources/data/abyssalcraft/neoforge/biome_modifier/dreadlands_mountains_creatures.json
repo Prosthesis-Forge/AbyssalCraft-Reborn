@@ -1,0 +1,32 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "abyssalcraft:dreadlands_mountains"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:dreadling",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 40
+    },
+    {
+      "type": "abyssalcraft:dreadguard",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 20
+    },
+    {
+      "type": "abyssalcraft:chagarothfist",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 25
+    },
+    {
+      "type": "abyssalcraft:chagarothspawn",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 30
+    }
+  ]
+}

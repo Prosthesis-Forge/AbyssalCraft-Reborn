@@ -1,6 +1,7 @@
 {
   "values": [
-    { "id": "abyssalcraft:abyssal_wastelands", "required": false },
-    { "id": "abyssalcraft:abyssal_swamp", "required": false }
+    "#minecraft:is_overworld",
+    "#abyssalcraft:is_darklands",
+    "abyssalcraft:coralium_infested_swamp"
   ]
 }

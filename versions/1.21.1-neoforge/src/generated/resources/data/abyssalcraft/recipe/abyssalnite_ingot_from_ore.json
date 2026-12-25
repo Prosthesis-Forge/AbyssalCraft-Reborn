@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 3.0,
+  "ingredient": {
+    "tag": "c:ores/abyssalnite"
+  },
+  "result": {
+    "id": "abyssalcraft:abyssalnite_ingot"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "abyssalcraft:depths"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "abyssalcraft:depths"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:coralium_plate"
+    },
+    "%": {
+      "item": "abyssalcraft:refined_coralium_leggings"
+    },
+    "&": {
+      "item": "abyssalcraft:refined_coralium_ingot"
+    }
+  },
+  "pattern": [
+    "#%#",
+    "& &",
+    "& &"
+  ],
+  "result": {
+    "item": "abyssalcraft:plated_coralium_leggings"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:refined_coralium_leggings"
+  }
+}

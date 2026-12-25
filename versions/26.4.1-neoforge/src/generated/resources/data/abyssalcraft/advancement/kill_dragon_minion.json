@@ -1,0 +1,34 @@
+{
+  "parent": "abyssalcraft:enter_abyssal_wasteland",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:dragonminion"
+          }
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.kill",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.dragonminion"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:coralium_plagued_flesh"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.kill_dragon_minion"
+    }
+  }
+}

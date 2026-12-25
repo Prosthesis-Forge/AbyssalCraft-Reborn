@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/gold"
+      }
+    }
+  ],
+  "experience": 0.9,
+  "input": {
+    "tag": "forge:storage_blocks/gold"
+  },
+  "result": {
+    "item": "abyssalcraft:gold_crystal_cluster"
+  },
+  "time": 200
+}

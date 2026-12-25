@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_abyssalnite"
+      }
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:abyssalnite_ingot"
+  }
+}

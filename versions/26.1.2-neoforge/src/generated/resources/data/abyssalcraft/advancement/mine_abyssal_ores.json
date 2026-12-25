@@ -1,0 +1,117 @@
+{
+  "parent": "abyssalcraft:mine_abyssal_coralium",
+  "criteria": {
+    "abyssal_abyssalnite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_abyssalnite_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_copper_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_copper_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_diamond_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_diamond_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_gold_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_gold_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_iron_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_iron_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_nitre_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_nitre_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "abyssal_tin_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_tin_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain_ore",
+      "with": [
+        {
+          "translate": "dimension.abyssalcraft.abyssal_wasteland"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:abyssal_diamond_ore"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.mine_abyssal_ores"
+    }
+  },
+  "requirements": [
+    [
+      "abyssal_diamond_ore",
+      "abyssal_gold_ore",
+      "abyssal_iron_ore",
+      "abyssal_copper_ore",
+      "abyssal_tin_ore",
+      "abyssal_nitre_ore",
+      "abyssal_abyssalnite_ore"
+    ]
+  ]
+}

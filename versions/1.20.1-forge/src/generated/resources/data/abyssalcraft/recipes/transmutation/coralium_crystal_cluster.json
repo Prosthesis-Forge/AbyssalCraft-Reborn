@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": {
+    "item": "abyssalcraft:coralium_crystal_cluster"
+  },
+  "result": {
+    "item": "abyssalcraft:refined_coralium_ingot"
+  },
+  "time": 200
+}

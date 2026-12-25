@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:rending",
+  "amount": 100,
+  "creatures": "abyssalcraft:coralium_plague_carriers",
+  "dimension": "abyssalcraft:abyssal_wasteland",
+  "energy": "abyssal",
+  "result": {
+    "item": "abyssalcraft:abyssal_wasteland_essence"
+  }
+}

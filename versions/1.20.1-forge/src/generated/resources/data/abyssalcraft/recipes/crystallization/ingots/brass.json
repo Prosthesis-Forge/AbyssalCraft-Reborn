@@ -1,0 +1,25 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/brass"
+      }
+    }
+  ],
+  "experience": 0.5,
+  "input": {
+    "tag": "forge:ingots/brass"
+  },
+  "result": {
+    "count": 3,
+    "item": "abyssalcraft:crystal_copper"
+  },
+  "secondary_result": {
+    "count": 2,
+    "item": "abyssalcraft:crystal_zinc"
+  },
+  "time": 200
+}

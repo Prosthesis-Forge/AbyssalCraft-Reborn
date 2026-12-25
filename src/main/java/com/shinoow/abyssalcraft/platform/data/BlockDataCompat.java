@@ -1,0 +1,27 @@
+package com.shinoow.abyssalcraft.platform.data;
+
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import java.util.function.Consumer;
+
+/** Data that this mod keeps with block entities of any mod. */
+public final class BlockDataCompat {
+
+    private BlockDataCompat() {}
+
+    public static DataReader read(BlockEntity blockEntity, String key) {
+        return DataCompat.read(blockEntity.getPersistentData(), blockEntity.getLevel().registryAccess()).child(key);
+    }
+
+    public static void write(BlockEntity blockEntity, String key, Consumer<DataWriter> body) {
+        blockEntity.getPersistentData().put(key, DataCompat.write(blockEntity.getLevel().registryAccess(), body));
+        blockEntity.setChanged();
+    }
+
+    public static void remove(BlockEntity blockEntity, String key) {
+        blockEntity.getPersistentData().remove(key);
+        blockEntity.setChanged();
+    }
+}

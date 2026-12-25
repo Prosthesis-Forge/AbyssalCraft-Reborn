@@ -1,51 +1,23 @@
 package com.shinoow.abyssalcraft.content.machine.materializer;
 
+import com.shinoow.abyssalcraft.core.block.FacingBlock;
+import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 
-import com.shinoow.abyssalcraft.platform.InteractiveBlockCompat;
-import com.shinoow.abyssalcraft.platform.MenuCompat;
+/** The materializer. */
+public class MaterializerBlock extends FacingBlock implements EntityBlock {
 
-/**
- * Materializer machine block (owned by PP-3).
- *
- * <p>Holds a {@link MaterializerBlockEntity}, ticks it server-side, and opens its menu on an empty-hand
- * right click. Interaction and menu-opening loader forks live in {@link InteractiveBlockCompat} /
- * {@link MenuCompat}; {@code EntityBlock} is vanilla-shared, so this block carries no {@code //?}.
- */
-public class MaterializerBlock extends InteractiveBlockCompat implements EntityBlock {
-
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
     public MaterializerBlock(BlockBehaviour.Properties properties) {
         super(properties);
-        registerDefaultState(getStateDefinition().any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
     @Override
@@ -54,30 +26,12 @@ public class MaterializerBlock extends InteractiveBlockCompat implements EntityB
     }
 
     @Override
-    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player) {
-        if (!level.isClientSide) {
-            if (level.getBlockEntity(pos) instanceof MenuProvider provider && player instanceof ServerPlayer serverPlayer) {
-                MenuCompat.open(serverPlayer, provider, pos);
-            }
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return MenuCompat.openAt(level, pos, player);
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!state.is(newState.getBlock())) {
-            if (level.getBlockEntity(pos) instanceof MaterializerBlockEntity machine) {
-                Containers.dropContents(level, pos, machine);
-                Containers.dropContents(level, pos, machine.migrationDrops());
-                level.updateNeighbourForOutputSignal(pos, this);
-            }
-            super.onRemove(state, level, pos, newState, moving);
-        }
-    }
-
-    @Override public boolean hasAnalogOutputSignal(BlockState state) { return true; }
-    @Override public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof MaterializerBlockEntity machine
-            ? AbstractContainerMenu.getRedstoneSignalFromContainer(machine) : 0;
+    protected boolean feedsComparators() {
+        return true;
     }
 }

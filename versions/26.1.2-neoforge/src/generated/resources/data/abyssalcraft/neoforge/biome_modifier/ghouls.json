@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:desert",
+    "minecraft:taiga",
+    "minecraft:savanna"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:ghoul",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 1
+    }
+  ]
+}

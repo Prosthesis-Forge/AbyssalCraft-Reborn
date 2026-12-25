@@ -1,6 +1,9 @@
 {
   "structures": [
-    { "structure": "abyssalcraft:dark_shrine", "weight": 1 }
+    {
+      "structure": "abyssalcraft:dark_shrine",
+      "weight": 1
+    }
   ],
   "placement": {
     "type": "minecraft:random_spread",

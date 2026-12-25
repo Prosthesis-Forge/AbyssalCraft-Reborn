@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:root",
+  "criteria": {
+    "gatewaykey": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:gatewaykey"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.gatewaykey"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:gatewaykey"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.gateway_key"
+    }
+  },
+  "requirements": [
+    [
+      "gatewaykey"
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:skin_of_the_dreadlands"
+    },
+    "%": {
+      "item": "abyssalcraft:abyssal_wasteland_necronomicon"
+    }
+  },
+  "pattern": [
+    "##",
+    "#%"
+  ],
+  "result": {
+    "id": "abyssalcraft:dreadlands_necronomicon"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:abyssal_wasteland_necronomicon"
+  }
+}

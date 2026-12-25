@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "abyssalcraft:item/crystal_fragment_magnesia",
+    "tints": [
+      {
+        "type": "abyssalcraft:item"
+      },
+      {
+        "type": "abyssalcraft:item",
+        "layer": 1
+      }
+    ]
+  }
+}

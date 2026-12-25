@@ -1,0 +1,40 @@
+{
+  "parent": "abyssalcraft:dreadium",
+  "criteria": {
+    "ethaxium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:ethaxium_ingot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.ethaxium_ingot"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "abyssalcraft:ethaxium_ingot"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.ethaxium"
+    }
+  },
+  "requirements": [
+    [
+      "ethaxium_ingot"
+    ]
+  ]
+}

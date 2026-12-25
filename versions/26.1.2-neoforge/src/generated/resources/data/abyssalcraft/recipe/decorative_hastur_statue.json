@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:monolith_stone",
+    "minecraft:clay_ball",
+    "#c:dyes/yellow"
+  ],
+  "result": {
+    "id": "abyssalcraft:decorative_hastur_statue"
+  }
+}

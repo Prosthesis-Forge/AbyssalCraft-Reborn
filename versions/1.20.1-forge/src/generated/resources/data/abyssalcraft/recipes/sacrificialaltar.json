@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:shadow_fragment"
+    },
+    "%": {
+      "item": "abyssalcraft:coralium_pearl"
+    },
+    "&": {
+      "item": "abyssalcraft:monolith_stone"
+    },
+    "@": {
+      "item": "abyssalcraft:shadow_gem"
+    }
+  },
+  "pattern": [
+    "#%#",
+    "&@&",
+    "&&&"
+  ],
+  "result": {
+    "item": "abyssalcraft:sacrificialaltar"
+  }
+}

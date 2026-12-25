@@ -1,0 +1,17 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:skin_of_the_abyssal_wasteland",
+    "%": "abyssalcraft:crystalbag_small"
+  },
+  "pattern": [
+    "###",
+    "#%#",
+    "###"
+  ],
+  "result": {
+    "id": "abyssalcraft:crystalbag_medium"
+  },
+  "upgraded": "abyssalcraft:crystalbag_small"
+}

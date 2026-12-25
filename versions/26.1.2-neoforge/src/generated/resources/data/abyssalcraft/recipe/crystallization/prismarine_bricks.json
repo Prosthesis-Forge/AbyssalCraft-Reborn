@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "minecraft:prismarine_bricks",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_silica"
+  },
+  "secondary_result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_beryl"
+  },
+  "time": 200
+}

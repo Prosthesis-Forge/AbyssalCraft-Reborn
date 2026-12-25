@@ -1,0 +1,370 @@
+package com.shinoow.abyssalcraft.content.ritual;
+
+import com.shinoow.abyssalcraft.core.recipe.Requirement;
+import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.CommonTags;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.BREEDING;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.CLEANSING;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.CORRUPTION;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.CREATION;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.CURING;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.DREAD_SPAWN;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.HOUSE;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.INFESTING;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.INFUSION;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.MASS_ENCHANTING;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.PORTAL;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.POTION_AOE;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.PURGING;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.RESPAWN_JZAHAR;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.RESURRECTION;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.SUMMON;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.TRANSFORMATION;
+import static com.shinoow.abyssalcraft.content.ritual.Ritual.Kind.WEATHER;
+
+/** The needs and results of all rituals. */
+final class RitualTable {
+
+    private static final Requirement EMPTY = Requirement.NOTHING;
+
+    private RitualTable() {}
+
+    static List<Ritual> rituals() {
+        List<Ritual> entries = new ArrayList<>();
+
+        add(entries, ritual("transmutation_gem", INFUSION, 0, null, 300)
+            .middle(ac("coralium_pearl")).result(acId("transmutation_gem"))
+            .layout(mc("diamond"), mc("blaze_powder"), mc("ender_pearl"), mc("blaze_powder"),
+                mc("diamond"), mc("blaze_powder"), mc("ender_pearl"), mc("blaze_powder")));
+        add(entries, ritual("oblivion_catalyst", INFUSION, 0, null, 5000)
+            .sacrifice().middle(mc("ender_eye")).result(acId("oblivion_catalyst"))
+            .layout(mc("redstone"), ac("shard_of_oblivion"), mc("redstone"), ac("shard_of_oblivion"),
+                mc("redstone"), ac("shard_of_oblivion"), mc("redstone"), ac("shard_of_oblivion")));
+        add(entries, ritual("portal", PORTAL, 0, null, 1000)
+            .middle(acAny("gatewaykey", "gatewaykeydl", "gatewaykeyjzh"))
+            .layout(ac("shadow_gem"), EMPTY, ac("shadow_gem"), EMPTY,
+                ac("shadow_gem"), EMPTY, ac("shadow_gem"), EMPTY));
+        add(entries, ritual("summon_asorah", SUMMON, 1,
+                ACDimensions.ABYSSAL_WASTELAND, 1000)
+            .targets(acId("dragonboss"))
+            .layout(mc("gold_ingot"), ac("transmutation_gem"), mc("gold_ingot"),
+                ac("liquid_coralium_bucket"), mc("gold_ingot"), mc("enchanting_table"),
+                mc("gold_ingot"), EMPTY));
+        add(entries, ritual("dreadlands_infused_gateway_key", INFUSION, 1,
+                ACDimensions.ABYSSAL_WASTELAND, 10000)
+            .middle(ac("gatewaykey")).result(acId("gatewaykeydl"))
+            .layout(ac("transmutation_gem"), EMPTY, ac("dreadlands_infused_powerstone"), EMPTY,
+                ac("eye_of_the_abyss"), EMPTY, EMPTY, EMPTY));
+        add(entries, ritual("sealing_key", INFUSION, 2,
+                ACDimensions.DREADLANDS, 20000)
+            .sacrifice().middle(ac("gatewaykeydl")).result(acId("sealing_key"))
+            .layout(ac("dread_cloth"), ac("crystal_abyssalnite"), ac("crystal_dreadium"), ac("elysian_stone"),
+                ac("dread_cloth"), ac("elysian_stone"), ac("crystal_dreadium"), ac("crystal_abyssalnite")));
+        add(entries, ritual("interdimensional_cage", INFUSION, 2, null, 1000)
+            .middle(ac("shard_of_oblivion")).result(acId("interdimensional_cage"))
+            .layout(repeat(mc("iron_bars"), 8)));
+        add(entries, ritual("respawn_jzahar", RESPAWN_JZAHAR, 3,
+                ACDimensions.OMOTHOL, 20000)
+            .targets(acId("jzahar"))
+            .layout(ac("omothol_essence"), ac("shard_of_oblivion"), ac("omothol_essence"), ac("shard_of_oblivion"),
+                ac("omothol_essence"), ac("shard_of_oblivion"), ac("omothol_essence"), ac("shard_of_oblivion")));
+
+        Requirement shard = ac("dreaded_shard_of_abyssalnite");
+        for (String piece : new String[] {"helmet", "chestplate", "leggings", "boots"}) {
+            add(entries, ritual("depths_" + piece, INFUSION, 1, ACDimensions.ABYSSAL_WASTELAND, 300)
+                .middle(ac("refined_coralium_" + piece)).result(acId("depths_" + piece)).keepData()
+                .layout(ac("coralium_gem_cluster_9"), ac("coralium_gem_cluster_9"), ac("liquid_coralium_bucket"),
+                    mc("vine"), mc("lily_pad"), ac("transmutation_gem"), ac("coralium_plagued_flesh"), EMPTY));
+            add(entries, ritual("dreaded_abyssalnite_" + piece, INFUSION, 2, ACDimensions.DREADLANDS, 500)
+                .middle(ac("abyssalnite_" + piece)).result(acId("dreaded_abyssalnite_" + piece)).keepData()
+                .layout(ac("dreadlands_essence"), shard, shard, shard, shard, shard, shard, shard));
+        }
+
+        add(entries, ritual("breeding", BREEDING, 0, null, 500)
+            .layout(mc("wheat"), mc("potato"), mc("carrot"), mc("melon_slice"),
+                mc("pumpkin"), mc("wheat_seeds"), mc("melon_seeds"), mc("pumpkin_seeds")));
+        add(entries, ritual("summon_sacthoth", SUMMON, 1, null, 1000)
+            .targets(acId("shadowboss"))
+            .layout(ac("oblivion_catalyst"), mc("obsidian"), ac("liquid_coralium_bucket"), mc("obsidian"),
+                ac("liquid_antimatter_bucket"), mc("obsidian"), ac("odb_core"), mc("obsidian")));
+        add(entries, ritual("dread_spawn", DREAD_SPAWN, 2, null, 500)
+            .targets(acId("dreadspawn"), acId("greaterdreadspawn"), acId("lesserdreadbeast"))
+            .layout(ac("dread_fragment"), ac("dreadstone"), ac("elysian_stone"), ac("dreaded_shoggoth_flesh"),
+                mc("leather"), mc("rotten_flesh"), ac("dreaded_shard_of_abyssalnite"), ac("abyssalnite_ingot")));
+        add(entries, potion("coralium_plague_aoe", 1,
+            "coralium_plagued_flesh", "coralium_plague"));
+        add(entries, potion("dread_plague_aoe", 2,
+            "dread_fragment", "dread_plague"));
+        add(entries, potion("antimatter_aoe", 0,
+            "rotten_anti_flesh", "antimatter"));
+        add(entries, ritual("dreadlands_infused_powerstone", INFUSION, 2,
+                ACDimensions.DREADLANDS, 5000)
+            .middle(ac("coralium_infused_stone")).result(acId("dreadlands_infused_powerstone"))
+            .layout(repeat(ac("dreadlands_essence"), 8)));
+        add(entries, ritual("resurrection", RESURRECTION, 2, null, 1000)
+            .sacrifice().middle(mc("name_tag"))
+            .layout(crystal("carbon"), crystal("hydrogen"), crystal("nitrogen"), crystal("oxygen"),
+                crystal("phosphorus"), crystal("sulfur"), EMPTY, EMPTY));
+        add(entries, ritual("book_of_many_faces", INFUSION, 2, null, 2000)
+            .middle(mc("book")).result(acId("book_of_many_faces"))
+            .layout(ac("crystal_carbon"), ac("crystal_hydrogen"), ac("crystal_nitrogen"), ac("crystal_oxygen"),
+                ac("crystal_phosphorus"), ac("crystal_sulfur"), mc("feather"), tag("c:dyes")));
+        add(entries, ritual("staff_of_the_gatekeeper", INFUSION, 4,
+                ACDimensions.OMOTHOL, 15000)
+            .middle(acAny("gatewaykey", "gatewaykeydl", "gatewaykeyjzh"))
+            .result(acId("staff_of_the_gatekeeper"))
+            .layout(ac("dreadlands_essence"), ac("omothol_essence"), ac("eldritch_scale"), ac("ethaxium_ingot"),
+                ac("eldritch_scale"), ac("ethaxium_ingot"), ac("eldritch_scale"), ac("abyssal_wasteland_essence")));
+        add(entries, ritual("silver_key", INFUSION, 4, ACDimensions.OMOTHOL, 20000)
+            .sacrifice().middle(ac("gatewaykeyjzh")).result(acId("silver_key"))
+            .layout(repeat(ac("ethaxium_ingot"), 8)));
+        add(entries, ritual("unchained_portal_anchor", INFUSION, 4, null, 20000)
+            .middle(ac("portal_anchor")).result(acId("unchained_portal_anchor"))
+            .layout(ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY, ac("ethaxium"), EMPTY));
+
+        Requirement decorativeStatue = acAny(
+            "decorative_jzahar_statue", "decorative_cthulhu_statue", "decorative_hastur_statue",
+            "decorative_azathoth_statue", "decorative_nyarlathotep_statue",
+            "decorative_yog_sothoth_statue", "decorative_shub_niggurath_statue");
+        Requirement functionalStatue = acAny(
+            "jzahar_statue", "cthulhu_statue", "hastur_statue", "azathoth_statue",
+            "nyarlathotep_statue", "yog_sothoth_statue", "shub_niggurath_statue");
+        add(entries, ritual("cleansing", CLEANSING, 1, Level.OVERWORLD, 10000)
+            .sacrifice().layout(repeat(decorativeStatue, 8)));
+        add(entries, ritual("corruption", CORRUPTION, 1, Level.OVERWORLD, 10000)
+            .sacrifice().layout(decorativeStatue, ac("darkstone"), decorativeStatue, ac("darkstone"),
+                decorativeStatue, ac("darkstone"), decorativeStatue, ac("darkstone")));
+        add(entries, ritual("infesting", INFESTING, 3, Level.OVERWORLD, 10000)
+            .sacrifice().layout(functionalStatue, ac("coralium_stone"), functionalStatue, ac("coralium_stone"),
+                functionalStatue, ac("coralium_stone"), functionalStatue, ac("coralium_stone")));
+        add(entries, ritual("curing", CURING, 4, null, 20000)
+            .layout(ac("dread_antidote"), EMPTY, ac("dread_antidote"), EMPTY,
+                ac("dread_antidote"), EMPTY, ac("dread_antidote"), EMPTY));
+        add(entries, ritual("purging", PURGING, 2, null, 10000)
+            .layout(ac("calcium_crystal_cluster"), EMPTY, ac("calcium_crystal_cluster"), EMPTY,
+                ac("calcium_crystal_cluster"), EMPTY, ac("calcium_crystal_cluster"), EMPTY));
+        add(entries, ritual("mass_enchanting", MASS_ENCHANTING, 4, null, 50000)
+            .middle(Requirement.ANYTHING).layout(repeat(mc("enchanted_book"), 8)));
+        add(entries, ritual("weather", WEATHER, 0, null, 100)
+            .layout(repeat(mc("feather"), 8)));
+
+        add(entries, ritual("spirit_tablet", INFUSION, 1, null, 5000)
+            .middle(ac("shadow_gem")).result(acId("spirit_tablet"))
+            .layout(EMPTY, ac("spirit_tablet_shard_0"), EMPTY, ac("spirit_tablet_shard_1"),
+                EMPTY, ac("spirit_tablet_shard_2"), EMPTY, ac("spirit_tablet_shard_3")));
+        add(entries, ritual("spirit_altar", INFUSION, 1, null, 1000)
+            .sacrifice().middle(ac("shadow_gem")).result(acId("spirit_altar"))
+            .layout(mc("gold_ingot"), mc("gold_ingot"), mc("gold_ingot"), ac("darkstone_cobblestone"),
+                ac("darkstone_cobblestone"), ac("darkstone_cobblestone"), ac("darkstone_cobblestone"), ac("darkstone_cobblestone")));
+
+        add(entries, statue("cthulhu", repeat(ac("overworld_shoggoth_flesh"), 5)));
+        add(entries, statue("hastur", repeat(ac("abyssal_shoggoth_flesh"), 5)));
+        add(entries, statue("jzahar", repeat(ac("eldritch_scale"), 5)));
+        add(entries, statue("azathoth", ac("overworld_shoggoth_flesh"), ac("abyssal_shoggoth_flesh"),
+            ac("dreaded_shoggoth_flesh"), ac("omothol_shoggoth_flesh"), ac("shadow_shoggoth_flesh")));
+        add(entries, statue("nyarlathotep", repeat(ac("dreaded_shoggoth_flesh"), 5)));
+        add(entries, statue("yog_sothoth", repeat(ac("omothol_shoggoth_flesh"), 5)));
+        add(entries, statue("shub_niggurath", repeat(ac("shadow_shoggoth_flesh"), 5)));
+
+        add(entries, ritual("ethaxium", TRANSFORMATION, 3, ACDimensions.OMOTHOL, 10000)
+            .result(acId("ethaxium")).layout(repeat(mc("soul_sand"), 8)));
+        add(entries, ritual("ethaxium_ingot", INFUSION, 3, ACDimensions.OMOTHOL, 1000)
+            .middle(ac("life_crystal")).result(acId("ethaxium_ingot"))
+            .layout(ac("ethaxium_brick"), EMPTY, ac("ethaxium_brick"), EMPTY,
+                ac("ethaxium_brick"), EMPTY, ac("ethaxium_brick"), EMPTY));
+        add(entries, ritual("token_of_jzahar", INFUSION, 3, null, 500)
+            .middle(ac("coin")).result(acId("token_of_jzahar"))
+            .layout(ac("transmutation_gem"), EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY));
+
+        for (String deity : new String[] {"cthulhu", "hastur", "jzahar", "azathoth", "nyarlathotep", "yog_sothoth", "shub_niggurath"}) {
+            add(entries, ritual(deity + "_charm", INFUSION, 4, null, 2000)
+                .middle(ac("charm")).result(acId(deity.replace("_", "") + "charm"))
+                .layout(repeat(ac(deity + "_coin"), 8)));
+        }
+
+        add(entries, ritual("energy_container", INFUSION, 0, null, 100)
+            .middle(ac("energypedestal")).result(acId("energycontainer"))
+            .keepData()
+            .layout(ac("energycollector"), ac("shadow_shard"), ac("energycollector"), ac("shadow_shard"),
+                ac("energycollector"), ac("shadow_shard"), ac("energycollector"), ac("shadow_shard")));
+        add(entries, ritual("overworld_ring", INFUSION, 0, null, 400)
+            .middle(ac("ring")).result(acId("ring_overworld")).keepData()
+            .layout(ac("shadow_shard"), mc("cobblestone"), ac("coralium_gem"), mc("cobblestone"),
+                ac("shadow_shard"), mc("cobblestone"), ac("coralium_gem"), mc("cobblestone")));
+        add(entries, ritual("abyssal_wasteland_ring", INFUSION, 1, null, 400)
+            .middle(acAny("ring", "ring_overworld")).result(acId("ring_abyssal_wasteland")).keepData()
+            .layout(ac("shadow_shard"), ac("abyssal_cobblestone"), ac("coralium_gem"), ac("coralium_cobblestone"),
+                ac("shadow_shard"), ac("abyssal_cobblestone"), ac("coralium_gem"), ac("coralium_cobblestone")));
+        add(entries, ritual("dreadlands_ring", INFUSION, 2, null, 400)
+            .middle(acAny("ring", "ring_overworld", "ring_abyssal_wasteland")).result(acId("ring_dreadlands")).keepData()
+            .layout(ac("shadow_shard"), ac("dreadstone_cobblestone"), ac("coralium_gem"), ac("elysian_cobblestone"),
+                ac("shadow_shard"), ac("dreadstone_cobblestone"), ac("coralium_gem"), ac("elysian_cobblestone")));
+        add(entries, ritual("omothol_ring", INFUSION, 3, null, 400)
+            .middle(acAny("ring", "ring_overworld", "ring_abyssal_wasteland", "ring_dreadlands"))
+            .result(acId("ring_omothol")).keepData()
+            .layout(ac("shadow_shard"), ac("ethaxium_brick"), ac("coralium_gem"), ac("dark_ethaxium_brick"),
+                ac("shadow_shard"), ac("ethaxium_brick"), ac("coralium_gem"), ac("dark_ethaxium_brick")));
+
+        add(entries, ritual("abyssal_wasteland_staff_of_rending", INFUSION, 1,
+                ACDimensions.ABYSSAL_WASTELAND, 1000)
+            .middle(ac("staff_of_rending")).result(acId("abyssal_wasteland_staff_of_rending"))
+            .keepData()
+            .layout(ac("shadow_gem"), ac("abyssal_stone"), ac("coralium_plagued_flesh"), ac("abyssal_stone"),
+                ac("coralium_plagued_flesh"), ac("abyssal_stone"), ac("coralium_plagued_flesh"), ac("abyssal_stone")));
+        add(entries, ritual("dreadlands_staff_of_rending", INFUSION, 2,
+                ACDimensions.DREADLANDS, 2000)
+            .middle(ac("abyssal_wasteland_staff_of_rending")).result(acId("dreadlands_staff_of_rending"))
+            .keepData()
+            .layout(ac("shadow_gem"), ac("dreadstone"), ac("dread_fragment"), ac("dreadstone"),
+                ac("dread_fragment"), ac("dreadstone"), ac("dread_fragment"), ac("dreadstone")));
+        add(entries, ritual("omothol_staff_of_rending", INFUSION, 3,
+                ACDimensions.OMOTHOL, 3000)
+            .middle(ac("dreadlands_staff_of_rending")).result(acId("omothol_staff_of_rending"))
+            .keepData()
+            .layout(ac("shadow_gem"), ac("omothol_stone"), ac("omothol_ghoul_flesh"), ac("omothol_stone"),
+                ac("omothol_ghoul_flesh"), ac("omothol_stone"), ac("omothol_ghoul_flesh"), ac("omothol_stone")));
+        add(entries, ritual("house", HOUSE, 0, null, 0)
+            .middle(tag("minecraft:wooden_doors"))
+            .layout(tag("minecraft:planks"), tag("minecraft:wooden_stairs"), tag("minecraft:planks"),
+                tag("minecraft:planks"), tag("minecraft:planks"), tag("minecraft:planks"),
+                tag("minecraft:planks"), tag("minecraft:wooden_stairs")));
+
+        add(entries, ritual("basic_scroll", CREATION, 0, null, 100)
+            .result(acId("basic_scroll"))
+            .layout(mc("book"), EMPTY, mc("book"), EMPTY, mc("book"), EMPTY, mc("book"), EMPTY));
+        add(entries, ritual("lesser_scroll", CREATION, 1, null, 1000)
+            .result(acId("lesser_scroll"))
+            .layout(mc("book"), EMPTY, ac("wastelands_thorn"), EMPTY,
+                mc("book"), EMPTY, ac("luminous_thistle"), EMPTY));
+        add(entries, ritual("moderate_scroll", CREATION, 2, null, 2000)
+            .result(acId("moderate_scroll"))
+            .layout(mc("book"), EMPTY, ac("dread_fragment"), EMPTY,
+                mc("book"), EMPTY, ac("dreaded_shard_of_abyssalnite"), EMPTY));
+
+        return List.copyOf(entries);
+    }
+
+    private static Definition potion(String id, int book, String reagent, String effect) {
+        return ritual(id, POTION_AOE, book, null, 300)
+            .targets(acId(effect))
+            .layout(ac(reagent), mc("potion"), ac(reagent), mc("potion"),
+                ac(reagent), mc("potion"), ac(reagent), mc("gunpowder"));
+    }
+
+    private static Definition statue(String deity, Requirement... firstFive) {
+        Requirement[] layout = new Requirement[8];
+        System.arraycopy(firstFive, 0, layout, 0, 5);
+        layout[5] = ac("abyssal_wasteland_essence");
+        layout[6] = ac("dreadlands_essence");
+        layout[7] = ac("omothol_essence");
+        return ritual(deity + "_statue", INFUSION, 4, null, 20000)
+            .sacrifice().middle(ac("monolith_stone")).result(acId(deity + "_statue"))
+            .layout(layout);
+    }
+
+    private static Requirement crystal(String element) {
+        return acAny("crystal_shard_" + element, "crystal_" + element, element + "_crystal_cluster");
+    }
+
+    private static Definition ritual(String id, Ritual.Kind kind, int book, ResourceKey<Level> dimension, int energy) {
+        return new Definition(id, kind, book, dimension, energy);
+    }
+
+    private static void add(List<Ritual> entries, Definition definition) {
+        entries.add(definition.build());
+    }
+
+    private static Requirement ac(String id) {
+        return Requirement.item(id.contains(":") ? id : "abyssalcraft:" + id);
+    }
+
+    private static Requirement mc(String id) {
+        return Requirement.item("minecraft:" + id);
+    }
+
+    private static Requirement acAny(String... ids) {
+        return Requirement.anyOf(Arrays.stream(ids)
+            .map(id -> id.contains(":") ? id : "abyssalcraft:" + id)
+            .toArray(String[]::new));
+    }
+
+    private static Requirement tag(String id) {
+        return Requirement.tag(CommonTags.resolve(id));
+    }
+
+    private static Requirement[] repeat(Requirement ingredient, int count) {
+        Requirement[] result = new Requirement[count];
+        Arrays.fill(result, ingredient);
+        return result;
+    }
+
+    private static ResourceLocation acId(String id) {
+        return ACRef.id(id);
+    }
+
+    private static final class Definition {
+
+        private final String id;
+        private final Ritual.Kind kind;
+        private final int book;
+        private final ResourceKey<Level> dimension;
+        private final int energy;
+        private boolean sacrifice;
+        private Requirement middle = EMPTY;
+        private List<Requirement> layout = List.of();
+        private ResourceLocation result;
+        private List<ResourceLocation> targets = List.of();
+        private boolean keepsData;
+
+        private Definition(String id, Ritual.Kind kind, int book, ResourceKey<Level> dimension, int energy) {
+            this.id = id;
+            this.kind = kind;
+            this.book = book;
+            this.dimension = dimension;
+            this.energy = energy;
+        }
+
+        private Definition sacrifice() {
+            sacrifice = true;
+            return this;
+        }
+
+        private Definition middle(Requirement requirement) {
+            middle = requirement;
+            return this;
+        }
+
+        private Definition result(ResourceLocation id) {
+            result = id;
+            return this;
+        }
+
+        private Definition targets(ResourceLocation... ids) {
+            targets = List.of(ids);
+            return this;
+        }
+
+        private Definition keepData() {
+            keepsData = true;
+            return this;
+        }
+
+        private Definition layout(Requirement... requirements) {
+            layout = List.of(requirements);
+            return this;
+        }
+
+        private Ritual build() {
+            return new Ritual(id, kind, book, dimension, energy, sacrifice, middle, layout, result, targets, keepsData);
+        }
+    }
+}

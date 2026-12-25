@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 7,
+  "targets": [
+    {
+      "state": {
+        "id": "abyssalcraft:abyssal_diamond_ore"
+      },
+      "target": {
+        "block": "abyssalcraft:abyssal_stone",
+        "predicate_type": "minecraft:block_match"
+      }
+    }
+  ]
+}

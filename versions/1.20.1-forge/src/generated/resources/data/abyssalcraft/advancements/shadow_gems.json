@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:mine_coralium",
+  "criteria": {
+    "shadow_gem": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:shadow_gem"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.shadow_gem"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:shadow_gem"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.shadow_gems"
+    }
+  },
+  "requirements": [
+    [
+      "shadow_gem"
+    ]
+  ]
+}

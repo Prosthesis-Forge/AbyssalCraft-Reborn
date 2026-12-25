@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:dreadium_ingot",
+    "%": "abyssalcraft:dread_cloth",
+    "&": "abyssalcraft:dreadwood_planks"
+  },
+  "pattern": [
+    "###",
+    "%&%",
+    "%&%"
+  ],
+  "result": {
+    "id": "abyssalcraft:dreadium_katana_hilt"
+  }
+}

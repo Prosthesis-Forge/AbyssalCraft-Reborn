@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:elder_engraving",
+    "abyssalcraft:overworld_shoggoth_flesh",
+    "abyssalcraft:abyssal_shoggoth_flesh",
+    "abyssalcraft:dreaded_shoggoth_flesh",
+    "abyssalcraft:omothol_shoggoth_flesh",
+    "abyssalcraft:shadow_shoggoth_flesh"
+  ],
+  "result": {
+    "id": "abyssalcraft:azathoth_engraving"
+  }
+}

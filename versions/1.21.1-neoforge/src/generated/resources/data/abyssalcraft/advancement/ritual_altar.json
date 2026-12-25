@@ -1,0 +1,22 @@
+{
+  "parent": "abyssalcraft:root",
+  "criteria": {
+    "done": {
+      "conditions": {},
+      "trigger": "abyssalcraft:altar_built"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.build_altar"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "abyssalcraft:ritual_altar"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.ritual_altar"
+    }
+  }
+}

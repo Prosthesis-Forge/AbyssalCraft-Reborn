@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "minecraft:gunpowder",
+  "result": {
+    "count": 16,
+    "id": "abyssalcraft:crystal_shard_nitrate"
+  },
+  "secondary_result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_sulfur"
+  },
+  "time": 200
+}

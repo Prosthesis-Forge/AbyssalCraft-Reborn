@@ -1,8 +1,0 @@
-{
-  "type": "abyssalcraft:structure",
-  "kind": "dark_ritual_grounds",
-  "biomes": "#abyssalcraft:has_structure/dark_ritual_grounds",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none"
-}

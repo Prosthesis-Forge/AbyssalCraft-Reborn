@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:darklands_oak_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "abyssalcraft:darklands_oak_pressure_plate"
+  }
+}

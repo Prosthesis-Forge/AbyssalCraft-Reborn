@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:refined_coralium_ingot"
+    },
+    "%": {
+      "item": "minecraft:string"
+    },
+    "&": {
+      "item": "abyssalcraft:coralium_pearl"
+    },
+    "@": {
+      "item": "minecraft:bow"
+    }
+  },
+  "pattern": [
+    " #%",
+    "&@%",
+    " #%"
+  ],
+  "result": {
+    "id": "abyssalcraft:coralium_longbow"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ores/lapis"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.15,
+  "input": "#c:ores/lapis",
+  "result": {
+    "count": 21,
+    "id": "abyssalcraft:crystal_silica"
+  },
+  "secondary_result": {
+    "count": 8,
+    "id": "abyssalcraft:crystal_potassium"
+  },
+  "time": 200
+}

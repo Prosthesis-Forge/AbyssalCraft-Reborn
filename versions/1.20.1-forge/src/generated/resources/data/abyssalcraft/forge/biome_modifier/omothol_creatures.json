@@ -1,0 +1,44 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "abyssalcraft:omothol"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:remnant",
+      "maxCount": 4,
+      "minCount": 2,
+      "weight": 3
+    },
+    {
+      "type": "abyssalcraft:omothol_ghoul",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 1
+    },
+    {
+      "type": "abyssalcraft:jzaharminion",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 3
+    },
+    {
+      "type": "abyssalcraft:shadowcreature",
+      "maxCount": 4,
+      "minCount": 1,
+      "weight": 18
+    },
+    {
+      "type": "abyssalcraft:shadowmonster",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 12
+    },
+    {
+      "type": "abyssalcraft:shadowbeast",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 3
+    }
+  ]
+}

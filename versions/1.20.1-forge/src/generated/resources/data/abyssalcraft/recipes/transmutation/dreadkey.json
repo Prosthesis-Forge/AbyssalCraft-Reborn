@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 1.0,
+  "input": {
+    "item": "abyssalcraft:dreadkey"
+  },
+  "result": {
+    "item": "abyssalcraft:gatewaykeyjzh"
+  },
+  "time": 200
+}

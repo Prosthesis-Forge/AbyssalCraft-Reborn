@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "abyssalcraft:dreaded_abyssalnite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "abyssalcraft:dreaded_abyssalnite"
+      }
+    ]
+  }
+}

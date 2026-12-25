@@ -1,8 +1,9 @@
 package com.shinoow.abyssalcraft.content.machine.researchtable;
 
+import com.shinoow.abyssalcraft.core.machine.ACBlockEntity;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,16 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.shinoow.abyssalcraft.content.blockentity.base.ACBlockEntity;
-
-/**
- * Research Table block entity (owned by PC-8, Stage C2a).
- *
- * <p>Ports the 1.12.2 {@code TileEntityResearchTable}, which was a bare marker tile (the research
- * interface is knowledge-driven, not slot-driven). Here it is a {@link ACBlockEntity} that only serves
- * as the {@link MenuProvider} opening the (currently inventory-only) research screen. The actual
- * knowledge/research hook is deferred to Stage S-B; no persistent state yet.
- */
+/** Opens the menu of the research table. */
 public class ResearchTableBlockEntity extends ACBlockEntity implements MenuProvider {
 
     public ResearchTableBlockEntity(BlockPos pos, BlockState state) {
@@ -37,12 +29,12 @@ public class ResearchTableBlockEntity extends ACBlockEntity implements MenuProvi
     }
 
     @Override
-    protected void saveData(CompoundTag tag, HolderLookup.Provider registries) {
-        // No persistent state yet (research/knowledge deferred to Stage S-B).
+    protected void saveData(DataWriter out) {
+        // No persistent state yet.
     }
 
     @Override
-    protected void loadData(CompoundTag tag, HolderLookup.Provider registries) {
-        // No persistent state yet (research/knowledge deferred to Stage S-B).
+    protected void loadData(DataReader in) {
+        // No persistent state yet.
     }
 }

@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": {
+    "item": "abyssalcraft:blaze_crystal_cluster"
+  },
+  "result": {
+    "item": "minecraft:blaze_powder"
+  },
+  "time": 200
+}

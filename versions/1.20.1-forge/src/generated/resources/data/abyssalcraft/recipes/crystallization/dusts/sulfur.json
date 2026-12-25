@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:dusts/sulfur"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:dusts/sulfur"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_sulfur"
+  },
+  "time": 200
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:monolith_stone"
+    },
+    "%": {
+      "item": "abyssalcraft:omothol_stone"
+    }
+  },
+  "pattern": [
+    " # ",
+    "#%#"
+  ],
+  "result": {
+    "id": "abyssalcraft:portal_anchor"
+  }
+}

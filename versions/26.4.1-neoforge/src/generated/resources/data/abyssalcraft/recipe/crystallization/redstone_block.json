@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.9,
+  "input": "minecraft:redstone_block",
+  "result": {
+    "id": "abyssalcraft:redstone_crystal_cluster"
+  },
+  "time": 200
+}

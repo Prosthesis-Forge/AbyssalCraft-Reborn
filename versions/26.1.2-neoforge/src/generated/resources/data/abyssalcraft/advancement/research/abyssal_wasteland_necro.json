@@ -1,0 +1,26 @@
+{
+  "parent": "abyssalcraft:research/category/book",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.open_book",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.abyssal_wasteland_necronomicon"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "abyssalcraft:necronomicon"
+    },
+    "title": {
+      "translate": "ac.research.abyssal_wasteland_necro"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:coralium_pearl",
+    "%": "abyssalcraft:coralium_plate",
+    "&": "abyssalcraft:refined_coralium_helmet",
+    "@": "abyssalcraft:refined_coralium_ingot"
+  },
+  "pattern": [
+    "#%#",
+    "%&%",
+    "@@@"
+  ],
+  "result": {
+    "id": "abyssalcraft:plated_coralium_helmet"
+  },
+  "upgraded": "abyssalcraft:refined_coralium_helmet"
+}

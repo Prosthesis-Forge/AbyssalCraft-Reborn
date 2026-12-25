@@ -1,0 +1,26 @@
+{
+  "parent": "abyssalcraft:enter_dreadlands",
+  "criteria": {
+    "done": {
+      "conditions": {},
+      "trigger": "abyssalcraft:lair_opened"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.open_lair",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.chagaroth"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:sealing_key"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.enter_chagaroth_lair"
+    }
+  }
+}

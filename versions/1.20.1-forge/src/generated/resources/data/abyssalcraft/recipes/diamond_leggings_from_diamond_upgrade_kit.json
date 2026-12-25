@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:golden_leggings"
+    },
+    {
+      "item": "abyssalcraft:diamond_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "minecraft:diamond_leggings"
+  },
+  "upgraded": {
+    "item": "minecraft:golden_leggings"
+  }
+}

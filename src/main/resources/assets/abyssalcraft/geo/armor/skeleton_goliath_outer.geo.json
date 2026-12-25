@@ -1,0 +1,137 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.abyssalcraft.skeleton_goliath_armor_outer",
+        "texture_width": 128,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 4.5,
+        "visible_bounds_offset": [0, 1.75, 0]
+      },
+      "bones": [
+        {
+          "name": "spine",
+          "pivot": [0, 18, 0],
+          "cubes": [
+            {
+              "origin": [-7, 22, -4],
+              "size": [14, 12, 8],
+              "inflate": 0.6,
+              "uv": [70, 0]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [0, 35, -1],
+          "cubes": [
+            {
+              "origin": [-6, 37, -8],
+              "size": [12, 10, 11],
+              "inflate": 0.7,
+              "uv": [0, 0]
+            },
+            {
+              "origin": [-1, 47, -8.5],
+              "size": [2, 3, 10],
+              "uv": [46, 0]
+            }
+          ]
+        },
+        {
+          "name": "jaw1",
+          "parent": "head",
+          "pivot": [0, 37, -2],
+          "rotation": [8, 0, 0]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [-7, 33, 0],
+          "cubes": [
+            {
+              "origin": [-12.4, 29.6, -3],
+              "size": [6, 6, 6],
+              "uv": [78, 20]
+            },
+            {
+              "origin": [-10.4, 35.6, -1],
+              "size": [2, 3, 2],
+              "uv": [114, 0]
+            },
+            {
+              "origin": [-11, 19, -2],
+              "size": [4, 8, 4],
+              "inflate": 0.45,
+              "uv": [102, 20]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [7, 33, 0],
+          "cubes": [
+            {
+              "origin": [6.4, 29.6, -3],
+              "size": [6, 6, 6],
+              "uv": [78, 20],
+              "mirror": true
+            },
+            {
+              "origin": [8.4, 35.6, -1],
+              "size": [2, 3, 2],
+              "uv": [114, 0],
+              "mirror": true
+            },
+            {
+              "origin": [7, 19, -2],
+              "size": [4, 8, 4],
+              "inflate": 0.45,
+              "uv": [102, 20],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [-3, 18, 0],
+          "cubes": [
+            {
+              "origin": [-5, 1, -2],
+              "size": [4, 8, 4],
+              "inflate": 0.6,
+              "uv": [0, 21]
+            },
+            {
+              "origin": [-5.5, 0, -4.5],
+              "size": [5, 2, 7],
+              "inflate": 0.5,
+              "uv": [16, 21]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [3, 18, 0],
+          "cubes": [
+            {
+              "origin": [1, 1, -2],
+              "size": [4, 8, 4],
+              "inflate": 0.6,
+              "uv": [0, 21],
+              "mirror": true
+            },
+            {
+              "origin": [0.5, 0, -4.5],
+              "size": [5, 2, 7],
+              "inflate": 0.5,
+              "uv": [16, 21],
+              "mirror": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

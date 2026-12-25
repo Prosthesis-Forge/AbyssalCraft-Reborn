@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:dreadwood_planks",
+    "%": "#c:rods/wooden"
+  },
+  "pattern": [
+    "#%#",
+    "#%#"
+  ],
+  "result": {
+    "count": 3,
+    "id": "abyssalcraft:dreadwood_fence"
+  }
+}

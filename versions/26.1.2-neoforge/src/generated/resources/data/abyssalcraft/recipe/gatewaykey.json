@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:coralium_pearl",
+    "%": "abyssalcraft:oblivion_catalyst",
+    "&": "minecraft:blaze_rod"
+  },
+  "pattern": [
+    " #%",
+    " &#",
+    "&  "
+  ],
+  "result": {
+    "id": "abyssalcraft:gatewaykey"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "type=bottom": [
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab",
+        "weight": 2
+      },
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab_2"
+      },
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab_3"
+      }
+    ],
+    "type=double": [
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab_double",
+        "weight": 2
+      },
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab_double_2"
+      },
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab_double_3"
+      }
+    ],
+    "type=top": [
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab_top",
+        "weight": 2
+      },
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab_top_2"
+      },
+      {
+        "model": "abyssalcraft:block/dark_ethaxium_brick_slab_top_3"
+      }
+    ]
+  }
+}

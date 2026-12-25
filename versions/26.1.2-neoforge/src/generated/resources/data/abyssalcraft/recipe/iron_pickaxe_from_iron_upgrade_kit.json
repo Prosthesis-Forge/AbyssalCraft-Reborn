@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:stone_pickaxe",
+    "abyssalcraft:iron_upgrade_kit"
+  ],
+  "result": {
+    "id": "minecraft:iron_pickaxe"
+  },
+  "upgraded": "minecraft:stone_pickaxe"
+}

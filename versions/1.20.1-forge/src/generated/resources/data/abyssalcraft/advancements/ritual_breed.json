@@ -1,0 +1,25 @@
+{
+  "parent": "abyssalcraft:ritual_altar",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "event": {
+          "kind": "breeding"
+        }
+      },
+      "trigger": "abyssalcraft:ritual_performed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.ritual_breed"
+    },
+    "icon": {
+      "item": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.ritual_breed"
+    }
+  }
+}

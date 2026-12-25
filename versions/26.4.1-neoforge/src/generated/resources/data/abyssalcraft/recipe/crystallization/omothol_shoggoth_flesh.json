@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.2,
+  "input": "abyssalcraft:omothol_shoggoth_flesh",
+  "result": {
+    "count": 8,
+    "id": "abyssalcraft:crystal_shard_phosphorus"
+  },
+  "secondary_result": {
+    "count": 2,
+    "id": "abyssalcraft:crystal_fragment_carbon"
+  },
+  "time": 200
+}

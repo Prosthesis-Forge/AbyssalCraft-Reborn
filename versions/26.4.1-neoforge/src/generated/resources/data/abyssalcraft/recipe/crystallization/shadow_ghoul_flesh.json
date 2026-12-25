@@ -1,0 +1,13 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.2,
+  "input": "abyssalcraft:shadow_ghoul_flesh",
+  "result": {
+    "count": 12,
+    "id": "abyssalcraft:crystal_shard_phosphorus"
+  },
+  "secondary_result": {
+    "id": "abyssalcraft:shadow_shard"
+  },
+  "time": 200
+}

@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "minecraft:egg",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_calcium"
+  },
+  "secondary_result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_phosphorus"
+  },
+  "time": 200
+}

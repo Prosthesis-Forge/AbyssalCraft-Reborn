@@ -1,0 +1,208 @@
+package com.shinoow.abyssalcraft.content.creature.boss;
+
+import com.shinoow.abyssalcraft.content.creature.behavior.Breath;
+import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
+import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
+import com.shinoow.abyssalcraft.content.creature.projectile.DreadSlug;
+import com.shinoow.abyssalcraft.content.creature.projectile.DreadedCharge;
+import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
+import com.shinoow.abyssalcraft.content.plague.EffectHooks;
+import com.shinoow.abyssalcraft.content.plague.Infection;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+
+/** Cha'garoth, who never leaves the lair, breathes dread, spits with two smaller heads and calls for servants. */
+public final class ChagarothBoss extends BossMob {
+
+
+    private final int[] nextHeadUpdate = new int[2];
+
+    public ChagarothBoss(EntityType<? extends Monster> type, Level level) {
+        super(type, level, BossKind.CHAGAROTH);
+        breathes(Breath.Kind.CHAGAROTH);
+    }
+
+    /** Nobody but the carriers of the dread plague is safe from Cha'garoth. */
+    @Override
+    protected void registerPrey() {
+        super.registerPrey();
+        Hunting.hunt(this, 10, other -> !EffectHooks.isDreadCarrier(other));
+    }
+
+    @Override
+    protected void serverStep() {
+        super.serverStep();
+        setDeltaMovement(0.0D, Math.min(0.0D, getDeltaMovement().y), 0.0D);
+        setSprinting(false);
+        regenerate(ACConfig.chagarothHealingPace, ACConfig.chagarothHealingAmount);
+        tickSideHeads();
+        tickSummons();
+    }
+
+    @Override
+    public void afterBlow(Entity target) {
+        Infection.dread(target);
+    }
+
+    @Override
+    public boolean canBeAffected(MobEffectInstance effect) {
+        return false;
+    }
+
+    @Override
+    protected boolean takeBlow(DamageSource source, float amount) {
+        if (amount > 30.0F) amount = 10.0F + getRandom().nextInt(10);
+        return super.takeBlow(source, amount);
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.event("dreadguard.idle");
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return ModSounds.event("dreadguard.hit");
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.event("dreadguard.death");
+    }
+
+    private void tickSideHeads() {
+        if (!(level() instanceof ServerLevel)) return;
+        for (int head = 0; head < nextHeadUpdate.length; head++) {
+            if (tickCount < nextHeadUpdate[head]) continue;
+            nextHeadUpdate[head] = tickCount + 10 + getRandom().nextInt(10);
+            LivingEntity target = chooseSideHeadTarget();
+            if (target != null) launchProjectileChain(head, target);
+        }
+    }
+
+    private LivingEntity chooseSideHeadTarget() {
+        List<LivingEntity> candidates = level().getEntitiesOfClass(LivingEntity.class,
+            getBoundingBox().inflate(48.0D), living -> living != this && living.isAlive()
+                && !(living instanceof Player player && (player.isCreative() || player.isSpectator()))
+                && !EffectHooks.isDreadImmune(living) && hasLineOfSight(living));
+        return candidates.isEmpty() ? null : candidates.get(getRandom().nextInt(candidates.size()));
+    }
+
+    private void launchProjectileChain(int head, LivingEntity target) {
+        Vec3 origin = sideHeadPosition(head);
+        Vec3 delta = target.position().add(0.0D, 0.5D, 0.0D).subtract(origin);
+        launchSlug(origin, delta, 1.75F, 1.0F, null);
+        switch (getRandom().nextInt(5)) {
+            case 0 -> {
+                launchSlug(origin, delta, 1.75F, 1.0F, null);
+                nextHeadUpdate[head] = tickCount + 10;
+            }
+            case 1 -> {
+                launchSlug(origin, delta.add(0.0D, getRandom().nextDouble() * 150.0D, 0.0D),
+                    1.3F, 1.0F, CommonEntities.DREAD_SPAWN.get());
+                nextHeadUpdate[head] = tickCount + 20;
+            }
+            case 2 -> {
+                launchSlug(origin, delta.add(0.0D, getRandom().nextDouble() * 150.0D, 0.0D),
+                    1.3F, 1.0F, BossEntities.CHAGAROTH_SPAWN.get());
+                nextHeadUpdate[head] = tickCount + 20;
+            }
+            case 3 -> {
+                launchSlug(origin, delta.add(0.0D, getRandom().nextDouble() * 150.0D, 0.0D),
+                    1.3F, 1.0F, BossEntities.CHAGAROTH_FIST.get());
+                nextHeadUpdate[head] = tickCount + 20;
+            }
+            case 4 -> {
+                launchCharge(origin, delta);
+                nextHeadUpdate[head] = tickCount + 100;
+            }
+            default -> { }
+        }
+    }
+
+    private Vec3 sideHeadPosition(int head) {
+        float angle = (yBodyRot + 180.0F * (head + 1)) * Mth.DEG_TO_RAD;
+        return new Vec3(getX() + Mth.cos(angle) * 1.4D, getY() + getEyeHeight() * 0.8D,
+            getZ() + Mth.sin(angle) * 1.4D);
+    }
+
+    private void launchSlug(Vec3 origin, Vec3 delta, float velocity, float inaccuracy,
+                            EntityType<? extends Mob> passengerType) {
+        DreadSlug slug = MobSpawnCompat.create(ProjectileEntities.DREAD_SLUG.get(), level());
+        if (slug == null) return;
+        slug.setOwner(this);
+        slug.absMoveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
+        double horizontal = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
+        slug.shoot(delta.x, delta.y + horizontal * 0.2D, delta.z, velocity, inaccuracy);
+        double length = delta.length();
+        if (length > 0.0D) slug.setDeltaMovement(slug.getDeltaMovement().add(delta.scale(0.64D / length)));
+        level().addFreshEntity(slug);
+        if (passengerType != null && level() instanceof ServerLevel server) {
+            Mob passenger = MobSpawnCompat.create(passengerType, server);
+            if (passenger != null) {
+                passenger.absMoveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
+                MobSpawnCompat.finalizeSpawn(server, passenger, MobSpawnType.SPAWNER);
+                server.addFreshEntity(passenger);
+                EntityCompat.mount(passenger, slug);
+            }
+        }
+    }
+
+    private void launchCharge(Vec3 origin, Vec3 delta) {
+        DreadedCharge charge = MobSpawnCompat.create(ProjectileEntities.DREADED_CHARGE.get(), level());
+        if (charge == null) return;
+        charge.setOwner(this);
+        charge.absMoveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
+        charge.shoot(delta.x, delta.y + 0.5D, delta.z, 1.0F, 0.0F);
+        level().addFreshEntity(charge);
+    }
+
+    private void tickSummons() {
+        if (!(level() instanceof ServerLevel server) || !isAlive()) return;
+        if (tickCount % 600 == 0) {
+            if (getRandom().nextBoolean()) {
+                spawnLimited(server, CommonEntities.DREAD_SPAWN.get(), ACConfig.dreadSpawnSpawnLimit.get() / 2);
+            } else {
+                spawnLimited(server, BossEntities.CHAGAROTH_SPAWN.get(), ACConfig.dreadSpawnSpawnLimit.get() / 2);
+            }
+        }
+        if (tickCount % 1200 == 0) {
+            spawnLimited(server, BossEntities.CHAGAROTH_FIST.get(), ACConfig.greaterDreadSpawnSpawnLimit.get() / 2);
+        }
+        if (tickCount % 2400 == 0) {
+            spawnLimited(server, BossEntities.DREADGUARD.get(), ACConfig.greaterDreadSpawnSpawnLimit.get() / 2);
+        }
+        if (tickCount % 4800 == 0) {
+            spawnLimited(server, CommonEntities.GREATER_DREAD_SPAWN.get(),
+                ACConfig.greaterDreadSpawnSpawnLimit.get() / 2);
+        }
+    }
+
+    private void spawnLimited(ServerLevel level, EntityType<? extends Mob> type, int limit) {
+        if (limit <= 0 || level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(32.0D),
+                mob -> mob.getType() == type).size() >= limit) return;
+        Mob mob = MobSpawnCompat.create(type, level);
+        if (mob == null) return;
+        mob.absMoveTo(getX(), getY(), getZ(), getYRot(), getXRot());
+        MobSpawnCompat.finalizeSpawn(level, mob, MobSpawnType.SPAWNER);
+        level.addFreshEntity(mob);
+    }
+}

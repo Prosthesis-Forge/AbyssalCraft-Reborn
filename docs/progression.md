@@ -23,7 +23,7 @@ flowchart LR
 
 ## 进度树
 
-类型为“挑战”的进度完成时在聊天栏公告，其余为普通进度。所有进度都没有额外奖励。
+类型为“挑战”的进度完成时在聊天栏公告，其余为普通进度，只提示玩家自己。所有进度都没有额外奖励。
 
 ### 起点与材料
 
@@ -52,8 +52,7 @@ flowchart LR
 | 不需要工作台 | `ritual_create` | `ritual_altar` | 完成一次创造仪式 |
 | 魔法繁殖 | `ritual_breed` | `ritual_altar` | 完成一次繁殖仪式 |
 | 修格斯横行 | `shoggoth_infestation` | `ritual_breed` | 繁殖仪式引来修格斯 |
-| 秘术炼金 | `ritual_potion` | `ritual_altar` | 完成一次药水仪式 |
-| 临时信标 | `ritual_potion_aoe` | `ritual_altar` | 完成一次范围药水仪式 |
+| 临时信标 | `ritual_potion_aoe` | `ritual_altar` | 用仪式扩散一次瘟疫或反物质 |
 | 力量融合 | `ritual_infusion` | `ritual_altar` | 完成一次注能仪式 |
 
 ### 维度与首领

@@ -1,0 +1,42 @@
+package com.shinoow.abyssalcraft.content.energy;
+
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainer;
+import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
+import com.shinoow.abyssalcraft.core.machine.TickingBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** PE-powered idol that calls shadow creatures from darkness. */
+public final class IdolOfFadingBlock extends EnergyDropBlock implements TickingBlock {
+
+    private static final VoxelShape SHAPE = box(4.0, 0.0, 4.0, 12.0, 16.0, 12.0);
+
+    public IdolOfFadingBlock(BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return player.getItemInHand(hand).isEmpty() && level.getBlockEntity(pos) instanceof IEnergyContainer block
+            ? EnergyStatus.show(level, player, block) : InteractionResult.PASS;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new IdolOfFadingBlockEntity(pos, state);
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+}

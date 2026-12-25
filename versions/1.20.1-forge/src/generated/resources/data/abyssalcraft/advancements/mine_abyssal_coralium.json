@@ -1,0 +1,78 @@
+{
+  "parent": "abyssalcraft:shadow_gems",
+  "criteria": {
+    "abyssal_coralium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssal_coralium_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "coralium_pearl": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:coralium_pearl"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "liquified_coralium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:liquified_coralium_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pearlescent_coralium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:pearlescent_coralium_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.abyssal_coralium_ore"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:abyssal_coralium_ore"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.mine_abyssal_coralium"
+    }
+  },
+  "requirements": [
+    [
+      "abyssal_coralium_ore",
+      "pearlescent_coralium_ore",
+      "liquified_coralium_ore",
+      "coralium_pearl"
+    ]
+  ]
+}

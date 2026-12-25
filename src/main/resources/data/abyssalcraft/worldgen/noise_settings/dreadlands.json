@@ -1,5 +1,5 @@
 {
-  "sea_level": 31,
+  "sea_level": 33,
   "disable_mob_generation": false,
   "aquifers_enabled": false,
   "ore_veins_enabled": false,
@@ -8,7 +8,10 @@
     "Name": "abyssalcraft:dreadstone"
   },
   "default_fluid": {
-    "Name": "minecraft:air"
+    "Name": "minecraft:lava",
+    "Properties": {
+      "level": "0"
+    }
   },
   "spawn_target": [],
   "noise": {

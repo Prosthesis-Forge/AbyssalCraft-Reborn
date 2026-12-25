@@ -1,0 +1,88 @@
+{
+  "parent": "abyssalcraft:research/category/entity",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.defeat_any_entity",
+      "with": [
+        {
+          "extra": [
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.antibat"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.antichicken"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.anticow"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.anticreeper"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.antighoul"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.antipig"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.antiplayer"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.antiskeleton"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.antispider"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.antizombie"
+            }
+          ],
+          "translate": "entity.abyssalcraft.antiabyssalzombie"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "ac.research.anti_mob"
+    }
+  }
+}

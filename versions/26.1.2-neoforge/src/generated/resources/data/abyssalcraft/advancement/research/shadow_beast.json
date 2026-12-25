@@ -1,0 +1,26 @@
+{
+  "parent": "abyssalcraft:research/category/entity",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.defeat_entity",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.shadowbeast"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "ac.research.shadow_beast"
+    }
+  }
+}

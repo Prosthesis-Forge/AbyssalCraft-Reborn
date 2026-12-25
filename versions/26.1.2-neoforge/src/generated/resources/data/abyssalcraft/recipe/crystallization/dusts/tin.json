@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/tin"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "#c:dusts/tin",
+  "result": {
+    "id": "abyssalcraft:crystal_tin"
+  },
+  "time": 200
+}

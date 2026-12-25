@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "default",
+  "input1": "abyssalcraft:dreadlands_energy_pedestal",
+  "input2": "abyssalcraft:ring_omothol",
+  "price": 1,
+  "result": {
+    "id": "abyssalcraft:omothol_energy_pedestal"
+  }
+}

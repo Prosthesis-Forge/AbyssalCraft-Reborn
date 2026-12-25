@@ -1,0 +1,36 @@
+package com.shinoow.abyssalcraft.core.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Consumer;
+
+/** The keys of the mod. A key only tells the server what the player wants; the server decides whether it happens. */
+public final class KeyBindings {
+
+    private static final Map<KeyMapping, Consumer<Player>> ACTIONS = new LinkedHashMap<>();
+
+    private KeyBindings() {}
+
+    /** Adds a key, one of the constants of {@link InputConstants}, that works while no screen is open. */
+    public static void add(String id, int key, Consumer<Player> action) {
+        if (ACTIONS.isEmpty()) ClientHooksCompat.queueClientTick(KeyBindings::tick);
+        KeyMapping mapping = ClientHooksCompat.key("key.abyssalcraft." + id, key);
+        ACTIONS.put(mapping, action);
+        ClientHooksCompat.queueKeyMapping(mapping);
+    }
+
+    private static void tick() {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || ScreenCompat.current() != null) return;
+        ACTIONS.forEach((mapping, action) -> {
+            while (mapping.consumeClick()) action.accept(minecraft.player);
+        });
+    }
+}

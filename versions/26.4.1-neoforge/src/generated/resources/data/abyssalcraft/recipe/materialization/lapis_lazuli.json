@@ -1,0 +1,16 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 6,
+      "ingredient": "abyssalcraft:crystal_silica"
+    },
+    {
+      "count": 4,
+      "ingredient": "abyssalcraft:crystal_sulfur"
+    }
+  ],
+  "result": {
+    "id": "minecraft:lapis_lazuli"
+  }
+}

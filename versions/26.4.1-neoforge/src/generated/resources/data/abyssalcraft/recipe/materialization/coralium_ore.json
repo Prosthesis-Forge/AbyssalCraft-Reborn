@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_silica"
+    },
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_magnesia"
+    },
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_coralium"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:coralium_ore"
+  }
+}

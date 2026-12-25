@@ -1,0 +1,26 @@
+{
+  "parent": "abyssalcraft:research/category/dimension",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.visit_dimension",
+      "with": [
+        {
+          "translate": "dimension.abyssalcraft.abyssal_wasteland"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "ac.research.abyssal_wasteland"
+    }
+  }
+}

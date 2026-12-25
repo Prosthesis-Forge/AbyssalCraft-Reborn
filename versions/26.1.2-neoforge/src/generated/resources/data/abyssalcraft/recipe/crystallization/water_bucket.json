@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "minecraft:water_bucket",
+  "result": {
+    "count": 12,
+    "id": "abyssalcraft:crystal_hydrogen"
+  },
+  "secondary_result": {
+    "count": 6,
+    "id": "abyssalcraft:crystal_shard_oxygen"
+  },
+  "time": 200
+}

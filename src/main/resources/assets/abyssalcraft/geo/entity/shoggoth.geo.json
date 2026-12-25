@@ -3,1393 +3,1020 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.abyssalcraft.placeholder",
+        "identifier": "geometry.abyssalcraft.shoggoth",
         "texture_width": 128,
-        "texture_height": 128,
-        "visible_bounds_width": 2,
-        "visible_bounds_height": 2,
-        "visible_bounds_offset": [
-          0,
-          1,
-          0
-        ]
+        "texture_height": 64,
+        "visible_bounds_width": 5,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
       },
       "bones": [
         {
-          "name": "placeholder_root",
-          "pivot": [
-            0,
-            8,
-            0
-          ],
+          "name": "bodyBase",
+          "pivot": [0, 0, 0],
           "cubes": [
             {
-              "origin": [
-                -4,
-                4,
-                -4
-              ],
-              "size": [
-                8,
-                8,
-                8
-              ],
-              "uv": [
-                0,
-                0
-              ]
+              "origin": [-7, 1, -6],
+              "size": [14, 7, 14],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "bodyMid",
+          "parent": "bodyBase",
+          "pivot": [0, 7, 0],
+          "cubes": [
+            {
+              "origin": [-6, 7, -5],
+              "size": [12, 7, 11],
+              "uv": [56, 0]
+            }
+          ]
+        },
+        {
+          "name": "bodyUpper",
+          "parent": "bodyMid",
+          "pivot": [0, 13, 0],
+          "cubes": [
+            {
+              "origin": [-5, 13, -4],
+              "size": [10, 6, 9],
+              "uv": [56, 18]
+            }
+          ]
+        },
+        {
+          "name": "headJoint",
+          "parent": "bodyUpper",
+          "pivot": [0, 13, -4]
+        },
+        {
+          "name": "mouth01",
+          "parent": "headJoint",
+          "pivot": [0, 13, -4],
+          "rotation": [-30, 0, 0]
+        },
+        {
+          "name": "mouth01Upper",
+          "parent": "mouth01",
+          "pivot": [0, 13, -4],
+          "rotation": [14, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4, 13, -11],
+              "size": [8, 4, 7],
+              "uv": [94, 18]
+            }
+          ]
+        },
+        {
+          "name": "mouth01Lower",
+          "parent": "mouth01",
+          "pivot": [0, 12, -4],
+          "rotation": [44, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4, 10, -11],
+              "size": [8, 2, 7],
+              "inflate": -0.1,
+              "uv": [0, 21]
+            }
+          ]
+        },
+        {
+          "name": "rBackTentacle01a",
+          "parent": "bodyUpper",
+          "pivot": [-3, 18, 2],
+          "rotation": [-8, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4.5, 18, 0.5],
+              "size": [3, 6, 3],
+              "uv": [98, 38]
+            }
+          ]
+        },
+        {
+          "name": "rBackTentacle01b",
+          "parent": "rBackTentacle01a",
+          "pivot": [-3, 23, 2],
+          "rotation": [-24, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4, 23, 1],
+              "size": [2, 5, 2],
+              "inflate": -0.06,
+              "uv": [34, 39]
+            }
+          ]
+        },
+        {
+          "name": "rBackTentacle01c",
+          "parent": "rBackTentacle01b",
+          "pivot": [-3, 27, 2],
+          "rotation": [-8, 0, 0],
+          "cubes": [
+            {
+              "origin": [-3.5, 27, 1.5],
+              "size": [1, 5, 1],
+              "inflate": -0.12,
+              "uv": [122, 0]
+            }
+          ]
+        },
+        {
+          "name": "lBackTentacle01a",
+          "parent": "bodyUpper",
+          "pivot": [3, 18, 2],
+          "rotation": [-8, 0, 0],
+          "cubes": [
+            {
+              "origin": [1.5, 18, 0.5],
+              "size": [3, 6, 3],
+              "uv": [98, 38],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBackTentacle01b",
+          "parent": "lBackTentacle01a",
+          "pivot": [3, 23, 2],
+          "rotation": [-24, 0, 0],
+          "cubes": [
+            {
+              "origin": [2, 23, 1],
+              "size": [2, 5, 2],
+              "inflate": -0.06,
+              "uv": [34, 39],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBackTentacle01c",
+          "parent": "lBackTentacle01b",
+          "pivot": [3, 27, 2],
+          "rotation": [-8, 0, 0],
+          "cubes": [
+            {
+              "origin": [2.5, 27, 1.5],
+              "size": [1, 5, 1],
+              "inflate": -0.12,
+              "uv": [122, 0],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "mouth03",
+          "parent": "bodyMid",
+          "pivot": [4, 14, 2],
+          "rotation": [-30, -108, 0]
+        },
+        {
+          "name": "mouth03Upper",
+          "parent": "mouth03",
+          "pivot": [4, 14, 2],
+          "rotation": [14, 0, 0],
+          "cubes": [
+            {
+              "origin": [1.5, 14, -3],
+              "size": [5, 3, 5],
+              "uv": [102, 0]
+            }
+          ]
+        },
+        {
+          "name": "mouth03Lower",
+          "parent": "mouth03",
+          "pivot": [4, 13, 2],
+          "rotation": [44, 0, 0],
+          "cubes": [
+            {
+              "origin": [1.5, 11, -3],
+              "size": [5, 2, 5],
+              "inflate": -0.1,
+              "uv": [102, 8]
+            }
+          ]
+        },
+        {
+          "name": "rBackTentacle02a",
+          "parent": "bodyMid",
+          "pivot": [-4.5, 13, 4],
+          "rotation": [-42, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5.5, 13, 3],
+              "size": [2, 5, 2],
+              "uv": [42, 39]
+            }
+          ]
+        },
+        {
+          "name": "rBackTentacle02b",
+          "parent": "rBackTentacle02a",
+          "pivot": [-4.5, 17, 4],
+          "rotation": [-24, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5, 17, 3.5],
+              "size": [1, 5, 1],
+              "inflate": -0.06,
+              "uv": [122, 6]
+            }
+          ]
+        },
+        {
+          "name": "rBackTentacle02c",
+          "parent": "rBackTentacle02b",
+          "pivot": [-4.5, 21, 4]
+        },
+        {
+          "name": "rBackTentacle02a_1",
+          "parent": "bodyMid",
+          "pivot": [-4.5, 12, 0]
+        },
+        {
+          "name": "rBackTentacle02b_1",
+          "parent": "rBackTentacle02a_1",
+          "pivot": [-4.5, 12, 0]
+        },
+        {
+          "name": "rBackTentacle02c_1",
+          "parent": "rBackTentacle02b_1",
+          "pivot": [-4.5, 12, 0]
+        },
+        {
+          "name": "rBodyTentacle01a",
+          "parent": "bodyMid",
+          "pivot": [-5, 10, -3],
+          "rotation": [21, 45, 0],
+          "cubes": [
+            {
+              "origin": [-6.5, 8.5, -9],
+              "size": [3, 3, 6],
+              "uv": [12, 41]
+            }
+          ]
+        },
+        {
+          "name": "rBodyTentacle01b",
+          "parent": "rBodyTentacle01a",
+          "pivot": [-5, 10, -8],
+          "rotation": [10, -5, 0],
+          "cubes": [
+            {
+              "origin": [-6, 9, -13],
+              "size": [2, 2, 5],
+              "inflate": -0.06,
+              "uv": [66, 40]
+            }
+          ]
+        },
+        {
+          "name": "rBodyTentacle01c",
+          "parent": "rBodyTentacle01b",
+          "pivot": [-5, 10, -12],
+          "cubes": [
+            {
+              "origin": [-5.5, 9.5, -17],
+              "size": [1, 1, 5],
+              "inflate": -0.12,
+              "uv": [50, 41]
+            }
+          ]
+        },
+        {
+          "name": "rBodyTentacle02a",
+          "parent": "bodyMid",
+          "pivot": [-5.5, 10, 1],
+          "rotation": [0, 0, 20],
+          "cubes": [
+            {
+              "origin": [-10.5, 8.5, -0.5],
+              "size": [5, 3, 3],
+              "uv": [110, 45]
+            }
+          ]
+        },
+        {
+          "name": "rBodyTentacle02b",
+          "parent": "rBodyTentacle02a",
+          "pivot": [-9.5, 10, 1],
+          "rotation": [0, 0, -30],
+          "cubes": [
+            {
+              "origin": [-14.5, 9, 0],
+              "size": [5, 2, 2],
+              "inflate": -0.06,
+              "uv": [30, 46]
+            }
+          ]
+        },
+        {
+          "name": "rBodyTentacle02c",
+          "parent": "rBodyTentacle02b",
+          "pivot": [-13.5, 10, 1],
+          "rotation": [0, 0, -30],
+          "cubes": [
+            {
+              "origin": [-18.5, 9.5, 0.5],
+              "size": [5, 1, 1],
+              "inflate": -0.12,
+              "uv": [102, 15]
+            }
+          ]
+        },
+        {
+          "name": "lBackTentacle02a",
+          "parent": "bodyMid",
+          "pivot": [4.5, 13, 4],
+          "rotation": [-30, 0, 0],
+          "cubes": [
+            {
+              "origin": [3.5, 13, 3],
+              "size": [2, 5, 2],
+              "uv": [42, 39],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBackTentacle02b",
+          "parent": "lBackTentacle02a",
+          "pivot": [4.5, 17, 4],
+          "rotation": [-14, 0, 0],
+          "cubes": [
+            {
+              "origin": [4, 17, 3.5],
+              "size": [1, 5, 1],
+              "inflate": -0.06,
+              "uv": [122, 6],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBackTentacle02c",
+          "parent": "lBackTentacle02b",
+          "pivot": [4.5, 21, 4]
+        },
+        {
+          "name": "lBackTentacle02a_1",
+          "parent": "bodyMid",
+          "pivot": [4.5, 12, 0]
+        },
+        {
+          "name": "lBackTentacle02b_1",
+          "parent": "lBackTentacle02a_1",
+          "pivot": [4.5, 12, 0]
+        },
+        {
+          "name": "lBackTentacle02c_1",
+          "parent": "lBackTentacle02b_1",
+          "pivot": [4.5, 12, 0]
+        },
+        {
+          "name": "lBodyTentacle01a",
+          "parent": "bodyMid",
+          "pivot": [5, 10, -3],
+          "rotation": [21, -45, 0],
+          "cubes": [
+            {
+              "origin": [3.5, 8.5, -9],
+              "size": [3, 3, 6],
+              "uv": [12, 41],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBodyTentacle01b",
+          "parent": "lBodyTentacle01a",
+          "pivot": [5, 10, -8],
+          "rotation": [10, 5, 0],
+          "cubes": [
+            {
+              "origin": [4, 9, -13],
+              "size": [2, 2, 5],
+              "inflate": -0.06,
+              "uv": [66, 40],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBodyTentacle01c",
+          "parent": "lBodyTentacle01b",
+          "pivot": [5, 10, -12],
+          "cubes": [
+            {
+              "origin": [4.5, 9.5, -17],
+              "size": [1, 1, 5],
+              "inflate": -0.12,
+              "uv": [50, 41],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBodyTentacle02a",
+          "parent": "bodyMid",
+          "pivot": [5.5, 10, 1],
+          "rotation": [0, 0, -20],
+          "cubes": [
+            {
+              "origin": [5.5, 8.5, -0.5],
+              "size": [5, 3, 3],
+              "uv": [110, 45],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBodyTentacle02b",
+          "parent": "lBodyTentacle02a",
+          "pivot": [9.5, 10, 1],
+          "rotation": [0, 0, 30],
+          "cubes": [
+            {
+              "origin": [9.5, 9, 0],
+              "size": [5, 2, 2],
+              "inflate": -0.06,
+              "uv": [30, 46],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lBodyTentacle02c",
+          "parent": "lBodyTentacle02b",
+          "pivot": [13.5, 10, 1],
+          "rotation": [0, 0, 30],
+          "cubes": [
+            {
+              "origin": [13.5, 9.5, 0.5],
+              "size": [5, 1, 1],
+              "inflate": -0.12,
+              "uv": [102, 15],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "mouth02",
+          "parent": "bodyBase",
+          "pivot": [-5, 8, -3],
+          "rotation": [-30, 58, 0]
+        },
+        {
+          "name": "mouth02Upper",
+          "parent": "mouth02",
+          "pivot": [-5, 8, -3],
+          "rotation": [14, 0, 0],
+          "cubes": [
+            {
+              "origin": [-7.5, 8, -8],
+              "size": [5, 3, 5],
+              "uv": [102, 0]
+            }
+          ]
+        },
+        {
+          "name": "mouth02Lower",
+          "parent": "mouth02",
+          "pivot": [-5, 7, -3],
+          "rotation": [44, 0, 0],
+          "cubes": [
+            {
+              "origin": [-7.5, 5, -8],
+              "size": [5, 2, 5],
+              "inflate": -0.1,
+              "uv": [102, 8]
+            }
+          ]
+        },
+        {
+          "name": "rArm01a",
+          "parent": "bodyBase",
+          "pivot": [-5, 6, -5],
+          "rotation": [-14, 17, 0],
+          "cubes": [
+            {
+              "origin": [-7, 4, -11],
+              "size": [4, 4, 6],
+              "uv": [30, 21]
+            }
+          ]
+        },
+        {
+          "name": "rArm01b",
+          "parent": "rArm01a",
+          "pivot": [-5, 6, -10],
+          "rotation": [22, 5, 0],
+          "cubes": [
+            {
+              "origin": [-6.5, 4.5, -16],
+              "size": [3, 3, 6],
+              "inflate": -0.06,
+              "uv": [94, 29]
+            }
+          ]
+        },
+        {
+          "name": "rArm01c",
+          "parent": "rArm01b",
+          "pivot": [-5, 6, -15],
+          "rotation": [14, -2, 0],
+          "cubes": [
+            {
+              "origin": [-6.5, 4.5, -20],
+              "size": [3, 3, 5],
+              "inflate": -0.12,
+              "uv": [112, 29]
+            }
+          ]
+        },
+        {
+          "name": "rArm01d",
+          "parent": "rArm01c",
+          "pivot": [-5, 6, -19],
+          "rotation": [-10, -10, 0],
+          "cubes": [
+            {
+              "origin": [-6, 5, -24],
+              "size": [2, 2, 5],
+              "inflate": -0.18,
+              "uv": [0, 30]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle01a",
+          "parent": "bodyBase",
+          "pivot": [-4, 2.5, 6],
+          "rotation": [-6, -6, 0],
+          "cubes": [
+            {
+              "origin": [-6, 0.5, 6],
+              "size": [4, 4, 6],
+              "uv": [14, 31]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle01b",
+          "parent": "rHindTentacle01a",
+          "pivot": [-4, 2.5, 11],
+          "rotation": [0, -3, 0],
+          "cubes": [
+            {
+              "origin": [-5.5, 1, 11],
+              "size": [3, 3, 5],
+              "inflate": -0.06,
+              "uv": [34, 31]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle01c",
+          "parent": "rHindTentacle01b",
+          "pivot": [-4, 2.5, 15],
+          "cubes": [
+            {
+              "origin": [-5.5, 1, 15],
+              "size": [3, 3, 5],
+              "inflate": -0.12,
+              "uv": [50, 33]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle01d",
+          "parent": "rHindTentacle01c",
+          "pivot": [-4, 2.5, 19],
+          "cubes": [
+            {
+              "origin": [-5, 1.5, 19],
+              "size": [2, 2, 5],
+              "inflate": -0.18,
+              "uv": [66, 33]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle01e",
+          "parent": "rHindTentacle01d",
+          "pivot": [-4, 2.5, 23],
+          "cubes": [
+            {
+              "origin": [-4.5, 2, 23],
+              "size": [1, 1, 4],
+              "inflate": -0.24,
+              "uv": [80, 33]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle02a",
+          "parent": "bodyBase",
+          "pivot": [-6, 3, 3],
+          "rotation": [-8, -42, 0],
+          "cubes": [
+            {
+              "origin": [-7.5, 1.5, 3],
+              "size": [3, 3, 6],
+              "uv": [80, 38]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle02b",
+          "parent": "rHindTentacle02a",
+          "pivot": [-6, 3, 8],
+          "rotation": [0, 6, 0],
+          "cubes": [
+            {
+              "origin": [-7, 2, 8],
+              "size": [2, 2, 6],
+              "inflate": -0.06,
+              "uv": [112, 37]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle02c",
+          "parent": "rHindTentacle02b",
+          "pivot": [-6, 3, 13],
+          "rotation": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-6.5, 2.5, 13],
+              "size": [1, 1, 5],
+              "inflate": -0.12,
+              "uv": [0, 37]
+            }
+          ]
+        },
+        {
+          "name": "rHindTentacle02d",
+          "parent": "rHindTentacle02c",
+          "pivot": [-6, 3, 17]
+        },
+        {
+          "name": "rHindTentacle02e",
+          "parent": "rHindTentacle02d",
+          "pivot": [-6, 3, 17]
+        },
+        {
+          "name": "rHindTentacle03a",
+          "parent": "bodyBase",
+          "pivot": [-6, 3, 0]
+        },
+        {
+          "name": "rHindTentacle03b",
+          "parent": "rHindTentacle03a",
+          "pivot": [-6, 3, 0]
+        },
+        {
+          "name": "rHindTentacle03c",
+          "parent": "rHindTentacle03b",
+          "pivot": [-6, 3, 0]
+        },
+        {
+          "name": "rBodyTentacle03a",
+          "parent": "bodyBase",
+          "pivot": [-6.5, 4, -2],
+          "rotation": [0, -20, -14],
+          "cubes": [
+            {
+              "origin": [-12.5, 2.5, -3.5],
+              "size": [6, 3, 3],
+              "uv": [44, 47]
+            }
+          ]
+        },
+        {
+          "name": "rBodyTentacle03b",
+          "parent": "rBodyTentacle03a",
+          "pivot": [-11.5, 4, -2],
+          "rotation": [0, 16, 10],
+          "cubes": [
+            {
+              "origin": [-17.5, 3, -3],
+              "size": [6, 2, 2],
+              "inflate": -0.06,
+              "uv": [62, 47]
+            }
+          ]
+        },
+        {
+          "name": "rBodyTentacle04a",
+          "parent": "bodyBase",
+          "pivot": [-6.5, 4, 4]
+        },
+        {
+          "name": "rBodyTentacle04b",
+          "parent": "rBodyTentacle04a",
+          "pivot": [-6.5, 4, 4]
+        },
+        {
+          "name": "lArm01a",
+          "parent": "bodyBase",
+          "pivot": [5, 6, -5],
+          "rotation": [-14, -17, 0],
+          "cubes": [
+            {
+              "origin": [3, 4, -11],
+              "size": [4, 4, 6],
+              "uv": [30, 21],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lArm01b",
+          "parent": "lArm01a",
+          "pivot": [5, 6, -10],
+          "rotation": [22, -5, 0],
+          "cubes": [
+            {
+              "origin": [3.5, 4.5, -16],
+              "size": [3, 3, 6],
+              "inflate": -0.06,
+              "uv": [94, 29],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lArm01c",
+          "parent": "lArm01b",
+          "pivot": [5, 6, -15],
+          "rotation": [14, 2, 0],
+          "cubes": [
+            {
+              "origin": [3.5, 4.5, -20],
+              "size": [3, 3, 5],
+              "inflate": -0.12,
+              "uv": [112, 29],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "lArm01d",
+          "parent": "lArm01c",
+          "pivot": [5, 6, -19],
+          "rotation": [-10, 10, 0],
+          "cubes": [
+            {
+              "origin": [4, 5, -24],
+              "size": [2, 2, 5],
+              "inflate": -0.18,
+              "uv": [0, 30],
+              "mirror": true
             }
           ]
         },
         {
           "name": "lHindTentacle01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Upper",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rArm01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle03b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Lower",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle04a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Snout",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBackTentacle01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye17",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Snout",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Teeth01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBackTentacle02b_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye21",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Tooth05",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Lower",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBackTentacle02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle04b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye09",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle03a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Tooth02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lArm01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBackTentacle01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBackTentacle01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rArm01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lArm01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Lower",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye05",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lArm01d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "headJoint",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rArm01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye20",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBackTentacle02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBackTentacle02c_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye19",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye28",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye23",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tail01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "bodyBase",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle01e",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tail01d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle03c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Teeth03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Tooth02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBackTentacle01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Teeth02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBackTentacle02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye11",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "bodyBase",
+          "pivot": [4, 2.5, 6],
+          "rotation": [-6, 6, 0],
+          "cubes": [
+            {
+              "origin": [2, 0.5, 6],
+              "size": [4, 4, 6],
+              "uv": [14, 31],
+              "mirror": true
+            }
           ]
         },
         {
           "name": "lHindTentacle01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye15",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "bodyUpper",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye08",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye31",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lArm01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle04a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle03b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle02e",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Teeth03_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle03b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Tooth01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "bodyMid",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Tooth01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle01d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye29",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Tooth04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Tooth05",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Teeth02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye27",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Tooth03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle02e",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle03c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye30",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBackTentacle01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle03a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle04b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle01d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Snout",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle02d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBackTentacle02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tail01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Upper",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye32",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle03a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Tooth02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Tooth04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle01e",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye06",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Tooth03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth01Tooth01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "lHindTentacle01a",
+          "pivot": [4, 2.5, 11],
+          "rotation": [0, 3, 0],
+          "cubes": [
+            {
+              "origin": [2.5, 1, 11],
+              "size": [3, 3, 5],
+              "inflate": -0.06,
+              "uv": [34, 31],
+              "mirror": true
+            }
           ]
         },
         {
           "name": "lHindTentacle01c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "lHindTentacle01b",
+          "pivot": [4, 2.5, 15],
+          "cubes": [
+            {
+              "origin": [2.5, 1, 15],
+              "size": [3, 3, 5],
+              "inflate": -0.12,
+              "uv": [50, 33],
+              "mirror": true
+            }
           ]
         },
         {
-          "name": "eye04_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lHindTentacle01d",
+          "parent": "lHindTentacle01c",
+          "pivot": [4, 2.5, 19],
+          "cubes": [
+            {
+              "origin": [3, 1.5, 19],
+              "size": [2, 2, 5],
+              "inflate": -0.18,
+              "uv": [66, 33],
+              "mirror": true
+            }
           ]
         },
         {
-          "name": "mouth01Tooth06",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBackTentacle01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Teeth03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye12",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye14",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye18",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Teeth02",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye16",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye26",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye22",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tail01e",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle03a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lHindTentacle02d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lHindTentacle01e",
+          "parent": "lHindTentacle01d",
+          "pivot": [4, 2.5, 23],
+          "cubes": [
+            {
+              "origin": [3.5, 2, 23],
+              "size": [1, 1, 4],
+              "inflate": -0.24,
+              "uv": [80, 33],
+              "mirror": true
+            }
           ]
         },
         {
           "name": "lHindTentacle02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "bodyBase",
+          "pivot": [6, 3, 3],
+          "rotation": [-8, 42, 0],
+          "cubes": [
+            {
+              "origin": [4.5, 1.5, 3],
+              "size": [3, 3, 6],
+              "uv": [80, 38],
+              "mirror": true
+            }
           ]
         },
         {
-          "name": "rHindTentacle03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lHindTentacle02b",
+          "parent": "lHindTentacle02a",
+          "pivot": [6, 3, 8],
+          "rotation": [0, -6, 0],
+          "cubes": [
+            {
+              "origin": [5, 2, 8],
+              "size": [2, 2, 6],
+              "inflate": -0.06,
+              "uv": [112, 37],
+              "mirror": true
+            }
           ]
         },
         {
-          "name": "lBackTentacle02a_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lHindTentacle02c",
+          "parent": "lHindTentacle02b",
+          "pivot": [6, 3, 13],
+          "rotation": [0, -14, 0],
+          "cubes": [
+            {
+              "origin": [5.5, 2.5, 13],
+              "size": [1, 1, 5],
+              "inflate": -0.12,
+              "uv": [0, 37],
+              "mirror": true
+            }
           ]
         },
         {
-          "name": "rBackTentacle02b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "lHindTentacle02d",
+          "parent": "lHindTentacle02c",
+          "pivot": [6, 3, 17]
         },
         {
-          "name": "eye07",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "lHindTentacle02e",
+          "parent": "lHindTentacle02d",
+          "pivot": [6, 3, 17]
         },
         {
-          "name": "rBackTentacle02c_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "lHindTentacle03a",
+          "parent": "bodyBase",
+          "pivot": [6, 3, 0]
         },
         {
-          "name": "rArm01d",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "lHindTentacle03b",
+          "parent": "lHindTentacle03a",
+          "pivot": [6, 3, 0]
         },
         {
-          "name": "mouth02Teeth01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
+          "name": "lHindTentacle03c",
+          "parent": "lHindTentacle03b",
+          "pivot": [6, 3, 0]
         },
         {
-          "name": "mouth01Teeth01",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle01b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye10",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye25",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye13",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "eye24",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBackTentacle02b_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth03Tooth03",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rHindTentacle02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "lBodyTentacle02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Tooth04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBodyTentacle02a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "tail01a",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "mouth02Tooth04_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "rBackTentacle02c",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lBodyTentacle03a",
+          "parent": "bodyBase",
+          "pivot": [6.5, 4, -2],
+          "rotation": [0, 20, 14],
+          "cubes": [
+            {
+              "origin": [6.5, 2.5, -3.5],
+              "size": [6, 3, 3],
+              "uv": [44, 47],
+              "mirror": true
+            }
           ]
         },
         {
           "name": "lBodyTentacle03b",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "parent": "lBodyTentacle03a",
+          "pivot": [11.5, 4, -2],
+          "rotation": [0, -16, -10],
+          "cubes": [
+            {
+              "origin": [11.5, 3, -3],
+              "size": [6, 2, 2],
+              "inflate": -0.06,
+              "uv": [62, 47],
+              "mirror": true
+            }
           ]
         },
         {
-          "name": "eye04",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "lBodyTentacle04a",
+          "parent": "bodyBase",
+          "pivot": [6.5, 4, 4]
+        },
+        {
+          "name": "lBodyTentacle04b",
+          "parent": "lBodyTentacle04a",
+          "pivot": [6.5, 4, 4]
+        },
+        {
+          "name": "tail01a",
+          "parent": "bodyBase",
+          "pivot": [0, 4, 7],
+          "rotation": [-8, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2.5, 1.5, 7],
+              "size": [5, 5, 6],
+              "uv": [78, 47]
+            }
           ]
         },
         {
-          "name": "rBackTentacle02a_1",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "tail01b",
+          "parent": "tail01a",
+          "pivot": [0, 4, 12],
+          "cubes": [
+            {
+              "origin": [-2, 2, 12],
+              "size": [4, 4, 6],
+              "inflate": -0.06,
+              "uv": [0, 50]
+            }
           ]
         },
         {
-          "name": "mouth03Upper",
-          "parent": "placeholder_root",
-          "pivot": [
-            0,
-            0,
-            0
+          "name": "tail01c",
+          "parent": "tail01b",
+          "pivot": [0, 4, 17],
+          "cubes": [
+            {
+              "origin": [-1.5, 2.5, 17],
+              "size": [3, 3, 5],
+              "inflate": -0.12,
+              "uv": [20, 50]
+            }
           ]
+        },
+        {
+          "name": "tail01d",
+          "parent": "tail01c",
+          "pivot": [0, 4, 21],
+          "cubes": [
+            {
+              "origin": [-1, 3, 21],
+              "size": [2, 2, 5],
+              "inflate": -0.18,
+              "uv": [62, 51]
+            }
+          ]
+        },
+        {
+          "name": "tail01e",
+          "parent": "tail01d",
+          "pivot": [0, 4, 25]
         }
       ]
     }

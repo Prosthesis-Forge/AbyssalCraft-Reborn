@@ -1,0 +1,19 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:ethaxium_ingot",
+    "%": "abyssalcraft:essence_of_the_gatekeeper",
+    "&": "abyssalcraft:eldritch_scale",
+    "@": "abyssalcraft:omothol_necronomicon"
+  },
+  "pattern": [
+    "#%#",
+    "&@&",
+    "#&#"
+  ],
+  "result": {
+    "id": "abyssalcraft:abyssalnomicon"
+  },
+  "upgraded": "abyssalcraft:omothol_necronomicon"
+}

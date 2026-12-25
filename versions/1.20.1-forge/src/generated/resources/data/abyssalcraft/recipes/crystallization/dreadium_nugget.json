@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": {
+    "item": "abyssalcraft:dreadium_nugget"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_shard_dreadium"
+  },
+  "time": 200
+}

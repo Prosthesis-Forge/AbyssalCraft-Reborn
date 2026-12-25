@@ -1,0 +1,31 @@
+package com.shinoow.abyssalcraft.content.spell;
+
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.Item;
+
+import java.util.List;
+import java.util.function.Supplier;
+
+/** The scrolls of five qualities and the two unique ones. */
+public final class ScrollItems {
+
+    private ScrollItems() {}
+
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
+
+    public static final Supplier<ScrollItem> BASIC = scroll("basic_scroll", ScrollType.BASIC);
+    public static final Supplier<ScrollItem> LESSER = scroll("lesser_scroll", ScrollType.LESSER);
+    public static final Supplier<ScrollItem> MODERATE = scroll("moderate_scroll", ScrollType.MODERATE);
+    public static final Supplier<ScrollItem> GREATER = scroll("greater_scroll", ScrollType.GREATER);
+    public static final Supplier<ScrollItem> ANTIMATTER = scroll("antimatter_scroll", ScrollType.UNIQUE);
+    public static final Supplier<ScrollItem> OBLIVION = scroll("oblivion_scroll", ScrollType.UNIQUE);
+
+    public static final List<Supplier<ScrollItem>> ALL =
+        List.of(BASIC, LESSER, MODERATE, GREATER, ANTIMATTER, OBLIVION);
+
+    private static Supplier<ScrollItem> scroll(String id, ScrollType type) {
+        return ITEMS.register(id, () -> new ScrollItem(type));
+    }
+}

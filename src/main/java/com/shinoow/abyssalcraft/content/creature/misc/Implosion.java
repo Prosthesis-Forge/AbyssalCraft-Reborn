@@ -1,0 +1,87 @@
+package com.shinoow.abyssalcraft.content.creature.misc;
+
+import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Implosion, another of Jzahar's attacks: a 360-tick gravity well that accelerates inward before its final outward
+ * blast, excluding all eldritch entities.
+ */
+public class Implosion extends ACSimpleEntity {
+
+    private UUID ownerUuid;
+
+    public Implosion(EntityType<?> type, Level level) {
+        super(type, level);
+        setNoGravity(true);
+    }
+
+    public Implosion setOwner(LivingEntity owner) {
+        ownerUuid = owner == null ? null : owner.getUUID();
+        return this;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (tickCount == 1) playSound(ModSounds.event("jzahar.charge"), 5.0F, 1.0F);
+        if (tickCount > 360) {
+            collapse();
+            discard();
+            return;
+        }
+        for (LivingEntity target : targets()) {
+            Vec3 direction = target.position().subtract(position()).normalize();
+            double scale = Math.max(0.0D, (64.0D - target.distanceTo(this)) / 64.0D);
+            target.push(direction.x * -tickCount * 0.0005D * scale,
+                direction.y * -tickCount * 0.0005D * scale,
+                direction.z * -tickCount * 0.0005D * scale);
+            if (target.distanceToSqr(this) <= 4.0D) {
+                target.hurt(damageSources().lightningBolt(), ACConfig.hardcoreMode.get() ? 8.0F : 4.0F);
+            }
+        }
+    }
+
+    private List<LivingEntity> targets() {
+        return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(64.0D),
+            entity -> entity.isAlive() && !CreatureKinds.isEldritch(entity));
+    }
+
+    private void collapse() {
+        if (level() instanceof ServerLevel server) server.levelEvent(null, 3000, blockPosition(), 0);
+        playSound(ModSounds.event("jzahar.blast"), 5.0F, 1.0F);
+        for (LivingEntity target : targets()) {
+            Vec3 direction = target.position().subtract(position()).normalize();
+            double scale = Math.max(0.0D, (64.0D - target.distanceTo(this)) / 64.0D);
+            if (ACConfig.hardcoreMode.get() && target.distanceToSqr(this) <= 25.0D) {
+                DamageCompat.endCooldown(target);
+                target.hurt(damageSources().lightningBolt(), 100.0F);
+            }
+            target.push(direction.x * 2.5D * scale,
+                1.5D + random.nextDouble(), direction.z * 2.5D * scale);
+        }
+    }
+
+    @Override
+    protected void saveData(DataWriter out) {
+        out.putUuid("Owner", ownerUuid);
+    }
+
+    @Override
+    protected void loadData(DataReader in) {
+        ownerUuid = in.getUuid("Owner");
+    }
+}

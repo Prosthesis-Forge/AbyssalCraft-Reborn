@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:monolith_stone",
+    "minecraft:clay_ball",
+    "#c:dyes/orange"
+  ],
+  "result": {
+    "id": "abyssalcraft:decorative_yog_sothoth_statue"
+  }
+}

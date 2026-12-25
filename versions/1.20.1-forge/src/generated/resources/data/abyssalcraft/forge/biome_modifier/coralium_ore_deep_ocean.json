@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#abyssalcraft:has_coralium_ore_deep_ocean",
+  "features": [
+    "abyssalcraft:ore_coralium_deep_ocean"
+  ],
+  "step": "underground_ores"
+}

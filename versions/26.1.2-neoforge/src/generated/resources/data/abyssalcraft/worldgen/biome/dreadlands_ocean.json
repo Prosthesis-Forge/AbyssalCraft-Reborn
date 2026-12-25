@@ -1,0 +1,52 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/fog_color": 3344392,
+    "minecraft:visual/sky_color": 1705216,
+    "minecraft:visual/water_fog_color": 329011
+  },
+  "carvers": [
+    "abyssalcraft:dreadlands_overworld_cave",
+    "abyssalcraft:dreadlands_cave",
+    "abyssalcraft:dreadlands_ravine"
+  ],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": 9502720,
+    "grass_color": 9502720,
+    "water_color": 4159204
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}

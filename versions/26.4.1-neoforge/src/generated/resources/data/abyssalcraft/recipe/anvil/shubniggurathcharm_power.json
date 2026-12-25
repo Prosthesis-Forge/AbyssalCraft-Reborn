@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "ritual_charm",
+  "input1": "abyssalcraft:shubniggurathcharm",
+  "input2": "minecraft:gunpowder",
+  "price": 1,
+  "result": {
+    "id": "abyssalcraft:shubniggurathcharm_power"
+  }
+}

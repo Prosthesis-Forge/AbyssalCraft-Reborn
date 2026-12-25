@@ -1,0 +1,26 @@
+{
+  "parent": "abyssalcraft:research/category/misc",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.experience",
+      "with": [
+        {
+          "translate": "effect.abyssalcraft.coralium_plague"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "ac.research.coralium_plague"
+    }
+  }
+}

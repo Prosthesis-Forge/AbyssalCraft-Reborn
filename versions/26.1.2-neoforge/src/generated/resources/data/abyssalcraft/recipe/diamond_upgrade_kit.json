@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gold_ingot",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "abyssalcraft:gold_upgrade_kit"
+  ],
+  "result": {
+    "id": "abyssalcraft:diamond_upgrade_kit"
+  }
+}

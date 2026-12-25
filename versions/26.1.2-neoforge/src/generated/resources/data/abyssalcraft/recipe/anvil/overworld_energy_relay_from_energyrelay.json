@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "default",
+  "input1": "abyssalcraft:energyrelay",
+  "input2": "abyssalcraft:ring_overworld",
+  "price": 1,
+  "result": {
+    "id": "abyssalcraft:overworld_energy_relay"
+  }
+}

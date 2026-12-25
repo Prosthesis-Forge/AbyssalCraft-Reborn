@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:golden_pickaxe",
+    "abyssalcraft:diamond_upgrade_kit"
+  ],
+  "result": {
+    "id": "minecraft:diamond_pickaxe"
+  },
+  "upgraded": "minecraft:golden_pickaxe"
+}

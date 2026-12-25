@@ -1,0 +1,16 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:skin_of_the_abyssal_wasteland",
+    "%": "abyssalcraft:necronomicon"
+  },
+  "pattern": [
+    "##",
+    "#%"
+  ],
+  "result": {
+    "id": "abyssalcraft:abyssal_wasteland_necronomicon"
+  },
+  "upgraded": "abyssalcraft:necronomicon"
+}

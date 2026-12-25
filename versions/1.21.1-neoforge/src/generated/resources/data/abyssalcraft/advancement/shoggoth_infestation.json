@@ -1,0 +1,25 @@
+{
+  "parent": "abyssalcraft:ritual_breed",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "abyssalcraft:lesser_shoggoth"
+        }
+      },
+      "trigger": "minecraft:summoned_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.shoggoth_infestation"
+    },
+    "icon": {
+      "id": "abyssalcraft:overworld_shoggoth_flesh"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.shoggoth_infestation"
+    }
+  }
+}

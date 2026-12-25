@@ -1,0 +1,17 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:refined_coralium_ingot",
+    "%": "abyssalcraft:coralium_plate",
+    "&": "abyssalcraft:refined_coralium_boots"
+  },
+  "pattern": [
+    "# #",
+    "%&%"
+  ],
+  "result": {
+    "id": "abyssalcraft:plated_coralium_boots"
+  },
+  "upgraded": "abyssalcraft:refined_coralium_boots"
+}

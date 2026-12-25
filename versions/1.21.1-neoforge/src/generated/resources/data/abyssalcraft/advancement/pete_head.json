@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:depths_ghoul_head",
+  "criteria": {
+    "phead": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:phead"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.phead"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:phead"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.pete_head"
+    }
+  },
+  "requirements": [
+    [
+      "phead"
+    ]
+  ]
+}

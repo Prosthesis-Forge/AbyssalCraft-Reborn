@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:elder_engraving",
+    "%": "abyssalcraft:dreaded_shoggoth_flesh"
+  },
+  "pattern": [
+    "%#%",
+    "%%%"
+  ],
+  "result": {
+    "id": "abyssalcraft:nyarlathotep_engraving"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "abyssalcraft:dreadlands",
+    "abyssalcraft:dreadlands_forest",
+    "abyssalcraft:dreadlands_mountains",
+    "abyssalcraft:omothol",
+    "abyssalcraft:dark_realm"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:lesser_shoggoth",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 3
+    },
+    {
+      "type": "abyssalcraft:shoggoth",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 3
+    },
+    {
+      "type": "abyssalcraft:greater_shoggoth",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 1
+    }
+  ]
+}

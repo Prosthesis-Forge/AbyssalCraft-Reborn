@@ -1,0 +1,46 @@
+{
+  "parent": "abyssalcraft:research/category/entity",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.page.research.condition.defeat_all_entities",
+      "with": [
+        {
+          "extra": [
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.chagaroth"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.jzahar"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "translate": "entity.abyssalcraft.shadowboss"
+            }
+          ],
+          "translate": "entity.abyssalcraft.dragonboss"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "ac.research.kill_all_bosses"
+    }
+  }
+}

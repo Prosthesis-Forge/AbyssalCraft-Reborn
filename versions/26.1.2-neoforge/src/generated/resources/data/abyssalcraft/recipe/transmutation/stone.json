@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.0,
+  "input": "minecraft:stone",
+  "result": {
+    "id": "abyssalcraft:darkstone"
+  },
+  "time": 200
+}

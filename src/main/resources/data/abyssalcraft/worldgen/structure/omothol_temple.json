@@ -1,5 +1,8 @@
 {
-  "type": "abyssalcraft:structure", "kind": "omothol_temple",
-  "biomes": "#abyssalcraft:has_structure/omothol", "step": "surface_structures",
-  "spawn_overrides": {}, "terrain_adaptation": "beard_thin"
+  "type": "abyssalcraft:template",
+  "kind": "omothol_temple",
+  "biomes": "#abyssalcraft:has_structure/omothol",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
 }

@@ -1,0 +1,1 @@
+# Known violations of rules R1 and R3, in the names of the layer table. Lines are only ever removed.

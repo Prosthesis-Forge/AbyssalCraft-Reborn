@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "abyssalcraft:abyssal_sand",
+  "result": {
+    "id": "abyssalcraft:abyssal_sand_glass"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:crystal_shard_silicon"
+    },
+    "%": {
+      "item": "abyssalcraft:crystal_shard_oxygen"
+    }
+  },
+  "pattern": [
+    "%#%"
+  ],
+  "result": {
+    "item": "abyssalcraft:crystal_shard_silica"
+  }
+}

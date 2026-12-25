@@ -1,0 +1,46 @@
+package com.shinoow.abyssalcraft.content.guide.client;
+
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
+import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
+import com.shinoow.abyssalcraft.core.client.font.AkloFont;
+import com.shinoow.abyssalcraft.core.knowledge.Research;
+import com.shinoow.abyssalcraft.core.knowledge.Researches;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Writes the titles of locked pages in the runes of Aklo, with a hint about the research that they need. */
+final class LockedPages {
+
+    /** The name in the list of entries, and the tooltip that tells how to unlock the page. */
+    record Look(MutableComponent name, List<Component> hint) {}
+
+    private static final String NEVER = "gui.abyssalcraft.necronomicon.page.locked.description";
+    private static Map<ResourceLocation, Look> looks;
+
+    private LockedPages() {}
+
+    /** How to show an entry of a book, or {@code null} if it needs no research. */
+    static Look look(ResourceLocation entry) {
+        if (looks == null) {
+            looks = new HashMap<>();
+            for (NecronomiconPage page : NecronomiconPages.all()) {
+                if (page.research() != null) {
+                    looks.put(page.entry(), new Look(AkloFont.write(page.id()), List.of(hint(page.research()))));
+                }
+            }
+        }
+        return looks.get(entry);
+    }
+
+    private static Component hint(ResourceLocation id) {
+        Research research = Researches.get(id);
+        if (research == null) return Component.translatable(NEVER);
+        return Component.translatable(research.deedKey(), ComponentUtils.formatList(research.targetNames(), Component::translatable));
+    }
+}

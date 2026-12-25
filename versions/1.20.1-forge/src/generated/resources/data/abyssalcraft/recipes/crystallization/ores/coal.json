@@ -1,0 +1,21 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ores/coal"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:ores/coal"
+  },
+  "result": {
+    "count": 2,
+    "item": "abyssalcraft:crystal_carbon"
+  },
+  "time": 200
+}

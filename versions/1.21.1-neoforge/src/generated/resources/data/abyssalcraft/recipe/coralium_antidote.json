@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      },
+      "items": "minecraft:potion"
+    },
+    {
+      "item": "abyssalcraft:wastelands_thorn"
+    },
+    {
+      "item": "abyssalcraft:coralium_plagued_flesh"
+    },
+    {
+      "item": "abyssalcraft:abyssal_shoggoth_flesh"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:coralium_antidote"
+  }
+}

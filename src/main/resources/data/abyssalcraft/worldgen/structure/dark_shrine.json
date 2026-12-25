@@ -1,5 +1,5 @@
 {
-  "type": "abyssalcraft:structure",
+  "type": "abyssalcraft:template",
   "kind": "dark_shrine",
   "biomes": "#abyssalcraft:has_structure/dark_shrine",
   "step": "surface_structures",

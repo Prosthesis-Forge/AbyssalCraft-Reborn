@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "default",
+  "input1": "abyssalcraft:abyssal_wasteland_energy_container",
+  "input2": "abyssalcraft:ring_dreadlands",
+  "price": 1,
+  "result": {
+    "id": "abyssalcraft:dreadlands_energy_container"
+  }
+}

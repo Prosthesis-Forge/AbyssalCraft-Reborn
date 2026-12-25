@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:dreadium_pickaxe"
+    },
+    {
+      "item": "abyssalcraft:ethaxium_upgrade_kit"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:ethaxium_pickaxe"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:dreadium_pickaxe"
+  }
+}

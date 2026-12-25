@@ -1,0 +1,30 @@
+{
+  "parent": "abyssalcraft:enter_abyssal_wasteland",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "abyssalcraft:dragonboss"
+        }
+      },
+      "trigger": "minecraft:summoned_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.summon",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.dragonboss"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:eye_of_the_abyss"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.summon_asorah"
+    }
+  }
+}

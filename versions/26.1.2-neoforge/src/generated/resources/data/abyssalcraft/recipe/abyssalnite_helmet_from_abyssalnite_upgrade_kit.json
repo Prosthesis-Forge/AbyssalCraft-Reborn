@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:diamond_helmet",
+    "abyssalcraft:abyssalnite_upgrade_kit"
+  ],
+  "result": {
+    "id": "abyssalcraft:abyssalnite_helmet"
+  },
+  "upgraded": "minecraft:diamond_helmet"
+}

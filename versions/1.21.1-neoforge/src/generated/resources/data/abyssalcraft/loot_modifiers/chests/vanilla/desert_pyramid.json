@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:added_loot",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/desert_pyramid"
+    }
+  ],
+  "table": "abyssalcraft:chests/vanilla/desert_pyramid"
+}

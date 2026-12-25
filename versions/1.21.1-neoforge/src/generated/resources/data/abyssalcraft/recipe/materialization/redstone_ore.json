@@ -1,0 +1,26 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_silica"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_magnesia"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_redstone"
+      }
+    }
+  ],
+  "result": {
+    "id": "minecraft:redstone_ore"
+  }
+}

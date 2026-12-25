@@ -42,7 +42,7 @@
 | --- | --- | --- |
 | `keep_loaded1` 至 `keep_loaded4` | 关 | 依次让深渊荒原、恐惧之地、奥穆索、黑暗领域保持加载 |
 | `portal_cooldown` | 200（10–300） | 玩家传送后的冷却 |
-| `start_dimension` | 0 | 通往深渊荒原的起点维度 |
+| `start_dimension` | `minecraft:overworld` | 通往深渊荒原的起点维度 |
 
 ## 生物 `mobs`
 
@@ -106,7 +106,7 @@
 | 键 | 默认 | 作用 |
 | --- | --- | --- |
 | `darklands_region_weight` | 1（1–20） | 黑暗之地在主世界的权重（重启） |
-| `use_amplified_world_type` | 关 | 本模组维度使用放大地形 |
+| `use_amplified_world_type` | 关 | 深渊荒原、恐惧之地和黑暗领域使用放大地形 |
 | `generate_darklands_structures`、`generate_shoggoth_lairs`、`generate_graveyards`、`generate_abyssal_wasteland_ruins`、`generate_omothol_structures` | 开 | 各类结构的开关。扎哈尔神殿和查伽洛斯巢穴属于主线，不能关闭 |
 | `generate_abyssal_wasteland_pillars`、`generate_dreadlands_stalagmite`、`generate_antimatter_lake`、`generate_coralium_lake` | 开 | 地物开关 |
 | `generate_statues_in_lairs` | 开 | 修格斯巢穴中出现可工作的神像 |
@@ -154,7 +154,7 @@
 
 | 键 | 默认 | 格式与作用 |
 | --- | --- | --- |
-| `start_dimension_colors` | 255, 255, 255 | 通往深渊荒原的传送门颜色 |
+| `start_dimension_colors` | 255, 255, 255 | 起点维度来自其他模组时，返回该维度的传送门颜色 |
 | `coralium_ore_generation` | 12, 8, 40 | 珊瑚矿石的次数、矿脉大小、最大高度 |
 | `dimension_book_type_mappings` | 空 | `维度;书阶;名称`，设定其他维度的仪式书阶 |
 | `demon_animal_transformations` | 空 | `实体;类型;概率`，其他动物死亡时变成恶魔动物 |

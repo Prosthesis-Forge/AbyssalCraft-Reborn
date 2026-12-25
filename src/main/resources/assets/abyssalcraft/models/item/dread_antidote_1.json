@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "abyssalcraft:item/dread_antidote_1"
-  }
-}

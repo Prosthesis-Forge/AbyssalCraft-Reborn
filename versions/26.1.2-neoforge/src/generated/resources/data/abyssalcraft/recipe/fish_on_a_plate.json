@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:iron_plate",
+    "#c:foods/cooked_fish"
+  ],
+  "result": {
+    "id": "abyssalcraft:fish_on_a_plate"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "abyssalcraft:enter_omothol",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "event": {
+          "boss": "abyssalcraft:jzahar"
+        }
+      },
+      "trigger": "abyssalcraft:boss_awakened"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.awaken",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.jzahar"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:jzahar_statue"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.locate_jzahar"
+    }
+  }
+}

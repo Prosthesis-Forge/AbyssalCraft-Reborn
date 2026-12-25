@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:dreadium_leggings"
+    },
+    {
+      "item": "abyssalcraft:ethaxium_upgrade_kit"
+    }
+  ],
+  "result": {
+    "item": "abyssalcraft:ethaxium_leggings"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:dreadium_leggings"
+  }
+}

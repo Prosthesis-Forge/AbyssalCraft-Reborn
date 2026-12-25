@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:darkstone_cobblestone",
+    "%": "#c:rods/wooden"
+  },
+  "pattern": [
+    "#",
+    "%",
+    "%"
+  ],
+  "result": {
+    "id": "abyssalcraft:darkstone_shovel"
+  }
+}

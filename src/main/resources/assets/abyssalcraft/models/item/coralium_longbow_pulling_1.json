@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/bow",
-  "textures": {
-    "layer0": "abyssalcraft:item/coralium_longbow_pulling_1"
-  }
-}

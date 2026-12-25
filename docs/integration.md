@@ -6,12 +6,11 @@
 | --- | --- | --- |
 | GeckoLib | 必需 | 首领、精英与武士护甲的骨骼动画 |
 | TerraBlender | 必需 | 把黑暗之地加入主世界 |
-| Patchouli | 书籍呈现 | 死灵之书的界面 |
 | JEI | 可选 | 配方与仪式查询 |
 | Hardcore Darkness | 可选 | 按配置使各维度更暗 |
 
 - 可选模组不存在时，相关功能静默关闭，不影响其他内容。
-- 死灵之书的内容数据与呈现方式分离。目标版本没有 Patchouli 时，用同一份内容数据换一种方式呈现，条目、解锁规则和文字保持一致。
+- 死灵之书由本模组自己的界面呈现，不需要其他书籍模组。
 
 ## JEI
 
@@ -23,6 +22,8 @@
 | 撕裂 | 见 [machines.md](machines.md#撕裂) |
 | 创造、注能、转化仪式 | 祭品布局、书阶、维度、PE 与活祭要求 |
 | 法术 | 材料、卷轴等级、PE 与书阶 |
+
+写有不同法术的卷轴在物品列表中分开显示，各自查到铭刻方法。
 
 未解锁的配方照常显示材料，名称按知识规则显示为阿克罗文字。
 
@@ -50,17 +51,28 @@
 | `evil_animal_spawns`（群系） | 邪恶动物的生成位置 |
 | `has_coralium_ore_*`（群系） | 珊瑚矿石的三种分布 |
 | `has_structure/*`（群系） | 每种结构的生成位置 |
+| `shadow_creatures`、`omothol_dwellers`（生物） | 撕裂配方引用的生物，也可以在配方中改用其他标签 |
+| `coralium_plague_carriers`、`dread_plague_carriers`（生物） | 传播瘟疫并对其免疫的生物 |
+| `prey/<生物 ID>`（生物） | 该生物猎食的对象 |
+| `counterparts/<反物质生物 ID>`（生物） | 与该反物质生物接触时双双湮灭的生物 |
+| `rivals_of_jzahar`（生物） | 会被扎哈尔驱逐的首领 |
+| `engravings`、`coins`、`engraved_coins`（物品） | 雕刻机的雕版，可以熔炼的铸币，刻有图案的铸币 |
+| `acid_proof`（方块、物品） | 修格斯的酸液不能腐蚀的方块和盔甲 |
+| `repairs/<材料>`（物品） | 可以在铁砧上修理该种工具和盔甲的物品 |
+| `research/<研究 ID>`（物品） | 完成该项研究之前，名称显示为阿克罗文字的物品 |
 
 工具等级、矿物、木材、石材、食物等使用加载器的通用标签，与其他模组的材料互通。
 
 ### 进度触发器
 
-| 触发器 | 可用条件 |
-| --- | --- |
-| 建成祭坛 | — |
-| 完成仪式 | 仪式 ID、仪式类型 |
-| 打开巢穴 | — |
-| 唤醒首领 | 首领 ID |
+| 触发器 | ID | 可用条件 |
+| --- | --- | --- |
+| 建成祭坛 | `abyssalcraft:altar_built` | — |
+| 完成仪式 | `abyssalcraft:ritual_performed` | `ritual` 仪式 ID、`kind` 仪式类型 |
+| 打开巢穴 | `abyssalcraft:lair_opened` | — |
+| 唤醒首领 | `abyssalcraft:boss_awakened` | `boss` 首领的实体 ID，精英刷新点同样触发 |
+
+条件写在 `event` 里，不写的条件不作要求，例如 `"conditions": { "event": { "kind": "summon" } }`。召唤仪式召来的生物另外触发原版的 `minecraft:summoned_entity`。
 
 ## 插件接口
 

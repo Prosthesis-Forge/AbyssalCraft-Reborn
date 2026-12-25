@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 9,
+      "ingredient": {
+        "item": "abyssalcraft:crystal_redstone"
+      }
+    }
+  ],
+  "result": {
+    "item": "minecraft:redstone_block"
+  }
+}

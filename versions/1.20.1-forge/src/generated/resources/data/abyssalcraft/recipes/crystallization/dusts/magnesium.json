@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:dusts/magnesium"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:dusts/magnesium"
+  },
+  "result": {
+    "item": "abyssalcraft:crystal_magnesium"
+  },
+  "time": 200
+}

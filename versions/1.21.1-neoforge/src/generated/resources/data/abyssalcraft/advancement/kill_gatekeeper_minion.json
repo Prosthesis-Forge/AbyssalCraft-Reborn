@@ -1,0 +1,30 @@
+{
+  "parent": "abyssalcraft:enter_omothol",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "abyssalcraft:jzaharminion"
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.kill",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.jzaharminion"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:eldritch_scale"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.kill_gatekeeper_minion"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "minecraft:rotten_flesh",
+  "result": {
+    "count": 8,
+    "id": "abyssalcraft:crystal_shard_phosphorus"
+  },
+  "time": 200
+}

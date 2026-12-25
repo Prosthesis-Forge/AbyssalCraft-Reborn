@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:dirty_plate",
+    "abyssalcraft:washcloth"
+  ],
+  "result": {
+    "id": "abyssalcraft:iron_plate"
+  }
+}

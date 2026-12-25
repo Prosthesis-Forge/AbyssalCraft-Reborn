@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:omothol_stone",
+    "%": "abyssalcraft:ethaxium"
+  },
+  "pattern": [
+    "#%",
+    "#%"
+  ],
+  "result": {
+    "id": "abyssalcraft:dark_ethaxium_brick"
+  }
+}

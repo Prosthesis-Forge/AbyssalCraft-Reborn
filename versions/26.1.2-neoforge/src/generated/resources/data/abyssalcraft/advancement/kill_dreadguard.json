@@ -1,0 +1,30 @@
+{
+  "parent": "abyssalcraft:enter_dreadlands",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "abyssalcraft:dreadguard"
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.kill",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.dreadguard"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:dread_fragment"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.kill_dreadguard"
+    }
+  }
+}

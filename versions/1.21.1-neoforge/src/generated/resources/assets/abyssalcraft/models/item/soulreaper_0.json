@@ -1,0 +1,35 @@
+{
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {
+      "layer0": "abyssalcraft:item/soulreaper"
+    }
+  },
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "firstperson_lefthand": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "abyssalcraft:item/soulreaper_in_hand"
+      }
+    },
+    "firstperson_righthand": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "abyssalcraft:item/soulreaper_in_hand"
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "abyssalcraft:item/soulreaper_in_hand"
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "abyssalcraft:item/soulreaper_in_hand"
+      }
+    }
+  }
+}

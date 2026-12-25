@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "abyssalcraft:item/spirit_tablet_0",
+      "predicate": {
+        "abyssalcraft:mode": 0.0
+      }
+    },
+    {
+      "model": "abyssalcraft:item/spirit_tablet_1",
+      "predicate": {
+        "abyssalcraft:mode": 0.5
+      }
+    },
+    {
+      "model": "abyssalcraft:item/spirit_tablet_2",
+      "predicate": {
+        "abyssalcraft:mode": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "abyssalcraft:item/spirit_tablet"
+  }
+}

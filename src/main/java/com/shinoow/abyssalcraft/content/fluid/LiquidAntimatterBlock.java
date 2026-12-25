@@ -1,0 +1,79 @@
+package com.shinoow.abyssalcraft.content.fluid;
+
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
+import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.block.LiquidBlockCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FlowingFluid;
+
+/** Liquid Antimatter contact effects used by naturally generated lakes. */
+public final class LiquidAntimatterBlock extends LiquidBlockCompat {
+
+    public LiquidAntimatterBlock(FlowingFluid fluid, Properties properties) {
+        super(fluid, properties);
+    }
+
+    @Override
+    protected void onTouch(Level level, Entity entity) {
+        if (level.isClientSide()) return;
+        if (entity instanceof ItemEntity && ACConfig.antiItemDisintegration.get()) {
+            entity.discard();
+            return;
+        }
+        if (entity instanceof LivingEntity living && !(living instanceof AntiEntity)) {
+            living.addEffect(MobEffectCompat.vanillaEffect(MobEffects.MOVEMENT_SLOWDOWN, 400, 0));
+            living.addEffect(MobEffectCompat.vanillaEffect(MobEffects.BLINDNESS, 400, 0));
+            living.addEffect(MobEffectCompat.vanillaEffect(MobEffects.WEAKNESS, 400, 0));
+            living.addEffect(MobEffectCompat.vanillaEffect(MobEffects.HUNGER, 400, 0));
+            living.addEffect(MobEffectCompat.vanillaEffect(MobEffects.NIGHT_VISION, 400, 0));
+            living.addEffect(MobEffectCompat.effectInstance(ACEffects.ANTIMATTER, 200, 0));
+        }
+    }
+
+    @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+        if (!level.isClientSide() && solidifyNeighbors(level, pos)) return;
+        super.onPlace(state, level, pos, oldState, moved);
+    }
+
+    @Override
+    protected void onNeighborChange(Level level, BlockPos pos, Direction side) {
+        solidify(level, pos.relative(side));
+    }
+
+    private static boolean solidifyNeighbors(Level level, BlockPos pos) {
+        boolean changed = false;
+        for (Direction direction : Direction.values()) {
+            changed |= solidify(level, pos.relative(direction));
+        }
+        return changed;
+    }
+
+    private static boolean solidify(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (ModFluids.CORALIUM.is(state.getFluidState().getType())) {
+            level.setBlockAndUpdate(pos, BaseBlocks.CORALIUM_STONE.get().defaultBlockState());
+            return true;
+        }
+        if (state.is(Blocks.WATER)) {
+            level.setBlockAndUpdate(pos, Blocks.PACKED_ICE.defaultBlockState());
+            return true;
+        }
+        if (state.is(Blocks.LAVA)) {
+            level.setBlockAndUpdate(pos, Blocks.OBSIDIAN.defaultBlockState());
+            return true;
+        }
+        return false;
+    }
+}

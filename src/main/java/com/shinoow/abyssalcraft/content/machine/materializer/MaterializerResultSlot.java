@@ -1,17 +1,18 @@
 package com.shinoow.abyssalcraft.content.machine.materializer;
 
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-final class MaterializerResultSlot extends Slot {
+final class MaterializerResultSlot extends MenuSlot {
 
     private final MaterializerMenu menu;
     private final int visibleIndex;
 
     MaterializerResultSlot(MaterializerMenu menu, Container display, int visibleIndex, int x, int y) {
-        super(display, visibleIndex, x, y);
+        super(SlotUse.RESULT, display, visibleIndex, x, y);
         this.menu = menu;
         this.visibleIndex = visibleIndex;
     }

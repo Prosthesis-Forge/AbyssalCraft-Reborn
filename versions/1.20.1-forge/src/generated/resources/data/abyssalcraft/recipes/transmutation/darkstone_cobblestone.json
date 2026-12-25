@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.0,
+  "input": {
+    "item": "abyssalcraft:darkstone_cobblestone"
+  },
+  "result": {
+    "item": "minecraft:cobblestone"
+  },
+  "time": 200
+}

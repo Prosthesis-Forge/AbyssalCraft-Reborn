@@ -1,0 +1,21 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ores/aluminium"
+      }
+    }
+  ],
+  "experience": 0.1,
+  "input": {
+    "tag": "forge:ores/aluminium"
+  },
+  "result": {
+    "count": 2,
+    "item": "abyssalcraft:crystal_aluminium"
+  },
+  "time": 200
+}

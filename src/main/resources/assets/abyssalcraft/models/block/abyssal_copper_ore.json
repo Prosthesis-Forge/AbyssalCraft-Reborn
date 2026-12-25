@@ -1,0 +1,7 @@
+{
+  "parent": "abyssalcraft:block/layered_ore",
+  "textures": {
+    "all": "abyssalcraft:block/abyssal_stone",
+    "overlay": "abyssalcraft:block/ore_overlay/copper"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:rending",
+  "amount": 200,
+  "creatures": "abyssalcraft:shadow_creatures",
+  "energy": "shadow",
+  "result": {
+    "id": "abyssalcraft:shadow_gem"
+  }
+}

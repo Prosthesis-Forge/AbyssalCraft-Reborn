@@ -1,0 +1,6 @@
+{
+  "parent": "abyssalcraft:block/ritual_pedestal",
+  "textures": {
+    "stone": "abyssalcraft:block/coralium_cobblestone"
+  }
+}

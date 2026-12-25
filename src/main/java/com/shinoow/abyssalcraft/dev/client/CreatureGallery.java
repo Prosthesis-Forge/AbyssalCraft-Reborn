@@ -1,0 +1,200 @@
+package com.shinoow.abyssalcraft.dev.client;
+
+import com.shinoow.abyssalcraft.content.creature.boss.Dragon;
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.Canvas;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
+import com.shinoow.abyssalcraft.platform.dev.EntityDevCompat;
+import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/** Every entity of the mod from several sides and in several moods. */
+final class CreatureGallery extends ScreenCompat {
+
+    private static final int COLUMNS = 2;
+    private static final int ROWS = 3;
+    private static final int PAGE = COLUMNS * ROWS;
+    /** In the ground of a flat world, where creatures of the shadow are solid. */
+    private static final double DARK = -63.0D;
+    private static final double BRIGHT = 100.0D;
+
+    private final List<Exhibit> exhibits;
+
+    private CreatureGallery(List<Exhibit> exhibits) {
+        super(Component.empty());
+        this.exhibits = exhibits;
+    }
+
+    static List<Gallery.Picture> pictures() {
+        Minecraft minecraft = Minecraft.getInstance();
+        List<Exhibit> exhibits = exhibits(minecraft);
+        List<Gallery.Picture> pictures = new ArrayList<>();
+        for (int start = 0; start < exhibits.size(); start += PAGE) {
+            List<Exhibit> page = exhibits.subList(start, Math.min(start + PAGE, exhibits.size()));
+            pictures.add(new Gallery.Picture("page", 25, List.of(() -> ScreenCompat.open(new CreatureGallery(page)))));
+        }
+        return pictures;
+    }
+
+    private static List<Exhibit> exhibits(Minecraft minecraft) {
+        List<Exhibit> exhibits = new ArrayList<>();
+        BuiltInRegistries.ENTITY_TYPE.stream()
+            .filter(type -> EntityType.getKey(type).getNamespace().equals(ModInfo.MOD_ID))
+            .forEach(type -> exhibits.add(new Exhibit(minecraft, type, "", "", creature -> {})));
+        for (int type = 1; type <= 3; type++) add(exhibits, minecraft, "depths_ghoul", "{GhoulType:" + type + "}", "");
+        add(exhibits, minecraft, "depths_ghoul", "{IsBaby:1b}", "iron");
+        for (int type = 1; type <= 4; type++) add(exhibits, minecraft, "shoggoth", "{ShoggothType:" + type + "}", "");
+        for (int job = 1; job <= 6; job++) add(exhibits, minecraft, "remnant", "{Profession:" + job + "}", "");
+        add(exhibits, minecraft, "evil_sheep", "{PlayerUUID:[I;1,2,3,4],PlayerName:\"Steve\"}", "");
+        for (String boss : List.of("chagaroth", "jzahar", "shadowboss", "dragonboss")) {
+            add(exhibits, minecraft, boss, "{ACDeathTime:120}", "");
+        }
+        add(exhibits, minecraft, "jzahar", "{ACDeathTime:600}", "");
+        for (String armored : List.of("ghoul", "omothol_ghoul", "gskeleton", "antiskeleton", "antizombie", "antiplayer")) {
+            for (String armor : List.of("iron", "leather", "abyssalcraft:depths")) {
+                add(exhibits, minecraft, armored, "", armor);
+            }
+        }
+        for (String hatted : List.of("ghoul", "gskeleton", "remnant", "jzaharminion", "dreadling", "shadowcreature",
+                "shadowmonster", "shadowbeast")) {
+            add(exhibits, minecraft, hatted, "", "pumpkin");
+        }
+        for (String shadow : List.of("shadowcreature", "shadow_ghoul", "shadowboss")) {
+            exhibits.add(new Exhibit(minecraft, type(shadow), "", "in daylight",
+                creature -> creature.setPos(0.5D, BRIGHT, 0.5D)));
+        }
+        return exhibits;
+    }
+
+    private static void add(List<Exhibit> exhibits, Minecraft minecraft, String id, String data, String equipment) {
+        exhibits.add(new Exhibit(minecraft, type(id), data, equipment, creature -> {
+            if (creature instanceof LivingEntity living && !equipment.isEmpty()) equip(living, equipment);
+        }));
+    }
+
+    private static void equip(LivingEntity creature, String equipment) {
+        creature.setItemSlot(EquipmentSlot.MAINHAND, Items.IRON_SWORD.getDefaultInstance());
+        creature.setItemSlot(EquipmentSlot.OFFHAND, Items.TORCH.getDefaultInstance());
+        if (equipment.equals("pumpkin")) {
+            creature.setItemSlot(EquipmentSlot.HEAD, Items.CARVED_PUMPKIN.getDefaultInstance());
+            return;
+        }
+        creature.setItemSlot(EquipmentSlot.HEAD, item(equipment + "_helmet").getDefaultInstance());
+        creature.setItemSlot(EquipmentSlot.CHEST, item(equipment + "_chestplate").getDefaultInstance());
+        creature.setItemSlot(EquipmentSlot.LEGS, item(equipment + "_leggings").getDefaultInstance());
+        creature.setItemSlot(EquipmentSlot.FEET, item(equipment + "_boots").getDefaultInstance());
+    }
+
+    private static Item item(String id) {
+        return BuiltInRegistries.ITEM.get(ACRef.parse(id));
+    }
+
+    private static EntityType<?> type(String id) {
+        return BuiltInRegistries.ENTITY_TYPE.get(ACRef.id(id));
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+
+    @Override
+    public void tick() {
+        exhibits.forEach(Exhibit::tick);
+    }
+
+    @Override
+    protected void drawContents(Canvas canvas) {
+        canvas.fill(0, 0, width, height, 0xFF8090A0);
+        int cellWidth = width / COLUMNS;
+        int cellHeight = height / ROWS;
+        for (int index = 0; index < exhibits.size(); index++) {
+            Exhibit exhibit = exhibits.get(index);
+            int x = index % COLUMNS * cellWidth;
+            int y = index / COLUMNS * cellHeight;
+            canvas.outline(x, y, cellWidth, cellHeight, 0xFF405060);
+            canvas.within(x + 1, y + 1, x + cellWidth - 1, y + cellHeight - 1,
+                () -> exhibit.draw(canvas, x, y, cellWidth, cellHeight));
+            canvas.shadowed(Component.literal(exhibit.label), x + 4, y + 4, 0xFFFFFFFF);
+        }
+    }
+
+    /** One entity from the front, while walking, from the back, and while striking, each before its hit box. */
+    private static final class Exhibit {
+
+        private static final float[] ANGLES = {25.0F, 90.0F, 205.0F, -30.0F};
+        private static final int WALKING = 1;
+        private static final int STRIKING = 3;
+        private static int lastId;
+
+        private final String label;
+        private final List<Entity> views = new ArrayList<>();
+
+        Exhibit(Minecraft minecraft, EntityType<?> type, String data, String note, Consumer<Entity> setup) {
+            label = EntityType.getKey(type).getPath() + " " + data + " " + note;
+            for (float angle : ANGLES) {
+                Entity entity = MobSpawnCompat.create(type, minecraft.level);
+                if (entity == null) continue;
+                // From 26.4 on a creature gets its id when it enters a world, which these never do.
+                entity.setId(--lastId);
+                if (!data.isEmpty()) EntityDevCompat.load(entity, data);
+                entity.setPos(0.5D, DARK - entity.getEyeHeight(), 0.5D);
+                setup.accept(entity);
+                turn(entity, angle);
+                views.add(entity);
+            }
+        }
+
+        private static void turn(Entity entity, float angle) {
+            float yaw = entity instanceof Dragon ? angle : angle + 180.0F;
+            entity.setYRot(yaw);
+            entity.yRotO = yaw;
+            if (!(entity instanceof LivingEntity creature)) return;
+            creature.yBodyRot = creature.yBodyRotO = yaw;
+            creature.yHeadRot = creature.yHeadRotO = yaw;
+        }
+
+        void tick() {
+            for (int view = 0; view < views.size(); view++) {
+                Entity entity = views.get(view);
+                entity.tickCount++;
+                if (!(entity instanceof LivingEntity creature)) continue;
+                if (view == WALKING) EntityDevCompat.walk(creature);
+                if (view == STRIKING) {
+                    EntityDevCompat.strike(creature);
+                    creature.yHeadRot = creature.yHeadRotO = creature.yBodyRot + 40.0F;
+                    creature.setXRot(20.0F);
+                    creature.xRotO = 20.0F;
+                }
+            }
+        }
+
+        void draw(Canvas canvas, int x, int y, int width, int height) {
+            for (int view = 0; view < views.size(); view++) {
+                Entity entity = views.get(view);
+                float size = Math.max(entity.getBbHeight() * 1.25F, entity.getBbWidth() * 1.5F);
+                float scale = Math.min(height * 0.8F, (float) width / ANGLES.length) / Math.max(size, 0.5F);
+                int middle = x + width * (view * 2 + 1) / (ANGLES.length * 2);
+                int feet = y + height * 9 / 10;
+                int boxWidth = Math.round(entity.getBbWidth() * scale);
+                int boxHeight = Math.round(entity.getBbHeight() * scale);
+                canvas.outline(middle - boxWidth / 2, feet - boxHeight, boxWidth, boxHeight, 0xFFFFE060);
+                ClientDevCompat.draw(canvas, entity, middle, feet, scale, 10.0F);
+            }
+        }
+    }
+}

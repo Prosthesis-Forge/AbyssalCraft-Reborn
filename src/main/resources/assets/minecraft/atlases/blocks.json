@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "abyssalcraft:item/stone_tablet",
+      "sprite": "abyssalcraft:block/stone_tablet"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:rotten_flesh",
+    "%": "minecraft:iron_ingot",
+    "&": "minecraft:book"
+  },
+  "pattern": [
+    "##%",
+    "#&#",
+    "##%"
+  ],
+  "result": {
+    "id": "abyssalcraft:necronomicon"
+  }
+}

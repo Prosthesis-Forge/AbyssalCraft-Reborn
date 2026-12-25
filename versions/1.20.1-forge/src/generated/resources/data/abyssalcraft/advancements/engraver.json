@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:root",
+  "criteria": {
+    "engraver": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:engraver"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.engraver"
+        }
+      ]
+    },
+    "icon": {
+      "item": "abyssalcraft:engraver"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.engraver"
+    }
+  },
+  "requirements": [
+    [
+      "engraver"
+    ]
+  ]
+}

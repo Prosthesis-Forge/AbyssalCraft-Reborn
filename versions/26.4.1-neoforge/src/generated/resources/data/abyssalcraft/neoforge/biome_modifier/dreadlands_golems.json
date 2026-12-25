@@ -1,0 +1,26 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "abyssalcraft:dreadlands"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:abyssalnite_golem",
+      "count": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 3,
+        "min_inclusive": 1
+      },
+      "weight": 60
+    },
+    {
+      "type": "abyssalcraft:dreaded_abyssalnite_golem",
+      "count": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 3,
+        "min_inclusive": 1
+      },
+      "weight": 60
+    }
+  ]
+}

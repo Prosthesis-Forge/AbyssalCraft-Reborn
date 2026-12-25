@@ -1,22 +1,19 @@
 package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
-import java.util.List;
-
-import com.shinoow.abyssalcraft.content.block.energy.InventoryEnergyBlockEntity;
-import com.shinoow.abyssalcraft.content.blockentity.base.TickingBlockEntity;
-import com.shinoow.abyssalcraft.content.item.ritual.StaffOfRendingItem;
-import com.shinoow.abyssalcraft.content.recipe.rending.RendingRecipe;
-import com.shinoow.abyssalcraft.platform.ContainerCompat;
-import com.shinoow.abyssalcraft.platform.DataRecipeCompat;
-import com.shinoow.abyssalcraft.registry.ModRecipes;
-import com.shinoow.abyssalcraft.system.energy.IEnergyContainerItem;
-import com.shinoow.abyssalcraft.system.energy.PEUtils;
-import com.shinoow.abyssalcraft.system.rending.RendingEnergyType;
-
+import com.shinoow.abyssalcraft.content.equipment.Rending;
+import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
+import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
+import com.shinoow.abyssalcraft.core.energy.PEUtils;
+import com.shinoow.abyssalcraft.core.machine.InventoryEnergyBlockEntity;
+import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
+import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.core.save.DataReader;
+import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
@@ -25,46 +22,41 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+/** Rends the creatures around it with the staff that stands on it, for Potential Energy. */
 public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
         implements MenuProvider, TickingBlockEntity, WorldlyContainer {
 
     public static final int SLOT_ENERGY = 0;
     public static final int SLOT_STAFF = 1;
-    public static final int FIRST_OUTPUT_SLOT = 2;
-    public static final int SLOT_COUNT = 6;
+    /** The first of the results. Each energy has its own slot, in the order of {@link RendingRecipe#all}. */
+    public static final int SLOT_RESULT = 2;
+    public static final int RESULTS = 4;
+    public static final int SLOT_COUNT = SLOT_RESULT + RESULTS;
     public static final int MAX_ENERGY = 5000;
-    public static final int DATA_PE = 4;
-    public static final int DATA_MAX_PE = 5;
-    public static final int DATA_COUNT = 6;
-    private static final int[] OUTPUT_SLOTS = {2, 3, 4, 5};
+    /** The container data holds the stored energies, and then the Potential Energy. */
+    public static final int DATA_PE = RESULTS;
+    public static final int DATA_COUNT = DATA_PE + 1;
 
-    private final int[] rendingEnergy = new int[RendingEnergyType.values().length];
-    private int ticksExisted;
+    private static final int PULSE = 40;
+    private static final float ENERGY_PER_TICK = 20.0F;
+    private static final int[] RESULT_SLOTS = {2, 3, 4, 5};
+    private static final int[] NO_SLOTS = {};
 
-    private final ContainerData dataAccess = new ContainerData() {
-        @Override
-        public int get(int index) {
-            if (index >= 0 && index < rendingEnergy.length) return rendingEnergy[index];
-            if (index == DATA_PE) return Mth.floor(getContainedEnergy());
-            return index == DATA_MAX_PE ? getMaxEnergy() : 0;
-        }
+    private final Map<String, Integer> stored = new TreeMap<>();
+    private List<RendingRecipe> energies = List.of();
+    private int age;
 
-        @Override
-        public void set(int index, int value) {
-            if (index >= 0 && index < rendingEnergy.length) setRendingEnergy(index, value);
-            else if (index == DATA_PE) setEnergy(value);
-        }
-
-        @Override
-        public int getCount() {
-            return DATA_COUNT;
-        }
-    };
+    private final MenuValues values = new MenuValues(
+        () -> shown(0), () -> shown(1), () -> shown(2), () -> shown(3), () -> Mth.floor(getContainedEnergy()));
 
     public RendingPedestalBlockEntity(BlockPos pos, BlockState state) {
         super(RendingPedestals.RENDING_PEDESTAL_BE.get(), pos, state, SLOT_COUNT, MAX_ENERGY);
@@ -72,118 +64,96 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
 
     @Override
     public void serverTick() {
-        if (level == null) return;
-        transferInputEnergy();
-        ticksExisted++;
-        if (ticksExisted % 40 == 0) {
-            drainStaffLedgers();
-            rendNearbyTargets();
-        }
-        produceOutputs(DataRecipeCompat.allOfType(level, ModRecipes.RENDING.get()));
-    }
-
-    void transferInputEnergy() {
-        PEUtils.transferFromItem(getItem(SLOT_ENERGY), this, 20.0F);
-    }
-
-    void drainStaffLedgers() {
-        ItemStack stack = getItem(SLOT_STAFF);
-        if (!(stack.getItem() instanceof StaffOfRendingItem staff)) return;
-        boolean changed = false;
-        for (RendingEnergyType type : RendingEnergyType.values()) {
-            int stored = staff.getEnergy(stack, type);
-            if (stored > 0) {
-                addRendingEnergy(type, stored);
-                staff.setEnergy(stack, type, 0);
-                changed = true;
+        takeEnergy();
+        if (age++ % PULSE == 0) {
+            energies = RendingRecipe.all(level);
+            ItemStack staff = getItem(SLOT_STAFF);
+            if (staff.getItem() instanceof StaffOfRendingItem item) {
+                empty(staff, energies);
+                rend(item.rending(staff).drainAmount(staff));
             }
+            produce(energies);
         }
-        if (changed) setChanged();
     }
 
-    private void rendNearbyTargets() {
-        ItemStack stack = getItem(SLOT_STAFF);
-        if (!(stack.getItem() instanceof StaffOfRendingItem staff) || level == null) return;
-        int drainAmount = staff.drainAmount(stack);
-        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
-                new AABB(worldPosition).inflate(15.0D, 3.0D, 15.0D), LivingEntity::isAlive)) {
-            for (RendingEnergyType type : RendingEnergyType.values()) {
-                if (type.matches(target)) {
-                    rendTarget(target, type, drainAmount);
-                    break;
+    public void takeEnergy() {
+        PEUtils.transferFromItem(getItem(SLOT_ENERGY), this, ENERGY_PER_TICK);
+    }
+
+    /** Takes over what the staff holds. */
+    public void empty(ItemStack staff, List<RendingRecipe> energies) {
+        for (RendingRecipe energy : energies) {
+            int amount = Rending.stored(staff, energy.energy());
+            if (amount == 0) continue;
+            store(energy.energy(), stored(energy.energy()) + amount);
+            Rending.store(staff, energy.energy(), 0);
+        }
+    }
+
+    private void rend(int amount) {
+        AABB area = new AABB(worldPosition).inflate(15.0D, 3.0D, 15.0D);
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area)) {
+            float cost = target.getMaxHealth() / 2.0F;
+            if (getContainedEnergy() < cost) continue;
+            for (RendingRecipe energy : energies) {
+                if (!Rending.matches(energy, target)) continue;
+                if (DamageCompat.hurt(target, target.damageSources().generic(), amount)) {
+                    consumeEnergy(cost);
+                    store(energy.energy(), stored(energy.energy()) + amount);
                 }
+                break;
             }
         }
     }
 
-    private boolean rendTarget(LivingEntity target, RendingEnergyType type, int drainAmount) {
-        float cost = target.getMaxHealth() / 2.0F;
-        if (cost <= 0.0F || getContainedEnergy() < cost
-            || !target.hurt(target.damageSources().magic(), drainAmount)) return false;
-        consumeEnergy(cost);
-        addRendingEnergy(type, drainAmount);
-        return true;
-    }
-
-    void produceOutputs(List<RendingRecipe> recipes) {
-        for (RendingEnergyType type : RendingEnergyType.values()) {
-            RendingRecipe recipe = recipes.stream()
-                .filter(candidate -> RendingEnergyType.fromRecipe(candidate).orElse(null) == type
-                    && type.validates(candidate))
-                .findFirst().orElse(null);
-            if (recipe == null) continue;
-            int outputSlot = FIRST_OUTPUT_SLOT + type.ordinal();
-            while (getRendingEnergy(type) >= type.threshold() && canOutput(outputSlot, recipe.result())) {
-                putOutput(outputSlot, recipe.result());
-                setRendingEnergy(type, getRendingEnergy(type) - type.threshold());
+    /** Turns every full store into its result while there is room. */
+    public void produce(List<RendingRecipe> energies) {
+        for (int index = 0; index < Math.min(RESULTS, energies.size()); index++) {
+            RendingRecipe energy = energies.get(index);
+            int slot = SLOT_RESULT + index;
+            int amount = stored(energy.energy());
+            for (; amount >= energy.amount() && hasRoom(slot, energy.result()); amount -= energy.amount()) {
+                items.set(slot, energy.result().copyWithCount(items.get(slot).getCount() + energy.result().getCount()));
             }
+            store(energy.energy(), amount);
         }
     }
 
-    private boolean canOutput(int slot, ItemStack result) {
-        ItemStack output = getItem(slot);
-        return output.isEmpty() || ContainerCompat.canStack(output, result)
-            && output.getCount() + result.getCount() <= output.getMaxStackSize();
+    private boolean hasRoom(int slot, ItemStack result) {
+        ItemStack stack = items.get(slot);
+        return stack.isEmpty() || ItemDataCompat.isSame(stack, result)
+            && stack.getCount() + result.getCount() <= stack.getMaxStackSize();
     }
 
-    private void putOutput(int slot, ItemStack result) {
-        ItemStack output = getItem(slot);
-        if (output.isEmpty()) items.set(slot, result.copy());
-        else output.grow(result.getCount());
+    public int stored(String energy) {
+        return stored.getOrDefault(energy, 0);
+    }
+
+    public void store(String energy, int amount) {
+        if (amount == stored(energy)) return;
+        if (amount > 0) stored.put(energy, amount);
+        else stored.remove(energy);
         setChanged();
     }
 
-    public int getRendingEnergy(RendingEnergyType type) {
-        return rendingEnergy[type.ordinal()];
-    }
-
-    public void setRendingEnergy(RendingEnergyType type, int amount) {
-        setRendingEnergy(type.ordinal(), amount);
-    }
-
-    private void setRendingEnergy(int index, int amount) {
-        int clamped = Math.max(0, amount);
-        if (rendingEnergy[index] != clamped) {
-            rendingEnergy[index] = clamped;
-            setChanged();
-        }
-    }
-
-    public void addRendingEnergy(RendingEnergyType type, int amount) {
-        if (amount <= 0) return;
-        long total = (long) getRendingEnergy(type) + amount;
-        setRendingEnergy(type, (int) Math.min(Integer.MAX_VALUE, total));
+    /** What the pedestal holds of each energy that it has. */
+    public Map<String, Integer> stored() {
+        return Collections.unmodifiableMap(stored);
     }
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
+        return accepts(slot, stack);
+    }
+
+    static boolean accepts(int slot, ItemStack stack) {
         return slot == SLOT_ENERGY && stack.getItem() instanceof IEnergyContainerItem
             || slot == SLOT_STAFF && stack.getItem() instanceof StaffOfRendingItem;
     }
 
     @Override
     public int[] getSlotsForFace(Direction side) {
-        return side == Direction.DOWN ? OUTPUT_SLOTS : new int[0];
+        return side == Direction.DOWN ? RESULT_SLOTS : NO_SLOTS;
     }
 
     @Override
@@ -193,7 +163,7 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return side == Direction.DOWN && slot >= FIRST_OUTPUT_SLOT && slot < SLOT_COUNT;
+        return side == Direction.DOWN && slot >= SLOT_RESULT;
     }
 
     @Override
@@ -209,30 +179,30 @@ public class RendingPedestalBlockEntity extends InventoryEnergyBlockEntity
         return removed;
     }
 
+    private int shown(int energy) {
+        return energy < energies.size() ? stored(energies.get(energy).energy()) : 0;
+    }
+
     @Override
     public Component getDisplayName() {
         return Component.translatable("container.abyssalcraft.rending_pedestal");
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int windowId, Inventory playerInventory, Player player) {
-        return new RendingPedestalMenu(RendingPedestals.RENDING_PEDESTAL_MENU.get(), windowId,
-            playerInventory, this, dataAccess);
+    public AbstractContainerMenu createMenu(int windowId, Inventory inventory, Player player) {
+        return new RendingPedestalMenu(windowId, inventory, this, values);
     }
 
     @Override
-    protected void saveEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("TicksExisted", ticksExisted);
-        for (RendingEnergyType type : RendingEnergyType.values()) {
-            tag.putInt(type.dataKey(), getRendingEnergy(type));
-        }
+    protected void saveEnergyData(DataWriter out) {
+        DataWriter energies = out.child("Rending");
+        stored.forEach(energies::putInt);
     }
 
     @Override
-    protected void loadEnergyData(CompoundTag tag, HolderLookup.Provider registries) {
-        ticksExisted = Math.max(0, tag.getInt("TicksExisted"));
-        for (RendingEnergyType type : RendingEnergyType.values()) {
-            rendingEnergy[type.ordinal()] = Math.max(0, tag.getInt(type.dataKey()));
-        }
+    protected void loadEnergyData(DataReader in) {
+        stored.clear();
+        DataReader energies = in.child("Rending");
+        for (String energy : energies.keys()) stored.put(energy, energies.getInt(energy));
     }
 }

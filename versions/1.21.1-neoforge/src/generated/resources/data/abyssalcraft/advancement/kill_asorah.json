@@ -1,0 +1,31 @@
+{
+  "parent": "abyssalcraft:summon_asorah",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "abyssalcraft:dragonboss"
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.kill",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.dragonboss"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "abyssalcraft:eye_of_the_abyss"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.kill_asorah"
+    }
+  }
+}

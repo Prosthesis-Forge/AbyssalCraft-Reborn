@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:engraving",
+  "experience": 0.5,
+  "input": {
+    "item": "abyssalcraft:coin"
+  },
+  "result": {
+    "item": "abyssalcraft:nyarlathotep_coin"
+  },
+  "time": 200,
+  "tool": {
+    "item": "abyssalcraft:nyarlathotep_engraving"
+  }
+}

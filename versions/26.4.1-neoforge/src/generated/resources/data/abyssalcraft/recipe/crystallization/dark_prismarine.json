@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "minecraft:dark_prismarine",
+  "result": {
+    "count": 32,
+    "id": "abyssalcraft:crystal_shard_silica"
+  },
+  "secondary_result": {
+    "count": 32,
+    "id": "abyssalcraft:crystal_shard_beryl"
+  },
+  "time": 200
+}

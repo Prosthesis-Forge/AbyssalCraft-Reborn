@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_boots"
+    },
+    {
+      "item": "abyssalcraft:gold_upgrade_kit"
+    }
+  ],
+  "result": {
+    "id": "minecraft:golden_boots"
+  },
+  "upgraded": {
+    "item": "minecraft:iron_boots"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "abyssalcraft:dread_cloth"
+    },
+    "%": {
+      "item": "abyssalcraft:dreadium_boots"
+    },
+    "&": {
+      "item": "abyssalcraft:dreadwood_planks"
+    }
+  },
+  "pattern": [
+    "#%#",
+    "&&&"
+  ],
+  "result": {
+    "item": "abyssalcraft:dreadium_samurai_boots"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:dreadium_boots"
+  }
+}

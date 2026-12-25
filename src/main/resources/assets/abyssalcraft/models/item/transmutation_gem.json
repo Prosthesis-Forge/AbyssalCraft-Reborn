@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "abyssalcraft:item/transmutation_gem/gem",
-    "layer1": "abyssalcraft:item/transmutation_gem/container"
-  }
-}

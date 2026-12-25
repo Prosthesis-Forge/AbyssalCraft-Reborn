@@ -1,0 +1,40 @@
+{
+  "parent": "abyssalcraft:necronomicon_omothol",
+  "criteria": {
+    "abyssalnomicon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:abyssalnomicon"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.abyssalnomicon"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "item": "abyssalcraft:abyssalnomicon"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.abyssalnomicon"
+    }
+  },
+  "requirements": [
+    [
+      "abyssalnomicon"
+    ]
+  ]
+}

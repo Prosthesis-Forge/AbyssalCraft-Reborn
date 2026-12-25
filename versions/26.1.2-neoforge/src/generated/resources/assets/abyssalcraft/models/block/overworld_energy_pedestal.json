@@ -1,0 +1,6 @@
+{
+  "parent": "abyssalcraft:block/tiered_energy_pedestal",
+  "textures": {
+    "2": "minecraft:block/stone"
+  }
+}

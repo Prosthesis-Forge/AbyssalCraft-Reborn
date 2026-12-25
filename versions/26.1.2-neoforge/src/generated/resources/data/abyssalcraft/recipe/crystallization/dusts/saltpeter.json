@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/saltpeter"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "#c:dusts/saltpeter",
+  "result": {
+    "id": "abyssalcraft:crystal_potassium"
+  },
+  "secondary_result": {
+    "id": "abyssalcraft:crystal_nitrate"
+  },
+  "time": 200
+}

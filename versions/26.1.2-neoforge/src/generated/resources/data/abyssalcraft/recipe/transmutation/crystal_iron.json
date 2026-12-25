@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": "abyssalcraft:crystal_iron",
+  "result": {
+    "id": "minecraft:iron_nugget"
+  },
+  "time": 200
+}

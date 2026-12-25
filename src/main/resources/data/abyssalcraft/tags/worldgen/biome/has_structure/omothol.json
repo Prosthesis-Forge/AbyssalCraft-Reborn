@@ -1,4 +1,5 @@
 {
-  "replace": false,
-  "values": [{ "id": "abyssalcraft:omothol", "required": false }]
+  "values": [
+    "abyssalcraft:omothol"
+  ]
 }

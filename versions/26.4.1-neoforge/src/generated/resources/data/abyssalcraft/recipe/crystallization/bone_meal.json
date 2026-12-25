@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.0,
+  "input": "minecraft:bone_meal",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_phosphorus"
+  },
+  "time": 200
+}

@@ -1,0 +1,67 @@
+package com.shinoow.abyssalcraft.content.creature.ghoul;
+
+import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
+import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
+import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.Item;
+
+import java.util.function.Supplier;
+
+/** The ghouls, their attributes, spawn rules and spawn eggs. */
+public final class GhoulEntities {
+
+    private GhoulEntities() {}
+
+    /** {@code minecraft:entity_type} registrar in the AbyssalCraft namespace for the ghoul family. */
+    public static final ModRegistrar<EntityType<?>> ENTITIES =
+        ModRegistrar.of(Registries.ENTITY_TYPE, ModInfo.MOD_ID);
+    /** {@code minecraft:item} registrar for the ghoul spawn eggs. */
+    public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
+
+    public static final Supplier<EntityType<Ghoul>> GHOUL = EntityTypeCompat.register(ENTITIES, "ghoul",
+        EntityTypeCompat.monster(Ghoul::new, 0.9F, 1.7F));
+    public static final Supplier<EntityType<DepthsGhoul>> DEPTHS_GHOUL = EntityTypeCompat.register(ENTITIES, "depths_ghoul",
+        EntityTypeCompat.monster(DepthsGhoul::new, 0.9F, 1.7F));
+    public static final Supplier<EntityType<DreadedGhoul>> DREADED_GHOUL = EntityTypeCompat.register(ENTITIES, "dreaded_ghoul",
+        EntityTypeCompat.monster(DreadedGhoul::new, 0.9F, 1.7F));
+    public static final Supplier<EntityType<OmotholGhoul>> OMOTHOL_GHOUL = EntityTypeCompat.register(ENTITIES, "omothol_ghoul",
+        EntityTypeCompat.monster(OmotholGhoul::new, 1.3F, 2.7F));
+    public static final Supplier<EntityType<ShadowGhoul>> SHADOW_GHOUL = EntityTypeCompat.register(ENTITIES, "shadow_ghoul",
+        EntityTypeCompat.monster(ShadowGhoul::new, 0.9F, 1.7F));
+
+    public static final Supplier<Item> GHOUL_SPAWN_EGG =
+        ITEMS.register("ghoul_spawn_egg", () -> SpawnEggCompat.create(GHOUL, 0xA1A766, 0x40460C));
+    public static final Supplier<Item> DEPTHS_GHOUL_SPAWN_EGG =
+        ITEMS.register("depths_ghoul_spawn_egg", () -> SpawnEggCompat.create(DEPTHS_GHOUL, 0x36A880, 0x012626));
+    public static final Supplier<Item> DREADED_GHOUL_SPAWN_EGG =
+        ITEMS.register("dreaded_ghoul_spawn_egg", () -> SpawnEggCompat.create(DREADED_GHOUL, 0xE60000, 0xCC0000));
+    public static final Supplier<Item> OMOTHOL_GHOUL_SPAWN_EGG =
+        ITEMS.register("omothol_ghoul_spawn_egg", () -> SpawnEggCompat.create(OMOTHOL_GHOUL, 0x133133, 0x342122));
+    public static final Supplier<Item> SHADOW_GHOUL_SPAWN_EGG =
+        ITEMS.register("shadow_ghoul_spawn_egg", () -> SpawnEggCompat.create(SHADOW_GHOUL, 0x000000, 0xFFFFFF));
+
+    static {
+        // Attribute suppliers -> mod-bus EntityAttributeCreationEvent (loaded via ModRegistries.ALL).
+        EntityAttributeCompat.register(GHOUL, Ghoul::createAttributes);
+        EntityAttributeCompat.register(DEPTHS_GHOUL, DepthsGhoul::createAttributes);
+        EntityAttributeCompat.register(DREADED_GHOUL, DreadedGhoul::createAttributes);
+        EntityAttributeCompat.register(OMOTHOL_GHOUL, OmotholGhoul::createAttributes);
+        EntityAttributeCompat.register(SHADOW_GHOUL, ShadowGhoul::createAttributes);
+        // Ground + monster (darkness) spawn placement, matching vanilla hostile mobs.
+        placement(GHOUL);
+        placement(DEPTHS_GHOUL);
+        placement(DREADED_GHOUL);
+        placement(OMOTHOL_GHOUL);
+        placement(SHADOW_GHOUL);
+    }
+
+    private static <T extends Monster> void placement(Supplier<EntityType<T>> type) {
+        SpawnPlacementCompat.registerGroundMonster(type);
+    }
+}

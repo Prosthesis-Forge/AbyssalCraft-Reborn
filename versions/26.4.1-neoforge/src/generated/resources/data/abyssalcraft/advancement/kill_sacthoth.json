@@ -1,0 +1,35 @@
+{
+  "parent": "abyssalcraft:ritual_summon",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:shadowboss"
+          }
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.kill",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.shadowboss"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "abyssalcraft:soulreaper"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.kill_sacthoth"
+    }
+  }
+}

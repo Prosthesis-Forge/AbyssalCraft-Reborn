@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.1,
+  "input": "abyssalcraft:crystal_dreadium",
+  "result": {
+    "id": "abyssalcraft:dreadium_nugget"
+  },
+  "time": 200
+}

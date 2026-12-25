@@ -1,0 +1,29 @@
+{
+  "parent": "abyssalcraft:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "to": "abyssalcraft:abyssal_wasteland"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.enter",
+      "with": [
+        {
+          "translate": "dimension.abyssalcraft.abyssal_wasteland"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "item": "abyssalcraft:abyssal_stone"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.enter_abyssal_wasteland"
+    }
+  }
+}

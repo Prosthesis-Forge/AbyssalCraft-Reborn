@@ -1,0 +1,19 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:dreadium_plate",
+    "%": "abyssalcraft:dreadium_ingot",
+    "&": "abyssalcraft:dreadium_chestplate",
+    "@": "abyssalcraft:dread_cloth"
+  },
+  "pattern": [
+    "#%#",
+    "#&#",
+    "@@@"
+  ],
+  "result": {
+    "id": "abyssalcraft:dreadium_samurai_chestplate"
+  },
+  "upgraded": "abyssalcraft:dreadium_chestplate"
+}

@@ -1,8 +1,7 @@
 {
-  "replace": false,
   "values": [
-    { "id": "abyssalcraft:dreadlands", "required": false },
-    { "id": "abyssalcraft:dreadlands_forest", "required": false },
-    { "id": "abyssalcraft:dreadlands_mountains", "required": false }
+    "abyssalcraft:dreadlands",
+    "abyssalcraft:dreadlands_forest",
+    "abyssalcraft:dreadlands_mountains"
   ]
 }

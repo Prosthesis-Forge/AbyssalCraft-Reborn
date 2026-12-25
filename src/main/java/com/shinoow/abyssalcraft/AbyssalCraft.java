@@ -1,12 +1,37 @@
 package com.shinoow.abyssalcraft;
 
-import com.mojang.logging.LogUtils;
-import org.slf4j.Logger;
+import com.shinoow.abyssalcraft.content.building.BaseBlocks;
+import com.shinoow.abyssalcraft.content.creature.DungeonMobs;
+import com.shinoow.abyssalcraft.content.energy.disruption.Disruptions;
+import com.shinoow.abyssalcraft.content.energy.place.PlacesOfPower;
+import com.shinoow.abyssalcraft.content.network.NetworkMessages;
+import com.shinoow.abyssalcraft.content.ritual.Rituals;
+import com.shinoow.abyssalcraft.content.world.WorldRituals;
+import com.shinoow.abyssalcraft.content.world.portal.PortalAnchorBlock;
+import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import com.shinoow.abyssalcraft.core.energy.disruption.DisruptionHandler;
+import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 
+/** Puts the modules together. The loader starts {@link com.shinoow.abyssalcraft.platform.ModEntrypoint}, which calls this. */
 public final class AbyssalCraft {
 
-    public static final String MODID = "abyssalcraft";
-    public static final Logger LOGGER = LogUtils.getLogger();
-
     private AbyssalCraft() {}
+
+    /** Fills the mod's own registries, which need nothing from the game. */
+    public static void init() {
+        DisruptionHandler.register(Disruptions.ALL);
+        Rituals.bootstrap();
+        PlacesOfPower.bootstrap();
+        WorldRituals.bootstrap();
+        DimensionTeleport.setAnchorBuilder(PortalAnchorBlock::build);
+        NetworkMessages.register();
+    }
+
+    /** Runs once the items and blocks of all mods exist. */
+    public static void setup() {
+        ComplexConfig.reload();
+        BaseBlocks.setFlammable();
+        DungeonMobCompat.register(DungeonMobs.WEIGHTS);
+    }
 }

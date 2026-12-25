@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:refined_coralium_boots"
+    },
+    {
+      "item": "abyssalcraft:dreadium_upgrade_kit"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:dreadium_boots"
+  },
+  "upgraded": {
+    "item": "abyssalcraft:refined_coralium_boots"
+  }
+}

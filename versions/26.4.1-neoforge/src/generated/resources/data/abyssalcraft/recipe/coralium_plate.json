@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:refined_coralium_ingot",
+    "%": "abyssalcraft:coralium_pearl"
+  },
+  "pattern": [
+    "#%#",
+    "#%#",
+    "#%#"
+  ],
+  "result": {
+    "id": "abyssalcraft:coralium_plate"
+  }
+}

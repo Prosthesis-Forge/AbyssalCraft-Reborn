@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:dreadium_ingot",
+    "%": "#c:rods/wooden"
+  },
+  "pattern": [
+    "###",
+    " % ",
+    " % "
+  ],
+  "result": {
+    "id": "abyssalcraft:dreadium_pickaxe"
+  }
+}

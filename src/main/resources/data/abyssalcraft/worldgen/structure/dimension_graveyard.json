@@ -1,0 +1,8 @@
+{
+  "type": "abyssalcraft:template",
+  "kind": "graveyard",
+  "biomes": "#abyssalcraft:has_structure/dimension_graveyard",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

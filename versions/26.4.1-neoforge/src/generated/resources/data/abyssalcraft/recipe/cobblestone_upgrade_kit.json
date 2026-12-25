@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#minecraft:planks",
+    "minecraft:cobblestone",
+    "minecraft:cobblestone",
+    "minecraft:string",
+    "minecraft:flint"
+  ],
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:cobblestone_upgrade_kit"
+  }
+}

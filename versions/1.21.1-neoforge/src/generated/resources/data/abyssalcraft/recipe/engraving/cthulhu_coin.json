@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:engraving",
+  "experience": 0.5,
+  "input": {
+    "item": "abyssalcraft:coin"
+  },
+  "result": {
+    "id": "abyssalcraft:cthulhu_coin"
+  },
+  "time": 200,
+  "tool": {
+    "item": "abyssalcraft:cthulhu_engraving"
+  }
+}

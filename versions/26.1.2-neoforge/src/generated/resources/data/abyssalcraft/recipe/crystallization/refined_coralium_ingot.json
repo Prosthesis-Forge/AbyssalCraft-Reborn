@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "abyssalcraft:refined_coralium_ingot",
+  "result": {
+    "id": "abyssalcraft:crystal_coralium"
+  },
+  "time": 200
+}
