@@ -25,6 +25,8 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
 
         void showTooltip(List<Component> lines);
 
+        BookColors colors();
+
         /** Draws an ornament below a title, if the book has one. */
         default void underline(Canvas canvas, int x, int y) {}
     }
@@ -34,8 +36,6 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
     /** Where the text below a title begins. */
     static final int BODY = 16;
     private static final int INK = 0x333333;
-    private static final int MARKED = 0x30604030;
-    private static final int ARROW = 0xFF604030;
     private static final int BUTTON_WIDTH = 100;
     private static final int BUTTON_HEIGHT = 18;
     private static final int PARAGRAPH = 2;
@@ -110,10 +110,16 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
 
     /** Draws an arrow to the right, 14 pixels long. */
     void arrow(int x, int y) {
-        canvas.fill(left + x, top + y + 3, left + x + 10, top + y + 5, ARROW);
+        int color = book.colors().arrow();
+        canvas.fill(left + x, top + y + 3, left + x + 10, top + y + 5, color);
         for (int column = 0; column < 4; column++) {
-            canvas.fill(left + x + 10 + column, top + y + column, left + x + 11 + column, top + y + 8 - column, ARROW);
+            canvas.fill(left + x + 10 + column, top + y + column, left + x + 11 + column, top + y + 8 - column, color);
         }
+    }
+
+    /** Draws the frame of a cell in a crafting grid. */
+    void cell(int x, int y, int size) {
+        frame(x, y, size, book.colors().grid());
     }
 
     /** Draws a frame around a square of the given size. */
@@ -128,7 +134,7 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
     /** Marks a line of a list if the mouse is over it, and tells whether it is. */
     boolean mark(int y, int height) {
         boolean over = isMouseOver(0, y, WIDTH, height);
-        if (over) canvas.fill(left, top + y, left + WIDTH, top + y + height, MARKED);
+        if (over) canvas.fill(left, top + y, left + WIDTH, top + y + height, book.colors().mark());
         return over;
     }
 
@@ -139,8 +145,10 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
     /** Draws a button, and tells whether the mouse is over it. */
     public boolean button(Component text, int x, int y) {
         boolean over = isOverButton(x, y);
-        canvas.fill(left + x, top + y, left + x + BUTTON_WIDTH, top + y + BUTTON_HEIGHT, over ? 0xB0705040 : 0x90604030);
-        canvas.centered(text, left + x + BUTTON_WIDTH / 2, top + y + 5, over ? 0xFFF2CF : 0xE8D8B0);
+        BookColors colors = book.colors();
+        canvas.fill(left + x, top + y, left + x + BUTTON_WIDTH, top + y + BUTTON_HEIGHT,
+            over ? colors.buttonUnderMouse() : colors.button());
+        canvas.centered(text, left + x + BUTTON_WIDTH / 2, top + y + 5, colors.buttonText());
         return over;
     }
 }

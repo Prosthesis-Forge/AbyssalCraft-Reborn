@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.platform.client.guide.patchouli;
 
+import com.shinoow.abyssalcraft.content.guide.NecronomiconBook;
+import com.shinoow.abyssalcraft.content.guide.client.BookColors;
 import com.shinoow.abyssalcraft.content.guide.client.PagePen;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import net.minecraft.client.gui.GuiGraphics;
@@ -53,6 +55,12 @@ public abstract class PageComponentCompat implements ICustomComponent {
             @Override
             public void showTooltip(List<Component> lines) {
                 context.setHoverTooltipComponents(lines);
+            }
+
+            @Override
+            public BookColors colors() {
+                // All books have the same brown pages here.
+                return BookColors.of(NecronomiconBook.NECRONOMICON);
             }
         });
     }

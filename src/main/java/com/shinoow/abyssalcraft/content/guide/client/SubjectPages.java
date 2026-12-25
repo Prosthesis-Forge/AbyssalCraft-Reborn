@@ -50,7 +50,6 @@ public final class SubjectPages {
     private static final int CELL = 17;
     private static final int GRID_X = 11;
     private static final int RESULT_X = 87;
-    private static final int CELL_FRAME = 0x80604030;
     private static final int FRAME = 0xFF8A2BE2;
     private static final long TURN_MILLIS = 1500L;
 
@@ -155,11 +154,11 @@ public final class SubjectPages {
             int x = GRID_X + place % 3 * CELL;
             int y = RING_Y + (place / 3 - 1) * CELL - ITEM / 2;
             List<ItemStack> examples = recipe.cells().get(place);
-            pen.frame(x, y, ITEM, CELL_FRAME);
+            pen.cell(x, y, ITEM);
             if (!examples.isEmpty()) pen.item(examples.get(turn(examples.size())), x, y, ITEM);
         }
         pen.arrow(GRID_X + 3 * CELL + 5, RING_Y - 4);
-        pen.frame(RESULT_X, RING_Y - ITEM / 2, ITEM, CELL_FRAME);
+        pen.cell(RESULT_X, RING_Y - ITEM / 2, ITEM);
         pen.item(recipe.result(), RESULT_X, RING_Y - ITEM / 2, ITEM);
         if (recipe.result().getCount() > 1) {
             pen.line(Component.literal("\u00d7" + recipe.result().getCount()), RESULT_X, RING_Y + ITEM / 2 + 4);

@@ -280,6 +280,11 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
     }
 
     @Override
+    public BookColors colors() {
+        return BookColors.of(book);
+    }
+
+    @Override
     public void underline(Canvas canvas, int x, int y) {
         part(canvas, x + (PagePen.WIDTH - ORNAMENT_WIDTH) / 2, y, WIDTH, ORNAMENT_Y, ORNAMENT_WIDTH, ORNAMENT_HEIGHT);
     }
