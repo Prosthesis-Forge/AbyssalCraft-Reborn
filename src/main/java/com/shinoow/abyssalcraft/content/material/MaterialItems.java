@@ -6,10 +6,6 @@ import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
-
 /** Ingots, gems, plates and the other plain crafting materials. */
 public final class MaterialItems {
 
@@ -17,9 +13,6 @@ public final class MaterialItems {
 
     /** {@code minecraft:item} registrar in the AbyssalCraft namespace for the material tier. */
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
-
-    /** Every material, in the order of the creative tab. */
-    public static final List<Supplier<Item>> ALL = new ArrayList<>();
 
     private static final String[] NAMES = {
         "abyssalnite_ingot", "refined_coralium_ingot", "dreadium_ingot", "ethaxium_ingot", "tin_ingot",
@@ -37,7 +30,7 @@ public final class MaterialItems {
 
     static {
         for (String name : NAMES) {
-            ALL.add(ITEMS.register(name, () -> new Item(ItemCompat.properties())));
+            ITEMS.register(name, () -> new Item(ItemCompat.properties()));
         }
     }
 }

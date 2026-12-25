@@ -25,11 +25,6 @@ public final class HiddenNames {
         ClientHooksCompat.queueTooltip(HiddenNames::hide);
     }
 
-    /** {@code name}, or the runes of {@code id} while the research is missing. {@code research} may be null. */
-    public static Component of(Component name, ResourceLocation id, ResourceLocation research) {
-        return isKnown(research) ? name : AkloFont.write(id);
-    }
-
     private static void hide(ItemStack stack, List<Component> tooltip) {
         if (tooltip.isEmpty() || stack.getItem().builtInRegistryHolder().tags().map(TagKey::location).map(ResearchItemTags::research)
             .allMatch(HiddenNames::isKnown)) return;

@@ -18,10 +18,6 @@ public final class PortalSelfTest {
 
     private PortalSelfTest() {}
 
-    public static void main(String[] args) {
-        run();
-    }
-
     public static void run() {
         DimensionDataRegistry all = new DimensionDataRegistry(() -> Level.OVERWORLD, () -> 0, () -> true);
         requireRoutes(all, Level.OVERWORLD, 0, ACDimensions.ABYSSAL_WASTELAND, Level.NETHER, Level.END);

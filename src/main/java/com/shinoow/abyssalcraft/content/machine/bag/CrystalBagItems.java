@@ -7,7 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 public final class CrystalBagItems {
@@ -24,6 +23,4 @@ public final class CrystalBagItems {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
     public static final Supplier<MenuType<CrystalBagMenu>> MENU =
         MENUS.register("crystal_bag", () -> MenuCompat.create(CrystalBagMenu::new));
-
-    public static final List<Supplier<CrystalBagItem>> ALL = List.of(SMALL, MEDIUM, LARGE, HUGE);
 }

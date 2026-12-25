@@ -1,10 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.density;
 
-
 /** The caves of the Dark Realm, which are the same in every world: 1 where there is a cave, 0 elsewhere. */
 public final class DarkRealmCavityMask {
-
-    public static final long FIXED_SEED = 1_251_393_890L;
 
     private static final int MIN_Y = 30;
     private static final int MAX_Y = 157;

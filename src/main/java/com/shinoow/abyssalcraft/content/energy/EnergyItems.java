@@ -7,15 +7,8 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.function.Supplier;
-
 /** Item catalog for the Potential Energy subsystem. */
 public final class EnergyItems {
-
-    private static final List<Supplier<Item>> CHARMS_MUTABLE = new ArrayList<>();
 
     private EnergyItems() {}
 
@@ -32,8 +25,6 @@ public final class EnergyItems {
         registerCharmFamily("shubniggurathcharm", DeityType.SHUBNIGGURATH);
     }
 
-    public static final List<Supplier<Item>> CHARMS = Collections.unmodifiableList(CHARMS_MUTABLE);
-
     private static void registerCharmFamily(String baseId, DeityType deity) {
         registerCharm(baseId, null, deity);
         registerCharm(baseId + "_range", AmplifierType.RANGE, deity);
@@ -42,6 +33,6 @@ public final class EnergyItems {
     }
 
     private static void registerCharm(String id, AmplifierType amplifier, DeityType deity) {
-        CHARMS_MUTABLE.add(ITEMS.register(id, () -> new AmplifierCharmItem(amplifier, deity)));
+        ITEMS.register(id, () -> new AmplifierCharmItem(amplifier, deity));
     }
 }

@@ -10,7 +10,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 /** The items that rituals are made with or make. */
@@ -49,13 +48,6 @@ public final class RitualItems {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
     public static final Supplier<MenuType<BookOfManyFacesMenu>> BOOK_OF_MANY_FACES_MENU =
         MENUS.register("book_of_many_faces", () -> MenuCompat.create(BookOfManyFacesMenu::new));
-
-    public static final List<Supplier<Item>> ALL = List.of(
-        SEALING_KEY, INTERDIMENSIONAL_CAGE, BOOK_OF_MANY_FACES, STAFF_OF_THE_GATEKEEPER,
-        RING, RING_OVERWORLD, RING_ABYSSAL_WASTELAND, RING_DREADLANDS, RING_OMOTHOL,
-        STAFF_OF_RENDING, ABYSSAL_WASTELAND_STAFF_OF_RENDING,
-        DREADLANDS_STAFF_OF_RENDING, OMOTHOL_STAFF_OF_RENDING,
-        ABYSSAL_WASTELAND_ESSENCE, DREADLANDS_ESSENCE, OMOTHOL_ESSENCE);
 
     private static Supplier<Item> plain(String id) {
         return ITEMS.register(id, () -> new Item(ItemCompat.properties()));

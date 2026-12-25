@@ -224,8 +224,4 @@ final class SubjectPages {
     private static Component onOff(boolean on) {
         return Component.translatable(on ? "options.on" : "options.off");
     }
-
-    private static String number(float value) {
-        return value == (int) value ? Integer.toString((int) value) : Float.toString(value);
-    }
 }
