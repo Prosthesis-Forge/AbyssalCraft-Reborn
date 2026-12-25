@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
@@ -60,7 +61,7 @@ public class RendMessage implements NetworkChannel.ACPacket {
         Vec3 start = player.getEyePosition().add(player.getLookAngle().scale(0.4D));
         Vec3 end = creature.position().add(0.0D, creature.getBbHeight() * 0.55D, 0.0D);
         LineEffectMessage line = new LineEffectMessage(start, end, rending.lineStartColor(), rending.lineEndColor(), LINE_TICKS);
-        for (ServerPlayer observer : player.serverLevel().players()) {
+        for (ServerPlayer observer : ((ServerLevel) player.level()).players()) {
             if (observer.closerThan(player, LINE_RANGE)) ACNetwork.sendToPlayer(observer, line);
         }
         return true;

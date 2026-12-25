@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.energy.disruption;
 
 import com.shinoow.abyssalcraft.content.creature.CorruptionRegistry;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.TamableCompat;
 import net.minecraft.core.BlockPos;
@@ -44,23 +45,17 @@ final class Corruption {
                 replace(level, animal, level.getRandom().nextBoolean() ? EntityType.ZOMBIE_HORSE : EntityType.SKELETON_HORSE);
             } else if (animal instanceof Wolf wolf && wolf.isTame()) {
                 TamableCompat.untame(wolf);
-                if (!players.isEmpty()) enrage(wolf, players.get(level.getRandom().nextInt(players.size())));
+                if (!players.isEmpty()) TamableCompat.enrage(wolf, players.get(level.getRandom().nextInt(players.size())));
             } else if (animal instanceof Cat cat && cat.isTame()) {
                 TamableCompat.untame(cat);
             } else if (animal instanceof Rabbit rabbit) {
-                rabbit.setVariant(Rabbit.Variant.EVIL);
+                EntityCompat.enrage(rabbit);
             }
         }
     }
 
     private static boolean isUndead(EntityType<?> horse) {
         return horse == EntityType.ZOMBIE_HORSE || horse == EntityType.SKELETON_HORSE;
-    }
-
-    private static void enrage(Wolf wolf, Player player) {
-        wolf.setPersistentAngerTarget(player.getUUID());
-        wolf.startPersistentAngerTimer();
-        wolf.setTarget(player);
     }
 
     private static void replace(ServerLevel level, Mob mob, EntityType<? extends Mob> type) {

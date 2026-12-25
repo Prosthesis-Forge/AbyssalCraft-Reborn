@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.platform.plague;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -63,11 +64,11 @@ public final class PotionBrewingCompat {
     }
 
     private static Holder<Potion> potion(String id) {
-        return BuiltInRegistries.POTION.getHolderOrThrow(ResourceKey.create(Registries.POTION, ACRef.parse(id)));
+        return RegistryCompat.holder(BuiltInRegistries.POTION, ResourceKey.create(Registries.POTION, ACRef.parse(id)));
     }
 
     private static Item item(String id) {
-        return BuiltInRegistries.ITEM.getHolderOrThrow(ResourceKey.create(Registries.ITEM, ACRef.parse(id))).value();
+        return RegistryCompat.holder(BuiltInRegistries.ITEM, ResourceKey.create(Registries.ITEM, ACRef.parse(id))).value();
     }
 
     /** Whether some potion reacts to the item. */

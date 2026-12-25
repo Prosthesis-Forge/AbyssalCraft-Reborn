@@ -33,7 +33,7 @@ public final class SkeletonGoliathMob extends EliteMob {
     @Override
     protected void serverStep() {
         super.serverStep();
-        if (isSunBurnTick()) IgniteCompat.ignite(this, 8);
+        if (isHitBySun()) IgniteCompat.ignite(this, 8);
     }
 
     @Override

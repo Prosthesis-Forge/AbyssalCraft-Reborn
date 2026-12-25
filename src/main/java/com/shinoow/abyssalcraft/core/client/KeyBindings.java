@@ -13,7 +13,6 @@ import java.util.function.Consumer;
 /** The keys of the mod. A key only tells the server what the player wants; the server decides whether it happens. */
 public final class KeyBindings {
 
-    private static final String CATEGORY = "key.categories.abyssalcraft";
     private static final Map<KeyMapping, Consumer<Player>> ACTIONS = new LinkedHashMap<>();
 
     private KeyBindings() {}
@@ -21,7 +20,7 @@ public final class KeyBindings {
     /** Adds a key, one of the constants of {@link InputConstants}, that works while no screen is open. */
     public static void add(String id, int key, Consumer<Player> action) {
         if (ACTIONS.isEmpty()) ClientHooksCompat.queueClientTick(KeyBindings::tick);
-        KeyMapping mapping = new KeyMapping("key.abyssalcraft." + id, InputConstants.Type.KEYSYM, key, CATEGORY);
+        KeyMapping mapping = ClientHooksCompat.key("key.abyssalcraft." + id, key);
         ACTIONS.put(mapping, action);
         ClientHooksCompat.queueKeyMapping(mapping);
     }

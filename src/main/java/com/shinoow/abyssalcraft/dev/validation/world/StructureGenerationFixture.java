@@ -65,8 +65,8 @@ public final class StructureGenerationFixture {
 
     private static void check(ServerLevel level, Place place, List<String> problems) {
         Consumer<String> report = problem -> problems.add(ACRef.of(place.dimension()).getPath() + "/" + place.structure() + ": " + problem);
-        Holder<Structure> structure = RegistryCompat.registry(level, Registries.STRUCTURE)
-            .getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, ACRef.id(place.structure())));
+        Holder<Structure> structure = RegistryCompat.holder(level, Registries.STRUCTURE,
+            ResourceKey.create(Registries.STRUCTURE, ACRef.id(place.structure())));
         long started = System.nanoTime();
         var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(structure),
             BlockPos.ZERO, place.radius(), false);

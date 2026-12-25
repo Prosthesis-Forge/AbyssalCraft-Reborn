@@ -68,7 +68,7 @@ public final class CommonEntities {
         egg("shadowbeast", SHADOW_BEAST, 0x000000, 0xFFFFFF);
         egg("abyssalnite_golem", ABYSSALNITE_GOLEM, 0x8A00E6, 0x6100A1);
         egg("dreaded_abyssalnite_golem", DREADED_ABYSSALNITE_GOLEM, DREAD_RED, DARK_RED);
-        SpawnPlacementCompat.registerWaterAnimal(CORALIUM_SQUID);
+        SpawnPlacementCompat.registerSquid(CORALIUM_SQUID);
     }
 
     private CommonEntities() {}

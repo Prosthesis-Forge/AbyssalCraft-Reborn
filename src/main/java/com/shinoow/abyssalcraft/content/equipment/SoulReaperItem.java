@@ -20,13 +20,7 @@ public final class SoulReaperItem extends SwordCompat {
     private static final int MAX_SOULS = 1000;
 
     public SoulReaperItem() {
-        super(ToolCompat.weaponTier(2000, 26.0F, 0, ToolItems.repair("shadow_gem")),
-            3, -2.4F, ItemCompat.properties());
-    }
-
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-        return false;
+        super(ToolCompat.weapon("soulreaper", 2000, 26.0F, 0), 3, -2.4F, ItemCompat.properties());
     }
 
     @Override

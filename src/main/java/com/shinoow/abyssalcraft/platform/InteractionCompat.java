@@ -10,6 +10,10 @@ public final class InteractionCompat {
 
     /** The click did something: the arm swings once. */
     public static InteractionResult success(Level level) {
+        //? if >=26.1 {
+        /*return InteractionResult.SUCCESS;
+        *///?} else {
         return InteractionResult.sidedSuccess(level.isClientSide());
+        //?}
     }
 }

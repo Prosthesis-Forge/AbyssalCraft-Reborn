@@ -5,11 +5,13 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
@@ -80,7 +82,7 @@ public class PSDLTracker extends ACSimpleEntity {
         }
 
         if (!level().isClientSide() && ++despawnTimer > 80) {
-            if (hasTarget && dropAtEnd) spawnAtLocation(MiscItems.POWERSTONE_TRACKER.get());
+            if (hasTarget && dropAtEnd) EntityCompat.drop(this, new ItemStack(MiscItems.POWERSTONE_TRACKER.get()));
             else if (hasTarget) level().levelEvent(null, 2003, blockPosition(), 0);
             discard();
         }

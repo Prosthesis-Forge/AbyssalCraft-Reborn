@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.food;
 
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -32,7 +33,7 @@ public final class FoodItem extends Item {
         if (left == Items.AIR || consumer instanceof Player player && player.getAbilities().instabuild) return rest;
         if (rest.isEmpty()) return new ItemStack(left);
         if (!(consumer instanceof Player player) || !player.getInventory().add(new ItemStack(left))) {
-            consumer.spawnAtLocation(left);
+            EntityCompat.drop(consumer, new ItemStack(left));
         }
         return rest;
     }

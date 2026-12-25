@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.ACBossMob;
 import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -33,7 +34,7 @@ public final class CreatureKinds {
     private CreatureKinds() {}
 
     public static boolean is(LivingEntity entity, TagKey<EntityType<?>> kind) {
-        if (entity.getType().is(kind)) return true;
+        if (EntityTypeCompat.is(entity.getType(), kind)) return true;
         if (kind != CORALIUM_CARRIERS && kind != DREAD_CARRIERS) return false;
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         boolean coralium = kind == CORALIUM_CARRIERS;

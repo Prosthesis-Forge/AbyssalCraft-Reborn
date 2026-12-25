@@ -3,14 +3,18 @@ package com.shinoow.abyssalcraft.platform.item;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 
+//? if <26.1 {
+import net.minecraft.world.item.EnchantedBookItem;
+//?}
+
 //? if >=1.21 {
 /*import java.util.Optional;
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.EnchantmentTags;
@@ -39,7 +43,7 @@ public final class RandomEnchantmentCompat {
     /** A book with one of the enchantments that merchants may sell. */
     public static Book book(ServerLevel level, RandomSource random) {
         //? if >=1.21 {
-        /*Holder<Enchantment> enchantment = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+        /*Holder<Enchantment> enchantment = RegistryCompat.registry(level, Registries.ENCHANTMENT)
             .getRandomElementOf(EnchantmentTags.TRADEABLE, random).orElseThrow();
         int power = Mth.nextInt(random, enchantment.value().getMinLevel(), enchantment.value().getMaxLevel());
         *///?} else {
@@ -47,6 +51,6 @@ public final class RandomEnchantmentCompat {
         Enchantment enchantment = choices.get(random.nextInt(choices.size()));
         int power = Mth.nextInt(random, enchantment.getMinLevel(), enchantment.getMaxLevel());
         //?}
-        return new Book(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, power)), power);
+        return new Book(/*? if >=26.1 {*//*EnchantmentHelper.createBook*//*?} else {*/EnchantedBookItem.createForEnchantment/*?}*/(new EnchantmentInstance(enchantment, power)), power);
     }
 }

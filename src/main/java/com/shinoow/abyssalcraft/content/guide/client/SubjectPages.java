@@ -160,7 +160,7 @@ public final class SubjectPages {
     }
 
     private static Component name(ResourceLocation id) {
-        return BuiltInRegistries.ITEM.containsKey(id) ? BuiltInRegistries.ITEM.get(id).getDescription()
+        return BuiltInRegistries.ITEM.containsKey(id) ? new ItemStack(BuiltInRegistries.ITEM.get(id)).getHoverName()
             : BuiltInRegistries.ENTITY_TYPE.get(id).getDescription();
     }
 

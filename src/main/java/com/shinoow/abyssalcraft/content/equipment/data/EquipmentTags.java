@@ -24,6 +24,18 @@ public final class EquipmentTags {
             tags.item("minecraft:leg_armor", material + "_leggings");
             tags.item("minecraft:foot_armor", material + "_boots");
         }
+        tags.item("repairs/darkstone", "darkstone_cobblestone");
+        tags.item("repairs/abyssalnite", "abyssalnite_ingot");
+        tags.item("repairs/dreaded_abyssalnite", "dreaded_shard_of_abyssalnite");
+        tags.item("repairs/refined_coralium", "refined_coralium_ingot");
+        tags.item("repairs/plated_coralium", "coralium_plate");
+        tags.item("repairs/depths", "coralium_gem_cluster_9");
+        tags.item("repairs/dreadium", "dreadium_ingot");
+        tags.item("repairs/dreadium_samurai", "dreadium_plate");
+        tags.item("repairs/dreadium_katana", "crystal_dreadium");
+        tags.item("repairs/ethaxium", "ethaxium_ingot");
+        tags.item("repairs/cudgel", "minecraft:bone");
+        tags.item("repairs/soulreaper", "shadow_gem");
         tags.item("minecraft:enchantable/bow", "coralium_longbow");
         tags.item("minecraft:enchantable/durability", "coralium_longbow");
         tags.item("enchantable/staff_of_rending", "staff_of_rending", "abyssal_wasteland_staff_of_rending",

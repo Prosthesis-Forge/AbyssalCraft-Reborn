@@ -11,7 +11,14 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 //?} else {
 /*import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
+*///?}
+
+//? if >=26.1 {
+/*import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+*///?} else if >=1.21 {
+/*import net.neoforged.neoforge.items.IItemHandler;
 *///?}
 
 /** Item access to block entities of any mod. */
@@ -47,12 +54,46 @@ public final class CapabilityAccess {
         }
         IItemHandler handler = be.getCapability(ForgeCapabilities.ITEM_HANDLER, side).orElse(null);
         return handler == null ? null : wrap(handler);
-        //?} else {
+        //?} else if >=26.1 {
+        /*ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
+        return handler == null ? null : wrap(handler);
+        *///?} else {
         /*IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
         return handler == null ? null : wrap(handler);
         *///?}
     }
 
+    //? if >=26.1 {
+    /*private static ItemView wrap(ResourceHandler<ItemResource> handler) {
+        return new ItemView() {
+            @Override
+            public int size() {
+                return handler.size();
+            }
+
+            @Override
+            public ItemStack insert(int slot, ItemStack stack, boolean simulate) {
+                if (stack.isEmpty()) return stack;
+                try (Transaction transaction = Transaction.openRoot()) {
+                    int moved = handler.insert(slot, ItemResource.of(stack), stack.getCount(), transaction);
+                    if (!simulate) transaction.commit();
+                    return stack.copyWithCount(stack.getCount() - moved);
+                }
+            }
+
+            @Override
+            public ItemStack extract(int slot, int amount, boolean simulate) {
+                ItemResource resource = handler.getResource(slot);
+                if (resource.isEmpty()) return ItemStack.EMPTY;
+                try (Transaction transaction = Transaction.openRoot()) {
+                    int moved = handler.extract(slot, resource, Math.min(amount, resource.getMaxStackSize()), transaction);
+                    if (!simulate) transaction.commit();
+                    return resource.toStack(moved);
+                }
+            }
+        };
+    }
+    *///?} else {
     private static ItemView wrap(IItemHandler handler) {
         return new ItemView() {
             @Override public int size() { return handler.getSlots(); }
@@ -60,4 +101,5 @@ public final class CapabilityAccess {
             @Override public ItemStack extract(int slot, int amount, boolean simulate) { return handler.extractItem(slot, amount, simulate); }
         };
     }
+    //?}
 }

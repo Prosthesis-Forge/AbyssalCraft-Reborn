@@ -4,7 +4,6 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
 import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
@@ -69,8 +68,7 @@ public final class Gallery {
             current.steps().get(step++).run();
             return;
         }
-        Screenshot.grab(minecraft.gameDirectory, "%s_%02d_%s.png".formatted(show, picture, current.name()),
-            minecraft.getMainRenderTarget(), message -> {});
+        ClientDevCompat.savePicture("%s_%02d_%s.png".formatted(show, picture, current.name()));
         step = 0;
         if (++picture < pictures.size()) return;
         ModInfo.LOGGER.info("Saved {} pictures of the {}", picture, show);

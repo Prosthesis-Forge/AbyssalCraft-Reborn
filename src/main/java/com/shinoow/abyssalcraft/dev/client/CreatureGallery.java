@@ -169,7 +169,7 @@ final class CreatureGallery extends ScreenCompat {
                 Entity entity = views.get(view);
                 entity.tickCount++;
                 if (!(entity instanceof LivingEntity creature)) continue;
-                if (view == WALKING) creature.walkAnimation.update(1.0F, 1.0F);
+                if (view == WALKING) EntityDevCompat.walk(creature);
                 if (view == STRIKING) {
                     creature.swinging = true;
                     creature.attackAnim = creature.oAttackAnim = 0.4F;

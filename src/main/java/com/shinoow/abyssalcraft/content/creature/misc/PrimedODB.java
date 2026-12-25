@@ -166,7 +166,7 @@ public class PrimedODB extends ACSimpleEntity {
             }
             var sacthoth = MobSpawnCompat.create(BossEntities.SACTHOTH.get(), server);
             if (sacthoth != null) {
-                sacthoth.moveTo(center.getX() + 0.5D, center.getY() + 1.0D, center.getZ() + 0.5D,
+                sacthoth.absMoveTo(center.getX() + 0.5D, center.getY() + 1.0D, center.getZ() + 0.5D,
                     getYRot(), getXRot());
                 MobSpawnCompat.finalizeSpawn(server, sacthoth, MobSpawnType.TRIGGERED);
                 server.addFreshEntity(sacthoth);

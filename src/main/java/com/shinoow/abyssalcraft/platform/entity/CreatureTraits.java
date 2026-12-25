@@ -26,14 +26,14 @@ public final class CreatureTraits {
         //? if <1.21 {
         return creature.getMobType() == MobType.UNDEAD;
         //?} else {
-        /*return creature.getType().is(UNDEAD);
+        /*return EntityTypeCompat.is(creature.getType(), UNDEAD);
         *///?}
     }
 
     //? if <1.21 {
     static MobType mobType(LivingEntity creature, MobType fallback) {
         EntityType<?> type = creature.getType();
-        return type.is(UNDEAD) ? MobType.UNDEAD : type.is(ARTHROPOD) ? MobType.ARTHROPOD : fallback;
+        return EntityTypeCompat.is(type, UNDEAD) ? MobType.UNDEAD : EntityTypeCompat.is(type, ARTHROPOD) ? MobType.ARTHROPOD : fallback;
     }
     //?}
 

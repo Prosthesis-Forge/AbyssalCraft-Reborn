@@ -3,6 +3,12 @@ package com.shinoow.abyssalcraft.platform.client;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceLocation;
+
+//? if >=26.1 {
+/*import net.minecraft.network.chat.FontDescription;
+*///?}
 
 /** A screen without a menu. What it draws itself lies over the background and the buttons. */
 public abstract class ScreenCompat extends Screen {
@@ -12,6 +18,10 @@ public abstract class ScreenCompat extends Screen {
     }
 
     protected abstract void drawContents(Canvas canvas);
+
+    public static Style withFont(Style style, ResourceLocation font) {
+        return style.withFont(/*? if >=26.1 {*//*new FontDescription.Resource(font)*//*?} else {*/font/*?}*/);
+    }
 
     //? if >=26.4 {
     /*@Override

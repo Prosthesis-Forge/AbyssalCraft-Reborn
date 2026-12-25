@@ -13,6 +13,7 @@ import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -83,7 +84,7 @@ public final class RendingPedestalSelfTest {
     }
 
     private static RendingRecipe recipe(String energy, int amount, Item result) {
-        return new RendingRecipe(energy, CreatureKinds.SHADOW, Optional.empty(), amount, new ItemStack(result));
+        return new RendingRecipe(energy, CreatureKinds.SHADOW, Optional.empty(), amount, RecipeResult.of(new ItemStack(result)));
     }
 
     private static void require(boolean condition, String message) {

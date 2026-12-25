@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.entity.StrikingMob;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
 import net.minecraft.network.chat.Component;
@@ -72,7 +73,7 @@ public interface AntiEntity extends StrikingMob {
     /** The players meet their counterparts unharmed, unless the hardcore mode is on. */
     private static boolean isNormalCounterpart(Entity self, Entity other) {
         if (other instanceof Player) return self instanceof AntiPlayer && ACConfig.hardcoreMode.get();
-        return other.getType().is(COUNTERPARTS.computeIfAbsent(self.getType(),
+        return EntityTypeCompat.is(other.getType(), COUNTERPARTS.computeIfAbsent(self.getType(),
             type -> CreatureKinds.tag("counterparts/" + EntityType.getKey(type).getPath())));
     }
 }

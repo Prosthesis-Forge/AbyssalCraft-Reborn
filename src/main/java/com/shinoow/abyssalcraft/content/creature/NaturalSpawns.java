@@ -13,6 +13,7 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPool;
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -49,7 +50,7 @@ public final class NaturalSpawns {
                 pool.removeIf(type -> true);
                 pool.addAll(biome(level, ACBiomes.DARK_REALM));
             } else if (dreadlands && level.getBiome(pos).is(ACBiomes.DARKLANDS)) {
-                pool.removeIf(type -> !type.is(CreatureKinds.SHADOW));
+                pool.removeIf(type -> !EntityTypeCompat.is(type, CreatureKinds.SHADOW));
                 pool.addAll(biome(level, ACBiomes.DREADLANDS));
             } else {
                 addByBiome(level.getBiome(pos), pool);
@@ -64,7 +65,7 @@ public final class NaturalSpawns {
     }
 
     private static Biome biome(ServerLevel level, ResourceKey<Biome> biome) {
-        return RegistryCompat.registry(level, Registries.BIOME).getOrThrow(biome);
+        return RegistryCompat.holder(level, Registries.BIOME, biome).value();
     }
 
     private static void addByBiome(Holder<Biome> biome, SpawnPool pool) {

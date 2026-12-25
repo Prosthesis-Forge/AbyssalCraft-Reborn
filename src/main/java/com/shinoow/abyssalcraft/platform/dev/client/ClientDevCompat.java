@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -32,6 +33,13 @@ public final class ClientDevCompat {
         minecraft.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(0L, true, false),
             registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(preset)
                 .value().createWorldDimensions()/*? if >=1.21 {*//*, minecraft.screen*//*?}*/);
+    }
+
+    /** Saves what is on the screen among the screenshots. */
+    public static void savePicture(String name) {
+        Minecraft minecraft = Minecraft.getInstance();
+        Screenshot.grab(minecraft.gameDirectory, name,
+            minecraft./*? if >=26.4 {*//*gameRenderer.mainRenderTarget()*//*?} else {*/getMainRenderTarget()/*?}*//*? if >=26.1 {*//*, 1*//*?}*/, message -> {});
     }
 
     /** Draws an entity on a screen with its feet at the given place. */

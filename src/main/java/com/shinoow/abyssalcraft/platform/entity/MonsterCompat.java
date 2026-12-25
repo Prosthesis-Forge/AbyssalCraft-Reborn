@@ -24,8 +24,11 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
 *///?}
+
 //? if >=26.1 {
-/*import net.minecraft.world.level.storage.ValueInput;
+/*import net.minecraft.core.BlockPos;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 *///?} else {
 import net.minecraft.nbt.CompoundTag;
@@ -53,6 +56,19 @@ public abstract class MonsterCompat extends Monster implements StrikingMob {
 
     /** The monster killed somebody. */
     public void onKill(LivingEntity victim) {}
+
+    /** Whether the sun sets a creature that fears it on fire in this moment. */
+    protected final boolean isHitBySun() {
+        //? if >=26.1 {
+        /*float light = getLightLevelDependentMagicValue();
+        return level().environmentAttributes().getValue(EnvironmentAttributes.MONSTERS_BURN, position())
+            && light > 0.5F && getRandom().nextFloat() * 30.0F < (light - 0.4F) * 2.0F
+            && !isInWaterOrRain() && !isInPowderSnow && !wasInPowderSnow
+            && level().canSeeSky(BlockPos.containing(getX(), getEyeY(), getZ()));
+        *///?} else {
+        return isSunBurnTick();
+        //?}
+    }
 
     /** Takes damage and returns whether it hurt. */
     protected boolean takeDamage(DamageSource source, float amount) {

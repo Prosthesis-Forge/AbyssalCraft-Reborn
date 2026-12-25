@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
@@ -26,7 +27,7 @@ import java.util.function.Supplier;
 public final class Machine {
 
     private final String id;
-    private final MachineRecipe.Kind recipes;
+    private final RecipeKind<MachineRecipe> recipes;
     private final int results;
     private final Fuels fuels;
     private final Predicate<ItemStack> helper;
@@ -36,7 +37,7 @@ public final class Machine {
     private Supplier<BlockEntityType<MachineBlockEntity>> blockEntity;
     private Supplier<MenuType<MachineMenu>> menu;
 
-    private Machine(String id, MachineRecipe.Kind recipes, int results, Fuels fuels, Predicate<ItemStack> helper,
+    private Machine(String id, RecipeKind<MachineRecipe> recipes, int results, Fuels fuels, Predicate<ItemStack> helper,
                     @Nullable ParticleOptions spark) {
         this.id = id;
         this.recipes = recipes;
@@ -47,11 +48,11 @@ public final class Machine {
     }
 
     /** @param spark what comes out of the front of the machine while it works, besides smoke */
-    public static Machine withFuel(String id, MachineRecipe.Kind recipes, int results, ParticleOptions spark, Fuels fuels) {
+    public static Machine withFuel(String id, RecipeKind<MachineRecipe> recipes, int results, ParticleOptions spark, Fuels fuels) {
         return new Machine(id, recipes, results, fuels, fuels::isFuel, spark);
     }
 
-    public static Machine withTool(String id, MachineRecipe.Kind recipes, int results, Predicate<ItemStack> tool) {
+    public static Machine withTool(String id, RecipeKind<MachineRecipe> recipes, int results, Predicate<ItemStack> tool) {
         return new Machine(id, recipes, results, null, tool, null);
     }
 
@@ -74,7 +75,7 @@ public final class Machine {
         return Component.translatable("container.abyssalcraft." + id);
     }
 
-    public MachineRecipe.Kind recipes() {
+    public RecipeKind<MachineRecipe> recipes() {
         return recipes;
     }
 

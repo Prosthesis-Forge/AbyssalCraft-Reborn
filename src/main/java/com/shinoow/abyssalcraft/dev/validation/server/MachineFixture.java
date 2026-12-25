@@ -21,7 +21,8 @@ import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.platform.recipe.IngredientCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -70,14 +71,14 @@ public final class MachineFixture {
 
     private static void runMachine(ServerLevel level, BlockPos pos, Machine machine) {
         int recipes = 0;
-        for (DataRecipeCompat.Entry<MachineRecipe> entry : DataRecipeCompat.entriesOfType(level, machine.recipes().type())) {
-            MachineRecipe recipe = entry.value();
+        for (RecipeKind.Entry<MachineRecipe> entry : machine.recipes().entries(level)) {
+            MachineRecipe recipe = entry.recipe();
             level.setBlockAndUpdate(pos, machine.block().defaultBlockState());
             MachineBlockEntity block = (MachineBlockEntity) level.getBlockEntity(pos);
-            ItemStack[] inputs = recipe.input().getItems();
-            require(inputs.length > 0, entry.id() + " has an input that does not exist");
-            block.setItem(MachineBlockEntity.SLOT_INPUT, inputs[0].copyWithCount(1));
-            block.setItem(MachineBlockEntity.SLOT_HELPER, recipe.tool().map(tool -> tool.getItems()[0].copy())
+            List<ItemStack> inputs = IngredientCompat.examples(recipe.input());
+            require(!inputs.isEmpty(), entry.id() + " has an input that does not exist");
+            block.setItem(MachineBlockEntity.SLOT_INPUT, inputs.get(0).copyWithCount(1));
+            block.setItem(MachineBlockEntity.SLOT_HELPER, recipe.tool().map(tool -> IngredientCompat.examples(tool).get(0).copy())
                 .orElseGet(() -> machine.fuels().examples().get(0)));
 
             int ticks = 0;
@@ -91,7 +92,7 @@ public final class MachineFixture {
             require(machine.results() == 1
                 || ItemStack.matches(block.getItem(MachineBlockEntity.SLOT_RESULT + 1), recipe.secondaryResult()),
                 entry.id() + " makes the wrong second result");
-            ItemStack left = MachineItemCompat.craftingRemainder(inputs[0]);
+            ItemStack left = MachineItemCompat.craftingRemainder(inputs.get(0));
             require(ItemStack.matches(block.getItem(MachineBlockEntity.SLOT_INPUT), left), entry.id() + " leaves "
                 + block.getItem(MachineBlockEntity.SLOT_INPUT) + " instead of " + left);
             require(recipe.tool().isEmpty() || block.getItem(MachineBlockEntity.SLOT_HELPER).getDamageValue() == 1,

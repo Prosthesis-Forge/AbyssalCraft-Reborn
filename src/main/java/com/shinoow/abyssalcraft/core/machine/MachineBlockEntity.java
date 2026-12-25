@@ -10,7 +10,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -78,7 +78,7 @@ public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyC
         boolean counted = burn > 0;
         if (burn > 0) burn--;
 
-        DataRecipeCompat.Entry<MachineRecipe> entry = recipes.find(level, items.get(SLOT_INPUT), items.get(SLOT_HELPER));
+        RecipeKind.Entry<MachineRecipe> entry = recipes.find(level, items.get(SLOT_INPUT), items.get(SLOT_HELPER));
         ResourceLocation id = entry == null ? null : entry.id();
         if (!Objects.equals(id, recipe)) {
             recipe = id;
@@ -88,15 +88,15 @@ public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyC
 
         boolean working = false;
         // Without room for the results the work stops where it is.
-        if (entry != null && hasRoom(entry.value())) {
-            time = entry.value().time();
+        if (entry != null && hasRoom(entry.recipe())) {
+            time = entry.recipe().time();
             if (machine.fuels() != null && burn == 0) moved = burnFuel();
             working = machine.fuels() == null || burn > 0;
             counted |= working || progress > 0;
             progress = working ? progress + 1 : 0;
             if (progress >= time) {
                 progress = 0;
-                finish(entry.value());
+                finish(entry.recipe());
                 moved = true;
             }
         }

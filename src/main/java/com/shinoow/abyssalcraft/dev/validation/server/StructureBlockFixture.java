@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.content.world.structure.EncounterSpawnerBlockEnt
 import com.shinoow.abyssalcraft.content.world.structure.StructureContent;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.dev.LevelDevCompat;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
@@ -115,7 +116,7 @@ public final class StructureBlockFixture {
         LevelCompat.loadChunks(dreadlands, ground.offset(0, 0, -48), 4);
         altar(dreadlands, ground.above());
         Mob cow = MobSpawnCompat.create(EntityType.COW, dreadlands);
-        dreadlands.getBlockState(ground.above()).entityInside(dreadlands, ground.above(), cow);
+        LevelDevCompat.touch(dreadlands, ground.above(), cow);
         require(MobEffectCompat.hasEffect(cow, ACEffects.DREAD_PLAGUE), "the altar infects nobody");
         use(dreadlands, ground.above(2));
         require(!dreadlands.getBlockState(ground.above()).is(StructureContent.DREAD_ALTAR_BOTTOM.get())
@@ -131,7 +132,7 @@ public final class StructureBlockFixture {
 
     private static void place(ServerPlayer player, Block block, BlockPos ground) {
         ItemStack stack = new ItemStack(block);
-        stack.useOn(new UseOnContext(player.serverLevel(), player, InteractionHand.MAIN_HAND, stack, hit(ground)));
+        stack.useOn(new UseOnContext(((ServerLevel) player.level()), player, InteractionHand.MAIN_HAND, stack, hit(ground)));
     }
 
     private static void use(ServerLevel level, BlockPos pos) {

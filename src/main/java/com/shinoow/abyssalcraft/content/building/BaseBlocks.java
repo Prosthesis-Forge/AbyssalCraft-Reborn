@@ -201,7 +201,7 @@ public final class BaseBlocks {
     public static final Supplier<Block> MONOLITH_STONE = stone(Stone.MONOLITH, "monolith_stone");
 
     // Darklands oak (wood)
-    public static final Supplier<LeavesBlock> DARKLANDS_OAK_LEAVES = reg("darklands_oak_leaves", () -> new LeavesBlock(leaves(MapColor.COLOR_CYAN)));
+    public static final Supplier<LeavesBlock> DARKLANDS_OAK_LEAVES = reg("darklands_oak_leaves", () -> BlockFactory.leaves(leaves(MapColor.COLOR_CYAN), MapColor.COLOR_CYAN));
     public static final Supplier<RotatedPillarBlock> DARKLANDS_OAK_LOG = reg("darklands_oak_log", () -> new RotatedPillarBlock(log(MapColor.COLOR_BROWN, 1.0F)));
     public static final Supplier<Block> DARKLANDS_OAK_PLANKS = reg("darklands_oak_planks", () -> new Block(planks(MapColor.COLOR_BROWN)));
     public static final Supplier<SlabBlock> DARKLANDS_OAK_SLAB = reg("darklands_oak_slab", () -> new SlabBlock(planks(MapColor.COLOR_BROWN)));
@@ -210,7 +210,7 @@ public final class BaseBlocks {
     public static final Supplier<FenceBlock> DARKLANDS_OAK_FENCE = reg("darklands_oak_fence", () -> new FenceBlock(planks(MapColor.COLOR_BROWN)));
 
     // Dreadwood
-    public static final Supplier<LeavesBlock> DREADWOOD_LEAVES = reg("dreadwood_leaves", () -> new LeavesBlock(leaves(MapColor.COLOR_RED)));
+    public static final Supplier<LeavesBlock> DREADWOOD_LEAVES = reg("dreadwood_leaves", () -> BlockFactory.leaves(leaves(MapColor.COLOR_RED), MapColor.COLOR_RED));
     public static final Supplier<RotatedPillarBlock> DREADWOOD_LOG = reg("dreadwood_log", () -> new RotatedPillarBlock(log(MapColor.COLOR_RED, 12.0F)));
     public static final Supplier<Block> DREADWOOD_PLANKS = reg("dreadwood_planks", () -> new Block(planks(MapColor.COLOR_RED)));
     public static final Supplier<SlabBlock> DREADWOOD_SLAB = reg("dreadwood_slab", () -> new SlabBlock(planks(MapColor.COLOR_RED)));

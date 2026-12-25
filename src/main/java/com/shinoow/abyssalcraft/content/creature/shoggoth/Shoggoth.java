@@ -31,7 +31,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
@@ -182,7 +181,7 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
     private void swallowItems() {
         for (ItemEntity item : level().getEntitiesOfClass(ItemEntity.class, getBoundingBox())) {
             if (FoodCompat.isFood(item.getItem())) eat(item.getItem().getCount());
-            else playSound(SoundEvents.ITEM_BREAK, 1.0F, 1.0F);
+            else playSound(ModSounds.vanilla("entity.item.break"), 1.0F, 1.0F);
             item.discard();
         }
     }

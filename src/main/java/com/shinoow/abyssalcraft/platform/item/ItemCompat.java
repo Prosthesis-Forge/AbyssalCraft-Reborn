@@ -1,7 +1,6 @@
 package com.shinoow.abyssalcraft.platform.item;
 
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -9,7 +8,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -20,12 +18,42 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
+//? if >=26.1 {
+/*import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.ArrayList;
+import java.util.function.Consumer;
+*///?} else {
+import net.minecraft.world.InteractionResultHolder;
+//?}
+
 /** An item whose right click, use time and tooltip are written the same way on every Minecraft version. */
 public class ItemCompat extends Item {
 
+    //? if <26.1 {
+    private final String nameKey;
+    //?}
+
     protected ItemCompat(Properties properties) {
         super(properties);
+        //? if <26.1 {
+        nameKey = null;
+        //?}
     }
+
+    /** An item that shares its name, given by the translation key, with others. */
+    protected ItemCompat(Properties properties, String nameKey) {
+        super(/*? if >=26.1 {*//*properties.overrideDescription(nameKey)*//*?} else {*/properties/*?}*/);
+        //? if <26.1 {
+        this.nameKey = nameKey;
+        //?}
+    }
+
+    //? if <26.1 {
+    @Override
+    public final String getDescriptionId() {
+        return nameKey == null ? super.getDescriptionId() : nameKey;
+    }
+    //?}
 
     /** The properties of the item that is being registered. */
     public static Properties properties() {
@@ -65,6 +93,21 @@ public class ItemCompat extends Item {
         appendTooltip(stack, tooltip, flag);
     }
 
+    //? if >=26.1 {
+    /*@Override
+    public final InteractionResult use(Level level, Player player, InteractionHand hand) {
+        InteractionResult result = onUse(level, player, hand);
+        return result == null ? super.use(level, player, hand) : result;
+    }
+
+    @Override
+    public final void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip,
+                                      TooltipFlag flag) {
+        List<Component> lines = new ArrayList<>();
+        appendTooltip(stack, context.level(), lines, flag);
+        lines.forEach(tooltip);
+    }
+    *///?} else {
     @Override
     public final InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         InteractionResult result = onUse(level, player, hand);
@@ -72,28 +115,24 @@ public class ItemCompat extends Item {
             : new InteractionResultHolder<>(result, player.getItemInHand(hand));
     }
 
+    @Override
+    public final void appendHoverText(ItemStack stack, /*? if >=1.21 {*//*Item.TooltipContext context*//*?} else {*/Level level/*?}*/,
+                                      List<Component> tooltip, TooltipFlag flag) {
+        appendTooltip(stack, /*? if >=1.21 {*//*context.level()*//*?} else {*/level/*?}*/, tooltip, flag);
+    }
+    //?}
+
     //? if >=1.21 {
     /*@Override
     public final int getUseDuration(ItemStack stack, LivingEntity entity) {
         int ticks = useTicks(stack);
         return ticks > 0 ? ticks : super.getUseDuration(stack, entity);
     }
-
-    @Override
-    public final void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
-                                      TooltipFlag flag) {
-        appendTooltip(stack, context.level(), tooltip, flag);
-    }
     *///?} else {
     @Override
     public final int getUseDuration(ItemStack stack) {
         int ticks = useTicks(stack);
         return ticks > 0 ? ticks : super.getUseDuration(stack);
-    }
-
-    @Override
-    public final void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        appendTooltip(stack, level, tooltip, flag);
     }
     //?}
 }

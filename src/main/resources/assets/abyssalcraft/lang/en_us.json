@@ -13,6 +13,7 @@
   "gui.abyssalcraft.spirit_tablet.route": "Path: %1$s points in %2$s",
   "gui.abyssalcraft.spirit_tablet.no_route": "Path: none",
   "key.categories.abyssalcraft": "AbyssalCraft",
+  "key.category.abyssalcraft.keys": "AbyssalCraft",
   "key.abyssalcraft.staff_mode": "Toggle Gatekeeper Staff mode",
   "key.abyssalcraft.use_cage": "Use Interdimensional Cage",
   "key.abyssalcraft.spirit_tablet_mode": "Cycle Spirit Tablet mode",

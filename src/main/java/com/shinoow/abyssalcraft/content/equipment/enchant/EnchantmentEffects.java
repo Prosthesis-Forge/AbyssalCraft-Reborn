@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import net.minecraft.world.damagesource.DamageSource;
@@ -34,7 +35,7 @@ public final class EnchantmentEffects {
         if (amount > 0.0F && source.is(ACDamageTypes.SHADOW)) {
             ItemStack shield = victim.getUseItem();
             if (absorbsShadowDamage(level(shield, "blinding_light"), victim.isBlocking(),
-                    victim.isDamageSourceBlocked(source))) {
+                    DamageCompat.isBlocked(victim, source))) {
                 DurabilityCompat.damageHeld(shield, shieldDamage(amount), victim, victim.getUsedItemHand());
                 return 0.0F;
             }

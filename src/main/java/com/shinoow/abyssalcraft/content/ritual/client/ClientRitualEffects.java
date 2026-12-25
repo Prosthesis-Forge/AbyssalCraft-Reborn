@@ -4,10 +4,10 @@ import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
+import com.shinoow.abyssalcraft.platform.world.ItemParticleCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -117,7 +117,7 @@ public final class ClientRitualEffects {
             if (!offering.isEmpty() && level.getGameTime() % 3 == 0) {
                 double vx = (altar.getX() + 0.5D - px) * 0.2D;
                 double vz = (altar.getZ() + 0.5D - pz) * 0.2D;
-                level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, offering), px, py, pz, vx, 0.15D, vz);
+                level.addParticle(ItemParticleCompat.crumbs(offering), px, py, pz, vx, 0.15D, vz);
             }
         }
     }

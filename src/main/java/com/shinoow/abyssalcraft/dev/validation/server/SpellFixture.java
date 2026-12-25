@@ -10,6 +10,7 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.platform.entity.TamableCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -82,7 +83,7 @@ public final class SpellFixture {
 
         Wolf wolf = (Wolf) creature(EntityType.WOLF);
         require(cast("sirenssong"), "the song missed the wolf");
-        require(caster.getUUID().equals(wolf.getOwnerUUID()) && wolf.getHealth() == wolf.getMaxHealth(), "the wolf was not tamed");
+        require(TamableCompat.isOwner(caster, wolf) && wolf.getHealth() == wolf.getMaxHealth(), "the wolf was not tamed");
         wolf.discard();
 
         Mob calf = creature(EntityType.COW);

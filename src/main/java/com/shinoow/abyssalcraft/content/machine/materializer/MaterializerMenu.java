@@ -5,7 +5,7 @@ import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -29,7 +29,7 @@ public final class MaterializerMenu extends ContainerMenuBase {
     private final SimpleContainer results = new SimpleContainer(RESULT_COUNT);
     /** The page that is shown, and the last one. */
     private final ContainerData pages = new SimpleContainerData(2);
-    private List<DataRecipeCompat.Entry<MaterializationRecipe>> visible = List.of();
+    private List<RecipeKind.Entry<MaterializationRecipe>> visible = List.of();
     private int lastContents;
     private Object lastRecipes;
 
@@ -82,7 +82,7 @@ public final class MaterializerMenu extends ContainerMenuBase {
     @Override
     public void broadcastChanges() {
         if (machine instanceof MaterializerBlockEntity blockEntity) {
-            if (contents(blockEntity) != lastContents || DataRecipeCompat.source(blockEntity.getLevel()) != lastRecipes) {
+            if (contents(blockEntity) != lastContents || RecipeKind.source(blockEntity.getLevel()) != lastRecipes) {
                 refreshResults();
             }
         }
@@ -92,7 +92,7 @@ public final class MaterializerMenu extends ContainerMenuBase {
     private void refreshResults() {
         if (!(machine instanceof MaterializerBlockEntity blockEntity) || blockEntity.getLevel() == null) return;
         if (blockEntity.getLevel().isClientSide()) return;
-        List<DataRecipeCompat.Entry<MaterializationRecipe>> available = blockEntity.availableRecipes();
+        List<RecipeKind.Entry<MaterializationRecipe>> available = blockEntity.availableRecipes();
         int maxPage = Math.max(0, (available.size() - 1) / RESULT_COUNT);
         pages.set(1, maxPage);
         if (page() > maxPage) pages.set(0, maxPage);
@@ -100,11 +100,11 @@ public final class MaterializerMenu extends ContainerMenuBase {
         int end = Math.min(start + RESULT_COUNT, available.size());
         visible = new ArrayList<>(available.subList(start, end));
         for (int index = 0; index < RESULT_COUNT; index++) {
-            ItemStack display = index < visible.size() ? visible.get(index).value().result().copy() : ItemStack.EMPTY;
+            ItemStack display = index < visible.size() ? visible.get(index).recipe().result().copy() : ItemStack.EMPTY;
             if (!ItemStack.matches(results.getItem(index), display)) results.setItem(index, display);
         }
         lastContents = contents(blockEntity);
-        lastRecipes = DataRecipeCompat.source(blockEntity.getLevel());
+        lastRecipes = RecipeKind.source(blockEntity.getLevel());
     }
 
     private static int contents(MaterializerBlockEntity blockEntity) {
@@ -154,7 +154,7 @@ public final class MaterializerMenu extends ContainerMenuBase {
     private ItemStack quickCraftResult(Player player, int visibleIndex) {
         if (!(machine instanceof MaterializerBlockEntity blockEntity) || visibleIndex >= visible.size()) return ItemStack.EMPTY;
         ResourceLocation recipeId = visible.get(visibleIndex).id();
-        ItemStack result = visible.get(visibleIndex).value().result();
+        ItemStack result = visible.get(visibleIndex).recipe().result();
         ItemStack moved = ItemStack.EMPTY;
         int maxExecutions = Math.max(1, result.getMaxStackSize() / Math.max(1, result.getCount()));
         for (int execution = 0; execution < maxExecutions && fits(result); execution++) {

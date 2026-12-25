@@ -31,7 +31,7 @@ public final class HiddenNames {
     }
 
     private static void hide(ItemStack stack, List<Component> tooltip) {
-        if (tooltip.isEmpty() || stack.getTags().map(TagKey::location).map(ResearchItemTags::research)
+        if (tooltip.isEmpty() || stack.getItem().builtInRegistryHolder().tags().map(TagKey::location).map(ResearchItemTags::research)
             .allMatch(HiddenNames::isKnown)) return;
         Component name = tooltip.get(0);
         tooltip.set(0, AkloFont.write(BuiltInRegistries.ITEM.getKey(stack.getItem()))

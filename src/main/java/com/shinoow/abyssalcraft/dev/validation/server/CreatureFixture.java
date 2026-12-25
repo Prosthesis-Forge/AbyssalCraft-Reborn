@@ -13,6 +13,7 @@ import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
@@ -60,7 +61,7 @@ public final class CreatureFixture {
 
     /** Every creature with a tag of prey attacks each kind in it. */
     private static void hunting(ServerLevel level, BlockPos pos) {
-        List<TagKey<EntityType<?>>> tags = BuiltInRegistries.ENTITY_TYPE.getTagNames().filter(tag ->
+        List<TagKey<EntityType<?>>> tags = RegistryCompat.tags(BuiltInRegistries.ENTITY_TYPE).filter(tag ->
             tag.location().getNamespace().equals(ModInfo.MOD_ID) && tag.location().getPath().startsWith("prey/")).toList();
         require(tags.size() == 15, "there are " + tags.size() + " tags of prey");
         List<String> spared = new ArrayList<>();
@@ -196,7 +197,7 @@ public final class CreatureFixture {
             first.aiStep();
             require(count(level, pos, small) == 1 && count(level, pos, greater) == 1, "six dread spawn became "
                 + count(level, pos, small) + " small and " + count(level, pos, greater) + " greater ones");
-            all(level, pos).stream().filter(mob -> mob.getType() == greater).forEach(Entity::kill);
+            all(level, pos).stream().filter(mob -> mob.getType() == greater).forEach(DamageCompat::kill);
             require(count(level, pos, small) == 3, "a dying greater dread spawn left "
                 + (count(level, pos, small) - 1) + " small ones");
         } finally {

@@ -25,7 +25,7 @@ public final class AmplifierCharmItem extends ItemCompat {
     private final DeityType deity;
 
     public AmplifierCharmItem(AmplifierType amplifier, DeityType deity) {
-        super(ItemCompat.properties());
+        super(ItemCompat.properties(), "item.abyssalcraft." + family(deity));
         this.amplifier = amplifier;
         this.deity = deity;
     }
@@ -38,12 +38,7 @@ public final class AmplifierCharmItem extends ItemCompat {
         return deity;
     }
 
-    @Override
-    public String getDescriptionId() {
-        return "item.abyssalcraft." + familyId();
-    }
-
-    private String familyId() {
+    private static String family(DeityType deity) {
         if (deity == null) {
             return "charm";
         }

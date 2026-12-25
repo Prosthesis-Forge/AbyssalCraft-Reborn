@@ -5,11 +5,8 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.equipment.ToolCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,33 +23,34 @@ public final class ToolItems {
     /** Every registered tool, in registration order (for datagen / creative fill). */
     public static final List<Supplier<Item>> ALL = new ArrayList<>();
 
-    // The tier below, then harvest level, uses, speed, attack bonus, enchantment value and repair item.
-    private static final Tier DARKSTONE = ToolCompat.tier("darkstone", ACRef.vanilla("stone"), 1, 180, 5.0F, 1.0F, 5, repair("darkstone_cobblestone"));
-    private static final Tier ABYSSALNITE = ToolCompat.tier("abyssalnite", ACRef.vanilla("netherite"), 4, 1261, 10.0F, 4.0F, 12, repair("abyssalnite_ingot"));
-    private static final Tier CORALIUM = ToolCompat.tier("refined_coralium", ACRef.id("abyssalnite"), 5, 1800, 12.0F, 5.0F, 13, repair("refined_coralium_ingot"));
-    private static final Tier DREADIUM = ToolCompat.tier("dreadium", ACRef.id("refined_coralium"), 6, 2300, 14.0F, 6.0F, 14, repair("dreadium_ingot"));
-    private static final Tier ETHAXIUM = ToolCompat.tier("ethaxium", ACRef.id("dreadium"), 8, 2800, 16.0F, 8.0F, 20, repair("ethaxium_ingot"));
-    private static final Tier DREADIUM_KATANA_HILT_TIER = ToolCompat.weaponTier(200, 1.0F, 0, repair("crystal_dreadium"));
-    private static final Tier DREADIUM_KATANA_TIER = ToolCompat.weaponTier(1000, 11.0F, 14, repair("crystal_dreadium"));
+    // The material below, then harvest level, uses, speed, attack bonus and enchantment value.
+    private static final ToolCompat.Material DARKSTONE = ToolCompat.tools("darkstone", ACRef.vanilla("stone"), 1, 180, 5.0F, 1.0F, 5);
+    private static final ToolCompat.Material ABYSSALNITE = ToolCompat.tools("abyssalnite", ACRef.vanilla("netherite"), 4, 1261, 10.0F, 4.0F, 12);
+    private static final ToolCompat.Material CORALIUM = ToolCompat.tools("refined_coralium", ACRef.id("abyssalnite"), 5, 1800, 12.0F, 5.0F, 13);
+    private static final ToolCompat.Material DREADIUM = ToolCompat.tools("dreadium", ACRef.id("refined_coralium"), 6, 2300, 14.0F, 6.0F, 14);
+    private static final ToolCompat.Material ETHAXIUM = ToolCompat.tools("ethaxium", ACRef.id("dreadium"), 8, 2800, 16.0F, 8.0F, 20);
+    private static final ToolCompat.Material CUDGEL_MATERIAL = ToolCompat.weapon("cudgel", 1500, 0.0F, 0);
+    private static final ToolCompat.Material KATANA_HILT_MATERIAL = ToolCompat.weapon("dreadium_katana", 200, 1.0F, 0);
+    private static final ToolCompat.Material KATANA_MATERIAL = ToolCompat.weapon("dreadium_katana", 1000, 11.0F, 14);
 
     static {
-        registerTier("darkstone", DARKSTONE);
-        registerTier("abyssalnite", ABYSSALNITE);
-        registerTier("refined_coralium", CORALIUM);
-        registerTier("dreadium", DREADIUM);
-        registerTier("ethaxium", ETHAXIUM);
+        registerSet("darkstone", DARKSTONE);
+        registerSet("abyssalnite", ABYSSALNITE);
+        registerSet("refined_coralium", CORALIUM);
+        registerSet("dreadium", DREADIUM);
+        registerSet("ethaxium", ETHAXIUM);
     }
 
     public static final Supplier<Item> CUDGEL = special("cudgel", () ->
-        ToolCompat.cudgel(ItemCompat.properties().durability(1500)));
+        ToolCompat.sword(CUDGEL_MATERIAL, 19, -2.4F, ItemCompat.properties()));
     public static final Supplier<Item> CORALIUM_LONGBOW = special("coralium_longbow", () ->
         new CoraliumLongbowItem(ItemCompat.properties().durability(637)));
     public static final Supplier<Item> DREADIUM_KATANA_HILT = special("dreadium_katana_hilt", () ->
-        ToolCompat.sword(DREADIUM_KATANA_HILT_TIER, 3, -2.4F, ItemCompat.properties()));
+        ToolCompat.sword(KATANA_HILT_MATERIAL, 3, -2.4F, ItemCompat.properties()));
     public static final Supplier<Item> DREADIUM_KATANA_BLADE = special("dreadium_katana_blade", () ->
         new Item(ItemCompat.properties()));
     public static final Supplier<Item> DREADIUM_KATANA = special("dreadium_katana", () ->
-        ToolCompat.sword(DREADIUM_KATANA_TIER, 3, -2.4F, ItemCompat.properties()));
+        ToolCompat.sword(KATANA_MATERIAL, 3, -2.4F, ItemCompat.properties()));
 
     static {
         for (UpgradeKit kit : UpgradeKit.values()) {
@@ -60,23 +58,17 @@ public final class ToolItems {
         }
     }
 
-    /** Register the five standard tools for one tier (vanilla-convention attack/speed modifiers). */
-    private static void registerTier(String prefix, Tier tier) {
-        ALL.add(ITEMS.register(prefix + "_pickaxe", () -> ToolCompat.pickaxe(tier, 1, -2.8F, ItemCompat.properties())));
-        ALL.add(ITEMS.register(prefix + "_axe", () -> ToolCompat.axe(tier, 6.0F, -3.0F, ItemCompat.properties())));
-        ALL.add(ITEMS.register(prefix + "_shovel", () -> ToolCompat.shovel(tier, 1.5F, -3.0F, ItemCompat.properties())));
-        ALL.add(ITEMS.register(prefix + "_hoe", () -> ToolCompat.hoe(tier, -3, 0.0F, ItemCompat.properties())));
-        ALL.add(ITEMS.register(prefix + "_sword", () -> ToolCompat.sword(tier, 3, -2.4F, ItemCompat.properties())));
+    private static void registerSet(String prefix, ToolCompat.Material material) {
+        ALL.add(ITEMS.register(prefix + "_pickaxe", () -> ToolCompat.pickaxe(material, 1, -2.8F, ItemCompat.properties())));
+        ALL.add(ITEMS.register(prefix + "_axe", () -> ToolCompat.axe(material, 6.0F, -3.0F, ItemCompat.properties())));
+        ALL.add(ITEMS.register(prefix + "_shovel", () -> ToolCompat.shovel(material, 1.5F, -3.0F, ItemCompat.properties())));
+        ALL.add(ITEMS.register(prefix + "_hoe", () -> ToolCompat.hoe(material, -3, 0.0F, ItemCompat.properties())));
+        ALL.add(ITEMS.register(prefix + "_sword", () -> ToolCompat.sword(material, 3, -2.4F, ItemCompat.properties())));
     }
 
     private static Supplier<Item> special(String id, Supplier<Item> factory) {
         Supplier<Item> item = ITEMS.register(id, factory);
         ALL.add(item);
         return item;
-    }
-
-    /** Lazy repair ingredient resolved by registry id. */
-    static Supplier<Ingredient> repair(String ingotId) {
-        return () -> Ingredient.of(BuiltInRegistries.ITEM.get(ACRef.id(ingotId)));
     }
 }

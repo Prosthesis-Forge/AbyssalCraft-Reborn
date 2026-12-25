@@ -137,6 +137,11 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
         addEffect(new MobEffectInstance(MobEffects.REGENERATION, RESTOCK_REGEN_DURATION));
     }
 
+    /** Whether the player may go on trading. Only later versions of the game ask. */
+    public boolean stillValid(Player player) {
+        return getTradingPlayer() == player && isAlive() && distanceToSqr(player) <= 64.0D;
+    }
+
     private void addOffer(MerchantOffers stock) {
         if (!(level() instanceof ServerLevel server)) return;
         MerchantOffer offer = RemnantTrades.next(getProfession(), stock, server, getRandom());
@@ -282,7 +287,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
         List<ItemStack> drops = new ArrayList<>(count);
         for (int index = 0; index < count; index++) drops.add(new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id("eldritch_scale"))));
         playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
-        playSound(SoundEvents.ITEM_BREAK, 1.0F, 1.0F);
+        playSound(ModSounds.vanilla("entity.item.break"), 1.0F, 1.0F);
         InteractionHand hand = player.getMainHandItem() == shears ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
         DurabilityCompat.damageHeld(shears, 5, player, hand);
         sheared = true;

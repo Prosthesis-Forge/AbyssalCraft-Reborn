@@ -72,7 +72,6 @@ public final class ModRegistries {
         Machines.BLOCK_ENTITIES,
         Machines.MENUS,
         Engravings.ITEMS,
-        ModFluid.TYPES,
         ModFluid.FLUIDS,
         ModFluid.BLOCKS,
         ModFluid.ITEMS,

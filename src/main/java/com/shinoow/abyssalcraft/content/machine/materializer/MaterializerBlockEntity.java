@@ -7,7 +7,7 @@ import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -35,18 +35,18 @@ public class MaterializerBlockEntity extends BlockEntityCompat implements Contai
         super(Materializers.MATERIALIZER_BE.get(), pos, state);
     }
 
-    public List<DataRecipeCompat.Entry<MaterializationRecipe>> availableRecipes() {
+    public List<RecipeKind.Entry<MaterializationRecipe>> availableRecipes() {
         if (level == null || !hasRequiredItems()) return List.of();
         NonNullList<ItemStack> bagContents = CrystalBagStorage.load(items.get(SLOT_BAG), level.registryAccess());
         return recipes().stream()
-            .filter(entry -> CrystalBagStorage.canConsume(bagContents, entry.value().inputs()))
+            .filter(entry -> CrystalBagStorage.canConsume(bagContents, entry.recipe().inputs()))
             .toList();
     }
 
     public ItemStack craft(ResourceLocation recipeId) {
         if (level == null || level.isClientSide() || !hasRequiredItems()) return ItemStack.EMPTY;
         MaterializationRecipe recipe = recipes().stream()
-            .filter(entry -> entry.id().equals(recipeId)).map(DataRecipeCompat.Entry::value).findFirst().orElse(null);
+            .filter(entry -> entry.id().equals(recipeId)).map(RecipeKind.Entry::recipe).findFirst().orElse(null);
         if (recipe == null || !CrystalBagStorage.consume(items.get(SLOT_BAG), recipe.inputs(), level.registryAccess())) {
             return ItemStack.EMPTY;
         }
@@ -59,8 +59,8 @@ public class MaterializerBlockEntity extends BlockEntityCompat implements Contai
             && items.get(SLOT_BOOK).getItem() instanceof NecronomiconItem;
     }
 
-    private List<DataRecipeCompat.Entry<MaterializationRecipe>> recipes() {
-        return level == null ? List.of() : DataRecipeCompat.entriesOfType(level, ModRecipes.MATERIALIZATION.get()).stream()
+    private List<RecipeKind.Entry<MaterializationRecipe>> recipes() {
+        return level == null ? List.of() : ModRecipes.MATERIALIZATION.entries(level).stream()
             .sorted(Comparator.comparing(entry -> entry.id().toString())).toList();
     }
 

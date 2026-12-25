@@ -88,7 +88,7 @@ public final class AbyssalCraftClient {
 
     /** Crystals share one grey texture; each element colours it. */
     private static void registerColors() {
-        ClientHooksCompat.queueReloadListener((ResourceManagerReloadListener) ClientColors::load);
+        ClientHooksCompat.queueReloadListener("colors", (ResourceManagerReloadListener) ClientColors::load);
         for (Crystals.Element element : Crystals.ELEMENTS) {
             String color = "crystals/" + element.name();
             ClientColorCompat.queueDynamic(() -> ClientColors.current().get(color),

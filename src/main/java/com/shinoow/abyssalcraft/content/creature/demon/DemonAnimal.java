@@ -48,7 +48,7 @@ public class DemonAnimal extends ACMob {
     public void tick() {
         super.tick();
         if (isOnFire() && fireEnabled()) canBurn = true;
-        if (canBurn && isInWaterRainOrBubble()) canBurn = false;
+        if (canBurn && isInWaterOrRain()) canBurn = false;
         if (!level().isClientSide() && fireEnabled()) {
             if (!canBurn && hasFlammableBlock()) canBurn = true;
             if (canBurn) spreadFire();

@@ -10,6 +10,7 @@ import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -160,7 +161,7 @@ public final class ChagarothBoss extends BossMob {
                 passenger.absMoveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
                 MobSpawnCompat.finalizeSpawn(server, passenger, MobSpawnType.SPAWNER);
                 server.addFreshEntity(passenger);
-                passenger.startRiding(slug, true);
+                EntityCompat.mount(passenger, slug);
             }
         }
     }

@@ -21,7 +21,13 @@ public final class SpellbookMenu extends ContainerMenuBase {
     public static final int INPUT_SLOTS = 6;
     private static final int RESULT_SLOT = 6;
 
-    private final SimpleContainer inputs = new SimpleContainer(INPUT_SLOTS);
+    private final SimpleContainer inputs = new SimpleContainer(INPUT_SLOTS) {
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            refreshResult();
+        }
+    };
     private final SimpleContainer result = new SimpleContainer(1);
     private final InteractionHand hand;
     private final ItemStack book;
@@ -33,7 +39,6 @@ public final class SpellbookMenu extends ContainerMenuBase {
         this.hand = hand;
         this.book = book;
         this.user = inventory.player;
-        inputs.addListener(container -> refreshResult());
 
         addSlot(new Slot(inputs, 0, 51, 73) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof ScrollItem; }

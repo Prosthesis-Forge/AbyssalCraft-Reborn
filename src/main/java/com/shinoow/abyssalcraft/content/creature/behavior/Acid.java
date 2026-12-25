@@ -34,7 +34,7 @@ public final class Acid {
     /** Burns a creature and wears its armor off. A raised shield takes the acid in its place, if the config allows it. */
     public static void burn(LivingEntity victim, DamageSource acid, float damage, int corrosion) {
         if (damage <= 0.0F) return;
-        if (victim.isDamageSourceBlocked(acid)) {
+        if (DamageCompat.isBlocked(victim, acid)) {
             if (ACConfig.shieldsBlockAcid.get()) {
                 DurabilityCompat.damageHeld(victim.getUseItem(), corrosion * 3 / 2, victim, victim.getUsedItemHand());
                 return;

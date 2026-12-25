@@ -20,8 +20,10 @@ import com.shinoow.abyssalcraft.core.recipe.CountedIngredient;
 import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -68,7 +70,7 @@ public final class MachineSelfTest {
             new CountedIngredient(Ingredient.of(Items.REDSTONE), 3),
             new CountedIngredient(Ingredient.of(Items.GLOWSTONE_DUST), 4),
             new CountedIngredient(Ingredient.of(Items.PRISMARINE_CRYSTALS), 5)),
-            new ItemStack(Items.DIAMOND));
+            RecipeResult.of(new ItemStack(Items.DIAMOND)));
         require(materialization.inputs().size() == 5, "materialization five-input shape failed");
 
         TestMaterializer materializer = new TestMaterializer();
@@ -90,7 +92,7 @@ public final class MachineSelfTest {
             // What a tool is depends on a tag, and there are no tags yet.
             if (machine.fuels() == null) continue;
             Item fuel = machine.fuels().examples().get(0).getItem();
-            Inventory inventory = new Inventory(null);
+            Inventory inventory = InventoryCompat.empty();
             inventory.setItem(9, new ItemStack(fuel));
             TestMachine block = new TestMachine(machine);
             MachineMenu menu = new MachineMenu(machine, 1, inventory, block, new MenuValues(MachineBlockEntity.DATA_COUNT));
@@ -99,7 +101,7 @@ public final class MachineSelfTest {
                 machine.id() + " does not take its fuel by shift-click");
         }
 
-        Inventory materializerInventory = new Inventory(null);
+        Inventory materializerInventory = InventoryCompat.empty();
         materializerInventory.setItem(9, new ItemStack(CrystalBagItems.SMALL.get()));
         materializerInventory.setItem(10, new ItemStack(BookItems.NECRONOMICON.get()));
         TestMaterializer materializer = new TestMaterializer();
@@ -111,8 +113,8 @@ public final class MachineSelfTest {
             && materializer.getItem(MaterializerBlockEntity.SLOT_BOOK).is(BookItems.NECRONOMICON.get()),
             "materializer shift-click did not route the Necronomicon");
 
-        Inventory bagInventory = new Inventory(null);
-        bagInventory.selected = 0;
+        Inventory bagInventory = InventoryCompat.empty();
+        InventoryCompat.select(bagInventory, 0);
         bagInventory.setItem(0, new ItemStack(CrystalBagItems.SMALL.get()));
         bagInventory.setItem(9, new ItemStack(Crystals.element("carbon").crystal().get()));
         SimpleContainer bagContents = new SimpleContainer(18);

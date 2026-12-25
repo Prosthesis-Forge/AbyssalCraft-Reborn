@@ -1,19 +1,25 @@
 package com.shinoow.abyssalcraft.platform.machine;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.material.Fluid;
+
+//? if >=26.1 {
+/*import net.minecraft.world.item.ItemStackTemplate;
+*///?}
 
 //? if forge {
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
 //?} else {
-/*import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+/*import net.neoforged.neoforge.fluids.FluidStack;
+*///?}
+
+//? if >=26.1 {
+/*import net.neoforged.neoforge.transfer.fluid.FluidUtil;
+*///?} else if >=1.21 {
+/*import net.neoforged.neoforge.fluids.FluidUtil;
 *///?}
 
 public final class MachineItemCompat {
@@ -22,51 +28,25 @@ public final class MachineItemCompat {
 
     /** What is left of an item after a recipe has used it. */
     public static ItemStack craftingRemainder(ItemStack consumed) {
-        return consumed.hasCraftingRemainingItem() ? consumed.getCraftingRemainingItem() : ItemStack.EMPTY;
-    }
-
-    public static int fluidAmount(ItemStack stack, ResourceLocation fluidId) {
-        if (stack.isEmpty()) {
-            return 0;
-        }
-        //? if forge {
-        IFluidHandlerItem handler = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).orElse(null);
-        //?} else {
-        /*IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
-        *///?}
-        if (handler == null) {
-            return bucketAmount(stack, fluidId);
-        }
-        int amount = 0;
-        for (int tank = 0; tank < handler.getTanks(); tank++) {
-            if (fluidId.equals(BuiltInRegistries.FLUID.getKey(handler.getFluidInTank(tank).getFluid()))) {
-                amount += handler.getFluidInTank(tank).getAmount();
-            }
-        }
-        if (amount > 0) {
-            return amount;
-        }
-        return bucketAmount(stack, fluidId);
-    }
-
-    private static int bucketAmount(ItemStack stack, ResourceLocation fluidId) {
-        if (!(stack.getItem() instanceof BucketItem bucket)) {
-            return 0;
-        }
-        //? if >=1.21 {
-        /*Fluid fluid = bucket.content;
+        //? if >=26.1 {
+        /*ItemStackTemplate left = consumed.getItem().getCraftingRemainder(consumed);
+        return left == null ? ItemStack.EMPTY : left.create();
         *///?} else {
-        Fluid fluid = bucket.getFluid();
+        return consumed.hasCraftingRemainingItem() ? consumed.getCraftingRemainingItem() : ItemStack.EMPTY;
         //?}
-        return fluidId.equals(BuiltInRegistries.FLUID.getKey(fluid)) ? 1000 : 0;
     }
 
-    public static boolean is(ItemStack stack, String id) {
-        ResourceLocation key = ACRef.parse(id);
-        if (!BuiltInRegistries.ITEM.containsKey(key)) {
-            return false;
+    /** How much of a fluid is in one item of the stack, in thousandths of a bucket. */
+    public static int fluidAmount(ItemStack stack, ResourceLocation fluid) {
+        if (stack.isEmpty()) return 0;
+        if (stack.getItem() instanceof BucketItem bucket) {
+            return fluid.equals(BuiltInRegistries.FLUID.getKey(/*? if >=1.21 {*//*bucket.content*//*?} else {*/bucket.getFluid()/*?}*/)) ? 1000 : 0;
         }
-        Item item = BuiltInRegistries.ITEM.get(key);
-        return stack.is(item);
+        //? if >=26.1 {
+        /*FluidStack content = FluidUtil.getFirstStackContained(stack);
+        *///?} else {
+        FluidStack content = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
+        //?}
+        return fluid.equals(BuiltInRegistries.FLUID.getKey(content.getFluid())) ? content.getAmount() : 0;
     }
 }

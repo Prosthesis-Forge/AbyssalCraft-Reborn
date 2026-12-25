@@ -13,6 +13,7 @@
   "gui.abyssalcraft.spirit_tablet.route": "Путь: %1$s точек, %2$s",
   "gui.abyssalcraft.spirit_tablet.no_route": "Путь: нет",
   "key.categories.abyssalcraft": "AbyssalCraft",
+  "key.category.abyssalcraft.keys": "AbyssalCraft",
   "key.abyssalcraft.staff_mode": "Сменить режим Посоха Привратника",
   "key.abyssalcraft.use_cage": "Использовать межпространственную клетку",
   "key.abyssalcraft.spirit_tablet_mode": "Сменить режим Скрижали духов",

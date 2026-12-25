@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.core.registry;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 
@@ -43,6 +44,11 @@ public final class ModSounds {
         for (String id : IDS) {
             EVENTS.put(id, SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(ACRef.id(id))));
         }
+    }
+
+    /** A sound of the game itself, by its id such as {@code entity.item.break}. */
+    public static SoundEvent vanilla(String id) {
+        return BuiltInRegistries.SOUND_EVENT.get(ACRef.vanilla(id));
     }
 
     /** Resolve a registered {@link SoundEvent} by its id. Id must be in {@link #IDS}. */

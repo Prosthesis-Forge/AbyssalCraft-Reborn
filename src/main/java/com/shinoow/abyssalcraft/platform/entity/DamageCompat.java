@@ -2,10 +2,13 @@ package com.shinoow.abyssalcraft.platform.entity;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 
 //? if >=26.1 {
 /*import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.phys.Vec3;
 *///?}
 
 /** Damage whose outcome matters. Where it does not, {@code Entity.hurt} is the same on all versions. */
@@ -19,6 +22,17 @@ public final class DamageCompat {
         /*return victim.level() instanceof ServerLevel level && victim.hurtServer(level, source, amount);
         *///?} else {
         return !victim.level().isClientSide() && victim.hurt(source, amount);
+        //?}
+    }
+
+    /** Whether a raised shield stops the damage. */
+    public static boolean isBlocked(LivingEntity victim, DamageSource source) {
+        //? if >=26.1 {
+        /*Vec3 origin = source.getSourcePosition();
+        return origin != null && victim.isBlocking() && !source.is(DamageTypeTags.BYPASSES_SHIELD)
+            && origin.subtract(victim.position()).dot(Vec3.directionFromRotation(0.0F, victim.getYHeadRot())) > 0.0D;
+        *///?} else {
+        return victim.isDamageSourceBlocked(source);
         //?}
     }
 

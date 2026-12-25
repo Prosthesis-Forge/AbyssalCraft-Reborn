@@ -49,7 +49,7 @@ public final class Fuels {
     /** One of every item that burns, and a bucket of the fluid. */
     public List<ItemStack> examples() {
         Stream<Item> bucket = fluid == null ? Stream.empty() : Stream.of(BuiltInRegistries.FLUID.get(fluid).getBucket());
-        return Stream.concat(ticks.keySet().stream().map(BuiltInRegistries.ITEM::get), bucket).map(ItemStack::new).toList();
+        return Stream.concat(ticks.keySet().stream().map(id -> BuiltInRegistries.ITEM.get(id)), bucket).map(ItemStack::new).toList();
     }
 
     private Map<Item, Integer> byItem() {

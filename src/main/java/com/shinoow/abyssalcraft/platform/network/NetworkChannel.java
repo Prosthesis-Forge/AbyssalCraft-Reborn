@@ -27,6 +27,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 *///?}
+//? if >=26.1 {
+/*import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+*///?}
 
 /**
  * The mod's network channel. All messages travel in one envelope, so that a message is the same class on every
@@ -197,7 +200,7 @@ public final class NetworkChannel {
     }
 
     public void sendToServer(ACPacket msg) {
-        PacketDistributor.sendToServer(new Envelope(idOf(msg), encodeBody(msg)));
+        /^? if >=26.1 {^//^ClientPacketDistributor^//^?} else {^/PacketDistributor/^?}^/.sendToServer(new Envelope(idOf(msg), encodeBody(msg)));
     }
 
     public void sendToPlayer(ServerPlayer target, ACPacket msg) {

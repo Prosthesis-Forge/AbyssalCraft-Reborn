@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.core.menu;
 
+import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
@@ -62,7 +63,7 @@ public abstract class ContainerMenuBase extends AbstractContainerMenu {
 
     /** Adds the player's inventory to the menu of the item in this hand. */
     protected void addPlayerInventory(Inventory inventory, int y, InteractionHand hand) {
-        heldSlot = hand == InteractionHand.MAIN_HAND ? inventory.selected : Inventory.SLOT_OFFHAND;
+        heldSlot = hand == InteractionHand.MAIN_HAND ? InventoryCompat.selected(inventory) : Inventory.SLOT_OFFHAND;
         addPlayerInventory(inventory, y);
     }
 

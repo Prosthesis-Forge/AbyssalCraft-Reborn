@@ -5,10 +5,12 @@ import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.energy.IEnergyManipulator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 /** Energy that is gone. */
@@ -19,7 +21,7 @@ final class EnergyLoss {
     private EnergyLoss() {}
 
     private static Stream<ItemStack> chargedItems(Player player) {
-        return player.getInventory().items.stream()
+        return IntStream.range(0, Inventory.INVENTORY_SIZE).mapToObj(player.getInventory()::getItem)
             .filter(stack -> stack.getItem() instanceof IEnergyContainerItem item && item.getContainedEnergy(stack) > 0);
     }
 

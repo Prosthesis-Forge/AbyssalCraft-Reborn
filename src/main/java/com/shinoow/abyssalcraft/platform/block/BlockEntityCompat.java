@@ -41,13 +41,18 @@ import net.minecraft.world.WorldlyContainer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
-import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 *///?}
+
 //? if >=26.1 {
 /*import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
+*///?} else if >=1.21 {
+/*import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 *///?}
 
 /** A block entity that saves through {@link DataWriter} and offers its inventory, if it has sides, to the pipes of any mod. */
@@ -193,14 +198,20 @@ public abstract class BlockEntityCompat extends BlockEntity {
     /*public static void attach(IEventBus modBus) {
         modBus.addListener((RegisterCapabilitiesEvent event) -> BuiltInRegistries.BLOCK_ENTITY_TYPE.entrySet().forEach(entry -> {
             if (ACRef.of(entry.getKey()).getNamespace().equals(ModInfo.MOD_ID)) {
-                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, entry.getValue(), BlockEntityCompat::items);
+                event.registerBlockEntity(Capabilities./^? if >=26.1 {^//^Item^//^?} else {^/ItemHandler/^?}^/.BLOCK, entry.getValue(), BlockEntityCompat::items);
             }
         }));
     }
 
+    //? if >=26.1 {
+    /^private static ResourceHandler<ItemResource> items(BlockEntity blockEntity, Direction side) {
+        return blockEntity instanceof WorldlyContainer inventory ? new WorldlyContainerWrapper(inventory, side) : null;
+    }
+    ^///?} else {
     private static IItemHandler items(BlockEntity blockEntity, Direction side) {
         if (!(blockEntity instanceof WorldlyContainer inventory)) return null;
         return side == null ? new InvWrapper(inventory) : new SidedInvWrapper(inventory, side);
     }
+    //?}
     *///?}
 }

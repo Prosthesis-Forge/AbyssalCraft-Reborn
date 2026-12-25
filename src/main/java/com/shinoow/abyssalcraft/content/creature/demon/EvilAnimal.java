@@ -55,7 +55,7 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     @Override
     public void afterBlow(Entity target) {
         if (kind == AnimalKind.SHEEP && target instanceof Player player && !player.isAlive()) {
-            setKilledPlayer(player.getUUID(), player.getGameProfile().getName());
+            setKilledPlayer(player.getUUID(), player.getScoreboardName());
             syncKilledPlayer();
         }
     }

@@ -11,6 +11,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.WitherSkullCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
@@ -243,7 +244,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
     }
 
     private boolean isRival(Mob mob) {
-        return mob != this && mob.isAlive() && mob.getType().is(RIVALS)
+        return mob != this && mob.isAlive() && EntityTypeCompat.is(mob.getType(), RIVALS)
             && !(mob instanceof JzaharBoss other && other.tickCount > tickCount);
     }
 

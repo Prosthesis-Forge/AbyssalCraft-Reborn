@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.platform.dev.LevelDevCompat;
+import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -62,7 +63,7 @@ final class StructureGallery {
             });
         });
         List<Gallery.Picture> pictures = new ArrayList<>();
-        RegistryCompat.registry(server.overworld(), Registries.STRUCTURE).holders()
+        RegistryCompat.entries(RegistryCompat.registry(server.overworld(), Registries.STRUCTURE))
             .filter(structure -> ACRef.of(structure.key()).getNamespace().equals(ModInfo.MOD_ID))
             .sorted(Comparator.comparing(structure -> ACRef.of(structure.key())))
             .forEach(structure -> add(pictures, ACRef.of(structure.key()), TRAVEL, () -> visit(server, structure)));
@@ -150,6 +151,8 @@ final class StructureGallery {
         double distance = Math.min(LARGEST, Math.sqrt(size.distSqr(Vec3i.ZERO)) * 0.85D + 3.0D);
         Vec3 view = Vec3.directionFromRotation(pitch, 35.0F).scale(distance);
         Vec3 middle = Vec3.atCenterOf(shown.getCenter()).subtract(view);
-        player.teleportTo(level, middle.x, middle.y - player.getEyeHeight(), middle.z, 35.0F, pitch);
+        player.setYRot(35.0F);
+        player.setXRot(pitch);
+        TeleportCompat.teleport(player, level, middle.x, middle.y - player.getEyeHeight(), middle.z);
     }
 }

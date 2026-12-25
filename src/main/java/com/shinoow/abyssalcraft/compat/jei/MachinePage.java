@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.compat.jei;
 import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
@@ -50,7 +49,7 @@ final class MachinePage extends Page<MachineRecipe> {
 
     @Override
     List<MachineRecipe> recipes(Level level) {
-        return DataRecipeCompat.allOfType(level, machine.recipes().type());
+        return machine.recipes().all(level);
     }
 
     @Override

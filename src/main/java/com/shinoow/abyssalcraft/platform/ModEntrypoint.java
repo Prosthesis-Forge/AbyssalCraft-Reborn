@@ -32,10 +32,12 @@ import com.shinoow.abyssalcraft.platform.dev.WorldgenServerValidationCompat;
 import com.shinoow.abyssalcraft.platform.equipment.EnchantmentCompat;
 import com.shinoow.abyssalcraft.platform.equipment.client.ArmorClientCompat;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
+import com.shinoow.abyssalcraft.platform.fluid.client.FluidRenderCompat;
 import com.shinoow.abyssalcraft.platform.hooks.GameHooksCompat;
 import com.shinoow.abyssalcraft.platform.knowledge.PlayerDataCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import com.shinoow.abyssalcraft.platform.ritual.RitualTaskCompat;
 import com.shinoow.abyssalcraft.platform.world.DimensionLoadingCompat;
 import com.shinoow.abyssalcraft.platform.world.content.DarklandsWorldgenCompat;
@@ -63,6 +65,7 @@ public final class ModEntrypoint {
         ACConfig.register();
         LifecycleCompat.onConfigRead(modBus, ACConfig::onRead);
         ModFluids.bootstrap();
+        ModFluid.register(modBus);
         ModRegistries.ALL.forEach(registrar -> registrar.attach(modBus));
         AbyssalCraft.init();
         LifecycleCompat.onSetup(modBus, AbyssalCraft::setup);
@@ -77,6 +80,7 @@ public final class ModEntrypoint {
         EntityAttributeCompat.attach(modBus);
         SpawnPlacementCompat.attach(modBus);
         ACNetwork.bootstrap(modBus);
+        RecipeKind.attach();
         PlayerDataCompat.bootstrap(modBus);
         EnchantmentCompat.attach(modBus);
         GameHooksCompat.attach();
@@ -99,6 +103,7 @@ public final class ModEntrypoint {
             DimensionEffectsCompat.attach(modBus, ACDimensionEffects::register);
             ParticleCompat.attach(modBus, AbyssalCraftClient::registerParticles);
             LineRenderCompat.attach(modBus);
+            FluidRenderCompat.attach(modBus);
             ClientHooksCompat.attach(modBus);
         }
     }

@@ -12,17 +12,22 @@ stonecutter parameters {
 
     // Classes that a later version only renamed or moved keep their older name in src/. Name whole classes here:
     // the replacement also runs backwards, when an older version becomes the active node.
-    replacements.string(current.parsed >= "1.21") {
-        replace("software.bernie.geckolib.core.animatable.GeoAnimatable", "software.bernie.geckolib.animatable.GeoAnimatable")
-        replace("software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache",
-            "software.bernie.geckolib.animatable.instance.AnimatableInstanceCache")
-        replace("software.bernie.geckolib.core.animation.AnimatableManager", "software.bernie.geckolib.animation.AnimatableManager")
-        replace("software.bernie.geckolib.core.animation.AnimationState", "software.bernie.geckolib.animation.AnimationState")
+
+    // GeckoLib moved its classes twice: in version 4.5, which 1.21.1 uses, and in version 5, which 26.1 uses.
+    val movedOnce = current.parsed >= "1.21" && current.parsed < "26.1"
+    val geckoLib = listOf(
+        Triple("core.animatable.GeoAnimatable", "animatable.GeoAnimatable", "animatable.GeoAnimatable"),
+        Triple("core.animatable.instance.AnimatableInstanceCache", "animatable.instance.AnimatableInstanceCache", "animatable.instance.AnimatableInstanceCache"),
+        Triple("core.animation.AnimatableManager", "animation.AnimatableManager", "animatable.manager.AnimatableManager"),
+        Triple("core.animation.AnimationController", "animation.AnimationController", "animation.AnimationController"),
+        Triple("core.animation.RawAnimation", "animation.RawAnimation", "animation.RawAnimation"),
+        Triple("core.object.PlayState", "animation.PlayState", "animation.object.PlayState"),
+    )
+    replacements.string(movedOnce) {
+        geckoLib.forEach { (first, second, _) -> replace("software.bernie.geckolib.$first;", "software.bernie.geckolib.$second;") }
         replace("software.bernie.geckolib.core.animation.Animation;", "software.bernie.geckolib.animation.Animation;")
-        replace("software.bernie.geckolib.core.animation.AnimationController", "software.bernie.geckolib.animation.AnimationController")
-        replace("software.bernie.geckolib.core.animation.RawAnimation", "software.bernie.geckolib.animation.RawAnimation")
-        replace("software.bernie.geckolib.core.object.PlayState", "software.bernie.geckolib.animation.PlayState")
-        replace("software.bernie.geckolib.core.object.Color", "software.bernie.geckolib.util.Color")
+        replace("software.bernie.geckolib.core.animation.AnimationState;", "software.bernie.geckolib.animation.AnimationState;")
+        replace("software.bernie.geckolib.core.object.Color;", "software.bernie.geckolib.util.Color;")
     }
     replacements.string(current.parsed >= "26.1") {
         replace("ResourceLocation", "Identifier")
@@ -32,10 +37,13 @@ stonecutter parameters {
         replace("UseAnim getUseAnimation", "ItemUseAnimation getUseAnimation")
         listOf("BOW", "DRINK", "NONE").forEach { replace("UseAnim.$it", "ItemUseAnimation.$it") }
         replace("noCollission()", "noCollision()")
+        replace("SnowyDirtBlock", "SnowyBlock")
+        replace("ClickType", "ContainerInput")
+        replace("RecipeIngredientRole.CATALYST", "RecipeIngredientRole.CRAFTING_STATION")
         mapOf("CONFUSION" to "NAUSEA", "DAMAGE_BOOST" to "STRENGTH", "DAMAGE_RESISTANCE" to "RESISTANCE", "DIG_SLOWDOWN" to "MINING_FATIGUE",
             "DIG_SPEED" to "HASTE", "JUMP" to "JUMP_BOOST", "MOVEMENT_SLOWDOWN" to "SLOWNESS", "MOVEMENT_SPEED" to "SPEED")
             .forEach { (from, to) -> replace("MobEffects.$from", "MobEffects.$to") }
-        listOf("BLOCK", "ENCHANTMENT", "ENTITY_TYPE", "FLUID", "ITEM", "MOB_EFFECT")
+        listOf("BLOCK", "ENCHANTMENT", "ENTITY_TYPE", "FLUID", "ITEM", "MOB_EFFECT", "SOUND_EVENT")
             .forEach { replace("BuiltInRegistries.$it.get(", "BuiltInRegistries.$it.getValue(") }
         replace("absMoveTo(", "absSnapTo(")
         replace("TagParser.parseTag(", "TagParser.parseCompoundFully(")
@@ -57,5 +65,13 @@ stonecutter parameters {
         moved("net.minecraft.client.renderer", "net.minecraft.client.renderer", "rendertype.RenderType")
         moved("net.minecraft.world.level", "net.minecraft.world.level", "gamerules.GameRules")
         moved("net.minecraft", "net.minecraft.util", "Util")
+        val gecko = "software.bernie.geckolib"
+        moved("$gecko.animatable", "com.geckolib.animatable", "GeoEntity", "GeoItem", "SingletonGeoAnimatable")
+        moved("$gecko.animatable.client", "com.geckolib.animatable.client", "GeoRenderProvider")
+        geckoLib.forEach { (first, second, third) -> replace("$gecko.${if (movedOnce) second else first};", "com.geckolib.$third;") }
+        moved("$gecko.model", "com.geckolib.model", "GeoModel")
+        moved("$gecko.renderer", "com.geckolib.renderer", "GeoArmorRenderer", "GeoEntityRenderer", "GeoObjectRenderer", "base.GeoRenderer")
+        moved("$gecko.renderer.layer", "com.geckolib.renderer.layer", "GeoRenderLayer")
+        moved("$gecko.util", "com.geckolib.util", "GeckoLibUtil")
     }
 }

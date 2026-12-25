@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.world.Sight;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -73,7 +74,7 @@ public record Spell(String id, int book, int energy, ScrollType scroll, Target t
     private boolean aim(ServerPlayer caster, ScrollType quality) {
         if (target == Target.BLOCK) {
             return caster.pick(RANGE, 1.0F, true) instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
-                && caster.serverLevel().mayInteract(caster, hit.getBlockPos())
+                && ((ServerLevel) caster.level()).mayInteract(caster, hit.getBlockPos())
                 && effect.cast(new SpellCast(caster, quality, caster, hit));
         }
         LivingEntity seen = target == Target.SELF ? null : Sight.creature(caster, RANGE);
@@ -93,7 +94,7 @@ public record Spell(String id, int book, int energy, ScrollType scroll, Target t
         int flames = Math.max(1, (int) (way.length() * FLAMES_PER_BLOCK));
         for (int flame = 0; flame < flames; flame++) {
             Vec3 point = start.add(way.scale(flame / (double) flames));
-            caster.serverLevel().sendParticles(ParticleTypes.FLAME, point.x, point.y, point.z, 1, 0, 0, 0, 0);
+            ((ServerLevel) caster.level()).sendParticles(ParticleTypes.FLAME, point.x, point.y, point.z, 1, 0, 0, 0, 0);
         }
     }
 }

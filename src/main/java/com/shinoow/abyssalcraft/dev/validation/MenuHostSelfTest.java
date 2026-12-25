@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.content.transfer.TransferContent;
 import com.shinoow.abyssalcraft.content.transfer.TransferRoute;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -34,7 +35,7 @@ public final class MenuHostSelfTest {
 
     private static void testResearchLayout() {
         ResearchTableMenu menu = new ResearchTableMenu(ResearchTables.RESEARCH_TABLE_MENU.get(), 1,
-            new Inventory(null));
+            InventoryCompat.empty());
         require(menu.slots.size() == 36, "research table must expose only the player inventory");
         require(menu.slots.get(0).x == 8 && menu.slots.get(0).y == 156,
             "research table inventory did not move down by 72 pixels");
@@ -63,7 +64,7 @@ public final class MenuHostSelfTest {
         require(SpiritTabletStorage.ignoreSubtypes(tablet) && SpiritTabletStorage.matchComponents(tablet),
             "spirit tablet filter toggles did not persist");
 
-        Inventory offhandInventory = new Inventory(null);
+        Inventory offhandInventory = InventoryCompat.empty();
         SpiritTabletMenu offhandMenu = new SpiritTabletMenu(3, offhandInventory,
             new SimpleContainer(TransferRoute.Filter.SIZE), InteractionHand.OFF_HAND, tablet);
         require(offhandMenu.slots.size() == 41 && offhandMenu.ignoreSubtypes()

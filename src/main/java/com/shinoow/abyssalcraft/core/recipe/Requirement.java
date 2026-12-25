@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -84,8 +85,7 @@ public final class Requirement {
     /** Everything that fits, except for {@link #ANYTHING}. */
     public List<ItemStack> examples() {
         if (tag != null) {
-            return BuiltInRegistries.ITEM.getTag(tag).stream()
-                .flatMap(entries -> entries.stream()).map(entry -> new ItemStack(entry.value(), count)).toList();
+            return RegistryCompat.members(BuiltInRegistries.ITEM, tag).stream().map(item -> new ItemStack(item, count)).toList();
         }
         return items.stream().map(id -> new ItemStack(BuiltInRegistries.ITEM.get(id), count)).toList();
     }

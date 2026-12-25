@@ -47,7 +47,7 @@ layer 5b open living world and hand-held content
   content.creature      content.creature.. platform.creature
   content.plague        content.plague.. platform.plague
   content.food          content.food..
-  content.fluid         content.fluid.. platform.fluid
+  content.fluid         content.fluid.. platform.fluid..
   content.tablet        content.tablet..
   content.knowledge     content.knowledge..
 

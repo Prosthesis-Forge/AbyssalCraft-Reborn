@@ -40,7 +40,7 @@ public abstract class AbstractGhoul extends ModeledMob {
     }
 
     protected final void burnInSunlightWhenConfigured() {
-        if (ACConfig.ghouls_burn.get() && isSunBurnTick()) IgniteCompat.ignite(this, 8);
+        if (ACConfig.ghouls_burn.get() && isHitBySun()) IgniteCompat.ignite(this, 8);
     }
 
     @Override

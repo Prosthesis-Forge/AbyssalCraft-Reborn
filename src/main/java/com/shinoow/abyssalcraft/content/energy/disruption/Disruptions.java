@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
 import com.shinoow.abyssalcraft.core.world.Lightning;
+import com.shinoow.abyssalcraft.platform.creature.SpawnPool;
 import com.shinoow.abyssalcraft.platform.entity.FireballCompat;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -144,9 +146,9 @@ public final class Disruptions {
 
     /** Monsters of the biome, except for the lesser dreadbeast. */
     private static void randomMonsters(ServerLevel level, BlockPos pos, int count) {
-        var monsters = level.getBiome(pos).value().getMobSettings().getMobs(MobCategory.MONSTER);
+        Biome biome = level.getBiome(pos).value();
         for (int index = 0; index < count; index++) {
-            monsters.getRandom(level.getRandom()).map(entry -> entry.type)
+            SpawnPool.pick(biome, MobCategory.MONSTER, level.getRandom())
                 .filter(type -> type != CommonEntities.LESSER_DREADBEAST.get())
                 .ifPresent(type -> MobSpawnCompat.spawnNear(level, pos, type));
         }

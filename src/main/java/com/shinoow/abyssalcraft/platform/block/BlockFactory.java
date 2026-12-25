@@ -12,12 +12,20 @@ import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.material.MapColor;
+
+//? if >=26.1 {
+/*import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+*///?}
 
 //? if >=1.21 {
 /*import net.minecraft.util.ColorRGBA;
@@ -95,6 +103,15 @@ public final class BlockFactory {
         /*return new TransparentBlock(props) {};
         *///?} else {
         return new GlassBlock(props);
+        //?}
+    }
+
+    /** Leaves whose texture has its colour already. From 26.1 on some fall down, in the colour of the block. */
+    public static LeavesBlock leaves(BlockBehaviour.Properties props, MapColor color) {
+        //? if >=26.1 {
+        /*return new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFF000000 | color.col), props);
+        *///?} else {
+        return new LeavesBlock(props);
         //?}
     }
 

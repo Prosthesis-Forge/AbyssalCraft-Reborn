@@ -7,7 +7,8 @@ import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.ServerDataCompat;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
+import com.shinoow.abyssalcraft.platform.dev.LevelDevCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -16,8 +17,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -37,9 +36,9 @@ public final class ServerRuntimeDataFixture {
 
     public static void run(MinecraftServer server) {
         ServerLevel level = server.overworld();
-        for (RecipeType<? extends DataRecipeCompat> type : List.of(ModRecipes.CRYSTALLIZATION.type(), ModRecipes.TRANSMUTATION.type(),
-                ModRecipes.ENGRAVING.type(), ModRecipes.MATERIALIZATION.get(), ModRecipes.RENDING.get())) {
-            require(!DataRecipeCompat.entriesOfType(level, type).isEmpty(), "no recipes of the type " + type);
+        for (RecipeKind<?> kind : List.of(ModRecipes.CRYSTALLIZATION, ModRecipes.TRANSMUTATION, ModRecipes.ENGRAVING,
+                ModRecipes.MATERIALIZATION, ModRecipes.RENDING)) {
+            require(!kind.entries(level).isEmpty(), "no recipes of the kind " + kind.name());
         }
         runAnvilForging(level);
         for (String creature : new String[] {"ghoul", "chagaroth", "jzahar", "abyssalzombie"}) {
@@ -49,7 +48,7 @@ public final class ServerRuntimeDataFixture {
         runCreativeTabs(level);
         runChestLoot(level);
         for (String fuel : new String[] {"methane", "abyssalnite_ore", "abyssal_abyssalnite_ore", "dreadlands_abyssalnite_ore"}) {
-            require(AbstractFurnaceBlockEntity.isFuel(new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id(fuel)))), fuel + " does not burn");
+            require(LevelDevCompat.isFuel(level, new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id(fuel)))), fuel + " does not burn");
         }
         System.out.println("RR_SERVER_RUNTIME_DATA_OK");
     }

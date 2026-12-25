@@ -1,62 +1,49 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
-import com.shinoow.abyssalcraft.platform.ACRef;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
-import com.shinoow.abyssalcraft.platform.recipe.MachineRecipeSerializer;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipe;
+import com.shinoow.abyssalcraft.platform.recipe.IngredientCompat;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeResult;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
 
 import java.util.Optional;
-import java.util.function.Supplier;
 
 /** What a machine makes of one item, with a tool if the recipe asks for one. {@code experience} counts per item made. */
-public final class MachineRecipe extends DataRecipeCompat {
+public final class MachineRecipe extends DataRecipe {
 
     public static final int USUAL_TIME = 200;
 
-    /** The recipes of one sort of machine. */
-    public static final class Kind {
-
-        private final String name;
-        private final Supplier<RecipeType<MachineRecipe>> type;
-        private final Supplier<RecipeSerializer<MachineRecipe>> serializer;
-
-        Kind(String name) {
-            this.name = name;
-            this.type = ModRecipes.RECIPE_TYPES.register(name, () -> RecipeType.simple(ACRef.id(name)));
-            this.serializer = ModRecipes.RECIPE_SERIALIZERS.register(name, () -> new MachineRecipeSerializer(this));
-        }
-
-        public String name() {
-            return name;
-        }
-
-        public RecipeType<MachineRecipe> type() {
-            return type.get();
-        }
-    }
-
-    private final Kind kind;
     private final Ingredient input;
     private final Optional<Ingredient> tool;
-    private final ItemStack secondaryResult;
+    private final Optional<RecipeResult> secondaryResult;
     private final float experience;
     private final int time;
 
-    public MachineRecipe(Kind kind, Ingredient input, Optional<Ingredient> tool, ItemStack result,
-                         ItemStack secondaryResult, float experience, int time) {
-        super(result);
-        if (result.isEmpty()) throw new IllegalArgumentException("A recipe of a machine must have a result");
-        if (experience < 0.0F) throw new IllegalArgumentException("The experience must not be negative");
-        if (time <= 0) throw new IllegalArgumentException("The time must be positive");
-        this.kind = kind;
+    private MachineRecipe(RecipeKind<MachineRecipe> kind, Ingredient input, Optional<Ingredient> tool, RecipeResult result,
+                          Optional<RecipeResult> secondaryResult, float experience, int time) {
+        super(kind, result);
         this.input = input;
         this.tool = tool;
         this.secondaryResult = secondaryResult;
         this.experience = experience;
         this.time = time;
+    }
+
+    static MapCodec<MachineRecipe> codec(RecipeKind<MachineRecipe> kind) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
+            IngredientCompat.CODEC.fieldOf("input").forGetter(MachineRecipe::input),
+            IngredientCompat.CODEC.optionalFieldOf("tool").forGetter(MachineRecipe::tool),
+            RecipeResult.CODEC.fieldOf("result").forGetter(MachineRecipe::made),
+            RecipeResult.CODEC.optionalFieldOf("secondary_result").forGetter(recipe -> recipe.secondaryResult),
+            Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("experience", 0.0F).forGetter(MachineRecipe::experience),
+            ExtraCodecs.POSITIVE_INT.optionalFieldOf("time", USUAL_TIME).forGetter(MachineRecipe::time)
+        ).apply(instance, (input, tool, result, secondaryResult, experience, time) ->
+            new MachineRecipe(kind, input, tool, result, secondaryResult, experience, time)));
     }
 
     public Ingredient input() {
@@ -69,7 +56,7 @@ public final class MachineRecipe extends DataRecipeCompat {
 
     /** What the machine makes besides the result, or an empty stack. */
     public ItemStack secondaryResult() {
-        return secondaryResult;
+        return secondaryResult.map(RecipeResult::stack).orElse(ItemStack.EMPTY);
     }
 
     public float experience() {
@@ -82,15 +69,5 @@ public final class MachineRecipe extends DataRecipeCompat {
 
     public boolean matches(ItemStack stack, ItemStack helper) {
         return input.test(stack) && (tool.isEmpty() || tool.get().test(helper));
-    }
-
-    @Override
-    public RecipeType<?> getType() {
-        return kind.type.get();
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
-        return kind.serializer.get();
     }
 }

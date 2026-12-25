@@ -17,7 +17,7 @@ import net.minecraft.world.phys.BlockHitResult;
 record SpellCast(ServerPlayer caster, ScrollType scroll, LivingEntity target, BlockHitResult block) {
 
     ServerLevel level() {
-        return caster.serverLevel();
+        return ((ServerLevel) caster.level());
     }
 
     int quality() {

@@ -9,7 +9,7 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
-import net.minecraft.core.particles.ItemParticleOption;
+import com.shinoow.abyssalcraft.platform.world.ItemParticleCompat;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -69,7 +69,7 @@ public final class Breath {
         }
 
         private static ParticleOptions crumbs(String item) {
-            return new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id(item))));
+            return ItemParticleCompat.crumbs(new ItemStack(BuiltInRegistries.ITEM.get(ACRef.id(item))));
         }
     }
 

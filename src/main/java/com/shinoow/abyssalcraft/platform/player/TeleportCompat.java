@@ -10,7 +10,9 @@ import net.minecraft.world.level.portal.PortalInfo;
 import net.minecraftforge.common.util.ITeleporter;
 //?}
 
-//? if >=1.21 {
+//? if >=26.1 {
+/*import net.minecraft.world.level.portal.TeleportTransition;
+*///?} else if >=1.21 {
 /*import net.minecraft.world.level.portal.DimensionTransition;
 *///?}
 
@@ -37,7 +39,9 @@ public final class TeleportCompat {
         Vec3 pos = new Vec3(x, y, z);
         float yRot = entity.getYRot();
         float xRot = entity.getXRot();
-        //? if >=1.21 {
+        //? if >=26.1 {
+        /*return entity.teleport(new TeleportTransition(dest, pos, Vec3.ZERO, yRot, xRot, TeleportTransition.DO_NOTHING));
+        *///?} else if >=1.21 {
         /*return entity.changeDimension(new DimensionTransition(
             dest, pos, Vec3.ZERO, yRot, xRot, DimensionTransition.DO_NOTHING));
         *///?} else {

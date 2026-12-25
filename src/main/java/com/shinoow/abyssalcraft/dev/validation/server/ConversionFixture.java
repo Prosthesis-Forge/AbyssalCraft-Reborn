@@ -122,7 +122,7 @@ public final class ConversionFixture {
         ItemNameCompat.setCustomName(tag, Component.literal("Dinnerbone"));
         player.setItemInHand(InteractionHand.MAIN_HAND, tag);
         Mob cow = add(level, pos, AntiEntities.ANTI_COW.get());
-        player.interactOn(cow, InteractionHand.MAIN_HAND);
+        PlayerDevCompat.interact(player, cow);
         cow.discard();
         require("Enobrennid".equals(cow.getName().getString()), "an anti cow is called " + cow.getName().getString());
     }

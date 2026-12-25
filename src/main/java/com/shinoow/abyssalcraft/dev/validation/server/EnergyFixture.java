@@ -27,6 +27,7 @@ import com.shinoow.abyssalcraft.core.machine.TickingBlockEntity;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
+import com.shinoow.abyssalcraft.platform.dev.MenuDevCompat;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.FireballCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
@@ -54,8 +55,6 @@ import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerSynchronizer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
@@ -216,30 +215,11 @@ public final class EnergyFixture {
 
         container.setEnergy(container.getMaxEnergy());
         EnergyContainerMenu shown = new EnergyContainerMenu(1, player.getInventory(), null);
-        ((MenuProvider) container).createMenu(1, player.getInventory(), player).setSynchronizer(new Wire(shown));
+        MenuDevCompat.connect(((MenuProvider) container).createMenu(1, player.getInventory(), player), shown);
         require(container.getMaxEnergy() > Short.MAX_VALUE && shown.potentialEnergy() == container.getMaxEnergy()
             && shown.maxPotentialEnergy() == container.getMaxEnergy(),
             "a full container shows " + shown.potentialEnergy() + " of " + shown.maxPotentialEnergy());
         clear();
-    }
-
-    /** Carries the numbers of a menu the way the game does, with 16 bits each. */
-    private record Wire(AbstractContainerMenu receiver) implements ContainerSynchronizer {
-        @Override
-        public void sendInitialData(AbstractContainerMenu menu, NonNullList<ItemStack> items, ItemStack carried, int[] data) {
-            for (int index = 0; index < data.length; index++) receiver.setData(index, (short) data[index]);
-        }
-
-        @Override
-        public void sendSlotChange(AbstractContainerMenu menu, int slot, ItemStack stack) {}
-
-        @Override
-        public void sendCarriedChange(AbstractContainerMenu menu, ItemStack stack) {}
-
-        @Override
-        public void sendDataChange(AbstractContainerMenu menu, int index, int value) {
-            receiver.setData(index, (short) value);
-        }
     }
 
     /** The biome of the 4 x 4 x 4 blocks around a place. {@code getBiome} blurs the borders between them. */

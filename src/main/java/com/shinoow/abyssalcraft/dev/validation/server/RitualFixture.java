@@ -21,6 +21,7 @@ import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.dev.LevelDevCompat;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
@@ -177,7 +178,7 @@ public final class RitualFixture {
         cover(Biomes.PLAINS);
         LevelCompat.setWeather(level, 6000, false, false);
         hold("weather");
-        require(level.getLevelData().isRaining(), "it does not rain");
+        require(LevelDevCompat.isRaining(level), "it does not rain");
         LevelCompat.setWeather(level, 6000, false, false);
 
         change(Kind.CORRUPTION, Biomes.PLAINS, Blocks.STONE, BaseBlocks.DARKSTONE.get());

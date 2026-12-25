@@ -1,38 +1,34 @@
 package com.shinoow.abyssalcraft.core.recipe;
 
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.shinoow.abyssalcraft.platform.recipe.DataRecipe;
+import com.shinoow.abyssalcraft.platform.recipe.RecipeResult;
+import net.minecraft.util.ExtraCodecs;
 
 import java.util.List;
 
-public final class MaterializationRecipe extends DataRecipeCompat {
+/** What a materializer makes of up to five sorts of crystals from a bag. */
+public final class MaterializationRecipe extends DataRecipe {
+
+    private static final int MAX_INPUTS = 5;
+
+    static final MapCodec<MaterializationRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        ExtraCodecs.nonEmptyList(CountedIngredient.CODEC.listOf()).fieldOf("inputs").forGetter(MaterializationRecipe::inputs),
+        RecipeResult.CODEC.fieldOf("result").forGetter(MaterializationRecipe::made)
+    ).apply(instance, MaterializationRecipe::new));
 
     private final List<CountedIngredient> inputs;
 
-    public MaterializationRecipe(List<CountedIngredient> inputs, ItemStack result) {
-        super(result);
-        if (inputs == null || inputs.isEmpty() || inputs.size() > 5) {
-            throw new IllegalArgumentException("Materialization recipes require between one and five inputs");
-        }
-        if (result.isEmpty()) {
-            throw new IllegalArgumentException("Materialization result must not be empty");
+    public MaterializationRecipe(List<CountedIngredient> inputs, RecipeResult result) {
+        super(ModRecipes.MATERIALIZATION, result);
+        if (inputs.size() > MAX_INPUTS) {
+            throw new IllegalArgumentException("A materializer takes at most " + MAX_INPUTS + " sorts of crystals");
         }
         this.inputs = List.copyOf(inputs);
     }
 
     public List<CountedIngredient> inputs() {
         return inputs;
-    }
-
-    @Override
-    public RecipeType<?> getType() {
-        return ModRecipes.MATERIALIZATION.get();
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
-        return ModRecipes.MATERIALIZATION_SERIALIZER.get();
     }
 }

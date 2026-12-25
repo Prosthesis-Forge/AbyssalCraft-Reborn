@@ -56,6 +56,6 @@ public final class ACArmorVisuals {
     }
 
     public static boolean hasVisual(ItemStack stack, ArmorCompat.Visual visual) {
-        return stack.getItem() instanceof ArmorCompat.VisualArmorItem item && item.visual() == visual;
+        return stack.getItem() instanceof ArmorCompat.Piece item && item.visual() == visual;
     }
 }

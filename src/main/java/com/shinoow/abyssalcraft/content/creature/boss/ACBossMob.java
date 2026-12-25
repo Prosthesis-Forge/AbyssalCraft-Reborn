@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
 import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -24,8 +25,7 @@ public abstract class ACBossMob extends ModeledMob {
 
     protected ACBossMob(EntityType<? extends Monster> type, Level level) {
         super(type, level);
-        this.bossEvent = (ServerBossEvent) new ServerBossEvent(
-                getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS).setDarkenScreen(true);
+        bossEvent = EntityCompat.bossBar(getDisplayName());
     }
 
     @Override

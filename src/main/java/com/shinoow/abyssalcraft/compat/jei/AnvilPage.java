@@ -2,7 +2,6 @@ package com.shinoow.abyssalcraft.compat.jei;
 
 import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.core.recipe.ModRecipes;
-import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -24,7 +23,7 @@ final class AnvilPage extends Page<AnvilForgingRecipe> {
 
     @Override
     List<AnvilForgingRecipe> recipes(Level level) {
-        return DataRecipeCompat.allOfType(level, ModRecipes.ANVIL_FORGING.get());
+        return ModRecipes.ANVIL_FORGING.all(level);
     }
 
     @Override

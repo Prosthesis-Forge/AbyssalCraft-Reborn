@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.ItemEntityCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -64,7 +65,7 @@ public final class SpiritItem extends ItemEntityCompat {
     }
 
     private void drop(ItemStack rest) {
-        if (!rest.isEmpty()) spawnAtLocation(rest.copy());
+        if (!rest.isEmpty()) EntityCompat.drop(this, rest.copy());
         discard();
     }
 

@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.core.client.font;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +21,6 @@ public final class AkloFont {
         String path = id.getPath().substring(id.getPath().lastIndexOf('/') + 1);
         String words = Arrays.stream(path.split("_")).filter(word -> !word.isEmpty())
             .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1)).collect(Collectors.joining(" "));
-        return Component.literal(words).withStyle(style -> style.withFont(FONT));
+        return Component.literal(words).withStyle(style -> ScreenCompat.withFont(style, FONT));
     }
 }

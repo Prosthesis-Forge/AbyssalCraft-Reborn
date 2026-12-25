@@ -13,6 +13,7 @@
   "gui.abyssalcraft.spirit_tablet.route": "経路：%2$sの%1$s地点",
   "gui.abyssalcraft.spirit_tablet.no_route": "経路：なし",
   "key.categories.abyssalcraft": "アビサルクラフト",
+  "key.category.abyssalcraft.keys": "アビサルクラフト",
   "key.abyssalcraft.staff_mode": "ゲートキーパーの杖のモード切替",
   "key.abyssalcraft.use_cage": "次元間ケージを使用",
   "key.abyssalcraft.spirit_tablet_mode": "スピリットタブレットのモード切替",

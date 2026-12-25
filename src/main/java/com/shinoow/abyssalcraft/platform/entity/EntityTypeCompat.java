@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.platform.entity;
 
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -26,6 +27,11 @@ public final class EntityTypeCompat {
         *///?} else {
         return registrar.register(id, () -> builder.build(id));
         //?}
+    }
+
+    /** Whether the type has the tag. */
+    public static boolean is(EntityType<?> type, TagKey<EntityType<?>> tag) {
+        return type.builtInRegistryHolder().is(tag);
     }
 
     /** A monster, which leaves a peaceful world. */

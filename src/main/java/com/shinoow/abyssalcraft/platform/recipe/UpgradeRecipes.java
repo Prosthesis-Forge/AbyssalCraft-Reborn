@@ -9,22 +9,26 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import java.util.List;
 
 //? if forge {
 import com.google.gson.JsonObject;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 //?} else {
-/*import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+/*import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.item.crafting.CraftingInput;
+*///?}
+
+//? if >=26.1 {
+/*import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Recipe;
+*///?} else if >=1.21 {
+/*import net.minecraft.core.HolderLookup;
 *///?}
 
 /**
@@ -36,18 +40,83 @@ public final class UpgradeRecipes {
 
     private UpgradeRecipes() {}
 
-    public static RecipeSerializer<Shaped> shaped() {
-        return new Serializer<>(RecipeSerializer.SHAPED_RECIPE, Shaped::new, recipe -> recipe.upgraded);
+    //? if >=26.1 {
+    /*// The recipes of the game keep their result and the ingredients to themselves, so those are read once more.
+    public static RecipeSerializer<ShapedRecipe> shaped() {
+        return RecipeKind.serializer(RecordCodecBuilder.<ShapedRecipe>mapCodec(instance -> instance.group(
+            ShapedRecipe.MAP_CODEC.forGetter(recipe -> recipe),
+            ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> ((Shaped) recipe).made),
+            IngredientCompat.CODEC.fieldOf("upgraded").forGetter(recipe -> ((Shaped) recipe).upgraded)
+        ).apply(instance, Shaped::new)));
     }
 
-    public static RecipeSerializer<Shapeless> shapeless() {
-        return new Serializer<>(RecipeSerializer.SHAPELESS_RECIPE, Shapeless::new, recipe -> recipe.upgraded);
+    public static RecipeSerializer<ShapelessRecipe> shapeless() {
+        return RecipeKind.serializer(RecordCodecBuilder.<ShapelessRecipe>mapCodec(instance -> instance.group(
+            ShapelessRecipe.MAP_CODEC.forGetter(recipe -> recipe),
+            ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> ((Shapeless) recipe).made),
+            IngredientCompat.CODEC.listOf(1, 9).fieldOf("ingredients").forGetter(recipe -> ((Shapeless) recipe).parts),
+            IngredientCompat.CODEC.fieldOf("upgraded").forGetter(recipe -> ((Shapeless) recipe).upgraded)
+        ).apply(instance, Shapeless::new)));
+    }
+    *///?} else if >=1.21 {
+    /*public static RecipeSerializer<ShapedRecipe> shaped() {
+        return RecipeKind.serializer(RecordCodecBuilder.<ShapedRecipe>mapCodec(instance -> instance.group(
+            RecipeSerializer.SHAPED_RECIPE.codec().forGetter(recipe -> recipe),
+            IngredientCompat.CODEC.fieldOf("upgraded").forGetter(recipe -> ((Shaped) recipe).upgraded)
+        ).apply(instance, Shaped::new)));
     }
 
-    public static final class Shaped extends ShapedRecipe {
+    public static RecipeSerializer<ShapelessRecipe> shapeless() {
+        return RecipeKind.serializer(RecordCodecBuilder.<ShapelessRecipe>mapCodec(instance -> instance.group(
+            RecipeSerializer.SHAPELESS_RECIPE.codec().forGetter(recipe -> recipe),
+            IngredientCompat.CODEC.fieldOf("upgraded").forGetter(recipe -> ((Shapeless) recipe).upgraded)
+        ).apply(instance, Shapeless::new)));
+    }
+    *///?} else {
+    public static RecipeSerializer<ShapedRecipe> shaped() {
+        return serializer(RecipeSerializer.SHAPED_RECIPE, Shaped::new, recipe -> ((Shaped) recipe).upgraded);
+    }
+
+    public static RecipeSerializer<ShapelessRecipe> shapeless() {
+        return serializer(RecipeSerializer.SHAPELESS_RECIPE, Shapeless::new, recipe -> ((Shapeless) recipe).upgraded);
+    }
+
+    private static <B extends CraftingRecipe> RecipeSerializer<B> serializer(
+            RecipeSerializer<B> base, BiFunction<B, Ingredient, B> recipe, Function<B, Ingredient> upgraded) {
+        return new RecipeSerializer<>() {
+            @Override
+            public B fromJson(ResourceLocation id, JsonObject json) {
+                return recipe.apply(base.fromJson(id, json), Ingredient.fromJson(json.get("upgraded")));
+            }
+
+            @Override
+            public B fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+                return recipe.apply(base.fromNetwork(id, buffer), Ingredient.fromNetwork(buffer));
+            }
+
+            @Override
+            public void toNetwork(FriendlyByteBuf buffer, B upgrade) {
+                base.toNetwork(buffer, upgrade);
+                upgraded.apply(upgrade).toNetwork(buffer);
+            }
+        };
+    }
+    //?}
+
+    private static final class Shaped extends ShapedRecipe {
 
         private final Ingredient upgraded;
 
+        //? if >=26.1 {
+        /*private final ItemStackTemplate made;
+
+        private Shaped(ShapedRecipe recipe, ItemStackTemplate made, Ingredient upgraded) {
+            super(new Recipe.CommonInfo(recipe.showNotification()),
+                new CraftingRecipe.CraftingBookInfo(recipe.category(), recipe.group()), recipe.pattern, made);
+            this.made = made;
+            this.upgraded = upgraded;
+        }
+        *///?} else {
         private Shaped(ShapedRecipe recipe, Ingredient upgraded) {
             //? if forge {
             super(recipe.getId(), recipe.getGroup(), recipe.category(), recipe.getWidth(), recipe.getHeight(),
@@ -57,29 +126,47 @@ public final class UpgradeRecipes {
             *///?}
             this.upgraded = upgraded;
         }
+        //?}
 
         @Override
-        public RecipeSerializer<?> getSerializer() {
+        public RecipeSerializer<ShapedRecipe> getSerializer() {
             return ModRecipes.SHAPED_UPGRADE.get();
         }
 
-        //? if forge {
-        @Override
-        public ItemStack assemble(CraftingContainer grid, RegistryAccess registries) {
-            return upgrade(upgraded, grid, super.assemble(grid, registries));
+        //? if >=26.1 {
+        /*@Override
+        public ItemStack assemble(CraftingInput grid) {
+            return upgrade(upgraded, grid.items(), super.assemble(grid));
         }
-        //?} else {
+        *///?} else if >=1.21 {
         /*@Override
         public ItemStack assemble(CraftingInput grid, HolderLookup.Provider registries) {
-            return upgrade(upgraded, grid, super.assemble(grid, registries));
+            return upgrade(upgraded, grid.items(), super.assemble(grid, registries));
         }
-        *///?}
+        *///?} else {
+        @Override
+        public ItemStack assemble(CraftingContainer grid, RegistryAccess registries) {
+            return upgrade(upgraded, grid.getItems(), super.assemble(grid, registries));
+        }
+        //?}
     }
 
-    public static final class Shapeless extends ShapelessRecipe {
+    private static final class Shapeless extends ShapelessRecipe {
 
         private final Ingredient upgraded;
 
+        //? if >=26.1 {
+        /*private final ItemStackTemplate made;
+        private final List<Ingredient> parts;
+
+        private Shapeless(ShapelessRecipe recipe, ItemStackTemplate made, List<Ingredient> parts, Ingredient upgraded) {
+            super(new Recipe.CommonInfo(recipe.showNotification()),
+                new CraftingRecipe.CraftingBookInfo(recipe.category(), recipe.group()), made, parts);
+            this.made = made;
+            this.parts = parts;
+            this.upgraded = upgraded;
+        }
+        *///?} else {
         private Shapeless(ShapelessRecipe recipe, Ingredient upgraded) {
             //? if forge {
             super(recipe.getId(), recipe.getGroup(), recipe.category(), recipe.getResultItem(null), recipe.getIngredients());
@@ -88,102 +175,33 @@ public final class UpgradeRecipes {
             *///?}
             this.upgraded = upgraded;
         }
+        //?}
 
         @Override
-        public RecipeSerializer<?> getSerializer() {
+        public RecipeSerializer<ShapelessRecipe> getSerializer() {
             return ModRecipes.SHAPELESS_UPGRADE.get();
         }
 
-        //? if forge {
-        @Override
-        public ItemStack assemble(CraftingContainer grid, RegistryAccess registries) {
-            return upgrade(upgraded, grid, super.assemble(grid, registries));
+        //? if >=26.1 {
+        /*@Override
+        public ItemStack assemble(CraftingInput grid) {
+            return upgrade(upgraded, grid.items(), super.assemble(grid));
         }
-        //?} else {
+        *///?} else if >=1.21 {
         /*@Override
         public ItemStack assemble(CraftingInput grid, HolderLookup.Provider registries) {
-            return upgrade(upgraded, grid, super.assemble(grid, registries));
+            return upgrade(upgraded, grid.items(), super.assemble(grid, registries));
         }
-        *///?}
+        *///?} else {
+        @Override
+        public ItemStack assemble(CraftingContainer grid, RegistryAccess registries) {
+            return upgrade(upgraded, grid.getItems(), super.assemble(grid, registries));
+        }
+        //?}
     }
 
-    private static ItemStack upgrade(Ingredient upgraded,
-                                     //? if forge {
-                                     CraftingContainer grid,
-                                     //?} else {
-                                     /*CraftingInput grid,
-                                     *///?}
-                                     ItemStack result) {
-        //? if forge {
-        int slots = grid.getContainerSize();
-        //?} else {
-        /*int slots = grid.size();
-        *///?}
-        for (int slot = 0; slot < slots; slot++) {
-            ItemStack stack = grid.getItem(slot);
-            if (upgraded.test(stack)) {
-                ItemDataCompat.upgrade(stack, result);
-                break;
-            }
-        }
+    private static ItemStack upgrade(Ingredient upgraded, List<ItemStack> grid, ItemStack result) {
+        grid.stream().filter(upgraded).findFirst().ifPresent(stack -> ItemDataCompat.upgrade(stack, result));
         return result;
-    }
-
-    /** Reads a recipe of the game and the ingredient that it upgrades. */
-    private static final class Serializer<B extends CraftingRecipe, R extends B> implements RecipeSerializer<R> {
-
-        //? if forge {
-        private final RecipeSerializer<B> base;
-        private final BiFunction<B, Ingredient, R> recipe;
-        private final Function<R, Ingredient> upgraded;
-        //?} else {
-        /*private final MapCodec<R> codec;
-        private final StreamCodec<RegistryFriendlyByteBuf, R> streamCodec;
-        *///?}
-
-        Serializer(RecipeSerializer<B> base, BiFunction<B, Ingredient, R> recipe, Function<R, Ingredient> upgraded) {
-            //? if forge {
-            this.base = base;
-            this.recipe = recipe;
-            this.upgraded = upgraded;
-            //?} else {
-            /*this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                base.codec().<R>forGetter(upgrade -> upgrade),
-                Ingredient.CODEC_NONEMPTY.fieldOf("upgraded").forGetter(upgraded)
-            ).apply(instance, recipe));
-            this.streamCodec = StreamCodec.composite(
-                base.streamCodec(), upgrade -> upgrade,
-                Ingredient.CONTENTS_STREAM_CODEC, upgraded,
-                recipe);
-            *///?}
-        }
-
-        //? if forge {
-        @Override
-        public R fromJson(ResourceLocation id, JsonObject json) {
-            return recipe.apply(base.fromJson(id, json), Ingredient.fromJson(json.get("upgraded")));
-        }
-
-        @Override
-        public R fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
-            return recipe.apply(base.fromNetwork(id, buffer), Ingredient.fromNetwork(buffer));
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buffer, R upgrade) {
-            base.toNetwork(buffer, upgrade);
-            upgraded.apply(upgrade).toNetwork(buffer);
-        }
-        //?} else {
-        /*@Override
-        public MapCodec<R> codec() {
-            return codec;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, R> streamCodec() {
-            return streamCodec;
-        }
-        *///?}
     }
 }

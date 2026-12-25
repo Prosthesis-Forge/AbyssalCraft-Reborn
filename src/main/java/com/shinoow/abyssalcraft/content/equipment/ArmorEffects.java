@@ -105,7 +105,7 @@ public final class ArmorEffects {
             purgeCoralium, purgeDread);
         worn("ethaxium_chestplate",
             player -> {
-                if (player.isOnFire() || player.level().dimensionType().ultraWarm()) greatFireResistance.accept(player);
+                if (player.isOnFire() || LevelCompat.isUltraWarm(player.level(), player.blockPosition())) greatFireResistance.accept(player);
             },
             player -> MobEffectCompat.removeEffect(player, ACEffects.ANTIMATTER),
             blessing(MobEffectCompat.quiet(MobEffects.DAMAGE_BOOST, BLESSING_DURATION, 0)));

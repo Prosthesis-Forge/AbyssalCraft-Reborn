@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.building;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -59,8 +60,7 @@ public final class SpreadingGrassBlock extends SnowyDirtBlock {
     }
 
     private static boolean isCovered(ServerLevel level, BlockPos pos) {
-        BlockPos above = pos.above();
-        return level.getBlockState(above).getLightBlock(level, above) > THICKEST_COVER;
+        return LevelCompat.lightLost(level, pos.above()) > THICKEST_COVER;
     }
 
     @Override

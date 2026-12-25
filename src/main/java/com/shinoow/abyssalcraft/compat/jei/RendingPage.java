@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
@@ -46,8 +47,8 @@ final class RendingPage extends Page<RendingRecipe> {
     }
 
     private static List<ItemStack> eggs(TagKey<EntityType<?>> creatures) {
-        return BuiltInRegistries.ENTITY_TYPE.getTag(creatures).stream().flatMap(types -> types.stream())
-            .map(type -> SpawnEggCompat.of(type.value())).filter(egg -> !egg.isEmpty()).toList();
+        return RegistryCompat.members(BuiltInRegistries.ENTITY_TYPE, creatures).stream()
+            .map(SpawnEggCompat::of).filter(egg -> !egg.isEmpty()).toList();
     }
 
     @Override

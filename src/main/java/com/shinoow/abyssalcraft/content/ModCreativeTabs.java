@@ -48,6 +48,7 @@ import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.equipment.SwordCompat;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -56,7 +57,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -71,7 +71,7 @@ public final class ModCreativeTabs {
 
     private static final Predicate<Item> ANY = item -> true;
     private static final Predicate<Item> BLOCK = BlockItem.class::isInstance;
-    private static final Predicate<Item> SWORD = SwordItem.class::isInstance;
+    private static final Predicate<Item> SWORD = SwordCompat.class::isInstance;
 
     static {
         tab("blocks", "darkstone", shelf -> {

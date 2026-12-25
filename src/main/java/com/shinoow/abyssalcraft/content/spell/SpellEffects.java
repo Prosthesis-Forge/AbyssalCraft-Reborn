@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
 import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.TamableCompat;
@@ -93,7 +94,7 @@ final class SpellEffects {
             EquipmentSlot slot = worn.remove(cast.level().getRandom().nextInt(worn.size()));
             ItemStack piece = target.getItemBySlot(slot);
             target.setItemSlot(slot, ItemStack.EMPTY);
-            target.spawnAtLocation(piece);
+            EntityCompat.drop(target, piece);
         }
         return true;
     }
@@ -113,7 +114,7 @@ final class SpellEffects {
     static boolean tame(SpellCast cast) {
         LivingEntity target = cast.target();
         if (target instanceof TamableAnimal animal && !animal.isOwnedBy(cast.caster())) animal.tame(cast.caster());
-        else if (target instanceof AbstractHorse horse && !cast.caster().getUUID().equals(horse.getOwnerUUID())) {
+        else if (target instanceof AbstractHorse horse && !TamableCompat.isOwner(cast.caster(), horse)) {
             TamableCompat.tame(horse, cast.caster());
         } else return false;
         target.setHealth(target.getMaxHealth());

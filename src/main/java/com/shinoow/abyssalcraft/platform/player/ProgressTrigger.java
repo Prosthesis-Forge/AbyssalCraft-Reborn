@@ -1,7 +1,5 @@
 package com.shinoow.abyssalcraft.platform.player;
 
-import net.minecraft.advancements.critereon.ContextAwarePredicate;
-import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -9,11 +7,24 @@ import net.minecraft.world.entity.player.Player;
 import java.util.List;
 import java.util.Map;
 
+//? if >=26.4 {
+/*import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+*///?} else if >=26.1 {
+/*import net.minecraft.advancements.criterion.ContextAwarePredicate;
+import net.minecraft.advancements.criterion.EntityPredicate;
+import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+*///?} else {
+import net.minecraft.advancements.critereon.ContextAwarePredicate;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
+//?}
+
 //? if >=1.21 {
 /*import java.util.Optional;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -67,11 +78,11 @@ public final class ProgressTrigger extends SimpleCriterionTrigger<ProgressTrigge
         return Wanted.CODEC;
     }
 
-    public record Wanted(Optional<ContextAwarePredicate> player, Map<String, String> event)
+    public record Wanted(Optional</^? if >=26.4 {^//^Holder<LootItemCondition>^//^?} else {^/ContextAwarePredicate/^?}^/> player, Map<String, String> event)
         implements SimpleCriterionTrigger.SimpleInstance {
 
         static final Codec<Wanted> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Wanted::player),
+            /^? if >=26.4 {^//^LootItemCondition.CODEC^//^?} else {^/EntityPredicate.ADVANCEMENT_CODEC/^?}^/.optionalFieldOf("player").forGetter(Wanted::player),
             Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("event", Map.of()).forGetter(Wanted::event)
         ).apply(instance, Wanted::new));
     }

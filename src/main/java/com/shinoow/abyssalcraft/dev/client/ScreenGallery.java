@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.player.PermissionCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,8 +60,8 @@ final class ScreenGallery {
         pictures.add(picture("spellbook", hold("abyssalnomicon"), () -> ACNetwork.sendToServer(new OpenSpellbookMessage())));
         pictures.add(picture("spirit_tablet_overlay", hold("spirit_tablet"), () -> {}));
         pictures.add(picture("chapter-locked", () -> openChapter("information")));
-        pictures.add(picture("unlocked", onServer(player -> player.server.getCommands()
-            .performPrefixedCommand(player.createCommandSourceStack().withPermission(4), "acunlockallknowledge"))));
+        pictures.add(picture("unlocked", onServer(player -> player.level().getServer().getCommands()
+            .performPrefixedCommand(PermissionCompat.withCheats(player.createCommandSourceStack()), "acunlockallknowledge"))));
         pictures.add(picture("chapter-information", () -> openChapter("information")));
         pictures.add(picture("chapter-recipe", () -> openChapter("recipe")));
         entries().forEach((kind, entry) -> pictures.add(picture("entry-" + kind, () -> openEntry(entry))));
