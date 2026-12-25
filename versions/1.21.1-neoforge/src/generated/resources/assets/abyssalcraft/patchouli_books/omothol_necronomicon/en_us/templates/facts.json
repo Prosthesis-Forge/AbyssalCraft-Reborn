@@ -2,7 +2,7 @@
   "components": [
     {
       "type": "patchouli:custom",
-      "class": "com.shinoow.abyssalcraft.content.guide.client.PatchouliSubjectComponent",
+      "class": "com.shinoow.abyssalcraft.content.guide.client.patchouli.SubjectComponent",
       "id": "#id",
       "kind": "#kind",
       "layout": false,
