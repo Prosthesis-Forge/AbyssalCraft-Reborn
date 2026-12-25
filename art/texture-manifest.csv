@@ -687,3 +687,5 @@ item/chicken_on_a_plate,16x16,1,物品-食物药剂,10,已确认,,,
 item/coralium_plagued_flesh_on_a_bone,16x16,1,物品-食物药剂,10,已确认,,,
 item/pork_on_a_plate,16x16,1,物品-食物药剂,10,已确认,,,
 item/rotten_anti_flesh_on_a_bone,16x16,1,物品-食物药剂,10,已确认,,,
+item/spawn_egg,16x16,1,物品-材料,12,已绘制待确认,,各生物的刷怪蛋,灰度图，由代码乘上第一种颜色；用于 26.1.2 和 26.4.1
+item/spawn_egg_overlay,16x16,1,物品-材料,12,已绘制待确认,,各生物的刷怪蛋,灰度图，叠在 item/spawn_egg 上，由代码乘上第二种颜色；用于 26.1.2 和 26.4.1
