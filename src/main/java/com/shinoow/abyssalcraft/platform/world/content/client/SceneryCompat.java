@@ -20,6 +20,7 @@ import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureHandle;
+import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
 import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 *///?} else if >=26.1 {
@@ -118,6 +119,9 @@ public final class SceneryCompat {
         /^? if >=26.4 {^/
         /^modBus.addListener((RegisterEvent event) -> event.register(NeoForgeClientRegistries.Keys.CUSTOM_SKYBOX_RENDERER, registry ->
             sceneries.forEach((dimensionType, scenery) -> registry.register(dimensionType, new Sky(scenery)))));
+        EventBuses.game().addListener((ExtractLevelRenderStateEvent event) -> {
+            if (event.getRenderState().customSkyboxRenderer instanceof Sky sky) sky.prepare();
+        });
         ^//^?} else {^/
         modBus.addListener((RegisterCustomEnvironmentEffectRendererEvent event) ->
             sceneries.forEach((dimensionType, scenery) -> event.registerSkyboxRenderer(dimensionType, new Sky(scenery))));
@@ -173,11 +177,18 @@ public final class SceneryCompat {
         }
 
         /^? if >=26.4 {^/
-        /^@Override
+        /^private TextureHandle texture;
+
+        // Nothing may be loaded any more once the sky is being drawn.
+        private void prepare() {
+            texture = Minecraft.getInstance().getTextureManager().getTexture(scenery.skyTexture());
+            cube();
+        }
+
+        @Override
         public boolean renderSky(RenderPass pass, LevelRenderState level, SkyRenderState sky, Matrix4fc view) {
             RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
             GpuBuffer indexBuffer = indices.getBuffer(INDICES);
-            TextureHandle texture = Minecraft.getInstance().getTextureManager().getTexture(scenery.skyTexture());
             pass.setPipeline(RenderSystem.getCompiledPipeline(
                 RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.END_SKY)), pass.activeSubpass()));
             RenderSystem.bindDefaultUniforms(pass);
