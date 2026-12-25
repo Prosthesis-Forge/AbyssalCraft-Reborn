@@ -4,7 +4,11 @@
     "done": {
       "conditions": {
         "entity": {
-          "type": "abyssalcraft:jzaharminion"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:jzaharminion"
+          }
         }
       },
       "trigger": "minecraft:player_killed_entity"

@@ -164,7 +164,7 @@ final class ProgressTree {
     }
 
     private static JsonObject entity(String creature) {
-        return Json.object("entity", Json.object("type", Datagen.id(creature)));
+        return Json.object("entity", Datagen.isCreature(creature));
     }
 
     /** The description of that name, with the names of things in it. */

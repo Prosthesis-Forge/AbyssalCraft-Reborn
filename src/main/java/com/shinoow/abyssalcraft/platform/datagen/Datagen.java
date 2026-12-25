@@ -327,6 +327,16 @@ public final class Datagen {
         return json;
     }
 
+    /** The condition of an advancement that something happens to this kind of creature. */
+    public static JsonObject isCreature(String creature) {
+        //? if >=26.4 {
+        /*return Json.object("type", "minecraft:entity_properties", "entity", "this",
+            "predicate", Json.object("minecraft:entity_type", id(creature)));
+        *///?} else {
+        return Json.object("type", id(creature));
+        //?}
+    }
+
     /** The block tag that asks for a tool of at least {@code level}. */
     public static String toolLevelTag(int level) {
         return switch (level) {

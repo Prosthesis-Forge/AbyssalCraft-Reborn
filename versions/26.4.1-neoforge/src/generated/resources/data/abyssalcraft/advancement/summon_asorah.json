@@ -4,7 +4,11 @@
     "done": {
       "conditions": {
         "entity": {
-          "type": "abyssalcraft:dragonboss"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:dragonboss"
+          }
         }
       },
       "trigger": "minecraft:summoned_entity"

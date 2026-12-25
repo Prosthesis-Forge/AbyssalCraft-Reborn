@@ -4,7 +4,11 @@
     "done": {
       "conditions": {
         "entity": {
-          "type": "abyssalcraft:shadowboss"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:shadowboss"
+          }
         }
       },
       "trigger": "minecraft:player_killed_entity"

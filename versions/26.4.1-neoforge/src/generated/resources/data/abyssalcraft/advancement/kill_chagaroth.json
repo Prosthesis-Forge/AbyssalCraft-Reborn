@@ -4,7 +4,11 @@
     "done": {
       "conditions": {
         "entity": {
-          "type": "abyssalcraft:chagaroth"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:chagaroth"
+          }
         }
       },
       "trigger": "minecraft:player_killed_entity"

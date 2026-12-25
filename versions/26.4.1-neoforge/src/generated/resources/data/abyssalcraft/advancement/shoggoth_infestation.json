@@ -4,7 +4,11 @@
     "done": {
       "conditions": {
         "entity": {
-          "type": "abyssalcraft:lesser_shoggoth"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "abyssalcraft:lesser_shoggoth"
+          }
         }
       },
       "trigger": "minecraft:summoned_entity"
