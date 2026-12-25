@@ -3,6 +3,9 @@ package com.shinoow.abyssalcraft.compat.jei;
 import com.shinoow.abyssalcraft.content.machine.Machines;
 import com.shinoow.abyssalcraft.content.machine.client.MachineScreen;
 import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
+import com.shinoow.abyssalcraft.content.spell.ScrollItem;
+import com.shinoow.abyssalcraft.content.spell.ScrollItems;
+import com.shinoow.abyssalcraft.content.spell.Spell;
 import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.core.menu.MachineMenu;
@@ -17,12 +20,14 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 /** Shows the recipes, the rituals and the spells of the mod in JEI. */
 @JeiPlugin
@@ -35,6 +40,17 @@ public final class ACJEIPlugin implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
         return ACRef.id("jei");
+    }
+
+    /** Scrolls with different spells are different things, each with a recipe of its own. */
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        for (Supplier<ScrollItem> scroll : ScrollItems.ALL) {
+            registration.registerSubtypeInterpreter(scroll.get(), (stack, context) -> {
+                Spell spell = ScrollItem.spell(stack);
+                return spell == null ? "" : spell.id();
+            });
+        }
     }
 
     @Override
