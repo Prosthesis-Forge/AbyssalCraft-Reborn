@@ -53,7 +53,12 @@
 | `has_structure/*`（群系） | 每种结构的生成位置 |
 | `shadow_creatures`、`omothol_dwellers`（生物） | 撕裂配方引用的生物，也可以在配方中改用其他标签 |
 | `coralium_plague_carriers`、`dread_plague_carriers`（生物） | 传播瘟疫并对其免疫的生物 |
+| `prey/<生物 ID>`（生物） | 该生物猎食的对象 |
+| `counterparts/<反物质生物 ID>`（生物） | 与该反物质生物接触时双双湮灭的生物 |
+| `rivals_of_jzahar`（生物） | 会被扎哈尔驱逐的首领 |
 | `engravings`、`coins`、`engraved_coins`（物品） | 雕刻机的雕版，可以熔炼的铸币，刻有图案的铸币 |
+| `acid_proof`（方块、物品） | 修格斯的酸液不能腐蚀的方块和盔甲 |
+| `repairs/<材料>`（物品） | 可以在铁砧上修理该种工具和盔甲的物品 |
 | `research/<研究 ID>`（物品） | 完成该项研究之前，名称显示为阿克罗文字的物品 |
 
 工具等级、矿物、木材、石材、食物等使用加载器的通用标签，与其他模组的材料互通。
