@@ -14,10 +14,21 @@ import java.util.function.Consumer;
 import net.minecraft.world.item.component.CustomData;
 *///?}
 
+//? if >=26.1 {
+/*import com.google.common.collect.MapMaker;
+
+import java.util.Map;
+*///?}
+
 /** The data of the mod on an item stack. {@code registries} is only needed for data that holds item stacks. */
 public final class ItemDataCompat {
 
     private static final CompoundTag NONE = new CompoundTag();
+
+    //? if >=26.1 {
+    /*/^* The game only gives away copies of the data, which is slow for a full stone tablet. The data itself never changes. ^/
+    private static final Map<CustomData, CompoundTag> VIEWS = new MapMaker().weakKeys().makeMap();
+    *///?}
 
     private ItemDataCompat() {}
 
@@ -106,7 +117,7 @@ public final class ItemDataCompat {
     private static CompoundTag view(ItemStack stack) {
         //? if >=1.21 {
         /*CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? NONE : data./^? if >=26.1 {^//^copyTag^//^?} else {^/getUnsafe/^?}^/();
+        return data == null ? NONE : /^? if >=26.1 {^//^VIEWS.computeIfAbsent(data, CustomData::copyTag)^//^?} else {^/data.getUnsafe()/^?}^/;
         *///?} else {
         CompoundTag tag = stack.getTag();
         return tag == null ? NONE : tag;

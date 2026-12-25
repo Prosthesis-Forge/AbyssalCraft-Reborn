@@ -27,9 +27,14 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
     implements IEnergyCollector, TickingBlockEntity {
 
     private static final float ITEM_TRANSFER_QUANTA = 20.0F;
+    /** How often it looks for creatures, unless a place has just become free, and lets those that it has glow. */
+    private static final int SEARCH_TICKS = 10;
+    private static final int GLOW_TICKS = 2 * SEARCH_TICKS;
+
     private final List<Mob> targets = new ArrayList<>();
     private int collectionLimit;
     private int cooldown;
+    private int untilSearch;
 
     public SacrificialAltarBlockEntity(BlockPos pos, BlockState state) {
         super(EnergyBlocks.SACRIFICIAL_ALTAR_BE.get(), pos, state, 1, capacity(state));
@@ -40,11 +45,15 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
         if (!(level instanceof ServerLevel server)) return;
         if (cooldown > 0) {
             if (--cooldown == 0) markUpdated();
-            else setChanged();
+            else server.blockEntityChanged(worldPosition);
         }
         if (PEUtils.transferToItem(this, getStoredItem(), ITEM_TRANSFER_QUANTA) > 0) setChanged();
-        collectDeadTargets();
-        refreshTargets(server);
+        boolean search = --untilSearch <= 0;
+        if (search) untilSearch = SEARCH_TICKS;
+        if (collectDeadTargets() || search) refreshTargets(server);
+        if (search && getContainedEnergy() < getMaxEnergy()) {
+            for (Mob mob : targets) mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW_TICKS, 0, false, false));
+        }
         if (collectionLimit >= getMaxEnergy() / 5) {
             collectionLimit = 0;
             cooldown = cooldownTicks(tier());
@@ -66,12 +75,11 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
         }
     }
 
-    private void collectDeadTargets() {
+    /** Returns whether a target has died. */
+    private boolean collectDeadTargets() {
+        int before = targets.size();
         for (int index = targets.size() - 1; index >= 0; index--) {
             Mob mob = targets.get(index);
-            if (getContainedEnergy() < getMaxEnergy()) {
-                mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20, 0, false, false));
-            }
             if (!mob.isAlive()) {
                 if (mob.getLastDamageSource() != null && cooldown == 0 && getContainedEnergy() < getMaxEnergy()) {
                     float collected = Math.min(mob.getMaxHealth(), getMaxEnergy() - getContainedEnergy());
@@ -81,6 +89,7 @@ public final class SacrificialAltarBlockEntity extends InventoryEnergyBlockEntit
                 targets.remove(index);
             }
         }
+        return targets.size() < before;
     }
 
     static boolean validTarget(Mob mob) {
