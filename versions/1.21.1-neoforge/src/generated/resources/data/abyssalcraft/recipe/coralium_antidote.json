@@ -3,7 +3,13 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:potion"
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      },
+      "items": "minecraft:potion"
     },
     {
       "item": "abyssalcraft:wastelands_thorn"

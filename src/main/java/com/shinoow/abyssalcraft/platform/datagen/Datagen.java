@@ -131,6 +131,9 @@ public final class Datagen {
         Path output();
     }
 
+    /** The ingredient that is a bottle of water and no other potion. */
+    public static final String WATER_BOTTLE = "minecraft:potion{water}";
+
     /** Whether the data run can make item stacks. From 26.1 on only a server gives the items their components. */
     public static final boolean HAS_ITEM_STACKS = /*? if >=26.1 {*//*false*//*?} else {*/true/*?}*/;
 
@@ -186,6 +189,7 @@ public final class Datagen {
 
     /** A recipe ingredient: an item, or a tag written as {@code #tag}. */
     public static JsonElement ingredient(String itemOrTag) {
+        if (itemOrTag.equals(WATER_BOTTLE)) return waterBottle();
         //? if >=26.1 {
         /*return new JsonPrimitive(itemOrTag.startsWith("#") ? "#" + id(itemOrTag.substring(1)) : id(itemOrTag));
         *///?} else {
@@ -196,6 +200,16 @@ public final class Datagen {
             json.addProperty("item", id(itemOrTag));
         }
         return json;
+        //?}
+    }
+
+    private static JsonObject waterBottle() {
+        //? if >=1.21 {
+        /*return Json.object(/^? if >=26.1 {^//^"neoforge:ingredient_type"^//^?} else {^/"type"/^?}^/, "neoforge:components",
+            "items", "minecraft:potion", "components",
+            Json.object("minecraft:potion_contents", Json.object("potion", "minecraft:water")));
+        *///?} else {
+        return Json.object("type", "forge:partial_nbt", "item", "minecraft:potion", "nbt", Json.object("Potion", "minecraft:water"));
         //?}
     }
 

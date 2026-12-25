@@ -30,9 +30,9 @@ public final class FoodData {
         recipes.shapeless("fish_on_a_plate", 1, "iron_plate", "#" + COOKED_FISH);
         recipes.shapeless("fried_egg_on_a_plate", 1, "iron_plate", "fried_egg");
         recipes.shapeless("beef_on_a_plate", 1, "iron_plate", "minecraft:cooked_beef");
-        recipes.shapeless("coralium_antidote", 1, "minecraft:potion", "wastelands_thorn", "coralium_plagued_flesh",
+        recipes.shapeless("coralium_antidote", 1, Datagen.WATER_BOTTLE, "wastelands_thorn", "coralium_plagued_flesh",
             "abyssal_shoggoth_flesh");
-        recipes.shapeless("dread_antidote", 1, "minecraft:potion", "dreadwood_sapling", "dread_fragment",
+        recipes.shapeless("dread_antidote", 1, Datagen.WATER_BOTTLE, "dreadwood_sapling", "dread_fragment",
             "dreaded_shoggoth_flesh");
         recipes.around("skin_of_the_abyssal_wasteland", "coralium_plagued_flesh", "abyssal_wasteland_essence");
         recipes.around("skin_of_the_dreadlands", "dread_fragment", "dreadlands_essence");
