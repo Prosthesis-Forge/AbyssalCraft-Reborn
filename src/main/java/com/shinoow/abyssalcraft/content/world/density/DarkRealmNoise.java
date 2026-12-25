@@ -10,6 +10,9 @@ public final class DarkRealmNoise {
     public static final DarkRealmNoise INSTANCE = new DarkRealmNoise();
 
     private static final int CACHE_SLOTS = 4;
+    private static final int COLUMNS = 16 * 16;
+    /** The densities of a column, four blocks apart. */
+    private static final int LEVELS = 33;
 
     private final Octaves noise1;
     private final Octaves noise2;
@@ -29,22 +32,9 @@ public final class DarkRealmNoise {
 
     public double density(int worldX, int worldY, int worldZ) {
         if (worldY < 30 || worldY > 157) return Double.NEGATIVE_INFINITY;
-        int chunkX = Math.floorDiv(worldX, 16);
-        int chunkZ = Math.floorDiv(worldZ, 16);
-        int localX = Math.floorMod(worldX, 16);
-        int localZ = Math.floorMod(worldZ, 16);
-        int cellX = localX / 8;
-        int cellZ = localZ / 8;
-        int cellY = Math.min(31, (worldY - 30) / 4);
-        double fractionX = Math.floorMod(localX, 8) / 8.0D;
-        double fractionZ = Math.floorMod(localZ, 8) / 8.0D;
-        double fractionY = Math.floorMod(worldY - 30, 4) / 4.0D;
-        double[] values = cache.get().densities(chunkX, chunkZ);
-        double lowerA = lerp(fractionZ, at(values, cellX, cellZ, cellY), at(values, cellX, cellZ + 1, cellY));
-        double lowerB = lerp(fractionZ, at(values, cellX + 1, cellZ, cellY), at(values, cellX + 1, cellZ + 1, cellY));
-        double upperA = lerp(fractionZ, at(values, cellX, cellZ, cellY + 1), at(values, cellX, cellZ + 1, cellY + 1));
-        double upperB = lerp(fractionZ, at(values, cellX + 1, cellZ, cellY + 1), at(values, cellX + 1, cellZ + 1, cellY + 1));
-        return lerp(fractionY, lerp(fractionX, lowerA, lowerB), lerp(fractionX, upperA, upperB));
+        double[] column = cache.get().chunk(worldX >> 4, worldZ >> 4).column(worldX & 15, worldZ & 15);
+        int level = worldY - 30 >> 2;
+        return lerp((worldY - 30 & 3) / 4.0D, column[level], column[level + 1]);
     }
 
     private double[] generateDensities(int chunkX, int chunkZ) {
@@ -80,7 +70,7 @@ public final class DarkRealmNoise {
     }
 
     private static double at(double[] values, int x, int z, int y) {
-        return values[(x * 3 + z) * 33 + y];
+        return values[(x * 3 + z) * LEVELS + y];
     }
 
     private static double lerp(double amount, double first, double second) {
@@ -95,20 +85,38 @@ public final class DarkRealmNoise {
             Arrays.setAll(entries, ignored -> new Entry());
         }
 
-        private double[] densities(int chunkX, int chunkZ) {
-            for (Entry entry : entries) if (entry.chunkX == chunkX && entry.chunkZ == chunkZ) return entry.values;
+        private Entry chunk(int chunkX, int chunkZ) {
+            for (Entry entry : entries) if (entry.chunkX == chunkX && entry.chunkZ == chunkZ) return entry;
             Entry entry = entries[next++ & (CACHE_SLOTS - 1)];
             entry.chunkX = chunkX;
             entry.chunkZ = chunkZ;
             entry.values = generateDensities(chunkX, chunkZ);
-            return entry.values;
+            Arrays.fill(entry.columns, null);
+            return entry;
         }
     }
 
+    /** The densities of a chunk, eight blocks apart, and those of the single columns that somebody has asked for. */
     private static final class Entry {
+        final double[][] columns = new double[COLUMNS][];
         int chunkX = Integer.MIN_VALUE;
         int chunkZ = Integer.MIN_VALUE;
         double[] values;
+
+        private double[] column(int x, int z) {
+            double[] column = columns[x << 4 | z];
+            if (column == null) columns[x << 4 | z] = column = interpolate(x >> 3, z >> 3, (x & 7) / 8.0D, (z & 7) / 8.0D);
+            return column;
+        }
+
+        private double[] interpolate(int cellX, int cellZ, double fractionX, double fractionZ) {
+            double[] column = new double[LEVELS];
+            for (int y = 0; y < LEVELS; y++) {
+                column[y] = lerp(fractionX, lerp(fractionZ, at(values, cellX, cellZ, y), at(values, cellX, cellZ + 1, y)),
+                    lerp(fractionZ, at(values, cellX + 1, cellZ, y), at(values, cellX + 1, cellZ + 1, y)));
+            }
+            return column;
+        }
     }
 
     private static final class Octaves {
