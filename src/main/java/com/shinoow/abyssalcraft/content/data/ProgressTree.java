@@ -152,7 +152,7 @@ final class ProgressTree {
     private static Advancements step(String id, String parent, String icon, JsonObject description) {
         Advancements advancement = new Advancements(icon, TEXT + id, "").description(description);
         if (parent != null) advancement.parent(parent);
-        return CHALLENGES.contains(id) ? advancement.challenge() : advancement.personal();
+        return CHALLENGES.contains(id) ? advancement.challenge() : advancement;
     }
 
     private static JsonObject obtain(String kind, String item) {

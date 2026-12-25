@@ -13,9 +13,10 @@ public final class Advancements {
     private final JsonObject display;
     private final JsonObject criteria = new JsonObject();
 
-    /** An advancement with an item as its icon, and translation keys as its texts. */
+    /** An advancement with an item as its icon, and translation keys as its texts. Only the player hears of it. */
     public Advancements(String icon, String title, String description) {
-        display = Json.object("icon", Datagen.item(icon), "title", translated(title), "description", translated(description));
+        display = Json.object("icon", Datagen.item(icon), "title", translated(title), "description", translated(description),
+            "announce_to_chat", false);
         json.add("display", display);
         json.add("criteria", criteria);
     }
@@ -34,12 +35,7 @@ public final class Advancements {
     /** Harder to reach than others, and announced to everyone. */
     public Advancements challenge() {
         display.addProperty("frame", "challenge");
-        return this;
-    }
-
-    /** Only the player hears of it. */
-    public Advancements personal() {
-        display.addProperty("announce_to_chat", false);
+        display.addProperty("announce_to_chat", true);
         return this;
     }
 
@@ -48,11 +44,10 @@ public final class Advancements {
         return this;
     }
 
-    /** Neither shown before it is reached nor announced after. */
+    /** Neither shown before it is reached nor after. */
     public Advancements silent() {
         display.addProperty("hidden", true);
         display.addProperty("show_toast", false);
-        display.addProperty("announce_to_chat", false);
         return this;
     }
 

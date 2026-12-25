@@ -11,6 +11,7 @@
     }
   },
   "display": {
+    "announce_to_chat": true,
     "description": {
       "translate": "advancements.abyssalcraft.description.kill",
       "with": [
