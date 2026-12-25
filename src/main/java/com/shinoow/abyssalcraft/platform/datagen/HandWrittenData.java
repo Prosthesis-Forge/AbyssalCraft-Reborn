@@ -27,15 +27,19 @@ import java.util.stream.Stream;
  *   <li>a tree has a rule for the ground below it;</li>
  *   <li>noise settings name the first guess of the surface differently.</li>
  * </ul>
+ * What changes from 26.4 on is up to {@link WorldgenFormat} and {@link LootFormat}.
  ^/
 final class HandWrittenData {
 
     private static final String DATA = "data/abyssalcraft/";
     private static final Map<String, UnaryOperator<JsonObject>> CHANGED = Map.of(
         "dimension_type", HandWrittenData::dimensionType,
+        "loot_table", table -> LootFormat.json(table).getAsJsonObject(),
         "worldgen/biome", HandWrittenData::biome,
+        "worldgen/configured_carver", UnaryOperator.identity(),
         "worldgen/configured_feature", HandWrittenData::feature,
-        "worldgen/noise_settings", HandWrittenData::noiseSettings);
+        "worldgen/noise_settings", HandWrittenData::noiseSettings,
+        "worldgen/placed_feature", UnaryOperator.identity());
     private static final List<String> BIOME_COLORS = List.of("sky_color", "fog_color", "water_fog_color");
 
     private HandWrittenData() {}
@@ -44,9 +48,9 @@ final class HandWrittenData {
         CHANGED.forEach((folder, form) -> {
             for (Path file : files(folder)) {
                 JsonObject json = read(file);
-                JsonObject converted = form.apply(json.deepCopy());
                 String path = Datagen.resources().relativize(file).toString().replace('\\', '/');
-                if (!converted.equals(json)) sink.converted(path, converted);
+                JsonElement converted = WorldgenFormat.json(path, form.apply(json.deepCopy()));
+                if (!converted.equals(json)) sink.converted(WorldgenFormat.path(path), converted);
             }
         });
     }

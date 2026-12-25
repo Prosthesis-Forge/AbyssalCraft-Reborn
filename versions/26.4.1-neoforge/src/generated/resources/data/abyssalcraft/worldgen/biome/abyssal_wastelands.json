@@ -1,0 +1,118 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "minecraft:zombie",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 5,
+                "min_inclusive": 1
+              },
+              "weight": 50
+            },
+            {
+              "type": "minecraft:skeleton",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 5,
+                "min_inclusive": 1
+              },
+              "weight": 50
+            },
+            {
+              "type": "abyssalcraft:depths_ghoul",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 5,
+                "min_inclusive": 1
+              },
+              "weight": 1
+            },
+            {
+              "type": "abyssalcraft:abyssalzombie",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 5,
+                "min_inclusive": 1
+              },
+              "weight": 60
+            },
+            {
+              "type": "abyssalcraft:gskeleton",
+              "count": 1,
+              "weight": 15
+            },
+            {
+              "type": "abyssalcraft:dragonminion",
+              "count": 1,
+              "weight": 1
+            },
+            {
+              "type": "abyssalcraft:lesser_shoggoth",
+              "count": 1,
+              "weight": 3
+            },
+            {
+              "type": "abyssalcraft:shoggoth",
+              "count": 1,
+              "weight": 3
+            },
+            {
+              "type": "abyssalcraft:greater_shoggoth",
+              "count": 1,
+              "weight": 1
+            }
+          ],
+          "water_creature": [
+            {
+              "type": "abyssalcraft:coraliumsquid",
+              "count": 4,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": 1715742,
+    "minecraft:visual/sky_color": 26925,
+    "minecraft:visual/water_fog_color": 2424707
+  },
+  "carvers": [
+    "abyssalcraft:abyssal_cave",
+    "abyssalcraft:abyssal_ravine"
+  ],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": 4485929,
+    "grass_color": 4485929,
+    "water_color": 2424707
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

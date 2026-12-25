@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:abyssalnite_ingot",
+    "%": "minecraft:iron_block",
+    "&": "minecraft:iron_ingot",
+    "@": "abyssalcraft:coralium_pearl"
+  },
+  "pattern": [
+    "#%#",
+    "&@&",
+    "#%#"
+  ],
+  "result": {
+    "id": "abyssalcraft:odb_core"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "abyssalcraft:research/category/book",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.open_book",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.omothol_necronomicon"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "abyssalcraft:necronomicon"
+    },
+    "title": {
+      "translate": "ac.research.omothol_necro"
+    }
+  }
+}

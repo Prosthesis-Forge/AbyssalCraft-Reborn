@@ -1,0 +1,24 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_silica"
+    },
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_magnesia"
+    },
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_potassium"
+    },
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_nitrate"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:nitre_ore"
+  }
+}

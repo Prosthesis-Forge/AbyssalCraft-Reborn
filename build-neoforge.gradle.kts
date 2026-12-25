@@ -168,6 +168,10 @@ tasks {
         // has converted the file, and the result replaces the source.
         inputs.files(fileTree(generatedResources) { include("data/$modId/**") }).withPropertyName("converted")
         exclude { !it.isDirectory && generatedResources.resolve(it.path).isFile }
+        if (stonecutter.current.parsed >= "26.4") {
+            // The converted files stand in worldgen/feature and worldgen/carver.
+            exclude("data/$modId/worldgen/configured_*/**")
+        }
         if (stonecutter.current.parsed >= "26.1") {
             includeEmptyDirs = false
             eachFile {

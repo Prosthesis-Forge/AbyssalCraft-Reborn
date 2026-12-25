@@ -1,0 +1,162 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "abyssalcraft:item/soulreaper_0_in_hand"
+              },
+              "when": [
+                "thirdperson_righthand",
+                "thirdperson_lefthand",
+                "firstperson_righthand",
+                "firstperson_lefthand"
+              ]
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "abyssalcraft:item/soulreaper_0"
+          },
+          "property": "minecraft:display_context"
+        },
+        "threshold": 0.0
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "abyssalcraft:item/soulreaper_1_in_hand"
+              },
+              "when": [
+                "thirdperson_righthand",
+                "thirdperson_lefthand",
+                "firstperson_righthand",
+                "firstperson_lefthand"
+              ]
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "abyssalcraft:item/soulreaper_1"
+          },
+          "property": "minecraft:display_context"
+        },
+        "threshold": 0.2
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "abyssalcraft:item/soulreaper_2_in_hand"
+              },
+              "when": [
+                "thirdperson_righthand",
+                "thirdperson_lefthand",
+                "firstperson_righthand",
+                "firstperson_lefthand"
+              ]
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "abyssalcraft:item/soulreaper_2"
+          },
+          "property": "minecraft:display_context"
+        },
+        "threshold": 0.4
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "abyssalcraft:item/soulreaper_3_in_hand"
+              },
+              "when": [
+                "thirdperson_righthand",
+                "thirdperson_lefthand",
+                "firstperson_righthand",
+                "firstperson_lefthand"
+              ]
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "abyssalcraft:item/soulreaper_3"
+          },
+          "property": "minecraft:display_context"
+        },
+        "threshold": 0.6
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "abyssalcraft:item/soulreaper_4_in_hand"
+              },
+              "when": [
+                "thirdperson_righthand",
+                "thirdperson_lefthand",
+                "firstperson_righthand",
+                "firstperson_lefthand"
+              ]
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "abyssalcraft:item/soulreaper_4"
+          },
+          "property": "minecraft:display_context"
+        },
+        "threshold": 0.8
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "abyssalcraft:item/soulreaper_5_in_hand"
+              },
+              "when": [
+                "thirdperson_righthand",
+                "thirdperson_lefthand",
+                "firstperson_righthand",
+                "firstperson_lefthand"
+              ]
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "abyssalcraft:item/soulreaper_5"
+          },
+          "property": "minecraft:display_context"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "abyssalcraft:item/soulreaper"
+    },
+    "property": "abyssalcraft:level"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:refined_coralium_ingot",
+    "%": "#c:rods/wooden"
+  },
+  "pattern": [
+    "##",
+    "#%",
+    " %"
+  ],
+  "result": {
+    "id": "abyssalcraft:refined_coralium_axe"
+  }
+}

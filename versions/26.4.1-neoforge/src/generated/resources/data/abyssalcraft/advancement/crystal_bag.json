@@ -1,0 +1,73 @@
+{
+  "parent": "abyssalcraft:materializer",
+  "criteria": {
+    "crystalbag_huge": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:crystalbag_huge"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crystalbag_large": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:crystalbag_large"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crystalbag_medium": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:crystalbag_medium"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crystalbag_small": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:crystalbag_small"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain_crystal_bag"
+    },
+    "icon": {
+      "id": "abyssalcraft:crystalbag_small"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.crystal_bag"
+    }
+  },
+  "requirements": [
+    [
+      "crystalbag_small",
+      "crystalbag_medium",
+      "crystalbag_large",
+      "crystalbag_huge"
+    ]
+  ]
+}

@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.equipment;
 
 import com.shinoow.abyssalcraft.core.energy.PotentialEnergyItem;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -17,7 +18,7 @@ public final class StaffOfRendingItem extends PotentialEnergyItem implements Ren
     private final Rending rending;
 
     public StaffOfRendingItem(Rending rending) {
-        super(100 * (rending.ordinal() + 1));
+        super(100 * (rending.ordinal() + 1), ItemCompat.enchantable(5 * (rending.ordinal() + 1)));
         this.rending = rending;
     }
 

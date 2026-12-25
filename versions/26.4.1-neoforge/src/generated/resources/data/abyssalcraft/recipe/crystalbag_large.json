@@ -1,0 +1,17 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:skin_of_the_dreadlands",
+    "%": "abyssalcraft:crystalbag_medium"
+  },
+  "pattern": [
+    "###",
+    "#%#",
+    "###"
+  ],
+  "result": {
+    "id": "abyssalcraft:crystalbag_large"
+  },
+  "upgraded": "abyssalcraft:crystalbag_medium"
+}

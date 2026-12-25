@@ -1,0 +1,25 @@
+{
+  "parent": "abyssalcraft:research/category/entity",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "gui.abyssalcraft.necronomicon.patchouli.research.condition.defeat_entity",
+      "with": [
+        {
+          "translate": "entity.abyssalcraft.shadowmonster"
+        }
+      ]
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "ac.research.shadow_monster"
+    }
+  }
+}

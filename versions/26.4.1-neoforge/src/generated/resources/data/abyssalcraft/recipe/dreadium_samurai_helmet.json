@@ -1,0 +1,17 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:dreadium_ingot",
+    "%": "abyssalcraft:dreadium_plate",
+    "&": "abyssalcraft:dreadium_helmet"
+  },
+  "pattern": [
+    " # ",
+    "%&%"
+  ],
+  "result": {
+    "id": "abyssalcraft:dreadium_samurai_helmet"
+  },
+  "upgraded": "abyssalcraft:dreadium_helmet"
+}

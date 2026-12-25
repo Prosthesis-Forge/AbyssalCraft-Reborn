@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:diamond_sword",
+    "abyssalcraft:abyssalnite_upgrade_kit"
+  ],
+  "result": {
+    "id": "abyssalcraft:abyssalnite_sword"
+  },
+  "upgraded": "minecraft:diamond_sword"
+}

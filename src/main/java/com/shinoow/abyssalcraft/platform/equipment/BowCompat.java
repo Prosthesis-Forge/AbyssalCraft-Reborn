@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 public abstract class BowCompat extends BowItem {
 
     protected BowCompat(Properties properties) {
-        super(properties);
+        super(properties/*? if >=26.1 {*//*.enchantable(1)*//*?}*/);
     }
 
     /** The arrow in front of {@code shooter}; the bow gives it speed, critical hits and pickup rules. */

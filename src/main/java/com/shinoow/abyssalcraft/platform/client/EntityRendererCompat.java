@@ -77,7 +77,8 @@ public final class EntityRendererCompat {
             event.register(ClientRegistries.ENTITY_RENDERER, registry -> renderers.accept(new Renderers() {
                 @Override
                 public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
-                    registry.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+                    // A registry takes no object twice, but several creatures may share a renderer.
+                    registry.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), (EntityRendererProvider<T>) provider::create);
                 }
 
                 @Override

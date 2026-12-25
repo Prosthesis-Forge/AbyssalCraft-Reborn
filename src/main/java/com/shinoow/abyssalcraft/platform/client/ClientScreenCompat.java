@@ -48,7 +48,7 @@ public final class ClientScreenCompat {
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ClientScreenCompat::registerAll));
         //?} else if >=26.4 {
         /*modBus.addListener((RegisterEvent event) -> event.register(ClientRegistries.MENU_SCREEN, registry ->
-            ENTRIES.forEach(entry -> registry.register(BuiltInRegistries.MENU.getKey(entry.type().get()), entry.factory()))));
+            ENTRIES.forEach(entry -> registry.register(BuiltInRegistries.MENU.getKey(entry.type().get()), single(entry.factory())))));
         *///?} else {
         /*modBus.addListener((RegisterMenuScreensEvent event) -> ENTRIES.forEach(entry -> register(event, entry)));
         *///?}
@@ -63,6 +63,14 @@ public final class ClientScreenCompat {
         MenuScreens.register(entry.type().get(), entry.factory());
     }
     //?}
+
+    //? if >=26.4 {
+    /*/^* Another object that does the same: a registry takes no object twice, but several menus share a screen. ^/
+    private static <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> MenuScreens.ScreenConstructor<M, S> single(
+            MenuScreens.ScreenConstructor<M, S> factory) {
+        return factory::create;
+    }
+    *///?}
 
     //? if neoforge && <26.4 {
     /*private static <M extends AbstractContainerMenu> void register(RegisterMenuScreensEvent event, Entry<M> entry) {

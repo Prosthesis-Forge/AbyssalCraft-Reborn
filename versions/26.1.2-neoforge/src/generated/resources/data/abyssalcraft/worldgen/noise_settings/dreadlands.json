@@ -4,7 +4,10 @@
     "Name": "abyssalcraft:dreadstone"
   },
   "default_fluid": {
-    "Name": "minecraft:air"
+    "Name": "minecraft:lava",
+    "Properties": {
+      "level": "0"
+    }
   },
   "disable_mob_generation": false,
   "legacy_random_source": false,
@@ -95,7 +98,7 @@
     "vein_toggle": 0
   },
   "ore_veins_enabled": false,
-  "sea_level": 31,
+  "sea_level": 33,
   "spawn_target": [],
   "surface_rule": {
     "type": "minecraft:sequence",

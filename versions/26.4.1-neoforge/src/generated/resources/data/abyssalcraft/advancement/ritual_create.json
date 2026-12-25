@@ -1,0 +1,25 @@
+{
+  "parent": "abyssalcraft:ritual_altar",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "event": {
+          "kind": "creation"
+        }
+      },
+      "trigger": "abyssalcraft:ritual_performed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.ritual_create"
+    },
+    "icon": {
+      "id": "abyssalcraft:life_crystal"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.ritual_create"
+    }
+  }
+}

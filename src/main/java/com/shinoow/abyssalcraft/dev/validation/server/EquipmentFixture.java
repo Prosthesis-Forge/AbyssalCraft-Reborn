@@ -13,6 +13,7 @@ import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.item.RandomEnchantmentCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -36,10 +37,22 @@ public final class EquipmentFixture {
     public static void run(ServerLevel level) {
         kits(level);
         energy(level);
+        enchanting(level);
         infusions(level);
         armorOnPlayers(level);
         armorAgainstDamage(level);
         System.out.println("RR_EQUIPMENT_OK");
+    }
+
+    /** The enchanting table takes the longbow and the staffs, and only offers what fits them. */
+    private static void enchanting(ServerLevel level) {
+        for (String id : new String[] {"coralium_longbow", "staff_of_rending", "abyssal_wasteland_staff_of_rending",
+            "dreadlands_staff_of_rending", "omothol_staff_of_rending"}) {
+            ItemStack item = stack("abyssalcraft:" + id);
+            require(item.isEnchantable(), id + " does not fit the enchanting table");
+            ItemStack enchanted = RandomEnchantmentCompat.enchant(level, level.getRandom(), item, 30);
+            require(!EnchantmentDataCompat.read(enchanted).isEmpty(), id + " got no enchantment");
+        }
     }
 
     /** One pickaxe goes through all kits and keeps its enchantment and its name. */

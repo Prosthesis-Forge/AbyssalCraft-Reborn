@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "ritual_charm",
+  "input1": "abyssalcraft:nyarlathotepcharm",
+  "input2": "minecraft:redstone",
+  "price": 1,
+  "result": {
+    "id": "abyssalcraft:nyarlathotepcharm_duration"
+  }
+}

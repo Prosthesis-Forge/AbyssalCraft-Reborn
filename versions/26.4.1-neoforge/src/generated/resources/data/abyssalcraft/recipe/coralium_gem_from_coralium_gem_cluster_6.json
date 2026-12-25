@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:coralium_gem_cluster_6"
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "count": 6,
+    "id": "abyssalcraft:coralium_gem"
+  }
+}

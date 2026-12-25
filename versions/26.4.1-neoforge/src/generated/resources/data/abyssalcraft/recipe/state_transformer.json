@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:monolith_stone",
+    "%": "abyssalcraft:transmutation_gem",
+    "&": "#c:chests/wooden"
+  },
+  "pattern": [
+    "###",
+    "#%#",
+    "#&#"
+  ],
+  "result": {
+    "id": "abyssalcraft:state_transformer"
+  }
+}

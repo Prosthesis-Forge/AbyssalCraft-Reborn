@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": "abyssalcraft:crystal_blaze"
+    }
+  ],
+  "result": {
+    "id": "minecraft:blaze_rod"
+  }
+}

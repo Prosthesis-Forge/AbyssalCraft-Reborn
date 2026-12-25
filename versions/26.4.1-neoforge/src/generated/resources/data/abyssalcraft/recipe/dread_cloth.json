@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:string",
+    "%": "abyssalcraft:dread_fragment",
+    "&": "minecraft:leather"
+  },
+  "pattern": [
+    "#%#",
+    "%&%",
+    "#%#"
+  ],
+  "result": {
+    "id": "abyssalcraft:dread_cloth"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.15,
+  "input": "minecraft:lapis_lazuli",
+  "result": {
+    "count": 6,
+    "id": "abyssalcraft:crystal_silica"
+  },
+  "secondary_result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_sulfur"
+  },
+  "time": 200
+}

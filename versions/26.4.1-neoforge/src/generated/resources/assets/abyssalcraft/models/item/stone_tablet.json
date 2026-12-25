@@ -1,0 +1,6 @@
+{
+  "parent": "abyssalcraft:item/tablet",
+  "textures": {
+    "tablet": "abyssalcraft:item/stone_tablet"
+  }
+}

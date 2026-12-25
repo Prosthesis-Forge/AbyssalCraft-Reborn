@@ -1,0 +1,8 @@
+{
+  "type": "abyssalcraft:added_loot",
+  "condition": {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:chests/village/village_weaponsmith"
+  },
+  "table": "abyssalcraft:chests/vanilla/village/village_weaponsmith"
+}

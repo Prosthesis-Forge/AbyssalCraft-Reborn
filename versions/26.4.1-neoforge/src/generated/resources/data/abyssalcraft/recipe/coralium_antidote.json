@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:potion",
+    "abyssalcraft:wastelands_thorn",
+    "abyssalcraft:coralium_plagued_flesh",
+    "abyssalcraft:abyssal_shoggoth_flesh"
+  ],
+  "result": {
+    "id": "abyssalcraft:coralium_antidote"
+  }
+}

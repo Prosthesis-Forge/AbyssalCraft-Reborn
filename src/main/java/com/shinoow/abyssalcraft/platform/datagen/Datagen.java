@@ -71,6 +71,7 @@ public final class Datagen {
         BLOCK_TAG("data", "tags/blocks", "tags/block"),
         ITEM_TAG("data", "tags/items", "tags/item"),
         ENTITY_TAG("data", "tags/entity_types", "tags/entity_type"),
+        FLUID_TAG("data", "tags/fluids", "tags/fluid"),
         ENCHANTMENT("data", "enchantment", "enchantment"),
         ENCHANTMENT_TAG("data", "tags/enchantment", "tags/enchantment"),
         BIOME_MODIFIER("data", "forge/biome_modifier", "neoforge/biome_modifier"),
@@ -345,6 +346,11 @@ public final class Datagen {
         return /*? if >=26.4 {*//*Optional.of("minecraft:turns_into_farmland")*//*?} else {*/Optional.empty()/*?}*/;
     }
 
+    /** The tags of the liquids to swim in, where the game asks tags. In the other versions the liquids tell it themselves. */
+    public static List<String> swimmable() {
+        return /*? if >=26.4 {*//*List.of("minecraft:swimmable", "minecraft:entity_floatable", loader("dismounts_entities"))*//*?} else {*/List.of()/*?}*/;
+    }
+
     /** What each tier of tools cannot harvest, where the game asks for it as a tag. */
     public static void toolTierTags(BiConsumer<String, String[]> tags) {
         //? if neoforge {
@@ -395,7 +401,11 @@ public final class Datagen {
                         public void json(Kind kind, String id, JsonElement json) {
                             String path = kind.path(id);
                             if (exists(kind, id)) throw new IllegalStateException("Written twice: " + path);
-                            write(path, json);
+                            write(path, switch (kind) {
+                                case LOOT_TABLE, LOOT_MODIFIER -> LootFormat.json(json);
+                                case BIOME_MODIFIER -> WorldgenFormat.json(json);
+                                default -> json;
+                            });
                         }
 
                         @Override

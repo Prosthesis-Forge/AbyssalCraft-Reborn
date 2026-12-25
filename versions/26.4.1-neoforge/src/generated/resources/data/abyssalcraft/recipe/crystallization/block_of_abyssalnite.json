@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.9,
+  "input": "abyssalcraft:block_of_abyssalnite",
+  "result": {
+    "id": "abyssalcraft:abyssalnite_crystal_cluster"
+  },
+  "time": 200
+}

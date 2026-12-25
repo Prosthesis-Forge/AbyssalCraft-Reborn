@@ -31,12 +31,14 @@ public class ItemCompat extends Item {
 
     //? if <26.1 {
     private final String nameKey;
+    private final int enchantability;
     //?}
 
     protected ItemCompat(Properties properties) {
         super(properties);
         //? if <26.1 {
         nameKey = null;
+        enchantability = enchantability(properties);
         //?}
     }
 
@@ -45,10 +47,35 @@ public class ItemCompat extends Item {
         super(/*? if >=26.1 {*//*properties.overrideDescription(nameKey)*//*?} else {*/properties/*?}*/);
         //? if <26.1 {
         this.nameKey = nameKey;
+        enchantability = enchantability(properties);
         //?}
     }
 
     //? if <26.1 {
+    /** Properties that also say how well the item takes enchantments. */
+    private static final class EnchantableProperties extends Properties {
+
+        private final int enchantability;
+
+        private EnchantableProperties(int enchantability) {
+            this.enchantability = enchantability;
+        }
+    }
+
+    private static int enchantability(Properties properties) {
+        return properties instanceof EnchantableProperties enchantable ? enchantable.enchantability : 0;
+    }
+
+    @Override
+    public int getEnchantmentValue() {
+        return enchantability;
+    }
+
+    @Override
+    public boolean isEnchantable(ItemStack stack) {
+        return enchantability > 0;
+    }
+
     @Override
     public final String getDescriptionId() {
         return nameKey == null ? super.getDescriptionId() : nameKey;
@@ -64,6 +91,11 @@ public class ItemCompat extends Item {
         *///?} else {
         return new Properties();
         //?}
+    }
+
+    /** The properties of an {@code ItemCompat} that takes enchantments, the higher the number the better ones. */
+    public static Properties enchantable(int enchantability) {
+        return /*? if >=26.1 {*//*properties().enchantable(enchantability)*//*?} else {*/new EnchantableProperties(enchantability)/*?}*/;
     }
 
     /** Right click that is not used on a block, on both sides. {@code null} leaves it to the vanilla item. */

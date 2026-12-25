@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:necronomicon_abyssal_wasteland",
+  "criteria": {
+    "dreadlands_necronomicon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:dreadlands_necronomicon"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "item.abyssalcraft.dreadlands_necronomicon"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:dreadlands_necronomicon"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.necronomicon_dreadlands"
+    }
+  },
+  "requirements": [
+    [
+      "dreadlands_necronomicon"
+    ]
+  ]
+}

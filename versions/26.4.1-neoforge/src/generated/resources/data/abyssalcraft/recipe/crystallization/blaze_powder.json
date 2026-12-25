@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "minecraft:blaze_powder",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_blaze"
+  },
+  "time": 200
+}

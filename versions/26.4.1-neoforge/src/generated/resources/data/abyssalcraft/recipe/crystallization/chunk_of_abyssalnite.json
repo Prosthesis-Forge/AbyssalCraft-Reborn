@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "abyssalcraft:chunk_of_abyssalnite",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_abyssalnite"
+  },
+  "time": 200
+}

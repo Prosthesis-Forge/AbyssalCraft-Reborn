@@ -10,14 +10,15 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Collects the tags of blocks, items and creatures. Several modules may add to one tag, so the files are written at the end. An
- * entry is an id or a {@code #tag}.
+ * Collects the tags of blocks, items, creatures and liquids. Several modules may add to one tag, so the files are written
+ * at the end. An entry is an id or a {@code #tag}.
  */
 public final class Tags {
 
     private final Map<String, Set<String>> blocks = new LinkedHashMap<>();
     private final Map<String, Set<String>> items = new LinkedHashMap<>();
     private final Map<String, Set<String>> entities = new LinkedHashMap<>();
+    private final Map<String, Set<String>> fluids = new LinkedHashMap<>();
 
     public void block(String tag, String... entries) {
         add(blocks, tag, List.of(entries));
@@ -29,6 +30,10 @@ public final class Tags {
 
     public void entity(String tag, String... entries) {
         add(entities, tag, List.of(entries));
+    }
+
+    public void fluid(String tag, Collection<String> entries) {
+        add(fluids, tag, entries);
     }
 
     /** The same entries for the blocks and for their items. */
@@ -59,6 +64,7 @@ public final class Tags {
         blocks.forEach((tag, values) -> write(sink, Datagen.Kind.BLOCK_TAG, tag, values));
         items.forEach((tag, values) -> write(sink, Datagen.Kind.ITEM_TAG, tag, values));
         entities.forEach((tag, values) -> write(sink, Datagen.Kind.ENTITY_TAG, tag, values));
+        fluids.forEach((tag, values) -> write(sink, Datagen.Kind.FLUID_TAG, tag, values));
     }
 
     private static void write(Datagen.Sink sink, Datagen.Kind kind, String tag, Set<String> values) {

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:iron_plate",
+    "abyssalcraft:fried_egg"
+  ],
+  "result": {
+    "id": "abyssalcraft:fried_egg_on_a_plate"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "abyssalcraft:crystal_alumina",
+  "result": {
+    "count": 2,
+    "id": "abyssalcraft:crystal_aluminium"
+  },
+  "secondary_result": {
+    "count": 3,
+    "id": "abyssalcraft:crystal_oxygen"
+  },
+  "time": 200
+}

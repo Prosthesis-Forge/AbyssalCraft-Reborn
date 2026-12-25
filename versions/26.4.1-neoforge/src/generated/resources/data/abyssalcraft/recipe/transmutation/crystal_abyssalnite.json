@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.1,
+  "input": "abyssalcraft:crystal_abyssalnite",
+  "result": {
+    "id": "abyssalcraft:abyssalnite_nugget"
+  },
+  "time": 200
+}

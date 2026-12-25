@@ -14,7 +14,11 @@ public class PotentialEnergyItem extends ItemCompat implements IEnergyContainerI
     private final int maxEnergy;
 
     public PotentialEnergyItem(int maxEnergy) {
-        super(ItemCompat.properties().stacksTo(1));
+        this(maxEnergy, ItemCompat.properties());
+    }
+
+    protected PotentialEnergyItem(int maxEnergy, Properties properties) {
+        super(properties.stacksTo(1));
         this.maxEnergy = maxEnergy;
     }
 

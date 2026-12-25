@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "abyssalcraft:crystal_shard_magnesia",
+  "result": {
+    "id": "abyssalcraft:crystal_shard_magnesium"
+  },
+  "secondary_result": {
+    "id": "abyssalcraft:crystal_shard_oxygen"
+  },
+  "time": 200
+}

@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:diamond_boots",
+    "abyssalcraft:abyssalnite_upgrade_kit"
+  ],
+  "result": {
+    "id": "abyssalcraft:abyssalnite_boots"
+  },
+  "upgraded": "minecraft:diamond_boots"
+}

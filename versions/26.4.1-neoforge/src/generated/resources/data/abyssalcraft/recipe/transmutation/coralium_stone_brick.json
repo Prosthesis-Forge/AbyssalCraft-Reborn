@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.0,
+  "input": "abyssalcraft:coralium_stone_brick",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:coralium_brick"
+  },
+  "time": 200
+}

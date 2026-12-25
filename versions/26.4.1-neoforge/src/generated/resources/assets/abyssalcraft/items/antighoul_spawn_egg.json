@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "abyssalcraft:item/antighoul_spawn_egg",
+    "tints": [
+      {
+        "type": "abyssalcraft:item"
+      },
+      {
+        "type": "abyssalcraft:item",
+        "layer": 1
+      }
+    ]
+  }
+}

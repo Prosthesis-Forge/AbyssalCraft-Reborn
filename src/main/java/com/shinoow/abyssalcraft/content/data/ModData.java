@@ -38,6 +38,7 @@ import com.shinoow.abyssalcraft.core.datagen.Tags;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 import com.shinoow.abyssalcraft.platform.item.FurnaceFuelCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 
@@ -85,6 +86,7 @@ public final class ModData {
         FoodData.tags(tags);
         ResearchTags.write(tags);
         Datagen.tillable().ifPresent(tag -> tags.block(tag, "dreadlands_dirt", "dreadlands_grass"));
+        Datagen.swimmable().forEach(tag -> tags.fluid(tag, ModFluid.FLUIDS.names()));
         tags.write(sink);
     }
 

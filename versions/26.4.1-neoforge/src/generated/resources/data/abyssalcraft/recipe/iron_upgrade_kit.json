@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:cobblestone",
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "abyssalcraft:cobblestone_upgrade_kit"
+  ],
+  "result": {
+    "id": "abyssalcraft:iron_upgrade_kit"
+  }
+}

@@ -172,7 +172,7 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
         if (place.turned() == 0) {
             left.title(chapter.title(), 0);
             left.text(List.of(chapter.description()), PagePen.BODY + 2);
-            left.icon(chapter.icon(), (PagePen.WIDTH - LARGE_ICON) / 2, (PagePen.HEIGHT - LARGE_ICON) / 2, LARGE_ICON);
+            left.icon(chapter.icon(), (PagePen.WIDTH - LARGE_ICON) / 2, PagePen.HEIGHT - LARGE_ICON - 16, LARGE_ICON);
             chapters(right, chapter.parts(), 0);
         } else {
             entries(left, chapter, first - ENTRIES);

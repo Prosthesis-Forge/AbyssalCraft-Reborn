@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:lava_bucket",
+    "minecraft:milk_bucket",
+    "minecraft:water_bucket",
+    "abyssalcraft:liquid_coralium_bucket",
+    "#c:ingots/iron",
+    "#c:ingots/iron",
+    "#c:ingots/iron",
+    "#c:ingots/iron",
+    "#c:ingots/iron"
+  ],
+  "result": {
+    "id": "abyssalcraft:liquid_antimatter_bucket"
+  }
+}

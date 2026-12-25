@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:elder_engraving",
+    "%": "abyssalcraft:eldritch_scale"
+  },
+  "pattern": [
+    "%#%",
+    "%%%"
+  ],
+  "result": {
+    "id": "abyssalcraft:jzahar_engraving"
+  }
+}

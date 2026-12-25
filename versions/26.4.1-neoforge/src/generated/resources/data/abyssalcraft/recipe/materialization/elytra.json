@@ -1,0 +1,24 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 8,
+      "ingredient": "abyssalcraft:crystal_carbon"
+    },
+    {
+      "count": 13,
+      "ingredient": "abyssalcraft:crystal_hydrogen"
+    },
+    {
+      "count": 5,
+      "ingredient": "abyssalcraft:crystal_oxygen"
+    },
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_nitrogen"
+    }
+  ],
+  "result": {
+    "id": "minecraft:elytra"
+  }
+}
