@@ -66,10 +66,14 @@ public final class BossFixture extends StageFixture {
             require(!elder.isRemoved() && younger.isRemoved() && shadow.isRemoved() && !cow.isRemoved(),
                 "J'zahar banishes the wrong creatures");
             elder.setTarget(cow);
-            for (int tick = 0; tick < 1000 && cow.getHealth() == 1000.0F; tick++) tick(elder, 1);
+            for (int tick = 0; tick < 1000 && (cow.getHealth() == 1000.0F || !isImploding()); tick++) tick(elder, 1);
             require(cow.getHealth() < 1000.0F, "J'zahar never shouts");
-            require(!level.getEntitiesOfClass(Implosion.class, new AABB(pos).inflate(32.0D)).isEmpty(), "J'zahar conjures no implosion");
+            require(isImploding(), "J'zahar conjures no implosion");
         }
+    }
+
+    private boolean isImploding() {
+        return !level.getEntitiesOfClass(Implosion.class, new AABB(pos).inflate(32.0D)).isEmpty();
     }
 
     /** A boss dies slowly, and leaves its loot at the end. */
