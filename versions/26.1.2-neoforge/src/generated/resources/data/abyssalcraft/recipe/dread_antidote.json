@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:potion",
+    "abyssalcraft:dreadwood_sapling",
+    "abyssalcraft:dread_fragment",
+    "abyssalcraft:dreaded_shoggoth_flesh"
+  ],
+  "result": {
+    "id": "abyssalcraft:dread_antidote"
+  }
+}

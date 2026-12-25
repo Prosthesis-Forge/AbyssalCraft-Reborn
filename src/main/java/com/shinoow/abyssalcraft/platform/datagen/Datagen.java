@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-//? if forge {
+//? if forge || >=26.1 {
 import com.google.gson.JsonPrimitive;
 //?}
 
@@ -58,6 +58,10 @@ public final class Datagen {
     public enum Kind {
         BLOCKSTATE("assets", "blockstates", "blockstates"),
         MODEL("assets", "models", "models"),
+        /** What an item shows, from 26.1 on. */
+        ITEM_DEFINITION("assets", "items", "items"),
+        /** The textures of worn armor, from 26.1 on. */
+        WORN_ARMOR("assets", "equipment", "equipment"),
         ASSET("assets", "", ""),
         RECIPE("data", "recipes", "recipe"),
         ADVANCEMENT("data", "advancements", "advancement"),
@@ -115,12 +119,18 @@ public final class Datagen {
 
         void json(Kind kind, String id, JsonElement json);
 
+        /** Writes a hand-written file in the form of the running version, which replaces the source. */
+        void converted(String path, JsonElement json);
+
         /** The registries of the data run. */
         HolderLookup.Provider registries();
 
         /** The folder that receives the generated files. */
         Path output();
     }
+
+    /** Whether the data run can make item stacks. From 26.1 on only a server gives the items their components. */
+    public static final boolean HAS_ITEM_STACKS = /*? if >=26.1 {*//*false*//*?} else {*/true/*?}*/;
 
     private record Generator(String name, Consumer<Sink> body) {}
 
@@ -165,6 +175,9 @@ public final class Datagen {
 
     /** A recipe ingredient: an item, or a tag written as {@code #tag}. */
     public static JsonElement ingredient(String itemOrTag) {
+        //? if >=26.1 {
+        /*return new JsonPrimitive(itemOrTag.startsWith("#") ? "#" + id(itemOrTag.substring(1)) : id(itemOrTag));
+        *///?} else {
         JsonObject json = new JsonObject();
         if (itemOrTag.startsWith("#")) {
             json.addProperty("tag", id(itemOrTag.substring(1)));
@@ -172,6 +185,17 @@ public final class Datagen {
             json.addProperty("item", id(itemOrTag));
         }
         return json;
+        //?}
+    }
+
+    /** The reference to a texture that is not part of a model. */
+    public static String texture(String name) {
+        //? if >=26.1 {
+        /*return id(name);
+        *///?} else {
+        String id = id(name);
+        return id.replace(":", ":textures/") + ".png";
+        //?}
     }
 
     /** The result of a recipe. */
@@ -326,7 +350,12 @@ public final class Datagen {
 
     /** Hooks the generators into the data run; {@code generators} adds them. */
     public static void attach(IEventBus modBus, Runnable generators) {
+        //? if >=26.1 {
+        /*add("Hand-written data", HandWrittenData::write);
+        modBus.addListener((GatherDataEvent.Client event) -> {
+        *///?} else {
         modBus.addListener((GatherDataEvent event) -> {
+        //?}
             generators.run();
             PackOutput output = event.getGenerator().getPackOutput();
             for (Generator generator : GENERATORS) {
@@ -346,6 +375,15 @@ public final class Datagen {
                         public void json(Kind kind, String id, JsonElement json) {
                             String path = kind.path(id);
                             if (exists(kind, id)) throw new IllegalStateException("Written twice: " + path);
+                            write(path, json);
+                        }
+
+                        @Override
+                        public void converted(String path, JsonElement json) {
+                            write(path, json);
+                        }
+
+                        private void write(String path, JsonElement json) {
                             WRITTEN.add(path);
                             files.add(DataProvider.saveStable(cache, json, output.resolve(path)));
                         }

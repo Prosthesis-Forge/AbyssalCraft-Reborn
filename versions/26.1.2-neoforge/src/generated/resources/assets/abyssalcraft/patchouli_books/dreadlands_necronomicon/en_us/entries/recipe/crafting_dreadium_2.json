@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:recipe",
+  "icon": "minecraft:crafting_table",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_dreadium_2",
+      "text": "necronomicon.text.crafting.dreadium.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dreadium_2.title"
+    }
+  ],
+  "sortnum": 141
+}

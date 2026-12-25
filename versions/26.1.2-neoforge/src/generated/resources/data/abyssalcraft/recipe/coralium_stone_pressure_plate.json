@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:coralium_stone"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "abyssalcraft:coralium_stone_pressure_plate"
+  }
+}

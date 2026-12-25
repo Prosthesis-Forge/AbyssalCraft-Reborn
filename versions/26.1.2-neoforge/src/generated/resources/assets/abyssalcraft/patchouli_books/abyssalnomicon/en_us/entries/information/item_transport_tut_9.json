@@ -1,0 +1,21 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.item_transport_tut_9.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:item_transport_tut_9",
+      "text": "necronomicon.text.itemtransportsystem.9",
+      "title": "gui.abyssalcraft.necronomicon.entry.item_transport_tut_9.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/transport/transport_3.png"
+      ]
+    }
+  ],
+  "sortnum": 200
+}

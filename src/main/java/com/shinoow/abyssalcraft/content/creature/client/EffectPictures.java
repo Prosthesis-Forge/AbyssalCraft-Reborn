@@ -106,8 +106,8 @@ public final class EffectPictures {
         float age = age(hole, partialTick);
         toMiddle(hole, canvas);
         canvas.faceCamera();
-        canvas.pose().mulPose(Axis.ZP.rotationDegrees(age * 2.0F));
         breathe(canvas.pose(), age, 4.0F * appeared(age, APPEARING), 1.0F);
+        canvas.pose().mulPose(Axis.ZP.rotationDegrees(age * 2.0F));
         canvas.picture(BLACK_HOLE, canvas.light(), WorldCanvas.WHITE);
     }
 
@@ -128,15 +128,15 @@ public final class EffectPictures {
         }
     }
 
-    /** Takes the colour of the dimension behind it, which can add a picture of its own. */
+    /** An upright oval in the colour of the dimension behind it, which can add a picture of its own. */
     private static void portal(DimensionPortal portal, float partialTick, WorldCanvas canvas) {
         float age = age(portal, partialTick);
         float scale = portal.isSingleUse() ? 1.2F * appeared(age, 45.0F) : 2.0F * appeared(age, APPEARING);
         DimensionData destination = portal.getDestination();
         toMiddle(portal, canvas);
-        canvas.faceCamera();
-        canvas.pose().mulPose(Axis.ZP.rotationDegrees(age));
+        canvas.faceCameraUpright();
         breathe(canvas.pose(), age, scale, 1.5F);
+        canvas.pose().mulPose(Axis.ZP.rotationDegrees(age));
         canvas.picture(PORTAL, WorldCanvas.FULL_LIGHT, destination == null ? WorldCanvas.WHITE : destination.color());
         if (destination != null && destination.overlay().isPresent()) {
             canvas.picture(destination.overlay().get(), WorldCanvas.FULL_LIGHT, WorldCanvas.WHITE);

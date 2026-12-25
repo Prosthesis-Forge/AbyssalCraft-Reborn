@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.information_necronomicon_page_4.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:information_necronomicon_page_4",
+      "text": "necronomicon.text.necronomicon.4",
+      "title": "gui.abyssalcraft.necronomicon.entry.information_necronomicon_page_4.title"
+    }
+  ],
+  "sortnum": 307
+}

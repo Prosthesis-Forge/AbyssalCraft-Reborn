@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:shadow_shard",
+    "%": "abyssalcraft:shard_of_oblivion"
+  },
+  "pattern": [
+    " #%",
+    " ##",
+    "#  "
+  ],
+  "result": {
+    "id": "abyssalcraft:staff_of_rending"
+  }
+}

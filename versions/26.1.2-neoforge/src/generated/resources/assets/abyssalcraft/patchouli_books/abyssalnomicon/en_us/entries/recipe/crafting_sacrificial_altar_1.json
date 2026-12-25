@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:sacrificialaltar": 1
+  },
+  "icon": "abyssalcraft:sacrificialaltar",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_sacrificial_altar_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_sacrificial_altar_1",
+      "text": "necronomicon.text.crafting.sacrificialaltar.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_sacrificial_altar_1.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:sacrificialaltar"
+    }
+  ],
+  "sortnum": 239
+}

@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "minecraft:stone",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_silica"
+  },
+  "secondary_result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_magnesia"
+  },
+  "time": 200
+}

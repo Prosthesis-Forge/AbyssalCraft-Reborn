@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:abyssal_stone"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "abyssalcraft:abyssal_stone_pressure_plate"
+  }
+}

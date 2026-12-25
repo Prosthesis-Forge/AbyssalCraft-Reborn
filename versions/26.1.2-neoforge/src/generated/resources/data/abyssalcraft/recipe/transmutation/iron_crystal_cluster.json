@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": "abyssalcraft:iron_crystal_cluster",
+  "result": {
+    "id": "minecraft:iron_ingot"
+  },
+  "time": 200
+}

@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": "abyssalcraft:methane_crystal_cluster",
+  "result": {
+    "id": "abyssalcraft:methane"
+  },
+  "time": 200
+}

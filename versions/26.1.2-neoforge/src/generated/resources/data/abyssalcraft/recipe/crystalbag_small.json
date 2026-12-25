@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:string",
+    "%": "minecraft:leather",
+    "&": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "#%#",
+    "%&%",
+    "%%%"
+  ],
+  "result": {
+    "id": "abyssalcraft:crystalbag_small"
+  }
+}

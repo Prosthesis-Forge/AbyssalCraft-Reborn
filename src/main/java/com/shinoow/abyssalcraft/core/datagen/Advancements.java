@@ -27,7 +27,7 @@ public final class Advancements {
 
     /** The texture behind the tab that this advancement opens. */
     public Advancements background(String texture) {
-        display.addProperty("background", Datagen.id(texture));
+        display.addProperty("background", Datagen.texture(texture));
         return this;
     }
 

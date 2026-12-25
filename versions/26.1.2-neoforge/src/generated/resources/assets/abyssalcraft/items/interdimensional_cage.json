@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "abyssalcraft:item/interdimensional_cage_captured"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "abyssalcraft:item/interdimensional_cage"
+    },
+    "property": "abyssalcraft:captured"
+  }
+}

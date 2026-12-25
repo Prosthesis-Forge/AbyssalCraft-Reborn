@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:engraving",
+  "experience": 0.5,
+  "input": "abyssalcraft:coin",
+  "result": {
+    "id": "abyssalcraft:jzahar_coin"
+  },
+  "time": 200,
+  "tool": "abyssalcraft:jzahar_engraving"
+}

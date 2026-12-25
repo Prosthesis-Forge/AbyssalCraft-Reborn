@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/aluminium"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "#c:dusts/aluminium",
+  "result": {
+    "id": "abyssalcraft:crystal_aluminium"
+  },
+  "time": 200
+}

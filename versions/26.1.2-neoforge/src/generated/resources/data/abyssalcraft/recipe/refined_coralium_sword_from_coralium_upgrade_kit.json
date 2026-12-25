@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:shapeless_upgrade",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:abyssalnite_sword",
+    "abyssalcraft:coralium_upgrade_kit"
+  ],
+  "result": {
+    "id": "abyssalcraft:refined_coralium_sword"
+  },
+  "upgraded": "abyssalcraft:abyssalnite_sword"
+}

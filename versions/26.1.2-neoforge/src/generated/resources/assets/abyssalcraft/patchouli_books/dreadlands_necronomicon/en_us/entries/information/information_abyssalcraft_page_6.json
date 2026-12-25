@@ -1,0 +1,21 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.information_abyssalcraft_page_6.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:information_abyssalcraft_page_6",
+      "text": "necronomicon.text.abyssalcraft.6",
+      "title": "gui.abyssalcraft.necronomicon.entry.information_abyssalcraft_page_6.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/blank.png"
+      ]
+    }
+  ],
+  "sortnum": 303
+}

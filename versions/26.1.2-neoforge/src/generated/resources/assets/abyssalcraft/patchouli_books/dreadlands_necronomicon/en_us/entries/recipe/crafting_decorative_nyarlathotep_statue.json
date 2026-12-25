@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:decorative_nyarlathotep_statue": 1
+  },
+  "icon": "abyssalcraft:decorative_nyarlathotep_statue",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_nyarlathotep_statue.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_decorative_nyarlathotep_statue",
+      "text": "necronomicon.text.crafting.decorativenyarlathotepstatue",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_decorative_nyarlathotep_statue.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:decorative_nyarlathotep_statue"
+    }
+  ],
+  "sortnum": 286
+}

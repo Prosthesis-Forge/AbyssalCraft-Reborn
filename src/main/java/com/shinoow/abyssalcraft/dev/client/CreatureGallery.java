@@ -59,6 +59,7 @@ final class CreatureGallery extends ScreenCompat {
         add(exhibits, minecraft, "depths_ghoul", "{IsBaby:1b}", "iron");
         for (int type = 1; type <= 4; type++) add(exhibits, minecraft, "shoggoth", "{ShoggothType:" + type + "}", "");
         for (int job = 1; job <= 6; job++) add(exhibits, minecraft, "remnant", "{Profession:" + job + "}", "");
+        add(exhibits, minecraft, "evil_sheep", "{PlayerUUID:[I;1,2,3,4],PlayerName:\"Steve\"}", "");
         for (String boss : List.of("chagaroth", "jzahar", "shadowboss", "dragonboss")) {
             add(exhibits, minecraft, boss, "{ACDeathTime:120}", "");
         }

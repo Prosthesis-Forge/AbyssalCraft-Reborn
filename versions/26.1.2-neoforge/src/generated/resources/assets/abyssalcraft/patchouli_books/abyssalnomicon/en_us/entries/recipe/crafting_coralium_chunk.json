@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:chunk_of_coralium": 1
+  },
+  "icon": "abyssalcraft:chunk_of_coralium",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_coralium_chunk.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_coralium_chunk",
+      "text": "necronomicon.text.crafting.coraliumchunk",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_coralium_chunk.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:chunk_of_coralium"
+    }
+  ],
+  "sortnum": 94
+}

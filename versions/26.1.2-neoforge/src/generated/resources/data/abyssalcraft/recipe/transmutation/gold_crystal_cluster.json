@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": "abyssalcraft:gold_crystal_cluster",
+  "result": {
+    "id": "minecraft:gold_ingot"
+  },
+  "time": 200
+}

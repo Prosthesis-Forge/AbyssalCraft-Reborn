@@ -1,0 +1,124 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "abyssalcraft:ritual_altar",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stone": "abyssal_cobblestone"
+                  }
+                }
+              ],
+              "name": "abyssalcraft:abyssal_cobblestone"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "abyssalcraft:ritual_altar",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stone": "cobblestone"
+                  }
+                }
+              ],
+              "name": "minecraft:cobblestone"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "abyssalcraft:ritual_altar",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stone": "coralium_cobblestone"
+                  }
+                }
+              ],
+              "name": "abyssalcraft:coralium_cobblestone"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "abyssalcraft:ritual_altar",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stone": "dark_ethaxium_brick"
+                  }
+                }
+              ],
+              "name": "abyssalcraft:dark_ethaxium_brick"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "abyssalcraft:ritual_altar",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stone": "darkstone_cobblestone"
+                  }
+                }
+              ],
+              "name": "abyssalcraft:darkstone_cobblestone"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "abyssalcraft:ritual_altar",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stone": "dreadstone_cobblestone"
+                  }
+                }
+              ],
+              "name": "abyssalcraft:dreadstone_cobblestone"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "abyssalcraft:ritual_altar",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stone": "elysian_cobblestone"
+                  }
+                }
+              ],
+              "name": "abyssalcraft:elysian_cobblestone"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "abyssalcraft:ritual_altar",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stone": "ethaxium_bricks"
+                  }
+                }
+              ],
+              "name": "abyssalcraft:ethaxium_bricks"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

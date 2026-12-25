@@ -129,9 +129,6 @@ tasks {
         inputs.properties(props)
         filteringCharset = "UTF-8"
         filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta")) { expand(props) }
-        filesMatching("assets/$modId/models/item/*.json") {
-            filter { line -> line.replace("__LOADER__", loader) }
-        }
         exclude("META-INF/neoforge.mods.toml")
         // The sources use the folder names of 1.21; 1.20.1 has other ones.
         eachFile {

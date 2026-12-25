@@ -1,0 +1,21 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.biome_omothol.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:biome_omothol",
+      "text": "necronomicon.text.biome.omothol",
+      "title": "gui.abyssalcraft.necronomicon.entry.biome_omothol.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/biomes/omothol.png"
+      ]
+    }
+  ],
+  "sortnum": 203
+}

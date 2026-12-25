@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/bronze"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.4,
+  "input": "#c:ingots/bronze",
+  "result": {
+    "count": 3,
+    "id": "abyssalcraft:crystal_copper"
+  },
+  "secondary_result": {
+    "id": "abyssalcraft:crystal_tin"
+  },
+  "time": 200
+}

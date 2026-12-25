@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:crystal_nitrogen",
+    "%": "abyssalcraft:crystal_oxygen"
+  },
+  "pattern": [
+    " # ",
+    "%%%"
+  ],
+  "result": {
+    "id": "abyssalcraft:crystal_nitrate"
+  }
+}

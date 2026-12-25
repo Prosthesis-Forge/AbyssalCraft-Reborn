@@ -64,6 +64,8 @@ public final class MaterialBlockData {
             models.flat("crystal_" + element.name(), "crystal" + look);
             models.flat("crystal_shard_" + element.name(), "crystal_shard" + look);
             models.flat("crystal_fragment_" + element.name(), "crystal_fragment");
+            models.tinted("crystal_" + element.name(), "crystal_shard_" + element.name(),
+                "crystal_fragment_" + element.name(), element.name() + "_crystal_cluster");
         }
     }
 }

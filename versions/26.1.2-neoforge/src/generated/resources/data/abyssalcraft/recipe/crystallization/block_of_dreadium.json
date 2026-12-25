@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.9,
+  "input": "abyssalcraft:block_of_dreadium",
+  "result": {
+    "id": "abyssalcraft:dreadium_crystal_cluster"
+  },
+  "time": 200
+}

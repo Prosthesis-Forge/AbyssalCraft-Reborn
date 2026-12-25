@@ -1,0 +1,19 @@
+{
+  "category": "abyssalcraft:material",
+  "icon": "abyssalcraft:oblivion_scroll",
+  "name": "gui.abyssalcraft.necronomicon.entry.material_oblivion_scroll.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:material_oblivion_scroll",
+      "text": "necronomicon.text.materials.scroll.oblivion",
+      "title": "gui.abyssalcraft.necronomicon.entry.material_oblivion_scroll.title"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssalcraft:oblivion_scroll"
+    }
+  ],
+  "sortnum": 297
+}

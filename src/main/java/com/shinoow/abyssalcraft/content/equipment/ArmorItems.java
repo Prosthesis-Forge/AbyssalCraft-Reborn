@@ -25,6 +25,9 @@ public final class ArmorItems {
     /** Every registered armor piece, in registration order (for datagen / creative fill). */
     public static final List<Supplier<Item>> ALL = new ArrayList<>();
 
+    /** The names of the materials. */
+    public static final List<String> MATERIALS = new ArrayList<>();
+
     static {
         // Name, durability, defense of boots, leggings, chestplate and helmet, enchantment value and toughness.
         set("abyssalnite", 35, 3, 6, 8, 3, 13, 1.0F, Visual.STANDARD);
@@ -39,6 +42,7 @@ public final class ArmorItems {
 
     private static void set(String name, int durability, int boots, int leggings, int chestplate, int helmet, int enchantValue,
                             float toughness, Visual visual) {
+        MATERIALS.add(name);
         Material material = new Material(name, durability, boots, leggings, chestplate, helmet, enchantValue, toughness, visual);
         for (Part part : Part.values()) {
             ALL.add(ITEMS.register(name + "_" + part.id(), () -> ArmorCompat.piece(material, part, ItemCompat.properties())));

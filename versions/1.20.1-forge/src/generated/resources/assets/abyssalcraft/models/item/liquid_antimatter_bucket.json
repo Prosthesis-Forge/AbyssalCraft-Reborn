@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "abyssalcraft:liquid_antimatter",
+  "loader": "forge:fluid_container"
+}

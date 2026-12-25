@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.2,
+  "input": "minecraft:bone",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_calcium"
+  },
+  "time": 200
+}

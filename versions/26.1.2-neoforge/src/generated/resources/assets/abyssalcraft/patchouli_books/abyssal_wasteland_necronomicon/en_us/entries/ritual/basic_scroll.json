@@ -1,0 +1,20 @@
+{
+  "category": "abyssalcraft:ritual",
+  "icon": "abyssalcraft:ritual_altar",
+  "name": "item.abyssalcraft.basic_scroll",
+  "pages": [
+    {
+      "type": "abyssalcraft:facts",
+      "id": "basic_scroll",
+      "kind": "ritual",
+      "page": "abyssalcraft:ritual/basic_scroll"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "",
+      "id": "basic_scroll",
+      "kind": "ritual"
+    }
+  ],
+  "sortnum": 386
+}

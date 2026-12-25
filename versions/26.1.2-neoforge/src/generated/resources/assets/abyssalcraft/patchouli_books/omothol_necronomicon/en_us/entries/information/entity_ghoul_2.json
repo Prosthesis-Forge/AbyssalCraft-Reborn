@@ -1,0 +1,16 @@
+{
+  "advancement": "abyssalcraft:research/ghoul",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_ghoul_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_ghoul_2",
+      "text": "necronomicon.text.entity.ghoul.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_ghoul_2.title"
+    }
+  ],
+  "sortnum": 47
+}

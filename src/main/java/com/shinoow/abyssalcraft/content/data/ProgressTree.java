@@ -43,7 +43,7 @@ final class ProgressTree {
     }
 
     private void materials() {
-        step("root", null, "necronomicon", obtain("item", "necronomicon")).background("textures/block/darkstone.png")
+        step("root", null, "necronomicon", obtain("item", "necronomicon")).background("block/darkstone")
             .having("necronomicon").write(sink, "root");
         block("mine_abyssalnite", "root", "abyssalnite_ore");
         having("mine_coralium", "mine_abyssalnite", obtain("item", "coralium_gem"), Stream.concat(Stream.of("coralium_gem"),

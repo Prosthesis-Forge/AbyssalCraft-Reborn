@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "abyssalcraft:block/ethaxium_legacy_brick"
+  }
+}

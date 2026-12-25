@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.5,
+  "input": "abyssalcraft:dense_carbon_cluster",
+  "result": {
+    "id": "minecraft:diamond"
+  },
+  "time": 200
+}

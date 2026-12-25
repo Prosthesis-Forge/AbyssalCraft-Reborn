@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "abyssalcraft:liquid_antimatter_bucket",
+    "B": "abyssalcraft:odb_core",
+    "C": "abyssalcraft:oblivion_catalyst",
+    "L": "abyssalcraft:liquid_coralium_bucket",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "OCO",
+    "LBA",
+    "OO "
+  ],
+  "result": {
+    "id": "abyssalcraft:oblivion_deathbomb"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": "abyssalcraft:crystal_gold",
+  "result": {
+    "id": "minecraft:gold_nugget"
+  },
+  "time": 200
+}

@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:coralium_plate": 1
+  },
+  "icon": "abyssalcraft:coralium_plate",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_coralium_plate.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_coralium_plate",
+      "text": "necronomicon.text.crafting.coraliumplate",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_coralium_plate.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:coralium_plate"
+    }
+  ],
+  "sortnum": 95
+}

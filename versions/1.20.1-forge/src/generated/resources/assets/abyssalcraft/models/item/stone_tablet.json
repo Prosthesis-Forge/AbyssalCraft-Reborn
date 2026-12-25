@@ -1,0 +1,14 @@
+{
+  "parent": "abyssalcraft:item/tablet",
+  "overrides": [
+    {
+      "model": "abyssalcraft:item/stone_tablet_cursed",
+      "predicate": {
+        "abyssalcraft:cursed": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "tablet": "abyssalcraft:item/stone_tablet"
+  }
+}

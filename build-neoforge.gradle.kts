@@ -153,10 +153,21 @@ tasks {
         inputs.properties(props)
         filteringCharset = "UTF-8"
         filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta")) { expand(props) }
-        filesMatching("assets/$modId/models/item/*.json") {
-            filter { line -> line.replace("__LOADER__", "neoforge") }
-        }
         exclude("META-INF/mods.toml")
+
+        // The hand-written files have the form of 1.21.1. Where a later version reads another one, the data run
+        // has converted the file, and the result replaces the source.
+        inputs.files(fileTree(generatedResources) { include("data/$modId/**") }).withPropertyName("converted")
+        exclude { !it.isDirectory && generatedResources.resolve(it.path).isFile }
+        if (stonecutter.current.parsed >= "26.1") {
+            includeEmptyDirs = false
+            eachFile {
+                path = path.replace("assets/$modId/geo/", "assets/$modId/geckolib/models/")
+                    .replace("assets/$modId/animations/", "assets/$modId/geckolib/animations/")
+                    .replace(Regex("textures/models/armor/(\\w+)_layer_1\\.png$"), "textures/entity/equipment/humanoid/$1.png")
+                    .replace(Regex("textures/models/armor/(\\w+)_layer_2\\.png$"), "textures/entity/equipment/humanoid_leggings/$1.png")
+            }
+        }
     }
 
     // ModStitch always rewrites the processed neoforge.mods.toml, which makes every build copy all resources

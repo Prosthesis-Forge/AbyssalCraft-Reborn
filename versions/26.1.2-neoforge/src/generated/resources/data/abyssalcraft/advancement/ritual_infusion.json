@@ -1,0 +1,25 @@
+{
+  "parent": "abyssalcraft:ritual_altar",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "event": {
+          "kind": "infusion"
+        }
+      },
+      "trigger": "abyssalcraft:ritual_performed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.ritual_infusion"
+    },
+    "icon": {
+      "id": "abyssalcraft:transmutation_gem"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.ritual_infusion"
+    }
+  }
+}

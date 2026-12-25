@@ -1,0 +1,16 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": "abyssalcraft:crystal_phosphorus"
+    },
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_dreadium"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:dread_fragment"
+  }
+}

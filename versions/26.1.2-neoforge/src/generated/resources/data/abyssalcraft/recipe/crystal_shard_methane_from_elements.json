@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:crystal_shard_hydrogen",
+    "%": "abyssalcraft:crystal_shard_carbon"
+  },
+  "pattern": [
+    " # ",
+    "#%#",
+    " # "
+  ],
+  "result": {
+    "id": "abyssalcraft:crystal_shard_methane"
+  }
+}

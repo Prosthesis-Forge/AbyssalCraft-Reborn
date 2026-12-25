@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:monolith_stone",
+    "%": "abyssalcraft:coralium_pearl",
+    "&": "abyssalcraft:shadow_gem"
+  },
+  "pattern": [
+    "#%#",
+    "#&#",
+    "###"
+  ],
+  "result": {
+    "id": "abyssalcraft:energypedestal"
+  }
+}

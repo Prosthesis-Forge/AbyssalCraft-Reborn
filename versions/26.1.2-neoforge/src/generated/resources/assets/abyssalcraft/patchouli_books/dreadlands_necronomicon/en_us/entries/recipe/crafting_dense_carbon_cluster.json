@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:dense_carbon_cluster": 1
+  },
+  "icon": "abyssalcraft:dense_carbon_cluster",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_dense_carbon_cluster.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_dense_carbon_cluster",
+      "text": "necronomicon.text.crafting.densecarboncluster",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_dense_carbon_cluster.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:dense_carbon_cluster"
+    }
+  ],
+  "sortnum": 275
+}

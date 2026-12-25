@@ -1,0 +1,21 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.pe_tut_13.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:pe_tut_13",
+      "text": "necronomicon.text.pe.13",
+      "title": "gui.abyssalcraft.necronomicon.entry.pe_tut_13.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/pe/energy_pedestal.png"
+      ]
+    }
+  ],
+  "sortnum": 261
+}

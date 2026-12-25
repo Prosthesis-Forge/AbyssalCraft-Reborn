@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:life_crystal": 1
+  },
+  "icon": "abyssalcraft:life_crystal",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_life_crystal_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_life_crystal_1",
+      "text": "necronomicon.text.crafting.lifecrystal.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_life_crystal_1.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:life_crystal"
+    }
+  ],
+  "sortnum": 179
+}

@@ -1,0 +1,16 @@
+{
+  "advancement": "abyssalcraft:research/shadow_creature",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_shadow_creature_dr_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_shadow_creature_dr_2",
+      "text": "necronomicon.text.entity.shadowcreature.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_shadow_creature_dr_2.title"
+    }
+  ],
+  "sortnum": 209
+}

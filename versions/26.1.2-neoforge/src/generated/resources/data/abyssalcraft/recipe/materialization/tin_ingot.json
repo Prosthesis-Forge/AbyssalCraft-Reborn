@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_tin"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:tin_ingot"
+  }
+}

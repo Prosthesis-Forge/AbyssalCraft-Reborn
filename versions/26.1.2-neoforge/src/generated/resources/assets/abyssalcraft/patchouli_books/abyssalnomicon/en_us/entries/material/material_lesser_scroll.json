@@ -1,0 +1,19 @@
+{
+  "category": "abyssalcraft:material",
+  "icon": "abyssalcraft:lesser_scroll",
+  "name": "gui.abyssalcraft.necronomicon.entry.material_lesser_scroll.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:material_lesser_scroll",
+      "text": "necronomicon.text.materials.scroll.lesser",
+      "title": "gui.abyssalcraft.necronomicon.entry.material_lesser_scroll.title"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssalcraft:lesser_scroll"
+    }
+  ],
+  "sortnum": 293
+}

@@ -1,5 +1,0 @@
-{
-  "parent": "__LOADER__:item/bucket",
-  "loader": "__LOADER__:fluid_container",
-  "fluid": "abyssalcraft:liquid_antimatter"
-}

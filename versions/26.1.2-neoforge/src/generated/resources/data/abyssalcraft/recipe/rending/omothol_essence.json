@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:rending",
+  "amount": 100,
+  "creatures": "abyssalcraft:omothol_dwellers",
+  "dimension": "abyssalcraft:omothol",
+  "energy": "omothol",
+  "result": {
+    "id": "abyssalcraft:omothol_essence"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.2,
+  "input": "abyssalcraft:dreaded_shard_of_abyssalnite",
+  "result": {
+    "id": "abyssalcraft:dreadium_ingot"
+  },
+  "time": 200
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tilted=false": {
+      "model": "abyssalcraft:block/overworld_energy_pedestal"
+    },
+    "tilted=true": {
+      "model": "abyssalcraft:block/overworld_energy_pedestal_tilted"
+    }
+  }
+}

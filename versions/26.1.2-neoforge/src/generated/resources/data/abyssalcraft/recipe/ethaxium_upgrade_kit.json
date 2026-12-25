@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssalcraft:dreadium_ingot",
+    "abyssalcraft:ethaxium_ingot",
+    "abyssalcraft:ethaxium_ingot",
+    "abyssalcraft:dreadium_upgrade_kit"
+  ],
+  "result": {
+    "id": "abyssalcraft:ethaxium_upgrade_kit"
+  }
+}

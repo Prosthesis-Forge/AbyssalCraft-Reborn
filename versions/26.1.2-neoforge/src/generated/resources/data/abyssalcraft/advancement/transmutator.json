@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:root",
+  "criteria": {
+    "transmutator": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:transmutator"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.transmutator"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:transmutator"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.transmutator"
+    }
+  },
+  "requirements": [
+    [
+      "transmutator"
+    ]
+  ]
+}

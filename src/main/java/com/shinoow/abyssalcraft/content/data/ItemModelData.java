@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.data;
 
+import com.shinoow.abyssalcraft.content.equipment.ArmorItems;
 import com.shinoow.abyssalcraft.content.material.data.MaterialBlockData;
 import com.shinoow.abyssalcraft.core.datagen.ItemModels;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
@@ -35,6 +36,13 @@ final class ItemModelData {
         models.held("soulreaper_0", "soulreaper", "soulreaper_in_hand");
         for (String state : numbered("soulreaper_", 1, 5)) models.held(state, state, state + "_in_hand");
         models.changing("soulreaper", "level", 0.0F, 0.2F, numbered("soulreaper_", 0, 5));
+
+        models.shaped("stone_tablet_cursed", "tablet", "tablet");
+        models.shapedChanging("stone_tablet", "tablet", "tablet", "cursed", "stone_tablet_cursed");
+        models.bow("coralium_longbow");
+        for (String fluid : new String[] {"liquid_coralium", "liquid_antimatter"}) models.bucket(fluid + "_bucket", fluid);
+        models.tinted("dreadlands_grass");
+        ArmorItems.MATERIALS.forEach(models::worn);
         models.remaining();
     }
 

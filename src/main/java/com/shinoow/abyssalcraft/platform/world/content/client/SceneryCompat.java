@@ -67,7 +67,7 @@ public final class SceneryCompat {
 
         Vector3f fogColor(Vector3f biomeFog);
 
-        /** Whether the fog begins close to the player. From 26.1 on the dimension type says how close. */
+        /** Whether the fog begins close to the player and hides everything beyond half the view. */
         boolean thickFog();
     }
 
@@ -105,15 +105,28 @@ public final class SceneryCompat {
         modBus.addListener((RegisterCustomEnvironmentEffectRendererEvent event) ->
             sceneries.forEach((dimensionType, scenery) -> event.registerSkyboxRenderer(dimensionType, new Sky(scenery))));
         EventBuses.game().addListener((ViewportEvent.ComputeFogColor event) -> {
-            if (event.getCamera().getFluidInCamera() != FogType.NONE) return;
-            Scenery scenery = Minecraft.getInstance().level.dimensionTypeRegistration().unwrapKey()
-                .map(key -> sceneries.get(ACRef.of(key))).orElse(null);
+            Scenery scenery = around(event, sceneries);
             if (scenery == null) return;
             Vector3f color = scenery.fogColor(new Vector3f(event.getRed(), event.getGreen(), event.getBlue()));
             event.setRed(color.x);
             event.setGreen(color.y);
             event.setBlue(color.z);
         });
+        EventBuses.game().addListener((ViewportEvent.RenderFog event) -> {
+            Scenery scenery = around(event, sceneries);
+            if (scenery == null || !scenery.thickFog()) return;
+            float view = event.getFogData().renderDistanceEnd;
+            // Blindness may have brought the fog closer than this.
+            event.setNearPlaneDistance(Math.min(event.getNearPlaneDistance(), view * 0.05F));
+            event.setFarPlaneDistance(Math.min(event.getFarPlaneDistance(), Math.min(view, 192.0F) * 0.5F));
+        });
+    }
+
+    /^* The scenery that the camera sees, or none inside a fluid. ^/
+    private static Scenery around(ViewportEvent event, Map<ResourceLocation, Scenery> sceneries) {
+        if (event.getCamera().getFluidInCamera() != FogType.NONE) return null;
+        return Minecraft.getInstance().level.dimensionTypeRegistration().unwrapKey()
+            .map(key -> sceneries.get(ACRef.of(key))).orElse(null);
     }
 
     private static final class Sky implements CustomSkyboxRenderer {

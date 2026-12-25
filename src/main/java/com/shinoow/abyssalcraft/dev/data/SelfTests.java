@@ -1,28 +1,9 @@
 package com.shinoow.abyssalcraft.dev.data;
 
 import com.shinoow.abyssalcraft.dev.data.client.ClientColorsSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.ACPluginSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.BookOfManyFacesSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.ConfigSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.ContentSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.EnchantmentSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.EntityBehaviorSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.KnowledgeSystemSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.MachineSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.MenuHostSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.NetworkSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.PortalSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.RendingPedestalSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.ResurrectionMatrixSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.RitualAltarSyncSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.RitualPedestalSyncSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.RitualSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.SpellSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.StateTransformerSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.world.WorldgenInvariant;
+import com.shinoow.abyssalcraft.dev.validation.ContentTests;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
-import net.minecraft.core.HolderLookup;
 
 /** Tests the content once it is registered, and the data files once they are written. */
 public final class SelfTests {
@@ -31,33 +12,9 @@ public final class SelfTests {
 
     /** Adds the tests to the data run, after every generator. */
     public static void register() {
-        Datagen.add("Content tests", sink -> content(sink.registries()));
+        if (Datagen.HAS_ITEM_STACKS) Datagen.add("Content tests", sink -> ContentTests.run(sink.registries()));
+        if (Platform.isPhysicalClient()) Datagen.add("Color tests", sink -> ClientColorsSelfTest.run());
         Datagen.add("Resource checks", sink -> resources(new ResourceFiles(sink.output())));
-    }
-
-    private static void content(HolderLookup.Provider registries) {
-        WorldgenInvariant.validate();
-        ContentSelfTest.run();
-        MachineSelfTest.run(registries);
-        MenuHostSelfTest.run(registries);
-        StateTransformerSelfTest.run(registries);
-        RendingPedestalSelfTest.run(registries);
-        BookOfManyFacesSelfTest.run();
-        KnowledgeSystemSelfTest.run();
-        PortalSelfTest.run();
-        RitualAltarSyncSelfTest.run();
-        RitualPedestalSyncSelfTest.run();
-        RitualSelfTest.run();
-        SpellSelfTest.run();
-        EnchantmentSelfTest.run();
-        ResurrectionMatrixSelfTest.run();
-        EntityBehaviorSelfTest.run();
-        NetworkSelfTest.run();
-        ACPluginSelfTest.run();
-        ConfigSelfTest.run();
-        if (Platform.isPhysicalClient()) {
-            ClientColorsSelfTest.run();
-        }
     }
 
     private static void resources(ResourceFiles files) {

@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.platform.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.TntMinecartRenderer;
@@ -15,10 +16,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
-
-//? if <1.21 {
-import com.mojang.math.Axis;
-//?}
 
 //? if >=26.1 {
 /*import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -131,6 +128,17 @@ public final class WorldCanvas {
         *///?} else {
         pose.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
         pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        //?}
+    }
+
+    /** Turns to the viewer without leaning back when they look up or down. */
+    public void faceCameraUpright() {
+        //? if >=26.4 {
+        /*pose.rotate(Axis.YP.rotationDegrees(180.0F - Minecraft.getInstance().gameRenderer.mainCamera().yRot()));
+        *///?} else if >=26.1 {
+        /*pose.mulPose(Axis.YP.rotationDegrees(180.0F - Minecraft.getInstance().gameRenderer.getMainCamera().yRot()));
+        *///?} else {
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F - Minecraft.getInstance().gameRenderer.getMainCamera().getYRot()));
         //?}
     }
 

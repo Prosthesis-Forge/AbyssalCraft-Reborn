@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#c:rods/wooden",
+    "%": "minecraft:bucket",
+    "&": "abyssalcraft:dread_cloth",
+    "@": "abyssalcraft:dreadium_ingot"
+  },
+  "pattern": [
+    "#%#",
+    "&&&",
+    "@@@"
+  ],
+  "result": {
+    "id": "abyssalcraft:dread_altar_top"
+  }
+}

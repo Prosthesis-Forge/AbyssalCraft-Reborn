@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:shaped_upgrade",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:coralium_plate",
+    "%": "abyssalcraft:refined_coralium_ingot",
+    "&": "abyssalcraft:refined_coralium_chestplate"
+  },
+  "pattern": [
+    "# #",
+    "%&%",
+    "%#%"
+  ],
+  "result": {
+    "id": "abyssalcraft:plated_coralium_chestplate"
+  },
+  "upgraded": "abyssalcraft:refined_coralium_chestplate"
+}

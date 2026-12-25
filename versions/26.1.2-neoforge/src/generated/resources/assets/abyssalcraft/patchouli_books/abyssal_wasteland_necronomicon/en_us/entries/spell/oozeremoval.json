@@ -1,0 +1,20 @@
+{
+  "category": "abyssalcraft:spell",
+  "icon": "abyssalcraft:basic_scroll",
+  "name": "ac.spell.oozeremoval",
+  "pages": [
+    {
+      "type": "abyssalcraft:facts",
+      "id": "oozeremoval",
+      "kind": "spell",
+      "page": "abyssalcraft:spell/oozeremoval"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "oozeremoval",
+      "kind": "spell"
+    }
+  ],
+  "sortnum": 398
+}

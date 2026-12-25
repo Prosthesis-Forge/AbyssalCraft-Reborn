@@ -26,13 +26,20 @@ public abstract class EntryButtonMixin {
 
     /** The icon on the left and the mark on the right. */
     private static final int BESIDE = 18;
+    //? if >=26.1 {
+    /*private static final String DRAWING = "extractContents";
+    private static final String NAME = "Lnet/minecraft/client/gui/GuiGraphics;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V";
+    *///?} else {
+    private static final String DRAWING = "renderWidget";
+    private static final String NAME = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)I";
+    //?}
 
     @Shadow(remap = false) @Final
     private GuiBook parent;
     @Shadow(remap = false) @Final
     private BookEntry entry;
 
-    @Redirect(method = "renderWidget", at = @At(value = "INVOKE",
+    @Redirect(method = DRAWING, at = @At(value = "INVOKE",
         target = "Lnet/minecraft/network/chat/Component;translatable(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;"))
     private MutableComponent abyssalcraft$lockedName(String key) {
         LockedPages.Look look = LockedPages.look(entry.getId());
@@ -41,10 +48,12 @@ public abstract class EntryButtonMixin {
         return look.name().copy();
     }
 
-    @Redirect(method = "renderWidget", at = @At(value = "INVOKE",
-        target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)I"))
-    private int abyssalcraft$fitName(GuiGraphics graphics, Font font, Component name, int x, int y, int color, boolean shadow) {
+    @Redirect(method = DRAWING, at = @At(value = "INVOKE", target = NAME))
+    private /*? if >=26.1 {*//*void*//*?} else {*/int/*?}*/ abyssalcraft$fitName(GuiGraphics graphics, Font font, Component name, int x, int y,
+                                                                          int color, boolean shadow) {
         PagePen.line(new Canvas(graphics), name.getVisualOrderText(), x, y, GuiBook.PAGE_WIDTH - BESIDE, color, false);
+        //? if <26.1 {
         return x;
+        //?}
     }
 }

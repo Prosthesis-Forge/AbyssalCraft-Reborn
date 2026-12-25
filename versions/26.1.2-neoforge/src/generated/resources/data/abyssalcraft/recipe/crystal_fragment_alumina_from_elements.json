@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:crystal_fragment_aluminium",
+    "%": "abyssalcraft:crystal_fragment_oxygen"
+  },
+  "pattern": [
+    " # ",
+    "%%%",
+    " # "
+  ],
+  "result": {
+    "id": "abyssalcraft:crystal_fragment_alumina"
+  }
+}

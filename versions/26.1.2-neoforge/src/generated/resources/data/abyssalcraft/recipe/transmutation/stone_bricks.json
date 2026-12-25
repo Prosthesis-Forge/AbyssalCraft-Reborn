@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:transmutation",
+  "experience": 0.0,
+  "input": "minecraft:stone_bricks",
+  "result": {
+    "id": "abyssalcraft:darkstone_brick"
+  },
+  "time": 200
+}

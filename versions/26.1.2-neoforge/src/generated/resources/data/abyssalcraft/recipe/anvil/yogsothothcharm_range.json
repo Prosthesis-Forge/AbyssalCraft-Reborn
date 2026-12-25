@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:anvil_forging",
+  "forging_type": "ritual_charm",
+  "input1": "abyssalcraft:yogsothothcharm",
+  "input2": "minecraft:arrow",
+  "price": 1,
+  "result": {
+    "id": "abyssalcraft:yogsothothcharm_range"
+  }
+}

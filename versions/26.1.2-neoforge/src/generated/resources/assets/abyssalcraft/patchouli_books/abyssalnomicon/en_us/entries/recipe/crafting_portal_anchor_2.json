@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:recipe",
+  "icon": "minecraft:crafting_table",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_portal_anchor_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_portal_anchor_2",
+      "text": "necronomicon.text.crafting.portalanchor.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_portal_anchor_2.title"
+    }
+  ],
+  "sortnum": 223
+}

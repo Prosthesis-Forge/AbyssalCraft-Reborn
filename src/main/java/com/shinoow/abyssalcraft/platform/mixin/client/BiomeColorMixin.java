@@ -14,6 +14,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+//? if >=26.1 {
+/*import net.minecraft.world.attribute.EnvironmentAttributeMap;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+*///?}
+
+//? if >=26.4 {
+/*import net.minecraft.util.ARGB;
+*///?}
+
 /**
  * Gives the mod's biomes the colours of the resource packs. The game asks for them many times for every block it draws,
  * from several threads, so each biome remembers its colours until the packs change.
@@ -42,10 +51,30 @@ public abstract class BiomeColorMixin {
         abyssalcraft$replace(callback, abyssalcraft$colors().water());
     }
 
+    //? if >=26.1 {
+    /*@Unique
+    private volatile EnvironmentAttributeMap abyssalcraft$attributes;
+    @Unique
+    private volatile BiomeColors abyssalcraft$attributesOf;
+
+    /^* The colour of the sky is one of the attributes of a biome. ^/
+    @Inject(method = "getAttributes", at = @At("RETURN"), cancellable = true)
+    private void abyssalcraft$sky(CallbackInfoReturnable<EnvironmentAttributeMap> callback) {
+        BiomeColors colors = abyssalcraft$colors();
+        if (colors.sky() == ClientColors.NONE) return;
+        if (abyssalcraft$attributesOf != colors) {
+            abyssalcraft$attributes = EnvironmentAttributeMap.builder().putAll(callback.getReturnValue())
+                .set(EnvironmentAttributes.SKY_COLOR, /^? if >=26.4 {^//^ARGB.vector3fFromRGB24(colors.sky())^//^?} else {^/0xFF000000 | colors.sky()/^?}^/).build();
+            abyssalcraft$attributesOf = colors;
+        }
+        callback.setReturnValue(abyssalcraft$attributes);
+    }
+    *///?} else {
     @Inject(method = "getSkyColor", at = @At("HEAD"), cancellable = true)
     private void abyssalcraft$sky(CallbackInfoReturnable<Integer> callback) {
         abyssalcraft$replace(callback, abyssalcraft$colors().sky());
     }
+    //?}
 
     @Unique
     private static void abyssalcraft$replace(CallbackInfoReturnable<Integer> callback, int color) {

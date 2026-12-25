@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:engraving",
+  "experience": 0.0,
+  "input": "#abyssalcraft:engraved_coins",
+  "result": {
+    "id": "abyssalcraft:coin"
+  },
+  "time": 200,
+  "tool": "abyssalcraft:blank_engraving"
+}

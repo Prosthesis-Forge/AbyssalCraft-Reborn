@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:rending_pedestal": 1
+  },
+  "icon": "abyssalcraft:rending_pedestal",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_rending_pedestal.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_rending_pedestal",
+      "text": "necronomicon.text.crafting.rendingpedestal",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_rending_pedestal.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:rending_pedestal"
+    }
+  ],
+  "sortnum": 243
+}

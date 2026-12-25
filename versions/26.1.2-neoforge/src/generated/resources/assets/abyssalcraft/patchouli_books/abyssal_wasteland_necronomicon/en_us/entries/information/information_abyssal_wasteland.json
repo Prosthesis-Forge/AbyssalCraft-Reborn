@@ -1,0 +1,15 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.information_abyssal_wasteland.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:information_abyssal_wasteland",
+      "text": "necronomicon.text.abyssal",
+      "title": "gui.abyssalcraft.necronomicon.entry.information_abyssal_wasteland.title"
+    }
+  ],
+  "sortnum": 105
+}

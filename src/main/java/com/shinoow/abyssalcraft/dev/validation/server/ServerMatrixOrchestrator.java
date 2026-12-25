@@ -1,15 +1,8 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
-import com.shinoow.abyssalcraft.dev.validation.ConfigSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.EntityBehaviorSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.KnowledgeSystemSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.MachineSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.NetworkSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.PortalSelfTest;
+import com.shinoow.abyssalcraft.dev.validation.ContentTests;
 import com.shinoow.abyssalcraft.dev.validation.ResurrectionLiveFixture;
-import com.shinoow.abyssalcraft.dev.validation.RitualSelfTest;
-import com.shinoow.abyssalcraft.dev.validation.SpellSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.world.StructureGenerationFixture;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenFinalMatrix;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
@@ -40,7 +33,6 @@ public final class ServerMatrixOrchestrator {
         new Fixture("portals", PortalFixture::run),
         overworld("energy", EnergyFixture::run),
         new Fixture("altars", RitualAltarFormationFixture::run),
-        new Fixture("entities", server -> EntityBehaviorSelfTest.run()),
         new Fixture("spawning", NaturalSpawnFixture::run),
         new Fixture("data", ServerRuntimeDataFixture::run),
         new Fixture("structure_blocks", StructureBlockFixture::run),
@@ -57,15 +49,7 @@ public final class ServerMatrixOrchestrator {
         overworld("spells", SpellFixture::run),
         new Fixture("rituals", RitualFixture::run),
         overworld("transfer", TransferFixture::run),
-        new Fixture("self_tests", server -> {
-            MachineSelfTest.run(server.registryAccess());
-            RitualSelfTest.run();
-            SpellSelfTest.run();
-            PortalSelfTest.run();
-            NetworkSelfTest.run();
-            ConfigSelfTest.run();
-            KnowledgeSystemSelfTest.run();
-        }));
+        new Fixture("self_tests", server -> ContentTests.run(server.registryAccess())));
 
     /** Where most checks in the overworld build and spawn what they need. */
     private static final BlockPos PLACE = new BlockPos(360, 0, 328);

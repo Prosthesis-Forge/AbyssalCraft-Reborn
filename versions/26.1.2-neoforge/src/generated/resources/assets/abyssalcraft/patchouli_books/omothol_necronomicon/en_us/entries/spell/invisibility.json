@@ -1,0 +1,20 @@
+{
+  "category": "abyssalcraft:spell",
+  "icon": "abyssalcraft:basic_scroll",
+  "name": "ac.spell.invisibility",
+  "pages": [
+    {
+      "type": "abyssalcraft:facts",
+      "id": "invisibility",
+      "kind": "spell",
+      "page": "abyssalcraft:spell/invisibility"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "invisibility",
+      "kind": "spell"
+    }
+  ],
+  "sortnum": 393
+}

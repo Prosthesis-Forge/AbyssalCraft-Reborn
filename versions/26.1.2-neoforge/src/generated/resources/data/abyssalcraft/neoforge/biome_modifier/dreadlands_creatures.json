@@ -1,0 +1,76 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "abyssalcraft:dreadlands",
+    "abyssalcraft:dreadlands_forest",
+    "abyssalcraft:dreadlands_mountains"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:dreadspawn",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 30
+    },
+    {
+      "type": "abyssalcraft:dreadling",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 40
+    },
+    {
+      "type": "abyssalcraft:chagarothfist",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 2
+    },
+    {
+      "type": "abyssalcraft:demon_pig",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 5
+    },
+    {
+      "type": "abyssalcraft:demon_cow",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 5
+    },
+    {
+      "type": "abyssalcraft:demon_chicken",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 5
+    },
+    {
+      "type": "abyssalcraft:demon_sheep",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 5
+    },
+    {
+      "type": "abyssalcraft:greaterdreadspawn",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 5
+    },
+    {
+      "type": "abyssalcraft:dreadguard",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 8
+    },
+    {
+      "type": "abyssalcraft:lesserdreadbeast",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 1
+    },
+    {
+      "type": "abyssalcraft:dreaded_ghoul",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 1
+    }
+  ]
+}

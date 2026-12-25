@@ -1,0 +1,20 @@
+{
+  "category": "abyssalcraft:spell",
+  "icon": "abyssalcraft:basic_scroll",
+  "name": "ac.spell.graspofcthulhu",
+  "pages": [
+    {
+      "type": "abyssalcraft:facts",
+      "id": "graspofcthulhu",
+      "kind": "spell",
+      "page": "abyssalcraft:spell/graspofcthulhu"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "graspofcthulhu",
+      "kind": "spell"
+    }
+  ],
+  "sortnum": 392
+}

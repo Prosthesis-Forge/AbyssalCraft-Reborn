@@ -1,0 +1,21 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.chains.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:chains",
+      "text": "necronomicon.text.structure.chains",
+      "title": "gui.abyssalcraft.necronomicon.entry.chains.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/structures/chains.png"
+      ]
+    }
+  ],
+  "sortnum": 106
+}

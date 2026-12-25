@@ -1,0 +1,21 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.biome_dreadlands_ocean.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:biome_dreadlands_ocean",
+      "text": "necronomicon.text.biome.dreadlands_ocean",
+      "title": "gui.abyssalcraft.necronomicon.entry.biome_dreadlands_ocean.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/biomes/dreadlands_ocean.png"
+      ]
+    }
+  ],
+  "sortnum": 162
+}

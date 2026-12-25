@@ -1,0 +1,39 @@
+{
+  "parent": "abyssalcraft:gateway_key",
+  "criteria": {
+    "dreadlands_infused_powerstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssalcraft:dreadlands_infused_powerstone"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.abyssalcraft.description.obtain",
+      "with": [
+        {
+          "translate": "block.abyssalcraft.dreadlands_infused_powerstone"
+        }
+      ]
+    },
+    "icon": {
+      "id": "abyssalcraft:dreadlands_infused_powerstone"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.infused_powerstone"
+    }
+  },
+  "requirements": [
+    [
+      "dreadlands_infused_powerstone"
+    ]
+  ]
+}

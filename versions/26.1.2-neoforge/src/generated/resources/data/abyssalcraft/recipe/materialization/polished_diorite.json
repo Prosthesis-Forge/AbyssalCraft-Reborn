@@ -1,0 +1,16 @@
+{
+  "type": "abyssalcraft:materialization",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_silica"
+    },
+    {
+      "count": 1,
+      "ingredient": "abyssalcraft:crystal_magnesia"
+    }
+  ],
+  "result": {
+    "id": "minecraft:polished_diorite"
+  }
+}

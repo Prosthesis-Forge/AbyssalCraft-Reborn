@@ -26,8 +26,13 @@ import net.minecraft.world.entity.LivingEntity;
 /** Draws the samurai armor, which has a model of its own. */
 public final class ArmorClientCompat {
 
+    //? if >=26.1 {
+    /*private static final ResourceLocation LEGGINGS_SKIN = ACRef.id("textures/entity/equipment/humanoid_leggings/dreadium_samurai.png");
+    private static final ResourceLocation SKIN = ACRef.id("textures/entity/equipment/humanoid/dreadium_samurai.png");
+    *///?} else {
     private static final ResourceLocation LEGGINGS_SKIN = ACRef.id("textures/models/armor/dreadium_samurai_layer_2.png");
     private static final ResourceLocation SKIN = ACRef.id("textures/models/armor/dreadium_samurai_layer_1.png");
+    //?}
 
     private static SamuraiRenderer/*? if >=26.1 {*//*<?>*//*?}*/ renderer;
 

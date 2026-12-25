@@ -1,0 +1,21 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.biome_abyssal_plateau.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:biome_abyssal_plateau",
+      "text": "necronomicon.text.biome.abyssal_plateau",
+      "title": "gui.abyssalcraft.necronomicon.entry.biome_abyssal_plateau.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/biomes/abyssal_plateau.png"
+      ]
+    }
+  ],
+  "sortnum": 109
+}

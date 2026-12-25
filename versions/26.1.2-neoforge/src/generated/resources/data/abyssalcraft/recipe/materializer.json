@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "abyssalcraft:ethaxium_bricks",
+    "%": "minecraft:obsidian",
+    "&": "abyssalcraft:block_of_ethaxium",
+    "@": "abyssalcraft:liquid_antimatter_bucket"
+  },
+  "pattern": [
+    "#%#",
+    "&@&",
+    "#%#"
+  ],
+  "result": {
+    "id": "abyssalcraft:materializer"
+  }
+}

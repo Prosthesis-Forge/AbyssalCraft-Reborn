@@ -1,0 +1,19 @@
+{
+  "category": "abyssalcraft:material",
+  "icon": "abyssalcraft:antimatter_scroll",
+  "name": "gui.abyssalcraft.necronomicon.entry.material_antimatter_scroll.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:material_antimatter_scroll",
+      "text": "necronomicon.text.materials.scroll.antimatter",
+      "title": "gui.abyssalcraft.necronomicon.entry.material_antimatter_scroll.title"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssalcraft:antimatter_scroll"
+    }
+  ],
+  "sortnum": 296
+}

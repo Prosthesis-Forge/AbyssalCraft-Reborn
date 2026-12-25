@@ -1,0 +1,21 @@
+{
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.biome_dark_realm.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:biome_dark_realm",
+      "text": "necronomicon.text.biome.dark_realm",
+      "title": "gui.abyssalcraft.necronomicon.entry.biome_dark_realm.title"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "abyssalcraft:textures/gui/necronomicon/biomes/dark_realm.png"
+      ]
+    }
+  ],
+  "sortnum": 221
+}

@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:crystallizer": 1
+  },
+  "icon": "abyssalcraft:crystallizer",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_crystallizer_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_crystallizer_1",
+      "text": "necronomicon.text.crafting.crystallizer.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_crystallizer_1.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:crystallizer"
+    }
+  ],
+  "sortnum": 142
+}

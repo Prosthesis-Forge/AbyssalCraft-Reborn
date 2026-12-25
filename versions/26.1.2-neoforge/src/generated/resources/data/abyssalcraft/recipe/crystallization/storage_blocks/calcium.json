@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/calcium"
+      }
+    }
+  ],
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.9,
+  "input": "#c:storage_blocks/calcium",
+  "result": {
+    "id": "abyssalcraft:calcium_crystal_cluster"
+  },
+  "time": 200
+}

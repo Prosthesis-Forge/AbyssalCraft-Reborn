@@ -1,0 +1,16 @@
+{
+  "advancement": "abyssalcraft:research/dreaded_ghoul",
+  "category": "abyssalcraft:information",
+  "icon": "abyssalcraft:scriptures_of_omniscience",
+  "name": "gui.abyssalcraft.necronomicon.entry.entity_dreaded_ghoul_2.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:entity_dreaded_ghoul_2",
+      "text": "necronomicon.text.entity.dreadedghoul.2",
+      "title": "gui.abyssalcraft.necronomicon.entry.entity_dreaded_ghoul_2.title"
+    }
+  ],
+  "sortnum": 137
+}

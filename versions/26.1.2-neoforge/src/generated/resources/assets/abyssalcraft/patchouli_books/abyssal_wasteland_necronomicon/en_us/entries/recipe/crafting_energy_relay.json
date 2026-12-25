@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:energyrelay": 1
+  },
+  "icon": "abyssalcraft:energyrelay",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_energy_relay.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_energy_relay",
+      "text": "necronomicon.text.crafting.energyrelay",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_energy_relay.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:energyrelay"
+    }
+  ],
+  "sortnum": 242
+}

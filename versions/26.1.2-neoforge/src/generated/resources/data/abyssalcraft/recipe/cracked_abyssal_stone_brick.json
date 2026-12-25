@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "abyssalcraft:abyssal_stone_brick",
+  "result": {
+    "id": "abyssalcraft:cracked_abyssal_stone_brick"
+  }
+}

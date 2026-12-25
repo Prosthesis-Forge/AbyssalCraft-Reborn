@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "abyssalcraft:liquid_coralium",
+  "loader": "neoforge:fluid_container"
+}

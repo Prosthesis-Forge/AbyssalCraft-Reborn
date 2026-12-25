@@ -1,0 +1,10 @@
+{
+  "parent": "abyssalcraft:block/energy_container",
+  "render_type": "cutout",
+  "textures": {
+    "0": "abyssalcraft:block/monolith_stone",
+    "2": "abyssalcraft:block/energycontainer",
+    "3": "abyssalcraft:block/energy_glow",
+    "particle": "abyssalcraft:block/monolith_stone"
+  }
+}

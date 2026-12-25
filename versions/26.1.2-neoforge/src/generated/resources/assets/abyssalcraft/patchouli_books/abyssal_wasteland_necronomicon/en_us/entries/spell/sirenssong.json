@@ -1,0 +1,20 @@
+{
+  "category": "abyssalcraft:spell",
+  "icon": "abyssalcraft:basic_scroll",
+  "name": "ac.spell.sirenssong",
+  "pages": [
+    {
+      "type": "abyssalcraft:facts",
+      "id": "sirenssong",
+      "kind": "spell",
+      "page": "abyssalcraft:spell/sirenssong"
+    },
+    {
+      "type": "abyssalcraft:layout",
+      "action": "spellbook",
+      "id": "sirenssong",
+      "kind": "spell"
+    }
+  ],
+  "sortnum": 396
+}

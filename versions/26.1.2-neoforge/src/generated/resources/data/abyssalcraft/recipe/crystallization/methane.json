@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:crystallization",
+  "experience": 0.1,
+  "input": "abyssalcraft:methane",
+  "result": {
+    "count": 4,
+    "id": "abyssalcraft:crystal_shard_oxygen"
+  },
+  "secondary_result": {
+    "count": 16,
+    "id": "abyssalcraft:crystal_hydrogen"
+  },
+  "time": 200
+}

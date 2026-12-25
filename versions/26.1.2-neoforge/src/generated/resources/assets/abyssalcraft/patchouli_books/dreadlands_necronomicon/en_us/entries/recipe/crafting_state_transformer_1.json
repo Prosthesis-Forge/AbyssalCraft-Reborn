@@ -1,0 +1,22 @@
+{
+  "category": "abyssalcraft:recipe",
+  "extra_recipe_mappings": {
+    "abyssalcraft:state_transformer": 1
+  },
+  "icon": "abyssalcraft:state_transformer",
+  "name": "gui.abyssalcraft.necronomicon.entry.crafting_state_transformer_1.title",
+  "pages": [
+    {
+      "type": "abyssalcraft:action",
+      "action": "study",
+      "page": "abyssalcraft:crafting_state_transformer_1",
+      "text": "necronomicon.text.crafting.statetransformer.1",
+      "title": "gui.abyssalcraft.necronomicon.entry.crafting_state_transformer_1.title"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "abyssalcraft:state_transformer"
+    }
+  ],
+  "sortnum": 245
+}
