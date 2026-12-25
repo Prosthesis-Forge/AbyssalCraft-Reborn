@@ -260,7 +260,7 @@ item/coralium_longbow_pulling_1,16x16,1,物品-工具武器,4,已确认,,珊瑚�
 item/coralium_longbow_pulling_2,16x16,1,物品-工具武器,4,已确认,,珊瑚长弓,
 item/dreadium_katana_blade,16x16,1,物品-工具武器,4,已确认,,恐惧素武士刀刀刃,
 item/soulreaper_5,16x16,1,物品-工具武器,4,已确认,,萨托斯的灵魂收割之刃,图形沿用 DTFuel 的 soulreaper_4，只换发光颜色
-item/soulreaper_5_in_hand,32x32,1,物品-工具武器,4,已绘制待确认,,萨托斯的灵魂收割之刃,图形沿用 DTFuel 的 soulreaper_4_in_hand，只换发光颜色
+item/soulreaper_5_in_hand,32x32,1,物品-工具武器,4,已确认,,萨托斯的灵魂收割之刃,图形沿用 DTFuel 的 soulreaper_4_in_hand，只换发光颜色
 item/dreadium_samurai_boots,16x16,1,物品-护甲,4,已确认,,恐惧素武士靴子,
 item/dreadium_samurai_chestplate,16x16,1,物品-护甲,4,已确认,,恐惧素武士胸甲,
 item/dreadium_samurai_helmet,16x16,1,物品-护甲,4,已确认,,恐惧素武士头盔,
@@ -388,7 +388,7 @@ block/transmutator_front,16x16,1,方块-机器仪式,7,已确认,,嬗变器,
 block/transmutator_front_active,16x16,1,方块-机器仪式,7,已确认,,嬗变器（正面、工作中）,
 block/transmutator_side,16x16,1,方块-机器仪式,7,已确认,,嬗变器,
 block/transmutator_top,16x16,1,方块-机器仪式,7,已确认,,嬗变器,
-gui/abyssalnomicon,512x256,1,界面,13,已绘制待确认,,深渊之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
+gui/abyssalnomicon,512x256,1,界面,13,已确认,,深渊之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
 gui/container/crystalbag,256x256,1,界面,8,已确认,,晶体袋,
 gui/container/crystallizer,256x256,1,界面,8,已确认,,结晶器,
 gui/container/crystallizer_nei,256x256,1,界面,8,已确认,,结晶器,
@@ -407,10 +407,10 @@ gui/container/transformation_ritual_jei,256x256,1,界面,8,已确认,,转化仪�
 gui/container/transmutator,256x256,1,界面,8,已确认,,嬗变器,
 gui/container/transmutator_nei,256x256,1,界面,8,已确认,,嬗变器,
 gui/face_book,256x256,1,界面,8,已确认,,表面书籍界面素材,
-gui/necronomicon,512x256,1,界面,13,已绘制待确认,,死灵之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
-gui/necronomicon_cor,512x256,1,界面,13,已绘制待确认,,死灵之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
-gui/necronomicon_dre,512x256,1,界面,13,已绘制待确认,,死灵之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
-gui/necronomicon_omt,512x256,1,界面,13,已绘制待确认,,死灵之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
+gui/necronomicon,512x256,1,界面,13,已确认,,死灵之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
+gui/necronomicon_cor,512x256,1,界面,13,已确认,,死灵之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
+gui/necronomicon_dre,512x256,1,界面,13,已确认,,死灵之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
+gui/necronomicon_omt,512x256,1,界面,13,已确认,,死灵之书,26.4.1 自带书本界面的底图；五张图各部件位置相同
 gui/necronomicon/abyssal-zombie,256x256,1,界面,8,已确认,,深渊僵尸,
 gui/necronomicon/abyssalcraft_1,256x256,1,界面,8,已确认,,死灵之书,
 gui/necronomicon/abyssalcraft_2,256x256,1,界面,8,已确认,,死灵之书,
@@ -687,5 +687,5 @@ item/chicken_on_a_plate,16x16,1,物品-食物药剂,10,已确认,,,
 item/coralium_plagued_flesh_on_a_bone,16x16,1,物品-食物药剂,10,已确认,,,
 item/pork_on_a_plate,16x16,1,物品-食物药剂,10,已确认,,,
 item/rotten_anti_flesh_on_a_bone,16x16,1,物品-食物药剂,10,已确认,,,
-item/spawn_egg,16x16,1,物品-材料,12,已绘制待确认,,各生物的刷怪蛋,灰度图，由代码乘上第一种颜色；用于 26.1.2 和 26.4.1
-item/spawn_egg_overlay,16x16,1,物品-材料,12,已绘制待确认,,各生物的刷怪蛋,灰度图，叠在 item/spawn_egg 上，由代码乘上第二种颜色；用于 26.1.2 和 26.4.1
+item/spawn_egg,16x16,1,物品-材料,12,已确认,,各生物的刷怪蛋,灰度图，由代码乘上第一种颜色；用于 26.1.2 和 26.4.1
+item/spawn_egg_overlay,16x16,1,物品-材料,12,已确认,,各生物的刷怪蛋,灰度图，叠在 item/spawn_egg 上，由代码乘上第二种颜色；用于 26.1.2 和 26.4.1
