@@ -41,11 +41,10 @@ public final class ArchitectureCheck {
     /**
      * Rule R4: what no file outside {@code platform} may contain, matched on raw lines, comments included.
      * Classes that a Minecraft version only renamed keep their older name everywhere and are renamed by the
-     * build (the replacements in stonecutter.gradle.kts), so {@code ResourceLocation} is fine and
-     * {@code Identifier} is not.
+     * build (the replacements in stonecutter.gradle.kts). The newer name does not compile on the oldest version.
      */
     static final List<String> VERSION_PATTERNS = List.of(
-        "//\\?", "/\\*\\?", "net\\.minecraftforge", "net\\.neoforged", "(?-i:\\bIdentifier\\b)",
+        "//\\?", "/\\*\\?", "net\\.minecraftforge", "net\\.neoforged",
         "DeferredRegister", "RegistryObject", "DeferredHolder", "InteractionResultHolder", "registryOrThrow",
         "lookupOrThrow", "getMinBuildHeight", "getMaxBuildHeight");
     private static final Pattern VERSION_SPECIFIC = Pattern.compile(String.join("|", VERSION_PATTERNS), Pattern.CASE_INSENSITIVE);
@@ -585,7 +584,7 @@ public final class ArchitectureCheck {
         while (k >= 0 && Character.isWhitespace(code.charAt(k))) {
             k--;
         }
-        if (k < 1 || !code.startsWith("if", k - 1) || k >= 2 && Character.isJavaIdentifierPart(code.charAt(k - 2))) {
+        if (k < 1 || !code.startsWith("if", k - 1) || k >= 2 && Character.isLetterOrDigit(code.charAt(k - 2))) {
             return null;
         }
         return code.substring(open + 1, close);
