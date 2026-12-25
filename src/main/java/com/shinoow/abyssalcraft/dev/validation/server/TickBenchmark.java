@@ -35,7 +35,8 @@ import java.util.stream.Stream;
  */
 final class TickBenchmark extends StageFixture {
 
-    private static final int BLOCK_WARMUP = 20_000;
+    /** Long enough that Java has also compiled what a block entity does only once in many ticks. */
+    private static final int BLOCK_WARMUP = 400_000;
     private static final int BLOCK_TICKS = 40_000;
     private static final int CROWD = 20;
     private static final int CREATURE_WARMUP = 200;
