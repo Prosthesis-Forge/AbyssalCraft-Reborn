@@ -79,7 +79,7 @@ public class NecronomiconItem extends ItemCompat implements IEnergyTransporterIt
 
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.abyssalcraft.book_tier", bookType).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.abyssalcraft.tier", bookType).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.abyssalcraft.potential_energy",
             (int) getContainedEnergy(stack), getMaxEnergy(stack)).withStyle(ChatFormatting.AQUA));
     }

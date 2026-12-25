@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.core.energy;
 
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -29,6 +30,7 @@ public class PotentialEnergyItem extends ItemCompat implements IEnergyContainerI
 
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.energy", (int) getContainedEnergy(stack), maxEnergy));
+        tooltip.add(Component.translatable("tooltip.abyssalcraft.potential_energy", (int) getContainedEnergy(stack), maxEnergy)
+            .withStyle(ChatFormatting.AQUA));
     }
 }

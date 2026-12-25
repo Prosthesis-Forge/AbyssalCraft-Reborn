@@ -79,7 +79,7 @@ public class ScrollItem extends ItemCompat {
 
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.tiereditem.tier", type.quality()));
+        tooltip.add(Component.translatable("tooltip.abyssalcraft.tier", type.quality()));
         Spell spell = spell(stack);
         if (spell != null) tooltip.add(Component.translatable(spell.translationKey()));
     }

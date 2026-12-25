@@ -113,7 +113,7 @@ public final class GatewayKeyItem extends ItemCompat {
 
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.tier", tier).withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.abyssalcraft.tier", tier).withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.cycle").withStyle(ChatFormatting.GRAY));
         if (isSilver()) {
             tooltip.add(Component.translatable("tooltip.abyssalcraft.gateway_key.anchor").withStyle(ChatFormatting.GRAY));

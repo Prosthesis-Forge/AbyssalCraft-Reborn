@@ -34,7 +34,7 @@ public final class StaffOfRendingItem extends PotentialEnergyItem implements Ren
 
     @Override
     protected void appendTooltip(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.tiereditem.tier", rending.ordinal()));
+        tooltip.add(Component.translatable("tooltip.abyssalcraft.tier", rending.ordinal()));
         Rending.describe(stack, level, tooltip);
         super.appendTooltip(stack, tooltip, flag);
     }

@@ -23,6 +23,6 @@ public class TieredRitualItem extends ItemCompat {
 
     @Override
     protected void appendTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.tiereditem.tier", tier));
+        tooltip.add(Component.translatable("tooltip.abyssalcraft.tier", tier));
     }
 }
