@@ -16,6 +16,7 @@ import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.MobSpawnType;
@@ -42,7 +43,6 @@ public final class StructureMarkers {
 
     private static final Map<String, Marker> MARKERS = Map.ofEntries(
         Map.entry("tombstone", StructureMarkers::tombstone),
-        Map.entry("tree", StructureMarkers::tree),
         Map.entry("treasure", StructureMarkers::treasure),
         Map.entry("shrine_statue", StructureMarkers::shrineStatue),
         Map.entry("bookshelf", (spot, value) -> spot.either(BaseBlocks.DARKLANDS_OAK_PLANKS.get(), Blocks.BOOKSHELF)),
@@ -80,21 +80,14 @@ public final class StructureMarkers {
         return colon < 0 ? marker : marker.substring(0, colon);
     }
 
-    private static void tombstone(Spot spot, String value) {
-        Block tombstone = GraveyardTheme.of(spot.level).tombstone(spot.level, spot.pos, spot.random);
-        spot.below().facing(tombstone, "north");
+    private static void tombstone(Spot spot, String facing) {
+        spot.facing(GraveyardTheme.of(spot.piece.path()).tombstone(spot.level.getBiome(spot.pos), spot.random), facing);
     }
 
-    private static void tree(Spot spot, String value) {
-        GraveyardTheme theme = GraveyardTheme.of(spot.level);
-        if (spot.random.nextInt(3) == 0) theme.tree().placeUniform(spot.level, spot.pos, spot.random);
-        else spot.below().set(theme.top());
-    }
-
-    private static void treasure(Spot spot, String value) {
-        GraveyardTheme theme = GraveyardTheme.of(spot.level);
-        if (spot.random.nextBoolean()) spot.container(Blocks.CHEST, theme.treasure());
-        else spot.set(theme.filler());
+    /** A chest, or the block that hides the place otherwise. */
+    private static void treasure(Spot spot, String otherwise) {
+        if (spot.random.nextBoolean()) spot.container(Blocks.CHEST, GraveyardTheme.of(spot.piece.path()).treasure());
+        else spot.set(BuiltInRegistries.BLOCK.get(ACRef.parse(otherwise)));
     }
 
     /** A statue on a pillar, an idol on a pillar, or nothing. */
@@ -157,10 +150,6 @@ public final class StructureMarkers {
 
         Spot above() {
             return new Spot(piece, level, pos.above(), random);
-        }
-
-        Spot below() {
-            return new Spot(piece, level, pos.below(), random);
         }
 
         <T> T pick(List<Supplier<T>> choices) {

@@ -23,11 +23,19 @@ public final class ACBiomes {
     public static final ResourceKey<Biome> DARK_REALM = key("dark_realm");
     public static final ResourceKey<Biome> PURGED = key("purged");
 
-    public static final TagKey<Biome> IS_DARKLANDS = TagKey.create(Registries.BIOME, ACRef.id("is_darklands"));
+    public static final TagKey<Biome> IS_DARKLANDS = tag("is_darklands");
+    public static final TagKey<Biome> IS_ABYSSAL_WASTELAND = tag("is_abyssal_wasteland");
+    public static final TagKey<Biome> IS_DREADLANDS = tag("is_dreadlands");
+    public static final TagKey<Biome> IS_OMOTHOL = tag("is_omothol");
+    public static final TagKey<Biome> IS_DARK_REALM = tag("is_dark_realm");
 
     private ACBiomes() {}
 
     private static ResourceKey<Biome> key(String id) {
         return ResourceKey.create(Registries.BIOME, ACRef.id(id));
+    }
+
+    private static TagKey<Biome> tag(String id) {
+        return TagKey.create(Registries.BIOME, ACRef.id(id));
     }
 }

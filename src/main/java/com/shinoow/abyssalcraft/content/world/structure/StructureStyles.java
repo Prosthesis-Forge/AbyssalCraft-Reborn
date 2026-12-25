@@ -26,11 +26,15 @@ import java.util.List;
 /** Which blocks of a template change while it is placed: bricks crack, and every place adds its own ground and plants. */
 final class StructureStyles {
 
+    /** Below this temperature it snows. */
+    private static final float SNOWY = 0.15F;
+
     private StructureStyles() {}
 
     /** @param site a column in the part of the building that is placed now */
     static List<StructureProcessor> of(String template, ServerLevelAccessor level, BlockPos site) {
-        if (template.startsWith("graveyard/")) return List.of(GraveyardTheme.of(level).materials());
+        if (template.startsWith("graveyard/")) return List.of(graveyard(GraveyardTheme.of(template), level, site));
+        if (template.startsWith("shoggoth_lair/")) return List.of(lair(level, site));
         if (template.startsWith("chagaroth_lair/")) {
             return List.of(cracking(BaseBlocks.DREADSTONE_BRICK.get(), BaseBlocks.CRACKED_DREADSTONE_BRICK.get(), 0.4F));
         }
@@ -41,40 +45,75 @@ final class StructureStyles {
         return List.of();
     }
 
-    /**
-     * No two ruins crumble in the same way. The ground between their stones is the ground around them, bare rock too;
-     * sand buries what lies on it, and in wet woods moss covers it.
-     */
+    /** What of a building stands in the ground, lies loose on it, or grows there. */
+    private record Setting(Block ground, List<Block> soils, Block slab, Block rubble, List<Block> plants) {}
+
     private static StructureProcessor darklands(ServerLevelAccessor level, BlockPos site) {
-        BlockState ground = level.getBlockState(level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, site).below());
-        Holder<Biome> biome = level.getBiome(site);
-        Block loose = BaseBlocks.DARKSTONE_COBBLESTONE_SLAB.get();
         List<ProcessorRule> rules = new ArrayList<>();
         rules.add(sometimes(BaseBlocks.DARKSTONE_BRICK.get(), 0.12F, BaseBlocks.CRACKED_DARKSTONE_BRICK.get()));
+        weather(rules, level, site, new Setting(DecoBlocks.DARKLANDS_GRASS.get(),
+            List.of(Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT, Blocks.GRAVEL), BaseBlocks.DARKSTONE_COBBLESTONE_SLAB.get(),
+            Blocks.COBBLED_DEEPSLATE, List.of(Blocks.VINE)));
+        return new RuleProcessor(rules);
+    }
+
+    private static StructureProcessor graveyard(GraveyardTheme theme, ServerLevelAccessor level, BlockPos site) {
+        List<ProcessorRule> rules = new ArrayList<>();
+        rules.add(sometimes(theme.brick(), 0.12F, theme.crackedBrick()));
+        if (theme == GraveyardTheme.OVERWORLD) {
+            weather(rules, level, site, new Setting(Blocks.GRASS_BLOCK,
+                List.of(Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.ROOTED_DIRT, Blocks.GRAVEL), Blocks.COBBLESTONE_SLAB,
+                Blocks.COBBLESTONE, List.of(Blocks.VINE, Blocks.FERN, Blocks.CORNFLOWER, Blocks.AZURE_BLUET,
+                    Blocks.OXEYE_DAISY, Blocks.BROWN_MUSHROOM)));
+        } else {
+            BlockState ground = ground(level, site);
+            if (ground.isCollisionShapeFullBlock(level, site)) rules.add(rule(theme.ground(), ground.getBlock()));
+        }
+        return new RuleProcessor(rules);
+    }
+
+    /** The ground at the sinkhole of a lair is that of its surroundings. */
+    private static StructureProcessor lair(ServerLevelAccessor level, BlockPos site) {
+        BlockState ground = ground(level, site);
+        return replacing(rule(Blocks.COARSE_DIRT, ground.isCollisionShapeFullBlock(level, site) && !ground.is(BlockTags.DIRT)
+            ? ground.getBlock() : Blocks.COARSE_DIRT));
+    }
+
+    private static BlockState ground(ServerLevelAccessor level, BlockPos site) {
+        return level.getBlockState(level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, site).below());
+    }
+
+    /**
+     * No two ruins crumble in the same way. The ground between their stones is the ground around them, bare rock too;
+     * sand buries what lies on it, moss covers it in wet woods, and nothing green grows in sand or snow.
+     */
+    private static void weather(List<ProcessorRule> rules, ServerLevelAccessor level, BlockPos site, Setting setting) {
+        BlockState ground = ground(level, site);
+        Holder<Biome> biome = level.getBiome(site);
         if (ground.is(BlockTags.SAND)) {
             Block sand = ground.getBlock();
-            for (Block soil : List.of(DecoBlocks.DARKLANDS_GRASS.get(), Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT, Blocks.GRAVEL)) {
-                rules.add(rule(soil, sand));
-            }
-            rules.add(rule(Blocks.DIRT, Blocks.SANDSTONE));
-            rules.add(rule(Blocks.VINE, Blocks.AIR));
-            rules.add(sometimes(loose, 0.5F, sand));
-            rules.add(sometimes(Blocks.COBBLED_DEEPSLATE, 0.5F, sand));
-        } else if (ground.is(BaseBlocks.DARKSTONE.get())) {
-            rules.add(rule(DecoBlocks.DARKLANDS_GRASS.get(), BaseBlocks.DARKSTONE_COBBLESTONE.get()));
-            for (Block soil : List.of(Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT, Blocks.DIRT)) {
-                rules.add(rule(soil, BaseBlocks.DARKSTONE.get()));
-            }
-        } else {
-            if (ground.is(BlockTags.DIRT)) rules.add(rule(DecoBlocks.DARKLANDS_GRASS.get(), ground.getBlock()));
+            rules.add(rule(setting.ground, sand));
+            for (Block soil : setting.soils) rules.add(rule(soil, sand));
+            rules.add(rule(Blocks.DIRT, sand == Blocks.RED_SAND ? Blocks.RED_SANDSTONE : Blocks.SANDSTONE));
+            rules.add(sometimes(setting.slab, 0.5F, sand));
+            rules.add(sometimes(setting.rubble, 0.5F, sand));
+        } else if (ground.is(BlockTags.DIRT)) {
+            rules.add(rule(setting.ground, ground.getBlock()));
             if (biome.is(BiomeTags.IS_FOREST) || biome.is(Biomes.SWAMP)) {
-                rules.add(sometimes(loose, 0.4F, Blocks.MOSS_CARPET));
-                rules.add(sometimes(Blocks.COBBLED_DEEPSLATE, 0.3F, Blocks.MOSS_BLOCK));
+                rules.add(sometimes(setting.slab, 0.4F, Blocks.MOSS_CARPET));
+                rules.add(sometimes(setting.rubble, 0.3F, Blocks.MOSS_BLOCK));
                 rules.add(rule(Blocks.GRAVEL, Blocks.MOSS_BLOCK));
             }
+        } else if (ground.isCollisionShapeFullBlock(level, site)) {
+            boolean darkstone = ground.is(BaseBlocks.DARKSTONE.get());
+            rules.add(rule(setting.ground, darkstone ? BaseBlocks.DARKSTONE_COBBLESTONE.get() : ground.getBlock()));
+            for (Block soil : setting.soils) if (soil != Blocks.GRAVEL) rules.add(rule(soil, ground.getBlock()));
+            rules.add(rule(Blocks.DIRT, ground.getBlock()));
         }
-        rules.add(sometimes(loose, 0.2F, Blocks.AIR));
-        return new RuleProcessor(rules);
+        if (ground.is(BlockTags.SAND) || biome.value().getBaseTemperature() < SNOWY) {
+            for (Block plant : setting.plants) rules.add(rule(plant, Blocks.AIR));
+        }
+        rules.add(sometimes(setting.slab, 0.2F, Blocks.AIR));
     }
 
     static StructureProcessor replacing(ProcessorRule... rules) {

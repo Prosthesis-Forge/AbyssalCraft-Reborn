@@ -8,7 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -25,34 +24,18 @@ import java.util.function.Supplier;
 public record BranchedTree(Block log, @Nullable Block leaves, List<Supplier<? extends Block>> soils,
                            int height, int extraHeight, int branches, int extraBranches, int reach) {
 
-    private static final int UNIFORM_HEIGHT = 6;
-    private static final int UNIFORM_BRANCHES = 6;
+    private static final int ROOT_HEIGHT = 3;
 
     public static BranchedTree dead() {
         return new BranchedTree(BaseBlocks.DEAD_TREE_LOG.get(), null,
             List.of(DecoBlocks.ABYSSAL_SAND, DecoBlocks.FUSED_ABYSSAL_SAND), 7, 3, 4, 4, 4);
     }
 
-    public static BranchedTree darklandsOak() {
-        return new BranchedTree(BaseBlocks.DARKLANDS_OAK_LOG.get(), BaseBlocks.DARKLANDS_OAK_LEAVES.get(),
-            List.of(() -> Blocks.DIRT, DecoBlocks.DARKLANDS_GRASS, () -> Blocks.GRASS_BLOCK), 9, 3, 4, 8, 6);
-    }
-
-    public static BranchedTree dreadwood() {
-        return new BranchedTree(BaseBlocks.DREADWOOD_LOG.get(), BaseBlocks.DREADWOOD_LEAVES.get(),
-            List.of(DecoBlocks.DREADLANDS_DIRT, DecoBlocks.DREADLANDS_GRASS, BaseBlocks.DREADSTONE), 9, 3, 4, 8, 6);
-    }
-
     public boolean place(LevelAccessor level, BlockPos origin, RandomSource random) {
-        return place(level, origin, random, height + random.nextInt(extraHeight), branches + random.nextInt(extraBranches), 3);
+        return place(level, origin, random, height + random.nextInt(extraHeight), branches + random.nextInt(extraBranches));
     }
 
-    /** The trees of a graveyard are all alike. */
-    public boolean placeUniform(LevelAccessor level, BlockPos origin, RandomSource random) {
-        return place(level, origin, random, UNIFORM_HEIGHT, UNIFORM_BRANCHES, 1);
-    }
-
-    private boolean place(LevelAccessor level, BlockPos origin, RandomSource random, int trunk, int branchCount, int rootHeight) {
+    private boolean place(LevelAccessor level, BlockPos origin, RandomSource random, int trunk, int branchCount) {
         BlockState ground = level.getBlockState(origin.below());
         if (soils.stream().noneMatch(soil -> ground.is(soil.get())) || origin.getY() + trunk + 4 >= LevelCompat.top(level)) return false;
 
@@ -60,7 +43,7 @@ public record BranchedTree(Block log, @Nullable Block leaves, List<Supplier<? ex
         for (int y = 0; y < trunk; y++) set(level, origin.above(y), log(Direction.Axis.Y));
         if (leaves != null) set(level, origin.above(trunk), leaves.defaultBlockState());
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            int top = random.nextInt(rootHeight);
+            int top = random.nextInt(ROOT_HEIGHT);
             for (int y = 0; y <= top; y++) {
                 set(level, origin.relative(side).above(y), log(y == top ? side.getAxis() : Direction.Axis.Y));
             }

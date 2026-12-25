@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -39,6 +40,17 @@ public final class StructureCompat {
     /** The template with this id, an empty one if there is none. */
     public static StructureTemplate template(StructureTemplateManager templates, ResourceLocation id) {
         return templates./*? if >=26.4 {*//*getOrEmpty*//*?} else {*/getOrCreate/*?}*/(id);
+    }
+
+    /** Whether a column of the terrain that is not generated yet has neither air nor liquid from here up to this height. */
+    public static boolean isRock(Structure.GenerationContext context, BlockPos lowest, int highest) {
+        var column = context.chunkGenerator().getBaseColumn(lowest.getX(), lowest.getZ(), context.heightAccessor(), context.randomState());
+        for (int y = lowest.getY(); y <= highest; y++) {
+            BlockState state = column.getBlock(y);
+            // Since 26.4, null stands for the plain stone of the dimension.
+            if (state != null && (state.isAir() || !state.getFluidState().isEmpty())) return false;
+        }
+        return true;
     }
 
     /** The biome of a cell of 4 x 4 x 4 blocks in a level that is not generated there yet. */

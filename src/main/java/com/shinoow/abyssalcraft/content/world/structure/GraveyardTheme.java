@@ -3,89 +3,86 @@ package com.shinoow.abyssalcraft.content.world.structure;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
-import com.shinoow.abyssalcraft.content.world.feature.BranchedTree;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
-import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
-import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
 
-/** What a graveyard is made of in each dimension. */
+/** The graveyards of a dimension: a folder of templates, the stones on the graves, and what lies in the chests. */
 enum GraveyardTheme {
-    OVERWORLD(() -> Blocks.GRASS_BLOCK, () -> Blocks.DIRT, () -> Blocks.COBBLESTONE_SLAB,
+    OVERWORLD(null, () -> Blocks.GRASS_BLOCK, () -> Blocks.STONE_BRICKS, () -> Blocks.CRACKED_STONE_BRICKS,
         TombstoneBlocks.STONE),
-    ABYSSAL_WASTELAND(DecoBlocks.FUSED_ABYSSAL_SAND, DecoBlocks.ABYSSAL_SAND, BaseBlocks.ABYSSAL_COBBLESTONE_SLAB,
-        TombstoneBlocks.ABYSSAL_STONE, TombstoneBlocks.CORALIUM_STONE),
-    DREADLANDS(DecoBlocks.DREADLANDS_GRASS, DecoBlocks.DREADLANDS_DIRT, BaseBlocks.DREADSTONE_COBBLESTONE_SLAB,
-        TombstoneBlocks.DREADSTONE, TombstoneBlocks.ELYSIAN_STONE),
-    OMOTHOL(BaseBlocks.OMOTHOL_STONE, BaseBlocks.OMOTHOL_STONE, BaseBlocks.DARKSTONE_COBBLESTONE_SLAB,
-        TombstoneBlocks.OMOTHOL_STONE, TombstoneBlocks.ETHAXIUM),
-    DARK_REALM(BaseBlocks.DARKSTONE, BaseBlocks.DARKSTONE, BaseBlocks.DARKSTONE_COBBLESTONE_SLAB,
-        TombstoneBlocks.DARKSTONE);
+    ABYSSAL_WASTELAND(ACBiomes.IS_ABYSSAL_WASTELAND, DecoBlocks.FUSED_ABYSSAL_SAND, BaseBlocks.ABYSSAL_STONE_BRICK,
+        BaseBlocks.CRACKED_ABYSSAL_STONE_BRICK, TombstoneBlocks.ABYSSAL_STONE, TombstoneBlocks.CORALIUM_STONE),
+    DREADLANDS(ACBiomes.IS_DREADLANDS, DecoBlocks.DREADLANDS_GRASS, BaseBlocks.DREADSTONE_BRICK,
+        BaseBlocks.CRACKED_DREADSTONE_BRICK, TombstoneBlocks.DREADSTONE, TombstoneBlocks.ELYSIAN_STONE),
+    OMOTHOL(ACBiomes.IS_OMOTHOL, BaseBlocks.OMOTHOL_STONE, BaseBlocks.ETHAXIUM_BRICKS,
+        BaseBlocks.CRACKED_ETHAXIUM_BRICK, TombstoneBlocks.OMOTHOL_STONE, TombstoneBlocks.ETHAXIUM),
+    DARK_REALM(ACBiomes.IS_DARK_REALM, BaseBlocks.DARKSTONE, BaseBlocks.DARKSTONE_BRICK,
+        BaseBlocks.CRACKED_DARKSTONE_BRICK, TombstoneBlocks.DARKSTONE);
 
-    private final Supplier<? extends Block> top;
-    private final Supplier<? extends Block> filler;
-    private final Supplier<? extends Block> slab;
+    private static final String FOLDER = "graveyard/";
+
+    private final TagKey<Biome> biomes;
+    private final Supplier<? extends Block> ground;
+    private final Supplier<? extends Block> brick;
+    private final Supplier<? extends Block> crackedBrick;
     private final List<Supplier<Block>> tombstones;
 
     @SafeVarargs
-    GraveyardTheme(Supplier<? extends Block> top, Supplier<? extends Block> filler, Supplier<? extends Block> slab,
-                   Supplier<Block>... tombstones) {
-        this.top = top;
-        this.filler = filler;
-        this.slab = slab;
+    GraveyardTheme(TagKey<Biome> biomes, Supplier<? extends Block> ground, Supplier<? extends Block> brick,
+                   Supplier<? extends Block> crackedBrick, Supplier<Block>... tombstones) {
+        this.biomes = biomes;
+        this.ground = ground;
+        this.brick = brick;
+        this.crackedBrick = crackedBrick;
         this.tombstones = List.of(tombstones);
     }
 
-    static GraveyardTheme of(ServerLevelAccessor level) {
-        ResourceKey<Level> dimension = level.getLevel().dimension();
-        if (dimension == ACDimensions.ABYSSAL_WASTELAND) return ABYSSAL_WASTELAND;
-        if (dimension == ACDimensions.DREADLANDS) return DREADLANDS;
-        if (dimension == ACDimensions.OMOTHOL) return OMOTHOL;
-        if (dimension == ACDimensions.DARK_REALM) return DARK_REALM;
+    static GraveyardTheme of(Holder<Biome> biome) {
+        for (GraveyardTheme theme : values()) if (theme.biomes != null && biome.is(theme.biomes)) return theme;
         return OVERWORLD;
     }
 
-    /** The templates are built of grass, dirt, and sand where the slabs go. */
-    StructureProcessor materials() {
-        return StructureStyles.replacing(StructureStyles.rule(Blocks.GRASS_BLOCK, top.get()),
-            StructureStyles.rule(Blocks.DIRT, filler.get()), StructureStyles.rule(Blocks.SAND, slab.get()));
+    /** @param template the path of a template of a graveyard */
+    static GraveyardTheme of(String template) {
+        for (GraveyardTheme theme : values()) if (template.startsWith(theme.folder() + "/")) return theme;
+        return OVERWORLD;
     }
 
-    Block top() {
-        return top.get();
+    String folder() {
+        return FOLDER + name().toLowerCase(Locale.ROOT);
     }
 
-    Block filler() {
-        return filler.get();
+    /** The block on which the templates stand. */
+    Block ground() {
+        return ground.get();
+    }
+
+    Block brick() {
+        return brick.get();
+    }
+
+    Block crackedBrick() {
+        return crackedBrick.get();
     }
 
     /** One grave in ten is a dark one, and so is every grave in the Darklands. */
-    Block tombstone(ServerLevelAccessor level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(10) == 0 || level.getBiome(pos).is(ACBiomes.IS_DARKLANDS)) return TombstoneBlocks.DARKSTONE.get();
+    Block tombstone(Holder<Biome> biome, RandomSource random) {
+        if (random.nextInt(10) == 0 || biome.is(ACBiomes.IS_DARKLANDS)) return TombstoneBlocks.DARKSTONE.get();
         return tombstones.get(random.nextInt(tombstones.size())).get();
     }
 
-    BranchedTree tree() {
-        return switch (this) {
-            case ABYSSAL_WASTELAND -> BranchedTree.dead();
-            case DREADLANDS -> BranchedTree.dreadwood();
-            default -> BranchedTree.darklandsOak();
-        };
-    }
-
     ResourceLocation treasure() {
-        return ACRef.id("chests/graveyard/" + name().toLowerCase(Locale.ROOT));
+        return ACRef.id("chests/" + folder());
     }
 }

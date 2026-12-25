@@ -1,11 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Vec3i;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.List;
@@ -63,18 +59,6 @@ final class DarklandsRuins {
     }
 
     private static Optional<Structure.GenerationStub> find(StructureSite site, Ruin ruin) {
-        String template = "darklands/" + ruin.template();
-        Vec3i size = site.sizeOf(template);
-        int halfWidth = size.getX() / 2;
-        int halfLength = size.getZ() / 2;
-        Rotation rotation = Rotation.getRandom(site.random());
-        boolean turned = rotation == Rotation.CLOCKWISE_90 || rotation == Rotation.COUNTERCLOCKWISE_90;
-        for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
-            BlockPos ground = site.anywhere();
-            if (!site.isLevel(ground, turned ? halfLength : halfWidth, turned ? halfWidth : halfLength, TOLERANCE)) continue;
-            return site.build(ground, rotation, layout -> layout.add(template, -halfWidth, 1 - ruin.sunkenLayers(),
-                -halfLength, Bedding.GROUND, ruin.sunkenLayers()));
-        }
-        return Optional.empty();
+        return site.settle("darklands/" + ruin.template(), ruin.sunkenLayers(), ATTEMPTS, TOLERANCE);
     }
 }
