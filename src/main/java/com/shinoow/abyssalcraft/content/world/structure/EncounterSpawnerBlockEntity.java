@@ -51,10 +51,10 @@ public final class EncounterSpawnerBlockEntity extends BlockEntityCompat impleme
     }
 
     private void spawn(ServerLevel server, Encounter encounter) {
-        Mob creature = encounter.creature().create(server);
+        Mob creature = MobSpawnCompat.create(encounter.creature(), server);
         if (creature == null) return;
-        creature.moveTo(worldPosition.getX() + 0.5D, worldPosition.getY(), worldPosition.getZ() + 0.5D,
-            server.random.nextFloat() * 360.0F, 0.0F);
+        creature.absMoveTo(worldPosition.getX() + 0.5D, worldPosition.getY(), worldPosition.getZ() + 0.5D,
+            server.getRandom().nextFloat() * 360.0F, 0.0F);
         MobSpawnCompat.finalizeSpawn(server, creature, MobSpawnType.SPAWNER);
         creature.setPersistenceRequired();
         if (!server.addFreshEntity(creature)) return;

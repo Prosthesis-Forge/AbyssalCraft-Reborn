@@ -1,7 +1,9 @@
 package com.shinoow.abyssalcraft.dev.client;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
+import com.shinoow.abyssalcraft.platform.dev.LevelDevCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -13,8 +15,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -55,20 +55,17 @@ final class StructureGallery {
         minecraft.options.gamma().set(1.0D);
         MinecraftServer server = minecraft.getSingleplayerServer();
         server.execute(() -> {
-            GameRules rules = server.getGameRules();
-            server.overworld().setDayTime(6000L);
-            rules.getRule(GameRules.RULE_DAYLIGHT).set(false, server);
-            rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, server);
-            rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
+            LevelDevCompat.setDayTime(server.overworld(), 6000L);
+            LevelDevCompat.freeze(server);
             server.getPlayerList().getPlayers().forEach(player -> {
                 player.setGameMode(GameType.SPECTATOR);
             });
         });
         List<Gallery.Picture> pictures = new ArrayList<>();
         RegistryCompat.registry(server.overworld(), Registries.STRUCTURE).holders()
-            .filter(structure -> structure.key().location().getNamespace().equals(ModInfo.MOD_ID))
-            .sorted(Comparator.comparing(structure -> structure.key().location()))
-            .forEach(structure -> add(pictures, structure.key().location(), TRAVEL, () -> visit(server, structure)));
+            .filter(structure -> ACRef.of(structure.key()).getNamespace().equals(ModInfo.MOD_ID))
+            .sorted(Comparator.comparing(structure -> ACRef.of(structure.key())))
+            .forEach(structure -> add(pictures, ACRef.of(structure.key()), TRAVEL, () -> visit(server, structure)));
         server.getStructureManager().listTemplates().filter(id -> id.getNamespace().equals(ModInfo.MOD_ID)).sorted()
             .forEach(id -> {
                 BlockPos site = new BlockPos(pictures.size() * DISTANCE, SKY, 0);
@@ -103,11 +100,10 @@ final class StructureGallery {
                 .findNearestMapStructure(world, HolderSet.direct(structure), BlockPos.ZERO, SEARCH, false);
             if (found == null) continue;
             level = world;
-            ChunkPos chunk = new ChunkPos(found.getFirst());
-            StructureStart start = level.getChunk(chunk.x, chunk.z).getStartForStructure(structure.value());
+            StructureStart start = level.getChunk(found.getFirst()).getStartForStructure(structure.value());
             uncover(start);
-            ModInfo.LOGGER.info("{} is at {} in {}", structure.unwrapKey().orElseThrow().location(), start.getBoundingBox(),
-                level.dimension().location());
+            ModInfo.LOGGER.info("{} is at {} in {}", ACRef.of(structure.unwrapKey().orElseThrow()), start.getBoundingBox(),
+                ACRef.of(level.dimension()));
             return start.getBoundingBox();
         }
         return null;

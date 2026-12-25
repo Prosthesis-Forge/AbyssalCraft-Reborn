@@ -16,6 +16,7 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ChunkColumns;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -82,7 +83,7 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
             || !Manipulation.standsAlone(server, worldPosition)) return;
         Manipulation.feedCollectors(server, worldPosition, this);
         if (manipulator.overflows(TOLERANCE_LIMIT)) {
-            Manipulation.overload(server, worldPosition, DeityType.random(server.random));
+            Manipulation.overload(server, worldPosition, DeityType.random(server.getRandom()));
         }
     }
 
@@ -104,7 +105,7 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
         }
         ItemStack emptied = removeProcessingStack();
         StoneTabletStorage.clear(emptied);
-        if (level instanceof ServerLevel server && server.random.nextInt(COLUMNS) < corruptLand(server)) {
+        if (level instanceof ServerLevel server && server.getRandom().nextInt(COLUMNS) < corruptLand(server)) {
             StoneTabletStorage.setCursed(emptied, true);
         }
         items.set(SLOT_EMPTIED, emptied);
@@ -128,12 +129,12 @@ public class EnergyDepositionerBlockEntity extends InventoryEnergyBlockEntity
         }
         Map<ChunkPos, ChunkColumns> corrupted = new HashMap<>();
         for (BlockPos column : others) {
-            if (level.random.nextInt(COLUMNS) > dark) continue;
+            if (level.getRandom().nextInt(COLUMNS) > dark) continue;
             dark++;
-            corrupted.computeIfAbsent(new ChunkPos(column), chunk -> new ChunkColumns()).add(column);
+            corrupted.computeIfAbsent(LevelCompat.chunkPos(column), chunk -> new ChunkColumns()).add(column);
         }
         corrupted.forEach((pos, columns) -> {
-            LevelChunk chunk = level.getChunk(pos.x, pos.z);
+            LevelChunk chunk = level.getChunkAt(pos.getWorldPosition());
             DarklandsBlocks.corrupt(level, chunk, columns);
             BiomeMutationCompat.rewrite(level, chunk, columns::hasAnyInCell, biome -> ACBiomes.DARKLANDS);
         });

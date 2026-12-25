@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.content.creature.misc.PSDLTracker;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -14,7 +15,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -26,7 +26,7 @@ public final class PowerstoneTrackerItem extends ItemCompat {
         TagKey.create(Registries.STRUCTURE, ACRef.id("abyssal_stronghold"));
 
     public PowerstoneTrackerItem() {
-        super(new Item.Properties());
+        super(ItemCompat.properties());
     }
 
     @Override
@@ -42,7 +42,7 @@ public final class PowerstoneTrackerItem extends ItemCompat {
         BlockPos target = server.findNearestMapStructure(TARGETS, player.blockPosition(), 100, false);
         if (target == null) return InteractionResult.FAIL;
 
-        PSDLTracker tracker = MiscEntities.POWERSTONE_TRACKER.get().create(server);
+        PSDLTracker tracker = MobSpawnCompat.create(MiscEntities.POWERSTONE_TRACKER.get(), server);
         if (tracker == null) return InteractionResult.FAIL;
         tracker.setPos(player.getX(), player.getY(0.5D), player.getZ());
         tracker.moveTowards(target);

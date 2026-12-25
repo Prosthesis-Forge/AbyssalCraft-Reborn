@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.content.ritual.NecromancyData;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
@@ -31,8 +32,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -49,7 +50,7 @@ public final class ConversionFixture {
     private ConversionFixture() {}
 
     public static void run(ServerLevel level) {
-        BlockPos pos = level.getSharedSpawnPos().atY(LevelCompat.top(level) - 12);
+        BlockPos pos = LevelCompat.spawnPoint(level).atY(LevelCompat.top(level) - 12);
         DamageSource shadow = ACDamageTypes.source(level, ACDamageTypes.SHADOW);
         expect(level, pos, GhoulEntities.GHOUL.get(), shadow, null, GhoulEntities.SHADOW_GHOUL.get());
         expect(level, pos, EntityType.PIG, shadow, null, CommonEntities.SHADOW_CREATURE.get());
@@ -95,14 +96,14 @@ public final class ConversionFixture {
     /** The dread plague changes the land under an infected creature, and none farther away. */
     private static void land(ServerLevel level, BlockPos pos) {
         BlockPos far = pos.offset(0, 0, 12);
-        List<ChunkPos> around = ChunkPos.rangeClosed(new ChunkPos(pos), 2).toList();
-        around.forEach(chunk -> BiomeMutationCompat.rewriteChunk(level, level.getChunk(chunk.x, chunk.z), biome -> Biomes.PLAINS));
+        List<LevelChunk> around = LevelCompat.loadChunks(level, pos, 2);
+        around.forEach(chunk -> BiomeMutationCompat.rewriteChunk(level, chunk, biome -> Biomes.PLAINS));
         DreadPlagueSpread.tick(level, pos, 1, 99);
         require(level.getBiome(pos).is(Biomes.PLAINS), "the dread plague spreads at the wrong time");
         DreadPlagueSpread.tick(level, pos, 1, 100);
         require(level.getBiome(pos).is(ACBiomes.DREADLANDS) && level.getBiome(far).is(Biomes.PLAINS),
             "the dread plague left " + level.getBiome(pos) + " and " + level.getBiome(far));
-        around.forEach(chunk -> BiomeMutationCompat.rewriteChunk(level, level.getChunk(chunk.x, chunk.z), biome -> Biomes.PLAINS));
+        around.forEach(chunk -> BiomeMutationCompat.rewriteChunk(level, chunk, biome -> Biomes.PLAINS));
     }
 
     private static void loot(ServerLevel level, BlockPos pos, DamageSource source) {
@@ -137,7 +138,7 @@ public final class ConversionFixture {
     }
 
     private static Mob add(ServerLevel level, BlockPos pos, EntityType<? extends Mob> type) {
-        Mob creature = type.create(level);
+        Mob creature = MobSpawnCompat.create(type, level);
         creature.setPos(Vec3.atBottomCenterOf(pos));
         creature.setNoGravity(true);
         level.addFreshEntity(creature);

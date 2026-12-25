@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +24,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -47,7 +47,7 @@ public final class StructureBlockFixture {
         ServerLevel overworld = server.overworld();
         BlockPos pos = new BlockPos(376, LevelCompat.top(overworld) - 40, 328);
         // Only the chunks around the spawn are sure to show the dropped items at once.
-        statue(overworld, overworld.getSharedSpawnPos().atY(pos.getY()));
+        statue(overworld, LevelCompat.spawnPoint(overworld).atY(pos.getY()));
         house(overworld, pos.offset(64, 0, 0));
         dreadAltar(overworld, server.getLevel(ACDimensions.DREADLANDS), pos);
         System.out.println("RR_STRUCTURE_BLOCK_OK");
@@ -93,7 +93,7 @@ public final class StructureBlockFixture {
     }
 
     private static void house(ServerLevel level, BlockPos pos) {
-        load(level, pos, 2);
+        LevelCompat.loadChunks(level, pos, 2);
         level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
         place(PlayerDevCompat.player(level), StructureContent.HOUSE.get(), pos.below());
         long walls = BlockPos.betweenClosedStream(pos.offset(-9, 0, -23), pos.offset(9, 9, 2))
@@ -112,9 +112,9 @@ public final class StructureBlockFixture {
             SEARCH_RADIUS, 32, 64);
         require(mountains != null, "the dreadlands have no mountains");
         BlockPos ground = mountains.getFirst().atY(60);
-        load(dreadlands, ground.offset(0, 0, -48), 4);
+        LevelCompat.loadChunks(dreadlands, ground.offset(0, 0, -48), 4);
         altar(dreadlands, ground.above());
-        Mob cow = EntityType.COW.create(dreadlands);
+        Mob cow = MobSpawnCompat.create(EntityType.COW, dreadlands);
         dreadlands.getBlockState(ground.above()).entityInside(dreadlands, ground.above(), cow);
         require(MobEffectCompat.hasEffect(cow, ACEffects.DREAD_PLAGUE), "the altar infects nobody");
         use(dreadlands, ground.above(2));
@@ -141,11 +141,6 @@ public final class StructureBlockFixture {
 
     private static BlockHitResult hit(BlockPos pos) {
         return new BlockHitResult(Vec3.atCenterOf(pos).add(0.0D, 0.5D, 0.0D), Direction.UP, pos, false);
-    }
-
-    private static void load(ServerLevel level, BlockPos pos, int chunks) {
-        ChunkPos middle = new ChunkPos(pos);
-        ChunkPos.rangeClosed(middle, chunks).forEach(chunk -> level.getChunk(chunk.x, chunk.z));
     }
 
     private static void require(boolean condition, String message) {

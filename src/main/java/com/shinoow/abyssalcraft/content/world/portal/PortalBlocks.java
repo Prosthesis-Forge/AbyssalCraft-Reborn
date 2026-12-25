@@ -2,13 +2,15 @@ package com.shinoow.abyssalcraft.content.world.portal;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.function.Supplier;
@@ -32,16 +34,15 @@ public final class PortalBlocks {
         item("unchained_portal_anchor", UNCHAINED_PORTAL_ANCHOR);
 
     public static final Supplier<BlockEntityType<PortalAnchorBlockEntity>> PORTAL_ANCHOR_BE =
-        BLOCK_ENTITIES.register("portal_anchor", () ->
-            BlockEntityType.Builder.of(PortalAnchorBlockEntity::new,
-                PORTAL_ANCHOR.get(), UNCHAINED_PORTAL_ANCHOR.get()).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "portal_anchor",
+            PortalAnchorBlockEntity::new, PORTAL_ANCHOR, UNCHAINED_PORTAL_ANCHOR);
 
     private static Supplier<PortalAnchorBlock> anchor(String id, boolean unchained) {
-        return BLOCKS.register(id, () -> new PortalAnchorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+        return BLOCKS.register(id, () -> new PortalAnchorBlock(BlockFactory.properties().mapColor(MapColor.STONE)
             .strength(10.0F, 24.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), unchained));
     }
 
     private static Supplier<BlockItem> item(String id, Supplier<? extends Block> block) {
-        return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
+        return ITEMS.register(id, () -> new BlockItem(block.get(), ItemCompat.properties()));
     }
 }

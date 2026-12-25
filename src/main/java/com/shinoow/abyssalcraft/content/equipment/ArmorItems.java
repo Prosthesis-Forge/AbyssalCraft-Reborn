@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.equipment.ArmorCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ArmorItem;
@@ -51,10 +52,10 @@ public final class ArmorItems {
     private static void registerSet(String prefix, ArmorCompat.Material material) {
         ArmorCompat.Visual visual = prefix.equals("dreadium_samurai") ? ArmorCompat.Visual.DREADIUM_SAMURAI
             : prefix.equals("depths") ? ArmorCompat.Visual.DEPTHS : ArmorCompat.Visual.STANDARD;
-        ALL.add(ITEMS.register(prefix + "_helmet", () -> ArmorCompat.piece(material, ArmorItem.Type.HELMET, new Item.Properties(), visual)));
-        ALL.add(ITEMS.register(prefix + "_chestplate", () -> ArmorCompat.piece(material, ArmorItem.Type.CHESTPLATE, new Item.Properties(), visual)));
-        ALL.add(ITEMS.register(prefix + "_leggings", () -> ArmorCompat.piece(material, ArmorItem.Type.LEGGINGS, new Item.Properties(), visual)));
-        ALL.add(ITEMS.register(prefix + "_boots", () -> ArmorCompat.piece(material, ArmorItem.Type.BOOTS, new Item.Properties(), visual)));
+        ALL.add(ITEMS.register(prefix + "_helmet", () -> ArmorCompat.piece(material, ArmorItem.Type.HELMET, ItemCompat.properties(), visual)));
+        ALL.add(ITEMS.register(prefix + "_chestplate", () -> ArmorCompat.piece(material, ArmorItem.Type.CHESTPLATE, ItemCompat.properties(), visual)));
+        ALL.add(ITEMS.register(prefix + "_leggings", () -> ArmorCompat.piece(material, ArmorItem.Type.LEGGINGS, ItemCompat.properties(), visual)));
+        ALL.add(ITEMS.register(prefix + "_boots", () -> ArmorCompat.piece(material, ArmorItem.Type.BOOTS, ItemCompat.properties(), visual)));
     }
 
     /** Lazy repair ingredient resolved by registry id. */

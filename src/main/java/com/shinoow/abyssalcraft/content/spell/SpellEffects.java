@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.TamableCompat;
 import com.shinoow.abyssalcraft.platform.player.PlayerRespawnCompat;
 import net.minecraft.core.BlockPos;
@@ -88,7 +89,7 @@ final class SpellEffects {
         worn.removeIf(slot -> target.getItemBySlot(slot).isEmpty());
         if (worn.isEmpty()) return false;
         for (int pieces = cast.scroll().carries(ScrollType.GREATER) ? 2 : 1; pieces > 0 && !worn.isEmpty(); pieces--) {
-            EquipmentSlot slot = worn.remove(cast.level().random.nextInt(worn.size()));
+            EquipmentSlot slot = worn.remove(cast.level().getRandom().nextInt(worn.size()));
             ItemStack piece = target.getItemBySlot(slot);
             target.setItemSlot(slot, ItemStack.EMPTY);
             target.spawnAtLocation(piece);
@@ -138,7 +139,7 @@ final class SpellEffects {
     }
 
     private static void sendAway(SpellCast cast, LivingEntity monster) {
-        RandomSource random = cast.level().random;
+        RandomSource random = cast.level().getRandom();
         for (int attempt = 0; attempt < 20; attempt++) {
             double x = monster.getX() + (random.nextDouble() - 0.5D) * 96.0D;
             double y = monster.getY() + random.nextInt(64) - 32;
@@ -178,12 +179,12 @@ final class SpellEffects {
     static boolean pointTheWay(SpellCast cast) {
         ServerLevel level = cast.level();
         ServerPlayer caster = cast.caster();
-        CompassTentacle tentacle = level.dimension() == ACDimensions.OMOTHOL ? MiscEntities.COMPASS_TENTACLE.get().create(level) : null;
+        CompassTentacle tentacle = level.dimension() == ACDimensions.OMOTHOL ? MobSpawnCompat.create(MiscEntities.COMPASS_TENTACLE.get(), level) : null;
         if (tentacle == null) return false;
-        tentacle.moveTo(caster.getX(), caster.getY(), caster.getZ());
+        tentacle.absMoveTo(caster.getX(), caster.getY(), caster.getZ());
         level.addFreshEntity(tentacle);
         level.playSound(null, caster.blockPosition(), ModSounds.event("misc.compass"), SoundSource.PLAYERS, 3.0F, 1.0F);
-        caster.displayClientMessage(Component.literal("Ftah J'zahar fhtagn, nog"), false);
+        caster.sendSystemMessage(Component.literal("Ftah J'zahar fhtagn, nog"));
         return true;
     }
 
@@ -192,7 +193,7 @@ final class SpellEffects {
         Block weathered = weather(cast.level().getBlockState(pos).getBlock());
         if (weathered == null) return false;
         cast.level().setBlockAndUpdate(pos, weathered.defaultBlockState());
-        cast.give(5 + cast.level().random.nextInt(5));
+        cast.give(5 + cast.level().getRandom().nextInt(5));
         return true;
     }
 

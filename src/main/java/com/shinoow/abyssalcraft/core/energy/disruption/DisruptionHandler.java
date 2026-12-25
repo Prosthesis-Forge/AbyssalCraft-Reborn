@@ -29,7 +29,7 @@ public final class DisruptionHandler {
         List<Disruption> possible = all.stream()
             .filter(disruption -> disruption.deity() == null || disruption.deity() == deity).toList();
         if (possible.isEmpty() || ACConfig.no_disruptions.get()) return;
-        Disruption disruption = possible.get(level.random.nextInt(possible.size()));
+        Disruption disruption = possible.get(level.getRandom().nextInt(possible.size()));
         AABB area = new AABB(pos).inflate(REACH);
         List<ServerPlayer> players = level.getPlayers(player -> !player.isSpectator() && player.getBoundingBox().intersects(area));
         disruption.deed().happen(level, pos, players);

@@ -2,12 +2,12 @@ package com.shinoow.abyssalcraft.content.knowledge;
 
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 abstract class WritingItem extends ItemCompat {
 
     WritingItem() {
-        super(new Item.Properties().stacksTo(1));
+        super(ItemCompat.properties().stacksTo(1));
     }
 
     /** Teaches the reader and tells whether there was something new. */
@@ -26,7 +26,7 @@ abstract class WritingItem extends ItemCompat {
         if (player instanceof ServerPlayer reader) {
             ItemStack stack = player.getItemInHand(hand);
             if (!teach(reader, stack)) {
-                player.displayClientMessage(Component.translatable("message.abyssalcraft.knowledge.already_known"), true);
+                MessageCompat.statusLine(player, Component.translatable("message.abyssalcraft.knowledge.already_known"));
             } else if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }

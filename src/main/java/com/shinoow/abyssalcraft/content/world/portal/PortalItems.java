@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.world.portal;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
@@ -20,7 +21,7 @@ public final class PortalItems {
     public static final Supplier<GatewayKeyItem> OMOTHOL_GATEWAY_KEY = key("gatewaykeyjzh", 2);
     public static final Supplier<GatewayKeyItem> SILVER_KEY = key("silver_key", 3);
     public static final Supplier<Item> DREAD_PLAGUED_GATEWAY_KEY = ITEMS.register("dreadkey", () ->
-        new Item(new Item.Properties()));
+        new Item(ItemCompat.properties()));
 
     public static final List<Supplier<GatewayKeyItem>> ALL = List.of(
         GATEWAY_KEY, DREADLANDS_GATEWAY_KEY, OMOTHOL_GATEWAY_KEY, SILVER_KEY);

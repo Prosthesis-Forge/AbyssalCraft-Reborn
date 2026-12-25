@@ -1,9 +1,9 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
@@ -32,8 +32,8 @@ public final class StructureLayout {
         List<StructurePiece> pieces = new ArrayList<>();
         parts.accept(new StructureLayout(level.getStructureManager(), pieces::add, origin, Rotation.NONE));
         for (StructurePiece piece : pieces) {
-            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random,
-                piece.getBoundingBox(), new ChunkPos(origin), origin);
+            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(),
+                piece.getBoundingBox(), LevelCompat.chunkPos(origin), origin);
         }
     }
 

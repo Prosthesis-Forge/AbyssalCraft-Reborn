@@ -11,7 +11,9 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.WitherSkullCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -35,7 +37,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.WitherSkull;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -145,13 +146,13 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
         if (isReady(Spell.EARTHQUAKE) && target.onGround() && getRandom().nextInt(400 / strength()) == 0) begin(Spell.EARTHQUAKE);
         if (isReady(Spell.IMPLOSION)) {
             begin(Spell.IMPLOSION);
-            Implosion implosion = MiscEntities.IMPLOSION.get().create(level());
+            Implosion implosion = MobSpawnCompat.create(MiscEntities.IMPLOSION.get(), level());
             implosion.setOwner(this);
             conjure(implosion, target, 0);
         }
         if (isReady(Spell.BLACK_HOLE) && !ACConfig.no_black_holes.get() && getRandom().nextInt(800) == 0) {
             begin(Spell.BLACK_HOLE);
-            BlackHole hole = MiscEntities.BLACK_HOLE.get().create(level());
+            BlackHole hole = MobSpawnCompat.create(MiscEntities.BLACK_HOLE.get(), level());
             hole.setOwner(this);
             conjure(hole, target, 5);
         }
@@ -171,7 +172,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
 
     /** Lets something appear up to 9 blocks farther from the target than the least distance. */
     private void conjure(Entity thing, LivingEntity target, int least) {
-        thing.moveTo(target.getX() + offset(least), target.getY() + 2.0D, target.getZ() + offset(least));
+        thing.absMoveTo(target.getX() + offset(least), target.getY() + 2.0D, target.getZ() + offset(least));
         level().levelEvent(null, 3000, thing.blockPosition(), 0);
         level().addFreshEntity(thing);
     }
@@ -224,7 +225,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
             target.getY() + target.getEyeHeight() * 0.35D - (getY() + 3.0D), target.getZ() - getZ());
         WitherSkull skull = WitherSkullCompat.create(level(), this, direction);
         skull.setDangerous(getRandom().nextFloat() < 0.001F);
-        skull.moveTo(getX(), getY() + 3.0D, getZ(), getYRot(), getXRot());
+        skull.absMoveTo(getX(), getY() + 3.0D, getZ(), getYRot(), getXRot());
         level().levelEvent(null, 1014, blockPosition(), 0);
         level().addFreshEntity(skull);
     }
@@ -301,7 +302,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
     }
 
     private void finishGatekeeperDeath(ServerLevel server) {
-        if (server.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+        if (LevelCompat.canMobsGrief(server)) {
             for (BlockPos pos : BlockPos.betweenClosed(blockPosition().offset(-9, -9, -9), blockPosition().offset(9, 9, 9))) {
                 var state = server.getBlockState(pos);
                 if (!state.isAir() && !state.hasBlockEntity() && state.getBlock().getExplosionResistance() < 600000.0F) {

@@ -75,7 +75,7 @@ public final class KnowledgeHooks {
         }
         if (player.tickCount % BIOME_INTERVAL == 0) {
             player.level().getBiome(player.blockPosition()).unwrapKey()
-                .ifPresent(biome -> learn(player, KnowledgeTopic.BIOME, biome.location().toString()));
+                .ifPresent(biome -> learn(player, KnowledgeTopic.BIOME, ACRef.of(biome).toString()));
         }
     }
 
@@ -88,7 +88,7 @@ public final class KnowledgeHooks {
 
     public static void onDimensionChanged(Player player, ResourceKey<Level> dimension) {
         if (!(player instanceof ServerPlayer serverPlayer)) return;
-        String id = dimension.location().toString();
+        String id = ACRef.of(dimension).toString();
         if (NecroData.of(player).learn(KnowledgeTopic.DIMENSION, id)) {
             KnowledgeGate.completeAvailable(serverPlayer);
             KnowledgeSync.unlock(serverPlayer, KnowledgeTopic.DIMENSION, id);

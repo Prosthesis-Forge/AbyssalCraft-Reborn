@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.platform.fluid;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
@@ -64,10 +66,10 @@ public final class ModFluid {
         this.source = FLUIDS.register(name, () -> createFluid(true));
         this.flowing = FLUIDS.register("flowing_" + name, () -> createFluid(false));
         this.block = BLOCKS.register(name, () -> block.apply((FlowingFluid) source().get(),
-            BlockBehaviour.Properties.of().mapColor(color).replaceable().noCollission().strength(100.0F).noLootTable().liquid()
+            BlockFactory.properties().mapColor(color).replaceable().noCollission().strength(100.0F).noLootTable().liquid()
                 .lightLevel(state -> light)));
         this.bucket = ITEMS.register(name + "_bucket", () ->
-            new BucketItem(source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+            new BucketItem(source().get(), ItemCompat.properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     }
 
     public Supplier<Fluid> source() {

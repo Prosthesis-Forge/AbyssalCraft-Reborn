@@ -32,7 +32,7 @@ public final class SpiritTabletOverlay {
         Player player = Minecraft.getInstance().player;
         if (player == null || Minecraft.getInstance().isPaused() || player.tickCount % ROUTE_INTERVAL != 0) return;
         ItemStack tablet = heldTablet(player);
-        if (tablet != null && SpiritTabletStorage.isRouteDimension(tablet, player.level().dimension().location())) {
+        if (tablet != null && SpiritTabletStorage.isRouteDimension(tablet, ACRef.of(player.level().dimension()))) {
             TransferRouteParticles.show(SpiritTabletStorage.route(tablet));
         }
     }
@@ -44,7 +44,7 @@ public final class SpiritTabletOverlay {
         if (tablet == null) return;
 
         int routeSize = SpiritTabletStorage.route(tablet).size();
-        boolean usable = SpiritTabletStorage.isRouteDimension(tablet, player.level().dimension().location());
+        boolean usable = SpiritTabletStorage.isRouteDimension(tablet, ACRef.of(player.level().dimension()));
         Component route = routeSize == 0 ? Component.translatable(TEXT + "no_route")
             : Component.translatable(TEXT + "route", routeSize, Component.translatable(
                 ACRef.parse(SpiritTabletStorage.routeDimension(tablet)).toLanguageKey("dimension")));

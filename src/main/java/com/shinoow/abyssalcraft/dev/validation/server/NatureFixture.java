@@ -106,7 +106,7 @@ public final class NatureFixture {
 
     private static void tick(ServerLevel level, BlockPos pos) {
         for (int tick = 0; tick < RANDOM_TICKS; tick++) {
-            level.getBlockState(pos).randomTick(level, pos, level.random);
+            level.getBlockState(pos).randomTick(level, pos, level.getRandom());
         }
     }
 

@@ -2,13 +2,14 @@ package com.shinoow.abyssalcraft.content.material;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -44,13 +45,13 @@ public final class Crystals {
             this.shard = item("crystal_shard_" + name);
             this.fragment = item("crystal_fragment_" + name);
             this.cluster = BLOCKS.register(name + "_crystal_cluster", () -> new CrystalClusterBlock(
-                BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.GLASS)
+                BlockFactory.properties().strength(4.0F, 8.0F).sound(SoundType.GLASS)
                     .requiresCorrectToolForDrops().noOcclusion()));
-            ITEMS.register(name + "_crystal_cluster", () -> new BlockItem(cluster.get(), new Item.Properties()));
+            ITEMS.register(name + "_crystal_cluster", () -> new BlockItem(cluster.get(), ItemCompat.properties()));
         }
 
         private static Supplier<Item> item(String id) {
-            return ITEMS.register(id, () -> new Item(new Item.Properties()));
+            return ITEMS.register(id, () -> new Item(ItemCompat.properties()));
         }
 
         public String name() {

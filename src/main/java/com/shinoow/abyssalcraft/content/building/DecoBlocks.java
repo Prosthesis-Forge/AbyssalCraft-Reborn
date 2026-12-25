@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
 import com.shinoow.abyssalcraft.core.block.FacingShape;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -45,11 +45,11 @@ public final class DecoBlocks {
     public static final Supplier<Block> MURAL = facing("mural", MapColor.COLOR_BLACK, 5.0F, 10.0F, DecoFacingBlock.MURAL);
 
     // The old altar and the statue of three parts
-    public static final Supplier<Block> ALTAR = blocked("altar", () -> new ShapedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+    public static final Supplier<Block> ALTAR = blocked("altar", () -> new ShapedBlock(BlockFactory.properties().mapColor(MapColor.STONE)
         .strength(4.0F, 300.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(),
         Block.box(1.5D, 0.0D, 1.5D, 14.5D, 11.0D, 14.5D)));
     public static final Supplier<Block> SUMMONING_STATUE = blocked("summoning_statue", () -> new SummoningStatueBlock(
-        BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F, 20.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)
+        BlockFactory.properties().mapColor(MapColor.STONE).strength(2.5F, 20.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)
             .noOcclusion().pushReaction(PushReaction.BLOCK)));
 
     // Nine ingots each
@@ -60,23 +60,23 @@ public final class DecoBlocks {
 
     // Ground blocks
     public static final Supplier<Block> DARKLANDS_GRASS = blocked("darklands_grass", () -> SpreadingGrassBlock.darklands(
-        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(0.4F).sound(SoundType.GRASS), () -> Blocks.DIRT));
+        BlockFactory.properties().mapColor(MapColor.COLOR_CYAN).strength(0.4F).sound(SoundType.GRASS), () -> Blocks.DIRT));
     public static final Supplier<Block> DREADLANDS_DIRT = blocked("dreadlands_dirt", () -> new Block(
-        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F).sound(SoundType.GRAVEL)));
+        BlockFactory.properties().mapColor(MapColor.COLOR_RED).strength(0.5F).sound(SoundType.GRAVEL)));
     public static final Supplier<Block> DREADLANDS_GRASS = blocked("dreadlands_grass", () -> SpreadingGrassBlock.dreadlands(
-        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.4F).sound(SoundType.GRASS), DREADLANDS_DIRT));
+        BlockFactory.properties().mapColor(MapColor.COLOR_RED).strength(0.4F).sound(SoundType.GRASS), DREADLANDS_DIRT));
     public static final Supplier<Block> DREADLANDS_MUCK = blocked("dreadlands_muck", () -> new MuckBlock(
-        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F, 2.5F).sound(SoundType.SLIME_BLOCK)));
+        BlockFactory.properties().mapColor(MapColor.COLOR_RED).strength(0.5F, 2.5F).sound(SoundType.SLIME_BLOCK)));
     public static final Supplier<Block> CALCIFIED_STONE = blocked("calcified_stone", () -> new Block(
-        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(12.0F, 30.0F).requiresCorrectToolForDrops()));
+        BlockFactory.properties().mapColor(MapColor.COLOR_GRAY).strength(12.0F, 30.0F).requiresCorrectToolForDrops()));
     public static final Supplier<Block> ABYSSAL_SAND = blocked("abyssal_sand", () -> BlockFactory.sand(
-        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.SAND), 0x6F845D));
+        BlockFactory.properties().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.SAND), 0x6F845D));
     public static final Supplier<Block> FUSED_ABYSSAL_SAND = blocked("fused_abyssal_sand", () -> new Block(
-        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.STONE)));
+        BlockFactory.properties().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.STONE)));
 
     // Glass
     public static final Supplier<Block> ABYSSAL_SAND_GLASS = blocked("abyssal_sand_glass", () -> BlockFactory.glass(
-        BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS)));
+        BlockFactory.properties().strength(0.3F).sound(SoundType.GLASS)));
 
     // Plants (bush: no collision, instant break, needs soil)
     public static final Supplier<Block> LUMINOUS_THISTLE = plant("luminous_thistle", false, 8);
@@ -85,18 +85,18 @@ public final class DecoBlocks {
     /** Register a horizontally-facing decorative block plus its item. */
     private static Supplier<Block> facing(String name, MapColor color, float hardness, float resistance, FacingShape shape) {
         return blocked(name, () -> new DecoFacingBlock(
-            BlockBehaviour.Properties.of().mapColor(color).strength(hardness, resistance).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), shape));
+            BlockFactory.properties().mapColor(color).strength(hardness, resistance).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion(), shape));
     }
 
     private static Supplier<Block> metal(String name, MapColor color) {
-        return blocked(name, () -> new Block(BlockBehaviour.Properties.of().mapColor(color)
+        return blocked(name, () -> new Block(BlockFactory.properties().mapColor(color)
             .strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
     }
 
     /** Register a decorative plant block plus its item. */
     private static Supplier<Block> plant(String name, boolean thorn, int light) {
         return blocked(name, () -> new WastelandPlantBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS)
+            BlockFactory.properties().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS)
                 .lightLevel(state -> light), thorn));
     }
 
@@ -110,8 +110,8 @@ public final class DecoBlocks {
             default -> null;
         };
         ITEMS.register(name, () -> color == null
-            ? new BlockItem(block.get(), new Item.Properties())
-            : new ColoredBlockItem(block.get(), new Item.Properties(), color));
+            ? new BlockItem(block.get(), ItemCompat.properties())
+            : new ColoredBlockItem(block.get(), ItemCompat.properties(), color));
         return block;
     }
 }

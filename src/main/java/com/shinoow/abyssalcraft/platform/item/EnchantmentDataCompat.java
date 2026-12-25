@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.platform.item;
 
+import com.shinoow.abyssalcraft.platform.ACRef;
+
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -32,7 +34,7 @@ public final class EnchantmentDataCompat {
         /*ItemEnchantments enchantments = EnchantmentHelper.getEnchantmentsForCrafting(stack);
         for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
             ResourceLocation id = entry.getKey().unwrapKey()
-                .map(ResourceKey::location).orElse(null);
+                .map(ACRef::of).orElse(null);
             if (id != null) result.put(id, entry.getIntValue());
         }
         *///?} else {

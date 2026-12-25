@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.core.recipe.AnvilForgingRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -125,7 +126,7 @@ public final class EquipmentFixture {
     }
 
     private static Mob mob(ServerLevel level, EntityType<? extends Mob> type) {
-        Mob mob = type.create(level);
+        Mob mob = MobSpawnCompat.create(type, level);
         require(mob != null, "could not create " + type);
         return mob;
     }

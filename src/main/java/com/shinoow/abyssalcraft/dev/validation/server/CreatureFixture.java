@@ -15,6 +15,7 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -107,10 +108,10 @@ public final class CreatureFixture {
         Mob ally = add(level, pos.south(9), friend);
         try {
             require(!victim.hurt(level.damageSources().mobAttack(ally), 1.0F), "a " + EntityType.getKey(friend) + " hurts its own kind");
-            require(!victim.hurt(ACDamageTypes.source(level, damage), 1.0F), EntityType.getKey(type) + " is hurt by " + damage.location());
+            require(!victim.hurt(ACDamageTypes.source(level, damage), 1.0F), EntityType.getKey(type) + " is hurt by " + ACRef.of(damage));
             require(victim.hurt(level.damageSources().mobAttack(stranger), 1.0F), "a zombie cannot hurt a " + EntityType.getKey(type));
             stranger.invulnerableTime = 0;
-            require(stranger.hurt(ACDamageTypes.source(level, damage), 0.5F), "a zombie is not hurt by " + damage.location());
+            require(stranger.hurt(ACDamageTypes.source(level, damage), 0.5F), "a zombie is not hurt by " + ACRef.of(damage));
         } finally {
             victim.discard();
             ally.discard();
@@ -227,7 +228,7 @@ public final class CreatureFixture {
                 CompoundTag saved = new CompoundTag();
                 tough.saveWithoutId(saved);
                 tough.discard();
-                Mob loaded = type.create(level);
+                Mob loaded = MobSpawnCompat.create(type, level);
                 loaded.load(saved);
                 level.addFreshEntity(loaded);
                 creatures.add(loaded);
@@ -244,7 +245,7 @@ public final class CreatureFixture {
     }
 
     private static <T extends Mob> T add(ServerLevel level, BlockPos pos, EntityType<T> type) {
-        T creature = type.create(level);
+        T creature = MobSpawnCompat.create(type, level);
         creature.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
         creature.setNoGravity(true);
         level.addFreshEntity(creature);

@@ -15,9 +15,9 @@ public final class SpawnEggCompat {
     /** Build a spawn egg for {@code type} with the given background / highlight tint colours. */
     public static Item create(Supplier<? extends EntityType<? extends Mob>> type, int background, int highlight) {
         //? if forge {
-        return new net.minecraftforge.common.ForgeSpawnEggItem(type, background, highlight, new Item.Properties());
+        return new net.minecraftforge.common.ForgeSpawnEggItem(type, background, highlight, ItemCompat.properties());
         //?} else {
-        /*return new net.neoforged.neoforge.common.DeferredSpawnEggItem(type, background, highlight, new Item.Properties());
+        /*return new net.neoforged.neoforge.common.DeferredSpawnEggItem(type, background, highlight, ItemCompat.properties());
         *///?}
     }
 

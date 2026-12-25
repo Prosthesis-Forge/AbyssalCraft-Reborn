@@ -18,6 +18,7 @@ import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import com.shinoow.abyssalcraft.platform.recipe.DataRecipeCompat;
@@ -210,7 +211,7 @@ public final class MachineFixture {
     }
 
     private static LivingEntity creature(ServerLevel level, BlockPos pos, EntityType<? extends LivingEntity> type) {
-        LivingEntity creature = type.create(level);
+        LivingEntity creature = MobSpawnCompat.create(type, level);
         creature.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
         level.addFreshEntity(creature);
         return creature;

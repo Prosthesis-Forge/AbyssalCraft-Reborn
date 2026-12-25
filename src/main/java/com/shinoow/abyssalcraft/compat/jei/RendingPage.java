@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.compat.jei;
 import com.shinoow.abyssalcraft.content.machine.rendingpedestal.RendingPedestals;
 import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
@@ -56,7 +57,7 @@ final class RendingPage extends Page<RendingRecipe> {
         lines.add(Component.translatable("jei.abyssalcraft.essence_type", recipe.energyName()));
         lines.add(Component.translatable("jei.abyssalcraft.rending_energy", recipe.amount()));
         recipe.dimension().ifPresent(dimension -> lines.add(Component.translatable("jei.abyssalcraft.ritual_dimension",
-            Component.translatable(dimension.location().toLanguageKey("dimension")))));
+            Component.translatable(ACRef.of(dimension).toLanguageKey("dimension")))));
         addLines(builder, 1, 24, lines);
     }
 }

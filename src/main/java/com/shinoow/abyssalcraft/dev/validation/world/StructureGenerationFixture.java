@@ -14,7 +14,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -65,7 +64,7 @@ public final class StructureGenerationFixture {
     }
 
     private static void check(ServerLevel level, Place place, List<String> problems) {
-        Consumer<String> report = problem -> problems.add(place.dimension().location().getPath() + "/" + place.structure() + ": " + problem);
+        Consumer<String> report = problem -> problems.add(ACRef.of(place.dimension()).getPath() + "/" + place.structure() + ": " + problem);
         Holder<Structure> structure = RegistryCompat.registry(level, Registries.STRUCTURE)
             .getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, ACRef.id(place.structure())));
         long started = System.nanoTime();
@@ -78,10 +77,9 @@ public final class StructureGenerationFixture {
         }
         if (locating > LOCATE_LIMIT_MILLIS) report.accept("found after " + locating + " ms");
 
-        ChunkPos chunk = new ChunkPos(found.getFirst());
-        StructureStart start = level.getChunk(chunk.x, chunk.z).getStartForStructure(structure.value());
+        StructureStart start = level.getChunk(found.getFirst()).getStartForStructure(structure.value());
         if (start == null || !start.isValid()) {
-            report.accept("no start in " + chunk);
+            report.accept("no start at " + found.getFirst().toShortString());
             return;
         }
         BoundingBox box = start.getBoundingBox();
@@ -91,7 +89,7 @@ public final class StructureGenerationFixture {
             for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++, chunks++) level.getChunk(x, z);
         }
         System.out.printf("RR_STRUCTURE %s/%s pieces=%d box=%s locate=%dms generate=%dms chunks=%d%n",
-            place.dimension().location().getPath(), place.structure(), start.getPieces().size(), box, locating, millisSince(started), chunks);
+            ACRef.of(place.dimension()).getPath(), place.structure(), start.getPieces().size(), box, locating, millisSince(started), chunks);
 
         if (count(level, box, Blocks.STRUCTURE_BLOCK) != 0) report.accept("markers are left");
         if (place.structure().equals("chagaroth_lair")) {

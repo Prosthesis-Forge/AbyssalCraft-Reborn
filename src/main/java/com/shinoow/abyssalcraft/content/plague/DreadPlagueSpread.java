@@ -4,11 +4,11 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 
 import java.util.Set;
@@ -38,8 +38,8 @@ public final class DreadPlagueSpread {
                 level.getBiome(pos).unwrapKey().map(DreadPlagueSpread::canReplace).orElse(false))) return;
         BiomeMutationCompat.Cells cells = (x, z) -> x >= QuartPos.fromBlock(from.getX()) && x <= QuartPos.fromBlock(to.getX())
             && z >= QuartPos.fromBlock(from.getZ()) && z <= QuartPos.fromBlock(to.getZ());
-        ChunkPos.rangeClosed(new ChunkPos(from), new ChunkPos(to)).forEach(chunk ->
-            BiomeMutationCompat.rewrite(level, level.getChunk(chunk.x, chunk.z), cells,
+        LevelCompat.chunksBetween(from, to).forEach(chunk ->
+            BiomeMutationCompat.rewrite(level, level.getChunkAt(chunk.getWorldPosition()), cells,
                 biome -> canReplace(biome) ? ACBiomes.DREADLANDS : biome));
     }
 }

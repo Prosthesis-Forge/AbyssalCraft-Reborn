@@ -3,11 +3,11 @@ package com.shinoow.abyssalcraft.content.equipment;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.equipment.SwordCompat;
 import com.shinoow.abyssalcraft.platform.equipment.ToolCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
@@ -21,7 +21,7 @@ public final class SoulReaperItem extends SwordCompat {
 
     public SoulReaperItem() {
         super(ToolCompat.weaponTier(2000, 26.0F, 0, ToolItems.repair("shadow_gem")),
-            3, -2.4F, new Item.Properties());
+            3, -2.4F, ItemCompat.properties());
     }
 
     @Override

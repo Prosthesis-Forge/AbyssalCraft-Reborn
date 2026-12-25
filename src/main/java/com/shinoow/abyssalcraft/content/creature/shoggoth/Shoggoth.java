@@ -23,6 +23,7 @@ import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.platform.item.FoodCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -52,7 +53,6 @@ import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Spider;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -197,10 +197,9 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
             discard();
             return;
         }
-        Shoggoth young = (size == ShoggothSize.GREATER ? ShoggothEntities.SHOGGOTH : ShoggothEntities.LESSER_SHOGGOTH)
-            .get().create(level);
+        Shoggoth young = MobSpawnCompat.create((size == ShoggothSize.GREATER ? ShoggothEntities.SHOGGOTH : ShoggothEntities.LESSER_SHOGGOTH).get(), level);
         if (young == null) return;
-        young.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
+        young.absMoveTo(getX(), getY(), getZ(), getYRot(), getXRot());
         MobSpawnCompat.finalizeSpawn(level, young, MobSpawnType.BREEDING);
         young.setKind(kind());
         if (hasCustomName()) young.setCustomName(getCustomName());
@@ -227,9 +226,9 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
     }
 
     private AcidProjectile spit(LivingEntity target, float velocity, float inaccuracy) {
-        AcidProjectile acid = ProjectileEntities.ACID_PROJECTILE.get().create(level());
+        AcidProjectile acid = MobSpawnCompat.create(ProjectileEntities.ACID_PROJECTILE.get(), level());
         acid.setOwner(this);
-        acid.moveTo(getX(), getEyeY() - 0.1D, getZ(), getYRot(), getXRot());
+        acid.absMoveTo(getX(), getEyeY() - 0.1D, getZ(), getYRot(), getXRot());
         double x = target.getX() - getX();
         double z = target.getZ() - getZ();
         acid.shoot(x, target.getEyeY() - acid.getY() + Math.sqrt(x * x + z * z) * 0.2D, z, velocity, inaccuracy);
@@ -239,7 +238,7 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
     }
 
     private boolean mayDissolve() {
-        return level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+        return level() instanceof ServerLevel server && LevelCompat.canMobsGrief(server);
     }
 
     /**

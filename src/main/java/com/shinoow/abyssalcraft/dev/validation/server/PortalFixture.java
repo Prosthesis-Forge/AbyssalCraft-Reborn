@@ -9,6 +9,8 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport.WayBack;
 import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -19,7 +21,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -31,7 +32,7 @@ public final class PortalFixture {
     public static void run(MinecraftServer server) {
         ServerLevel overworld = server.overworld();
         ServerLevel wasteland = server.getLevel(ACDimensions.ABYSSAL_WASTELAND);
-        BlockPos spawn = overworld.getSharedSpawnPos();
+        BlockPos spawn = LevelCompat.spawnPoint(overworld);
         BlockPos home = overworld.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, spawn.offset(24, 0, 24));
         load(overworld, home);
         load(wasteland, home);
@@ -83,7 +84,7 @@ public final class PortalFixture {
         require(!portal.isRemoved(), "a portal closed too early");
         CompoundTag saved = portal.saveWithoutId(new CompoundTag());
         portal.discard();
-        DimensionPortal restored = MiscEntities.PORTAL.get().create(level);
+        DimensionPortal restored = MobSpawnCompat.create(MiscEntities.PORTAL.get(), level);
         restored.load(saved);
         require(restored.getDestination().dimension() == ACDimensions.ABYSSAL_WASTELAND, "a portal forgot its destination");
         restored.tick();
@@ -108,12 +109,12 @@ public final class PortalFixture {
 
     private static Entity send(Entity entity, ResourceKey<Level> destination) {
         Entity arrived = DimensionTeleport.throughPortal(entity, destination, WayBack.ANCHOR);
-        require(arrived != null, "a creature did not leave for " + destination.location());
+        require(arrived != null, "a creature did not leave for " + ACRef.of(destination));
         return arrived;
     }
 
     private static LivingEntity pig(ServerLevel level, BlockPos pos) {
-        LivingEntity pig = EntityType.PIG.create(level);
+        LivingEntity pig = MobSpawnCompat.create(EntityType.PIG, level);
         pig.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
         require(level.addFreshEntity(pig), "a creature did not appear at " + pos);
         return pig;
@@ -122,7 +123,7 @@ public final class PortalFixture {
     /** Creatures wait for chunks, and none load while this runs. */
     private static void load(ServerLevel level, BlockPos pos) {
         LevelCompat.requestChunks(level, pos);
-        ChunkPos.rangeClosed(new ChunkPos(pos), 5).forEach(chunk -> level.getChunk(chunk.x, chunk.z));
+        LevelCompat.loadChunks(level, pos, 5);
     }
 
     private static void require(boolean condition, String problem) {

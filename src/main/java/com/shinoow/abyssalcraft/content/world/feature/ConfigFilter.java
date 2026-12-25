@@ -6,6 +6,7 @@ import com.mojang.serialization.MapCodec;
 import com.shinoow.abyssalcraft.content.world.ModWorldgen;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
@@ -37,7 +38,7 @@ public final class ConfigFilter extends PlacementFilter {
     @Override
     protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
         return enabled.get() && !(ore && ComplexConfig.oreGenerationDimensionBlacklist()
-            .contains(context.getLevel().getLevel().dimension().location()));
+            .contains(ACRef.of(context.getLevel().getLevel().dimension())));
     }
 
     @Override

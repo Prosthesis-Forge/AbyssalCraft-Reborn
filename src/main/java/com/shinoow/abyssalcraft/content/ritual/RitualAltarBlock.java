@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModParticles;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -79,7 +80,7 @@ public class RitualAltarBlock extends InteractiveBlockCompat implements EntityBl
         if (player.getItemInHand(hand).getItem() instanceof NecronomiconItem) {
             if (!level.isClientSide()) altar.tryRitual(player, hand);
         } else if (altar.isPerformingRitual()) {
-            if (!level.isClientSide()) player.displayClientMessage(Component.translatable("message.abyssalcraft.ritual.busy"), true);
+            if (!level.isClientSide()) MessageCompat.statusLine(player, Component.translatable("message.abyssalcraft.ritual.busy"));
         } else {
             return DisplayedItem.exchange(player, hand, altar.getCenterItem(), altar::setCenterItem);
         }

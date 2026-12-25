@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.core.datagen.Advancements;
 import com.shinoow.abyssalcraft.core.datagen.Json;
 import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
 import net.minecraft.resources.ResourceKey;
@@ -133,8 +134,8 @@ final class ProgressTree {
     }
 
     private void enter(String id, String parent, String icon, ResourceKey<Level> dimension) {
-        String place = dimension.location().toString();
-        step(id, parent, icon, text("enter", dimension.location().toLanguageKey("dimension")))
+        String place = ACRef.of(dimension).toString();
+        step(id, parent, icon, text("enter", ACRef.of(dimension).toLanguageKey("dimension")))
             .when("minecraft:changed_dimension", Json.object("to", place)).write(sink, id);
     }
 

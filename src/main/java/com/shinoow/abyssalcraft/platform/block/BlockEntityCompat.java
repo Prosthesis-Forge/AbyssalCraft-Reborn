@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.platform.block;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,9 +11,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.function.Supplier;
 
 //? if forge {
 import java.util.EnumMap;
@@ -46,6 +53,32 @@ public abstract class BlockEntityCompat extends BlockEntity {
 
     protected BlockEntityCompat(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    /** Makes the block entity of a block. */
+    @FunctionalInterface
+    public interface Factory<T extends BlockEntity> {
+
+        T create(BlockPos pos, BlockState state);
+    }
+
+    @SafeVarargs
+    public static <T extends BlockEntity> Supplier<BlockEntityType<T>> register(ModRegistrar<BlockEntityType<?>> registrar, String id,
+                                                                                Factory<T> factory, Supplier<? extends Block>... blocks) {
+        return register(registrar, id, factory, List.of(blocks));
+    }
+
+    public static <T extends BlockEntity> Supplier<BlockEntityType<T>> register(ModRegistrar<BlockEntityType<?>> registrar, String id,
+                                                                                Factory<T> factory,
+                                                                                Collection<? extends Supplier<? extends Block>> blocks) {
+        return registrar.register(id, () -> {
+            Block[] valid = blocks.stream().map(Supplier::get).toArray(Block[]::new);
+            //? if >=26.1 {
+            /*return new BlockEntityType<>(factory::create, valid);
+            *///?} else {
+            return BlockEntityType.Builder.of(factory::create, valid).build(null);
+            //?}
+        });
     }
 
     //? if >=1.21 {
@@ -122,7 +155,7 @@ public abstract class BlockEntityCompat extends BlockEntity {
     //?} else {
     /*public static void attach(IEventBus modBus) {
         modBus.addListener((RegisterCapabilitiesEvent event) -> BuiltInRegistries.BLOCK_ENTITY_TYPE.entrySet().forEach(entry -> {
-            if (entry.getKey().location().getNamespace().equals(ModInfo.MOD_ID)) {
+            if (ACRef.of(entry.getKey()).getNamespace().equals(ModInfo.MOD_ID)) {
                 event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, entry.getValue(), BlockEntityCompat::items);
             }
         }));

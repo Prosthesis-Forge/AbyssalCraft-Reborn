@@ -29,6 +29,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.DataCompat;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.FireballCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
@@ -57,7 +58,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerSynchronizer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
@@ -86,11 +86,11 @@ public final class EnergyFixture {
     private EnergyFixture(ServerLevel level) {
         this.level = level;
         time = (ServerLevelData) level.getLevelData();
-        pos = level.getSharedSpawnPos().offset(-40, 0, 40).atY(200);
+        pos = LevelCompat.spawnPoint(level).offset(-40, 0, 40).atY(200);
         player = PlayerDevCompat.player(level);
-        player.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 4.5D);
+        player.absMoveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 4.5D);
         LevelCompat.requestChunks(level, pos);
-        ChunkPos.rangeClosed(new ChunkPos(pos), 5).forEach(chunk -> level.getChunk(chunk.x, chunk.z));
+        LevelCompat.loadChunks(level, pos, 5);
     }
 
     public static void run(ServerLevel level) {
@@ -248,8 +248,8 @@ public final class EnergyFixture {
     }
 
     private void depositioner() {
-        ChunkPos.rangeClosed(new ChunkPos(pos), 1).forEach(chunk ->
-            BiomeMutationCompat.rewriteChunk(level, level.getChunk(chunk.x, chunk.z), biome -> Biomes.PLAINS));
+        LevelCompat.loadChunks(level, pos, 1).forEach(chunk ->
+            BiomeMutationCompat.rewriteChunk(level, chunk, biome -> Biomes.PLAINS));
         List<BlockPos> ground = BlockPos.betweenClosedStream(pos.offset(-9, -1, -9), pos.offset(9, -1, 9)).map(BlockPos::immutable).toList();
         ground.forEach(at -> level.setBlock(at, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS));
         EnergyDepositionerBlockEntity depositioner =
@@ -377,14 +377,14 @@ public final class EnergyFixture {
     private void happen(String name) {
         Disruptions.ALL.stream().filter(disruption -> disruption.name().equals(name)).findFirst().orElseThrow()
             .deed().happen(level, pos, List.of(player));
-        player.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 4.5D);
+        player.absMoveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 4.5D);
     }
 
     private Mob creature(EntityType<? extends Mob> type) {
-        Mob mob = type.create(level);
+        Mob mob = MobSpawnCompat.create(type, level);
         mob.setNoAi(true);
         mob.setNoGravity(true);
-        mob.moveTo(pos.getX() + 2.5D, pos.getY() + 1.0D, pos.getZ() + 2.5D, 0.0F, 0.0F);
+        mob.absMoveTo(pos.getX() + 2.5D, pos.getY() + 1.0D, pos.getZ() + 2.5D, 0.0F, 0.0F);
         require(level.addFreshEntity(mob), "no place for " + type);
         return mob;
     }

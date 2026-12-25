@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.mob;
 import com.shinoow.abyssalcraft.content.creature.projectile.DreadSlug;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -129,10 +130,10 @@ public final class DreadSpawn extends DreadMob implements RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity target, float distanceFactor) {
-        DreadSlug slug = ProjectileEntities.DREAD_SLUG.get().create(level());
+        DreadSlug slug = MobSpawnCompat.create(ProjectileEntities.DREAD_SLUG.get(), level());
         if (slug == null) return;
         slug.setOwner(this);
-        slug.moveTo(getX(), getEyeY() - 0.1D, getZ(), getYRot(), getXRot());
+        slug.absMoveTo(getX(), getEyeY() - 0.1D, getZ(), getYRot(), getXRot());
         double dx = target.getX() - getX();
         double dz = target.getZ() - getZ();
         double dy = target.getEyeY() - slug.getY() + Math.sqrt(dx * dx + dz * dz) * 0.2D;
@@ -167,9 +168,9 @@ public final class DreadSpawn extends DreadMob implements RangedAttackMob {
     }
 
     private void spawn(ServerLevel level, EntityType<DreadSpawn> type) {
-        DreadSpawn child = type.create(level);
+        DreadSpawn child = MobSpawnCompat.create(type, level);
         if (child == null) return;
-        child.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
+        child.absMoveTo(getX(), getY(), getZ(), getYRot(), getXRot());
         level.addFreshEntity(child);
     }
 

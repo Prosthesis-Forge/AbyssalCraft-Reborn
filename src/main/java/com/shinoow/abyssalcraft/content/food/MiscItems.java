@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.food;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
@@ -17,7 +18,7 @@ public final class MiscItems {
     public static final Supplier<Item> POWERSTONE_TRACKER =
         ITEMS.register("powerstone_tracker", PowerstoneTrackerItem::new);
     public static final Supplier<Item> EYE_OF_THE_ABYSS =
-        ITEMS.register("eye_of_the_abyss", () -> new Item(new Item.Properties().stacksTo(1)));
+        ITEMS.register("eye_of_the_abyss", () -> new Item(ItemCompat.properties().stacksTo(1)));
     public static final Supplier<Item> ESSENCE_OF_THE_GATEKEEPER = plain("essence_of_the_gatekeeper");
     public static final Supplier<Item> TOKEN_OF_JZAHAR = plain("token_of_jzahar");
     public static final Supplier<Item> SPIRIT_TABLET_SHARD_0 = plain("spirit_tablet_shard_0");
@@ -36,6 +37,6 @@ public final class MiscItems {
     private MiscItems() {}
 
     private static Supplier<Item> plain(String id) {
-        return ITEMS.register(id, () -> new Item(new Item.Properties()));
+        return ITEMS.register(id, () -> new Item(ItemCompat.properties()));
     }
 }

@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.core.machine;
 import com.shinoow.abyssalcraft.core.menu.MachineMenu;
 import com.shinoow.abyssalcraft.core.recipe.MachineRecipe;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
@@ -57,9 +59,9 @@ public final class Machine {
     public Machine register(ModRegistrar<Block> blocks, ModRegistrar<Item> items,
                             ModRegistrar<BlockEntityType<?>> blockEntities, ModRegistrar<MenuType<?>> menus) {
         block = blocks.register(id, () -> new MachineBlock(this));
-        items.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
-        blockEntity = blockEntities.register(id, () -> BlockEntityType.Builder.of(
-            (pos, state) -> new MachineBlockEntity(this, pos, state), block.get()).build(null));
+        items.register(id, () -> new BlockItem(block.get(), ItemCompat.properties()));
+        blockEntity = BlockEntityCompat.register(blockEntities, id,
+            (pos, state) -> new MachineBlockEntity(this, pos, state), block);
         menu = menus.register(id, () -> MenuCompat.create((window, inventory, data) -> new MachineMenu(this, window, inventory)));
         return this;
     }

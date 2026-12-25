@@ -93,7 +93,7 @@ final class RitualPage extends Page<Ritual> {
         lines.add(Component.translatable("jei.abyssalcraft.ritual_book_type", ritual.book()));
         lines.add(Component.translatable("jei.abyssalcraft.ritual_energy", ritual.energy()));
         if (ritual.dimension() != null) {
-            ResourceLocation dimension = ritual.dimension().location();
+            ResourceLocation dimension = ACRef.of(ritual.dimension());
             lines.add(Component.translatable("jei.abyssalcraft.ritual_dimension",
                 Component.translatable(dimension.toLanguageKey("dimension"))));
         }

@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.creature.mob;
 import com.shinoow.abyssalcraft.content.creature.projectile.InkProjectile;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.content.plague.Infection;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -49,10 +50,10 @@ public final class CoraliumSquid extends Squid implements RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity target, float distanceFactor) {
-        InkProjectile ink = ProjectileEntities.INK_PROJECTILE.get().create(level());
+        InkProjectile ink = MobSpawnCompat.create(ProjectileEntities.INK_PROJECTILE.get(), level());
         if (ink == null) return;
         ink.setOwner(this);
-        ink.moveTo(getX(), getEyeY() - 0.1D, getZ(), getYRot(), getXRot());
+        ink.absMoveTo(getX(), getEyeY() - 0.1D, getZ(), getYRot(), getXRot());
         double dx = target.getX() - getX();
         double dz = target.getZ() - getZ();
         double dy = target.getEyeY() - ink.getY() + Mth.sqrt((float) (dx * dx + dz * dz)) * 0.2D;

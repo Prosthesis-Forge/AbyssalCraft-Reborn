@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.platform.block;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.mixin.block.FireBlockInvoker;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -31,6 +32,15 @@ import net.minecraft.world.level.block.SandBlock;
 public final class BlockFactory {
 
     private BlockFactory() {}
+
+    /** The properties of the block that is being registered. */
+    public static BlockBehaviour.Properties properties() {
+        //? if >=26.1 {
+        /*return BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, ModRegistrar.current()));
+        *///?} else {
+        return BlockBehaviour.Properties.of();
+        //?}
+    }
 
     /** Button. {@code arrowsCanPress} applies on 1.20.1 only (1.21 derives it from the set type). */
     public static ButtonBlock button(BlockBehaviour.Properties props, BlockSetType set, int ticksToStayPressed, boolean arrowsCanPress) {

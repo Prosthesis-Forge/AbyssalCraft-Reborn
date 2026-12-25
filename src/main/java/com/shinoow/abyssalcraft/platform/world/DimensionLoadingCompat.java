@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.platform.world;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.EventBuses;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -36,7 +37,7 @@ public final class DimensionLoadingCompat {
                              BooleanSupplier keepLoaded) {
         ServerLevel level = server.getLevel(dimension);
         if (level == null) {
-            throw new IllegalStateException("Missing configured dimension " + dimension.location());
+            throw new IllegalStateException("Missing configured dimension " + ACRef.of(dimension));
         }
         level.setChunkForced(0, 0, keepLoaded.getAsBoolean());
     }

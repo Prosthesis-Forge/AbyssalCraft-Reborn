@@ -19,7 +19,7 @@ public final class CrystalBagItem extends ItemCompat implements PortableContaine
     private final int capacity;
 
     public CrystalBagItem(int capacity) {
-        super(new Properties().stacksTo(1));
+        super(properties().stacksTo(1));
         if (capacity <= 0) {
             throw new IllegalArgumentException("Crystal Bag capacity must be positive");
         }

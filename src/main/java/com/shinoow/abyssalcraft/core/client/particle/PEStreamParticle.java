@@ -28,7 +28,7 @@ public final class PEStreamParticle extends TextureSheetParticle {
                              SpriteSet sprites) {
         super(level, x, y, z, 0.0D, 0.0D, 0.0D);
         this.sprites = sprites;
-        float[] color = COLORS[level.random.nextInt(COLORS.length)];
+        float[] color = COLORS[level.getRandom().nextInt(COLORS.length)];
         this.baseRed = color[0];
         this.baseGreen = color[1];
         this.baseBlue = color[2];

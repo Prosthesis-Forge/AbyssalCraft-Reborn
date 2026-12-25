@@ -181,7 +181,7 @@ public class MachineBlockEntity extends InventoryBlockEntity implements WorldlyC
     /** A fraction of a point is a chance for a whole one. */
     private static void award(ServerLevel level, Vec3 place, float amount) {
         int points = Mth.floor(amount);
-        if (level.random.nextFloat() < amount - points) points++;
+        if (level.getRandom().nextFloat() < amount - points) points++;
         if (points > 0) ExperienceOrb.award(level, place, points);
     }
 

@@ -13,6 +13,7 @@ import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -96,10 +97,10 @@ public final class RitualActions {
 
     private static void summon(Ceremony ceremony) {
         ServerLevel level = ceremony.level();
-        if (!(BuiltInRegistries.ENTITY_TYPE.get(ceremony.ritual().targets().get(0)).create(level) instanceof Mob mob)) {
+        if (!(MobSpawnCompat.create(BuiltInRegistries.ENTITY_TYPE.get(ceremony.ritual().targets().get(0)), level) instanceof Mob mob)) {
             throw new IllegalStateException("Nothing answers " + ceremony.ritual().id());
         }
-        ceremony.putOnAltar(mob, level.random.nextFloat() * 360.0F);
+        ceremony.putOnAltar(mob, level.getRandom().nextFloat() * 360.0F);
         MobSpawnCompat.finalizeSpawn(level, mob, MobSpawnType.TRIGGERED);
         if (!level.addFreshEntity(mob)) throw new IllegalStateException("Nothing comes to " + ceremony.ritual().id());
         mob.setPortalCooldown();
@@ -124,13 +125,13 @@ public final class RitualActions {
                 AgeableMob child = parent.getBreedOffspring(level, herd.get(index + 1));
                 if (child == null) continue;
                 child.setBaby(true);
-                child.moveTo(parent.getX(), parent.getY(), parent.getZ(), parent.getYRot(), parent.getXRot());
+                child.absMoveTo(parent.getX(), parent.getY(), parent.getZ(), parent.getYRot(), parent.getXRot());
                 level.addFreshEntity(child);
-                if (level.random.nextInt(SHOGGOTH_CHANCE) == 0) summoned(ceremony.player(), join(ShoggothEntities.LESSER_SHOGGOTH.get(), parent, true));
+                if (level.getRandom().nextInt(SHOGGOTH_CHANCE) == 0) summoned(ceremony.player(), join(ShoggothEntities.LESSER_SHOGGOTH.get(), parent, true));
             }
             // The bigger the herd, the more likely one of it is lost.
-            if (herd.size() > 2 && level.random.nextInt(Math.max(1, 10 - herd.size() / 5)) == 0) {
-                corrupt(herd.get(level.random.nextInt(herd.size())));
+            if (herd.size() > 2 && level.getRandom().nextInt(Math.max(1, 10 - herd.size() / 5)) == 0) {
+                corrupt(herd.get(level.getRandom().nextInt(herd.size())));
             }
         }
     }
@@ -151,8 +152,8 @@ public final class RitualActions {
     /** Puts a new creature where another one is. */
     private static <T extends Mob> T join(EntityType<T> type, Mob other, boolean baby) {
         ServerLevel level = (ServerLevel) other.level();
-        T mob = type.create(level);
-        mob.moveTo(other.getX(), other.getY(), other.getZ(), other.getYRot(), other.getXRot());
+        T mob = MobSpawnCompat.create(type, level);
+        mob.absMoveTo(other.getX(), other.getY(), other.getZ(), other.getYRot(), other.getXRot());
         MobSpawnCompat.finalizeSpawn(level, mob, MobSpawnType.TRIGGERED);
         if (baby) mob.setBaby(true);
         level.addFreshEntity(mob);
@@ -166,8 +167,8 @@ public final class RitualActions {
 
     private static void doubleSpawn(Ceremony ceremony) {
         for (Mob original : spawn(ceremony)) {
-            if (!(original.getType().create(ceremony.level()) instanceof Mob copy)) continue;
-            copy.moveTo(original.getX(), original.getY(), original.getZ(), original.getYRot(), original.getXRot());
+            if (!(MobSpawnCompat.create(original.getType(), ceremony.level()) instanceof Mob copy)) continue;
+            copy.absMoveTo(original.getX(), original.getY(), original.getZ(), original.getYRot(), original.getXRot());
             ceremony.level().addFreshEntity(copy);
         }
     }
@@ -184,8 +185,7 @@ public final class RitualActions {
     /** From clear sky to rain, to a thunderstorm and back. */
     private static void changeWeather(Ceremony ceremony) {
         ServerLevel level = ceremony.level();
-        if (level.isThundering()) level.setWeatherParameters(WEATHER_TICKS, 0, false, false);
-        else level.setWeatherParameters(0, WEATHER_TICKS, true, level.isRaining());
+        LevelCompat.setWeather(level, WEATHER_TICKS, !level.isThundering(), level.isRaining() && !level.isThundering());
     }
 
     private static boolean canEnchant(Ceremony ceremony) {

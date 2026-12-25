@@ -3,13 +3,13 @@ package com.shinoow.abyssalcraft.content.spell;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
@@ -26,7 +26,7 @@ public class ScrollItem extends ItemCompat {
     private final ScrollType type;
 
     public ScrollItem(ScrollType type) {
-        super(new Item.Properties().stacksTo(1));
+        super(ItemCompat.properties().stacksTo(1));
         this.type = type;
     }
 
@@ -77,7 +77,7 @@ public class ScrollItem extends ItemCompat {
 
     private boolean cast(ServerPlayer caster, Spell spell) {
         boolean worked = spell.cast(caster, type);
-        if (!worked) caster.displayClientMessage(Component.translatable("message.abyssalcraft.spell.fizzle"), true);
+        if (!worked) MessageCompat.statusLine(caster, Component.translatable("message.abyssalcraft.spell.fizzle"));
         return worked;
     }
 

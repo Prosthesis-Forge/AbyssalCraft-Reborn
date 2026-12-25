@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.resources.ResourceKey;
@@ -87,7 +88,7 @@ public class BlackHole extends ACSimpleEntity {
         List<ResourceKey<Level>> candidates = DimensionDataRegistry.instance().values().stream()
             .map(data -> data.dimension())
             .filter(dimension -> !dimension.equals(level().dimension()))
-            .filter(dimension -> !ComplexConfig.blackHoleDimensionBlacklist().contains(dimension.location()))
+            .filter(dimension -> !ComplexConfig.blackHoleDimensionBlacklist().contains(ACRef.of(dimension)))
             .filter(dimension -> level().getServer().getLevel(dimension) != null)
             .toList();
         if (candidates.isEmpty()) return;

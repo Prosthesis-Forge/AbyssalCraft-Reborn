@@ -27,6 +27,17 @@ stonecutter parameters {
     replacements.string(current.parsed >= "26.1") {
         replace("ResourceLocation", "Identifier")
         replace("MobSpawnType", "EntitySpawnReason")
+        replace("GuiGraphics", "GuiGraphicsExtractor")
+        replace("net.minecraft.world.item.UseAnim", "net.minecraft.world.item.ItemUseAnimation")
+        replace("UseAnim getUseAnimation", "ItemUseAnimation getUseAnimation")
+        listOf("BOW", "DRINK", "NONE").forEach { replace("UseAnim.$it", "ItemUseAnimation.$it") }
+        replace("noCollission()", "noCollision()")
+        mapOf("CONFUSION" to "NAUSEA", "DAMAGE_BOOST" to "STRENGTH", "DAMAGE_RESISTANCE" to "RESISTANCE", "DIG_SLOWDOWN" to "MINING_FATIGUE",
+            "DIG_SPEED" to "HASTE", "JUMP" to "JUMP_BOOST", "MOVEMENT_SLOWDOWN" to "SLOWNESS", "MOVEMENT_SPEED" to "SPEED")
+            .forEach { (from, to) -> replace("MobEffects.$from", "MobEffects.$to") }
+        listOf("BLOCK", "ENCHANTMENT", "ENTITY_TYPE", "FLUID", "ITEM", "MOB_EFFECT")
+            .forEach { replace("BuiltInRegistries.$it.get(", "BuiltInRegistries.$it.getValue(") }
+        replace("absMoveTo(", "absSnapTo(")
         /** Classes that moved from one package to another, each named with its new place. */
         fun moved(from: String, to: String, vararg classes: String) = classes.forEach {
             replace("$from.${it.substringAfterLast('.')};", "$to.$it;")
@@ -43,6 +54,7 @@ stonecutter parameters {
         moved(model, model, "animal.chicken.ChickenModel", "animal.cow.CowModel", "animal.pig.PigModel", "animal.sheep.SheepFurModel",
             "animal.sheep.SheepModel", "animal.squid.SquidModel", "object.armorstand.ArmorStandArmorModel", "player.PlayerModel")
         moved("net.minecraft.client.renderer", "net.minecraft.client.renderer", "rendertype.RenderType")
+        moved("net.minecraft.world.level", "net.minecraft.world.level", "gamerules.GameRules")
         moved("net.minecraft", "net.minecraft.util", "Util")
     }
 }

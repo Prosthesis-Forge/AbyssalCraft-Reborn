@@ -2,6 +2,9 @@ package com.shinoow.abyssalcraft.content.machine.brewing;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -9,7 +12,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.function.Supplier;
@@ -25,14 +27,13 @@ public final class BrewingStands {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> BREWING_STAND = BLOCKS.register("sequential_brewing_stand", () ->
-        new BrewingStandBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5F).requiresCorrectToolForDrops().noOcclusion()));
+        new BrewingStandBlock(BlockFactory.properties().mapColor(MapColor.STONE).strength(0.5F).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final Supplier<BlockItem> BREWING_STAND_ITEM = ITEMS.register("sequential_brewing_stand", () ->
-        new BlockItem(BREWING_STAND.get(), new Item.Properties()));
+        new BlockItem(BREWING_STAND.get(), ItemCompat.properties()));
 
-    public static final Supplier<BlockEntityType<BrewingStandBlockEntity>> BREWING_STAND_BE = BLOCK_ENTITIES.register("sequential_brewing_stand", () ->
-        BlockEntityType.Builder.<BrewingStandBlockEntity>of(
-            (pos, state) -> new BrewingStandBlockEntity(pos, state), BREWING_STAND.get()).build(null));
+    public static final Supplier<BlockEntityType<BrewingStandBlockEntity>> BREWING_STAND_BE = BlockEntityCompat.register(BLOCK_ENTITIES, "sequential_brewing_stand",
+            BrewingStandBlockEntity::new, BREWING_STAND);
 
     public static final Supplier<MenuType<BrewingStandMenu>> BREWING_STAND_MENU = MENUS.register("sequential_brewing_stand", () ->
         MenuCompat.create((windowId, inventory, data) -> new BrewingStandMenu(windowId, inventory)));

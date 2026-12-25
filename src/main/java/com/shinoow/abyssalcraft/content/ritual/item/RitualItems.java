@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.content.equipment.StaffOfRendingItem;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -57,7 +58,7 @@ public final class RitualItems {
         ABYSSAL_WASTELAND_ESSENCE, DREADLANDS_ESSENCE, OMOTHOL_ESSENCE);
 
     private static Supplier<Item> plain(String id) {
-        return ITEMS.register(id, () -> new Item(new Item.Properties()));
+        return ITEMS.register(id, () -> new Item(ItemCompat.properties()));
     }
 
     private static Supplier<Item> tier(String id, int tier) {

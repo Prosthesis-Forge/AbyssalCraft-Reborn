@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.machine;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
@@ -27,7 +28,7 @@ public final class Engravings {
     static {
         engraving("blank_engraving", BLANK_USES);
         for (String design : DESIGNS) engraving(engraving(design), USES);
-        for (String design : DESIGNS) ALL.add(ITEMS.register(coin(design), () -> new Item(new Item.Properties())));
+        for (String design : DESIGNS) ALL.add(ITEMS.register(coin(design), () -> new Item(ItemCompat.properties())));
     }
 
     private Engravings() {}
@@ -41,6 +42,6 @@ public final class Engravings {
     }
 
     private static void engraving(String id, int uses) {
-        ALL.add(ITEMS.register(id, () -> new Item(new Item.Properties().durability(uses))));
+        ALL.add(ITEMS.register(id, () -> new Item(ItemCompat.properties().durability(uses))));
     }
 }

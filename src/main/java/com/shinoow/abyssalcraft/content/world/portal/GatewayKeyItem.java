@@ -7,13 +7,13 @@ import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
@@ -28,7 +28,7 @@ public final class GatewayKeyItem extends ItemCompat {
     private final int tier;
 
     public GatewayKeyItem(int tier) {
-        super(new Item.Properties().stacksTo(1));
+        super(ItemCompat.properties().stacksTo(1));
         this.tier = tier;
     }
 
@@ -72,7 +72,7 @@ public final class GatewayKeyItem extends ItemCompat {
                 notify(player, "no_way");
             } else {
                 DimensionPortal.open(MiscEntities.PORTAL.get(), level, context.getClickedPos(), destination.dimension());
-                player.displayClientMessage(Component.translatable(destination.displayKey()), true);
+                MessageCompat.statusLine(player, Component.translatable(destination.displayKey()));
             }
         }
         return InteractionCompat.success(level);
@@ -87,7 +87,7 @@ public final class GatewayKeyItem extends ItemCompat {
         if (chosen == null) {
             notify(player, "no_way");
         } else {
-            player.displayClientMessage(Component.translatable(chosen.displayKey()), true);
+            MessageCompat.statusLine(player, Component.translatable(chosen.displayKey()));
         }
     }
 
@@ -108,7 +108,7 @@ public final class GatewayKeyItem extends ItemCompat {
     }
 
     private static void notify(Player player, String message) {
-        player.displayClientMessage(Component.translatable("message.abyssalcraft.portal." + message), true);
+        MessageCompat.statusLine(player, Component.translatable("message.abyssalcraft.portal." + message));
     }
 
     @Override

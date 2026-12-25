@@ -68,8 +68,8 @@ public final class InterdimensionalCageItem extends PotentialEnergyItem {
         Entity entity = ItemDataCompat.read(stack).get(CREATURE, CompoundTag.CODEC)
             .map(creature -> EntityDataCompat.create(creature, level)).orElse(null);
         if (entity == null) return;
-        entity.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
-            level.random.nextFloat() * 360.0F, 0.0F);
+        entity.absMoveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
+            level.getRandom().nextFloat() * 360.0F, 0.0F);
         if (level.addFreshEntity(entity)) ItemDataCompat.remove(stack, CREATURE, CREATURE_NAME);
     }
 

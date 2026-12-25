@@ -36,7 +36,7 @@ public final class Resurrection {
 
     static void perform(Ceremony ceremony) {
         ServerLevel level = ceremony.level();
-        perform(ceremony, times -> level.random.nextFloat() < degradationChance(times), level::addFreshEntity);
+        perform(ceremony, times -> level.getRandom().nextFloat() < degradationChance(times), level::addFreshEntity);
     }
 
     /**
@@ -73,7 +73,7 @@ public final class Resurrection {
             case 2 -> CommonEntities.LESSER_DREADBEAST.get();
             default -> CommonEntities.DREAD_SPAWN.get();
         };
-        Mob replacement = type.create(level);
+        Mob replacement = MobSpawnCompat.create(type, level);
         replacement.setCustomName(original.getCustomName());
         MobSpawnCompat.finalizeSpawn(level, replacement, MobSpawnType.TRIGGERED);
         return replacement;

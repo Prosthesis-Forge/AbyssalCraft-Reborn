@@ -26,7 +26,7 @@ public final class AntidoteItem extends ItemCompat {
     private final Supplier<MobEffect> antidote;
 
     public AntidoteItem(Supplier<MobEffect> plague, Supplier<MobEffect> antidote) {
-        super(new Properties().stacksTo(1));
+        super(properties().stacksTo(1));
         this.plague = plague;
         this.antidote = antidote;
     }

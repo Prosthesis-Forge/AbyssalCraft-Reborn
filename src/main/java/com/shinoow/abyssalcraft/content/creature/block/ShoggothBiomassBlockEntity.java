@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -18,7 +19,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
@@ -36,13 +36,12 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state,
                                   ShoggothBiomassBlockEntity biomass) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL
-                || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) return;
+        if (level.getDifficulty() == Difficulty.PEACEFUL || !LevelCompat.canMobsSpawn(level)) return;
         biomass.cooldown++;
         biomass.setChanged();
         if (biomass.cooldown < ACConfig.biomassCooldown.get()) return;
 
-        biomass.cooldown = level.random.nextInt(10);
+        biomass.cooldown = level.getRandom().nextInt(10);
         biomass.resetNearbyBiomass(true);
         if (level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(),
                 ACConfig.biomassPlayerDistance.get(), false) == null) return;
@@ -71,7 +70,7 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
                 if (dx == 0 && dz == 0) continue;
                 if (server.getBlockEntity(worldPosition.offset(dx, 0, dz))
                         instanceof ShoggothBiomassBlockEntity nearby) {
-                    nearby.cooldown = server.random.nextInt(30);
+                    nearby.cooldown = server.getRandom().nextInt(30);
                     nearby.setChanged();
                     if (recurse) nearby.resetNearbyBiomass(false);
                 }
@@ -81,12 +80,12 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
 
     private Shoggoth createShoggoth(ServerLevel level) {
         EntityType<Shoggoth> type = ShoggothEntities.LESSER_SHOGGOTH.get();
-        if (level.random.nextBoolean() && ShoggothKind.of(level) != ShoggothKind.OVERWORLD) {
-            type = level.random.nextInt(100) == 0
+        if (level.getRandom().nextBoolean() && ShoggothKind.of(level) != ShoggothKind.OVERWORLD) {
+            type = level.getRandom().nextInt(100) == 0
                 ? ShoggothEntities.GREATER_SHOGGOTH.get()
                 : ShoggothEntities.SHOGGOTH.get();
         }
-        return type.create(level);
+        return MobSpawnCompat.create(type, level);
     }
 
     private void setPosition(ServerLevel level, LivingEntity entity) {
@@ -126,7 +125,7 @@ public final class ShoggothBiomassBlockEntity extends BlockEntityCompat {
     }
 
     private static void moveTo(LivingEntity entity, BlockPos pos) {
-        entity.moveTo(pos.getX(), pos.getY(), pos.getZ(), entity.getYRot(), entity.getXRot());
+        entity.absMoveTo(pos.getX(), pos.getY(), pos.getZ(), entity.getYRot(), entity.getXRot());
     }
 
     @Override

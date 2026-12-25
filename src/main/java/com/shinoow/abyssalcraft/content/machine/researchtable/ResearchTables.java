@@ -2,6 +2,9 @@ package com.shinoow.abyssalcraft.content.machine.researchtable;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -10,7 +13,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.function.Supplier;
@@ -26,15 +28,14 @@ public final class ResearchTables {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> RESEARCH_TABLE = BLOCKS.register("research_table", () ->
-        new ResearchTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0F, 5.0F).sound(SoundType.WOOD)
+        new ResearchTableBlock(BlockFactory.properties().mapColor(MapColor.COLOR_BROWN).strength(2.0F, 5.0F).sound(SoundType.WOOD)
             .lightLevel(state -> 6).noOcclusion()));
 
     public static final Supplier<BlockItem> RESEARCH_TABLE_ITEM = ITEMS.register("research_table", () ->
-        new BlockItem(RESEARCH_TABLE.get(), new Item.Properties()));
+        new BlockItem(RESEARCH_TABLE.get(), ItemCompat.properties()));
 
-    public static final Supplier<BlockEntityType<ResearchTableBlockEntity>> RESEARCH_TABLE_BE = BLOCK_ENTITIES.register("research_table", () ->
-        BlockEntityType.Builder.<ResearchTableBlockEntity>of(
-            (pos, state) -> new ResearchTableBlockEntity(pos, state), RESEARCH_TABLE.get()).build(null));
+    public static final Supplier<BlockEntityType<ResearchTableBlockEntity>> RESEARCH_TABLE_BE = BlockEntityCompat.register(BLOCK_ENTITIES, "research_table",
+            ResearchTableBlockEntity::new, RESEARCH_TABLE);
 
     public static final Supplier<MenuType<ResearchTableMenu>> RESEARCH_TABLE_MENU = MENUS.register("research_table", () ->
         MenuCompat.create((windowId, inventory, data) ->

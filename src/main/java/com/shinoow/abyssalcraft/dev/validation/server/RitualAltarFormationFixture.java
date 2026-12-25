@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.content.ritual.RitualAltarFormation;
 import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.ritual.RitualPedestalBlockEntity;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
@@ -48,7 +49,7 @@ public final class RitualAltarFormationFixture {
         if (obstructed) level.setBlockAndUpdate(obstruction, Blocks.OBSIDIAN.defaultBlockState());
         try {
             require(RitualAltarFormation.canCreate(level, center, bookType),
-                "Necronomicon did not recognize the " + label + " ring in " + level.dimension().location());
+                "Necronomicon did not recognize the " + label + " ring in " + ACRef.of(level.dimension()));
             require(RitualAltarFormation.canCreate(level, center, 4),
                 "Abyssalnomicon did not recognize the lower-tier " + label + " ring");
             require(NecronomiconActions.execute(null, level, center, bookType, InteractionHand.MAIN_HAND)
@@ -69,7 +70,7 @@ public final class RitualAltarFormationFixture {
             require(Block.getDrops(level.getBlockState(center), level, center, level.getBlockEntity(center)).stream()
                 .allMatch(drop -> drop.is(material.getBlock().asItem())), "the altar does not drop its stone");
             System.out.printf("RR_RITUAL_ALTAR_FORMATION_OK dimension=%s material=%s pedestals=8 book=%d%n",
-                level.dimension().location(), label, bookType);
+                ACRef.of(level.dimension()), label, bookType);
         } finally {
             level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());
             for (BlockPos offset : RitualAltarFormation.PEDESTAL_OFFSETS) {

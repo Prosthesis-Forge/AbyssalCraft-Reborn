@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
@@ -29,7 +31,7 @@ public class AntiChicken extends Chicken implements AntiEntity {
 
     @Override
     public AntiChicken getBreedOffspring(ServerLevel level, AgeableMob partner) {
-        return AntiEntities.ANTI_CHICKEN.get().create(level);
+        return MobSpawnCompat.create(AntiEntities.ANTI_CHICKEN.get(), level);
     }
 
     public static AttributeSupplier.Builder createAttributes() {

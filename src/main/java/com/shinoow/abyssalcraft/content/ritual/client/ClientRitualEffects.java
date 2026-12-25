@@ -46,7 +46,7 @@ public final class ClientRitualEffects {
             double speed = failed ? 0.12D : 0.08D;
             level.addParticle(failed ? ParticleTypes.SMOKE : ParticleTypes.SOUL_FIRE_FLAME,
                 pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
-                Math.cos(angle) * speed, level.random.nextDouble() * 0.12D, Math.sin(angle) * speed);
+                Math.cos(angle) * speed, level.getRandom().nextDouble() * 0.12D, Math.sin(angle) * speed);
         }
         level.playLocalSound(pos, failed ? SoundEvents.WITHER_DEATH
             : SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.0F,

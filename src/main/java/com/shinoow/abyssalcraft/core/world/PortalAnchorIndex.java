@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.core.world;
 
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.SavedDataCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -54,7 +55,7 @@ public final class PortalAnchorIndex extends SavedDataCompat {
         destinations.forEach((position, destination) -> {
             DataWriter anchor = anchors.add();
             anchor.putPos("Position", position);
-            anchor.putString("Destination", destination.location().toString());
+            anchor.putString("Destination", ACRef.of(destination).toString());
         });
     }
 

@@ -17,6 +17,7 @@ import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.CreatureTraits;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
@@ -106,7 +107,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity {
         duration = duration(book.getMaxEnergy(bookStack), ritual.energy());
         setChanged();
 
-        level.playSound(null, worldPosition, ModSounds.event(CHANTS[level.random.nextInt(CHANTS.length)]), SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(null, worldPosition, ModSounds.event(CHANTS[level.getRandom().nextInt(CHANTS.length)]), SoundSource.PLAYERS, 1.0F, 1.0F);
         sendToLevel(level, new RitualStartMessage(worldPosition, ritualId, sacrifice == null ? 0 : sacrifice.getId(), duration));
         return "started";
     }
@@ -169,7 +170,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity {
     }
 
     private void fail(ServerLevel level, String ritual, Player user) {
-        DisruptionHandler.cause(level, worldPosition, DeityType.random(level.random));
+        DisruptionHandler.cause(level, worldPosition, DeityType.random(level.getRandom()));
         if (user != null) tell(user, "failed");
         sendToLevel(level, new RitualMessage(ritual, "", worldPosition, true));
         forgetRitual();
@@ -201,7 +202,7 @@ public class RitualAltarBlockEntity extends ACBlockEntity {
     }
 
     private static void tell(Player player, String outcome) {
-        player.displayClientMessage(Component.translatable("message.abyssalcraft.ritual." + outcome), true);
+        MessageCompat.statusLine(player, Component.translatable("message.abyssalcraft.ritual." + outcome));
     }
 
     private Mob findSacrifice(ServerLevel level) {

@@ -44,11 +44,11 @@ final class EnergyLoss {
         List<IEnergyCollector> collectors = places.map(level::getBlockEntity)
             .filter(IEnergyCollector.class::isInstance).map(IEnergyCollector.class::cast).toList();
         for (IEnergyCollector collector : collectors) {
-            collector.consumeEnergy(collector.getContainedEnergy() * (level.random.nextInt(4) == 0 ? 1.0F : 0.25F));
+            collector.consumeEnergy(collector.getContainedEnergy() * (level.getRandom().nextInt(4) == 0 ? 1.0F : 0.25F));
         }
         if (collectors.isEmpty()) {
             players.forEach(player -> chargedItems(player).toList()
-                .forEach(stack -> lose(stack, level.random.nextInt(4) == 0 ? 0.5F : 0.1F)));
+                .forEach(stack -> lose(stack, level.getRandom().nextInt(4) == 0 ? 0.5F : 0.1F)));
         }
     }
 }

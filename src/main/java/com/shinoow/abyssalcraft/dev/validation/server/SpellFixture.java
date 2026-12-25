@@ -9,6 +9,8 @@ import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,9 +37,9 @@ public final class SpellFixture {
     private SpellFixture(ServerLevel level) {
         this.level = level;
         caster = PlayerDevCompat.player(level);
-        BlockPos stand = level.getSharedSpawnPos().atY(200);
+        BlockPos stand = LevelCompat.spawnPoint(level).atY(200);
         ahead = stand.south(6).above();
-        caster.moveTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D, 0.0F, 0.0F);
+        caster.absMoveTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D, 0.0F, 0.0F);
         caster.setYHeadRot(0.0F);
     }
 
@@ -136,7 +138,7 @@ public final class SpellFixture {
     }
 
     private Mob creature(EntityType<? extends Mob> type) {
-        Mob mob = type.create(level);
+        Mob mob = MobSpawnCompat.create(type, level);
         mob.setNoAi(true);
         mob.setNoGravity(true);
         aimAt(mob);
@@ -146,7 +148,7 @@ public final class SpellFixture {
 
     /** Lets a creature float where the caster looks, however small it is. */
     private void aimAt(Mob mob) {
-        mob.moveTo(ahead.getX() + 0.5D, caster.getEyeY() - mob.getBbHeight() * 0.5D, ahead.getZ() + 0.5D, 180.0F, 0.0F);
+        mob.absMoveTo(ahead.getX() + 0.5D, caster.getEyeY() - mob.getBbHeight() * 0.5D, ahead.getZ() + 0.5D, 180.0F, 0.0F);
     }
 
     private void setBlock(BlockPos pos, Block block) {

@@ -88,7 +88,7 @@ public final class DimensionDataRegistry {
     }
 
     private OptionalInt bookType(ResourceKey<Level> dimension, ToIntFunction<DimensionData> type) {
-        ComplexConfig.DimensionBookMapping configured = ComplexConfig.dimensionBookTypeMappings().get(dimension.location());
+        ComplexConfig.DimensionBookMapping configured = ComplexConfig.dimensionBookTypeMappings().get(ACRef.of(dimension));
         if (configured != null) return OptionalInt.of(configured.bookType());
         return get(dimension).map(data -> OptionalInt.of(type.applyAsInt(data))).orElseGet(OptionalInt::empty);
     }
@@ -128,7 +128,7 @@ public final class DimensionDataRegistry {
     }
 
     private DimensionData foreignStart(ResourceKey<Level> dimension) {
-        return DimensionData.builder(dimension, Util.makeDescriptionId("dimension", dimension.location()),
+        return DimensionData.builder(dimension, Util.makeDescriptionId("dimension", ACRef.of(dimension)),
             foreignColor.getAsInt()).build();
     }
 

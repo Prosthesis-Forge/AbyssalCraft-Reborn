@@ -11,19 +11,19 @@ import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Stream;
 
 /** Sends items along the routes that start at the inventories around it. */
@@ -93,8 +93,7 @@ public final class SpiritAltarBlockEntity extends ACBlockEntity implements Ticki
     /** The block entities in reach, without loading a chunk. */
     private static Stream<BlockEntity> around(Level level, BlockPos pos) {
         BoundingBox reach = new BoundingBox(pos).inflatedBy(RANGE);
-        return ChunkPos.rangeClosed(new ChunkPos(pos), 1).map(chunk -> level.getChunkSource().getChunkNow(chunk.x, chunk.z))
-            .filter(Objects::nonNull).flatMap(chunk -> List.copyOf(chunk.getBlockEntities().values()).stream())
+        return LevelCompat.loadedChunks(level, pos, 1).flatMap(chunk -> List.copyOf(chunk.getBlockEntities().values()).stream())
             .filter(blockEntity -> reach.isInside(blockEntity.getBlockPos()));
     }
 
@@ -120,7 +119,7 @@ public final class SpiritAltarBlockEntity extends ACBlockEntity implements Ticki
                 yield "cleared";
             }
         };
-        player.displayClientMessage(Component.translatable("message.abyssalcraft.spirit_altar." + done, found), true);
+        MessageCompat.statusLine(player, Component.translatable("message.abyssalcraft.spirit_altar." + done, found));
     }
 
     @Override

@@ -81,7 +81,7 @@ public final class SubjectPages {
         facts.add(text("energy", ritual.energy()));
         facts.add(text("book_tier", ritual.book()));
         facts.add(text("dimension", ritual.dimension() == null ? text("any")
-            : Component.translatable(Util.makeDescriptionId("dimension", ritual.dimension().location()))));
+            : Component.translatable(Util.makeDescriptionId("dimension", ACRef.of(ritual.dimension())))));
         facts.add(text("sacrifice", onOff(ritual.sacrifice())));
         if (ritual.result() != null) facts.add(text("ritual.result", name(ritual.result())));
         if (!ritual.targets().isEmpty()) {

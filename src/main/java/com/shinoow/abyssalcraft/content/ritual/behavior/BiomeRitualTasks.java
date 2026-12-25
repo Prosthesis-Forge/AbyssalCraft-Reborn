@@ -74,11 +74,9 @@ public final class BiomeRitualTasks extends SavedDataCompat {
 
     public void add(Kind kind, ServerLevel level, BlockPos center, int range) {
         int radius = range * 8;
-        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(center.offset(-radius, 0, -radius)),
-            new ChunkPos(center.offset(radius, 0, radius))).collect(Collectors.toList());
-        chunks.sort(Comparator.comparingDouble(chunk -> chunk.getMiddleBlockPosition(center.getY()).distSqr(center)));
-        ArrayDeque<Long> waiting = new ArrayDeque<>();
-        chunks.forEach(chunk -> waiting.add(chunk.toLong()));
+        ArrayDeque<Long> waiting = LevelCompat.chunksBetween(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))
+            .sorted(Comparator.comparingDouble(chunk -> chunk.getMiddleBlockPosition(center.getY()).distSqr(center)))
+            .map(LevelCompat::packed).collect(Collectors.toCollection(ArrayDeque::new));
         tasks.add(new Task(kind, center.immutable(), kind == Kind.CURING ? cured(level, center) : null, waiting));
         setDirty();
     }
@@ -209,7 +207,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
         private void save(DataWriter out) {
             out.putEnum("Kind", kind);
             out.putPos("Center", center);
-            if (cured != null) out.putString("Cured", cured.location().toString());
+            if (cured != null) out.putString("Cured", ACRef.of(cured).toString());
             out.putLongs("Waiting", waiting.stream().mapToLong(Long::longValue).toArray());
         }
 
@@ -239,11 +237,11 @@ public final class BiomeRitualTasks extends SavedDataCompat {
     }
 
     private static void maybeGenerateAntimatter(ServerLevel level, LevelChunk chunk) {
-        if (level.random.nextInt(12) != 0) return;
-        int x = chunk.getPos().getMinBlockX() + 4 + level.random.nextInt(8);
-        int z = chunk.getPos().getMinBlockZ() + 4 + level.random.nextInt(8);
+        if (level.getRandom().nextInt(12) != 0) return;
+        int x = chunk.getPos().getMinBlockX() + 4 + level.getRandom().nextInt(8);
+        int z = chunk.getPos().getMinBlockZ() + 4 + level.getRandom().nextInt(8);
         int y = Math.max(LevelCompat.bottom(level) + 4,
-            Math.min(LevelCompat.top(level) - 5, 40 + level.random.nextInt(40)));
+            Math.min(LevelCompat.top(level) - 5, 40 + level.getRandom().nextInt(40)));
         BlockPos center = new BlockPos(x, y, z);
         for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
             if (dx * dx + dz * dz > 5) continue;

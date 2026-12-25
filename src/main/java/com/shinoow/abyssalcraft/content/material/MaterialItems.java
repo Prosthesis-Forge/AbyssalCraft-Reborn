@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.material;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 
@@ -36,7 +37,7 @@ public final class MaterialItems {
 
     static {
         for (String name : NAMES) {
-            ALL.add(ITEMS.register(name, () -> new Item(new Item.Properties())));
+            ALL.add(ITEMS.register(name, () -> new Item(ItemCompat.properties())));
         }
     }
 }

@@ -9,6 +9,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.ShearableCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -116,7 +117,8 @@ public class EvilAnimal extends ACMob implements ShearableCompat {
     public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
         if (!super.checkSpawnRules(level, spawnType)) return false;
         if (!ACConfig.evilAnimalNewMoonSpawning.get()) return true;
-        return level instanceof Level actual && actual.isNight() && NaturalSpawns.moonDarkness(actual) == 1.0F;
+        return level instanceof ServerLevel actual && LevelCompat.isNight(actual)
+            && NaturalSpawns.moonDarkness(actual, blockPosition()) == 1.0F;
     }
 
     @Override

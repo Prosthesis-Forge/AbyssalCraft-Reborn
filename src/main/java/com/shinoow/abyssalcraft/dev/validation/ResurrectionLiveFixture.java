@@ -8,7 +8,9 @@ import com.shinoow.abyssalcraft.content.ritual.RitualBlocks;
 import com.shinoow.abyssalcraft.content.ritual.Rituals;
 import com.shinoow.abyssalcraft.content.ritual.behavior.Resurrection;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -42,19 +44,19 @@ public final class ResurrectionLiveFixture {
         if (restart != null) {
             require(restart.creature().contains("FixtureSaved"), "SavedData restart probe changed");
             snapshots.clearEntry(RESTART_PROBE);
-            cleanup(level, level.getSharedSpawnPos());
+            cleanup(level, LevelCompat.spawnPoint(level));
             System.out.println("RR_RESURRECTION_LIVE_FIXTURE_OK spawn=1 failureRetained=1 successCleared=1 restart=ok");
             return Result.COMPLETE;
         }
 
-        BlockPos altar = level.getSharedSpawnPos().above(2);
+        BlockPos altar = LevelCompat.spawnPoint(level).above(2);
         Ceremony ceremony = ceremony(level, altar);
         String snapshotName = ENTITY_NAME;
         cleanup(level, altar);
         snapshots.clearEntry(snapshotName);
         snapshots.clearEntry(RESTART_PROBE);
 
-        Mob source = EntityType.ZOMBIE.create(level);
+        Mob source = MobSpawnCompat.create(EntityType.ZOMBIE, level);
         require(source != null, "unable to create source zombie");
         source.setCustomName(Component.literal(ENTITY_NAME));
         source.getPersistentData().putInt("Reanimations", 4);

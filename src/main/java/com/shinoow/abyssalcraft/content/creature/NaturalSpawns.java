@@ -13,6 +13,7 @@ import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPool;
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -23,7 +24,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 
 /** Changes which creatures appear by themselves, where the options or the depth decide and not just the biome. */
@@ -58,7 +58,7 @@ public final class NaturalSpawns {
                 pool.removeIf(type -> type == BossEntities.DRAGON_MINION.get());
             }
         }
-        if (ACConfig.purgeMobSpawns.get() && dimension.location().getNamespace().equals(ModInfo.MOD_ID)) {
+        if (ACConfig.purgeMobSpawns.get() && ACRef.of(dimension).getNamespace().equals(ModInfo.MOD_ID)) {
             pool.removeIf(type -> !EntityType.getKey(type).getNamespace().equals(ModInfo.MOD_ID));
         }
     }
@@ -92,8 +92,8 @@ public final class NaturalSpawns {
     }
 
     /** From 0 at the full moon to 1 at the new moon. */
-    public static float moonDarkness(LevelAccessor level) {
-        return 1.0F - level.getMoonBrightness();
+    public static float moonDarkness(ServerLevel level, BlockPos pos) {
+        return 1.0F - LevelCompat.moonBrightness(level, pos);
     }
 
     private static TagKey<Biome> biomes(String name) {

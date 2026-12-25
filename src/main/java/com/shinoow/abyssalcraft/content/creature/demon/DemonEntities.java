@@ -4,11 +4,11 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 
 import java.util.EnumMap;
@@ -49,11 +49,8 @@ public final class DemonEntities {
 
     private static Supplier<EntityType<DemonAnimal>> demon(AnimalKind kind) {
         String name = "demon_" + kind.id();
-        Supplier<EntityType<DemonAnimal>> type = ENTITIES.register(name, () ->
-            EntityType.Builder.<DemonAnimal>of((t, l) -> new DemonAnimal(t, l, kind), MobCategory.MONSTER)
-                .sized(kind.width(), kind.height())
-                .fireImmune()
-                .build(name));
+        Supplier<EntityType<DemonAnimal>> type = EntityTypeCompat.register(ENTITIES, name,
+            EntityTypeCompat.<DemonAnimal>monster((self, level) -> new DemonAnimal(self, level, kind), kind.width(), kind.height()).fireImmune());
         DEMON_TYPES.put(kind, type);
         EntityAttributeCompat.register(type, () -> DemonAnimal.createAttributes(kind.health()));
         SpawnPlacementCompat.registerGroundMonster(type);
@@ -62,11 +59,8 @@ public final class DemonEntities {
 
     private static Supplier<EntityType<EvilAnimal>> evil(AnimalKind kind) {
         String name = "evil_" + kind.id();
-        Supplier<EntityType<EvilAnimal>> type = ENTITIES.register(name, () ->
-            EntityType.Builder.<EvilAnimal>of((t, l) -> new EvilAnimal(t, l, kind), MobCategory.MONSTER)
-                .sized(kind.width(), kind.height())
-                .fireImmune()
-                .build(name));
+        Supplier<EntityType<EvilAnimal>> type = EntityTypeCompat.register(ENTITIES, name,
+            EntityTypeCompat.<EvilAnimal>monster((self, level) -> new EvilAnimal(self, level, kind), kind.width(), kind.height()).fireImmune());
         EVIL_TYPES.put(kind, type);
         EntityAttributeCompat.register(type, () -> DemonAnimal.createAttributes(kind.health()));
         SpawnPlacementCompat.registerGroundMonster(type);

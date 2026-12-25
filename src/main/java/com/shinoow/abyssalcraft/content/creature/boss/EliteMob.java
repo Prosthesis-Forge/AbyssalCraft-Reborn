@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.content.creature.boss;
 import com.shinoow.abyssalcraft.content.creature.NaturalSpawns;
 import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -50,8 +52,8 @@ public class EliteMob extends ModeledMob {
         if (!super.checkSpawnRules(level, spawnType)) return false;
         if (kind != EliteKind.SHUB_OFFSPRING) return true;
         if (getY() < level.getSeaLevel()) return false;
-        return level instanceof Level actual && actual.isNight()
-            && getRandom().nextFloat() < NaturalSpawns.moonDarkness(actual) + 0.01F;
+        return level instanceof ServerLevel actual && LevelCompat.isNight(actual)
+            && getRandom().nextFloat() < NaturalSpawns.moonDarkness(actual, blockPosition()) + 0.01F;
     }
 
     @Override

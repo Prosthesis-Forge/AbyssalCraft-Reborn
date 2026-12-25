@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -48,8 +49,8 @@ abstract class StageFixture {
      * number. During the checks the server stands still, so only a creature with a fitting id would ever act.
      */
     final <T extends Mob> T add(EntityType<T> type, BlockPos place) {
-        T creature = type.create(level);
-        if ((level.getServer().getTickCount() + creature.getId()) % 2 != 0) creature = type.create(level);
+        T creature = MobSpawnCompat.create(type, level);
+        if ((level.getServer().getTickCount() + creature.getId()) % 2 != 0) creature = MobSpawnCompat.create(type, level);
         creature.setPos(place.getX() + 0.5D, place.getY(), place.getZ() + 0.5D);
         level.addFreshEntity(creature);
         return creature;

@@ -2,6 +2,9 @@ package com.shinoow.abyssalcraft.content.machine.materializer;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -9,7 +12,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.function.Supplier;
@@ -25,14 +27,13 @@ public final class Materializers {
     public static final ModRegistrar<MenuType<?>> MENUS = ModRegistrar.of(Registries.MENU, ModInfo.MOD_ID);
 
     public static final Supplier<Block> MATERIALIZER = BLOCKS.register("materializer", () ->
-        new MaterializerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F, 12.0F).requiresCorrectToolForDrops()));
+        new MaterializerBlock(BlockFactory.properties().mapColor(MapColor.STONE).strength(2.5F, 12.0F).requiresCorrectToolForDrops()));
 
     public static final Supplier<BlockItem> MATERIALIZER_ITEM = ITEMS.register("materializer", () ->
-        new BlockItem(MATERIALIZER.get(), new Item.Properties()));
+        new BlockItem(MATERIALIZER.get(), ItemCompat.properties()));
 
-    public static final Supplier<BlockEntityType<MaterializerBlockEntity>> MATERIALIZER_BE = BLOCK_ENTITIES.register("materializer", () ->
-        BlockEntityType.Builder.<MaterializerBlockEntity>of(
-            (pos, state) -> new MaterializerBlockEntity(pos, state), MATERIALIZER.get()).build(null));
+    public static final Supplier<BlockEntityType<MaterializerBlockEntity>> MATERIALIZER_BE = BlockEntityCompat.register(BLOCK_ENTITIES, "materializer",
+            MaterializerBlockEntity::new, MATERIALIZER);
 
     public static final Supplier<MenuType<MaterializerMenu>> MATERIALIZER_MENU = MENUS.register("materializer", () ->
         MenuCompat.create(MaterializerMenu::new));

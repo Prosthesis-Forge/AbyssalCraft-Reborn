@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.food.MiscItems;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import com.shinoow.abyssalcraft.platform.machine.MachineItemCompat;
 import net.minecraft.server.level.ServerLevel;
@@ -143,7 +144,7 @@ public final class FoodInteractionFixture {
     }
 
     private static Mob consumer(ServerLevel level) {
-        Mob consumer = EntityType.PIG.create(level);
+        Mob consumer = MobSpawnCompat.create(EntityType.PIG, level);
         if (consumer == null) throw new IllegalStateException("RR_SERVER_MATRIX_FAIL could not create food fixture consumer");
         return consumer;
     }

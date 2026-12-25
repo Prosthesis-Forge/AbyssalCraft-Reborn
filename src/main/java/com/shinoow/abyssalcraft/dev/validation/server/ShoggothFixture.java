@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -91,8 +92,8 @@ public final class ShoggothFixture extends StageFixture {
     private void spit() {
         for (int distance = 4; distance < 8; distance++) level.setBlockAndUpdate(pos.above().east(distance), Blocks.DIRT.defaultBlockState());
         Shoggoth between = add(ShoggothEntities.LESSER_SHOGGOTH.get(), pos.east(2));
-        AcidProjectile acid = ProjectileEntities.ACID_PROJECTILE.get().create(level);
-        acid.moveTo(pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D);
+        AcidProjectile acid = MobSpawnCompat.create(ProjectileEntities.ACID_PROJECTILE.get(), level);
+        acid.absMoveTo(pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D);
         acid.shoot(1.0D, 0.05D, 0.0D, 1.0F, 0.0F);
         level.addFreshEntity(acid);
         tick(acid, 20);

@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.player.AdvancementCompat;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.resources.ResourceLocation;
@@ -45,7 +46,7 @@ public final class ProgressFixture {
         Milestones.BOSS_AWAKENED.trigger(player, Map.of("boss", "abyssalcraft:chagaroth"));
         require(!isDone(player, "locate_jzahar"), "any boss counts as J'zahar");
         reach(player, "locate_jzahar", () -> Milestones.BOSS_AWAKENED.trigger(player, Map.of("boss", "abyssalcraft:jzahar")));
-        Mob victim = BossEntities.GATEKEEPER_MINION.get().create(level);
+        Mob victim = MobSpawnCompat.create(BossEntities.GATEKEEPER_MINION.get(), level);
         reach(player, "kill_gatekeeper_minion", () -> CriteriaTriggers.PLAYER_KILLED_ENTITY.trigger(player, victim,
             level.damageSources().playerAttack(player)));
         reach(player, "enter_omothol",

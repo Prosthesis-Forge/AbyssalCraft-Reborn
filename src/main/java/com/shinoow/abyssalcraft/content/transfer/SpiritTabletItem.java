@@ -1,10 +1,12 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
 import com.shinoow.abyssalcraft.core.item.PortableContainerItem;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.CapabilityAccess;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,7 +16,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
@@ -27,7 +28,7 @@ import java.util.List;
 public final class SpiritTabletItem extends ItemCompat implements PortableContainerItem {
 
     public SpiritTabletItem() {
-        super(new Item.Properties().stacksTo(1));
+        super(ItemCompat.properties().stacksTo(1));
     }
 
     @Override
@@ -69,7 +70,7 @@ public final class SpiritTabletItem extends ItemCompat implements PortableContai
             altar.useTablet(player, mode);
         } else if (mode == SpiritTabletStorage.Mode.RECORD) {
             SpiritTabletStorage.appendRoute(tablet, isInventory ? pos : pos.above(), context.getClickedFace(),
-                level.dimension().location());
+                ACRef.of(level.dimension()));
             tell(player, isInventory ? "path_added" : "waypoint_added");
         } else if (block == null || !isInventory) {
             tell(player, "no_inventory");
@@ -86,7 +87,7 @@ public final class SpiritTabletItem extends ItemCompat implements PortableContai
     private static String applyRoute(ItemStack tablet, BlockEntity inventory, Direction exit) {
         Level level = inventory.getLevel();
         List<BlockPos> points = new ArrayList<>(SpiritTabletStorage.route(tablet));
-        if (points.isEmpty() || !SpiritTabletStorage.isRouteDimension(tablet, level.dimension().location())) return "bad_route";
+        if (points.isEmpty() || !SpiritTabletStorage.isRouteDimension(tablet, ACRef.of(level.dimension()))) return "bad_route";
         BlockPos end = points.get(points.size() - 1);
         if (end.equals(inventory.getBlockPos()) || !level.isLoaded(end)
             || CapabilityAccess.itemView(level, end, SpiritTabletStorage.entrySide(tablet)) == null) {
@@ -109,6 +110,6 @@ public final class SpiritTabletItem extends ItemCompat implements PortableContai
     }
 
     private static void tell(Player player, String key) {
-        player.displayClientMessage(Component.translatable("message.abyssalcraft.spirit_tablet." + key), true);
+        MessageCompat.statusLine(player, Component.translatable("message.abyssalcraft.spirit_tablet." + key));
     }
 }

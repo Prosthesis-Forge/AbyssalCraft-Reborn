@@ -2,12 +2,13 @@ package com.shinoow.abyssalcraft.content.creature.block;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.List;
@@ -31,8 +32,8 @@ public final class GhoulHeadBlocks {
 
     private static Supplier<Block> register(String id) {
         Supplier<Block> block = BLOCKS.register(id, () -> new GhoulHeadBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).noOcclusion()));
-        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
+            BlockFactory.properties().mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).noOcclusion()));
+        ITEMS.register(id, () -> new BlockItem(block.get(), ItemCompat.properties()));
         return block;
     }
 }

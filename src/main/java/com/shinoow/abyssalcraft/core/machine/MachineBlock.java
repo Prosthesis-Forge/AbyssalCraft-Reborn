@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.core.machine;
 
 import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,6 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -39,7 +39,7 @@ public class MachineBlock extends InteractiveBlockCompat implements EntityBlock 
     private final Machine machine;
 
     public MachineBlock(Machine machine) {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F, 12.0F).requiresCorrectToolForDrops()
+        super(BlockFactory.properties().mapColor(MapColor.STONE).strength(2.5F, 12.0F).requiresCorrectToolForDrops()
             .lightLevel(state -> state.getValue(LIT) ? LIGHT : 0));
         this.machine = machine;
         registerDefaultState(getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(LIT, false));

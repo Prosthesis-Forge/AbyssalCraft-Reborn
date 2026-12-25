@@ -23,6 +23,7 @@ import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
@@ -39,7 +40,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -64,11 +64,11 @@ public final class RitualFixture {
 
     private RitualFixture(ServerLevel level) {
         this.level = level;
-        pos = level.getSharedSpawnPos().offset(48, 0, 48).atY(180);
+        pos = LevelCompat.spawnPoint(level).offset(48, 0, 48).atY(180);
         player = PlayerDevCompat.player(level);
-        player.moveTo(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 1.5D);
+        player.absMoveTo(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 1.5D);
         LevelCompat.requestChunks(level, pos);
-        ChunkPos.rangeClosed(new ChunkPos(pos), 5).forEach(chunk -> level.getChunk(chunk.x, chunk.z));
+        LevelCompat.loadChunks(level, pos, 5);
     }
 
     public static void run(MinecraftServer server) {
@@ -174,23 +174,23 @@ public final class RitualFixture {
 
     private void biomes() {
         cover(Biomes.PLAINS);
-        level.setWeatherParameters(6000, 0, false, false);
+        LevelCompat.setWeather(level, 6000, false, false);
         hold("weather");
         require(level.getLevelData().isRaining(), "it does not rain");
-        level.setWeatherParameters(6000, 0, false, false);
+        LevelCompat.setWeather(level, 6000, false, false);
 
         change(Kind.CORRUPTION, Biomes.PLAINS, Blocks.STONE, BaseBlocks.DARKSTONE.get());
-        require(biome().location().getNamespace().equals(ACRef.id("").getNamespace()), "corruption left " + biome().location());
+        require(ACRef.of(biome()).getNamespace().equals(ACRef.id("").getNamespace()), "corruption left " + ACRef.of(biome()));
         change(Kind.CLEANSING, null, BaseBlocks.DARKSTONE.get(), Blocks.STONE);
-        require(biome() == Biomes.PLAINS, "cleansing left " + biome().location());
+        require(biome() == Biomes.PLAINS, "cleansing left " + ACRef.of(biome()));
         change(Kind.PURGING, ACBiomes.DREADLANDS, Blocks.STONE, DecoBlocks.CALCIFIED_STONE.get());
-        require(biome() == ACBiomes.PURGED, "purging left " + biome().location());
+        require(biome() == ACBiomes.PURGED, "purging left " + ACRef.of(biome()));
         change(Kind.INFESTING, Biomes.SWAMP, Blocks.STONE, Blocks.STONE);
-        require(biome() == ACBiomes.CORALIUM_INFESTED_SWAMP, "infesting left " + biome().location());
+        require(biome() == ACBiomes.CORALIUM_INFESTED_SWAMP, "infesting left " + ACRef.of(biome()));
         cover(Biomes.PLAINS);
         BiomeMutationCompat.rewriteChunk(level, level.getChunkAt(pos), key -> ACBiomes.DREADLANDS);
         change(Kind.CURING, null, Blocks.STONE, Blocks.STONE);
-        require(biome() == Biomes.PLAINS, "curing left " + biome().location());
+        require(biome() == Biomes.PLAINS, "curing left " + ACRef.of(biome()));
 
         BlockPos far = pos.offset(100000, 0, 0);
         BiomeRitualTasks tasks = BiomeRitualTasks.get(level);
@@ -218,8 +218,8 @@ public final class RitualFixture {
     }
 
     private void cover(ResourceKey<Biome> land) {
-        ChunkPos.rangeClosed(new ChunkPos(pos), 3).forEach(chunk ->
-            BiomeMutationCompat.rewriteChunk(level, level.getChunk(chunk.x, chunk.z), key -> land));
+        LevelCompat.loadChunks(level, pos, 3).forEach(chunk ->
+            BiomeMutationCompat.rewriteChunk(level, chunk, key -> land));
     }
 
     private ResourceKey<Biome> biome() {
@@ -247,7 +247,7 @@ public final class RitualFixture {
         RitualAltarBlockEntity altar = prepare(middle, offerings);
         Mob victim = ritual.sacrifice() ? creature(EntityType.CHICKEN) : null;
         altar.tryRitual(player, InteractionHand.MAIN_HAND);
-        require(altar.isPerformingRitual(), ritual.id() + " did not begin in " + level.dimension().location());
+        require(altar.isPerformingRitual(), ritual.id() + " did not begin in " + ACRef.of(level.dimension()));
         for (int tick = 0; tick < LONGEST && altar.isPerformingRitual(); tick++) {
             tick(altar);
             if (victim != null && tick == 2) victim.kill();
@@ -296,10 +296,10 @@ public final class RitualFixture {
     }
 
     private Mob creature(EntityType<? extends Mob> type) {
-        Mob mob = type.create(level);
+        Mob mob = MobSpawnCompat.create(type, level);
         mob.setNoAi(true);
         mob.setNoGravity(true);
-        mob.moveTo(pos.getX() + 1.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, 0.0F, 0.0F);
+        mob.absMoveTo(pos.getX() + 1.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, 0.0F, 0.0F);
         require(level.addFreshEntity(mob), "no place for " + type);
         return mob;
     }

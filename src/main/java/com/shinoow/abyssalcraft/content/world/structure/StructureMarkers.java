@@ -137,8 +137,8 @@ public final class StructureMarkers {
     }
 
     private static void remnant(Spot spot, String value) {
-        if (!(BossEntities.REMNANT.get().create(spot.level.getLevel()) instanceof RemnantMob remnant)) return;
-        remnant.moveTo(spot.pos.getX() + 0.5D, spot.pos.getY(), spot.pos.getZ() + 0.5D, spot.random.nextFloat() * 360.0F, 0.0F);
+        if (!(MobSpawnCompat.create(BossEntities.REMNANT.get(), spot.level.getLevel()) instanceof RemnantMob remnant)) return;
+        remnant.absMoveTo(spot.pos.getX() + 0.5D, spot.pos.getY(), spot.pos.getZ() + 0.5D, spot.random.nextFloat() * 360.0F, 0.0F);
         MobSpawnCompat.finalizeSpawn(spot.level, remnant, MobSpawnType.STRUCTURE);
         remnant.setProfession(profession(spot.piece.path(), spot.random));
         remnant.setPersistenceRequired();

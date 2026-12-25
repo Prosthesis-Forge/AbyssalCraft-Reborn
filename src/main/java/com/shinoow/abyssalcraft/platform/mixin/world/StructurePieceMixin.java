@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.platform.mixin.world;
 
 import com.shinoow.abyssalcraft.content.world.structure.StructurePalette;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,7 +31,7 @@ public abstract class StructurePieceMixin {
         at = @At("HEAD"), argsOnly = true
     )
     private ResourceKey<LootTable> abyssalcraft$replaceChest(ResourceKey<LootTable> chest) {
-        return ResourceKey.create(Registries.LOOT_TABLE, StructurePalette.replaceChest(chest.location()));
+        return ResourceKey.create(Registries.LOOT_TABLE, StructurePalette.replaceChest(ACRef.of(chest)));
     }
     *///?} else {
     @ModifyVariable(

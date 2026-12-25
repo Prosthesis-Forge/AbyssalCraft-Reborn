@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.equipment.ToolCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
@@ -43,29 +44,29 @@ public final class ToolItems {
     }
 
     public static final Supplier<Item> CUDGEL = special("cudgel", () ->
-        ToolCompat.cudgel(new Item.Properties().durability(1500)));
+        ToolCompat.cudgel(ItemCompat.properties().durability(1500)));
     public static final Supplier<Item> CORALIUM_LONGBOW = special("coralium_longbow", () ->
-        new CoraliumLongbowItem(new Item.Properties().durability(637)));
+        new CoraliumLongbowItem(ItemCompat.properties().durability(637)));
     public static final Supplier<Item> DREADIUM_KATANA_HILT = special("dreadium_katana_hilt", () ->
-        ToolCompat.sword(DREADIUM_KATANA_HILT_TIER, 3, -2.4F, new Item.Properties()));
+        ToolCompat.sword(DREADIUM_KATANA_HILT_TIER, 3, -2.4F, ItemCompat.properties()));
     public static final Supplier<Item> DREADIUM_KATANA_BLADE = special("dreadium_katana_blade", () ->
-        new Item(new Item.Properties()));
+        new Item(ItemCompat.properties()));
     public static final Supplier<Item> DREADIUM_KATANA = special("dreadium_katana", () ->
-        ToolCompat.sword(DREADIUM_KATANA_TIER, 3, -2.4F, new Item.Properties()));
+        ToolCompat.sword(DREADIUM_KATANA_TIER, 3, -2.4F, ItemCompat.properties()));
 
     static {
         for (UpgradeKit kit : UpgradeKit.values()) {
-            special(kit.id(), () -> new Item(new Item.Properties().stacksTo(16)));
+            special(kit.id(), () -> new Item(ItemCompat.properties().stacksTo(16)));
         }
     }
 
     /** Register the five standard tools for one tier (vanilla-convention attack/speed modifiers). */
     private static void registerTier(String prefix, Tier tier) {
-        ALL.add(ITEMS.register(prefix + "_pickaxe", () -> ToolCompat.pickaxe(tier, 1, -2.8F, new Item.Properties())));
-        ALL.add(ITEMS.register(prefix + "_axe", () -> ToolCompat.axe(tier, 6.0F, -3.0F, new Item.Properties())));
-        ALL.add(ITEMS.register(prefix + "_shovel", () -> ToolCompat.shovel(tier, 1.5F, -3.0F, new Item.Properties())));
-        ALL.add(ITEMS.register(prefix + "_hoe", () -> ToolCompat.hoe(tier, -3, 0.0F, new Item.Properties())));
-        ALL.add(ITEMS.register(prefix + "_sword", () -> ToolCompat.sword(tier, 3, -2.4F, new Item.Properties())));
+        ALL.add(ITEMS.register(prefix + "_pickaxe", () -> ToolCompat.pickaxe(tier, 1, -2.8F, ItemCompat.properties())));
+        ALL.add(ITEMS.register(prefix + "_axe", () -> ToolCompat.axe(tier, 6.0F, -3.0F, ItemCompat.properties())));
+        ALL.add(ITEMS.register(prefix + "_shovel", () -> ToolCompat.shovel(tier, 1.5F, -3.0F, ItemCompat.properties())));
+        ALL.add(ITEMS.register(prefix + "_hoe", () -> ToolCompat.hoe(tier, -3, 0.0F, ItemCompat.properties())));
+        ALL.add(ITEMS.register(prefix + "_sword", () -> ToolCompat.sword(tier, 3, -2.4F, ItemCompat.properties())));
     }
 
     private static Supplier<Item> special(String id, Supplier<Item> factory) {

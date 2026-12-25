@@ -58,12 +58,12 @@ public final class PortalSelfTest {
     private static void requireRoutes(DimensionDataRegistry registry, ResourceKey<Level> from, int tier, ResourceKey<Level>... expected) {
         List<ResourceKey<Level>> found = registry.reachableFrom(from, tier).stream().map(DimensionData::dimension).toList();
         require(found.equals(Arrays.asList(expected)),
-            "a key of tier " + tier + " leads from " + from.location() + " to " + found.stream().map(ResourceKey::location).toList());
+            "a key of tier " + tier + " leads from " + ACRef.of(from) + " to " + found.stream().map(ACRef::of).toList());
     }
 
     private static void requireBooks(DimensionDataRegistry registry, ResourceKey<Level> dimension, int knowledge, int ritual) {
         DimensionData data = registry.get(dimension).orElseThrow();
-        require(data.minimumBookType() == knowledge && data.ritualBookType() == ritual, dimension.location() + " needs other books");
+        require(data.minimumBookType() == knowledge && data.ritualBookType() == ritual, ACRef.of(dimension) + " needs other books");
     }
 
     private static void require(boolean condition, String problem) {

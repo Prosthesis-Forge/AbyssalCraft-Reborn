@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -25,28 +26,28 @@ public final class AntiEntities {
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     // Entity types
-    public static final Supplier<EntityType<AntiZombie>> ANTI_ZOMBIE = ENTITIES.register("antizombie", () ->
-        EntityType.Builder.<AntiZombie>of(AntiZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).build("antizombie"));
-    public static final Supplier<EntityType<AntiAbyssalZombie>> ANTI_ABYSSAL_ZOMBIE = ENTITIES.register("antiabyssalzombie", () ->
-        EntityType.Builder.<AntiAbyssalZombie>of(AntiAbyssalZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).build("antiabyssalzombie"));
-    public static final Supplier<EntityType<AntiCreeper>> ANTI_CREEPER = ENTITIES.register("anticreeper", () ->
-        EntityType.Builder.<AntiCreeper>of(AntiCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).build("anticreeper"));
-    public static final Supplier<EntityType<AntiSkeleton>> ANTI_SKELETON = ENTITIES.register("antiskeleton", () ->
-        EntityType.Builder.<AntiSkeleton>of(AntiSkeleton::new, MobCategory.MONSTER).sized(0.6F, 1.99F).build("antiskeleton"));
-    public static final Supplier<EntityType<AntiSpider>> ANTI_SPIDER = ENTITIES.register("antispider", () ->
-        EntityType.Builder.<AntiSpider>of(AntiSpider::new, MobCategory.MONSTER).sized(1.4F, 0.9F).build("antispider"));
-    public static final Supplier<EntityType<AntiGhoul>> ANTI_GHOUL = ENTITIES.register("antighoul", () ->
-        EntityType.Builder.<AntiGhoul>of(AntiGhoul::new, MobCategory.MONSTER).sized(0.6F, 1.95F).build("antighoul"));
-    public static final Supplier<EntityType<AntiPlayer>> ANTI_PLAYER = ENTITIES.register("antiplayer", () ->
-        EntityType.Builder.<AntiPlayer>of(AntiPlayer::new, MobCategory.MONSTER).sized(0.6F, 1.95F).build("antiplayer"));
-    public static final Supplier<EntityType<AntiCow>> ANTI_COW = ENTITIES.register("anticow", () ->
-        EntityType.Builder.<AntiCow>of(AntiCow::new, MobCategory.CREATURE).sized(0.9F, 1.4F).build("anticow"));
-    public static final Supplier<EntityType<AntiPig>> ANTI_PIG = ENTITIES.register("antipig", () ->
-        EntityType.Builder.<AntiPig>of(AntiPig::new, MobCategory.CREATURE).sized(0.9F, 0.9F).build("antipig"));
-    public static final Supplier<EntityType<AntiChicken>> ANTI_CHICKEN = ENTITIES.register("antichicken", () ->
-        EntityType.Builder.<AntiChicken>of(AntiChicken::new, MobCategory.CREATURE).sized(0.4F, 0.7F).build("antichicken"));
-    public static final Supplier<EntityType<AntiBat>> ANTI_BAT = ENTITIES.register("antibat", () ->
-        EntityType.Builder.<AntiBat>of(AntiBat::new, MobCategory.AMBIENT).sized(0.5F, 0.9F).build("antibat"));
+    public static final Supplier<EntityType<AntiZombie>> ANTI_ZOMBIE = EntityTypeCompat.register(ENTITIES, "antizombie",
+        EntityTypeCompat.monster(AntiZombie::new, 0.6F, 1.95F));
+    public static final Supplier<EntityType<AntiAbyssalZombie>> ANTI_ABYSSAL_ZOMBIE = EntityTypeCompat.register(ENTITIES, "antiabyssalzombie",
+        EntityTypeCompat.monster(AntiAbyssalZombie::new, 0.6F, 1.95F));
+    public static final Supplier<EntityType<AntiCreeper>> ANTI_CREEPER = EntityTypeCompat.register(ENTITIES, "anticreeper",
+        EntityTypeCompat.monster(AntiCreeper::new, 0.6F, 1.7F));
+    public static final Supplier<EntityType<AntiSkeleton>> ANTI_SKELETON = EntityTypeCompat.register(ENTITIES, "antiskeleton",
+        EntityTypeCompat.monster(AntiSkeleton::new, 0.6F, 1.99F));
+    public static final Supplier<EntityType<AntiSpider>> ANTI_SPIDER = EntityTypeCompat.register(ENTITIES, "antispider",
+        EntityTypeCompat.monster(AntiSpider::new, 1.4F, 0.9F));
+    public static final Supplier<EntityType<AntiGhoul>> ANTI_GHOUL = EntityTypeCompat.register(ENTITIES, "antighoul",
+        EntityTypeCompat.monster(AntiGhoul::new, 0.6F, 1.95F));
+    public static final Supplier<EntityType<AntiPlayer>> ANTI_PLAYER = EntityTypeCompat.register(ENTITIES, "antiplayer",
+        EntityTypeCompat.monster(AntiPlayer::new, 0.6F, 1.95F));
+    public static final Supplier<EntityType<AntiCow>> ANTI_COW = EntityTypeCompat.register(ENTITIES, "anticow",
+        EntityType.Builder.<AntiCow>of(AntiCow::new, MobCategory.CREATURE).sized(0.9F, 1.4F));
+    public static final Supplier<EntityType<AntiPig>> ANTI_PIG = EntityTypeCompat.register(ENTITIES, "antipig",
+        EntityType.Builder.<AntiPig>of(AntiPig::new, MobCategory.CREATURE).sized(0.9F, 0.9F));
+    public static final Supplier<EntityType<AntiChicken>> ANTI_CHICKEN = EntityTypeCompat.register(ENTITIES, "antichicken",
+        EntityType.Builder.<AntiChicken>of(AntiChicken::new, MobCategory.CREATURE).sized(0.4F, 0.7F));
+    public static final Supplier<EntityType<AntiBat>> ANTI_BAT = EntityTypeCompat.register(ENTITIES, "antibat",
+        EntityType.Builder.<AntiBat>of(AntiBat::new, MobCategory.AMBIENT).sized(0.5F, 0.9F));
 
     // Spawn eggs
     public static final Supplier<Item> ANTI_ZOMBIE_EGG = egg("antizombie_spawn_egg", ANTI_ZOMBIE);

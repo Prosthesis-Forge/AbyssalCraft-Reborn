@@ -7,8 +7,10 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.dev.LevelDevCompat;
 import com.shinoow.abyssalcraft.platform.dev.SpawnDevCompat;
 import com.shinoow.abyssalcraft.platform.dev.SpawnDevCompat.Choice;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -49,7 +51,7 @@ public final class NaturalSpawnFixture {
             ServerLevel level = server.getLevel(dimension);
             List<Choice> deep = expect(level, new BlockPos(8, 5, 8),
                 Map.of("shadowcreature", 60, "shadowmonster", 40, "shadowbeast", 10, "shadow_ghoul", 1));
-            require(deep.size() == 7, "at the bottom of " + dimension.location() + " live " + deep);
+            require(deep.size() == 7, "at the bottom of " + ACRef.of(dimension) + " live " + deep);
         }
         ServerLevel dreadlands = server.getLevel(ACDimensions.DREADLANDS);
         List<Choice> darklands = expect(dreadlands, find(dreadlands, ACBiomes.DARKLANDS),
@@ -73,7 +75,7 @@ public final class NaturalSpawnFixture {
     /** Checks the weights of some creatures of the mod, and that the game would recognise each of its choices. */
     private static List<Choice> expect(ServerLevel level, BlockPos pos, Map<String, Integer> weights) {
         List<Choice> choices = SpawnDevCompat.choices(level, pos, MobCategory.MONSTER);
-        String place = level.dimension().location() + " " + pos.toShortString();
+        String place = ACRef.of(level.dimension()) + " " + pos.toShortString();
         weights.forEach((name, weight) -> require(choices.stream().anyMatch(choice ->
             EntityType.getKey(choice.type()).equals(ACRef.id(name)) && choice.weight() == weight),
             "no " + name + " with the weight " + weight + " at " + place + " but " + choices));
@@ -87,14 +89,14 @@ public final class NaturalSpawnFixture {
 
     /** At night, evil animals need the new moon, and dark offspring are the rarer the brighter the moon is. */
     private static void moon(ServerLevel level, BlockPos pos) {
-        long time = level.getDayTime();
-        Mob cow = DemonEntities.EVIL_COW.get().create(level);
-        Mob offspring = BossEntities.SHUB_OFFSPRING.get().create(level);
+        long time = LevelDevCompat.dayTime(level);
+        Mob cow = MobSpawnCompat.create(DemonEntities.EVIL_COW.get(), level);
+        Mob offspring = MobSpawnCompat.create(BossEntities.SHUB_OFFSPRING.get(), level);
         for (Mob creature : List.of(cow, offspring)) creature.setPos(Vec3.atBottomCenterOf(pos.atY(LevelCompat.top(level) - 20)));
         try {
             int[] seen = new int[8];
             for (int phase = 0; phase < seen.length; phase++) {
-                level.setDayTime(phase * 24000L + 18000L);
+                LevelDevCompat.setDayTime(level, phase * 24000L + 18000L);
                 level.updateSkyBrightness();
                 require(cow.checkSpawnRules(level, MobSpawnType.NATURAL) == (phase == 4), "an evil cow in phase " + phase + " of the moon");
                 for (int attempt = 0; attempt < 1000; attempt++) {
@@ -106,19 +108,19 @@ public final class NaturalSpawnFixture {
                 float chance = Math.abs(phase - 4) == 4 ? 0.01F : 1.01F - Math.abs(phase - 4) * 0.25F;
                 require(Math.abs(seen[phase] - Math.min(chance, 1.0F) * 1000) < 100, "dark offspring in phase " + phase + ": " + seen[phase]);
             }
-            level.setDayTime(4 * 24000L + 6000L);
+            LevelDevCompat.setDayTime(level, 4 * 24000L + 6000L);
             level.updateSkyBrightness();
             require(!cow.checkSpawnRules(level, MobSpawnType.NATURAL) && !offspring.checkSpawnRules(level, MobSpawnType.NATURAL),
                 "creatures of the night appear by day");
         } finally {
-            level.setDayTime(time);
+            LevelDevCompat.setDayTime(level, time);
             level.updateSkyBrightness();
         }
     }
 
     private static BlockPos find(ServerLevel level, ResourceKey<Biome> biome) {
         var found = level.findClosestBiome3d(candidate -> candidate.is(biome), BlockPos.ZERO.atY(70), SEARCH_RADIUS, 32, 64);
-        require(found != null, "no " + biome.location() + " within " + SEARCH_RADIUS + " blocks");
+        require(found != null, "no " + ACRef.of(biome) + " within " + SEARCH_RADIUS + " blocks");
         BlockPos pos = found.getFirst();
         level.getChunk(pos);
         return pos;

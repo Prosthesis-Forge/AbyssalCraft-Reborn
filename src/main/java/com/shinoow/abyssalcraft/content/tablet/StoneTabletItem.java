@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.tablet;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
@@ -13,7 +12,7 @@ import java.util.List;
 public final class StoneTabletItem extends ItemCompat {
 
     public StoneTabletItem() {
-        super(new Item.Properties().stacksTo(1));
+        super(ItemCompat.properties().stacksTo(1));
     }
 
     @Override

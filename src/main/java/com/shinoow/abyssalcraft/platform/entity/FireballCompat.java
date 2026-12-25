@@ -14,7 +14,7 @@ public final class FireballCompat {
 
     /** Lets a large fireball fall from {@code start}. */
     public static LargeFireball drop(ServerLevel level, Vec3 start) {
-        LargeFireball fireball = EntityType.FIREBALL.create(level);
+        LargeFireball fireball = MobSpawnCompat.create(EntityType.FIREBALL, level);
         fireball.setPos(start);
         fireball.setDeltaMovement(0.0D, -PULL, 0.0D);
         //? if <1.21 {

@@ -1,6 +1,12 @@
 package com.shinoow.abyssalcraft.platform.item;
 
+import com.shinoow.abyssalcraft.platform.ModRegistrar;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -19,6 +25,17 @@ public class ItemCompat extends Item {
 
     protected ItemCompat(Properties properties) {
         super(properties);
+    }
+
+    /** The properties of the item that is being registered. */
+    public static Properties properties() {
+        //? if >=26.1 {
+        /*ResourceLocation id = ModRegistrar.current();
+        Properties properties = new Properties().setId(ResourceKey.create(Registries.ITEM, id));
+        return BuiltInRegistries.BLOCK.containsKey(id) ? properties.useBlockDescriptionPrefix() : properties;
+        *///?} else {
+        return new Properties();
+        //?}
     }
 
     /** Right click that is not used on a block, on both sides. {@code null} leaves it to the vanilla item. */

@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.platform.mixin.world;
 import com.shinoow.abyssalcraft.content.world.structure.StructurePalette;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -32,7 +33,7 @@ public abstract class StructureStartMixin {
                                     BoundingBox box, ChunkPos chunk, CallbackInfo callback) {
         ResourceLocation id = RegistryCompat.registry(level, Registries.STRUCTURE).getKey(structure);
         if (id == null || !id.getNamespace().equals(ModInfo.MOD_ID)) return;
-        if (ComplexConfig.structureGenerationDimensionBlacklist().contains(level.getLevel().dimension().location())) callback.cancel();
+        if (ComplexConfig.structureGenerationDimensionBlacklist().contains(ACRef.of(level.getLevel().dimension()))) callback.cancel();
         else StructurePalette.begin(id.getPath());
     }
 

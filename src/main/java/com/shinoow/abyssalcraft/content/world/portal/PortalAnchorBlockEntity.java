@@ -8,11 +8,12 @@ import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.core.world.PortalAnchorIndex;
 import com.shinoow.abyssalcraft.core.world.ReturnAnchor;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -99,14 +100,14 @@ public final class PortalAnchorBlockEntity extends BlockEntityCompat implements 
             return;
         }
         // Entities load after their chunk. Without them, the portal only seems to be gone.
-        if (!server.areEntitiesLoaded(ChunkPos.asLong(worldPosition))) return;
+        if (!LevelCompat.areEntitiesLoaded(server, worldPosition)) return;
         if (portal == null || !(server.getEntity(portal) instanceof DimensionPortal opened)
             || !opened.isAnchoredAt(worldPosition)) openPortal(server);
     }
 
     @Override
     protected void saveData(DataWriter out) {
-        if (destination != null) out.putString("Destination", destination.location().toString());
+        if (destination != null) out.putString("Destination", ACRef.of(destination).toString());
         out.putUuid("Portal", portal);
     }
 

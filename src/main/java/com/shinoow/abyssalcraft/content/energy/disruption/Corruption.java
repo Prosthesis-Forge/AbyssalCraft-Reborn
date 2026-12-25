@@ -41,10 +41,10 @@ final class Corruption {
             if (evil != null) {
                 replace(level, animal, evil);
             } else if (animal instanceof AbstractHorse && !isUndead(animal.getType())) {
-                replace(level, animal, level.random.nextBoolean() ? EntityType.ZOMBIE_HORSE : EntityType.SKELETON_HORSE);
+                replace(level, animal, level.getRandom().nextBoolean() ? EntityType.ZOMBIE_HORSE : EntityType.SKELETON_HORSE);
             } else if (animal instanceof Wolf wolf && wolf.isTame()) {
                 TamableCompat.untame(wolf);
-                if (!players.isEmpty()) enrage(wolf, players.get(level.random.nextInt(players.size())));
+                if (!players.isEmpty()) enrage(wolf, players.get(level.getRandom().nextInt(players.size())));
             } else if (animal instanceof Cat cat && cat.isTame()) {
                 TamableCompat.untame(cat);
             } else if (animal instanceof Rabbit rabbit) {

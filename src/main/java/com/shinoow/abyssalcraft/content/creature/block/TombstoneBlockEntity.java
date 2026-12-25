@@ -6,12 +6,12 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
@@ -26,18 +26,17 @@ public final class TombstoneBlockEntity extends BlockEntityCompat {
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state,
                                   TombstoneBlockEntity tombstone) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL
-                || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) || level.isDay()) return;
+        if (level.getDifficulty() == Difficulty.PEACEFUL || !LevelCompat.canMobsSpawn(level) || LevelCompat.isDay(level)) return;
         if (++tombstone.timer < ACConfig.tombstoneCooldown.get()) return;
         tombstone.timer = 0;
         int distance = ACConfig.tombstoneGhoulDistance.get();
         if (level.getEntitiesOfClass(AbstractGhoul.class, new AABB(pos).inflate(distance)).size()
                 >= ACConfig.tombstoneMaxSpawn.get()) return;
-        Mob ghoul = state.getBlock() instanceof TombstoneBlock block ? block.ghoul().create(level) : null;
+        Mob ghoul = state.getBlock() instanceof TombstoneBlock block ? MobSpawnCompat.create(block.ghoul(), level) : null;
         BlockPos spawn = findSpawn(level, pos);
         if (ghoul == null || spawn == null) return;
-        ghoul.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D,
-            level.random.nextFloat() * 360.0F, 0.0F);
+        ghoul.absMoveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D,
+            level.getRandom().nextFloat() * 360.0F, 0.0F);
         MobSpawnCompat.finalizeSpawn(level, ghoul, MobSpawnType.TRIGGERED);
         level.addFreshEntity(ghoul);
     }

@@ -12,10 +12,10 @@ import com.shinoow.abyssalcraft.dev.validation.RitualSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.SpellSelfTest;
 import com.shinoow.abyssalcraft.dev.validation.world.StructureGenerationFixture;
 import com.shinoow.abyssalcraft.dev.validation.world.WorldgenFinalMatrix;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,7 +68,7 @@ public final class ServerMatrixOrchestrator {
         }));
 
     /** Where most checks in the overworld build and spawn what they need. */
-    private static final ChunkPos PLACE = new ChunkPos(new BlockPos(360, 0, 328));
+    private static final BlockPos PLACE = new BlockPos(360, 0, 328);
 
     private ServerMatrixOrchestrator() {}
 
@@ -76,7 +76,7 @@ public final class ServerMatrixOrchestrator {
     private static Fixture overworld(String name, Consumer<ServerLevel> check) {
         return new Fixture(name, server -> {
             ServerLevel level = server.overworld();
-            ChunkPos.rangeClosed(PLACE, 2).forEach(chunk -> level.getChunk(chunk.x, chunk.z));
+            LevelCompat.loadChunks(level, PLACE, 2);
             check.accept(level);
         });
     }

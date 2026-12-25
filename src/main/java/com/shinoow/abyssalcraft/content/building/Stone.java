@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.building;
 
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -61,6 +63,6 @@ public enum Stone {
     }
 
     private BlockBehaviour.Properties properties(float strength) {
-        return BlockBehaviour.Properties.of().mapColor(color).strength(strength, resistance).requiresCorrectToolForDrops();
+        return BlockFactory.properties().mapColor(color).strength(strength, resistance).requiresCorrectToolForDrops();
     }
 }

@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.item.CraftingToolItem;
 import com.shinoow.abyssalcraft.platform.item.FoodCompat;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -71,10 +72,10 @@ public final class FoodItems {
     public static final Supplier<Item> ANTI_PLAGUED_FLESH = food("anti_plagued_flesh", 0, 0.0F, WHOLESOME);
     public static final Supplier<Item> ANTI_GHOUL_FLESH = food("anti_ghoul_flesh", 0, 0.0F, WHOLESOME);
 
-    public static final Supplier<Item> IRON_PLATE = ITEMS.register("iron_plate", () -> new Item(new Item.Properties()));
-    public static final Supplier<Item> DIRTY_PLATE = ITEMS.register("dirty_plate", () -> new Item(new Item.Properties()));
+    public static final Supplier<Item> IRON_PLATE = ITEMS.register("iron_plate", () -> new Item(ItemCompat.properties()));
+    public static final Supplier<Item> DIRTY_PLATE = ITEMS.register("dirty_plate", () -> new Item(ItemCompat.properties()));
     public static final Supplier<Item> WASHCLOTH = ITEMS.register("washcloth",
-        () -> new CraftingToolItem(new Item.Properties().durability(WASHCLOTH_USES)));
+        () -> new CraftingToolItem(ItemCompat.properties().durability(WASHCLOTH_USES)));
     public static final Supplier<Item> FRIED_EGG = food("fried_egg", 5, 0.6F, NOTHING);
     public static final Supplier<Item> MRE = plate("mre", 20, 1.0F);
     public static final Supplier<Item> PORK_ON_A_PLATE = plate("pork_on_a_plate", 16, 1.6F);
@@ -97,11 +98,11 @@ public final class FoodItems {
     private static Supplier<Item> food(String id, int nutrition, float saturation, Consumer<LivingEntity> effect,
                                        ItemLike leftover) {
         return ITEMS.register(id, () -> new FoodItem(
-            new Item.Properties().food(FoodCompat.food(nutrition, saturation)), effect, leftover));
+            ItemCompat.properties().food(FoodCompat.food(nutrition, saturation)), effect, leftover));
     }
 
     private static Supplier<Item> plate(String id, int nutrition, float saturation) {
-        return ITEMS.register(id, () -> new FoodItem(new Item.Properties().stacksTo(PLATE_STACK)
+        return ITEMS.register(id, () -> new FoodItem(ItemCompat.properties().stacksTo(PLATE_STACK)
             .food(FoodCompat.food(nutrition, saturation)), NOTHING, () -> DIRTY_PLATE.get()));
     }
 

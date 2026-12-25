@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.core.datagen;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -65,7 +66,7 @@ public final class ItemModels {
      */
     public void remaining() {
         BuiltInRegistries.ITEM.entrySet().forEach(entry -> {
-            ResourceLocation id = entry.getKey().location();
+            ResourceLocation id = ACRef.of(entry.getKey());
             if (id.getNamespace().equals(ModInfo.MOD_ID) && !Datagen.exists(Datagen.Kind.MODEL, "item/" + id.getPath())) {
                 byName(id.getPath(), entry.getValue());
             }

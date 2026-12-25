@@ -20,8 +20,7 @@ public final class EnergyEffects {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         if (level == null || minecraft.player == null) return;
-        minecraft.player.displayClientMessage(
-            Component.translatable("message.abyssalcraft.disruption", Disruption.displayName(name)), false);
+        minecraft.player.sendSystemMessage(Component.translatable("message.abyssalcraft.disruption", Disruption.displayName(name)));
         for (int index = 0; index < 24; index++) {
             double angle = index * Math.PI * 2.0D / 24.0D;
             level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5D, pos.getY() + 1.0D,

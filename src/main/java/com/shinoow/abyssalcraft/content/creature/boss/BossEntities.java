@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -41,18 +42,17 @@ public final class BossEntities {
     public static final Supplier<EntityType<EliteMob>> DRAGON_MINION = elite(EliteKind.DRAGON_MINION, DragonMinion::new);
 
     private static Supplier<EntityType<BossMob>> boss(BossKind kind, EntityType.EntityFactory<BossMob> factory) {
-        Supplier<EntityType<BossMob>> type = ENTITIES.register(kind.id(), () -> EntityType.Builder.of(factory, MobCategory.MONSTER)
-            .sized(kind.width(), kind.height()).fireImmune().build(kind.id()));
+        Supplier<EntityType<BossMob>> type = EntityTypeCompat.register(ENTITIES, kind.id(),
+            EntityType.Builder.of(factory, MobCategory.MONSTER).sized(kind.width(), kind.height()).fireImmune());
         EntityAttributeCompat.register(type, () -> BossMob.createAttributes(kind));
         egg(kind.id(), kind.eggPrimary(), kind.eggSecondary(), type);
         return type;
     }
 
     private static Supplier<EntityType<EliteMob>> elite(EliteKind kind, EntityType.EntityFactory<EliteMob> factory) {
-        Supplier<EntityType<EliteMob>> type = ENTITIES.register(kind.id(), () -> {
-            EntityType.Builder<EliteMob> builder = EntityType.Builder.of(factory, MobCategory.MONSTER).sized(kind.width(), kind.height());
-            return (kind.fireImmune() ? builder.fireImmune() : builder).build(kind.id());
-        });
+        EntityType.Builder<EliteMob> builder = EntityTypeCompat.monster(factory, kind.width(), kind.height());
+        if (kind.fireImmune()) builder.fireImmune();
+        Supplier<EntityType<EliteMob>> type = EntityTypeCompat.register(ENTITIES, kind.id(), builder);
         EntityAttributeCompat.register(type, () -> EliteMob.createAttributes(kind));
         SpawnPlacementCompat.registerGroundMonster(type);
         egg(kind.id(), kind.eggPrimary(), kind.eggSecondary(), type);

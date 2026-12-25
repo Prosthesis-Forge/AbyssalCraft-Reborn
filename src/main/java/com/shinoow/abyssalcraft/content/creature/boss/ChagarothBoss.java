@@ -152,19 +152,19 @@ public final class ChagarothBoss extends BossMob {
 
     private void launchSlug(Vec3 origin, Vec3 delta, float velocity, float inaccuracy,
                             EntityType<? extends Mob> passengerType) {
-        DreadSlug slug = ProjectileEntities.DREAD_SLUG.get().create(level());
+        DreadSlug slug = MobSpawnCompat.create(ProjectileEntities.DREAD_SLUG.get(), level());
         if (slug == null) return;
         slug.setOwner(this);
-        slug.moveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
+        slug.absMoveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
         double horizontal = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
         slug.shoot(delta.x, delta.y + horizontal * 0.2D, delta.z, velocity, inaccuracy);
         double length = delta.length();
         if (length > 0.0D) slug.setDeltaMovement(slug.getDeltaMovement().add(delta.scale(0.64D / length)));
         level().addFreshEntity(slug);
         if (passengerType != null && level() instanceof ServerLevel server) {
-            Mob passenger = passengerType.create(server);
+            Mob passenger = MobSpawnCompat.create(passengerType, server);
             if (passenger != null) {
-                passenger.moveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
+                passenger.absMoveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
                 MobSpawnCompat.finalizeSpawn(server, passenger, MobSpawnType.SPAWNER);
                 server.addFreshEntity(passenger);
                 passenger.startRiding(slug, true);
@@ -173,10 +173,10 @@ public final class ChagarothBoss extends BossMob {
     }
 
     private void launchCharge(Vec3 origin, Vec3 delta) {
-        DreadedCharge charge = ProjectileEntities.DREADED_CHARGE.get().create(level());
+        DreadedCharge charge = MobSpawnCompat.create(ProjectileEntities.DREADED_CHARGE.get(), level());
         if (charge == null) return;
         charge.setOwner(this);
-        charge.moveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
+        charge.absMoveTo(origin.x, origin.y, origin.z, getYRot(), getXRot());
         charge.shoot(delta.x, delta.y + 0.5D, delta.z, 1.0F, 0.0F);
         level().addFreshEntity(charge);
     }
@@ -205,9 +205,9 @@ public final class ChagarothBoss extends BossMob {
     private void spawnLimited(ServerLevel level, EntityType<? extends Mob> type, int limit) {
         if (limit <= 0 || level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(32.0D),
                 mob -> mob.getType() == type).size() >= limit) return;
-        Mob mob = type.create(level);
+        Mob mob = MobSpawnCompat.create(type, level);
         if (mob == null) return;
-        mob.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
+        mob.absMoveTo(getX(), getY(), getZ(), getYRot(), getXRot());
         MobSpawnCompat.finalizeSpawn(level, mob, MobSpawnType.SPAWNER);
         level.addFreshEntity(mob);
     }

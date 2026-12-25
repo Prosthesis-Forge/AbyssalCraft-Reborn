@@ -9,10 +9,12 @@ import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport.WayBack;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -25,7 +27,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 
 /**
@@ -61,7 +62,7 @@ public class DimensionPortal extends ACSimpleEntity {
     /** Opens a portal on top of a block. Returns null if it cannot form. */
     public static DimensionPortal open(EntityType<DimensionPortal> type, ServerLevel level, BlockPos base,
                                        ResourceKey<Level> destination) {
-        DimensionPortal portal = type.create(level);
+        DimensionPortal portal = MobSpawnCompat.create(type, level);
         if (portal == null) return null;
         portal.setDestination(destination);
         portal.setPos(base.getX() + 0.5D, base.getY() + 1.0D, base.getZ() + 0.5D);
@@ -74,7 +75,7 @@ public class DimensionPortal extends ACSimpleEntity {
     }
 
     private void setDestination(ResourceKey<Level> dimension) {
-        entityData.set(DESTINATION, dimension.location().toString());
+        entityData.set(DESTINATION, ACRef.of(dimension).toString());
     }
 
     /** Where the portal leads, or null while the client does not know it yet. */
@@ -148,16 +149,16 @@ public class DimensionPortal extends ACSimpleEntity {
 
     /** Lets a creature of the other side through. */
     private void releaseCreature(ServerLevel level) {
-        if (destination.portalMob().isEmpty() || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)
+        if (destination.portalMob().isEmpty() || !LevelCompat.canMobsSpawn(level)
             || ACConfig.portalSpawnsNearPlayer.get() && !level.hasNearbyAlivePlayer(getX(), getY(), getZ(), PLAYER_RANGE)) {
             return;
         }
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(destination.portalMob().get()).orElse(null);
         if (type == null || level.getEntities(type, getBoundingBox().inflate(CREATURE_RANGE), Entity::isAlive).size()
             >= MAX_CREATURES) return;
-        Entity creature = type.create(level);
+        Entity creature = MobSpawnCompat.create(type, level);
         if (creature == null) return;
-        creature.moveTo(getX(), getY(), getZ(), random.nextFloat() * 360.0F, 0.0F);
+        creature.absMoveTo(getX(), getY(), getZ(), random.nextFloat() * 360.0F, 0.0F);
         if (creature instanceof Mob mob) MobSpawnCompat.finalizeSpawn(level, mob, MobSpawnType.TRIGGERED);
         if (level.addFreshEntity(creature)) creature.setPortalCooldown();
     }

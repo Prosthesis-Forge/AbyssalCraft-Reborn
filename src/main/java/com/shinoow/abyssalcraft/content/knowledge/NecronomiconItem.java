@@ -31,7 +31,7 @@ public class NecronomiconItem extends ItemCompat implements IEnergyTransporterIt
     private final int bookType;
 
     public NecronomiconItem(int bookType) {
-        super(new Properties().stacksTo(1));
+        super(properties().stacksTo(1));
         this.bookType = bookType;
     }
 

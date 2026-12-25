@@ -70,7 +70,7 @@ public class DeityStatueBlockEntity extends ACBlockEntity
         float speed = Math.max(getAmplifier(AmplifierType.DURATION), 1.0F) + getSupport(level, worldPosition, AmplifierType.DURATION);
         timer += Manipulation.BEAT;
         if (timer < PLAYER_INTERVAL / speed) return;
-        timer = level.random.nextInt(10);
+        timer = level.getRandom().nextInt(10);
         for (ServerPlayer player : players) {
             boolean main = Manipulation.feed(this, player.getMainHandItem());
             if (Manipulation.feed(this, player.getOffhandItem()) || main) {

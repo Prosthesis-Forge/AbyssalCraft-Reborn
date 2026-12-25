@@ -3,12 +3,12 @@ package com.shinoow.abyssalcraft.content.material;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.ArrayList;
@@ -85,10 +85,10 @@ public final class OreBlocks {
                                        String material, Drop drop) {
         ORES.add(new Ore(id, toolLevel, material, drop));
         Supplier<Block> block = BLOCKS.register(id, () -> {
-            var properties = BlockBehaviour.Properties.of().mapColor(color).strength(hardness, resistance).requiresCorrectToolForDrops();
+            var properties = BlockFactory.properties().mapColor(color).strength(hardness, resistance).requiresCorrectToolForDrops();
             return drop == null ? new Block(properties) : BlockFactory.experienceBlock(properties, drop.experience);
         });
-        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
+        ITEMS.register(id, () -> new BlockItem(block.get(), ItemCompat.properties()));
         return block;
     }
 }

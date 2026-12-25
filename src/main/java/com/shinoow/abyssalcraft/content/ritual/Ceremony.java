@@ -27,6 +27,6 @@ public record Ceremony(Ritual ritual, ServerLevel level, RitualAltarBlockEntity 
 
     /** Moves a creature that is not in the world yet onto the altar. */
     public void putOnAltar(Entity entity, float turn) {
-        entity.moveTo(pos().getX() + 0.5D, pos().getY() + 1.0D, pos().getZ() + 0.5D, turn, 0.0F);
+        entity.absMoveTo(pos().getX() + 0.5D, pos().getY() + 1.0D, pos().getZ() + 0.5D, turn, 0.0F);
     }
 }

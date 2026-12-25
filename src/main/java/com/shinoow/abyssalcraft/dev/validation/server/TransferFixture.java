@@ -41,7 +41,7 @@ public final class TransferFixture {
     private TransferFixture(ServerLevel level) {
         this.level = level;
         this.player = PlayerDevCompat.player(level);
-        this.start = level.getSharedSpawnPos().atY(LevelCompat.top(level) - 12);
+        this.start = LevelCompat.spawnPoint(level).atY(LevelCompat.top(level) - 12);
         this.end = start.offset(6, 2, 0);
         this.altar = start.south(4);
     }

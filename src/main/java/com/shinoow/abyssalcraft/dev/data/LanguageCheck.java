@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.content.guide.NecronomiconPage;
 import com.shinoow.abyssalcraft.content.guide.NecronomiconPages;
 import com.shinoow.abyssalcraft.content.spell.Spells;
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
 import net.minecraft.core.registries.BuiltInRegistries;
 
@@ -79,13 +80,13 @@ final class LanguageCheck {
 
     private void names(ResourceFiles files) {
         BuiltInRegistries.BLOCK.entrySet().forEach(entry ->
-            name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
+            name(ACRef.of(entry.getKey()).getNamespace(), entry.getValue().getDescriptionId()));
         BuiltInRegistries.ITEM.entrySet().forEach(entry ->
-            name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
+            name(ACRef.of(entry.getKey()).getNamespace(), entry.getValue().getDescriptionId()));
         BuiltInRegistries.ENTITY_TYPE.entrySet().forEach(entry ->
-            name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
+            name(ACRef.of(entry.getKey()).getNamespace(), entry.getValue().getDescriptionId()));
         BuiltInRegistries.MOB_EFFECT.entrySet().forEach(entry ->
-            name(entry.getKey().location().getNamespace(), entry.getValue().getDescriptionId()));
+            name(ACRef.of(entry.getKey()).getNamespace(), entry.getValue().getDescriptionId()));
         Spells.ALL.forEach(spell -> text(spell.translationKey()));
         for (String potion : List.of("cplague", "dplague", "antimatter")) {
             for (String item : List.of("potion", "splash_potion", "lingering_potion", "tipped_arrow")) {

@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.block.ColoredBlockItem;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -42,15 +43,15 @@ public final class BaseBlocks {
     public static final ModRegistrar<Item> ITEMS = ModRegistrar.of(Registries.ITEM, ModInfo.MOD_ID);
 
     private static BlockBehaviour.Properties planks(MapColor color) {
-        return BlockBehaviour.Properties.of().mapColor(color).strength(2.0F, 5.0F).sound(SoundType.WOOD);
+        return BlockFactory.properties().mapColor(color).strength(2.0F, 5.0F).sound(SoundType.WOOD);
     }
 
     private static BlockBehaviour.Properties log(MapColor color, float resistance) {
-        return BlockBehaviour.Properties.of().mapColor(color).strength(2.0F, resistance).sound(SoundType.WOOD);
+        return BlockFactory.properties().mapColor(color).strength(2.0F, resistance).sound(SoundType.WOOD);
     }
 
     private static BlockBehaviour.Properties leaves(MapColor color) {
-        return BlockBehaviour.Properties.of().mapColor(color).strength(0.2F, 1.0F).sound(SoundType.GRASS).randomTicks().noOcclusion();
+        return BlockFactory.properties().mapColor(color).strength(0.2F, 1.0F).sound(SoundType.GRASS).randomTicks().noOcclusion();
     }
 
     /** Register a block + its {@link BlockItem} under the same name. */
@@ -58,8 +59,8 @@ public final class BaseBlocks {
         Supplier<T> block = BLOCKS.register(name, factory);
         ChatFormatting color = colorFor(name);
         ITEMS.register(name, () -> color == null
-            ? new BlockItem(block.get(), new Item.Properties())
-            : new ColoredBlockItem(block.get(), new Item.Properties(), color));
+            ? new BlockItem(block.get(), ItemCompat.properties())
+            : new ColoredBlockItem(block.get(), ItemCompat.properties(), color));
         return block;
     }
 
@@ -114,7 +115,7 @@ public final class BaseBlocks {
     public static final Supplier<Block> CHISELED_DARKSTONE_BRICK = stone(Stone.DARKSTONE, "chiseled_darkstone_brick");
     public static final Supplier<Block> CRACKED_DARKSTONE_BRICK = stone(Stone.DARKSTONE, "cracked_darkstone_brick");
     public static final Supplier<Block> GLOWING_DARKSTONE_BRICKS =
-        reg("glowing_darkstone_bricks", () -> new Block(BlockBehaviour.Properties.of()
+        reg("glowing_darkstone_bricks", () -> new Block(BlockFactory.properties()
             .mapColor(MapColor.COLOR_BLACK).strength(55.0F, 3000.0F).lightLevel(state -> 15).requiresCorrectToolForDrops()));
     public static final Supplier<SlabBlock> DARKSTONE_SLAB = stoneSlab(Stone.DARKSTONE, "darkstone_slab");
     public static final Supplier<SlabBlock> DARKSTONE_BRICK_SLAB = stoneSlab(Stone.DARKSTONE, "darkstone_brick_slab");
@@ -223,20 +224,20 @@ public final class BaseBlocks {
 
     /** The properties of a button or a pressure plate of stone. */
     private static BlockBehaviour.Properties stonePart(float hardness) {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).noCollission().strength(hardness, 12.0F).requiresCorrectToolForDrops().sound(SoundType.STONE);
+        return BlockFactory.properties().mapColor(MapColor.STONE).noCollission().strength(hardness, 12.0F).requiresCorrectToolForDrops().sound(SoundType.STONE);
     }
 
     /** The properties of a button or a pressure plate of wood. */
     private static BlockBehaviour.Properties woodPart(MapColor color) {
-        return BlockBehaviour.Properties.of().mapColor(color).noCollission().strength(0.5F).sound(SoundType.WOOD);
+        return BlockFactory.properties().mapColor(color).noCollission().strength(0.5F).sound(SoundType.WOOD);
     }
 
     private static BlockBehaviour.Properties doorProps(MapColor color) {
-        return BlockBehaviour.Properties.of().mapColor(color).strength(3.0F, 15.0F).sound(SoundType.WOOD).noOcclusion();
+        return BlockFactory.properties().mapColor(color).strength(3.0F, 15.0F).sound(SoundType.WOOD).noOcclusion();
     }
 
     private static BlockBehaviour.Properties saplingProps() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS);
+        return BlockFactory.properties().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS);
     }
 
     // Buttons (stone: 20 ticks, arrows can't press; wood: 30 ticks, arrows can)

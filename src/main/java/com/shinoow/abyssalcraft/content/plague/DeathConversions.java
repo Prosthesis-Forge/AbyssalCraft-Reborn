@@ -106,7 +106,7 @@ public final class DeathConversions {
     }
 
     private static EntityType<? extends Mob> killedByAntiPlayer(ServerLevel level, LivingEntity victim, DamageSource source) {
-        return victim instanceof Player && source.getEntity() instanceof AntiPlayer && level.random.nextBoolean()
+        return victim instanceof Player && source.getEntity() instanceof AntiPlayer && level.getRandom().nextBoolean()
             ? AntiEntities.ANTI_PLAYER.get() : null;
     }
 
@@ -114,23 +114,23 @@ public final class DeathConversions {
         if (!(source.getEntity() instanceof AbyssalZombie)) return null;
         if (!(victim instanceof Zombie || victim instanceof Villager || victim instanceof Player)) return null;
         Difficulty difficulty = level.getDifficulty();
-        return difficulty == Difficulty.HARD || difficulty == Difficulty.NORMAL && level.random.nextBoolean()
+        return difficulty == Difficulty.HARD || difficulty == Difficulty.NORMAL && level.getRandom().nextBoolean()
             ? CommonEntities.ABYSSAL_ZOMBIE.get() : null;
     }
 
     private static EntityType<? extends Mob> coralium(ServerLevel level, LivingEntity victim, DamageSource source) {
         if (!MobEffectCompat.hasEffect(victim, ACEffects.CORALIUM_PLAGUE) || EffectHooks.isCoraliumImmune(victim)) return null;
-        if (victim instanceof Squid) return level.random.nextBoolean() ? CommonEntities.CORALIUM_SQUID.get() : null;
+        if (victim instanceof Squid) return level.getRandom().nextBoolean() ? CommonEntities.CORALIUM_SQUID.get() : null;
         boolean ghoul = victim instanceof AbstractGhoul;
         if (!ghoul && !(victim instanceof Zombie) && !(victim instanceof Player)) return null;
-        boolean turns = level.getDifficulty() == Difficulty.HARD && level.random.nextBoolean() || level.random.nextInt(8) == 0;
+        boolean turns = level.getDifficulty() == Difficulty.HARD && level.getRandom().nextBoolean() || level.getRandom().nextInt(8) == 0;
         if (!turns) return null;
         return ghoul ? GhoulEntities.DEPTHS_GHOUL.get() : CommonEntities.ABYSSAL_ZOMBIE.get();
     }
 
     private static EntityType<? extends Mob> dread(ServerLevel level, LivingEntity victim, DamageSource source) {
         if (!MobEffectCompat.hasEffect(victim, ACEffects.DREAD_PLAGUE) || EffectHooks.isDreadImmune(victim)
-            || !level.random.nextBoolean()) return null;
+            || !level.getRandom().nextBoolean()) return null;
         if (victim.getType() == BossEntities.SKELETON_GOLIATH.get()) return BossEntities.DREADGUARD.get();
         if (victim instanceof Pig) return DemonEntities.DEMON_PIG.get();
         if (victim instanceof Cow) return DemonEntities.DEMON_COW.get();
@@ -159,7 +159,7 @@ public final class DeathConversions {
     private static EntityType<? extends Mob> configured(ServerLevel level, LivingEntity victim, DamageSource source) {
         if (victim instanceof DemonAnimal || victim instanceof EvilAnimal) return null;
         ComplexConfig.DemonTransformation change = ComplexConfig.demonTransformations().get(EntityType.getKey(victim.getType()));
-        if (change == null || level.random.nextFloat() >= change.chance()) return null;
+        if (change == null || level.getRandom().nextFloat() >= change.chance()) return null;
         return switch (change.demonType()) {
             case 0 -> DemonEntities.DEMON_PIG.get();
             case 1 -> DemonEntities.DEMON_COW.get();
@@ -176,7 +176,7 @@ public final class DeathConversions {
         if (!amongShadows || CreatureKinds.isShadow(victim)) return null;
         if (victim instanceof Player) return CommonEntities.SHADOW_MONSTER.get();
         if (victim instanceof AbstractGhoul) return GhoulEntities.SHADOW_GHOUL.get();
-        if (level.random.nextBoolean()) return null;
+        if (level.getRandom().nextBoolean()) return null;
         if (victim.getBbHeight() >= 2.2F) return CommonEntities.SHADOW_BEAST.get();
         return victim.getBbHeight() >= 1.2F ? CommonEntities.SHADOW_MONSTER.get() : CommonEntities.SHADOW_CREATURE.get();
     }

@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.core.energy;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
@@ -15,7 +14,7 @@ public class PotentialEnergyItem extends ItemCompat implements IEnergyContainerI
     private final int maxEnergy;
 
     public PotentialEnergyItem(int maxEnergy) {
-        super(new Item.Properties().stacksTo(1));
+        super(ItemCompat.properties().stacksTo(1));
         this.maxEnergy = maxEnergy;
     }
 

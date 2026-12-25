@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -146,7 +147,7 @@ final class CreatureGallery extends ScreenCompat {
         Exhibit(Minecraft minecraft, EntityType<?> type, String data, String note, Consumer<Entity> setup) {
             label = EntityType.getKey(type).getPath() + " " + data + " " + note;
             for (float angle : ANGLES) {
-                Entity entity = type.create(minecraft.level);
+                Entity entity = MobSpawnCompat.create(type, minecraft.level);
                 if (entity == null) continue;
                 if (!data.isEmpty()) entity.load(parse(data));
                 entity.setPos(0.5D, DARK - entity.getEyeHeight(), 0.5D);

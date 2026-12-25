@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.ritual.item.RitualItems;
 import com.shinoow.abyssalcraft.core.knowledge.Milestones;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -62,11 +63,11 @@ public final class SealingLockBlock extends InteractiveBlockCompat {
 
     private static void open(ServerLevel level, BlockPos pos, Player player, ItemStack key) {
         if (!ChagarothLair.open(level, pos)) {
-            player.displayClientMessage(Component.translatable("message.abyssalcraft.sealing_lock.nothing_behind"), true);
+            MessageCompat.statusLine(player, Component.translatable("message.abyssalcraft.sealing_lock.nothing_behind"));
             return;
         }
         level.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
-        player.displayClientMessage(Component.translatable("message.abyssalcraft.chagaroth.visitor"), false);
+        player.sendSystemMessage(Component.translatable("message.abyssalcraft.chagaroth.visitor"));
         if (!player.getAbilities().instabuild) key.shrink(1);
         Milestones.LAIR_OPENED.trigger(player, Map.of());
     }

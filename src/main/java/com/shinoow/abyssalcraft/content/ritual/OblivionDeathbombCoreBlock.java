@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.creature.misc.PrimedODB;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.InteractiveBlockCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -76,7 +77,7 @@ public final class OblivionDeathbombCoreBlock extends InteractiveBlockCompat {
         if (level.isClientSide() || ACConfig.no_odb_explosions.get() || !level.getBlockState(pos).is(RitualBlocks.ODB_CORE.get())) {
             return;
         }
-        PrimedODB primed = MiscEntities.PRIMED_ODB_CORE.get().create(level);
+        PrimedODB primed = MobSpawnCompat.create(MiscEntities.PRIMED_ODB_CORE.get(), level);
         if (primed == null) return;
         primed.setPos(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D);
         primed.setOwner(owner);

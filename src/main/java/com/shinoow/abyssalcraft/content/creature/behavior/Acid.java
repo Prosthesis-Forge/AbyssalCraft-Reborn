@@ -3,8 +3,10 @@ package com.shinoow.abyssalcraft.content.creature.behavior;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -12,7 +14,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,8 +49,7 @@ public final class Acid {
 
     /** Dissolves a block that is soft enough. */
     public static void melt(Level level, BlockPos pos, Entity culprit) {
-        if (level.isClientSide() || ACConfig.no_acid_breaking_blocks.get()
-            || !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return;
+        if (!(level instanceof ServerLevel server) || ACConfig.no_acid_breaking_blocks.get() || !LevelCompat.canMobsGrief(server)) return;
         BlockState state = level.getBlockState(pos);
         if (state.isAir() || state.liquid() || state.hasBlockEntity() || state.is(PROOF_BLOCKS)) return;
         float hardness = state.getDestroySpeed(level, pos);

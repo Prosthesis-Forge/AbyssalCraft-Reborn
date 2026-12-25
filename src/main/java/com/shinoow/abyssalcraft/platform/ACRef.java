@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.platform;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -32,6 +33,15 @@ public final class ACRef {
         /*return ResourceLocation.fromNamespaceAndPath(namespace, path);
         *///?} else {
         return new ResourceLocation(namespace, path);
+        //?}
+    }
+
+    /** The id of an entry of a registry. */
+    public static ResourceLocation of(ResourceKey<?> key) {
+        //? if >=26.1 {
+        /*return key.identifier();
+        *///?} else {
+        return key.location();
         //?}
     }
 

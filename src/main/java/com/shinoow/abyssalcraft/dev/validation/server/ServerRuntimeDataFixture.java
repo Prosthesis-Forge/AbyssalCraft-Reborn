@@ -80,8 +80,8 @@ public final class ServerRuntimeDataFixture {
             tab.get().getDisplayItems().forEach(stack -> shown.add(stack.getItem()));
         }
         List<ResourceLocation> missing = BuiltInRegistries.ITEM.entrySet().stream()
-            .filter(entry -> entry.getKey().location().getNamespace().equals(ModInfo.MOD_ID) && !shown.contains(entry.getValue()))
-            .map(entry -> entry.getKey().location()).sorted().toList();
+            .filter(entry -> ACRef.of(entry.getKey()).getNamespace().equals(ModInfo.MOD_ID) && !shown.contains(entry.getValue()))
+            .map(entry -> ACRef.of(entry.getKey())).sorted().toList();
         require(missing.isEmpty(), "no creative tab shows " + missing);
     }
 

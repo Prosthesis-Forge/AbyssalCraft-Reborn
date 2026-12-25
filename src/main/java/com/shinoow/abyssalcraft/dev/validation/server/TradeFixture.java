@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantTrades.Profession;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.nbt.CompoundTag;
@@ -28,7 +29,7 @@ public final class TradeFixture {
 
     private static int assortment(ServerLevel level, Profession profession) {
         List<MerchantOffer> known = new ArrayList<>();
-        for (MerchantOffer offer; (offer = RemnantTrades.next(profession, known, level, level.random)) != null; known.add(offer)) {
+        for (MerchantOffer offer; (offer = RemnantTrades.next(profession, known, level, level.getRandom())) != null; known.add(offer)) {
             require(!offer.getBaseCostA().isEmpty() && !offer.getResult().isEmpty()
                 && offer.getBaseCostA().getCount() <= offer.getBaseCostA().getMaxStackSize(),
                 profession + " offers " + offer.getResult() + " for " + offer.getBaseCostA());
@@ -40,7 +41,7 @@ public final class TradeFixture {
     }
 
     private static void restocking(ServerLevel level) {
-        RemnantMob banker = (RemnantMob) BossEntities.REMNANT.get().create(level);
+        RemnantMob banker = (RemnantMob) MobSpawnCompat.create(BossEntities.REMNANT.get(), level);
         banker.setPos(360.5D, LevelCompat.top(level) - 8, 340.5D);
         banker.setNoGravity(true);
         banker.setProfession(Profession.BANKER);
@@ -57,7 +58,7 @@ public final class TradeFixture {
 
             CompoundTag saved = new CompoundTag();
             banker.saveWithoutId(saved);
-            RemnantMob loaded = (RemnantMob) BossEntities.REMNANT.get().create(level);
+            RemnantMob loaded = (RemnantMob) MobSpawnCompat.create(BossEntities.REMNANT.get(), level);
             loaded.load(saved);
             require(loaded.getProfession() == Profession.BANKER && loaded.getOffers().size() == 2,
                 "a loaded remnant is a " + loaded.getProfession() + " with " + loaded.getOffers().size() + " offers");

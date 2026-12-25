@@ -9,6 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -19,6 +20,16 @@ import java.util.function.Consumer;
 public final class MobSpawnCompat {
 
     private MobSpawnCompat() {}
+
+    /** A new entity, which is not yet in the level. */
+    @Nullable
+    public static <T extends Entity> T create(EntityType<T> type, Level level) {
+        //? if >=26.1 {
+        /*return type.create(level, EntitySpawnReason.MOB_SUMMONED);
+        *///?} else {
+        return type.create(level);
+        //?}
+    }
 
     /** Gives a creature that is about to appear its equipment and variation. */
     public static void finalizeSpawn(ServerLevelAccessor level, Mob mob, MobSpawnType reason) {
@@ -33,7 +44,7 @@ public final class MobSpawnCompat {
     /** Lets a new creature take the place, the age and the name of another one, which stays for now. */
     @Nullable
     public static <T extends Mob> T spawnInPlaceOf(ServerLevel level, LivingEntity other, EntityType<T> type) {
-        T mob = type.create(level);
+        T mob = MobSpawnCompat.create(type, level);
         if (mob == null) return null;
         mob.moveTo(other.getX(), other.getY(), other.getZ(), other.getYRot(), other.getXRot());
         finalizeSpawn(level, mob, MobSpawnType.CONVERSION);
@@ -54,7 +65,7 @@ public final class MobSpawnCompat {
     }
 
     public static boolean spawnNear(ServerLevel level, BlockPos origin, EntityType<?> type, Consumer<Mob> setup) {
-        if (!(type.create(level) instanceof Mob mob)) return false;
+        if (!(MobSpawnCompat.create(type, level) instanceof Mob mob)) return false;
         BlockPos spawnPos = findSpawnPosition(level, origin);
         mob.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5,
             level.random.nextFloat() * 360.0F, 0.0F);

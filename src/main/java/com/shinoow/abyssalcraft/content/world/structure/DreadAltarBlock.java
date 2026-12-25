@@ -60,7 +60,7 @@ public final class DreadAltarBlock extends InteractiveBlockCompat {
         BlockPos bottom = pos.below();
         if (!top || !level.getBlockState(bottom).is(StructureContent.DREAD_ALTAR_BOTTOM.get())) return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
-            player.displayClientMessage(Component.translatable(raiseLair(server, bottom, player)), false);
+            player.sendSystemMessage(Component.translatable(raiseLair(server, bottom, player)));
         }
         return InteractionCompat.success(level);
     }

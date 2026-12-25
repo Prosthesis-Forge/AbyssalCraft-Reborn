@@ -91,7 +91,7 @@ final class DataCheck {
 
     private void blockDrops() {
         BuiltInRegistries.BLOCK.entrySet().forEach(entry -> {
-            ResourceLocation id = entry.getKey().location();
+            ResourceLocation id = ACRef.of(entry.getKey());
             if (!id.getNamespace().equals(ModInfo.MOD_ID) || entry.getValue().asItem() == Items.AIR) return;
             problems.require(files.exists(Datagen.Kind.LOOT_TABLE, "blocks/" + id.getPath()), "No drops for the block " + id);
         });

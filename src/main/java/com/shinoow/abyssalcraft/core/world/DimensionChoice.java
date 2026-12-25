@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.core.world;
 
+import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.world.item.ItemStack;
 
@@ -28,7 +29,7 @@ public final class DimensionChoice {
     public static DimensionData next(ItemStack stack, List<DimensionData> choices) {
         if (choices.isEmpty()) return null;
         DimensionData next = choices.get((index(stack, choices) + 1) % choices.size());
-        ItemDataCompat.putString(stack, DESTINATION, next.dimension().location().toString());
+        ItemDataCompat.putString(stack, DESTINATION, ACRef.of(next.dimension()).toString());
         return next;
     }
 

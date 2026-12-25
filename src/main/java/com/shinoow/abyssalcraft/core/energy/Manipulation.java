@@ -40,7 +40,7 @@ public final class Manipulation {
     /** Whether a chance that comes once in 120 ticks, or sooner with a charm, comes in this beat. */
     private static boolean isLucky(Level level, IEnergyManipulator statue) {
         int interval = GIVING_INTERVAL - (int) (20 * statue.getAmplifier(AmplifierType.DURATION));
-        return level.random.nextInt(interval) < BEAT;
+        return level.getRandom().nextInt(interval) < BEAT;
     }
 
     /** Whether no other statue stands beside this one, or up to two blocks above or below. */

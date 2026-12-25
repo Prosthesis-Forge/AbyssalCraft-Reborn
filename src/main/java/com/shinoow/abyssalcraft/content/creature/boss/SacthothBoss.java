@@ -98,9 +98,9 @@ public final class SacthothBoss extends BossMob {
 
     private void spawnShadow(ServerLevel level,
                              EntityType<? extends Mob> type) {
-        Mob shadow = type.create(level);
+        Mob shadow = MobSpawnCompat.create(type, level);
         if (shadow == null) return;
-        shadow.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
+        shadow.absMoveTo(getX(), getY(), getZ(), getYRot(), getXRot());
         MobSpawnCompat.finalizeSpawn(level, shadow, MobSpawnType.SPAWNER);
         level.addFreshEntity(shadow);
     }

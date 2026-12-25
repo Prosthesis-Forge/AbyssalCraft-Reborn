@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.anti;
 
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -38,7 +39,7 @@ public class AntiCow extends Cow implements AntiEntity {
 
     @Override
     public AntiCow getBreedOffspring(ServerLevel level, AgeableMob partner) {
-        return AntiEntities.ANTI_COW.get().create(level);
+        return MobSpawnCompat.create(AntiEntities.ANTI_COW.get(), level);
     }
 
     @Override

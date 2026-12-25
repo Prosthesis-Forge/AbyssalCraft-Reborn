@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -96,7 +97,7 @@ public final class ArmorEffects {
         Consumer<ServerPlayer> greatFireResistance = give(MobEffectCompat.quiet(MobEffects.FIRE_RESISTANCE, DURATION, 2));
         worn("ethaxium_helmet",
             player -> {
-                if (ACConfig.nightVisionEverywhere.get() || isOnSurface(player) && player.level().isNight()) {
+                if (ACConfig.nightVisionEverywhere.get() || isOnSurface(player) && LevelCompat.isNight(player.level())) {
                     nightVision.accept(player);
                 }
             },

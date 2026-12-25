@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.ritual.network;
 
 import com.shinoow.abyssalcraft.content.ritual.item.GatekeeperStaffItem;
 import com.shinoow.abyssalcraft.platform.network.NetworkChannel;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +29,7 @@ public class StaffModeMessage implements NetworkChannel.ACPacket {
 
     private static boolean toggle(ItemStack stack, ServerPlayer player) {
         if (!(stack.getItem() instanceof GatekeeperStaffItem staff)) return false;
-        player.displayClientMessage(staff.changeMode(stack), true);
+        MessageCompat.statusLine(player, staff.changeMode(stack));
         return true;
     }
 }

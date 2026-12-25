@@ -89,7 +89,7 @@ public final class ConfiguredSpread extends RandomSpreadStructurePlacement {
         int spacing = spacing();
         WorldgenRandom random = square(state.getLevelSeed(), x, z, spacing);
         ChunkPos chosen = chunkIn(random, Math.floorDiv(x, spacing), Math.floorDiv(z, spacing), spacing);
-        return chosen.x == x && chosen.z == z && random.nextDouble() < chance(chunks, spacing);
+        return chosen.equals(new ChunkPos(x, z)) && random.nextDouble() < chance(chunks, spacing);
     }
 
     /** The chance that at least one of the chunks of a square is chosen. */

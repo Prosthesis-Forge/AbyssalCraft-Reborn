@@ -9,13 +9,13 @@ import com.shinoow.abyssalcraft.core.world.DimensionDataRegistry;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.player.MessageCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
@@ -29,7 +29,7 @@ public final class GatekeeperStaffItem extends ItemCompat implements Rending.Too
     private static final String MODE = "Mode";
 
     public GatekeeperStaffItem() {
-        super(new Item.Properties().stacksTo(1));
+        super(ItemCompat.properties().stacksTo(1));
     }
 
     @Override
@@ -69,14 +69,14 @@ public final class GatekeeperStaffItem extends ItemCompat implements Rending.Too
         } else {
             DimensionData destination = DimensionChoice.current(staff, DimensionDataRegistry.instance().others(level.dimension()));
             DimensionPortal.open(MiscEntities.SINGLE_PORTAL.get(), level, context.getClickedPos(), destination.dimension());
-            player.displayClientMessage(Component.translatable(destination.displayKey()), true);
+            MessageCompat.statusLine(player, Component.translatable(destination.displayKey()));
         }
         return InteractionCompat.success(level);
     }
 
     private static void changeDestination(ItemStack staff, Level level, Player player) {
         DimensionData chosen = DimensionChoice.next(staff, DimensionDataRegistry.instance().others(level.dimension()));
-        player.displayClientMessage(Component.translatable(chosen.displayKey()), true);
+        MessageCompat.statusLine(player, Component.translatable(chosen.displayKey()));
     }
 
     @Override

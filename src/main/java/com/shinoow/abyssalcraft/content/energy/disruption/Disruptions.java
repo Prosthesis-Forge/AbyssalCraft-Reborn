@@ -100,7 +100,7 @@ public final class Disruptions {
     /** Large fireballs fall down in eight places around, each of them in half of all cases. */
     private static void rainFire(ServerLevel level, BlockPos pos) {
         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
-            if ((x != 0 || z != 0) && level.random.nextBoolean()) {
+            if ((x != 0 || z != 0) && level.getRandom().nextBoolean()) {
                 FireballCompat.drop(level, Vec3.atLowerCornerOf(pos).add(x * 2.5D, 10.0D, z * 2.5D));
             }
         }
@@ -118,7 +118,7 @@ public final class Disruptions {
     private static void displace(ServerLevel level, BlockPos pos) {
         List<LivingEntity> entities = nearby(level, pos);
         for (LivingEntity entity : entities) {
-            LivingEntity other = entities.get(level.random.nextInt(entities.size()));
+            LivingEntity other = entities.get(level.getRandom().nextInt(entities.size()));
             Vec3 place = entity.position();
             entity.teleportTo(other.getX(), other.getY(), other.getZ());
             other.teleportTo(place.x, place.y, place.z);
@@ -127,17 +127,17 @@ public final class Disruptions {
 
     /** Shoggoth ooze grows within two to five blocks, densest right around the place. */
     private static void ooze(ServerLevel level, BlockPos pos) {
-        int radius = 2 + level.random.nextInt(4);
+        int radius = 2 + level.getRandom().nextInt(4);
         BoundingBox around = new BoundingBox(pos).inflatedBy(1);
         BlockState ooze = ShoggothBlocks.SHOGGOTH_OOZE.get().defaultBlockState();
         for (BlockPos target : BlockPos.betweenClosed(pos.offset(-radius, -radius, -radius), pos.offset(radius, radius, radius))) {
-            if (!(around.isInside(target) && level.random.nextBoolean()) && level.random.nextInt(3) != 0) continue;
+            if (!(around.isInside(target) && level.getRandom().nextBoolean()) && level.getRandom().nextInt(3) != 0) continue;
             BlockState state = level.getBlockState(target);
             if (state.is(ooze.getBlock())) {
                 int layers = Math.min(SnowLayerBlock.MAX_HEIGHT, state.getValue(SnowLayerBlock.LAYERS) + 1);
                 level.setBlockAndUpdate(target, state.setValue(SnowLayerBlock.LAYERS, layers));
             } else if (state.canBeReplaced() && state.getFluidState().isEmpty() && ooze.canSurvive(level, target)) {
-                level.setBlockAndUpdate(target, ooze.setValue(SnowLayerBlock.LAYERS, 1 + level.random.nextInt(5)));
+                level.setBlockAndUpdate(target, ooze.setValue(SnowLayerBlock.LAYERS, 1 + level.getRandom().nextInt(5)));
             }
         }
     }
@@ -146,7 +146,7 @@ public final class Disruptions {
     private static void randomMonsters(ServerLevel level, BlockPos pos, int count) {
         var monsters = level.getBiome(pos).value().getMobSettings().getMobs(MobCategory.MONSTER);
         for (int index = 0; index < count; index++) {
-            monsters.getRandom(level.random).map(entry -> entry.type)
+            monsters.getRandom(level.getRandom()).map(entry -> entry.type)
                 .filter(type -> type != CommonEntities.LESSER_DREADBEAST.get())
                 .ifPresent(type -> MobSpawnCompat.spawnNear(level, pos, type));
         }
@@ -154,7 +154,7 @@ public final class Disruptions {
 
     /** Two to five endermen that nobody can see for ten minutes. */
     private static void unseen(ServerLevel level, BlockPos pos, List<? extends Player> players) {
-        for (int count = 2 + level.random.nextInt(4); count > 0; count--) {
+        for (int count = 2 + level.getRandom().nextInt(4); count > 0; count--) {
             MobSpawnCompat.spawnNear(level, pos, EntityType.ENDERMAN, enderman ->
                 enderman.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 12000, 0, false, false)));
         }

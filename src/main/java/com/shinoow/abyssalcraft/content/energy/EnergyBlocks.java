@@ -5,6 +5,9 @@ import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.EnergyBlockKind;
 import com.shinoow.abyssalcraft.core.energy.EnergyTier;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
+import com.shinoow.abyssalcraft.platform.block.BlockEntityCompat;
+import com.shinoow.abyssalcraft.platform.block.BlockFactory;
+import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -12,7 +15,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.List;
@@ -33,111 +35,97 @@ public final class EnergyBlocks {
 
     public static final List<Supplier<Block>> DEITY_STATUES = Stream.of(DeityType.values())
         .map(deity -> registerBlock(deityStatueId(deity), () -> new DeityStatueBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), deity)))
+            BlockFactory.properties().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), deity)))
         .toList();
 
     public static final Supplier<BlockEntityType<DeityStatueBlockEntity>> DEITY_STATUE_BE =
-        BLOCK_ENTITIES.register("deity_statue", () ->
-            BlockEntityType.Builder.<DeityStatueBlockEntity>of(
-                DeityStatueBlockEntity::new, DEITY_STATUES.stream().map(Supplier::get).toArray(Block[]::new)).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "deity_statue",
+            DeityStatueBlockEntity::new, DEITY_STATUES);
 
     public static final List<Supplier<Block>> ENERGY_COLLECTORS = Stream.of(EnergyTier.values())
         .map(tier -> registerEnergyBlock(EnergyBlockKind.COLLECTOR.id(tier),
-            () -> new EnergyCollectorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
+            () -> new EnergyCollectorBlock(BlockFactory.properties().mapColor(MapColor.STONE).strength(3.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
         .toList();
 
     public static final Supplier<BlockEntityType<EnergyCollectorBlockEntity>> ENERGY_COLLECTOR_BE =
-        BLOCK_ENTITIES.register("energy_collector", () ->
-            BlockEntityType.Builder.<EnergyCollectorBlockEntity>of(
-                EnergyCollectorBlockEntity::new,
-                ENERGY_COLLECTORS.stream().map(Supplier::get).toArray(Block[]::new)).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "energy_collector",
+            EnergyCollectorBlockEntity::new, ENERGY_COLLECTORS);
 
     public static final List<Supplier<Block>> ENERGY_CONTAINERS = Stream.of(EnergyTier.values())
         .map(tier -> registerEnergyBlock(EnergyBlockKind.CONTAINER.id(tier),
-            () -> new EnergyContainerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
+            () -> new EnergyContainerBlock(BlockFactory.properties().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
         .toList();
 
     public static final Supplier<BlockEntityType<EnergyContainerBlockEntity>> ENERGY_CONTAINER_BE =
-        BLOCK_ENTITIES.register("energy_container", () ->
-            BlockEntityType.Builder.<EnergyContainerBlockEntity>of(
-                EnergyContainerBlockEntity::new,
-                ENERGY_CONTAINERS.stream().map(Supplier::get).toArray(Block[]::new)).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "energy_container",
+            EnergyContainerBlockEntity::new, ENERGY_CONTAINERS);
     public static final Supplier<MenuType<EnergyContainerMenu>> ENERGY_CONTAINER_MENU =
         MENUS.register("energy_container", () -> MenuCompat.create(EnergyContainerMenu::new));
 
     public static final List<Supplier<Block>> ENERGY_PEDESTALS = Stream.of(EnergyTier.values())
         .map(tier -> registerEnergyBlock(EnergyBlockKind.PEDESTAL.id(tier),
-            () -> new EnergyPedestalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
+            () -> new EnergyPedestalBlock(BlockFactory.properties().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
         .toList();
 
     public static final Supplier<BlockEntityType<EnergyPedestalBlockEntity>> ENERGY_PEDESTAL_BE =
-        BLOCK_ENTITIES.register("energy_pedestal", () ->
-            BlockEntityType.Builder.<EnergyPedestalBlockEntity>of(
-                EnergyPedestalBlockEntity::new,
-                ENERGY_PEDESTALS.stream().map(Supplier::get).toArray(Block[]::new)).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "energy_pedestal",
+            EnergyPedestalBlockEntity::new, ENERGY_PEDESTALS);
 
     public static final List<Supplier<Block>> ENERGY_RELAYS = Stream.of(EnergyTier.values())
         .map(tier -> registerEnergyBlock(EnergyBlockKind.RELAY.id(tier),
-            () -> new EnergyRelayBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
+            () -> new EnergyRelayBlock(BlockFactory.properties().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
         .toList();
 
     public static final Supplier<BlockEntityType<EnergyRelayBlockEntity>> ENERGY_RELAY_BE =
-        BLOCK_ENTITIES.register("energy_relay", () ->
-            BlockEntityType.Builder.<EnergyRelayBlockEntity>of(
-                EnergyRelayBlockEntity::new,
-                ENERGY_RELAYS.stream().map(Supplier::get).toArray(Block[]::new)).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "energy_relay",
+            EnergyRelayBlockEntity::new, ENERGY_RELAYS);
 
     public static final List<Supplier<Block>> SACRIFICIAL_ALTARS = Stream.of(EnergyTier.values())
         .map(tier -> registerEnergyBlock(EnergyBlockKind.SACRIFICIAL_ALTAR.id(tier),
-            () -> new SacrificialAltarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+            () -> new SacrificialAltarBlock(BlockFactory.properties().mapColor(MapColor.STONE)
                 .strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion(), tier)))
         .toList();
 
     public static final Supplier<BlockEntityType<SacrificialAltarBlockEntity>> SACRIFICIAL_ALTAR_BE =
-        BLOCK_ENTITIES.register("sacrificial_altar", () ->
-            BlockEntityType.Builder.<SacrificialAltarBlockEntity>of(
-                SacrificialAltarBlockEntity::new,
-                SACRIFICIAL_ALTARS.stream().map(Supplier::get).toArray(Block[]::new)).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "sacrificial_altar",
+            SacrificialAltarBlockEntity::new, SACRIFICIAL_ALTARS);
 
     public static final Supplier<Block> ENERGY_DEPOSITIONER = registerEnergyBlock("energydepositioner", () ->
-        new EnergyDepositionerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion()));
+        new EnergyDepositionerBlock(BlockFactory.properties().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final Supplier<BlockEntityType<EnergyDepositionerBlockEntity>> ENERGY_DEPOSITIONER_BE =
-        BLOCK_ENTITIES.register("energy_depositioner", () ->
-            BlockEntityType.Builder.<EnergyDepositionerBlockEntity>of(
-                EnergyDepositionerBlockEntity::new, ENERGY_DEPOSITIONER.get()).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "energy_depositioner",
+            EnergyDepositionerBlockEntity::new, ENERGY_DEPOSITIONER);
     public static final Supplier<MenuType<EnergyDepositionerMenu>> ENERGY_DEPOSITIONER_MENU =
         MENUS.register("energy_depositioner", () -> MenuCompat.create(EnergyDepositionerMenu::new));
 
     public static final Supplier<Block> IDOL_OF_FADING = registerEnergyBlock("idol_of_fading", () ->
-        new IdolOfFadingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.0F, 18.0F).requiresCorrectToolForDrops()
+        new IdolOfFadingBlock(BlockFactory.properties().mapColor(MapColor.COLOR_BLACK).strength(1.0F, 18.0F).requiresCorrectToolForDrops()
             .lightLevel(state -> 8).noOcclusion()));
 
     public static final Supplier<BlockEntityType<IdolOfFadingBlockEntity>> IDOL_OF_FADING_BE =
-        BLOCK_ENTITIES.register("idol_of_fading", () ->
-            BlockEntityType.Builder.<IdolOfFadingBlockEntity>of(
-                IdolOfFadingBlockEntity::new, IDOL_OF_FADING.get()).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "idol_of_fading",
+            IdolOfFadingBlockEntity::new, IDOL_OF_FADING);
 
     public static final Supplier<Block> MONOLITH_PILLAR = registerBlock("monolith_pillar", () ->
-        new MonolithPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(6.0F, 24.0F).requiresCorrectToolForDrops().noOcclusion()));
+        new MonolithPillarBlock(BlockFactory.properties().mapColor(MapColor.COLOR_BLACK).strength(6.0F, 24.0F).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final Supplier<Block> PLACE_OF_POWER_BASE = BLOCKS.register("multi_block", () ->
-        new PlaceOfPowerBaseBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(6.0F, 24.0F).requiresCorrectToolForDrops()));
+        new PlaceOfPowerBaseBlock(BlockFactory.properties().mapColor(MapColor.COLOR_BLACK).strength(6.0F, 24.0F).requiresCorrectToolForDrops()));
 
     public static final Supplier<BlockEntityType<PlaceOfPowerBaseBlockEntity>> PLACE_OF_POWER_BASE_BE =
-        BLOCK_ENTITIES.register("multi_block", () ->
-            BlockEntityType.Builder.<PlaceOfPowerBaseBlockEntity>of(
-                PlaceOfPowerBaseBlockEntity::new, PLACE_OF_POWER_BASE.get()).build(null));
+        BlockEntityCompat.register(BLOCK_ENTITIES, "multi_block",
+            PlaceOfPowerBaseBlockEntity::new, PLACE_OF_POWER_BASE);
 
     private static Supplier<Block> registerBlock(String name, Supplier<? extends Block> block) {
         Supplier<Block> registered = BLOCKS.register(name, block);
-        ITEMS.register(name, () -> new BlockItem(registered.get(), new Item.Properties()));
+        ITEMS.register(name, () -> new BlockItem(registered.get(), ItemCompat.properties()));
         return registered;
     }
 
     private static Supplier<Block> registerEnergyBlock(String name, Supplier<? extends Block> block) {
         Supplier<Block> registered = BLOCKS.register(name, block);
-        ITEMS.register(name, () -> new EnergyBlockItem(registered.get(), new Item.Properties()));
+        ITEMS.register(name, () -> new EnergyBlockItem(registered.get(), ItemCompat.properties()));
         return registered;
     }
 
