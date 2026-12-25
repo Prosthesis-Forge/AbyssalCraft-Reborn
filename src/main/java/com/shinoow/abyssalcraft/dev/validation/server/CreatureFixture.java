@@ -49,6 +49,7 @@ public final class CreatureFixture {
 
     public static void run(ServerLevel level) {
         BlockPos pos = new BlockPos(360, LevelCompat.top(level) - 8, 328);
+        living(level, pos);
         hunting(level, pos);
         factions(level, pos);
         annihilation(level, pos);
@@ -57,6 +58,24 @@ public final class CreatureFixture {
         dreadSpawn(level, pos);
         hardcore(level, pos);
         System.out.println("RR_CREATURE_OK");
+    }
+
+    /** Every creature lives through its first ticks, in which it looks at all of its goals. */
+    private static void living(ServerLevel level, BlockPos pos) {
+        List<String> failures = new ArrayList<>();
+        for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+            if (!EntityType.getKey(type).getNamespace().equals(ModInfo.MOD_ID)
+                || !(MobSpawnCompat.create(type, level) instanceof Mob)) continue;
+            Mob creature = add(level, pos, mob(type));
+            try {
+                StageFixture.tick(creature, 3);
+            } catch (RuntimeException failure) {
+                failures.add(EntityType.getKey(type) + ": " + failure.getMessage());
+            } finally {
+                creature.discard();
+            }
+        }
+        require(failures.isEmpty(), "creatures cannot live: " + failures);
     }
 
     /** Every creature with a tag of prey attacks each kind in it. */
