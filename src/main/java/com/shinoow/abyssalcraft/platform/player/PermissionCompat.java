@@ -2,8 +2,12 @@ package com.shinoow.abyssalcraft.platform.player;
 
 import net.minecraft.commands.CommandSourceStack;
 
+import java.util.function.Predicate;
+
 //? if >=26.1 {
-/*import net.minecraft.server.permissions.LevelBasedPermissionSet;
+/*import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.LevelBasedPermissionSet;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.server.permissions.Permissions;
 *///?}
@@ -13,12 +17,12 @@ public final class PermissionCompat {
 
     private PermissionCompat() {}
 
-    /** Whether the source may use commands such as {@code /give}. */
-    public static boolean mayCheat(CommandSourceStack source) {
+    /** The rule of a command for those who may use commands such as {@code /give}. */
+    public static Predicate<CommandSourceStack> mayCheat() {
         //? if >=26.1 {
-        /*return source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        /*return Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER));
         *///?} else {
-        return source.hasPermission(2);
+        return source -> source.hasPermission(2);
         //?}
     }
 

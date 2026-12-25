@@ -18,7 +18,7 @@ public final class KnowledgeCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("acunlockallknowledge")
-            .requires(PermissionCompat::mayCheat)
+            .requires(PermissionCompat.mayCheat())
             .executes(context -> toggle(context.getSource())));
     }
 
