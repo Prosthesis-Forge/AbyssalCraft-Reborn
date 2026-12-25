@@ -1,7 +1,7 @@
 # Starts a dedicated server twice per version, in an isolated run directory: the first run creates a world with a
 # fixed seed and runs the fixtures, the second reloads that world and checks what was saved.
 param(
-    [string[]]$Node = @('1.20.1-forge', '1.21.1-neoforge'),
+    [string[]]$Node = @('1.20.1-forge', '1.21.1-neoforge', '26.1.2-neoforge', '26.4.1-neoforge'),
     # Names of single checks, separated by commas; the server is then not restarted.
     [string]$Only = ''
 )

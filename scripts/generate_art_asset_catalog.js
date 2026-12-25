@@ -133,6 +133,8 @@ const TOKEN_NAMES = new Map(Object.entries({
     jei: 'JEI', nei: 'NEI', pe: 'PE', test: '测试', range: '范围', power: '力量', duration: '持续时间',
     iron: '铁', gold: '金', diamond: '钻石', infused: '注能', liquified: '液化', pearlescent: '珍珠质',
     dreaded: '恐惧', renderer: '渲染器', generated: '生成', default: '默认',
+    cluster: '簇', frame: '框', copper: '铜', tin: '锡', engraving: '铭文', spawn: '生成', egg: '蛋',
+    encounter: '遭遇战', spawner: '刷怪笼', deity: '神祇', tablet: '石板',
 }));
 
 const VARIANT_TOKENS = new Set([

@@ -7,17 +7,18 @@ const { openZip } = require('./lib/zip');
 
 const ROOT = path.resolve(__dirname, '..');
 const PROPERTIES = parseProperties(path.join(ROOT, 'gradle.properties'));
+const neoForge = minecraft => ({
+  id: `${minecraft}-neoforge`, script: 'build-neoforge.gradle.kts', minecraft, metadata: 'META-INF/neoforge.mods.toml',
+  otherMetadata: 'META-INF/mods.toml', structure: 'data/abyssalcraft/structure/',
+  otherStructure: 'data/abyssalcraft/structures/', dependencies: ['neoforge', 'minecraft', 'terrablender', 'geckolib'],
+});
 const ALL_NODES = [
   {
     id: '1.20.1-forge', script: 'build.gradle.kts', minecraft: '1.20.1', metadata: 'META-INF/mods.toml',
     otherMetadata: 'META-INF/neoforge.mods.toml', structure: 'data/abyssalcraft/structures/',
     otherStructure: 'data/abyssalcraft/structure/', dependencies: ['forge', 'minecraft', 'terrablender', 'geckolib'],
   },
-  {
-    id: '1.21.1-neoforge', script: 'build-neoforge.gradle.kts', minecraft: '1.21.1', metadata: 'META-INF/neoforge.mods.toml',
-    otherMetadata: 'META-INF/mods.toml', structure: 'data/abyssalcraft/structure/',
-    otherStructure: 'data/abyssalcraft/structures/', dependencies: ['neoforge', 'minecraft', 'terrablender', 'geckolib'],
-  },
+  neoForge('1.21.1'), neoForge('26.1.2'), neoForge('26.4.1'),
 ];
 // The versions named on the command line, or all of them.
 const NODES = process.argv.length > 2 ? ALL_NODES.filter(node => process.argv.includes(node.id)) : ALL_NODES;

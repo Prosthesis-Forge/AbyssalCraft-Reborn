@@ -1,6 +1,6 @@
 # Starts the client of each version in an isolated run directory and closes it at the title screen.
 param(
-    [string[]]$Node = @('1.20.1-forge', '1.21.1-neoforge')
+    [string[]]$Node = @('1.20.1-forge', '1.21.1-neoforge', '26.1.2-neoforge', '26.4.1-neoforge')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,8 +12,10 @@ $failurePatterns = @(
     'Failed to complete lifecycle event'
     'ModLoadingException'
     'Missing textures in model abyssalcraft:'
-    'Unable to load model.*abyssalcraft:'
-    'Failed to load.*abyssalcraft:'
+    'Missing (sprite|block model|item model).*abyssalcraft:'
+    'Unable to (load|bake|find).*abyssalcraft:'
+    'Failed to (load|open|parse).*abyssalcraft:'
+    'Rejecting block model.*abyssalcraft:'
     '\[[^]]+/ERROR\] \[co\.sh\.ab\.'
 )
 
