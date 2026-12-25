@@ -192,7 +192,7 @@ public final class ACConfig {
                 .defineBool("particle_entity", true);
         darkRealmSmokeParticles = cb.comment("Toggles whether or not non-shadow entities will emit smoke particles inside the Dark Realm.")
                 .defineBool("dark_realm_smoke_particles", true);
-        depthsHelmetOverlayOpacity = cb.comment("Sets the opacity for the overlay shown when wearing the Visage of The Depths, reducing the value increases the transparency on the texture. Client Side only!\n[range: 0.5 ~ 1.0, default: 1.0]")
+        depthsHelmetOverlayOpacity = cb.comment("Sets the opacity for the overlay shown when wearing the Visage of The Depths, reducing the value increases the transparency on the texture. Client Side only!")
                 .defineDouble("depths_helmet_overlay_opacity", 1.0D, 0.5D, 1.0D);
         cb.pop();
 
@@ -214,7 +214,7 @@ public final class ACConfig {
                 .defineBool("anti_item_disintegration", true);
         purgeMobSpawns = b.comment("Toggles whether or not to clear and repopulate the monster spawn list of all dimension biomes to ensure no mob from another mod got in there.")
                 .defineBool("purge_mob_spawns", false);
-        damageAmpl = b.comment("When Hardcore Mode is enabled, you can use this to amplify the armor-piercing damage mobs deal.\n[range: 1.0 ~ 10.0, default: 1.0]")
+        damageAmpl = b.comment("When Hardcore Mode is enabled, you can use this to amplify the armor-piercing damage mobs deal.")
                 .defineDouble("damage_ampl", 1.0D, 1.0D, 10.0D);
         mimicFire = b.comment("Toggles whether or not Demon Animals will spread Mimic Fire instead of regular Fire (regular Fire can affect performance)")
                 .defineBool("mimic_fire", true);
@@ -226,7 +226,7 @@ public final class ACConfig {
                 .defineBool("portal_spawns_near_player", true);
         showBossDialogs = b.comment("Toggles whether or not boss dialogs are displayed at any point during their fights (when they spawn, when they die,  etc)")
                 .defineBool("show_boss_dialogs", true);
-        knowledgeSyncDelay = b.comment("Delay in ticks until Knowledge is synced to the client upon changing dimensions. Higher numbers mean you might see item names re-locked for a few seconds when changing dimension, but might reduce load time for the dimension by a little (useful in larger modpacks).\n[range: 20 ~ 400, default: 60]")
+        knowledgeSyncDelay = b.comment("Delay in ticks until Knowledge is synced to the client upon changing dimensions. Higher numbers mean you might see item names re-locked for a few seconds when changing dimension, but might reduce load time for the dimension by a little (useful in larger modpacks).")
                 .defineInt("knowledge_sync_delay", 60, 20, 400);
         lootTableContent = b.comment("Toggles whether or not AbyssalCraft Items should be inserted into vanilla loot tables (dungeons, strongholds etc).")
                 .defineBool("loot_table_content", true);
@@ -249,7 +249,7 @@ public final class ACConfig {
                 .defineBool("keep_loaded3", false);
         keepLoaded4 = b.comment("Set true to prevent The Dark Realm from automatically unloading (might affect performance)")
                 .defineBool("keep_loaded4", false);
-        portalCooldown = b.comment("Cooldown after using a portal, increasing the value increases the delay until you can teleport again. Measured in ticks (20 ticks = 1 second).\n[range: 10 ~ 300, default: 200]")
+        portalCooldown = b.comment("Cooldown after using a portal, increasing the value increases the delay until you can teleport again. Measured in ticks (20 ticks = 1 second).")
                 .defineInt("portal_cooldown", 200, 10, 300);
         startDimension = b.comment("The dimension from which portals lead to the Abyssal Wasteland.")
                 .defineString("start_dimension", "minecraft:overworld");
@@ -258,15 +258,15 @@ public final class ACConfig {
         b.push("mobs");
         demonAnimalFire = b.comment("Set to false to prevent Demon Animals (Pigs, Cows, Chickens) from burning in the overworld.")
                 .defineBool("demon_animal_fire", false);
-        evilAnimalSpawnWeight = b.comment("Spawn weight for the Evil Animals (Pigs, Cows, Chickens), keep under 35 to avoid complete annihilation.\n[range: 0 ~ 100, default: 20]")
+        evilAnimalSpawnWeight = b.comment("Spawn weight for the Evil Animals (Pigs, Cows, Chickens), keep under 35 to avoid complete annihilation.")
                 .defineInt("evil_animal_spawn_weight", 15, 0, 100);
-        demonAnimalSpawnWeight = b.comment("Spawn weight for the Demon Animals (Pigs, Cows, Chickens) spawning in the Nether.\n[range: 0 ~ 100, default: 15]")
+        demonAnimalSpawnWeight = b.comment("Spawn weight for the Demon Animals (Pigs, Cows, Chickens) spawning in the Nether.")
                 .defineInt("demon_animal_spawn_weight", 15, 0, 100);
         depthsGhoulBiomeDictSpawn = b.comment("Toggles whether or not Depths Ghouls should use the Biome Dictionary for finding biomes to spawn in (which might lead to them spawning in dimensions from other mods).")
                 .defineBool("depths_ghoul_biome_dict_spawn", true);
         abyssalZombieBiomeDictSpawn = b.comment("Toggles whether or not Abyssal Zombies should use the Biome Dictionary for finding biomes to spawn in (which might lead to them spawning in dimensions from other mods).")
                 .defineBool("abyssal_zombie_biome_dict_spawn", true);
-        darkOffspringSpawnWeight = b.comment("Spawn weight for Dark Offspring. They spawn twice as likely in Darklands Forests and Roofed Forests.\n[range: 0 ~ 50, default: 5]")
+        darkOffspringSpawnWeight = b.comment("Spawn weight for Dark Offspring. They spawn twice as likely in Darklands Forests and Roofed Forests.")
                 .defineInt("dark_offspring_spawn_weight", 5, 0, 50);
         demonAnimalsSpawnOnDeath = b.comment("Toggles whether or not an Evil Animal spawns a Demon Animal on death.")
                 .defineBool("demon_animals_spawn_on_death", true);
@@ -278,34 +278,34 @@ public final class ACConfig {
                 .defineInt("dread_spawn_spawn_limit", 20, 0, 50);
         greaterDreadSpawnSpawnLimit = b.comment("Spawn limit on how many Greater Dread Spawns can be spawned by other mobs capable of spawning them. The spawn limit for Cha'garoth is half of this.")
                 .defineInt("greater_dread_spawn_spawn_limit", 10, 0, 50);
-        jzaharHealingPace = b.comment("The pace at which J'zahar regenerates health (in ticks)\n[range: 20 ~ 1200, default: 200]")
+        jzaharHealingPace = b.comment("The pace at which J'zahar regenerates health (in ticks)")
                 .defineInt("jzahar_healing_pace", 200, 20, 1200);
-        jzaharHealingAmount = b.comment("The amount of HP J'zahar heals when he regenerates health (set to 0 to disable healing)\n[range: 0 ~ 100, default: 1]")
+        jzaharHealingAmount = b.comment("The amount of HP J'zahar heals when he regenerates health (set to 0 to disable healing)")
                 .defineInt("jzahar_healing_amount", 1, 0, 100);
-        chagarothHealingPace = b.comment("The pace at which Cha'garoth regenerates health (in ticks)\n[range: 20 ~ 1200, default: 200]")
+        chagarothHealingPace = b.comment("The pace at which Cha'garoth regenerates health (in ticks)")
                 .defineInt("chagaroth_healing_pace", 200, 20, 1200);
-        chagarothHealingAmount = b.comment("The amount of HP Cha'garoth heals when he regenerates health (setto 0 to disable healing)\n[range: 0 ~ 100, default: 1]")
+        chagarothHealingAmount = b.comment("The amount of HP Cha'garoth heals when he regenerates health (setto 0 to disable healing)")
                 .defineInt("chagaroth_healing_amount", 1, 0, 100);
-        sacthothHealingPace = b.comment("The pace at which Sacthoth regenerates health (in ticks)\n[range: 20 ~ 1200, default: 200]")
+        sacthothHealingPace = b.comment("The pace at which Sacthoth regenerates health (in ticks)")
                 .defineInt("sacthoth_healing_pace", 200, 20, 1200);
-        sacthothHealingAmount = b.comment("The amount of HP Sacthoth heals when he regenerates health (setto 0 to disable healing)\n[range: 0 ~ 100, default: 1]")
+        sacthothHealingAmount = b.comment("The amount of HP Sacthoth heals when he regenerates health (setto 0 to disable healing)")
                 .defineInt("sacthoth_healing_amount", 1, 0, 100);
         b.pop();
 
         b.push("rituals");
-        corruptionRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Corruption (on the x and z axis)\n[range: 3 ~ 100, default: 32]")
+        corruptionRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Corruption (on the x and z axis)")
                 .defineInt("corruption_ritual_range", 32, 3, 100);
-        cleansingRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Cleansing (on the x and z axis)\n[range: 3 ~ 100, default: 32]")
+        cleansingRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Cleansing (on the x and z axis)")
                 .defineInt("cleansing_ritual_range", 32, 3, 100);
-        purgingRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Purging (on the x and z axis)\n[range: 3 ~ 100, default: 32]")
+        purgingRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Purging (on the x and z axis)")
                 .defineInt("purging_ritual_range", 32, 3, 100);
-        enchantmentMaxLevel = b.comment("The combined max level a single enchantment applied through the Mass Enchantment ritual can have. For example, if the max level is 10 and you apply 8 Sharpness 5 books, you'd end up with Sharpness 10 on the Item, rather than 40.\n[range: 1 ~ 100, default: 10]")
+        enchantmentMaxLevel = b.comment("The combined max level a single enchantment applied through the Mass Enchantment ritual can have. For example, if the max level is 10 and you apply 8 Sharpness 5 books, you'd end up with Sharpness 10 on the Item, rather than 40.")
                 .defineInt("enchantment_max_level", 10, 1, 100);
         enchantBooks = b.comment("Toggles whether or not Books can be enchanted through the Mass Enchantment ritual.")
                 .defineBool("enchant_books", true);
-        curingRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Curing (on the x and z axis)\n[range: 3 ~ 100, default: 32]")
+        curingRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Curing (on the x and z axis)")
                 .defineInt("curing_ritual_range", 32, 3, 100);
-        infestingRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Infesting (on the x and z axis)\n[range: 3 ~ 100, default: 32]")
+        infestingRitualRange = b.comment("The range (in chunks) that will be affected by the Ritual of Infesting (on the x and z axis)")
                 .defineInt("infesting_ritual_range", 32, 3, 100);
         enchantMergedBooks = b.comment("Toggles whether or not you can use Enchanted Books that have been merged on an Anvil in the Mass Enchantment ritual.")
                 .defineBool("enchant_merged_books", true);
@@ -320,26 +320,26 @@ public final class ACConfig {
                 .defineBool("consume_items", false);
         shieldsBlockAcid = b.comment("Toggles whether or not Shields can block the acid projectiles spat by Lesser Shoggoths.")
                 .defineBool("shields_block_acid", true);
-        acidResistanceHardness = b.comment("The minimum Block Hardness required for a Block to not be destroyed by Shoggoth Acid (some blocks are unaffected regardless of their hardness)\n[range: 2.1 ~ 51.0, default: 3.0]")
+        acidResistanceHardness = b.comment("The minimum Block Hardness required for a Block to not be destroyed by Shoggoth Acid (some blocks are unaffected regardless of their hardness)")
                 .defineDouble("acid_resistance_hardness", 3.0D, 2.1D, 51.0D);
-        acidSpitFrequency = b.comment("The frequency (in ticks) at which a Lesser Shoggoth can spit acid. Higher values increase the time between each spit attack, while lower values descrease the time (and 0 disables it).\n[range: 0 ~ 300, default: 100]")
+        acidSpitFrequency = b.comment("The frequency (in ticks) at which a Lesser Shoggoth can spit acid. Higher values increase the time between each spit attack, while lower values descrease the time (and 0 disables it).")
                 .defineInt("acid_spit_frequency", 120, 0, 300);
-        monolithBuildingCooldown = b.comment("The cooldown (in ticks) between each attempt by a Lesser Shoggoth to construct a monolith. Higher values increase the time, while lower values decrease it (and 0 disables it).\n[range: 0 ~ 2400, default: 1800]")
+        monolithBuildingCooldown = b.comment("The cooldown (in ticks) between each attempt by a Lesser Shoggoth to construct a monolith. Higher values increase the time, while lower values decrease it (and 0 disables it).")
                 .defineInt("monolith_building_cooldown", 1500, 0, 2400);
         shoggothGlowingEyes = b.comment("Toggles whether or not the eyes of Lesser Shoggoths should glow. The glowing can be heavy on performance, so if you're dropping FPS noticeably while looking at Lesser Shoggoths, consider turning this off. Client Side only!")
                 .defineBool("shoggoth_glowing_eyes", true);
-        biomassPlayerDistance = b.comment("Max distance a player has to be from a Biomass for it to trigger Shoggoth spawning. Lower means you have to be closer.\n[range: 5 ~ 48, default: 16]")
+        biomassPlayerDistance = b.comment("Max distance a player has to be from a Biomass for it to trigger Shoggoth spawning. Lower means you have to be closer.")
                 .defineInt("biomass_player_distance", 16, 5, 48);
-        biomassMaxSpawn = b.comment("The amount of nearby Shoggoths (within 32 blocks) at which the Biomass will halt spawning any new ones.\n[range: 1 ~ 10, default: 6]")
+        biomassMaxSpawn = b.comment("The amount of nearby Shoggoths (within 32 blocks) at which the Biomass will halt spawning any new ones.")
                 .defineInt("biomass_max_spawn", 6, 1, 10);
-        biomassCooldown = b.comment("The amount of time (in ticks) it takes between every attempt to spawn a Shogggoth.\n[range: 40 ~ 1200, default: 400]")
+        biomassCooldown = b.comment("The amount of time (in ticks) it takes between every attempt to spawn a Shogggoth.")
                 .defineInt("biomass_cooldown", 400, 40, 1200);
-        biomassShoggothDistance = b.comment("Max distance to check for nearby Shoggoths before spawning more.\n[range: 5 ~ 48, default: 32]")
+        biomassShoggothDistance = b.comment("Max distance to check for nearby Shoggoths before spawning more.")
                 .defineInt("biomass_shoggoth_distance", 32, 5, 48);
         b.pop();
 
         b.push("worldgen");
-        darklandsRegionWeight = b.comment("TerraBlender region weight for the Darklands and Coralium biomes in the Overworld. Higher values make these regions more common.\n[range: 1 ~ 20, default: 1]")
+        darklandsRegionWeight = b.comment("TerraBlender region weight for the Darklands and Coralium biomes in the Overworld. Higher values make these regions more common.")
                 .defineInt("darklands_region_weight", 1, 1, 20);
         generateDarklandsStructures = b.comment("Toggles whether or not to generate random Darklands structures.")
                 .defineBool("generate_darklands_structures", true);
@@ -362,19 +362,19 @@ public final class ACConfig {
         for (String ore : ORES) {
             feature(b, "generate_" + ore + "_ore", "Whether " + ore.replace('_', ' ') + " ore generates.");
         }
-        shoggothLairSpawnRate = b.comment("Target chunk density for Shoggoth Lairs in swamp biomes. Higher numbers increase spacing; 0 disables this branch. Combined with the minimum-distance setting.\n[range: 0 ~ 1000, default: 35]")
+        shoggothLairSpawnRate = b.comment("Target chunk density for Shoggoth Lairs in swamp biomes. Higher numbers increase spacing; 0 disables this branch. Combined with the minimum-distance setting.")
                 .defineInt("shoggoth_lair_spawn_rate", 35, 0, 1000);
-        shoggothLairSpawnRateRivers = b.comment("Target chunk density for Shoggoth Lairs in river biomes. Higher numbers increase spacing; 0 disables this branch. Combined with the minimum-distance setting.\n[range: 0 ~ 1000, default: 30]")
+        shoggothLairSpawnRateRivers = b.comment("Target chunk density for Shoggoth Lairs in river biomes. Higher numbers increase spacing; 0 disables this branch. Combined with the minimum-distance setting.")
                 .defineInt("shoggoth_lair_spawn_rate_rivers", 30, 0, 1000);
-        shoggothLairGenerationDistance = b.comment("The minimum distance at which two Shoggoth Lairs will generate from each other.\n[range: 40 ~ 1000, default: 100]")
+        shoggothLairGenerationDistance = b.comment("The minimum distance at which two Shoggoth Lairs will generate from each other.")
                 .defineInt("shoggoth_lair_generation_distance", 100, 40, 1000);
-        darkShrineSpawnRate = b.comment("Generation chance of a Dark Shrine in applicable biomes. Higher numbers decrease the chance of a Shrine generating, while lower numbers increase the chance.\n[range: 0 ~ 100, default: 10]")
+        darkShrineSpawnRate = b.comment("Generation chance of a Dark Shrine in applicable biomes. Higher numbers decrease the chance of a Shrine generating, while lower numbers increase the chance.")
                 .defineInt("dark_shrine_spawn_rate", 10, 0, 100);
-        darkRitualGroundsSpawnRate = b.comment("Generation chance of Dark Ritual Grounds in applicable biomes. Higher numbers decrease the chance of a Shrine generating, while lower numbers increase the chance.\n[range: 0 ~ 100, default: 10]")
+        darkRitualGroundsSpawnRate = b.comment("Generation chance of Dark Ritual Grounds in applicable biomes. Higher numbers decrease the chance of a Shrine generating, while lower numbers increase the chance.")
                 .defineInt("dark_ritual_grounds_spawn_rate", 10, 0, 100);
-        graveyardGenerationDistance = b.comment("The minimum distance from another Graveyard that a new one will generate.\n[range: 40 ~ 1000, default: 150]")
+        graveyardGenerationDistance = b.comment("The minimum distance from another Graveyard that a new one will generate.")
                 .defineInt("graveyard_generation_distance", 150, 40, 1000);
-        graveyardGenerationChance = b.comment("Generation chance of a Graveyard. Higher numbers decrease the chance of a Graveyard generating, while lower numbers increase the chance.\n[range: 0 ~ 1000, default: 50]")
+        graveyardGenerationChance = b.comment("Generation chance of a Graveyard. Higher numbers decrease the chance of a Graveyard generating, while lower numbers increase the chance.")
                 .defineInt("graveyard_generation_chance", 50, 0, 1000);
         b.pop();
 
@@ -385,9 +385,9 @@ public final class ACConfig {
                 .defineBool("nuclear_antimatter_explosions", false);
         jzaharBreaksFourthWall = b.comment("Toggles whether or not J'zahar can break the fourth wall.")
                 .defineBool("jzahar_breaks_fourth_wall", true);
-        odbExplosionSize = b.comment("The explosion size of an ODB. 400 is the rough limit if running on 2GB of RAM, anything above that will require more allocated memory, and could crash the game or freeze it for longer periods of time.\n[range: 80 ~ 800, default: 160]")
+        odbExplosionSize = b.comment("The explosion size of an ODB. 400 is the rough limit if running on 2GB of RAM, anything above that will require more allocated memory, and could crash the game or freeze it for longer periods of time.")
                 .defineInt("odb_explosion_size", 160, 80, 800);
-        antimatterExplosionSize = b.comment("The explosion size of antimatter mobs colliding with their normal counterpart if Nucler Antimatter Explosions is enabled.\n[range: 40 ~ 200, default: 80]")
+        antimatterExplosionSize = b.comment("The explosion size of antimatter mobs colliding with their normal counterpart if Nucler Antimatter Explosions is enabled.")
                 .defineInt("antimatter_explosion_size", 80, 40, 200);
         b.pop();
 
@@ -458,11 +458,11 @@ public final class ACConfig {
         b.push("ghoul");
         ghouls_burn = b.comment("Set to toggle if Ghouls and Depths Ghouls should burn in sunlight.")
                 .defineBool("ghouls_burn", false);
-        tombstoneMaxSpawn = b.comment("The amount of nearby Ghouls (within 15 blocks) at which the Tombstone will halt spawning any new ones.\n[range: 1 ~ 10, default: 5]")
+        tombstoneMaxSpawn = b.comment("The amount of nearby Ghouls (within 15 blocks) at which the Tombstone will halt spawning any new ones.")
                 .defineInt("tombstone_max_spawn", 5, 1, 10);
-        tombstoneCooldown = b.comment("The amount of time (in ticks) it takes between every attempt to spawn a Ghoul.\n[range: 40 ~ 1200, default: 200]")
+        tombstoneCooldown = b.comment("The amount of time (in ticks) it takes between every attempt to spawn a Ghoul.")
                 .defineInt("tombstone_cooldown", 200, 40, 1200);
-        tombstoneGhoulDistance = b.comment("Max distance to check for nearby Ghouls before spawning more.\n[range: 5 ~ 48, default: 15]")
+        tombstoneGhoulDistance = b.comment("Max distance to check for nearby Ghouls before spawning more.")
                 .defineInt("tombstone_ghoul_distance", 15, 5, 48);
         b.pop();
 

@@ -213,7 +213,7 @@ public final class ComplexConfig {
     }
 
     private static void warn(String message, String value) {
-        ModInfo.LOGGER.warn("[RR-KNOWLEDGE] {}: {}", message, value);
+        ModInfo.LOGGER.warn("{}: {}", message, value);
     }
 
     private record Snapshot(

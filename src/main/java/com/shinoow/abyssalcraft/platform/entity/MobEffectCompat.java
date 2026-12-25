@@ -108,10 +108,6 @@ public final class MobEffectCompat {
             MobEffect effect,
             //?}
             int duration, int amplifier) {
-        //? if forge {
         return new MobEffectInstance(effect, duration, amplifier);
-        //?} else {
-        /*return new MobEffectInstance(effect, duration, amplifier);
-        *///?}
     }
 }

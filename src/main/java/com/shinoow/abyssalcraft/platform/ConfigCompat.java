@@ -227,6 +227,7 @@ public final class ConfigCompat {
 
         /** Define an int option clamped to {@code [min, max]}. */
         public Supplier<Integer> defineInt(String path, int defaultValue, int min, int max) {
+            describe(defaultValue, min, max);
             var value = b.defineInRange(path, defaultValue, min, max);
             return add(path, ValueType.INTEGER, value, value::set, defaultValue, min, max);
         }
@@ -239,6 +240,7 @@ public final class ConfigCompat {
 
         /** Define a double option clamped to {@code [min, max]}. */
         public Supplier<Double> defineDouble(String path, double defaultValue, double min, double max) {
+            describe(defaultValue, min, max);
             var value = b.defineInRange(path, defaultValue, min, max);
             return add(path, ValueType.DOUBLE, value, value::set, defaultValue, min, max);
         }
@@ -255,6 +257,11 @@ public final class ConfigCompat {
             var value = b.defineListAllowEmpty(path, defaults, element -> element instanceof Integer);
             return (Supplier<List<? extends Integer>>) (Supplier<?>) add(path, ValueType.INTEGER_LIST,
                 value, value::set, List.copyOf(defaults), 0, 0);
+        }
+
+        /** Tells the config screen the limits of a number. The files get them from the loader. */
+        private void describe(Number defaultValue, Number min, Number max) {
+            pendingComment += "\n[range: " + min + " ~ " + max + ", default: " + defaultValue + "]";
         }
 
         private <T> Entry<T> add(String name, ValueType valueType, Supplier<T> getter,
