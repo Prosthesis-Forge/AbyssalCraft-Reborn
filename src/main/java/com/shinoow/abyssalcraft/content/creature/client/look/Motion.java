@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.client.look;
 
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -27,7 +28,7 @@ record Motion(float steps, float stride, float age, float headYaw, float headPit
             creature.tickCount + partialTick,
             Mth.wrapDegrees(headYaw - bodyYaw) * DEGREE,
             Mth.lerp(partialTick, creature.xRotO, creature.getXRot()) * DEGREE,
-            creature.getAttackAnim(partialTick),
+            EntityCompat.swingProgress(creature, partialTick),
             creature.getId() % 10);
     }
 

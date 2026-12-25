@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.core.menu;
 
 import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -44,10 +46,10 @@ public abstract class ContainerMenuBase extends AbstractContainerMenu {
     /** Adds the player's inventory with its top row at {@code y}. */
     protected void addPlayerInventory(Inventory inventory, int y) {
         for (int slot = 0; slot < HOTBAR_START; slot++) {
-            addSlot(new Slot(inventory, 9 + slot, 8 + slot % 9 * 18, y + slot / 9 * 18));
+            addSlot(new MenuSlot(SlotUse.INVENTORY, inventory, 9 + slot, 8 + slot % 9 * 18, y + slot / 9 * 18));
         }
         for (int slot = 0; slot < 9; slot++) {
-            addSlot(new Slot(inventory, slot, 8 + slot * 18, y + 58) {
+            addSlot(new MenuSlot(SlotUse.HOTBAR, inventory, slot, 8 + slot * 18, y + 58) {
                 @Override
                 public boolean mayPickup(Player player) {
                     return getContainerSlot() != heldSlot;

@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,7 +68,7 @@ public final class RitualAltarFormationFixture {
             }
             require(!obstructed || level.getBlockState(obstruction).is(Blocks.OBSIDIAN),
                 "altar formation replaced a block outside the nine designated points");
-            require(Block.getDrops(level.getBlockState(center), level, center, level.getBlockEntity(center)).stream()
+            require(Block.getDrops(level.getBlockState(center), level, center, level.getBlockEntity(center), null, ItemStack.EMPTY).stream()
                 .allMatch(drop -> drop.is(material.getBlock().asItem())), "the altar does not drop its stone");
             System.out.printf("RR_RITUAL_ALTAR_FORMATION_OK dimension=%s material=%s pedestals=8 book=%d%n",
                 ACRef.of(level.dimension()), label, bookType);

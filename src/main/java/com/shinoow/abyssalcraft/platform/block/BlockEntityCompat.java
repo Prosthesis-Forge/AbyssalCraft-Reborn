@@ -160,7 +160,7 @@ public abstract class BlockEntityCompat extends BlockEntity {
 
     //? if >=1.21 {
     /*@Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(/^? if >=26.4 {^//^HolderGetter^//^?} else {^/HolderLookup/^?}^/.Provider registries) {
         return saveWithoutMetadata(registries);
     }
     *///?} else {

@@ -65,11 +65,10 @@ public final class ContentSelfTest {
             Item item = BuiltInRegistries.ITEM.get(ACRef.id(entry.getKey()));
             require(item != null && item != Items.AIR,
                 "missing colored block item: " + entry.getKey());
-            Integer expected = entry.getValue().getColor();
+            TextColor expected = TextColor.fromLegacyFormat(entry.getValue());
             TextColor actualColor = new ItemStack(item).getHoverName().getStyle().getColor();
             require(actualColor != null, "block item has no name color: " + entry.getKey());
-            int actual = actualColor.getValue();
-            require(expected != null && actual == expected, "wrong block item color: " + entry.getKey());
+            require(actualColor.equals(expected), "wrong block item color: " + entry.getKey());
         }
         requireShape(BaseBlocks.DARKSTONE.get(), 1.0D, 1.0D, 1.0D, "full block control");
         requireShape(DecoBlocks.DECORATIVE_CTHULHU_STATUE.get(), 0.5D, 1.0D, 0.5D, "statue");

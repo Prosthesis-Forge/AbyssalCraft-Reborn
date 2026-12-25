@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.dev.client;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -34,7 +33,7 @@ final class ItemGallery extends ScreenCompat {
         for (int start = 0; start < items.size(); start += PAGE) {
             List<ItemStack> page = items.subList(start, Math.min(start + PAGE, items.size()));
             pictures.add(new Gallery.Picture("page", 10,
-                List.of(() -> Minecraft.getInstance().setScreen(new ItemGallery(page)))));
+                List.of(() -> ScreenCompat.open(new ItemGallery(page)))));
         }
         return pictures;
     }

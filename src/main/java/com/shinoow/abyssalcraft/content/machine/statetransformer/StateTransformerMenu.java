@@ -4,13 +4,14 @@ import com.shinoow.abyssalcraft.content.tablet.StoneTabletItem;
 import com.shinoow.abyssalcraft.content.tablet.StoneTabletStorage;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class StateTransformerMenu extends ContainerMenuBase {
@@ -79,9 +80,9 @@ public final class StateTransformerMenu extends ContainerMenuBase {
         return transformer.stillValid(player);
     }
 
-    private class LockedProcessingSlot extends Slot {
+    private class LockedProcessingSlot extends MenuSlot {
         private LockedProcessingSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(SlotUse.INPUT, container, slot, x, y);
         }
 
         @Override

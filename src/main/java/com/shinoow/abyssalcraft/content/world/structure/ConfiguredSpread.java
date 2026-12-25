@@ -3,18 +3,16 @@ package com.shinoow.abyssalcraft.content.world.structure;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.shinoow.abyssalcraft.content.ritual.Ritual.Kind;
 import com.shinoow.abyssalcraft.content.world.ModWorldgen;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import net.minecraft.core.Vec3i;
+import com.shinoow.abyssalcraft.platform.world.content.SpreadCompat;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
-import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -23,7 +21,7 @@ import java.util.function.Supplier;
  * Spreads a structure as the configuration says: with one chance in a number of chunks, but never closer together
  * than a distance. The world is divided into squares that hold one structure at most.
  */
-public final class ConfiguredSpread extends RandomSpreadStructurePlacement {
+public final class ConfiguredSpread extends SpreadCompat {
 
     public static final MapCodec<ConfiguredSpread> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
         Rule.CODEC.fieldOf("rule").forGetter(placement -> placement.rule),
@@ -62,7 +60,7 @@ public final class ConfiguredSpread extends RandomSpreadStructurePlacement {
     private final Rule rule;
 
     private ConfiguredSpread(Rule rule, int salt, Optional<ExclusionZone> exclusionZone) {
-        super(Vec3i.ZERO, FrequencyReductionMethod.DEFAULT, 1.0F, salt, exclusionZone, 2, 1, RandomSpreadType.LINEAR);
+        super(salt, exclusionZone);
         this.rule = rule;
     }
 
@@ -108,7 +106,7 @@ public final class ConfiguredSpread extends RandomSpreadStructurePlacement {
     }
 
     @Override
-    public StructurePlacementType<?> type() {
-        return ModWorldgen.CONFIGURED_SPREAD.get();
+    protected Kind kind() {
+        return ModWorldgen.CONFIGURED_SPREAD;
     }
 }

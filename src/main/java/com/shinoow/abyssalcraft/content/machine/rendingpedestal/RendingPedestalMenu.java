@@ -2,11 +2,12 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.stream.IntStream;
@@ -37,10 +38,10 @@ public final class RendingPedestalMenu extends ContainerMenuBase {
             new MenuValues(RendingPedestalBlockEntity.DATA_COUNT));
     }
 
-    private final class PedestalSlot extends Slot {
+    private final class PedestalSlot extends MenuSlot {
 
         PedestalSlot(int index, int x, int y) {
-            super(pedestal, index, x, y);
+            super(index >= RendingPedestalBlockEntity.SLOT_RESULT ? SlotUse.RESULT : SlotUse.INPUT, pedestal, index, x, y);
         }
 
         @Override

@@ -72,7 +72,9 @@ public final class NecroData {
 
     public void write(FriendlyByteBuf buffer) {
         for (KnowledgeTopic topic : KnowledgeTopic.values()) {
-            buffer.writeCollection(learned(topic), FriendlyByteBuf::writeUtf);
+            Set<String> names = learned(topic);
+            buffer.writeVarInt(names.size());
+            names.forEach(buffer::writeUtf);
         }
         buffer.writeBoolean(allKnowledge);
     }
@@ -80,7 +82,9 @@ public final class NecroData {
     public static NecroData read(FriendlyByteBuf buffer) {
         NecroData data = new NecroData();
         for (KnowledgeTopic topic : KnowledgeTopic.values()) {
-            data.learned.put(topic, buffer.readCollection(LinkedHashSet::new, FriendlyByteBuf::readUtf));
+            Set<String> names = new LinkedHashSet<>();
+            for (int left = buffer.readVarInt(); left > 0; left--) names.add(buffer.readUtf());
+            data.learned.put(topic, names);
         }
         data.allKnowledge = buffer.readBoolean();
         return data;

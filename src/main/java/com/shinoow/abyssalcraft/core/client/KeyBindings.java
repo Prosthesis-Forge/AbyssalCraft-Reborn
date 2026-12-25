@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.core.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
@@ -27,7 +28,7 @@ public final class KeyBindings {
 
     private static void tick() {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.screen != null) return;
+        if (minecraft.player == null || ScreenCompat.current() != null) return;
         ACTIONS.forEach((mapping, action) -> {
             while (mapping.consumeClick()) action.accept(minecraft.player);
         });

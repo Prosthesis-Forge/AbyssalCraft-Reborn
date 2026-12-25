@@ -1,14 +1,13 @@
 package com.shinoow.abyssalcraft.content.world;
 
+import com.shinoow.abyssalcraft.content.building.Monolith;
 import com.shinoow.abyssalcraft.content.world.density.ConfigurableAmplifiedOffset;
 import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
 import com.shinoow.abyssalcraft.content.world.feature.AbyssalWastelandPlantsFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ChainsFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ConfigFilter;
-import com.shinoow.abyssalcraft.content.world.feature.CoraliumOreConfiguration;
 import com.shinoow.abyssalcraft.content.world.feature.CoraliumSwampOreFeature;
 import com.shinoow.abyssalcraft.content.world.feature.DeadTreeFeature;
-import com.shinoow.abyssalcraft.content.world.feature.MonolithFeature;
 import com.shinoow.abyssalcraft.content.world.feature.StalagmiteFeature;
 import com.shinoow.abyssalcraft.content.world.structure.ACStructure;
 import com.shinoow.abyssalcraft.content.world.structure.ConfiguredSpread;
@@ -16,17 +15,14 @@ import com.shinoow.abyssalcraft.content.world.structure.TemplatePiece;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.world.content.DensityFunctionCompat;
+import com.shinoow.abyssalcraft.platform.world.content.FeatureCompat;
+import com.shinoow.abyssalcraft.platform.world.content.FilterCompat;
+import com.shinoow.abyssalcraft.platform.world.content.SpreadCompat;
 import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
-import java.util.Map;
 import java.util.function.Supplier;
 
 /** The world generation types that need code. Everything else is JSON. */
@@ -34,37 +30,24 @@ public final class ModWorldgen {
 
     private ModWorldgen() {}
 
-    /** {@code minecraft:feature} registrar in the AbyssalCraft namespace. */
-    public static final ModRegistrar<Feature<?>> FEATURES =
-        ModRegistrar.of(Registries.FEATURE, ModInfo.MOD_ID);
+    public static final SpreadCompat.Kind CONFIGURED_SPREAD = SpreadCompat.register("configured_spread", ConfiguredSpread.CODEC);
+    public static final FilterCompat.Kind CONFIG_FILTER = FilterCompat.register("config", ConfigFilter.CODEC);
 
-    /** Fixed-seed Dark Realm cavity density function (Codec on 1.20, MapCodec on 1.21). */
-    public static final ModRegistrar<?> DENSITY_FUNCTION_TYPES =
-        DensityFunctionCompat.register(Map.of(
-            "dark_realm_cavity_mask", DarkRealmCavityMask.CODEC,
-            "configurable_amplified_offset", ConfigurableAmplifiedOffset.CODEC));
+    static {
+        DensityFunctionCompat.register("dark_realm_cavity_mask", 0.0D, 1.0D, DarkRealmCavityMask::at);
+        DensityFunctionCompat.register("configurable_amplified_offset", -ConfigurableAmplifiedOffset.RANGE,
+            ConfigurableAmplifiedOffset.RANGE, ConfigurableAmplifiedOffset::at);
 
-    /** Tapering stone spire ({@code WorldGenAbyssalStalagmite}/{@code WorldGenDreadlandsStalagmite}). */
-    public static final Supplier<StalagmiteFeature> STALAGMITE =
-        FEATURES.register("stalagmite", () -> new StalagmiteFeature(BlockStateConfiguration.CODEC));
-    /** Shoggoth monolith slab ({@code WorldGenShoggothMonolith}). */
-    public static final Supplier<MonolithFeature> MONOLITH =
-        FEATURES.register("monolith", () -> new MonolithFeature(BlockStateConfiguration.CODEC));
-    /** Bare dead tree / snag ({@code WorldGenDeadTree}, Abyssal Swamp). */
-    public static final Supplier<DeadTreeFeature> DEAD_TREE =
-        FEATURES.register("dead_tree", () -> new DeadTreeFeature(NoneFeatureConfiguration.CODEC));
-    /** The two kinds of ore of the coralium infested swamp, once for each chunk. */
-    public static final Supplier<CoraliumSwampOreFeature> CORALIUM_SWAMP_ORES =
-        FEATURES.register("coralium_swamp_ores", () -> new CoraliumSwampOreFeature(CoraliumOreConfiguration.CODEC));
-    public static final Supplier<AbyssalWastelandPlantsFeature> ABYSSAL_WASTELAND_PLANTS =
-        FEATURES.register("abyssal_wasteland_plants", () -> new AbyssalWastelandPlantsFeature(NoneFeatureConfiguration.CODEC));
-    public static final Supplier<ChainsFeature> CHAINS =
-        FEATURES.register("chains", () -> new ChainsFeature(NoneFeatureConfiguration.CODEC));
-
-    public static final ModRegistrar<PlacementModifierType<?>> PLACEMENT_MODIFIERS =
-        ModRegistrar.of(Registries.PLACEMENT_MODIFIER_TYPE, ModInfo.MOD_ID);
-    public static final Supplier<PlacementModifierType<ConfigFilter>> CONFIG_FILTER =
-        PLACEMENT_MODIFIERS.register("config", () -> StructureCompat.modifierType(ConfigFilter.CODEC));
+        FeatureCompat.register("stalagmite", FeatureCompat.BLOCK, StalagmiteFeature::place);
+        FeatureCompat.register("monolith", FeatureCompat.BLOCK, (level, random, origin, state) -> {
+            Monolith.place(level, origin, random, state);
+            return true;
+        });
+        FeatureCompat.register("dead_tree", DeadTreeFeature::place);
+        FeatureCompat.register("coralium_swamp_ores", CoraliumSwampOreFeature.Settings.CODEC, CoraliumSwampOreFeature::place);
+        FeatureCompat.register("abyssal_wasteland_plants", AbyssalWastelandPlantsFeature::place);
+        FeatureCompat.register("chains", ChainsFeature::place);
+    }
 
     public static final ModRegistrar<StructureType<?>> STRUCTURE_TYPES =
         ModRegistrar.of(Registries.STRUCTURE_TYPE, ModInfo.MOD_ID);
@@ -75,9 +58,4 @@ public final class ModWorldgen {
         ModRegistrar.of(Registries.STRUCTURE_PIECE, ModInfo.MOD_ID);
     public static final Supplier<StructurePieceType> TEMPLATE_PIECE =
         STRUCTURE_PIECES.register("template", () -> TemplatePiece::new);
-
-    public static final ModRegistrar<StructurePlacementType<?>> STRUCTURE_PLACEMENTS =
-        ModRegistrar.of(Registries.STRUCTURE_PLACEMENT, ModInfo.MOD_ID);
-    public static final Supplier<StructurePlacementType<ConfiguredSpread>> CONFIGURED_SPREAD =
-        STRUCTURE_PLACEMENTS.register("configured_spread", () -> StructureCompat.placementType(ConfiguredSpread.CODEC));
 }

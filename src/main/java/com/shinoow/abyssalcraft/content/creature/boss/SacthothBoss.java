@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.behavior.Breath;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -127,7 +128,7 @@ public final class SacthothBoss extends BossMob {
         double oldX = getX();
         double oldY = getY();
         double oldZ = getZ();
-        if (!randomTeleport(x, y, z, true)) return false;
+        if (!EntityCompat.blink(this, x, y, z)) return false;
         level().playSound(null, oldX, oldY, oldZ, SoundEvents.ENDERMAN_TELEPORT,
             getSoundSource(), 1.0F, 1.0F);
         playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);

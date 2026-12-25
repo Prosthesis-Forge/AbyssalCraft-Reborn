@@ -51,6 +51,10 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 import com.shinoow.abyssalcraft.platform.world.content.AddedLoot;
+import com.shinoow.abyssalcraft.platform.world.content.DensityFunctionCompat;
+import com.shinoow.abyssalcraft.platform.world.content.FeatureCompat;
+import com.shinoow.abyssalcraft.platform.world.content.FilterCompat;
+import com.shinoow.abyssalcraft.platform.world.content.SpreadCompat;
 
 import java.util.List;
 
@@ -138,14 +142,14 @@ public final class ModRegistries {
         MiscEntities.ENTITIES,
         BossEntities.ENTITIES,
         BossEntities.ITEMS,
-        ModWorldgen.DENSITY_FUNCTION_TYPES,
-        ModWorldgen.FEATURES,
         ACEffects.EFFECTS,
         ACEffects.POTIONS,
         ModWorldgen.STRUCTURE_TYPES,
         ModWorldgen.STRUCTURE_PIECES,
-        ModWorldgen.STRUCTURE_PLACEMENTS,
-        ModWorldgen.PLACEMENT_MODIFIERS,
+        SpreadCompat.PLACEMENTS,
+        FilterCompat.MODIFIERS,
+        DensityFunctionCompat.FUNCTIONS,
+        FeatureCompat.FEATURES,
         ModSounds.SOUNDS,
         ModParticles.PARTICLES,
         BookItems.ITEMS,

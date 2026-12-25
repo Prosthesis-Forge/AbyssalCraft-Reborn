@@ -84,7 +84,7 @@ public final class ShoggothFixture extends StageFixture {
         require(helmet.getDamageValue() >= 8 && boots.getDamageValue() == 0,
             "acid wore off " + helmet.getDamageValue() + " of iron and " + boots.getDamageValue() + " of ethaxium");
         level.setBlockAndUpdate(pos, BaseBlocks.MONOLITH_STONE.get().defaultBlockState());
-        shoggoth.invulnerableTime = 0;
+        DamageCompat.endCooldown(shoggoth);
         require(!DamageCompat.hurt(shoggoth, level.damageSources().inWall(), 1.0F), "a monolith hurts the shoggoth inside");
         require(!DamageCompat.hurt(shoggoth, level.damageSources().cactus(), 1.0F), "a cactus hurts a shoggoth");
     }

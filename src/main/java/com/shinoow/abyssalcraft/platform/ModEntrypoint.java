@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.content.ModRegistries;
 import com.shinoow.abyssalcraft.content.creature.NaturalSpawns;
 import com.shinoow.abyssalcraft.content.data.ModData;
 import com.shinoow.abyssalcraft.content.fluid.ModFluids;
+import com.shinoow.abyssalcraft.content.material.FurnaceFuels;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.world.client.DimensionScenery;
 import com.shinoow.abyssalcraft.core.ModInfo;
@@ -31,6 +32,7 @@ import com.shinoow.abyssalcraft.platform.equipment.EnchantmentCompat;
 import com.shinoow.abyssalcraft.platform.fluid.ModFluid;
 import com.shinoow.abyssalcraft.platform.fluid.client.FluidRenderCompat;
 import com.shinoow.abyssalcraft.platform.hooks.GameHooksCompat;
+import com.shinoow.abyssalcraft.platform.item.FurnaceFuelCompat;
 import com.shinoow.abyssalcraft.platform.knowledge.PlayerDataCompat;
 import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 import com.shinoow.abyssalcraft.platform.player.ProgressTrigger;
@@ -68,6 +70,7 @@ public final class ModEntrypoint {
         LifecycleCompat.onSetup(modBus, AbyssalCraft::setup);
         ProgressTrigger.register(modBus, Milestones.ALL);
         PotionBrewingCompat.attach(modBus, ACEffects.BREWING);
+        FurnaceFuelCompat.attach(modBus, FurnaceFuels::all);
         //? if neoforge {
         /*ModFluid.attach(modBus);
         BlockEntityCompat.attach(modBus);

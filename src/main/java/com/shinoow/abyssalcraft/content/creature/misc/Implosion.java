@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -66,7 +67,7 @@ public class Implosion extends ACSimpleEntity {
             Vec3 direction = target.position().subtract(position()).normalize();
             double scale = Math.max(0.0D, (64.0D - target.distanceTo(this)) / 64.0D);
             if (ACConfig.hardcoreMode.get() && target.distanceToSqr(this) <= 25.0D) {
-                target.invulnerableTime = 0;
+                DamageCompat.endCooldown(target);
                 target.hurt(damageSources().lightningBolt(), 100.0F);
             }
             target.push(direction.x * 2.5D * scale,

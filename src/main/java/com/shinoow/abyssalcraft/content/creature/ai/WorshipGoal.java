@@ -27,9 +27,15 @@ public final class WorshipGoal extends Goal {
     @Override
     public boolean canUse() {
         if (mob.getRandom().nextInt(reducedTickDelay(100)) != 0) return false;
-        statue = BlockPos.findClosestMatch(mob.blockPosition(), SIGHT, SIGHT,
-            pos -> mob.level().getBlockState(pos).is(ShoggothBlocks.WORSHIP_TARGETS)).orElse(null);
+        statue = findStatue();
         return statue != null;
+    }
+
+    private BlockPos findStatue() {
+        for (BlockPos pos : BlockPos.withinManhattan(mob.blockPosition(), SIGHT, SIGHT, SIGHT)) {
+            if (mob.level().getBlockState(pos).is(ShoggothBlocks.WORSHIP_TARGETS)) return pos.immutable();
+        }
+        return null;
     }
 
     @Override

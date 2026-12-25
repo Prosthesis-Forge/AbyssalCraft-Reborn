@@ -4,7 +4,10 @@ import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.content.machine.bag.CrystalBagStorage;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.recipe.MaterializationRecipe;
+import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import com.shinoow.abyssalcraft.platform.recipe.RecipeKind;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
@@ -15,7 +18,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -41,11 +43,11 @@ public final class MaterializerMenu extends ContainerMenuBase {
         super(Materializers.MATERIALIZER_MENU.get(), windowId, MaterializerBlockEntity.SLOT_COUNT + RESULT_COUNT);
         checkContainerSize(machine, MaterializerBlockEntity.SLOT_COUNT);
         this.machine = machine;
-        addSlot(new Slot(machine, MaterializerBlockEntity.SLOT_BAG, 14, 17) {
+        addSlot(new MenuSlot(SlotUse.INPUT, machine, MaterializerBlockEntity.SLOT_BAG, 14, 17) {
             @Override public boolean mayPlace(ItemStack stack) { return CrystalBagStorage.isBag(stack); }
             @Override public int getMaxStackSize() { return 1; }
         });
-        addSlot(new Slot(machine, MaterializerBlockEntity.SLOT_BOOK, 14, 53) {
+        addSlot(new MenuSlot(SlotUse.INPUT, machine, MaterializerBlockEntity.SLOT_BOOK, 14, 53) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof NecronomiconItem; }
             @Override public int getMaxStackSize() { return 1; }
         });
@@ -162,7 +164,7 @@ public final class MaterializerMenu extends ContainerMenuBase {
             if (crafted.isEmpty()) break;
             ItemStack transfer = crafted.copy();
             if (!moveItemStackTo(transfer, contentSlots, slots.size(), false) || !transfer.isEmpty()) {
-                player.drop(transfer, false);
+                InventoryCompat.drop(player, transfer);
                 break;
             }
             if (moved.isEmpty()) moved = crafted.copy(); else moved.grow(crafted.getCount());

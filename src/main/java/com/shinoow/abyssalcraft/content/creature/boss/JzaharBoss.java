@@ -11,6 +11,7 @@ import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.core.world.DimensionTeleport;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.WitherSkullCompat;
@@ -166,7 +167,7 @@ public final class JzaharBoss extends BossMob implements RangedAttackMob {
     private void begin(Spell spell) {
         cooldowns[spell.ordinal()] = spell.cooldown;
         pause = PAUSE;
-        swing(InteractionHand.MAIN_HAND);
+        EntityCompat.swing(this, InteractionHand.MAIN_HAND);
         playSound(ModSounds.event("jzahar." + spell.sound), 5.0F, 1.0F);
         say(Component.literal(spell.chant));
     }

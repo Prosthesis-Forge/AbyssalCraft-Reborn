@@ -1,10 +1,14 @@
 package com.shinoow.abyssalcraft.platform.client;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
+
+import javax.annotation.Nullable;
 
 //? if >=26.1 {
 /*import net.minecraft.network.chat.FontDescription;
@@ -18,6 +22,25 @@ public abstract class ScreenCompat extends Screen {
     }
 
     protected abstract void drawContents(Canvas canvas);
+
+    /** The open screen, or {@code null} in the world. */
+    @Nullable
+    public static Screen current() {
+        return Minecraft.getInstance()./*? if >=26.4 {*//*gui.screen()*//*?} else {*/screen/*?}*/;
+    }
+
+    /** Opens a screen, or closes the open one with {@code null}. */
+    public static void open(@Nullable Screen screen) {
+        Minecraft.getInstance()./*? if >=26.4 {*//*gui.*//*?}*/setScreen(screen);
+    }
+
+    public static void show(AbstractWidget widget, boolean visible) {
+        //? if >=26.4 {
+        /*widget.setVisible(visible);
+        *///?} else {
+        widget.visible = visible;
+        //?}
+    }
 
     public static Style withFont(Style style, ResourceLocation font) {
         return style.withFont(/*? if >=26.1 {*//*new FontDescription.Resource(font)*//*?} else {*/font/*?}*/);

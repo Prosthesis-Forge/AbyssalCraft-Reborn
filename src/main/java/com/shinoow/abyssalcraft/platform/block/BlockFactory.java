@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.material.MapColor;
 
 //? if >=26.1 {
@@ -27,13 +26,25 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 *///?}
 
+//? if >=26.4 {
+/*import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.level.levelgen.feature.Feature;
+*///?} else {
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+//?}
+
 //? if >=1.21 {
-/*import net.minecraft.util.ColorRGBA;
+/*import com.shinoow.abyssalcraft.core.ModInfo;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.grower.TreeGrower;
+import java.util.Optional;
 *///?} else {
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.GlassBlock;
 import net.minecraft.world.level.block.SandBlock;
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 //?}
 
 /** Makes vanilla blocks, whose constructors differ between versions, and sets how they burn. */
@@ -109,7 +120,7 @@ public final class BlockFactory {
     /** Leaves whose texture has its colour already. From 26.1 on some fall down, in the colour of the block. */
     public static LeavesBlock leaves(BlockBehaviour.Properties props, MapColor color) {
         //? if >=26.1 {
-        /*return new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFF000000 | color.col), props);
+        /*return new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFF000000 | color.col)/^? if >=26.4 {^//^, Optional.empty()^//^?}^/, props);
         *///?} else {
         return new LeavesBlock(props);
         //?}
@@ -124,24 +135,23 @@ public final class BlockFactory {
         //?}
     }
 
-    /** Sapling bound to an AbyssalCraft configured tree feature. */
-    public static SaplingBlock sapling(BlockBehaviour.Properties props, String featureName) {
-        ResourceKey<ConfiguredFeature<?, ?>> feature =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE,
-                ACRef.id(featureName));
-        //? if >=1.21 {
-        /*net.minecraft.world.level.block.grower.TreeGrower grower =
-            new net.minecraft.world.level.block.grower.TreeGrower("abyssalcraft:" + featureName,
-                java.util.Optional.empty(), java.util.Optional.of(feature), java.util.Optional.empty());
-        return new SaplingBlock(grower, props);
+    /** A sapling that grows into the tree with this name in the data of the mod. */
+    public static SaplingBlock sapling(BlockBehaviour.Properties props, String tree) {
+        //? if >=26.4 {
+        /*ResourceKey<Feature> feature = ResourceKey.create(Registries.FEATURE, ACRef.id(tree));
+        return new SaplingBlock(new TreeGrower(WeightedList.of(feature), WeightedList.of(), WeightedList.of(), feature), props);
         *///?} else {
-        return new SaplingBlock(new net.minecraft.world.level.block.grower.AbstractTreeGrower() {
+        ResourceKey<ConfiguredFeature<?, ?>> feature = ResourceKey.create(Registries.CONFIGURED_FEATURE, ACRef.id(tree));
+        //? if >=1.21 {
+        /*return new SaplingBlock(new TreeGrower(ModInfo.MOD_ID + ":" + tree, Optional.empty(), Optional.of(feature), Optional.empty()), props);
+        *///?} else {
+        return new SaplingBlock(new AbstractTreeGrower() {
             @Override
-            protected net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>>
-                    getConfiguredFeature(net.minecraft.util.RandomSource random, boolean hasFlowers) {
+            protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean hasFlowers) {
                 return feature;
             }
         }, props);
+        //?}
         //?}
     }
 

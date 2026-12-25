@@ -12,6 +12,7 @@ import com.shinoow.abyssalcraft.content.world.structure.JzaharTemple;
 import com.shinoow.abyssalcraft.content.world.structure.OmotholBuildings;
 import com.shinoow.abyssalcraft.content.world.structure.StructureLayout;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
+import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -41,7 +42,7 @@ public final class WorldRituals {
             level.setBlockAndUpdate(ceremony.pos().offset(offset), EnergyBlocks.MONOLITH_PILLAR.get().defaultBlockState());
         }
         PortalAnchorBlock.build(level, ceremony.pos(), destination.dimension(), false);
-        if (!ceremony.player().addItem(key)) ceremony.player().drop(key, false);
+        InventoryCompat.give(ceremony.player(), key);
     }
 
     /** J'zahar comes back with the temple, which is built anew around the altar. */

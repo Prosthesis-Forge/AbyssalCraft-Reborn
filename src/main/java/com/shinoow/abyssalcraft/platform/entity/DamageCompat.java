@@ -45,6 +45,24 @@ public final class DamageCompat {
         //?}
     }
 
+    /** The ticks for which the last blow protects the victim. As long as there are more than 10, only a harder blow hurts it. */
+    public static int cooldown(Entity victim) {
+        //? if >=26.4 {
+        /*return victim instanceof LivingEntity living ? living.damageCooldownTime : 0;
+        *///?} else {
+        return victim.invulnerableTime;
+        //?}
+    }
+
+    /** Lets the next blow hurt the victim, however soon it comes. */
+    public static void endCooldown(Entity victim) {
+        //? if >=26.4 {
+        /*if (victim instanceof LivingEntity living) living.damageCooldownTime = 0;
+        *///?} else {
+        victim.invulnerableTime = 0;
+        //?}
+    }
+
     /** Kills the entity at once, whatever protects it. */
     public static void kill(Entity victim) {
         //? if >=26.1 {

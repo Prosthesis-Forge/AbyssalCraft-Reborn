@@ -3,13 +3,13 @@ package com.shinoow.abyssalcraft.core.world;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 
 /** Finds firm ground for travellers from another dimension, or lays a platform where there is none. */
 final class Landing {
@@ -86,8 +86,8 @@ final class Landing {
 
     private BlockPos layPlatform(BlockPos target) {
         BlockPos center = target.atY(platformHeight(target));
-        BlockState stone = level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator generator
-            ? generator.generatorSettings().value().defaultBlock() : Blocks.STONE.defaultBlockState();
+        BlockState stone = DimensionDataRegistry.instance().get(level.dimension())
+            .map(dimension -> BuiltInRegistries.BLOCK.get(dimension.stone())).orElse(Blocks.STONE).defaultBlockState();
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-PLATFORM_RADIUS, -1, -PLATFORM_RADIUS),
                 center.offset(PLATFORM_RADIUS, HEADROOM - 1, PLATFORM_RADIUS))) {
             level.setBlockAndUpdate(pos, pos.getY() < center.getY() ? stone : Blocks.AIR.defaultBlockState());

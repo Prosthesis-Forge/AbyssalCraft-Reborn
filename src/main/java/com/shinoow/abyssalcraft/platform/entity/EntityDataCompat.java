@@ -45,7 +45,7 @@ public final class EntityDataCompat {
     public static Entity create(CompoundTag data, ServerLevel level) {
         //? if >=26.1 {
         /*return EntityType.create(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), data), level,
-            EntitySpawnReason.LOAD).orElse(null);
+            /^? if >=26.4 {^//^new EntitySpawnRequest(EntitySpawnReason.LOAD, true)^//^?} else {^/EntitySpawnReason.LOAD/^?}^/).orElse(null);
         *///?} else {
         return EntityType.create(data.copy(), level).orElse(null);
         //?}

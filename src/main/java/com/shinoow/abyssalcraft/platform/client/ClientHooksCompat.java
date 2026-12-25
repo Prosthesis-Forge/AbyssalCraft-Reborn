@@ -111,7 +111,7 @@ public final class ClientHooksCompat {
 
     /** A key of the keyboard, one of the constants of {@link InputConstants}, among the keys of the mod. */
     public static KeyMapping key(String name, int key) {
-        return new KeyMapping(name, InputConstants.Type.KEYSYM, key, KEYS);
+        return new KeyMapping(name, InputConstants.Type./*? if >=26.4 {*//*KEYBOARD*//*?} else {*/KEYSYM/*?}*/, key, KEYS);
     }
 
     /** Queue a client key mapping for the loader's registration event. */

@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.content.creature.behavior.Breath;
 import com.shinoow.abyssalcraft.content.creature.behavior.ShadowEntityEffects;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -62,8 +63,8 @@ public final class ShadowMob extends ModeledMob {
     @Override
     public void beforeBlow(Entity target) {
         if (size == Size.BEAST) {
-            swing(InteractionHand.MAIN_HAND);
-            swing(InteractionHand.OFF_HAND);
+            EntityCompat.swing(this, InteractionHand.MAIN_HAND);
+            EntityCompat.swing(this, InteractionHand.OFF_HAND);
         }
         super.beforeBlow(target);
     }

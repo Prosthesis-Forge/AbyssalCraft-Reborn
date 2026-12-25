@@ -16,7 +16,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluids;
 
 /** Liquid Antimatter contact effects used by naturally generated lakes. */
 public final class LiquidAntimatterBlock extends LiquidBlockCompat {
@@ -62,16 +61,16 @@ public final class LiquidAntimatterBlock extends LiquidBlockCompat {
     }
 
     private static boolean solidify(Level level, BlockPos pos) {
-        var fluid = level.getFluidState(pos).getType();
-        if (ModFluids.CORALIUM.is(fluid)) {
+        BlockState state = level.getBlockState(pos);
+        if (ModFluids.CORALIUM.is(state.getFluidState().getType())) {
             level.setBlockAndUpdate(pos, BaseBlocks.CORALIUM_STONE.get().defaultBlockState());
             return true;
         }
-        if (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER) {
+        if (state.is(Blocks.WATER)) {
             level.setBlockAndUpdate(pos, Blocks.PACKED_ICE.defaultBlockState());
             return true;
         }
-        if (fluid == Fluids.LAVA || fluid == Fluids.FLOWING_LAVA) {
+        if (state.is(Blocks.LAVA)) {
             level.setBlockAndUpdate(pos, Blocks.OBSIDIAN.defaultBlockState());
             return true;
         }

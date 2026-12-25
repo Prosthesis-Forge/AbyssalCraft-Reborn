@@ -29,6 +29,11 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.util.random.WeightedRandomList;
 //?}
 
+//? if >=26.4 {
+/*import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.level.biome.MobSpawnSettings;
+*///?}
+
 /** The creatures from which the game picks one that is about to appear by itself. */
 public final class SpawnPool {
 
@@ -94,7 +99,11 @@ public final class SpawnPool {
 
     //? if >=26.1 {
     /*public static WeightedList<SpawnerData> ofBiome(Biome biome, MobCategory category) {
-        return biome.getMobSettings()./^? if >=26.4 {^//^getMobsToSpawn^//^?} else {^/getMobs/^?}^/(category);
+        //? if >=26.4 {
+        /^return biome.getAttributes().applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY).getMobsToSpawn(category);
+        ^///?} else {
+        return biome.getMobSettings().getMobs(category);
+        //?}
     }
 
     public static EntityType<?> type(Weighted<SpawnerData> entry) {

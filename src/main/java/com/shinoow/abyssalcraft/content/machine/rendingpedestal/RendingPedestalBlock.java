@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.machine.rendingpedestal;
 import com.shinoow.abyssalcraft.content.equipment.Rending;
 import com.shinoow.abyssalcraft.core.machine.EnergyDropBlock;
 import com.shinoow.abyssalcraft.core.machine.TickingBlock;
+import com.shinoow.abyssalcraft.core.recipe.RendingRecipe;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -67,6 +68,16 @@ public final class RendingPedestalBlock extends EnergyDropBlock implements Ticki
         Object blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         return List.of(blockEntity instanceof RendingPedestalBlockEntity pedestal
             ? stackWithState(state, pedestal) : new ItemStack(state.getBlock()));
+    }
+
+    @Override
+    protected void restore(Level level, BlockPos pos, ItemStack stack) {
+        super.restore(level, pos, stack);
+        if (level.getBlockEntity(pos) instanceof RendingPedestalBlockEntity pedestal) {
+            for (RendingRecipe energy : RendingRecipe.all(level)) {
+                pedestal.store(energy.energy(), Rending.stored(stack, energy.energy()));
+            }
+        }
     }
 
     public static ItemStack stackWithState(BlockState state, RendingPedestalBlockEntity pedestal) {

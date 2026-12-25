@@ -3,13 +3,15 @@ package com.shinoow.abyssalcraft.content.spell;
 import com.shinoow.abyssalcraft.content.knowledge.NecronomiconItem;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.recipe.Requirement;
+import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -40,7 +42,7 @@ public final class SpellbookMenu extends ContainerMenuBase {
         this.book = book;
         this.user = inventory.player;
 
-        addSlot(new Slot(inputs, 0, 51, 73) {
+        addSlot(new MenuSlot(SlotUse.INPUT, inputs, 0, 51, 73) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof ScrollItem; }
             @Override public int getMaxStackSize() { return 1; }
         });
@@ -123,7 +125,7 @@ public final class SpellbookMenu extends ContainerMenuBase {
         if (crafted.isEmpty()) return ItemStack.EMPTY;
         ItemStack transfer = crafted.copy();
         if (!moveItemStackTo(transfer, contentSlots, slots.size(), true) || !transfer.isEmpty()) {
-            player.drop(transfer, false);
+            InventoryCompat.drop(player, transfer);
         }
         return crafted;
     }
@@ -135,13 +137,13 @@ public final class SpellbookMenu extends ContainerMenuBase {
     }
 
     /** A slot for anything but scrolls, which belong into their own. */
-    private static final class ReagentSlot extends Slot {
-        private ReagentSlot(Container container, int index, int x, int y) { super(container, index, x, y); }
+    private static final class ReagentSlot extends MenuSlot {
+        private ReagentSlot(Container container, int index, int x, int y) { super(SlotUse.INPUT, container, index, x, y); }
         @Override public boolean mayPlace(ItemStack stack) { return !(stack.getItem() instanceof ScrollItem); }
     }
 
-    private final class ResultSlot extends Slot {
-        private ResultSlot(Container container, int index, int x, int y) { super(container, index, x, y); }
+    private final class ResultSlot extends MenuSlot {
+        private ResultSlot(Container container, int index, int x, int y) { super(SlotUse.RESULT, container, index, x, y); }
         @Override public boolean mayPlace(ItemStack stack) { return false; }
         @Override public boolean mayPickup(Player player) { return canCommit(player); }
         @Override public ItemStack remove(int amount) { return amount > 0 ? commit(user) : ItemStack.EMPTY; }

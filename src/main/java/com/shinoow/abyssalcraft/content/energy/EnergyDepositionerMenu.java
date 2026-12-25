@@ -2,6 +2,8 @@ package com.shinoow.abyssalcraft.content.energy;
 
 import com.shinoow.abyssalcraft.core.energy.AmplifierType;
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -23,7 +25,7 @@ public final class EnergyDepositionerMenu extends EnergyStorageMenu {
 
     @Override
     protected Slot createInputSlot(Container container) {
-        return new Slot(container, EnergyDepositionerBlockEntity.SLOT_TABLET, 44, 38) {
+        return new MenuSlot(SlotUse.INPUT, container, EnergyDepositionerBlockEntity.SLOT_TABLET, 44, 38) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return EnergyDepositionerBlockEntity.accepts(stack);
@@ -38,7 +40,7 @@ public final class EnergyDepositionerMenu extends EnergyStorageMenu {
 
     @Override
     protected Slot createOutputSlot(Container container) {
-        return new Slot(container, EnergyDepositionerBlockEntity.SLOT_EMPTIED, 116, 38) {
+        return new MenuSlot(SlotUse.RESULT, container, EnergyDepositionerBlockEntity.SLOT_EMPTIED, 116, 38) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

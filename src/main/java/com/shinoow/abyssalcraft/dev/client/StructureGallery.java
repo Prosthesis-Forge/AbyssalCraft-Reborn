@@ -4,7 +4,9 @@ import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.platform.dev.LevelDevCompat;
+import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
 import com.shinoow.abyssalcraft.platform.player.TeleportCompat;
+import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -52,7 +54,7 @@ final class StructureGallery {
 
     static List<Gallery.Picture> pictures() {
         Minecraft minecraft = Minecraft.getInstance();
-        minecraft.options.hideGui = true;
+        ClientDevCompat.hideHud();
         minecraft.options.gamma().set(1.0D);
         MinecraftServer server = minecraft.getSingleplayerServer();
         server.execute(() -> {
@@ -67,7 +69,7 @@ final class StructureGallery {
             .filter(structure -> ACRef.of(structure.key()).getNamespace().equals(ModInfo.MOD_ID))
             .sorted(Comparator.comparing(structure -> ACRef.of(structure.key())))
             .forEach(structure -> add(pictures, ACRef.of(structure.key()), TRAVEL, () -> visit(server, structure)));
-        server.getStructureManager().listTemplates().filter(id -> id.getNamespace().equals(ModInfo.MOD_ID)).sorted()
+        StructureCompat.templates(server.overworld()).listTemplates().filter(id -> id.getNamespace().equals(ModInfo.MOD_ID)).sorted()
             .forEach(id -> {
                 BlockPos site = new BlockPos(pictures.size() * DISTANCE, SKY, 0);
                 add(pictures, id, WAIT, () -> place(server.overworld(), id, site));
@@ -128,7 +130,7 @@ final class StructureGallery {
 
     private static BoundingBox place(ServerLevel world, ResourceLocation id, BlockPos site) {
         level = world;
-        StructureTemplate template = level.getStructureManager().getOrCreate(id);
+        StructureTemplate template = StructureCompat.template(StructureCompat.templates(level), id);
         StructurePlaceSettings settings = new StructurePlaceSettings();
         template.placeInWorld(level, site, site, settings, RandomSource.create(0L), Block.UPDATE_CLIENTS);
         return template.getBoundingBox(settings, site);

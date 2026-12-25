@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.platform.dev.client;
 
 import com.shinoow.abyssalcraft.platform.client.Canvas;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.registries.Registries;
@@ -44,7 +45,16 @@ public final class ClientDevCompat {
         //?}
         minecraft.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(0L, true, false),
             registries -> registries.lookup(Registries.WORLD_PRESET).orElseThrow().getOrThrow(preset)
-                .value().createWorldDimensions()/*? if >=1.21 {*//*, minecraft.screen*//*?}*/);
+                .value().createWorldDimensions()/*? if >=1.21 {*//*, ScreenCompat.current()*//*?}*/);
+    }
+
+    /** Takes the hotbar and the hand out of the picture. */
+    public static void hideHud() {
+        //? if >=26.4 {
+        /*if (!Minecraft.getInstance().gui.hud.isHidden()) Minecraft.getInstance().gui.hud.toggle();
+        *///?} else {
+        Minecraft.getInstance().options.hideGui = true;
+        //?}
     }
 
     /** Saves what is on the screen among the screenshots. */

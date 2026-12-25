@@ -1,13 +1,14 @@
 package com.shinoow.abyssalcraft.content.machine.bag;
 
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /** The contents of the crystal bag in a hand. */
@@ -21,7 +22,7 @@ public final class CrystalBagMenu extends ContainerMenuBase {
         super(CrystalBagItems.MENU.get(), windowId, bag.getContainerSize());
         this.bag = bag;
         for (int slot = 0; slot < contentSlots; slot++) {
-            addSlot(new Slot(bag, slot, 8 + slot % COLUMNS * 18, 18 + slot / COLUMNS * 18) {
+            addSlot(new MenuSlot(SlotUse.STORAGE, bag, slot, 8 + slot % COLUMNS * 18, 18 + slot / COLUMNS * 18) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return CrystalBagStorage.isCrystal(stack);

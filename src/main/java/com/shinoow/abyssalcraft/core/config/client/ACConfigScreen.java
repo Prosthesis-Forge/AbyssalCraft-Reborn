@@ -90,7 +90,7 @@ public final class ACConfigScreen extends ScreenCompat {
 
     private void save() {
         error = model.save();
-        if (error.isEmpty() && minecraft != null) minecraft.setScreen(parent);
+        if (error.isEmpty()) ScreenCompat.open(parent);
     }
 
     private static Component booleanLabel(String value) {
@@ -99,7 +99,7 @@ public final class ACConfigScreen extends ScreenCompat {
 
     @Override
     public void onClose() {
-        if (minecraft != null) minecraft.setScreen(parent);
+        ScreenCompat.open(parent);
     }
 
     @Override

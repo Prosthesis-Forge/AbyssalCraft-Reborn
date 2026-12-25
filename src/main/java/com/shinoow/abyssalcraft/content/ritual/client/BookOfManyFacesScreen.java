@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.material.Crystals;
 import com.shinoow.abyssalcraft.content.ritual.item.BookOfManyFacesMenu;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -40,8 +41,8 @@ public final class BookOfManyFacesScreen extends MenuScreenCompat<BookOfManyFace
     }
 
     private void updateButtons() {
-        if (previous != null) previous.visible = page > 0;
-        if (next != null) next.visible = page + 1 < menu.pageCount();
+        if (previous != null) ScreenCompat.show(previous, page > 0);
+        if (next != null) ScreenCompat.show(next, page + 1 < menu.pageCount());
     }
 
     @Override

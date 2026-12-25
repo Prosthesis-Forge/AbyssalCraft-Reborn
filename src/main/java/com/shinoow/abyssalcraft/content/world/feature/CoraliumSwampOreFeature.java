@@ -1,6 +1,8 @@
 package com.shinoow.abyssalcraft.content.world.feature;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.shinoow.abyssalcraft.content.material.OreBlocks;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import net.minecraft.core.BlockPos;
@@ -9,27 +11,27 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 /** Config-driven Coralium ore passes for Overworld swamps and oceans. */
-public final class CoraliumSwampOreFeature extends Feature<CoraliumOreConfiguration> {
+public final class CoraliumSwampOreFeature {
 
-    public CoraliumSwampOreFeature(Codec<CoraliumOreConfiguration> codec) {
-        super(codec);
+    /** What one kind of ore does differently from the options for coralium ore. */
+    public record Settings(int attemptDivisor, int yOffset, boolean replaceExistingOres) {
+        public static final MapCodec<Settings> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("attempt_divisor", 1).forGetter(Settings::attemptDivisor),
+            Codec.INT.optionalFieldOf("y_offset", 0).forGetter(Settings::yOffset),
+            Codec.BOOL.optionalFieldOf("replace_existing_ores", false).forGetter(Settings::replaceExistingOres)
+        ).apply(instance, Settings::new));
     }
 
-    @Override
-    public boolean place(FeaturePlaceContext<CoraliumOreConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    private CoraliumSwampOreFeature() {}
+
+    public static boolean place(WorldGenLevel level, RandomSource random, BlockPos origin, Settings kind) {
         int[] settings = ComplexConfig.coraliumOre();
-        CoraliumOreConfiguration config = context.config();
-        int attempts = settings[0] / config.attemptDivisor();
-        int changed = config.replaceExistingOres()
+        int attempts = settings[0] / kind.attemptDivisor();
+        int changed = kind.replaceExistingOres()
             ? replaceExposedOres(level, random, origin, attempts, settings[2]) : 0;
-        changed += generateStoneVeins(level, random, origin, attempts, settings[1], settings[2], config.yOffset());
+        changed += generateStoneVeins(level, random, origin, attempts, settings[1], settings[2], kind.yOffset());
         return changed > 0;
     }
 

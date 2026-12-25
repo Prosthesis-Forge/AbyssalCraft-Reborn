@@ -1,6 +1,8 @@
 package com.shinoow.abyssalcraft.content.transfer;
 
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -8,7 +10,6 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.DataSlot;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /** The filter of the spirit tablet in a hand. */
@@ -28,7 +29,7 @@ public final class SpiritTabletMenu extends ContainerMenuBase {
         subtype.set(SpiritTabletStorage.ignoreSubtypes(tablet) ? 1 : 0);
         components.set(SpiritTabletStorage.matchComponents(tablet) ? 1 : 0);
         for (int slot = 0; slot < TransferRoute.Filter.SIZE; slot++) {
-            addSlot(new Slot(filter, slot, 44 + slot * 18, 17) {
+            addSlot(new MenuSlot(SlotUse.STORAGE, filter, slot, 44 + slot * 18, 17) {
                 @Override public boolean mayPlace(ItemStack stack) { return filter.canPlaceItem(getSlotIndex(), stack); }
             });
         }

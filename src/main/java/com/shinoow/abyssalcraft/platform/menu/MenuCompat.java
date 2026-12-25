@@ -21,6 +21,11 @@ import net.minecraftforge.network.NetworkHooks;
 /*import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 *///?}
 
+//? if >=26.4 {
+/*import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+*///?}
+
 /**
  * Compat: MenuType creation + server-side opening with a client-synced buffer (loader axis).
  *
@@ -70,8 +75,36 @@ public final class MenuCompat {
     public static void open(ServerPlayer player, MenuProvider provider, Consumer<FriendlyByteBuf> extraData) {
         //? if forge {
         NetworkHooks.openScreen(player, provider, extraData);
-        //?} else {
+        //?} else if >=26.4 {
+        /*player.openMenu(new WithExtraData(provider, extraData));
+        *///?} else {
         /*player.openMenu(provider, extraData::accept);
         *///?}
     }
+
+    //? if >=26.4 {
+    /*/^* From 26.4 on the provider itself writes the data for the client. ^/
+    private record WithExtraData(MenuProvider provider, Consumer<FriendlyByteBuf> extraData) implements MenuProvider {
+
+        @Override
+        public Component getDisplayName() {
+            return provider.getDisplayName();
+        }
+
+        @Override
+        public AbstractContainerMenu createMenu(int windowId, Inventory inventory, Player player) {
+            return provider.createMenu(windowId, inventory, player);
+        }
+
+        @Override
+        public boolean shouldTriggerClientSideContainerClosingOnOpen() {
+            return provider.shouldTriggerClientSideContainerClosingOnOpen();
+        }
+
+        @Override
+        public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+            extraData.accept(buffer);
+        }
+    }
+    *///?}
 }

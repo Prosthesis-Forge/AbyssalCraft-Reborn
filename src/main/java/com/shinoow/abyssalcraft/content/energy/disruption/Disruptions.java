@@ -10,6 +10,7 @@ import com.shinoow.abyssalcraft.core.energy.DeityType;
 import com.shinoow.abyssalcraft.core.energy.disruption.Disruption;
 import com.shinoow.abyssalcraft.core.world.Lightning;
 import com.shinoow.abyssalcraft.platform.creature.SpawnPool;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import com.shinoow.abyssalcraft.platform.entity.FireballCompat;
 import com.shinoow.abyssalcraft.platform.entity.IgniteCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
@@ -109,7 +110,7 @@ public final class Disruptions {
     }
 
     private static void teleport(Player player) {
-        player.randomTeleport(player.getX() + offset(player), player.getY() + offset(player), player.getZ() + offset(player), true);
+        EntityCompat.blink(player, player.getX() + offset(player), player.getY() + offset(player), player.getZ() + offset(player));
     }
 
     private static double offset(Player player) {

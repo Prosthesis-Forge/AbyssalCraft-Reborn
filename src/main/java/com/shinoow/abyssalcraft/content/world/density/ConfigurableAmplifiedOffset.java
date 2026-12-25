@@ -1,39 +1,18 @@
 package com.shinoow.abyssalcraft.content.world.density;
 
-import com.mojang.serialization.MapCodec;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
-import net.minecraft.util.KeyDispatchDataCodec;
-import net.minecraft.world.level.levelgen.DensityFunction;
 
 /** Raises the terrain when the option for amplified worlds is on. */
-public final class ConfigurableAmplifiedOffset implements DensityFunction.SimpleFunction {
+public final class ConfigurableAmplifiedOffset {
 
-    public static final ConfigurableAmplifiedOffset INSTANCE = new ConfigurableAmplifiedOffset();
-    public static final KeyDispatchDataCodec<ConfigurableAmplifiedOffset> CODEC =
-        KeyDispatchDataCodec.of(MapCodec.unit(INSTANCE));
+    public static final double RANGE = 1.6D;
 
     private ConfigurableAmplifiedOffset() {}
 
-    @Override
-    public double compute(FunctionContext context) {
+    public static double at(int x, int y, int z) {
         if (!ACConfig.useAmplifiedWorldType.get()) return 0.0D;
-        double broad = Math.sin(context.blockX() / 96.0D) + Math.cos(context.blockZ() / 96.0D);
-        double detail = Math.sin((context.blockX() + context.blockZ()) / 32.0D) * 0.35D;
+        double broad = Math.sin(x / 96.0D) + Math.cos(z / 96.0D);
+        double detail = Math.sin((x + z) / 32.0D) * 0.35D;
         return (broad + detail) * 0.65D;
-    }
-
-    @Override
-    public double minValue() {
-        return -1.6D;
-    }
-
-    @Override
-    public double maxValue() {
-        return 1.6D;
-    }
-
-    @Override
-    public KeyDispatchDataCodec<? extends DensityFunction> codec() {
-        return CODEC;
     }
 }

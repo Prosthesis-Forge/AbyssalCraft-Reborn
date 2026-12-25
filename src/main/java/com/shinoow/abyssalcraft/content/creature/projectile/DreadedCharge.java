@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.projectile;
 
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -44,7 +45,7 @@ public class DreadedCharge extends AbstractHurtingProjectile {
         super.onHitEntity(result);
         if (!level().isClientSide()) {
             result.getEntity().hurt(ACDamageTypes.projectile(this, ACDamageTypes.DREAD), 4.0F);
-            result.getEntity().invulnerableTime = 0;
+            DamageCompat.endCooldown(result.getEntity());
         }
     }
 

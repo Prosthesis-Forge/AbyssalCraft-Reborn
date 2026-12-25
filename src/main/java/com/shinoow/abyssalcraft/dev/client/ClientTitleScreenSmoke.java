@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.dev.client;
 
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 
@@ -22,7 +23,7 @@ public final class ClientTitleScreenSmoke {
     private static void tick() {
         if (completed) return;
         Minecraft minecraft = Minecraft.getInstance();
-        if (!(minecraft.screen instanceof TitleScreen)) {
+        if (!(ScreenCompat.current() instanceof TitleScreen)) {
             titleScreenTicks = 0;
             return;
         }

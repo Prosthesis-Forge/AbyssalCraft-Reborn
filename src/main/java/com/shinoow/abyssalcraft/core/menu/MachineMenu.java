@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.core.menu;
 import com.shinoow.abyssalcraft.core.machine.Machine;
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
 import com.shinoow.abyssalcraft.core.recipe.RecipeFinder;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,8 +27,8 @@ public final class MachineMenu extends ContainerMenuBase {
         checkContainerSize(container, contentSlots);
         this.machine = machine;
         this.container = container;
-        addSlot(new Slot(container, MachineBlockEntity.SLOT_INPUT, 56, 17));
-        addSlot(new Slot(container, MachineBlockEntity.SLOT_HELPER, 56, 53) {
+        addSlot(new MenuSlot(SlotUse.INPUT, container, MachineBlockEntity.SLOT_INPUT, 56, 17));
+        addSlot(new MenuSlot(SlotUse.FUEL, container, MachineBlockEntity.SLOT_HELPER, 56, 53) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return machine.isHelper(stack);

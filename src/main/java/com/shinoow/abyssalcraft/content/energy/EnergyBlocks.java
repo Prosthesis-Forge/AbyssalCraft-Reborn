@@ -125,7 +125,7 @@ public final class EnergyBlocks {
 
     private static Supplier<Block> registerEnergyBlock(String name, Supplier<? extends Block> block) {
         Supplier<Block> registered = BLOCKS.register(name, block);
-        ITEMS.register(name, () -> new EnergyBlockItem(registered.get(), ItemCompat.properties()));
+        ITEMS.register(name, () -> new BlockItem(registered.get(), ItemCompat.properties()));
         return registered;
     }
 

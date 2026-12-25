@@ -2,12 +2,12 @@ package com.shinoow.abyssalcraft.content.world.structure;
 
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
+import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -36,7 +36,7 @@ record StructureSite(Structure.GenerationContext context) {
     }
 
     Vec3i sizeOf(String template) {
-        return context.structureTemplateManager().getOrCreate(ACRef.id(template)).getSize();
+        return StructureCompat.template(context.structureTemplateManager(), ACRef.id(template)).getSize();
     }
 
     /**
@@ -44,13 +44,12 @@ record StructureSite(Structure.GenerationContext context) {
      * but a biome costs far less than a height. High in the air the biome is the one of the surface.
      */
     boolean hasFittingBiome() {
-        BiomeSource biomes = context.chunkGenerator().getBiomeSource();
         int sky = QuartPos.fromBlock(LevelCompat.top(context.heightAccessor())) - 1;
         int west = QuartPos.fromBlock(chunk().getMinBlockX());
         int north = QuartPos.fromBlock(chunk().getMinBlockZ());
         for (int x = 0; x < 4; x++) {
             for (int z = 0; z < 4; z++) {
-                if (context.validBiome().test(biomes.getNoiseBiome(west + x, sky, north + z, context.randomState().sampler()))) return true;
+                if (context.validBiome().test(StructureCompat.biome(context, west + x, sky, north + z))) return true;
             }
         }
         return false;

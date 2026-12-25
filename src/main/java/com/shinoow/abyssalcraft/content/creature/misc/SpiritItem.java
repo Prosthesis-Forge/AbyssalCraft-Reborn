@@ -34,7 +34,7 @@ public final class SpiritItem extends ItemEntityCompat {
         setNoGravity(true);
         setNeverPickUp();
         setUnlimitedLifetime();
-        setInvulnerable(true);
+        EntityCompat.protect(this);
     }
 
     /** Sends an item from the first point of a route to the last one, where it enters through {@code side}. */

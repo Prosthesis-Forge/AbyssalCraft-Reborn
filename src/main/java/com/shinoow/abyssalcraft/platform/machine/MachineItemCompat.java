@@ -3,7 +3,9 @@ package com.shinoow.abyssalcraft.platform.machine;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 
 //? if >=26.1 {
 /*import net.minecraft.world.item.ItemStackTemplate;
@@ -34,6 +36,11 @@ public final class MachineItemCompat {
         *///?} else {
         return consumed.hasCraftingRemainingItem() ? consumed.getCraftingRemainingItem() : ItemStack.EMPTY;
         //?}
+    }
+
+    public static Item bucket(ResourceLocation fluid) {
+        Fluid held = BuiltInRegistries.FLUID.get(fluid);
+        return /*? if >=26.4 {*//*BuiltInRegistries.ITEM.getValue(held.getBucket())*//*?} else {*/held.getBucket()/*?}*/;
     }
 
     /** How much of a fluid is in one item of the stack, in thousandths of a bucket. */

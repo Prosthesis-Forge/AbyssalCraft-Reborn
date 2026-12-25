@@ -1,18 +1,19 @@
 package com.shinoow.abyssalcraft.core.menu;
 
 import com.shinoow.abyssalcraft.core.machine.MachineBlockEntity;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /** A slot that only gives, and gives the player the experience for what they take. */
-final class MachineResultSlot extends Slot {
+final class MachineResultSlot extends MenuSlot {
 
     private int taken;
 
     MachineResultSlot(Container container, int index, int x, int y) {
-        super(container, index, x, y);
+        super(SlotUse.RESULT, container, index, x, y);
     }
 
     @Override

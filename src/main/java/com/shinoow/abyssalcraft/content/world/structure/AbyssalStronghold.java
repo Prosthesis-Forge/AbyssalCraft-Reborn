@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.world.structure;
 
 import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
+import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -35,7 +36,7 @@ public final class AbyssalStronghold {
             case CLOCKWISE_90 -> new BlockPos(space.maxX(), space.minY(), space.minZ());
             case NONE -> new BlockPos(space.minX(), space.minY(), space.minZ());
         };
-        new TemplatePiece(level.getLevel().getStructureManager(), "abyssal_stronghold/altar_hall", rotation, corner, Bedding.NONE, 0)
+        new TemplatePiece(StructureCompat.templates(level.getLevel()), "abyssal_stronghold/altar_hall", rotation, corner, Bedding.NONE, 0)
             .postProcess(level, structures, generator, random, box, chunk, pivot);
         return true;
     }

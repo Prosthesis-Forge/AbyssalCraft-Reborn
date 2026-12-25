@@ -19,8 +19,10 @@ import com.shinoow.abyssalcraft.content.knowledge.data.ResearchAdvancementData;
 import com.shinoow.abyssalcraft.content.knowledge.data.ResearchTags;
 import com.shinoow.abyssalcraft.content.machine.data.MachineBlockData;
 import com.shinoow.abyssalcraft.content.machine.data.MachineRecipes;
+import com.shinoow.abyssalcraft.content.material.FurnaceFuels;
 import com.shinoow.abyssalcraft.content.material.data.MaterialBlockData;
 import com.shinoow.abyssalcraft.content.material.data.MaterialRecipes;
+import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.content.ritual.data.RitualBlockData;
 import com.shinoow.abyssalcraft.content.ritual.data.RitualModels;
 import com.shinoow.abyssalcraft.content.ritual.data.RitualRecipes;
@@ -35,6 +37,8 @@ import com.shinoow.abyssalcraft.core.datagen.BlockModels;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
 import com.shinoow.abyssalcraft.platform.creature.DungeonMobCompat;
 import com.shinoow.abyssalcraft.platform.datagen.Datagen;
+import com.shinoow.abyssalcraft.platform.item.FurnaceFuelCompat;
+import com.shinoow.abyssalcraft.platform.plague.PotionBrewingCompat;
 
 /** Every generated data file of the mod, by the module that owns it. */
 public final class ModData {
@@ -79,6 +83,7 @@ public final class ModData {
         EquipmentTags.write(tags);
         FoodData.tags(tags);
         ResearchTags.write(tags);
+        Datagen.tillable().ifPresent(tag -> tags.block(tag, "dreadlands_dirt", "dreadlands_grass"));
         tags.write(sink);
     }
 
@@ -103,5 +108,7 @@ public final class ModData {
         EnergyRecipes.write(sink);
         RitualRecipes.write(sink);
         WorldRecipes.write(sink);
+        PotionBrewingCompat.write(sink, ACEffects.BREWING);
+        FurnaceFuelCompat.write(sink, FurnaceFuels.all());
     }
 }

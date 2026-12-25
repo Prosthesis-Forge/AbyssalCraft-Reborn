@@ -50,7 +50,7 @@ public interface GroundedPiece extends PieceBeardifierModifier {
     }
 
     @Override
-    default int getGroundLevelDelta() {
+    default int /*? if >=26.4 {*//*getBeardifierGroundLevelDelta*//*?} else {*/getGroundLevelDelta/*?}*/() {
         return bedding() == Bedding.GROUND ? sunkenLayers() : 0;
     }
 }

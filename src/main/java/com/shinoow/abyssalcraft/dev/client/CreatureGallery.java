@@ -45,7 +45,7 @@ final class CreatureGallery extends ScreenCompat {
         List<Gallery.Picture> pictures = new ArrayList<>();
         for (int start = 0; start < exhibits.size(); start += PAGE) {
             List<Exhibit> page = exhibits.subList(start, Math.min(start + PAGE, exhibits.size()));
-            pictures.add(new Gallery.Picture("page", 25, List.of(() -> minecraft.setScreen(new CreatureGallery(page)))));
+            pictures.add(new Gallery.Picture("page", 25, List.of(() -> ScreenCompat.open(new CreatureGallery(page)))));
         }
         return pictures;
     }
@@ -172,8 +172,7 @@ final class CreatureGallery extends ScreenCompat {
                 if (!(entity instanceof LivingEntity creature)) continue;
                 if (view == WALKING) EntityDevCompat.walk(creature);
                 if (view == STRIKING) {
-                    creature.swinging = true;
-                    creature.attackAnim = creature.oAttackAnim = 0.4F;
+                    EntityDevCompat.strike(creature);
                     creature.yHeadRot = creature.yHeadRotO = creature.yBodyRot + 40.0F;
                     creature.setXRot(20.0F);
                     creature.xRotO = 20.0F;

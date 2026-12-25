@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.platform.entity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -17,6 +18,11 @@ import java.util.function.Predicate;
 //? if >=26.1 {
 /*import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
+*///?}
+
+//? if >=26.4 {
+/*import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.component.SwingAnimation;
 *///?}
 
 /** What entities do under another name in another Minecraft version. */
@@ -40,6 +46,40 @@ public final class EntityCompat {
         *///?} else {
         rider.startRiding(mount, true);
         //?}
+    }
+
+    /** Swings an arm, which everyone sees who follows the creature. */
+    public static void swing(LivingEntity creature, InteractionHand hand) {
+        creature.swing(hand/*? if >=26.4 {*//*, SwingAnimation.DEFAULT, false*//*?}*/);
+    }
+
+    public static boolean isSwinging(LivingEntity creature) {
+        //? if >=26.4 {
+        /*return creature.isSwinging();
+        *///?} else {
+        return creature.swinging;
+        //?}
+    }
+
+    /** How far the swing of an arm has come, from 0 to 1. */
+    public static float swingProgress(LivingEntity creature, float partialTick) {
+        return creature./*? if >=26.4 {*//*getSwingAnimation*//*?} else {*/getAttackAnim/*?}*/(partialTick);
+    }
+
+    /** Moves a creature like an enderman to the ground at or below a place. Returns whether there is room for it. */
+    public static boolean blink(LivingEntity creature, double x, double y, double z) {
+        return creature.randomTeleport(x, y, z, true/*? if >=26.4 {*//*, BlockTags.ENDERMAN_DOES_NOT_TELEPORT_TO*//*?}*/);
+    }
+
+    /** Moves an entity, and lets also the client know that moves it itself. */
+    public static void push(Entity entity, double x, double y, double z) {
+        entity.setDeltaMovement(x, y, z);
+        entity./*? if >=26.4 {*//*syncVelocity*//*?} else {*/hurtMarked/*?}*/ = true;
+    }
+
+    /** Protects an entity from all damage but the void and creative players. */
+    public static void protect(Entity entity) {
+        entity./*? if >=26.4 {*//*setPermanentlyInvulnerable*//*?} else {*/setInvulnerable/*?}*/(true);
     }
 
     /** Attacks any creature in sight that passes the test. It looks around once in so many ticks. */

@@ -113,7 +113,7 @@ public final class CreatureFixture {
             require(!DamageCompat.hurt(victim, level.damageSources().mobAttack(ally), 1.0F), "a " + EntityType.getKey(friend) + " hurts its own kind");
             require(!DamageCompat.hurt(victim, ACDamageTypes.source(level, damage), 1.0F), EntityType.getKey(type) + " is hurt by " + ACRef.of(damage));
             require(DamageCompat.hurt(victim, level.damageSources().mobAttack(stranger), 1.0F), "a zombie cannot hurt a " + EntityType.getKey(type));
-            stranger.invulnerableTime = 0;
+            DamageCompat.endCooldown(stranger);
             require(DamageCompat.hurt(stranger, ACDamageTypes.source(level, damage), 0.5F), "a zombie is not hurt by " + ACRef.of(damage));
         } finally {
             victim.discard();

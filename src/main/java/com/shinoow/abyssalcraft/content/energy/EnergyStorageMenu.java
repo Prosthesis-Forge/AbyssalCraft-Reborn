@@ -3,6 +3,8 @@ package com.shinoow.abyssalcraft.content.energy;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +36,7 @@ public abstract class EnergyStorageMenu extends ContainerMenuBase {
     }
 
     private static Slot energySlot(Container container, int index, int x) {
-        return new Slot(container, index, x, 38) {
+        return new MenuSlot(SlotUse.STORAGE, container, index, x, 38) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof IEnergyContainerItem;

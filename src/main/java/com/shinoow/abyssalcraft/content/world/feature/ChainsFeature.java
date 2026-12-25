@@ -1,27 +1,17 @@
 package com.shinoow.abyssalcraft.content.world.feature;
 
-import com.mojang.serialization.Codec;
 import com.shinoow.abyssalcraft.content.building.BaseBlocks;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /** Vertical Coralium chain with Abyssal-stone anchors at both ends. */
-public final class ChainsFeature extends Feature<NoneFeatureConfiguration> {
+public final class ChainsFeature {
 
-    public ChainsFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
-    }
+    private ChainsFeature() {}
 
-    @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public static boolean place(WorldGenLevel level, RandomSource random, BlockPos origin) {
         int top = LevelCompat.top(level) - 1;
         int links = 5 + random.nextInt(35);
         int bottomY = top - links * 6;

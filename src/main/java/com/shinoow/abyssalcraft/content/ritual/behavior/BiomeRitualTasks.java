@@ -16,7 +16,6 @@ import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.world.BiomeMutationCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -180,8 +179,7 @@ public final class BiomeRitualTasks extends SavedDataCompat {
             for (int x = 0; x < 16; x++) {
                 for (int z = 0; z < 16; z++) {
                     BlockPos column = chunk.getPos().getBlockAt(x, center.getY(), z);
-                    ResourceKey<Biome> key = chunk.getNoiseBiome(QuartPos.fromBlock(column.getX()), QuartPos.fromBlock(column.getY()),
-                        QuartPos.fromBlock(column.getZ())).unwrapKey().orElse(null);
+                    ResourceKey<Biome> key = BiomeMutationCompat.stored(chunk, column).unwrapKey().orElse(null);
                     if (key != null && applies(kind, key)) affected.add(column);
                 }
             }

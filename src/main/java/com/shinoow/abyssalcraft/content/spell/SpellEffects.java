@@ -146,7 +146,7 @@ final class SpellEffects {
             double x = monster.getX() + (random.nextDouble() - 0.5D) * 96.0D;
             double y = monster.getY() + random.nextInt(64) - 32;
             double z = monster.getZ() + (random.nextDouble() - 0.5D) * 96.0D;
-            if (cast.caster().distanceToSqr(x, y, z) >= BANISHED * BANISHED && monster.randomTeleport(x, y, z, true)) {
+            if (cast.caster().distanceToSqr(x, y, z) >= BANISHED * BANISHED && EntityCompat.blink(monster, x, y, z)) {
                 cast.level().playSound(null, monster.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 return;
             }
@@ -168,9 +168,8 @@ final class SpellEffects {
     static boolean lift(SpellCast cast) {
         ServerPlayer caster = cast.caster();
         Vec3 movement = caster.getDeltaMovement();
-        caster.setDeltaMovement(movement.x, 0.119D, movement.z);
+        EntityCompat.push(caster, movement.x, 0.119D, movement.z);
         caster.resetFallDistance();
-        caster.hurtMarked = true;
         return true;
     }
 

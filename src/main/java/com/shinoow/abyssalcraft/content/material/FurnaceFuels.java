@@ -1,7 +1,9 @@
 package com.shinoow.abyssalcraft.content.material;
 
 import com.shinoow.abyssalcraft.core.machine.Fuels;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+
+import java.util.Map;
 
 /** The materials that a furnace burns. */
 public final class FurnaceFuels {
@@ -16,8 +18,8 @@ public final class FurnaceFuels {
 
     private FurnaceFuels() {}
 
-    /** How long the item burns, or 0 if the mod does not say. */
-    public static int ticks(ItemStack stack) {
-        return FUELS.ticks(stack);
+    /** The ticks for which a furnace burns one of each item. */
+    public static Map<Item, Integer> all() {
+        return FUELS.items();
     }
 }

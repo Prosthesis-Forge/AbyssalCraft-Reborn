@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.core.block;
 
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -28,14 +29,9 @@ public final class DisplayedItem {
                 if (!player.getAbilities().instabuild) held.shrink(1);
             } else {
                 store.accept(ItemStack.EMPTY);
-                give(player, stored);
+                InventoryCompat.give(player, stored);
             }
         }
         return InteractionCompat.success(player.level());
-    }
-
-    /** Gives a player an item, which drops if there is no room for it. */
-    public static void give(Player player, ItemStack stack) {
-        if (!player.addItem(stack)) player.drop(stack, false);
     }
 }

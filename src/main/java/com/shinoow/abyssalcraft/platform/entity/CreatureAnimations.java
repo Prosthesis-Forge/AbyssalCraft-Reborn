@@ -32,7 +32,7 @@ public final class CreatureAnimations {
         controllers.add(new AnimationController<>(/*? if <26.1 {*/creature, /*?}*/"strike", 2, state -> {
             AnimationController<?> controller = state./*? if >=26.1 {*//*controller*//*?} else {*/getController/*?}*/();
             boolean striking = state.isCurrentAnimation(STRIKE) && !controller.hasAnimationFinished();
-            if (creature.swinging || striking) return state.setAndContinue(STRIKE);
+            if (EntityCompat.isSwinging(creature) || striking) return state.setAndContinue(STRIKE);
             controller./*? if >=26.1 {*//*reset*//*?} else {*/forceAnimationReset/*?}*/();
             return PlayState.STOP;
         }));

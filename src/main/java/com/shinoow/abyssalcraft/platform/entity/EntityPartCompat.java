@@ -15,6 +15,7 @@ import net.minecraftforge.entity.PartEntity;
 import net.minecraft.server.level.ServerEntity;
 import net.neoforged.neoforge.entity.PartEntity;
 *///?}
+
 //? if >=26.1 {
 /*import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
@@ -96,10 +97,17 @@ public final class EntityPartCompat {
             return getParent().getPickResult();
         }
 
+        //? if >=26.4 {
+        /*@Override
+        public Entity getGraphRoot() {
+            return getParent().getGraphRoot();
+        }
+        *///?} else {
         @Override
         public boolean is(Entity entity) {
             return this == entity || getParent() == entity;
         }
+        //?}
 
         //? if <1.21 {
         @Override

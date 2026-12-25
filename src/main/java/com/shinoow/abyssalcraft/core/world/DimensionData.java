@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.core.world;
 
+import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
@@ -19,7 +20,8 @@ public record DimensionData(
     int ritualBookType,
     Set<ResourceKey<Level>> connectedDimensions,
     Optional<ResourceLocation> portalMob,
-    Optional<ResourceLocation> overlay
+    Optional<ResourceLocation> overlay,
+    ResourceLocation stone
 ) {
 
     public DimensionData {
@@ -28,6 +30,7 @@ public record DimensionData(
         Objects.requireNonNull(connectedDimensions, "connectedDimensions");
         Objects.requireNonNull(portalMob, "portalMob");
         Objects.requireNonNull(overlay, "overlay");
+        Objects.requireNonNull(stone, "stone");
         if (minimumGatewayTier < 0 || minimumGatewayTier > 3) {
             throw new IllegalArgumentException("minimumGatewayTier must be between 0 and 3");
         }
@@ -59,6 +62,7 @@ public record DimensionData(
         private int ritualBookType = -1;
         private ResourceLocation portalMob;
         private ResourceLocation overlay;
+        private ResourceLocation stone = ACRef.vanilla("stone");
 
         private Builder(ResourceKey<Level> dimension, String displayKey, int color) {
             this.dimension = dimension;
@@ -99,11 +103,17 @@ public record DimensionData(
             return this;
         }
 
+        /** The block of the platform for travellers who arrive over nothing. */
+        public Builder stone(ResourceLocation block) {
+            stone = block;
+            return this;
+        }
+
         public DimensionData build() {
             int resolvedRitualBookType = ritualBookType < 0 ? minimumBookType : ritualBookType;
             return new DimensionData(dimension, displayKey, color, minimumGatewayTier, minimumBookType,
                 resolvedRitualBookType,
-                connectedDimensions, Optional.ofNullable(portalMob), Optional.ofNullable(overlay));
+                connectedDimensions, Optional.ofNullable(portalMob), Optional.ofNullable(overlay), stone);
         }
     }
 }

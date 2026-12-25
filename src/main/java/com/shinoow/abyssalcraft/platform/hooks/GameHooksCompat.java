@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.platform.hooks;
 
-import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
@@ -9,7 +8,6 @@ import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
-import com.shinoow.abyssalcraft.content.material.FurnaceFuels;
 import com.shinoow.abyssalcraft.content.plague.DeathConversions;
 import com.shinoow.abyssalcraft.content.plague.EffectHooks;
 import com.shinoow.abyssalcraft.content.plague.Faction;
@@ -22,17 +20,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 
 //? if forge {
-import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.AnimalTameEvent;
 import net.minecraftforge.event.entity.living.BabyEntitySpawnEvent;
@@ -50,12 +43,9 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerSetSpawnEvent;
 import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
-import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
-import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 //?} else {
 /*import net.neoforged.bus.api.EventPriority;
-import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
@@ -72,8 +62,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerSetSpawnEvent;
-import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 *///?}
 
@@ -111,10 +99,6 @@ public final class GameHooksCompat {
             event.setNewDamage(onDamage(event.getEntity(), event.getSource(), event.getNewDamage()));
         });
         *///?}
-        EventBuses.game().addListener((FurnaceFuelBurnTimeEvent event) -> {
-            int ticks = FurnaceFuels.ticks(event.getItemStack());
-            if (ticks > 0) event.setBurnTime(ticks);
-        });
         EventBuses.game().addListener((LivingKnockBackEvent event) -> {
             if (EnchantmentEffects.preventsKnockback(event.getEntity())) {
                 event.setCanceled(true);
@@ -135,7 +119,7 @@ public final class GameHooksCompat {
             event.setCancellationResult(named);
             event.setCanceled(true);
         });
-        EventBuses.game().addListener((BlockEvent.BlockToolModificationEvent event) -> onToolModification(event));
+        TillingHooks.attach();
         EventBuses.game().addListener((PlayerSetSpawnEvent event) -> onSetSpawn(event));
         EventBuses.game().addListener(GameHooksCompat::onSleep);
         EventBuses.game().addListener((EntityTeleportEvent.EnderPearl event) -> {
@@ -230,31 +214,6 @@ public final class GameHooksCompat {
             *///?}
                 event.getStack().shrink(1);
             }
-        }
-        event.setCanceled(true);
-    }
-
-    private static void onToolModification(BlockEvent.BlockToolModificationEvent event) {
-        //? if forge {
-        if (event.getToolAction() != ToolActions.HOE_TILL) return;
-        //?} else {
-        /*if (event.getItemAbility() != ItemAbilities.HOE_TILL) return;
-        *///?}
-        if (!PurgeHooks.isPurged(event.getLevel(), event.getPos())) {
-            BlockState ground = event.getState();
-            if ((ground.is(DecoBlocks.DREADLANDS_DIRT.get()) || ground.is(DecoBlocks.DREADLANDS_GRASS.get()))
-                && HoeItem.onlyIfAirAbove(event.getContext())) event.setFinalState(Blocks.FARMLAND.defaultBlockState());
-            return;
-        }
-        if (!event.isSimulated() && !event.getContext().getLevel().isClientSide() && event.getPlayer() != null) {
-            //? if <1.21 {
-            event.getHeldItemStack().hurtAndBreak(1, event.getPlayer(),
-                player -> player.broadcastBreakEvent(event.getContext().getHand()));
-            //?} else {
-            /*event.getHeldItemStack().hurtAndBreak(1, event.getPlayer(),
-                event.getContext().getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
-                    ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-            *///?}
         }
         event.setCanceled(true);
     }

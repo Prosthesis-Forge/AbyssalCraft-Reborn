@@ -8,6 +8,7 @@ import com.shinoow.abyssalcraft.platform.item.ItemCompat;
 import com.shinoow.abyssalcraft.platform.menu.MenuCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -29,9 +30,9 @@ public final class RendingPedestals {
     public static final Supplier<Block> RENDING_PEDESTAL = BLOCKS.register("rending_pedestal", () ->
         new RendingPedestalBlock(BlockFactory.properties().mapColor(MapColor.STONE).strength(6.0F, 12.0F).requiresCorrectToolForDrops()
             .sound(SoundType.STONE).noOcclusion()));
-    public static final Supplier<RendingPedestalBlockItem> RENDING_PEDESTAL_ITEM =
+    public static final Supplier<Item> RENDING_PEDESTAL_ITEM =
         ITEMS.register("rending_pedestal", () ->
-            new RendingPedestalBlockItem(RENDING_PEDESTAL.get(), ItemCompat.properties()));
+            new BlockItem(RENDING_PEDESTAL.get(), ItemCompat.properties()));
     public static final Supplier<BlockEntityType<RendingPedestalBlockEntity>> RENDING_PEDESTAL_BE =
         BlockEntityCompat.register(BLOCK_ENTITIES, "rending_pedestal",
             RendingPedestalBlockEntity::new, RENDING_PEDESTAL);

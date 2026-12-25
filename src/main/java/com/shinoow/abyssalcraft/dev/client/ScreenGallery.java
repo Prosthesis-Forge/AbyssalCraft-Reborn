@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.content.spell.network.OpenSpellbookMessage;
 import com.shinoow.abyssalcraft.core.energy.IEnergyContainerItem;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import com.shinoow.abyssalcraft.platform.player.PermissionCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -80,7 +81,7 @@ final class ScreenGallery {
 
     private static Gallery.Picture picture(String name, Runnable... steps) {
         List<Runnable> all = new ArrayList<>(List.of(() -> {
-            if (Minecraft.getInstance().screen != null) Minecraft.getInstance().screen.onClose();
+            if (ScreenCompat.current() != null) ScreenCompat.current().onClose();
         }));
         all.addAll(List.of(steps));
         return new Gallery.Picture(name, WAIT, all);

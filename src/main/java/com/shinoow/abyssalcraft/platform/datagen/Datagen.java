@@ -9,7 +9,6 @@ import com.shinoow.abyssalcraft.platform.data.CommonTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,6 +16,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
@@ -340,6 +340,11 @@ public final class Datagen {
         };
     }
 
+    /** The tag of the blocks that hoes till, where the game asks a tag. In the other versions an event tells it. */
+    public static Optional<String> tillable() {
+        return /*? if >=26.4 {*//*Optional.of("minecraft:turns_into_farmland")*//*?} else {*/Optional.empty()/*?}*/;
+    }
+
     /** What each tier of tools cannot harvest, where the game asks for it as a tag. */
     public static void toolTierTags(BiConsumer<String, String[]> tags) {
         //? if neoforge {
@@ -368,9 +373,13 @@ public final class Datagen {
         modBus.addListener((GatherDataEvent event) -> {
         //?}
             generators.run();
-            PackOutput output = event.getGenerator().getPackOutput();
             for (Generator generator : GENERATORS) {
-                event.getGenerator().addProvider(true, provider(generator, output.getOutputFolder(), event.getLookupProvider()));
+                //? if >=26.4 {
+                /*event.addProvider((DataProvider.Factory<DataProvider>) output -> provider(generator, output.getOutputFolder(), event.registries()));
+                *///?} else {
+                event.getGenerator().addProvider(true,
+                    provider(generator, event.getGenerator().getPackOutput().getOutputFolder(), event.getLookupProvider()));
+                //?}
             }
         });
     }

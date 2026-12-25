@@ -37,7 +37,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -222,9 +221,8 @@ public final class EnergyFixture {
         clear();
     }
 
-    /** The biome of the 4 x 4 x 4 blocks around a place. {@code getBiome} blurs the borders between them. */
     private Holder<Biome> cellBiome(BlockPos at) {
-        return level.getNoiseBiome(QuartPos.fromBlock(at.getX()), QuartPos.fromBlock(at.getY()), QuartPos.fromBlock(at.getZ()));
+        return BiomeMutationCompat.stored(level.getChunkAt(at), at);
     }
 
     private void depositioner() {

@@ -41,18 +41,19 @@ public final class Fuels {
     /** How long one item of the stack burns, or 0. */
     public int ticks(ItemStack stack) {
         if (stack.isEmpty()) return 0;
-        Integer ticks = byItem().get(stack.getItem());
+        Integer ticks = items().get(stack.getItem());
         if (ticks != null) return ticks;
         return fluid == null ? 0 : MachineItemCompat.fluidAmount(stack, fluid) * ticksOfFluid;
     }
 
     /** One of every item that burns, and a bucket of the fluid. */
     public List<ItemStack> examples() {
-        Stream<Item> bucket = fluid == null ? Stream.empty() : Stream.of(BuiltInRegistries.FLUID.get(fluid).getBucket());
+        Stream<Item> bucket = fluid == null ? Stream.empty() : Stream.of(MachineItemCompat.bucket(fluid));
         return Stream.concat(ticks.keySet().stream().map(id -> BuiltInRegistries.ITEM.get(id)), bucket).map(ItemStack::new).toList();
     }
 
-    private Map<Item, Integer> byItem() {
+    /** The ticks for which one of each item burns. */
+    public Map<Item, Integer> items() {
         if (ticksOfItem == null) {
             Map<Item, Integer> items = new HashMap<>();
             ticks.forEach((id, time) -> items.put(BuiltInRegistries.ITEM.get(id), time));

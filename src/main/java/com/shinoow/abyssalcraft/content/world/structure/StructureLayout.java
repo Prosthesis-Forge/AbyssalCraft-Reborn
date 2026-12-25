@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.world.structure;
 
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import com.shinoow.abyssalcraft.platform.world.content.GroundedPiece.Bedding;
+import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Rotation;
@@ -30,7 +31,7 @@ public final class StructureLayout {
     /** Builds everything at once, for rituals and altars. */
     public static void build(ServerLevel level, BlockPos origin, Consumer<StructureLayout> parts) {
         List<StructurePiece> pieces = new ArrayList<>();
-        parts.accept(new StructureLayout(level.getStructureManager(), pieces::add, origin, Rotation.NONE));
+        parts.accept(new StructureLayout(StructureCompat.templates(level), pieces::add, origin, Rotation.NONE));
         for (StructurePiece piece : pieces) {
             piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(),
                 piece.getBoundingBox(), LevelCompat.chunkPos(origin), origin);

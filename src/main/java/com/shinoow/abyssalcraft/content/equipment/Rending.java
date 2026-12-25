@@ -10,6 +10,7 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.item.EnchantmentDataCompat;
+import com.shinoow.abyssalcraft.platform.item.InventoryCompat;
 import com.shinoow.abyssalcraft.platform.item.ItemDataCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -102,7 +103,7 @@ public enum Rending {
             int stored = stored(stack, energy.energy());
             for (; stored >= energy.amount(); stored -= energy.amount()) {
                 ItemStack essence = energy.result().copy();
-                if (!player.getInventory().add(essence)) player.drop(essence, false);
+                InventoryCompat.give(player, essence);
             }
             store(stack, energy.energy(), stored);
         }

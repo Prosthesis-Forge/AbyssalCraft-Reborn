@@ -75,4 +75,27 @@ stonecutter parameters {
         moved("$gecko.renderer.layer", "com.geckolib.renderer.layer", "GeoRenderLayer")
         moved("$gecko.util", "com.geckolib.util", "GeckoLibUtil")
     }
+    replacements.string(current.parsed >= "26.4") {
+        listOf("CHICKEN", "COW", "ENDERMAN", "FIREBALL", "HORSE", "HUSK", "IRON_GOLEM", "LIGHTNING_BOLT", "PIG", "RABBIT", "SHEEP",
+            "SKELETON", "SPIDER", "SQUID", "VINDICATOR", "WOLF", "ZOMBIE")
+            .forEach { replace("EntityType.$it", "net.minecraft.world.entity.EntityTypes.$it") }
+        replace("net.minecraft.world.level.block.SoundType;", "net.minecraft.world.level.block.sounds.BlockSoundSets;")
+        listOf("GLASS", "GRASS", "GRAVEL", "METAL", "SAND", "SLIME_BLOCK", "STONE", "WOOD", "WOOL")
+            .forEach { replace("SoundType.$it", "BlockSoundSets.$it") }
+        replace("BlockSetType.OAK", "BlockSetType.DEFAULT_WOOD")
+        replace("PushReaction.BLOCK", "PushReaction.IMMOVEABLE")
+        replace("net.minecraft.advancements.CriteriaTriggers;", "net.minecraft.advancements.triggers.CriteriaTriggers;")
+        val material = "net.minecraft.world.level.levelgen.material"
+        replace("net.minecraft.world.level.levelgen.SurfaceRules;", "$material.MaterialRules;")
+        replace("SurfaceRules.RuleSource", "$material.rule.MaterialRule")
+        replace("SurfaceRules.ConditionSource", "$material.condition.MaterialCondition")
+        replace("SurfaceRules.noiseCondition(", "MaterialRules.noiseCondition2d(")
+        listOf("abovePreliminarySurface", "ifTrue", "sequence", "state", "stoneDepthCheck", "waterBlockCheck", "yBlockCheck")
+            .forEach { replace("SurfaceRules.$it(", "MaterialRules.$it(") }
+        replace("Mth.clamp(", "Math.clamp(")
+        replace("BlockPos.withinManhattan(", "BlockPos.withinBoxByManhattanDistance(")
+        replace("Items.WHITE_WOOL", "Items.WOOL.pick(net.minecraft.world.item.DyeColor.WHITE)")
+        replace("Blocks.RED_STAINED_GLASS", "Blocks.STAINED_GLASS.pick(net.minecraft.world.item.DyeColor.RED)")
+        replace("mulPose(Axis.", "rotate(Axis.")
+    }
 }

@@ -195,7 +195,7 @@ public class RemnantMob extends EliteMob implements Merchant, ShearableCompat {
     protected void loadData(DataReader in) {
         super.loadData(in);
         angerTime = Math.max(0, in.getInt("AngerTime"));
-        enemy = EntityType.byString(in.getString("Enemy")).orElse(null);
+        enemy = BuiltInRegistries.ENTITY_TYPE.getOptional(ACRef.parse(in.getString("Enemy"))).orElse(null);
         String profession = in.getString("Profession");
         for (Profession candidate : Profession.values()) if (candidate.name().equals(profession)) setProfession(candidate);
         restockTime = Math.max(0, in.getInt("RestockTime"));

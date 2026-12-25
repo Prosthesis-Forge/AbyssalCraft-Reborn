@@ -3,11 +3,12 @@ package com.shinoow.abyssalcraft.content.machine.brewing;
 import com.shinoow.abyssalcraft.core.menu.ContainerMenuBase;
 import com.shinoow.abyssalcraft.core.menu.MenuValues;
 import com.shinoow.abyssalcraft.platform.machine.BrewingHooksCompat;
+import com.shinoow.abyssalcraft.platform.menu.MenuSlot;
+import com.shinoow.abyssalcraft.platform.menu.SlotUse;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -41,13 +42,18 @@ public final class BrewingStandMenu extends ContainerMenuBase {
             new MenuValues(BrewingStandBlockEntity.DATA_COUNT));
     }
 
-    private final class BrewingSlot extends Slot {
+    private final class BrewingSlot extends MenuSlot {
 
         private final Level level;
 
         BrewingSlot(Level level, int index, int x, int y) {
-            super(stand, index, x, y);
+            super(use(index), stand, index, x, y);
             this.level = level;
+        }
+
+        private static SlotUse use(int index) {
+            if (index == BrewingStandBlockEntity.SLOT_FUEL) return SlotUse.FUEL;
+            return index >= BrewingStandBlockEntity.SLOT_FINISHED ? SlotUse.RESULT : SlotUse.INPUT;
         }
 
         @Override

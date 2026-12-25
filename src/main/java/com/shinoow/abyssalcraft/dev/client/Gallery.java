@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.dev.client;
 
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.client.ClientHooksCompat;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -52,7 +53,7 @@ public final class Gallery {
     private void tick() {
         Minecraft minecraft = Minecraft.getInstance();
         if (!joined) {
-            if (!(minecraft.screen instanceof TitleScreen)) return;
+            if (!(ScreenCompat.current() instanceof TitleScreen)) return;
             joined = true;
             minecraft.getWindow().setWindowed(1600, 960);
             ClientDevCompat.createWorld("gallery", show.equals("structures") ? WorldPresets.NORMAL : WorldPresets.FLAT);

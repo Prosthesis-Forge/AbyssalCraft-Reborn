@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.projectile;
 
 import com.shinoow.abyssalcraft.content.plague.Infection;
 import com.shinoow.abyssalcraft.platform.entity.ArrowCompat;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,8 +24,8 @@ public class CoraliumArrow extends ArrowCompat {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         Entity victim = result.getEntity();
-        int oldInvulnerability = victim.invulnerableTime;
+        int cooldown = DamageCompat.cooldown(victim);
         super.onHitEntity(result);
-        if (!level().isClientSide() && victim.invulnerableTime != oldInvulnerability) Infection.coralium(victim);
+        if (!level().isClientSide() && DamageCompat.cooldown(victim) != cooldown) Infection.coralium(victim);
     }
 }

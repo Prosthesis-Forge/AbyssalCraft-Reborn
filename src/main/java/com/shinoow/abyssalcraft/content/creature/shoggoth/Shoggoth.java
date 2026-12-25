@@ -19,6 +19,7 @@ import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.registry.ModSounds;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.entity.SyncedData;
@@ -274,7 +275,7 @@ public final class Shoggoth extends ModeledMob implements EntityPartCompat.Paren
         if (isImmuneTo(source)) return false;
         if (source.is(DamageTypes.IN_WALL)) {
             if (!mayDissolve() || level().getBlockState(blockPosition()).is(BaseBlocks.MONOLITH_STONE.get())) return false;
-            if (invulnerableTime <= 10) sprayAcid(true);
+            if (DamageCompat.cooldown(this) <= 10) sprayAcid(true);
         }
         return super.takeDamage(source, amount);
     }

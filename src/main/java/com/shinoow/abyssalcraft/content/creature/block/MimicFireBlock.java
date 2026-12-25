@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.network.FireMessage;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.FireBlockCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -24,7 +25,7 @@ public final class MimicFireBlock extends FireBlockCompat {
     protected InteractionResult onUse(Level level, BlockPos pos, Player player, InteractionHand hand) {
         if (level.isClientSide()) {
             ACNetwork.sendToServer(new FireMessage(pos));
-            player.swing(hand);
+            EntityCompat.swing(player, hand);
         }
         return InteractionCompat.success(level);
     }

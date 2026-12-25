@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.machine.client;
 import com.shinoow.abyssalcraft.content.machine.materializer.MaterializerMenu;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.MenuScreenCompat;
+import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -37,7 +38,8 @@ public class MaterializerScreen extends MenuScreenCompat<MaterializerMenu> {
     }
 
     private void updateButtons() {
-        previous.visible = next.visible = menu.maxPage() > 0;
+        ScreenCompat.show(previous, menu.maxPage() > 0);
+        ScreenCompat.show(next, menu.maxPage() > 0);
         previous.active = menu.page() > 0;
         next.active = menu.page() < menu.maxPage();
     }

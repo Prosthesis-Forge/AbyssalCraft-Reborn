@@ -19,6 +19,11 @@ import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.config.ModConfig;
 *///?}
 
+//? if >=26.4 {
+/*import com.shinoow.abyssalcraft.core.ModInfo;
+import java.util.Locale;
+*///?}
+
 /** Builds and registers the option files. */
 public final class ConfigCompat {
 
@@ -152,12 +157,16 @@ public final class ConfigCompat {
         BUILT_SPECS.add(built);
         ModConfig.Type t = switch (type) {
             case CLIENT -> ModConfig.Type.CLIENT;
-            case SERVER -> ModConfig.Type.SERVER;
-            default -> ModConfig.Type.COMMON;
+            case SERVER -> ModConfig.Type./*? if >=26.4 {*//*SYNCED*//*?} else {*/SERVER/*?}*/;
+            default -> ModConfig.Type./*? if >=26.4 {*//*LOCAL*//*?} else {*/COMMON/*?}*/;
         };
         //? if forge {
         ModLoadingContext.get().registerConfig(t, built.spec);
-        //?} else {
+        //?} else if >=26.4 {
+        /*// The kinds have new names there. The files keep the names that they have in the older versions.
+        ModLoadingContext.get().getActiveContainer().registerConfig(t, built.spec,
+            ModInfo.MOD_ID + "-" + type.name().toLowerCase(Locale.ROOT) + ".toml");
+        *///?} else {
         /*ModLoadingContext.get().getActiveContainer().registerConfig(t, built.spec);
         *///?}
     }

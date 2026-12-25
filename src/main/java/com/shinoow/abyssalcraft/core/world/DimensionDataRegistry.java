@@ -148,6 +148,7 @@ public final class DimensionDataRegistry {
             .minimumBookType(1)
             .connectedTo(ACDimensions.DREADLANDS)
             .portalMob(ACRef.id("abyssalzombie"))
+            .stone(ACRef.id("abyssal_stone"))
             .build());
         register(DimensionData.builder(ACDimensions.DREADLANDS,
                 "dimension.abyssalcraft.dreadlands", 0xFFFF0000)
@@ -155,6 +156,7 @@ public final class DimensionDataRegistry {
             .minimumBookType(2)
             .connectedTo(ACDimensions.ABYSSAL_WASTELAND, ACDimensions.OMOTHOL)
             .portalMob(ACRef.id("dreadling"))
+            .stone(ACRef.id("dreadstone"))
             .build());
         register(DimensionData.builder(ACDimensions.OMOTHOL,
                 "dimension.abyssalcraft.omothol", 0xFF00FFFF)
@@ -163,6 +165,7 @@ public final class DimensionDataRegistry {
             .connectedTo(ACDimensions.DREADLANDS, ACDimensions.DARK_REALM)
             .portalMob(ACRef.id("jzaharminion"))
             .overlay(ACRef.id("textures/model/omothol_portal.png"))
+            .stone(ACRef.id("omothol_stone"))
             .build());
         register(DimensionData.builder(ACDimensions.DARK_REALM,
                 "dimension.abyssalcraft.dark_realm", 0xFF000000)
@@ -171,6 +174,7 @@ public final class DimensionDataRegistry {
             .ritualBookType(0)
             .connectedTo(ACDimensions.OMOTHOL)
             .portalMob(ACRef.id("shadowmonster"))
+            .stone(ACRef.id("darkstone"))
             .build());
         register(DimensionData.builder(Level.OVERWORLD, "dimension.minecraft.overworld", 0xFF0000FF)
             .connectedTo(Level.NETHER, Level.END)
@@ -178,9 +182,11 @@ public final class DimensionDataRegistry {
         register(DimensionData.builder(Level.NETHER, "dimension.minecraft.the_nether", 0xFFFC5700)
             .connectedTo(Level.OVERWORLD)
             .portalMob(ACRef.vanilla("zombified_piglin"))
+            .stone(ACRef.vanilla("netherrack"))
             .build());
         register(DimensionData.builder(Level.END, "dimension.minecraft.the_end", 0xFFCC00FA)
             .connectedTo(Level.OVERWORLD)
+            .stone(ACRef.vanilla("end_stone"))
             .build());
     }
 }

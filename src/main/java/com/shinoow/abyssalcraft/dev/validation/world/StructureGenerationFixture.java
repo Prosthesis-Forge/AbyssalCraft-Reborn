@@ -7,6 +7,7 @@ import com.shinoow.abyssalcraft.content.world.structure.StructureContent;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
+import com.shinoow.abyssalcraft.platform.world.content.StructureCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -78,7 +79,7 @@ public final class StructureGenerationFixture {
         if (locating > LOCATE_LIMIT_MILLIS) report.accept("found after " + locating + " ms");
 
         StructureStart start = level.getChunk(found.getFirst()).getStartForStructure(structure.value());
-        if (start == null || !start.isValid()) {
+        if (!StructureCompat.exists(start)) {
             report.accept("no start at " + found.getFirst().toShortString());
             return;
         }
