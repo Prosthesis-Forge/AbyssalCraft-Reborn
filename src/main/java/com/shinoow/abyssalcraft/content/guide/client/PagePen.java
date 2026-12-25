@@ -3,7 +3,6 @@ package com.shinoow.abyssalcraft.content.guide.client;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
@@ -23,7 +22,8 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
 
         boolean isMouseOver(int x, int y, int width, int height);
 
-        void showTooltip(List<Component> lines);
+        /** Tells what an item under the mouse is. */
+        void showItem(ItemStack stack);
 
         BookColors colors();
 
@@ -34,7 +34,7 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
     public static final int WIDTH = 116;
     public static final int HEIGHT = 156;
     /** Where the text below a title begins. */
-    static final int BODY = 16;
+    static final int BODY = 18;
     private static final int INK = 0x333333;
     private static final int BUTTON_WIDTH = 100;
     private static final int BUTTON_HEIGHT = 18;
@@ -96,7 +96,7 @@ public record PagePen(Canvas canvas, int left, int top, Book book) {
     void item(ItemStack stack, int x, int y, int size) {
         if (stack.isEmpty()) return;
         icon(stack, x, y, size);
-        if (isMouseOver(x, y, size, size)) book.showTooltip(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
+        if (isMouseOver(x, y, size, size)) book.showItem(stack);
     }
 
     void icon(ItemStack stack, int x, int y, int size) {

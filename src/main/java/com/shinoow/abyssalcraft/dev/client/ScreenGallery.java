@@ -14,8 +14,10 @@ import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.Platform;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import com.shinoow.abyssalcraft.platform.client.guide.GuideBooks;
+import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
 import com.shinoow.abyssalcraft.platform.player.PermissionCompat;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -33,6 +35,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /** Every screen of the mod with something in it, and one page of every kind in the Necronomicon. */
@@ -73,6 +76,15 @@ final class ScreenGallery {
         for (NecronomiconBook book : NecronomiconBook.values()) {
             pictures.add(picture("book-" + book.id().getPath(), () -> NecronomiconScreen.open(book)));
         }
+        Runnable staff = () -> NecronomiconScreen.openEntry(BOOK, ACRef.id("ritual/abyssal_wasteland_staff_of_rending"));
+        Runnable atItem = () -> onBook(199, 84, ClientDevCompat::pointAt);
+        Runnable atArrowBack = () -> onBook(136, 178, ClientDevCompat::pointAt);
+        Runnable clickArrowBack = () -> onBook(136, 178, ClientDevCompat::click);
+        pictures.add(picture("book-item-under-mouse", staff, atItem));
+        pictures.add(picture("book-item-clicked", staff, atItem, () -> onBook(199, 84, ClientDevCompat::click)));
+        pictures.add(picture("book-start", staff, atArrowBack, clickArrowBack, clickArrowBack));
+        pictures.add(picture("book-search", staff, atArrowBack, clickArrowBack, clickArrowBack,
+            () -> onBook(35, 164, ClientDevCompat::click), () -> ClientDevCompat.type("staff")));
         book(pictures, "book", chapter -> NecronomiconScreen.openChapter(BOOK, chapter),
             entry -> NecronomiconScreen.openEntry(BOOK, ACRef.id(entry)));
         return pictures;
@@ -97,6 +109,12 @@ final class ScreenGallery {
             entries.putIfAbsent("research-" + research.category().id(), "research/" + research.id().getPath());
         }
         return entries;
+    }
+
+    /** Does something at a place of the open Necronomicon, counted from its corner. */
+    private static void onBook(int x, int y, BiConsumer<Integer, Integer> action) {
+        Screen screen = ScreenCompat.current();
+        action.accept((screen.width - 272) / 2 + x, (screen.height - 180) / 2 + y);
     }
 
     /** Pages of a Necronomicon, on the screen that players get or on the mod's own one. */

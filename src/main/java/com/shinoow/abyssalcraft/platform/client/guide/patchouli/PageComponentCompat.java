@@ -4,14 +4,15 @@ import com.shinoow.abyssalcraft.content.guide.NecronomiconBook;
 import com.shinoow.abyssalcraft.content.guide.client.BookColors;
 import com.shinoow.abyssalcraft.content.guide.client.PagePen;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Style;
+import net.minecraft.world.item.ItemStack;
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.ICustomComponent;
 import vazkii.patchouli.api.IVariable;
 
-import java.util.List;
 import java.util.function.UnaryOperator;
 
 //? if >=1.21 {
@@ -53,8 +54,8 @@ public abstract class PageComponentCompat implements ICustomComponent {
             }
 
             @Override
-            public void showTooltip(List<Component> lines) {
-                context.setHoverTooltipComponents(lines);
+            public void showItem(ItemStack stack) {
+                context.setHoverTooltipComponents(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
             }
 
             @Override

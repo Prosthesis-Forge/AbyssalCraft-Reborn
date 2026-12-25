@@ -122,7 +122,7 @@ public final class SubjectPages {
     /** What to do for a research. */
     private static void deed(Research research, PagePen pen) {
         pen.text(List.of(Component.translatable(research.deedKey(),
-            ComponentUtils.formatList(research.targetNames(), Component::translatable))), 16);
+            ComponentUtils.formatList(research.targetNames(), Component::translatable))), PagePen.BODY);
     }
 
     /** What to do for a research, and whether the reader has done it. */
@@ -168,7 +168,7 @@ public final class SubjectPages {
 
     private static void write(PagePen pen, Component title, List<Component> facts) {
         pen.title(title, 0);
-        pen.text(facts, 16);
+        pen.text(facts, PagePen.BODY);
     }
 
     /** Shows one item in the middle and the others around it, beginning at the top. */

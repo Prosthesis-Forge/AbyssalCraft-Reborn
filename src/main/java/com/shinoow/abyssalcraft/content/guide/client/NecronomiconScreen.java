@@ -10,12 +10,18 @@ import com.shinoow.abyssalcraft.core.knowledge.Researches;
 import com.shinoow.abyssalcraft.core.network.ACNetwork;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -51,6 +57,10 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
     private static final int LARGE_ICON = 48;
     private static final int SPELLBOOK_X = 8;
     private static final int SPELLBOOK_Y = 134;
+    /** The box for the words to look for, at the bottom of the left page. */
+    private static final int SEARCH_Y = 142;
+    private static final int SEARCH_HEIGHT = 9;
+    private static final int SEARCH_MARGIN = 3;
 
     private static final Map<NecronomiconBook, List<BookChapter>> CHAPTERS = new EnumMap<>(NecronomiconBook.class);
     /** Where each book was closed. */
@@ -78,6 +88,8 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
     /** What a click does where the mouse is. */
     @Nullable
     private Runnable underMouse;
+    @Nullable
+    private EditBox searchBox;
 
     private NecronomiconScreen(NecronomiconBook book, Place place) {
         super(Component.translatable(book.title()));
@@ -106,13 +118,33 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
         return CHAPTERS.computeIfAbsent(book, BookChapter::of);
     }
 
+    /** The chapters of a book and those inside them. */
+    private static Stream<BookChapter> allChapters(NecronomiconBook book) {
+        return chapters(book).stream().flatMap(chapter -> Stream.concat(Stream.of(chapter), chapter.parts().stream()));
+    }
+
     private static BookChapter find(NecronomiconBook book, Predicate<BookChapter> test) {
-        return chapters(book).stream().flatMap(chapter -> Stream.concat(Stream.of(chapter), chapter.parts().stream()))
-            .filter(test).findFirst().orElseThrow();
+        return allChapters(book).filter(test).findFirst().orElseThrow();
+    }
+
+    private static Place search(NecronomiconBook book, String words) {
+        return Place.list(BookChapter.search(words, allChapters(book).flatMap(chapter -> chapter.entries().stream())
+            .filter(NecronomiconScreen::isOpen)));
     }
 
     private static int position(BookChapter chapter, ResourceLocation entry) {
         return chapter.entries().stream().map(BookChapter.Entry::id).toList().indexOf(entry);
+    }
+
+    @Override
+    protected void init() {
+        searchBox = addWidget(new EditBox(font, (width - WIDTH) / 2 + LEFT_PAGE + SEARCH_MARGIN, (height - HEIGHT) / 2 + PAGE_TOP + SEARCH_Y,
+            PagePen.WIDTH - 2 * SEARCH_MARGIN, SEARCH_HEIGHT, Component.translatable(KEYS + "search.hint")));
+        searchBox.setBordered(false);
+        searchBox.setTextColor(colors().buttonText());
+        searchBox.setHint(Component.translatable(KEYS + "search.hint").withStyle(ChatFormatting.GRAY));
+        searchBox.setValue(words(place));
+        searchBox.setResponder(words -> show(words.isBlank() ? Place.START : search(book, words)));
     }
 
     private void show(Place place) {
@@ -124,6 +156,8 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
     }
 
     private void turnTo(Place place) {
+        // The box answers to its new words, so it comes first.
+        if (!searchBox.getValue().equals(words(place))) searchBox.setValue(words(place));
         show(place);
         Minecraft.getInstance().player.playSound(SoundEvents.BOOK_PAGE_TURN, 1.0F, 1.0F);
     }
@@ -142,14 +176,21 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
         part(canvas, left, top, 0, 0, WIDTH, HEIGHT);
         PagePen leftPage = new PagePen(canvas, left + LEFT_PAGE, top + PAGE_TOP, this);
         PagePen rightPage = new PagePen(canvas, left + RIGHT_PAGE, top + PAGE_TOP, this);
+        boolean canSearch = place.chapter() == null || BookChapter.isSearch(place.chapter()) && place.entry() < 0 && place.turned() == 0;
+        show(searchBox, canSearch);
         if (place.chapter() == null) {
             leftPage.title(title, 0);
-            leftPage.text(List.of(Component.translatable(KEYS + "intro.text")), PagePen.BODY + 2);
+            leftPage.text(List.of(Component.translatable(KEYS + "intro.text")), PagePen.BODY);
             chapters(rightPage, chapters(book), 0);
         } else if (place.entry() < 0) {
             chapter(place.chapter(), leftPage, rightPage);
         } else {
             entry(place.chapter().entries().get(place.entry()), leftPage, rightPage);
+        }
+        if (canSearch) {
+            canvas.fill(searchBox.getX() - SEARCH_MARGIN, searchBox.getY() - SEARCH_MARGIN,
+                searchBox.getX() + searchBox.getWidth() + SEARCH_MARGIN, searchBox.getY() + SEARCH_HEIGHT + SEARCH_MARGIN - 1, colors().button());
+            draw(canvas, searchBox);
         }
         arrow(canvas, PREVIOUS, left + 8, top + ARROW_TOP, turned(-1));
         arrow(canvas, BACK, left + (WIDTH - ARROW_WIDTH) / 2, top + ARROW_TOP, back());
@@ -171,7 +212,7 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
         int first = place.turned() * 2 * ENTRIES;
         if (place.turned() == 0) {
             left.title(chapter.title(), 0);
-            left.text(List.of(chapter.description()), PagePen.BODY + 2);
+            left.text(List.of(chapter.description()), PagePen.BODY);
             left.icon(chapter.icon(), (PagePen.WIDTH - LARGE_ICON) / 2, PagePen.HEIGHT - LARGE_ICON - 16, LARGE_ICON);
             chapters(right, chapter.parts(), 0);
         } else {
@@ -209,8 +250,10 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
 
     /** Whether the player may read an entry. */
     private static boolean isOpen(BookChapter.Entry entry) {
-        Research research = entry.page() == null ? null : Researches.get(entry.page().research());
-        return research == null || KnowledgeGate.isKnown(Minecraft.getInstance().player, research);
+        if (entry.page() == null || entry.page().research() == null) return true;
+        Research research = Researches.get(entry.page().research());
+        // One page needs a research that does not exist, so nobody ever reads it.
+        return research != null && KnowledgeGate.isKnown(Minecraft.getInstance().player, research);
     }
 
     /** What the book shows after one page forwards or backwards, or {@code null} at the end. */
@@ -263,6 +306,11 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
         return go(turned(up > 0.0D ? -1 : 1));
     }
 
+    /** What the reader was looking for at a place, or nothing. */
+    private static String words(Place place) {
+        return place.chapter() != null && BookChapter.isSearch(place.chapter()) ? place.chapter().id().substring(BookChapter.SEARCH.length()) : "";
+    }
+
     private boolean go(@Nullable Place target) {
         if (target == null) return false;
         turnTo(target);
@@ -274,9 +322,27 @@ public final class NecronomiconScreen extends ScreenCompat implements PagePen.Bo
         return mouseX() >= x && mouseX() < x + width && mouseY() >= y && mouseY() < y + height;
     }
 
+    /** A click on the item leads to the page that tells how to make it. */
     @Override
-    public void showTooltip(List<Component> lines) {
-        tooltip = lines;
+    public void showItem(ItemStack stack) {
+        tooltip = new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
+        Place maker = maker(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        if (maker == null) return;
+        tooltip.add(Component.translatable(KEYS + "look_up").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        underMouse = () -> turnTo(maker);
+    }
+
+    /** Another entry about making an item, or {@code null}. */
+    @Nullable
+    private Place maker(ResourceLocation item) {
+        for (BookChapter chapter : chapters(book)) {
+            for (int number = 0; number < chapter.entries().size(); number++) {
+                BookChapter.Entry entry = chapter.entries().get(number);
+                boolean isShown = place.entry() >= 0 && place.chapter().entries().get(place.entry()) == entry;
+                if (item.equals(entry.makes()) && !isShown && isOpen(entry)) return new Place(chapter, number, 0);
+            }
+        }
+        return null;
     }
 
     @Override

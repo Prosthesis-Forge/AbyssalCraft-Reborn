@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.platform.dev.client;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -14,8 +15,14 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 
+import java.lang.reflect.Field;
+import java.util.Map;
+
 //? if >=26.1 {
-/*import net.minecraft.client.renderer.entity.state.EntityRenderState;
+/*import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 *///?} else {
@@ -62,6 +69,38 @@ public final class ClientDevCompat {
         Minecraft minecraft = Minecraft.getInstance();
         Screenshot.grab(minecraft.gameDirectory, name,
             minecraft./*? if >=26.4 {*//*gameRenderer.mainRenderTarget()*//*?} else {*/getMainRenderTarget()/*?}*//*? if >=26.1 {*//*, 1*//*?}*/, message -> {});
+    }
+
+    /** Puts the mouse on a place of the open screen, for the game but not for the computer. */
+    public static void pointAt(int x, int y) {
+        Minecraft minecraft = Minecraft.getInstance();
+        double scale = minecraft.getWindow().getGuiScale();
+        try {
+            for (Map.Entry<String, Double> place : Map.of("xpos", x * scale, "ypos", y * scale).entrySet()) {
+                Field field = MouseHandler.class.getDeclaredField(place.getKey());
+                field.setAccessible(true);
+                field.setDouble(minecraft.mouseHandler, place.getValue());
+            }
+        } catch (ReflectiveOperationException exception) {
+            throw new IllegalStateException("The mouse cannot be moved", exception);
+        }
+    }
+
+    /** Clicks with the left button on a place of the open screen. */
+    public static void click(int x, int y) {
+        //? if >=26.4 {
+        /*ScreenCompat.current().mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(1, 0)), false);
+        *///?} else if >=26.1 {
+        /*ScreenCompat.current().mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(0, 0)), false);
+        *///?} else {
+        ScreenCompat.current().mouseClicked(x, y, 0);
+        //?}
+    }
+
+    /** Types a text into the open screen. */
+    public static void type(String text) {
+        text.chars().forEach(character ->
+            ScreenCompat.current().charTyped(/*? if >=26.1 {*//*new CharacterEvent(character)*//*?} else {*/(char) character, 0/*?}*/));
     }
 
     /** Draws an entity on a screen with its feet at the given place. */

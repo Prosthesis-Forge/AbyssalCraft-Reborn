@@ -46,6 +46,17 @@ public abstract class ScreenCompat extends Screen {
         return false;
     }
 
+    /** Draws a widget that would otherwise lie under what the screen draws. It must have been added as unseen. */
+    protected final void draw(Canvas canvas, AbstractWidget widget) {
+        //? if >=26.4 {
+        /*widget.extractRenderState(canvas.graphics());
+        *///?} else if >=26.1 {
+        /*widget.extractRenderState(canvas.graphics(), mouseX, mouseY, 0.0F);
+        *///?} else {
+        widget.render(canvas.graphics(), mouseX, mouseY, 0.0F);
+        //?}
+    }
+
     private void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         this.mouseX = mouseX;
         this.mouseY = mouseY;
