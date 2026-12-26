@@ -118,6 +118,7 @@ final class LanguageCheck {
         for (NecronomiconPage page : NecronomiconPages.all()) {
             text(page.title());
             if (!page.text().isEmpty()) text(page.text());
+            page.notes().forEach(copyist -> text(page.note(copyist)));
         }
     }
 

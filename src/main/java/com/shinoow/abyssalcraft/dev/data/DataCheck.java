@@ -158,6 +158,8 @@ final class DataCheck {
         problems.require(research == null || research.getPath().equals("always_locked")
             || Researches.get(research) != null,
             "No research " + research + " for " + owner);
+        problems.require(page.notes().isEmpty() || page.kind() == NecronomiconPage.Kind.TEXT,
+            "The notes in the margin would cover the picture of " + owner);
         switch (page.kind()) {
             case IMAGE -> problems.require(Datagen.isHandWritten("assets/" + page.subject().replace(':', '/')),
                 "No image " + page.subject() + " for " + owner);

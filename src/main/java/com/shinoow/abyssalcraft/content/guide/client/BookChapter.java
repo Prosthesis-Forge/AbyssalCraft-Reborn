@@ -72,7 +72,7 @@ record BookChapter(String id, Component title, Component description, ItemStack 
             case IMAGE -> pen -> SubjectPages.picture(ACRef.parse(page.subject()), pen);
             case ITEM -> pen -> SubjectPages.item(item(page.subject()), pen);
             case RECIPE -> pen -> SubjectPages.recipe(ACRef.parse(page.subject()), pen);
-            case TEXT -> pen -> {};
+            case TEXT -> pen -> pen.notes(notes(page));
         };
         boolean showsItem = page.kind() == NecronomiconPage.Kind.ITEM || page.kind() == NecronomiconPage.Kind.RECIPE;
         ResourceLocation makes = switch (page.kind()) {
@@ -116,6 +116,11 @@ record BookChapter(String id, Component title, Component description, ItemStack 
     private static void written(PagePen pen, Component title, Component text) {
         pen.title(title, 0);
         pen.text(List.of(text), PagePen.BODY);
+    }
+
+    private static List<Component> notes(NecronomiconPage page) {
+        return page.notes().stream().<Component>map(copyist ->
+            Component.translatable(page.note(copyist)).withStyle(style -> style.withColor(copyist.ink()))).toList();
     }
 
     private static ItemStack item(String id) {

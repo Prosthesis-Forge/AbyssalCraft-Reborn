@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -69,8 +70,8 @@ public final class Gallery {
         if (minecraft.player == null || ++ticks < pause()) return;
         ticks = 0;
         if (pictures == null) {
-            String only = System.getProperty("abyssalcraft.gallery.only", "");
-            pictures = source.get().stream().filter(entry -> entry.name().contains(only)).toList();
+            String[] only = System.getProperty("abyssalcraft.gallery.only", "").split(",");
+            pictures = source.get().stream().filter(entry -> Arrays.stream(only).anyMatch(entry.name()::contains)).toList();
         }
         if (picture == pictures.size()) {
             ModInfo.LOGGER.info("Saved {} pictures of the {}", picture, show);

@@ -67,7 +67,7 @@ public final class NecronomiconPages {
     private static NecronomiconPage entry(Category category, Kind kind, String name, String title,
                                           ResourceLocation research, int book) {
         String path = kind.name().toLowerCase(Locale.ROOT) + "/" + name.toLowerCase(Locale.ROOT);
-        return new NecronomiconPage(ACRef.id(path), category, kind, title, "", name, research, book);
+        return new NecronomiconPage(ACRef.id(path), category, kind, title, "", name, research, book, List.of());
     }
 
     /** The title of a ritual: what it makes or summons, or a text of its own. */
@@ -90,9 +90,9 @@ public final class NecronomiconPages {
         }
     }
 
-    /** A page of {@code pages.json}. At most one of the last three is given. */
+    /** A page of {@code pages.json}. At most one of image, item and recipe is given. */
     private record Written(String id, String category, int book, String text, String research,
-                           String image, String item, String recipe) {
+                           String image, String item, String recipe, List<String> notes) {
 
         NecronomiconPage toPage() {
             Kind kind = image != null ? Kind.IMAGE : item != null ? Kind.ITEM : recipe != null ? Kind.RECIPE : Kind.TEXT;
@@ -104,7 +104,8 @@ public final class NecronomiconPages {
             };
             return new NecronomiconPage(ACRef.id(id), Category.valueOf(category.toUpperCase(Locale.ROOT)), kind,
                 KEYS + "entry." + id + ".title", text, subject.isEmpty() || subject.indexOf(':') >= 0 ? subject
-                    : ACRef.id(subject).toString(), research == null ? null : ACRef.id(research), book);
+                    : ACRef.id(subject).toString(), research == null ? null : ACRef.id(research), book,
+                notes == null ? List.of() : notes.stream().map(Copyist::of).toList());
         }
     }
 }

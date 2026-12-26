@@ -39,6 +39,10 @@ record PagePen(Canvas canvas, int left, int top, Book book) {
     private static final int BUTTON_HEIGHT = 18;
     private static final int PARAGRAPH = 2;
     private static final float SMALLEST = 0.4F;
+    /** The notes in the margin begin here, and are smaller than the text of the book. */
+    private static final int NOTES = 34;
+    private static final float SMALL = 0.85F;
+    private static final Component GAP = Component.literal(" ");
 
     /** Draws a line of text from {@code x} on, or around it. It gets smaller where it would be wider than {@code width}. */
     private static void line(Canvas canvas, FormattedCharSequence text, float x, float y, int width, int color, boolean centered) {
@@ -61,8 +65,22 @@ record PagePen(Canvas canvas, int left, int top, Book book) {
 
     /** Writes paragraphs below each other, smaller if they would leave the page. */
     void text(List<Component> paragraphs, int y) {
+        text(paragraphs, y, 1.0F);
+    }
+
+    /** Writes what others have noted in the margin, one below the other. */
+    void notes(List<Component> notes) {
+        List<Component> paragraphs = new ArrayList<>();
+        for (Component note : notes) {
+            if (!paragraphs.isEmpty()) paragraphs.add(GAP);
+            paragraphs.add(note);
+        }
+        text(paragraphs, NOTES, SMALL);
+    }
+
+    private void text(List<Component> paragraphs, int y, float largest) {
         Font font = Minecraft.getInstance().font;
-        float scale = 1.0F;
+        float scale = largest;
         List<List<FormattedCharSequence>> written = split(font, paragraphs, scale);
         while (scale > SMALLEST && height(font, written) * scale > HEIGHT - y) {
             scale -= 0.05F;

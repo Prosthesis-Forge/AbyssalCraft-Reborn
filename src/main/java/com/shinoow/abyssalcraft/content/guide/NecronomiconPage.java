@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.content.guide;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -13,9 +14,10 @@ import java.util.Locale;
  * @param subject  what the page shows, by its {@link Kind}
  * @param research the research that the page needs, or {@code null}
  * @param book     the first of the five books that has the page, from 0 to 4
+ * @param notes    who wrote in its margin, in this order
  */
 public record NecronomiconPage(ResourceLocation id, Category category, Kind kind, String title, String text,
-                               String subject, ResourceLocation research, int book) {
+                               String subject, ResourceLocation research, int book, List<Copyist> notes) {
 
     /** The chapters, in the order of the book. */
     public enum Category {
@@ -66,6 +68,11 @@ public record NecronomiconPage(ResourceLocation id, Category category, Kind kind
     /** The entry of the books that shows the page. */
     public ResourceLocation entry() {
         return id.getPath().indexOf('/') < 0 ? ACRef.id(category.id() + "/" + id.getPath()) : id;
+    }
+
+    /** The translation key of what a copyist wrote in its margin. */
+    public String note(Copyist copyist) {
+        return "gui.abyssalcraft.necronomicon.note." + id.getPath() + "." + copyist.id();
     }
 
     public boolean isIn(int bookType) {

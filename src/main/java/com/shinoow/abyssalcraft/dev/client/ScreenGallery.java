@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.BiConsumer;
 
-/** Every screen of the mod with something in it, and one page of every kind in the Necronomicon. */
+/** Every screen of the mod with something in it, and in the Necronomicon one page of every kind and all with notes. */
 final class ScreenGallery {
 
     private static final int WAIT = 15;
@@ -83,6 +83,8 @@ final class ScreenGallery {
             pictures.add(picture("book-chapter-" + chapter.replace('/', '-'), () -> NecronomiconScreen.openChapter(BOOK, chapter)));
         }
         entries().forEach((kind, entry) -> pictures.add(picture("book-" + kind, () -> NecronomiconScreen.openEntry(BOOK, ACRef.id(entry)))));
+        NecronomiconPages.all().stream().filter(page -> !page.notes().isEmpty()).forEach(page -> pictures.add(picture(
+            "notes-" + page.entry().getPath().replace('/', '-'), () -> NecronomiconScreen.openEntry(BOOK, page.entry()))));
         for (String entry : LONG_TITLES) {
             pictures.add(picture("book-" + entry.replace('/', '-'), () -> NecronomiconScreen.openEntry(BOOK, ACRef.id(entry))));
         }

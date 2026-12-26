@@ -3,8 +3,9 @@ param(
     [ValidateSet('creatures', 'effects', 'items', 'landscapes', 'screens', 'structures')]
     [string[]]$Show = @('creatures', 'effects', 'items', 'landscapes', 'screens', 'structures'),
     [string[]]$Node = @('1.20.1-forge'),
-    # Part of the name of the pictures to take; empty for all.
-    [string]$Only = ''
+    # Parts of the names of the pictures to take, separated by commas; empty for all.
+    [string]$Only = '',
+    [string]$Language = 'en_us'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,7 +16,7 @@ foreach ($version in $Node) {
     foreach ($name in $Show) {
         $session = New-GameSession "gallery-$name-$version"
         $scale = if ($name -eq 'screens') { 3 } else { 1 }
-        Set-Content (Join-Path $session.Directory 'options.txt') @('onboardAccessibility:false', "guiScale:$scale",
+        Set-Content (Join-Path $session.Directory 'options.txt') @('onboardAccessibility:false', "guiScale:$scale", "lang:$Language",
             'pauseOnLostFocus:false', 'tutorialStep:none') -Encoding ascii
         Invoke-Game $session ":${version}:runClient" "abyssalcraft.gallery.$name" 'client' | Out-Null
         Write-Output (Join-Path $session.Directory 'screenshots')

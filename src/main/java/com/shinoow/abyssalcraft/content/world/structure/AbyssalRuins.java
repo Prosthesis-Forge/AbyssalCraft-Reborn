@@ -6,7 +6,10 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import java.util.List;
 import java.util.Optional;
 
-/** What stands of the towns in the Abyssal Wasteland. The sand has buried most of every building. */
+/**
+ * What stands of the towns in the Abyssal Wasteland, and what stood there before them. The sand has buried most of every
+ * building.
+ */
 final class AbyssalRuins {
 
     /** How much the ground may rise or fall below a ruin; the terrain closes the rest. */
@@ -18,7 +21,8 @@ final class AbyssalRuins {
     private record Ruin(String template, int buriedLayers) {}
 
     private static final List<Ruin> RUINS = List.of(new Ruin("tower_1", 15), new Ruin("tower_2", 15), new Ruin("hall", 8),
-        new Ruin("dome", 7), new Ruin("ship", 6), new Ruin("gate", 7));
+        new Ruin("dome", 7), new Ruin("ship", 6), new Ruin("gate", 7),
+        new Ruin("monolith", 9), new Ruin("tilted_temple", 11));
 
     private AbyssalRuins() {}
 

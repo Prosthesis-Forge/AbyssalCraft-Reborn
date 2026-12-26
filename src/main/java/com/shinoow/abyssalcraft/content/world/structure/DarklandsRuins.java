@@ -25,7 +25,7 @@ final class DarklandsRuins {
         new Ruin("shrine/rotunda_fallen", 2), new Ruin("shrine/stepped", 2), new Ruin("shrine/wayside", 2),
         new Ruin("shrine/gate", 2));
     private static final List<Ruin> RITUAL_GROUNDS = List.of(new Ruin("ritual/monoliths", 2),
-        new Ruin("ritual/theatre", 2), new Ruin("ritual/court", 2));
+        new Ruin("ritual/stars", 3), new Ruin("ritual/theatre", 2), new Ruin("ritual/court", 2));
     private static final List<Ruin> HOUSES = List.of(new Ruin("house/cottage", 2), new Ruin("house/hermitage", 2),
         new Ruin("house/burnt", 2));
     private static final List<Ruin> WILDERNESS = List.of(new Ruin("wild/watchtower", 2),
