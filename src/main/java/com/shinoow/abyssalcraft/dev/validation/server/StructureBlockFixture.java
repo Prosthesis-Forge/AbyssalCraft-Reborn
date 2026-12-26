@@ -28,18 +28,20 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Arrays;
 import java.util.List;
 
 /** Places and breaks the statue of three parts, carries a house somewhere and raises a lair with the dread altar. */
 public final class StructureBlockFixture {
 
-    private static final BlockPos LOCK = new BlockPos(0, 2, 0);
-    private static final BlockPos LAIR_SPAWNER = LOCK.offset(0, -25, -77);
+    /** Where Cha'garoth waits, seen from the ground under the altar, if the lair looks south. */
+    private static final BlockPos LAIR_SPAWNER = new BlockPos(0, -28, -94);
     private static final int SEARCH_RADIUS = 6400;
 
     private StructureBlockFixture() {}
@@ -113,7 +115,7 @@ public final class StructureBlockFixture {
             SEARCH_RADIUS, 32, 64);
         require(mountains != null, "the dreadlands have no mountains");
         BlockPos ground = mountains.getFirst().atY(60);
-        LevelCompat.loadChunks(dreadlands, ground.offset(0, 0, -48), 4);
+        LevelCompat.loadChunks(dreadlands, ground, 1);
         altar(dreadlands, ground.above());
         Mob cow = MobSpawnCompat.create(EntityType.COW, dreadlands);
         LevelDevCompat.touch(dreadlands, ground.above(), cow);
@@ -121,8 +123,10 @@ public final class StructureBlockFixture {
         use(dreadlands, ground.above(2));
         require(!dreadlands.getBlockState(ground.above()).is(StructureContent.DREAD_ALTAR_BOTTOM.get())
             && !dreadlands.getBlockState(ground.above(2)).is(StructureContent.DREAD_ALTAR_TOP.get()), "the altar did not vanish");
-        require(dreadlands.getBlockEntity(ground.offset(LAIR_SPAWNER)) instanceof EncounterSpawnerBlockEntity spawner
-            && !spawner.isSealed(), "the altar raised no lair");
+        long woken = Arrays.stream(Rotation.values()).filter(side ->
+            dreadlands.getBlockEntity(ground.offset(LAIR_SPAWNER.rotate(side))) instanceof EncounterSpawnerBlockEntity spawner
+                && !spawner.isSealed()).count();
+        require(woken == 1, "the altar raised " + woken + " lairs");
     }
 
     private static void altar(ServerLevel level, BlockPos bottom) {

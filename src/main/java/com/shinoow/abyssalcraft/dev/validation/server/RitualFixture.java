@@ -36,6 +36,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -230,7 +231,7 @@ public final class RitualFixture {
 
     private void places() {
         hold("house");
-        require(level.isEmptyBlock(pos) && !level.isEmptyBlock(pos.north()), "no house stands behind the altar");
+        require(level.getBlockState(pos).is(BlockTags.STAIRS) && !level.isEmptyBlock(pos.north()), "no house stands behind the altar");
         hold("portal");
         require(level.getBlockEntity(pos) instanceof PortalAnchorBlockEntity, "no portal opened");
         require(level.getBlockState(pos.offset(RitualAltarFormation.PEDESTAL_OFFSETS.get(0))).is(EnergyBlocks.MONOLITH_PILLAR.get()),
