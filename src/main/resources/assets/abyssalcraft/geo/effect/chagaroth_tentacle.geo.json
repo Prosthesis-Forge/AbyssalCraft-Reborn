@@ -1,0 +1,319 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.abyssalcraft.chagaroth_tentacle",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 16,
+        "visible_bounds_height": 8,
+        "visible_bounds_offset": [0, 2, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "joint0",
+          "parent": "root",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-6, -5, -11],
+              "size": [12, 10, 12],
+              "inflate": 0.12,
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "joint1",
+          "parent": "joint0",
+          "pivot": [0, 0, -11],
+          "cubes": [
+            {
+              "origin": [-6, -5, -22],
+              "size": [12, 10, 12],
+              "uv": [48, 0]
+            }
+          ]
+        },
+        {
+          "name": "joint2",
+          "parent": "joint1",
+          "pivot": [0, 0, -22],
+          "cubes": [
+            {
+              "origin": [-5.5, -4.5, -33],
+              "size": [11, 9, 12],
+              "inflate": 0.12,
+              "uv": [0, 22]
+            }
+          ]
+        },
+        {
+          "name": "joint3",
+          "parent": "joint2",
+          "pivot": [0, 0, -33],
+          "cubes": [
+            {
+              "origin": [-5, -4, -44],
+              "size": [10, 8, 12],
+              "uv": [46, 22]
+            }
+          ]
+        },
+        {
+          "name": "joint4",
+          "parent": "joint3",
+          "pivot": [0, 0, -44],
+          "cubes": [
+            {
+              "origin": [-4.5, -3.5, -55],
+              "size": [9, 7, 12],
+              "inflate": 0.12,
+              "uv": [46, 42]
+            }
+          ]
+        },
+        {
+          "name": "joint5",
+          "parent": "joint4",
+          "pivot": [0, 0, -55],
+          "cubes": [
+            {
+              "origin": [-4, -3, -66],
+              "size": [8, 6, 12],
+              "uv": [88, 42]
+            }
+          ]
+        },
+        {
+          "name": "joint6",
+          "parent": "joint5",
+          "pivot": [0, 0, -66],
+          "cubes": [
+            {
+              "origin": [-3.5, -2.5, -77],
+              "size": [7, 5, 12],
+              "inflate": 0.12,
+              "uv": [90, 22]
+            }
+          ]
+        },
+        {
+          "name": "joint7",
+          "parent": "joint6",
+          "pivot": [0, 0, -77],
+          "cubes": [
+            {
+              "origin": [-3, -2.5, -88],
+              "size": [6, 5, 12],
+              "uv": [0, 43]
+            }
+          ]
+        },
+        {
+          "name": "joint8",
+          "parent": "joint7",
+          "pivot": [0, 0, -88],
+          "cubes": [
+            {
+              "origin": [-2.5, -2, -99],
+              "size": [5, 4, 12],
+              "inflate": 0.12,
+              "uv": [0, 60]
+            }
+          ]
+        },
+        {
+          "name": "joint9",
+          "parent": "joint8",
+          "pivot": [0, 0, -99],
+          "cubes": [
+            {
+              "origin": [-2, -1.5, -110],
+              "size": [4, 3, 12],
+              "uv": [96, 0]
+            }
+          ]
+        },
+        {
+          "name": "thorn1",
+          "parent": "joint1",
+          "pivot": [0, 4.5600000000000005, -17],
+          "rotation": [28, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 4.08, -18],
+              "size": [2, 7, 2],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "thorn3",
+          "parent": "joint3",
+          "pivot": [0, 3.8, -39],
+          "rotation": [28, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 3.4, -40],
+              "size": [2, 6, 2],
+              "uv": [36, 0]
+            }
+          ]
+        },
+        {
+          "name": "thorn5",
+          "parent": "joint5",
+          "pivot": [0, 3.04, -61],
+          "rotation": [28, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 2.72, -62],
+              "size": [2, 5, 2],
+              "uv": [44, 0]
+            }
+          ]
+        },
+        {
+          "name": "thorn7",
+          "parent": "joint7",
+          "pivot": [0, 2.2800000000000002, -83],
+          "rotation": [28, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 2.04, -84],
+              "size": [2, 4, 2],
+              "uv": [52, 0]
+            }
+          ]
+        },
+        {
+          "name": "hook",
+          "parent": "joint9",
+          "pivot": [0, 0, -109],
+          "rotation": [24, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1.5, -2, -117],
+              "size": [3, 3, 9],
+              "uv": [84, 0]
+            }
+          ]
+        },
+        {
+          "name": "hook_tip",
+          "parent": "hook",
+          "pivot": [0, 0, -116],
+          "rotation": [38, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, -1.5, -122],
+              "size": [2, 2, 7],
+              "uv": [34, 22]
+            }
+          ]
+        },
+        {
+          "name": "hole",
+          "parent": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "lump0",
+          "parent": "hole",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4, 5, -4],
+              "size": [8, 5, 7],
+              "uv": [88, 60]
+            }
+          ]
+        },
+        {
+          "name": "lump1",
+          "parent": "hole",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 0, 51.42857142857143],
+          "cubes": [
+            {
+              "origin": [-4, 5, -5],
+              "size": [8, 5, 7],
+              "uv": [88, 60]
+            }
+          ]
+        },
+        {
+          "name": "lump2",
+          "parent": "hole",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 0, 102.85714285714286],
+          "cubes": [
+            {
+              "origin": [-4, 5, -6],
+              "size": [8, 5, 7],
+              "uv": [88, 60]
+            }
+          ]
+        },
+        {
+          "name": "lump3",
+          "parent": "hole",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 0, 154.28571428571428],
+          "cubes": [
+            {
+              "origin": [-4, 5, -4],
+              "size": [8, 5, 7],
+              "uv": [88, 60]
+            }
+          ]
+        },
+        {
+          "name": "lump4",
+          "parent": "hole",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 0, 205.71428571428572],
+          "cubes": [
+            {
+              "origin": [-4, 5, -5],
+              "size": [8, 5, 7],
+              "uv": [88, 60]
+            }
+          ]
+        },
+        {
+          "name": "lump5",
+          "parent": "hole",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 0, 257.14285714285717],
+          "cubes": [
+            {
+              "origin": [-4, 5, -6],
+              "size": [8, 5, 7],
+              "uv": [88, 60]
+            }
+          ]
+        },
+        {
+          "name": "lump6",
+          "parent": "hole",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 0, 308.57142857142856],
+          "cubes": [
+            {
+              "origin": [-4, 5, -4],
+              "size": [8, 5, 7],
+              "uv": [88, 60]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

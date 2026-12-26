@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.mob;
 
 import com.shinoow.abyssalcraft.content.creature.base.ACMob;
+import com.shinoow.abyssalcraft.content.fluid.ModFluids;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.creature.EntityAttributeCompat;
@@ -8,6 +9,7 @@ import com.shinoow.abyssalcraft.platform.creature.SpawnPlacementCompat;
 import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
@@ -32,10 +34,10 @@ public final class CommonEntities {
         EntityTypeCompat.monster(AbyssalZombie::new, 0.6F, 1.8F),
         AbyssalZombie::createAttributes);
     public static final Supplier<EntityType<CoraliumSquid>> CORALIUM_SQUID = register("coraliumsquid",
-        EntityType.Builder.of(CoraliumSquid::new, MobCategory.WATER_CREATURE).sized(0.8F, 0.8F),
+        EntityType.Builder.of(CoraliumSquid::new, MobCategory.WATER_CREATURE).sized(1.1F, 0.9F),
         Squid::createAttributes);
-    public static final Supplier<EntityType<DreadMob>> DREADLING = monster("dreadling",
-        EntityTypeCompat.monster(DreadMob::new, 0.8F, 1.5F).fireImmune(),
+    public static final Supplier<EntityType<Dreadling>> DREADLING = monster("dreadling",
+        EntityTypeCompat.monster(Dreadling::new, 0.8F, 1.5F).fireImmune(),
         () -> ACMob.createAttributes(30.0D, 6.0D, 0.25D));
     public static final Supplier<EntityType<DreadSpawn>> DREAD_SPAWN =
         dreadSpawn("dreadspawn", DreadSpawn.Size.SMALL, 0.6F);
@@ -44,11 +46,11 @@ public final class CommonEntities {
     public static final Supplier<EntityType<DreadSpawn>> LESSER_DREADBEAST =
         dreadSpawn("lesserdreadbeast", DreadSpawn.Size.LESSER_BEAST, 1.8F);
     public static final Supplier<EntityType<ShadowMob>> SHADOW_CREATURE =
-        shadow("shadowcreature", ShadowMob.Size.CREATURE, 0.5F, 1.0F);
+        shadow("shadowcreature", ShadowCreature::new, 0.5F, 1.0F, ShadowCreature::createAttributes);
     public static final Supplier<EntityType<ShadowMob>> SHADOW_MONSTER =
-        shadow("shadowmonster", ShadowMob.Size.MONSTER, 0.6F, 1.8F);
+        shadow("shadowmonster", ShadowMonster::new, 0.6F, 1.8F, ShadowMonster::createAttributes);
     public static final Supplier<EntityType<ShadowMob>> SHADOW_BEAST =
-        shadow("shadowbeast", ShadowMob.Size.BEAST, 1.0F, 2.8F);
+        shadow("shadowbeast", ShadowBeast::new, 1.0F, 2.8F, ShadowBeast::createAttributes);
     public static final Supplier<EntityType<Golem>> ABYSSALNITE_GOLEM = monster("abyssalnite_golem",
         EntityTypeCompat.monster(Golem::new, 0.9F, 1.9F),
         () -> ACMob.createAttributes(20.0D, 4.0D, 0.25D));
@@ -68,7 +70,8 @@ public final class CommonEntities {
         egg("shadowbeast", SHADOW_BEAST, 0x000000, 0xFFFFFF);
         egg("abyssalnite_golem", ABYSSALNITE_GOLEM, 0x8A00E6, 0x6100A1);
         egg("dreaded_abyssalnite_golem", DREADED_ABYSSALNITE_GOLEM, DREAD_RED, DARK_RED);
-        SpawnPlacementCompat.registerSquid(CORALIUM_SQUID);
+        SpawnPlacementCompat.registerSwimmer(CORALIUM_SQUID, "abyssalcraft_in_coralium",
+            fluid -> fluid.is(FluidTags.WATER) || ModFluids.CORALIUM.is(fluid.getType()));
     }
 
     private CommonEntities() {}
@@ -78,9 +81,9 @@ public final class CommonEntities {
             .fireImmune(), size::attributes);
     }
 
-    private static Supplier<EntityType<ShadowMob>> shadow(String id, ShadowMob.Size size, float width, float height) {
-        return monster(id, EntityTypeCompat.<ShadowMob>monster((type, level) -> new ShadowMob(type, level, size), width, height)
-            .fireImmune(), size::attributes);
+    private static Supplier<EntityType<ShadowMob>> shadow(String id, EntityType.EntityFactory<ShadowMob> factory, float width, float height,
+                                                          Supplier<AttributeSupplier.Builder> attributes) {
+        return monster(id, EntityTypeCompat.monster(factory, width, height).fireImmune(), attributes);
     }
 
     private static <T extends Monster> Supplier<EntityType<T>> monster(String id, EntityType.Builder<T> builder,

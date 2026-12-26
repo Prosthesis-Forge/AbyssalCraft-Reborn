@@ -3,11 +3,16 @@ package com.shinoow.abyssalcraft.content.creature.client;
 import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.shinoow.abyssalcraft.content.creature.client.look.ChagarothEffects;
 import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
+import com.shinoow.abyssalcraft.content.creature.misc.BlackHole;
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
+import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
 import com.shinoow.abyssalcraft.content.creature.misc.Omen;
 import com.shinoow.abyssalcraft.content.creature.misc.PrimedODB;
+import com.shinoow.abyssalcraft.content.creature.misc.Quake;
+import com.shinoow.abyssalcraft.content.creature.projectile.GateShard;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.core.client.ClientColors;
 import com.shinoow.abyssalcraft.core.world.DimensionData;
@@ -27,6 +32,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Supplier;
 
@@ -35,6 +41,7 @@ public final class EffectPictures {
 
     private static final ResourceLocation BLACK_HOLE = ACRef.id("textures/model/black_hole.png");
     private static final ResourceLocation OMEN = ACRef.id("textures/model/omen.png");
+    private static final ResourceLocation GATE_SHARD = ACRef.id("textures/model/gate_shard.png");
     private static final ResourceLocation PORTAL = ACRef.id("textures/model/portal.png");
     /** Large effects grow to their full size within this many ticks. */
     private static final float APPEARING = 30.0F;
@@ -42,6 +49,14 @@ public final class EffectPictures {
     private static final float ABOVE_GROUND = 0.04F;
     /** The width in blocks of a black hole with its disc. */
     private static final float BLACK_HOLE_SIZE = 6.0F;
+    /** The colour of what J'zahar does, and how much of the picture of an omen its circle takes up. */
+    private static final int JZAHAR = 0x9A5CF0;
+    private static final float OMEN_FRONT = 0.88F;
+    /** How far behind its front the ring of an earthquake glows, in blocks. */
+    private static final float QUAKE_TAIL = 2.5F;
+    /** The ticks in which the gate of a shard closes again, and its size in blocks. */
+    private static final float GATE_CLOSING = 10.0F;
+    private static final float GATE_SIZE = 1.1F;
 
     private EffectPictures() {}
 
@@ -49,6 +64,9 @@ public final class EffectPictures {
         renderers.picture(MiscEntities.BLACK_HOLE.get(), 0.0F, EffectPictures::blackHole);
         renderers.picture(MiscEntities.IMPLOSION.get(), 0.0F, EffectPictures::implosion);
         renderers.picture(MiscEntities.OMEN.get(), 0.0F, EffectPictures::omen);
+        renderers.picture(MiscEntities.QUAKE.get(), 0.0F, EffectPictures::quake);
+        renderers.picture(MiscEntities.CHAGAROTH_TENTACLE.get(), 0.0F, ChagarothEffects::tentacle);
+        renderers.picture(MiscEntities.PLAGUE_FOG.get(), 0.0F, ChagarothEffects::fog);
         renderers.picture(MiscEntities.PORTAL.get(), 0.0F, EffectPictures::portal);
         renderers.picture(MiscEntities.SINGLE_PORTAL.get(), 0.0F, EffectPictures::portal);
         renderers.picture(MiscEntities.POWERSTONE_TRACKER.get(), 0.0F, flat("powerstone_tracker", 0.5F));
@@ -65,6 +83,7 @@ public final class EffectPictures {
         renderers.picture(ProjectileEntities.DREAD_SLUG.get(), 0.0F,
             thrown(BuiltInRegistries.ITEM.get(ACRef.id("dread_fragment"))));
         renderers.picture(ProjectileEntities.INK_PROJECTILE.get(), 0.0F, thrown(Items.INK_SAC));
+        renderers.picture(ProjectileEntities.GATE_SHARD.get(), 0.0F, EffectPictures::gateShard);
     }
 
     private static float age(Entity entity, float partialTick) {
@@ -111,11 +130,11 @@ public final class EffectPictures {
         };
     }
 
-    private static void blackHole(Entity hole, float partialTick, WorldCanvas canvas) {
+    private static void blackHole(BlackHole hole, float partialTick, WorldCanvas canvas) {
         float age = age(hole, partialTick);
         toMiddle(hole, canvas);
         canvas.faceCamera();
-        float size = appeared(age, APPEARING);
+        float size = Math.max(hole.size(partialTick), 0.05F);
         canvas.pose().pushPose();
         canvas.pose().scale(BLACK_HOLE_SIZE * size, BLACK_HOLE_SIZE * size, 1.0F);
         boolean drawn = canvas.effect(ShaderCompat.BLACK_HOLE, WorldCanvas.WHITE);
@@ -141,10 +160,60 @@ public final class EffectPictures {
         }
     }
 
+    /**
+     * A ring that runs over the ground: the front of an omen that is as large as the way of the ring, of which only the
+     * blocks close to that front are drawn.
+     */
+    private static void quake(Quake quake, float partialTick, WorldCanvas canvas) {
+        float front = (float) quake.front(partialTick);
+        float radius = Quake.RADIUS / OMEN_FRONT;
+        int filled = Math.min(Math.round(front / Quake.RADIUS * 255.0F), 255);
+        canvas.pose().translate(0.0F, ABOVE_GROUND, 0.0F);
+        if (canvas.ground(ShaderCompat.OMEN, filled << 24 | JZAHAR, radius, squares -> {
+            for (int x = -Quake.RADIUS; x <= Quake.RADIUS; x++) {
+                for (int z = -Quake.RADIUS; z <= Quake.RADIUS; z++) {
+                    float distance = Mth.sqrt(x * x + z * z);
+                    if (distance > front + 1.0F || distance < front - QUAKE_TAIL) continue;
+                    squares.add(x - 0.5F, z - 0.5F, x + 0.5F, z + 0.5F, quake.height(x, z));
+                }
+            }
+        })) return;
+        canvas.pose().mulPose(Axis.XP.rotationDegrees(-90.0F));
+        canvas.pose().scale(front * 2.0F, front * 2.0F, 1.0F);
+        canvas.picture(OMEN, WorldCanvas.FULL_LIGHT, 0xFF000000 | JZAHAR);
+    }
+
+    /** A shard that points where it flies, and behind it the small gate out of which it has come. */
+    private static void gateShard(GateShard shard, float partialTick, WorldCanvas canvas) {
+        float age = age(shard, partialTick);
+        float open = Math.min(age / GateShard.OPENING, (GateShard.OPENING + GATE_CLOSING - age) / GATE_CLOSING);
+        toMiddle(shard, canvas);
+        if (shard.gate() != null && open > 0.0F) {
+            Vec3 behind = shard.gate().subtract(shard.getPosition(partialTick));
+            canvas.pose().pushPose();
+            canvas.pose().translate(behind.x, behind.y, behind.z);
+            canvas.faceCamera();
+            canvas.pose().scale(GATE_SIZE * open, GATE_SIZE * open, 1.0F);
+            if (!canvas.effect(ShaderCompat.portal(null), 0xFF000000 | JZAHAR)) {
+                canvas.picture(PORTAL, WorldCanvas.FULL_LIGHT, 0xFF000000 | JZAHAR);
+            }
+            canvas.pose().popPose();
+        }
+        Vec3 way = shard.getDeltaMovement();
+        if (age < GateShard.OPENING || way.lengthSqr() < 1.0E-4D) return;
+        canvas.pose().mulPose(Axis.YP.rotationDegrees((float) Mth.atan2(way.x, way.z) * Mth.RAD_TO_DEG - 90.0F));
+        canvas.pose().mulPose(Axis.ZP.rotationDegrees((float) Mth.atan2(way.y, way.horizontalDistance()) * Mth.RAD_TO_DEG));
+        canvas.pose().mulPose(Axis.XP.rotationDegrees(age * 12.0F));
+        for (int side = 0; side < 2; side++) {
+            canvas.pose().mulPose(Axis.XP.rotationDegrees(90.0F));
+            canvas.picture(GATE_SHARD, WorldCanvas.FULL_LIGHT, WorldCanvas.WHITE);
+        }
+    }
+
     /** A small black hole, or without shaders three crossed pictures that turn around each other. */
-    private static void implosion(Entity implosion, float partialTick, WorldCanvas canvas) {
+    private static void implosion(Implosion implosion, float partialTick, WorldCanvas canvas) {
         float age = age(implosion, partialTick);
-        float scale = 2.0F + age / 60.0F;
+        float scale = 1.0F + implosion.progress(partialTick) * 2.0F;
         int color = 0xFF000000 | ClientColors.current().get("lights/implosion");
         toMiddle(implosion, canvas);
         canvas.pose().pushPose();

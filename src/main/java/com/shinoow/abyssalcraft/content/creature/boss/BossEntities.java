@@ -29,6 +29,11 @@ public final class BossEntities {
     public static final Supplier<EntityType<BossMob>> SACTHOTH = boss(BossKind.SACTHOTH, SacthothBoss::new);
     public static final Supplier<EntityType<BossMob>> DRAGON_BOSS = boss(BossKind.DRAGON_BOSS, DragonBoss::new);
 
+    /** What Sacthoth splits into. It lives only as long as he fights, so it has no egg and is never saved. */
+    public static final Supplier<EntityType<SacthothImage>> SACTHOTH_IMAGE = EntityTypeCompat.register(ENTITIES, "shadowboss_image",
+        EntityType.Builder.<SacthothImage>of(SacthothImage::new, MobCategory.MISC)
+            .sized(BossKind.SACTHOTH.width(), BossKind.SACTHOTH.height()).fireImmune().noSave());
+
     // The elites, who have none
     public static final Supplier<EntityType<EliteMob>> DREADGUARD = elite(EliteKind.DREADGUARD, DreadguardMob::new);
     public static final Supplier<EntityType<EliteMob>> SKELETON_GOLIATH = elite(EliteKind.SKELETON_GOLIATH, SkeletonGoliathMob::new);
@@ -38,6 +43,10 @@ public final class BossEntities {
     public static final Supplier<EntityType<EliteMob>> CHAGAROTH_FIST = elite(EliteKind.CHAGAROTH_FIST, ChagarothFistMob::new);
     public static final Supplier<EntityType<EliteMob>> CHAGAROTH_SPAWN = elite(EliteKind.CHAGAROTH_SPAWN, ChagarothSpawnMob::new);
     public static final Supplier<EntityType<EliteMob>> DRAGON_MINION = elite(EliteKind.DRAGON_MINION, DragonMinion::new);
+
+    static {
+        EntityAttributeCompat.register(SACTHOTH_IMAGE, SacthothImage::createAttributes);
+    }
 
     private static Supplier<EntityType<BossMob>> boss(BossKind kind, EntityType.EntityFactory<BossMob> factory) {
         Supplier<EntityType<BossMob>> type = EntityTypeCompat.register(ENTITIES, kind.id(),

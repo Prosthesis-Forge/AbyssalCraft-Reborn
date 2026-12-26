@@ -28,7 +28,7 @@ public final class ModSounds {
         "remnant.scream", "remnant.yes", "remnant.no", "remnant.priest.chant",
         "shoggoth.idle", "shoggoth.hit", "shoggoth.death", "shoggoth.step",
         "shoggoth.shoot", "shoggoth.consume", "shoggoth.birth",
-        "jzahar.charge", "jzahar.blast", "jzahar.shout",
+        "jzahar.idle", "jzahar.hit", "jzahar.death", "jzahar.charge", "jzahar.blast", "jzahar.shout",
         "jzahar.earthquake", "jzahar.implosion", "jzahar.black_hole",
         "chant.cthulhu", "chant.yog_sothoth_1", "chant.yog_sothoth_2",
         "chant.hastur_1", "chant.hastur_2", "chant.sleeping", "chant.cthugha",

@@ -32,4 +32,8 @@ public final class ProjectileEntities {
 
     public static final Supplier<EntityType<DreadedCharge>> DREADED_CHARGE = EntityTypeCompat.register(ENTITIES, "dreadedcharge",
         EntityType.Builder.<DreadedCharge>of(DreadedCharge::new, MobCategory.MISC).sized(1.0F, 1.0F));
+
+    public static final Supplier<EntityType<GateShard>> GATE_SHARD = EntityTypeCompat.register(ENTITIES, "gateshard",
+        EntityType.Builder.<GateShard>of(GateShard::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(6).updateInterval(2)
+            .fireImmune().noSave());
 }

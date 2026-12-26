@@ -1,8 +1,5 @@
 package com.shinoow.abyssalcraft.content.creature.base;
 
-import com.shinoow.abyssalcraft.content.creature.behavior.Breath;
-import com.shinoow.abyssalcraft.core.save.DataReader;
-import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.entity.MonsterCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -26,10 +23,6 @@ import javax.annotation.Nullable;
 
 /** The base of the hostile creatures. Unless told otherwise they walk up to players and hit them. */
 public class ACMob extends MonsterCompat {
-
-    /** The breath that the creature attacks with, or null. */
-    @Nullable
-    private Breath breath;
 
     public ACMob(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -58,35 +51,6 @@ public class ACMob extends MonsterCompat {
 
     protected final void addPlayersAsPrey() {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-    }
-
-    /** Gives the creature a breath to attack with. */
-    protected final void breathes(Breath.Kind kind) {
-        breath = new Breath(this, kind);
-    }
-
-    @Override
-    protected void serverStep() {
-        super.serverStep();
-        if (breath != null) breath.tick();
-    }
-
-    @Override
-    public void handleEntityEvent(byte event) {
-        if (event == Breath.EVENT && breath != null) breath.show();
-        else super.handleEntityEvent(event);
-    }
-
-    @Override
-    protected void saveData(DataWriter out) {
-        super.saveData(out);
-        if (breath != null) out.putInt("Breath", breath.timer());
-    }
-
-    @Override
-    protected void loadData(DataReader in) {
-        super.loadData(in);
-        if (breath != null && in.has("Breath")) breath.setTimer(in.getInt("Breath"));
     }
 
     @Override

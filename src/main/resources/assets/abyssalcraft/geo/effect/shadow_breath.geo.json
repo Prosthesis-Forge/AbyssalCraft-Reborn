@@ -1,0 +1,127 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.abyssalcraft.shadow_breath",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 16,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+        {
+          "name": "aim",
+          "pivot": [0, 0, 0],
+          "rotation": [14, 0, 0]
+        },
+        {
+          "name": "stream",
+          "parent": "aim",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "part_0",
+          "parent": "stream",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [0, -5, -28],
+              "size": [0, 10, 28],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "cross_0",
+          "parent": "part_0",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 0, 90],
+          "cubes": [
+            {
+              "origin": [0, -5, -28],
+              "size": [0, 10, 28],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "part_1",
+          "parent": "stream",
+          "pivot": [0, 0, -28],
+          "cubes": [
+            {
+              "origin": [0, -10, -56],
+              "size": [0, 20, 28],
+              "uv": [56, 0]
+            }
+          ]
+        },
+        {
+          "name": "cross_1",
+          "parent": "part_1",
+          "pivot": [0, 0, -28],
+          "rotation": [0, 0, 90],
+          "cubes": [
+            {
+              "origin": [0, -10, -56],
+              "size": [0, 20, 28],
+              "uv": [56, 0]
+            }
+          ]
+        },
+        {
+          "name": "part_2",
+          "parent": "stream",
+          "pivot": [0, 0, -56],
+          "cubes": [
+            {
+              "origin": [0, -16, -84],
+              "size": [0, 32, 28],
+              "uv": [0, 38]
+            }
+          ]
+        },
+        {
+          "name": "cross_2",
+          "parent": "part_2",
+          "pivot": [0, 0, -56],
+          "rotation": [0, 0, 90],
+          "cubes": [
+            {
+              "origin": [0, -16, -84],
+              "size": [0, 32, 28],
+              "uv": [0, 38]
+            }
+          ]
+        },
+        {
+          "name": "part_3",
+          "parent": "stream",
+          "pivot": [0, 0, -84],
+          "cubes": [
+            {
+              "origin": [0, -23, -112],
+              "size": [0, 46, 28],
+              "uv": [56, 48]
+            }
+          ]
+        },
+        {
+          "name": "cross_3",
+          "parent": "part_3",
+          "pivot": [0, 0, -84],
+          "rotation": [0, 0, 90],
+          "cubes": [
+            {
+              "origin": [0, -23, -112],
+              "size": [0, 46, 28],
+              "uv": [56, 48]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

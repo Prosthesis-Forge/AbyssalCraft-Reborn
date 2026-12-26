@@ -25,13 +25,16 @@ public final class CreatureLooks {
         GhoulLooks.register(looks);
         CoralLooks.register(looks);
         DreadLooks.register(looks);
+        DemonLooks.register(looks);
         ShadowLooks.register(looks);
         GolemLooks.register(looks);
         OmotholLooks.register(looks);
         ShoggothLooks.register(looks);
         OffspringLooks.register(looks);
         DragonLooks.register(looks);
-        BossLooks.register(looks);
+        ChagarothLook.register(looks);
+        JzaharLook.register(looks);
+        SacthothLook.register(looks);
     }
 
     <T extends LivingEntity & GeoEntity> void add(Supplier<? extends EntityType<? extends T>> type, CreatureLook<T> look) {

@@ -34,6 +34,13 @@ public final class EntityPartCompat {
         return entity instanceof PartEntity<?> part ? part.getParent() : entity;
     }
 
+    /** Gives the parts of an entity the numbers after its own. By them the server knows which part a player has hit. */
+    static void number(Entity whole) {
+        if (!whole.isMultipartEntity()) return;
+        PartEntity<?>[] parts = whole.getParts();
+        for (int index = 0; index < parts.length; index++) parts[index].setId(whole.getId() + index + 1);
+    }
+
     public interface Parent {
         /** Damages the whole by a blow against one part, on the server. */
         boolean hurtPart(Part<?> part, DamageSource source, float amount);

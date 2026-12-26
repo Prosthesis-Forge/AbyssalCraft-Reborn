@@ -53,6 +53,21 @@ public final class AttributeCompat {
         //?}
     }
 
+    /** Adds a number to the value until the creature is unloaded. With 0 it ends that. */
+    public static void setExtra(AttributeInstance attribute, ResourceLocation id, double amount) {
+        if (attribute == null) return;
+        //? if >=1.21 {
+        /*attribute.removeModifier(id);
+        if (amount != 0.0D) attribute.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE));
+        *///?} else {
+        UUID uuid = uuid(id);
+        attribute.removeModifier(uuid);
+        if (amount != 0.0D) {
+            attribute.addTransientModifier(new AttributeModifier(uuid, id.toString(), amount, AttributeModifier.Operation.ADDITION));
+        }
+        //?}
+    }
+
     //? if <1.21 {
     private static UUID uuid(ResourceLocation id) {
         return UUID.nameUUIDFromBytes(id.toString().getBytes(StandardCharsets.UTF_8));

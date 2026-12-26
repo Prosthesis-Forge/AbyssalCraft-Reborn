@@ -5,7 +5,14 @@
       {
         "name": "minecraft:entity.ravager.death",
         "type": "event",
-        "pitch": 0.8
+        "pitch": 0.8,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.vindicator.death",
+        "type": "event",
+        "pitch": 0.6,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.dreadguard.death"
@@ -16,7 +23,14 @@
       {
         "name": "minecraft:entity.ravager.ambient",
         "type": "event",
-        "pitch": 0.8
+        "pitch": 0.8,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.vindicator.ambient",
+        "type": "event",
+        "pitch": 0.6,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.dreadguard.idle"
@@ -27,7 +41,14 @@
       {
         "name": "minecraft:entity.ravager.hurt",
         "type": "event",
-        "pitch": 0.8
+        "pitch": 0.8,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.vindicator.hurt",
+        "type": "event",
+        "pitch": 0.6,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.dreadguard.hit"
@@ -38,7 +59,26 @@
       {
         "name": "minecraft:entity.husk.ambient",
         "type": "event",
-        "pitch": 0.7
+        "pitch": 0.65,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.fox.sniff",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.polar_bear.ambient",
+        "type": "event",
+        "pitch": 0.75,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.zombie_villager.ambient",
+        "type": "event",
+        "pitch": 0.6,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.ghoul.normal.idle"
@@ -49,7 +89,14 @@
       {
         "name": "minecraft:entity.husk.hurt",
         "type": "event",
-        "pitch": 0.7
+        "pitch": 0.7,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.hoglin.hurt",
+        "type": "event",
+        "pitch": 0.8,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.ghoul.hit"
@@ -60,7 +107,14 @@
       {
         "name": "minecraft:entity.husk.death",
         "type": "event",
-        "pitch": 0.7
+        "pitch": 0.65,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:entity.hoglin.death",
+        "type": "event",
+        "pitch": 0.7,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.ghoul.death"
@@ -71,7 +125,14 @@
       {
         "name": "minecraft:entity.villager.ambient",
         "type": "event",
-        "pitch": 0.5
+        "pitch": 0.5,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.fox.sniff",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.ghoul.pete.idle"
@@ -82,7 +143,14 @@
       {
         "name": "minecraft:entity.wandering_trader.ambient",
         "type": "event",
-        "pitch": 0.5
+        "pitch": 0.5,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.fox.sniff",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.ghoul.wilson.idle"
@@ -93,7 +161,14 @@
       {
         "name": "minecraft:entity.witch.ambient",
         "type": "event",
-        "pitch": 0.6
+        "pitch": 0.6,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.fox.sniff",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.ghoul.orange.idle"
@@ -115,7 +190,20 @@
       {
         "name": "minecraft:entity.phantom.death",
         "type": "event",
-        "pitch": 0.5
+        "pitch": 0.5,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.enderman.death",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.vex.death",
+        "type": "event",
+        "pitch": 0.4,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.shadow.death"
@@ -126,7 +214,20 @@
       {
         "name": "minecraft:entity.phantom.hurt",
         "type": "event",
-        "pitch": 0.5
+        "pitch": 0.5,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.enderman.hurt",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.vex.hurt",
+        "type": "event",
+        "pitch": 0.4,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.shadow.hit"
@@ -137,7 +238,20 @@
       {
         "name": "minecraft:entity.evoker.ambient",
         "type": "event",
-        "pitch": 0.6
+        "pitch": 0.6,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.enderman.scream",
+        "type": "event",
+        "pitch": 0.6,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:entity.witch.celebrate",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.remnant.scream"
@@ -148,7 +262,14 @@
       {
         "name": "minecraft:entity.villager.yes",
         "type": "event",
-        "pitch": 0.6
+        "pitch": 0.6,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.wandering_trader.yes",
+        "type": "event",
+        "pitch": 0.55,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.remnant.yes"
@@ -159,7 +280,14 @@
       {
         "name": "minecraft:entity.villager.no",
         "type": "event",
-        "pitch": 0.6
+        "pitch": 0.6,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.wandering_trader.no",
+        "type": "event",
+        "pitch": 0.55,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.remnant.no"
@@ -170,7 +298,20 @@
       {
         "name": "minecraft:entity.evoker.prepare_summon",
         "type": "event",
-        "pitch": 0.6
+        "pitch": 0.6,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.evoker.prepare_wololo",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:entity.illusioner.prepare_mirror",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.remnant.priest.chant"
@@ -181,7 +322,26 @@
       {
         "name": "minecraft:entity.hoglin.ambient",
         "type": "event",
-        "pitch": 0.5
+        "pitch": 0.5,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.strider.ambient",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:block.bubble_column.upwards_ambient",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.allay.ambient_without_item",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 0.8
       }
     ],
     "subtitle": "subtitle.abyssalcraft.shoggoth.idle"
@@ -192,7 +352,18 @@
       {
         "name": "minecraft:entity.slime.hurt",
         "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.strider.hurt",
+        "type": "event",
         "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block.honey_block.break",
+        "type": "event",
+        "pitch": 0.6
       }
     ],
     "subtitle": "subtitle.abyssalcraft.shoggoth.hit"
@@ -202,6 +373,16 @@
     "sounds": [
       {
         "name": "minecraft:entity.slime.death",
+        "type": "event",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:entity.hoglin.death",
+        "type": "event",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:entity.strider.death",
         "type": "event",
         "pitch": 0.5
       }
@@ -214,7 +395,13 @@
       {
         "name": "minecraft:entity.slime.squish_small",
         "type": "event",
-        "pitch": 0.5
+        "pitch": 0.5,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:block.honey_block.slide",
+        "type": "event",
+        "pitch": 0.6
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -224,6 +411,12 @@
     "sounds": [
       {
         "name": "minecraft:entity.llama.spit",
+        "type": "event",
+        "pitch": 0.6,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.puffer_fish.blow_out",
         "type": "event",
         "pitch": 0.6
       }
@@ -237,6 +430,11 @@
         "name": "minecraft:entity.player.burp",
         "type": "event",
         "pitch": 0.5
+      },
+      {
+        "name": "minecraft:entity.strider.eat",
+        "type": "event",
+        "pitch": 0.5
       }
     ],
     "subtitle": "subtitles.entity.player.burp"
@@ -245,7 +443,17 @@
     "category": "hostile",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.egg",
+        "name": "minecraft:entity.slime.squish",
+        "type": "event",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block.honey_block.break",
+        "type": "event",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:entity.turtle.egg_hatch",
         "type": "event",
         "pitch": 0.5
       }
@@ -346,7 +554,20 @@
       {
         "name": "minecraft:entity.zoglin.ambient",
         "type": "event",
-        "pitch": 1.3
+        "pitch": 1.2,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.villager.ambient",
+        "type": "event",
+        "pitch": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:entity.slime.squish",
+        "type": "event",
+        "pitch": 0.7,
+        "weight": 2
       }
     ],
     "subtitle": "subtitle.abyssalcraft.dreadspawn.idle"
@@ -357,7 +578,20 @@
       {
         "name": "minecraft:entity.zoglin.hurt",
         "type": "event",
-        "pitch": 1.3
+        "pitch": 1.2,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.villager.hurt",
+        "type": "event",
+        "pitch": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:entity.slime.hurt",
+        "type": "event",
+        "pitch": 0.8,
+        "weight": 2
       }
     ],
     "subtitle": "subtitle.abyssalcraft.dreadspawn.hit"
@@ -368,7 +602,20 @@
       {
         "name": "minecraft:entity.zoglin.death",
         "type": "event",
-        "pitch": 1.3
+        "pitch": 1.2,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.villager.death",
+        "type": "event",
+        "pitch": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:entity.slime.death",
+        "type": "event",
+        "pitch": 0.8,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.dreadspawn.death"
@@ -377,9 +624,22 @@
     "category": "hostile",
     "sounds": [
       {
+        "name": "minecraft:entity.drowned.ambient_water",
+        "type": "event",
+        "pitch": 0.7,
+        "weight": 2
+      },
+      {
         "name": "minecraft:entity.drowned.ambient",
         "type": "event",
-        "pitch": 0.8
+        "pitch": 0.75,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.abyssalzombie.idle"
@@ -390,7 +650,7 @@
       {
         "name": "minecraft:entity.drowned.hurt",
         "type": "event",
-        "pitch": 0.8
+        "pitch": 0.75
       }
     ],
     "subtitle": "subtitle.abyssalcraft.abyssalzombie.hit"
@@ -401,7 +661,7 @@
       {
         "name": "minecraft:entity.drowned.death",
         "type": "event",
-        "pitch": 0.8
+        "pitch": 0.7
       }
     ],
     "subtitle": "subtitle.abyssalcraft.abyssalzombie.death"
@@ -423,7 +683,14 @@
       {
         "name": "minecraft:entity.ravager.roar",
         "type": "event",
-        "pitch": 0.7
+        "pitch": 0.7,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.zoglin.angry",
+        "type": "event",
+        "pitch": 0.6,
+        "weight": 1
       }
     ],
     "subtitle": "subtitle.abyssalcraft.dreadguard.barf"
@@ -493,5 +760,58 @@
       }
     ],
     "subtitle": "subtitle.abyssalcraft.misc.compass"
+  },
+  "jzahar.idle": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.ambient",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.evoker.ambient",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.enderman.ambient",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      }
+    ],
+    "subtitle": "subtitle.abyssalcraft.jzahar.idle"
+  },
+  "jzahar.hit": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.hurt",
+        "type": "event",
+        "pitch": 0.6,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.evoker.hurt",
+        "type": "event",
+        "pitch": 0.5,
+        "weight": 2
+      }
+    ],
+    "subtitle": "subtitle.abyssalcraft.jzahar.hit"
+  },
+  "jzahar.death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.death",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitle.abyssalcraft.jzahar.death"
   }
 }

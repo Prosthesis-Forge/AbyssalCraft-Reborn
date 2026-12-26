@@ -1,5 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
+import com.shinoow.abyssalcraft.content.creature.boss.ChagarothTentacle;
+import com.shinoow.abyssalcraft.content.creature.boss.PlagueFog;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.platform.ModRegistrar;
 import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
@@ -23,6 +25,27 @@ public final class MiscEntities {
 
     public static final Supplier<EntityType<Omen>> OMEN = EntityTypeCompat.register(ENTITIES, "omen",
         EntityType.Builder.<Omen>of(Omen::new, MobCategory.MISC).sized(2.0F, 0.5F).fireImmune().noSave());
+
+    public static final Supplier<EntityType<DarknessWave>> DARKNESS_WAVE = EntityTypeCompat.register(ENTITIES, "darkness_wave",
+        EntityType.Builder.<DarknessWave>of(DarknessWave::new, MobCategory.MISC).sized(2.0F, 2.0F).fireImmune().noSave());
+
+    public static final Supplier<EntityType<ShadowClaws>> SHADOW_CLAWS = EntityTypeCompat.register(ENTITIES, "shadow_claws",
+        EntityType.Builder.<ShadowClaws>of(ShadowClaws::new, MobCategory.MISC).sized(2.0F, 2.5F).fireImmune().noSave());
+
+    public static final Supplier<EntityType<CoralGrowth>> CORAL_GROWTH = EntityTypeCompat.register(ENTITIES, "coral_growth",
+        EntityType.Builder.<CoralGrowth>of(CoralGrowth::new, MobCategory.MISC).sized(CoralGrowth.RADIUS * 2.0F, 2.5F).fireImmune().noSave());
+
+    public static final Supplier<EntityType<LifeLink>> LIFE_LINK = EntityTypeCompat.register(ENTITIES, "life_link",
+        EntityType.Builder.<LifeLink>of(LifeLink::new, MobCategory.MISC).sized(1.0F, 1.0F).fireImmune().noSave());
+
+    public static final Supplier<EntityType<Quake>> QUAKE = EntityTypeCompat.register(ENTITIES, "quake",
+        EntityType.Builder.<Quake>of(Quake::new, MobCategory.MISC).sized(Quake.RADIUS * 2.0F, 1.0F).fireImmune().noSave());
+
+    public static final Supplier<EntityType<ChagarothTentacle>> CHAGAROTH_TENTACLE = EntityTypeCompat.register(ENTITIES, "chagaroth_tentacle",
+        EntityType.Builder.<ChagarothTentacle>of(ChagarothTentacle::new, MobCategory.MISC).sized(2.4F, 1.1F).fireImmune().noSave());
+
+    public static final Supplier<EntityType<PlagueFog>> PLAGUE_FOG = EntityTypeCompat.register(ENTITIES, "plague_fog",
+        EntityType.Builder.<PlagueFog>of(PlagueFog::new, MobCategory.MISC).sized(2.0F, 1.0F).fireImmune().noSave());
 
     public static final Supplier<EntityType<Implosion>> IMPLOSION = EntityTypeCompat.register(ENTITIES, "implosion",
         EntityType.Builder.<Implosion>of(Implosion::new, MobCategory.MISC).sized(2.0F, 2.0F));

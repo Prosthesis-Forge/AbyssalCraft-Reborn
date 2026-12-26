@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.content.creature.data;
 
 import com.shinoow.abyssalcraft.content.creature.behavior.Acid;
 import com.shinoow.abyssalcraft.content.creature.block.TombstoneBlocks;
+import com.shinoow.abyssalcraft.content.creature.ghoul.MeatGoal;
 import com.shinoow.abyssalcraft.core.datagen.BlockLoot;
 import com.shinoow.abyssalcraft.core.datagen.Tags;
 
@@ -15,7 +16,8 @@ public final class CreatureBlockData {
     public static void tags(Tags tags) {
         tags.pickaxe(0, TombstoneBlocks.BLOCKS.names());
         tags.block("minecraft:mineable/shovel", "shoggoth_ooze", "shoggoth_biomass");
-        tags.entity("shadow_creatures", "shadowcreature", "shadowmonster", "shadowbeast", "shadow_ghoul", "shadowboss");
+        tags.entity("shadow_creatures", "shadowcreature", "shadowmonster", "shadowbeast", "shadow_ghoul", "shadowboss",
+            "shadowboss_image");
         tags.entity("omothol_dwellers", "lesser_shoggoth", "shoggoth", "greater_shoggoth", "omothol_ghoul", "remnant",
             "jzaharminion", "jzahar");
         tags.entity("coralium_plague_carriers", "abyssalzombie", "coraliumsquid", "depths_ghoul", "dragonminion");
@@ -26,6 +28,12 @@ public final class CreatureBlockData {
         tags.entity("minecraft:fall_damage_immune", "jzahar", "lesserdreadbeast", "dreadspawn", "greaterdreadspawn");
         tags.block(Acid.PROOF, "monolith_stone", "shoggoth_ooze", "shoggoth_biomass");
         tags.item(Acid.PROOF, "ethaxium_helmet", "ethaxium_chestplate", "ethaxium_leggings", "ethaxium_boots");
+        tags.item(MeatGoal.MEALS, "minecraft:beef", "minecraft:cooked_beef", "minecraft:porkchop", "minecraft:cooked_porkchop",
+            "minecraft:chicken", "minecraft:cooked_chicken", "minecraft:mutton", "minecraft:cooked_mutton", "minecraft:rabbit",
+            "minecraft:cooked_rabbit", "minecraft:rotten_flesh", "generic_meat", "cooked_generic_meat", "beef_on_a_plate",
+            "chicken_on_a_plate", "pork_on_a_plate", "anti_beef", "anti_chicken", "anti_pork", "coralium_plagued_flesh",
+            "coralium_plagued_flesh_on_a_bone", "anti_plagued_flesh", "rotten_anti_flesh", "rotten_anti_flesh_on_a_bone",
+            "ghoul_flesh", "abyssal_ghoul_flesh", "dreaded_ghoul_flesh", "omothol_ghoul_flesh", "shadow_ghoul_flesh", "anti_ghoul_flesh");
         counterparts(tags);
         prey(tags);
     }

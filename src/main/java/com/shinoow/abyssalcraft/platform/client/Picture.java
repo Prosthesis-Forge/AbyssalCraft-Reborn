@@ -10,7 +10,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 //? if >=26.1 {
-/*import net.minecraft.client.renderer.SubmitNodeCollector;
+/*import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -55,6 +57,12 @@ public interface Picture<T> {
         @Override
         public State createRenderState() {
             return new State();
+        }
+
+        @Override
+        protected AABB getBoundingBoxForCulling(T entity/^? if >=26.4 {^//^, float partialTick^//^?}^/) {
+            return entity instanceof ACSimpleEntity simple ? simple.drawnBox()
+                : super.getBoundingBoxForCulling(entity/^? if >=26.4 {^//^, partialTick^//^?}^/);
         }
 
         @Override

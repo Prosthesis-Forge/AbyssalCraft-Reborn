@@ -1,0 +1,312 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.abyssalcraft.shadow_claws",
+        "texture_width": 128,
+        "texture_height": 64,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [0, 1.5, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "pool",
+          "parent": "root",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-14, 0.4, -14],
+              "size": [28, 0, 28],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "hand",
+          "parent": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "spoke_0",
+          "parent": "hand",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "low_0",
+          "parent": "spoke_0",
+          "pivot": [0, -2, 11],
+          "rotation": [-14, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, -4, 9],
+              "size": [4, 19, 4],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [0, 0, 13],
+              "size": [0, 14, 6],
+              "uv": [92, 0]
+            }
+          ]
+        },
+        {
+          "name": "middle_0",
+          "parent": "low_0",
+          "pivot": [0, 14, 11],
+          "rotation": [40, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1.5, 13, 9.5],
+              "size": [3, 15, 3],
+              "uv": [16, 0]
+            },
+            {
+              "origin": [0, 14, 12.5],
+              "size": [0, 12, 5],
+              "uv": [104, 0]
+            }
+          ]
+        },
+        {
+          "name": "tip_0",
+          "parent": "middle_0",
+          "pivot": [0, 27, 11],
+          "rotation": [52, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 26, 10],
+              "size": [2, 13, 2],
+              "uv": [84, 0]
+            }
+          ]
+        },
+        {
+          "name": "spoke_1",
+          "parent": "hand",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 52, 0]
+        },
+        {
+          "name": "low_1",
+          "parent": "spoke_1",
+          "pivot": [0, -2, 11],
+          "rotation": [-14, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, -4, 9],
+              "size": [4, 19, 4],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [0, 0, 13],
+              "size": [0, 14, 6],
+              "uv": [92, 0]
+            }
+          ]
+        },
+        {
+          "name": "middle_1",
+          "parent": "low_1",
+          "pivot": [0, 14, 11],
+          "rotation": [40, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1.5, 13, 9.5],
+              "size": [3, 15, 3],
+              "uv": [16, 0]
+            },
+            {
+              "origin": [0, 14, 12.5],
+              "size": [0, 12, 5],
+              "uv": [104, 0]
+            }
+          ]
+        },
+        {
+          "name": "tip_1",
+          "parent": "middle_1",
+          "pivot": [0, 27, 11],
+          "rotation": [52, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 26, 10],
+              "size": [2, 13, 2],
+              "uv": [84, 0]
+            }
+          ]
+        },
+        {
+          "name": "spoke_2",
+          "parent": "hand",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 104, 0]
+        },
+        {
+          "name": "low_2",
+          "parent": "spoke_2",
+          "pivot": [0, -2, 11],
+          "rotation": [-14, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, -4, 9],
+              "size": [4, 19, 4],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [0, 0, 13],
+              "size": [0, 14, 6],
+              "uv": [92, 0]
+            }
+          ]
+        },
+        {
+          "name": "middle_2",
+          "parent": "low_2",
+          "pivot": [0, 14, 11],
+          "rotation": [40, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1.5, 13, 9.5],
+              "size": [3, 15, 3],
+              "uv": [16, 0]
+            },
+            {
+              "origin": [0, 14, 12.5],
+              "size": [0, 12, 5],
+              "uv": [104, 0]
+            }
+          ]
+        },
+        {
+          "name": "tip_2",
+          "parent": "middle_2",
+          "pivot": [0, 27, 11],
+          "rotation": [52, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 26, 10],
+              "size": [2, 13, 2],
+              "uv": [84, 0]
+            }
+          ]
+        },
+        {
+          "name": "spoke_3",
+          "parent": "hand",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 214, 0]
+        },
+        {
+          "name": "low_3",
+          "parent": "spoke_3",
+          "pivot": [0, -2, 11],
+          "rotation": [-14, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, -4, 9],
+              "size": [4, 19, 4],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [0, 0, 13],
+              "size": [0, 14, 6],
+              "uv": [92, 0]
+            }
+          ]
+        },
+        {
+          "name": "middle_3",
+          "parent": "low_3",
+          "pivot": [0, 14, 11],
+          "rotation": [40, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1.5, 13, 9.5],
+              "size": [3, 15, 3],
+              "uv": [16, 0]
+            },
+            {
+              "origin": [0, 14, 12.5],
+              "size": [0, 12, 5],
+              "uv": [104, 0]
+            }
+          ]
+        },
+        {
+          "name": "tip_3",
+          "parent": "middle_3",
+          "pivot": [0, 27, 11],
+          "rotation": [52, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 26, 10],
+              "size": [2, 13, 2],
+              "uv": [84, 0]
+            }
+          ]
+        },
+        {
+          "name": "spoke_4",
+          "parent": "hand",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 290, 0]
+        },
+        {
+          "name": "low_4",
+          "parent": "spoke_4",
+          "pivot": [0, -2, 11],
+          "rotation": [-14, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, -4, 9],
+              "size": [4, 19, 4],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [0, 0, 13],
+              "size": [0, 14, 6],
+              "uv": [92, 0]
+            }
+          ]
+        },
+        {
+          "name": "middle_4",
+          "parent": "low_4",
+          "pivot": [0, 14, 11],
+          "rotation": [40, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1.5, 13, 9.5],
+              "size": [3, 15, 3],
+              "uv": [16, 0]
+            },
+            {
+              "origin": [0, 14, 12.5],
+              "size": [0, 12, 5],
+              "uv": [104, 0]
+            }
+          ]
+        },
+        {
+          "name": "tip_4",
+          "parent": "middle_4",
+          "pivot": [0, 27, 11],
+          "rotation": [52, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1, 26, 10],
+              "size": [2, 13, 2],
+              "uv": [84, 0]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

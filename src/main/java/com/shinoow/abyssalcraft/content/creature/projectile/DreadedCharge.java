@@ -3,24 +3,55 @@ package com.shinoow.abyssalcraft.content.creature.projectile;
 import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.AreaEffectCloud;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
-/** The dreadguards' fireball: dread damage, a plague cloud and a blast that breaks no blocks. */
+/** The fireball of Cha'garoth: dread damage, a plague cloud and a blast that breaks no blocks. */
 public class DreadedCharge extends AbstractHurtingProjectile {
+
+    /** It flies no longer than this. */
+    private static final int LONGEST_FLIGHT = 200;
+
+    private int fuse = LONGEST_FLIGHT;
 
     public DreadedCharge(EntityType<? extends AbstractHurtingProjectile> type, Level level) {
         super(type, level);
+    }
+
+    /** Lets it burst after so many ticks, even in the air. */
+    public void burstsAfter(int ticks) {
+        fuse = Math.min(ticks, LONGEST_FLIGHT);
+    }
+
+    /** The air does not slow it down. */
+    @Override
+    public void tick() {
+        Vec3 speed = getDeltaMovement();
+        super.tick();
+        if (isRemoved()) return;
+        // Unless something has just thrown it back.
+        if (getDeltaMovement().dot(speed) > 0.0D) setDeltaMovement(speed);
+        if (level().isClientSide() || tickCount < fuse) return;
+        createImpact();
+        discard();
+    }
+
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        return super.canHitEntity(target) && EntityPartCompat.whole(target) != getOwner();
     }
 
     @Override
@@ -36,8 +67,10 @@ public class DreadedCharge extends AbstractHurtingProjectile {
     @Override
     protected void onHit(HitResult result) {
         if (tickCount <= 5) return;
-        if (!level().isClientSide()) createImpact();
         super.onHit(result);
+        if (level().isClientSide()) return;
+        createImpact();
+        discard();
     }
 
     @Override

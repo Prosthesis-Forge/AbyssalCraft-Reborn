@@ -17,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -38,6 +39,7 @@ public final class ShoggothFixture extends StageFixture {
         fixture.clean(fixture::spray);
         fixture.clean(fixture::spit);
         fixture.clean(fixture::monolith);
+        fixture.clean(fixture::gap);
         System.out.println("RR_SHOGGOTH_OK");
     }
 
@@ -58,9 +60,29 @@ public final class ShoggothFixture extends StageFixture {
             "a shoggoth gave birth to " + shoggoths());
     }
 
+    /** A small one makes itself flat to pass a hole one block high, and gets up behind it. */
+    private void gap() {
+        for (int side = -FLOOR; side <= FLOOR; side++) {
+            for (int up = side == 0 ? 1 : 0; up < 5; up++) {
+                change(pos.offset(4, up, side), Blocks.OBSIDIAN);
+            }
+        }
+        Shoggoth lesser = add(ShoggothEntities.LESSER_SHOGGOTH.get(), pos);
+        Mob cow = add(EntityType.COW, pos.east(9));
+        cow.setNoAi(true);
+        lesser.setTarget(cow);
+        boolean flat = false;
+        for (int tick = 0; tick < 600 && (lesser.getX() < pos.getX() + 5.5D || lesser.isFlat()); tick++) {
+            tick(lesser, 1);
+            flat |= lesser.isFlat();
+        }
+        require(flat && !lesser.isFlat() && lesser.getX() >= pos.getX() + 5.5D, "a lesser shoggoth does not pass a low gap: it is at "
+            + lesser.position() + ", was flat: " + flat + ", is flat: " + lesser.isFlat());
+    }
+
     private void eat(Shoggoth shoggoth, int cows) {
         for (int cow = 0; cow < cows; cow++) shoggoth.onKill(add(EntityType.COW, pos.east(6)));
-        tick(shoggoth, 20);
+        tick(shoggoth, 70);
     }
 
     private void spray() {

@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.content.creature.misc;
 
-import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.core.save.DataReader;
@@ -12,6 +11,7 @@ import com.shinoow.abyssalcraft.platform.entity.ACSimpleEntity;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -22,14 +22,23 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Black hole, one of Jzahar's attacks. Drags nearby living entities toward its centre for its 300-tick lifetime,
- * excludes eldritch entities, and teleports close victims to a random available dimension while preserving the
- * J'zahar owner link across save/reload.
+ * One of the spells of J'zahar. It grows, drags everybody around towards it, and swallows those who come too close: they
+ * find themselves in another dimension. Whoever stays on the ground can walk away from its edge.
  */
 public class BlackHole extends ACSimpleEntity {
 
+    /** The ticks in which it grows to its full size, and in which it shrinks again. */
+    public static final int GROWING = 40;
+    private static final int SHRINKING = 15;
+    private static final int LIFE = 240;
+    /** How close to its middle somebody is swallowed. */
+    public static final double MOUTH = 2.4D;
+    private static final double RANGE = 14.0D;
+    private static final double STRENGTH = 0.1D;
+    /** In hardcore mode it hurts whoever is closer than this many blocks. */
+    private static final double HARDCORE_RANGE = 6.0D;
+
     private UUID ownerUuid;
-    private double speed = 0.05D;
 
     public BlackHole(EntityType<?> type, Level level) {
         super(type, level);
@@ -41,38 +50,34 @@ public class BlackHole extends ACSimpleEntity {
         return this;
     }
 
+    /** How large it is, from 0 to 1. */
+    public float size(float partialTick) {
+        float age = tickCount + partialTick;
+        return Mth.clamp(Math.min(age / GROWING, (LIFE - age) / SHRINKING), 0.0F, 1.0F);
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if (tickCount > 300) {
+        if (tickCount > LIFE) {
             discard();
             return;
         }
-        LivingEntity owner = owner();
-        for (LivingEntity target : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(48.0D))) {
-            if (!target.isAlive() || CreatureKinds.isEldritch(target)) continue;
-            if (target.getY() < getY()) target.push(0.0D, 0.025D, 0.0D);
-            double dx = getX() + (random.nextDouble() * 8.0D - 4.0D) - target.getX();
-            double dy = getY() + (random.nextDouble() * 8.0D - 4.0D) - target.getY();
-            double dz = getZ() + (random.nextDouble() * 8.0D - 4.0D) - target.getZ();
-            double distanceSquared = Math.max(0.25D, dx * dx + dy * dy + dz * dz);
-            target.push(dx / distanceSquared * 7.0D * speed,
-                dy / distanceSquared * 7.0D * speed,
-                dz / distanceSquared * 7.0D * speed);
-            if (owner != null && ACConfig.hardcoreMode.get() && target.distanceToSqr(this) <= 36.0D) {
-                target.hurt(damageSources().fellOutOfWorld(), 4.0F);
-            }
-            if (owner != null && target.distanceToSqr(this) <= 9.0D && level() instanceof ServerLevel) {
-                teleport(target);
-                if (ACConfig.hardcoreMode.get()) {
-                    target.setHealth(target.getHealth() - 20.0F);
-                    target.hurt(damageSources().cramming(), 50.0F);
-                }
-            }
+        float size = size(0.0F);
+        Pull.drag(this, RANGE, STRENGTH * size);
+        if (owner() == null) return;
+        boolean hardcore = ACConfig.hardcoreMode.get();
+        for (LivingEntity victim : Pull.victims(this, HARDCORE_RANGE)) {
+            if (hardcore) victim.hurt(damageSources().fellOutOfWorld(), 4.0F);
+            if (Pull.distance(this, victim) > MOUTH * size) continue;
+            teleport(victim);
+            if (!hardcore) continue;
+            victim.setHealth(victim.getHealth() - 20.0F);
+            victim.hurt(damageSources().cramming(), 50.0F);
         }
-        speed += 0.0005D;
     }
 
+    /** Whoever has made it. A client does not know them, nor does a hole that has lost them swallow anybody. */
     private LivingEntity owner() {
         if (ownerUuid == null || !(level() instanceof ServerLevel server)) return null;
         Entity entity = server.getEntity(ownerUuid);
@@ -101,12 +106,12 @@ public class BlackHole extends ACSimpleEntity {
     @Override
     protected void saveData(DataWriter out) {
         out.putUuid("Owner", ownerUuid);
-        out.putDouble("PullSpeed", speed);
+        out.putInt("Age", tickCount);
     }
 
     @Override
     protected void loadData(DataReader in) {
         ownerUuid = in.getUuid("Owner");
-        speed = in.getDouble("PullSpeed", 0.05D);
+        tickCount = in.getInt("Age");
     }
 }

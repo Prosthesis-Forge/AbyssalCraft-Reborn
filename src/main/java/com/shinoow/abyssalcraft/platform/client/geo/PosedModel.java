@@ -24,6 +24,7 @@ import net.minecraft.client.renderer.RenderType;
 public final class PosedModel<E extends Entity> {
 
     private final Holder<E> holder = new Holder<>();
+    private boolean glowing;
     //? if >=26.1 {
     /*private final GeoObjectRenderer<Holder<E>, Void, GeoRenderState> renderer;
     *///?} else {
@@ -48,19 +49,26 @@ public final class PosedModel<E extends Entity> {
         //?}
     }
 
+    /** Makes the model as bright in the dark as in daylight. */
+    public PosedModel<E> glowing() {
+        glowing = true;
+        return this;
+    }
+
     /** Draws the model with its origin at the current place. Up is up, and north is the front. */
     public void draw(WorldCanvas canvas, E entity, float partialTick) {
+        int light = glowing ? WorldCanvas.FULL_LIGHT : canvas.light();
         holder.entity = entity;
         canvas.pose().pushPose();
         // The object renderer moves the model into the middle of a block.
         canvas.pose().translate(-0.5F, -0.51F, -0.5F);
         //? if >=26.1 {
         /*GeoRenderState state = renderer.fillRenderState(holder, null, renderer.createRenderState(holder, null), partialTick);
-        state.addGeckolibData(DataTickets.PACKED_LIGHT, canvas.light());
+        state.addGeckolibData(DataTickets.PACKED_LIGHT, light);
         canvas.add((place, collector, camera) -> renderer.performRenderPass(state, place, collector, camera));
         *///?} else {
         VertexConsumer vertices = canvas.buffers().getBuffer(renderType);
-        renderer.render(canvas.pose(), holder, canvas.buffers(), renderType, vertices, canvas.light()/*? if >=1.21 {*//*, partialTick*//*?}*/);
+        renderer.render(canvas.pose(), holder, canvas.buffers(), renderType, vertices, light/*? if >=1.21 {*//*, partialTick*//*?}*/);
         //?}
         canvas.pose().popPose();
         holder.entity = null;

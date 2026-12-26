@@ -1,337 +1,323 @@
 package com.shinoow.abyssalcraft.content.creature.boss;
 
-import com.shinoow.abyssalcraft.content.plague.ACDamageTypes;
-import com.shinoow.abyssalcraft.content.plague.EffectHooks;
-import com.shinoow.abyssalcraft.content.plague.Infection;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
+import com.shinoow.abyssalcraft.content.creature.move.Body;
+import com.shinoow.abyssalcraft.content.creature.move.Reach;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
-import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
-import java.util.UUID;
 
-/** Shared seven-part flight, collision and healing-circle controller for both AbyssalCraft dragons. */
-final class DragonFlightController<T extends Mob & EntityPartCompat.Parent> {
+/**
+ * How Asorah gets from place to place. Her ways are calculated, and no block stops her: she keeps above the ground by
+ * herself, stays around the place where somebody has called her, and flies in smaller circles between walls and lower
+ * under a roof.
+ */
+final class DragonFlightController {
 
-    /** The ticks that one beat of the wings takes in the flight animation. */
-    private static final int WINGBEAT = 32;
+    static final double WIDE = 22.0D;
+    private static final double NARROW = 8.0D;
+    /** How far from her home the middle of her circles may be, and how much farther she strikes. */
+    private static final double LEASH = 26.0D;
+    private static final double GRASP = 24.0D;
 
-    private final T parent;
-    private final boolean boss;
-    /** The course of the last 64 ticks. The entry of the current tick is at {@link #now}. */
-    private final float[] yaws = new float[64];
-    private final double[] heights = new double[64];
-    private final EntityPartCompat.Part<T> head;
-    private final EntityPartCompat.Part<T> body;
-    private final EntityPartCompat.Part<T>[] tails;
-    private final EntityPartCompat.Part<T>[] wings;
-    private final EntityPartCompat.Part<?>[] parts;
+    private static final double CRUISING = 0.75D;
+    private static final double CLIMBING = 0.45D;
+    private static final float TURNING = 3.6F;
+    /** Her legs and her tail hang so far down. */
+    private static final double CLEARANCE = 3.5D;
+    private static final double LOWEST = 2.2D;
+    /** The room that she needs above her place. */
+    private static final double HEADROOM = 5.0D;
+    private static final double LOW_ROOF = 11.0D;
 
-    private int now = -1;
-    private float yawVelocity;
-    private double targetX;
-    private double targetY = 100.0D;
-    private double targetZ;
+    /** The way of a foot in {@code move.walk} during the time that it stands on the ground. */
+    private static final double WALKING = 0.11D;
+    private static final float WALK_TURNING = 3.0F;
+    private static final double STEP = 2.5D;
+    /** Where her feet stand, from her middle. */
+    private static final double FOOT_AHEAD = 3.0D;
+    private static final double FOOT_ASIDE = 1.8D;
+
+    private static final double GRAVITY = 0.08D;
+    private static final double FASTEST_FALL = 1.3D;
+    private static final int SEARCH = 40;
+    private static final double NOTHING = Double.NEGATIVE_INFINITY;
+
+    private final DragonBoss dragon;
+    private Vec3 speed = Vec3.ZERO;
+    /** Where somebody has called her. */
     @Nullable
-    private UUID healingPartner;
+    private Vec3 home;
+    private double room = WIDE;
+    private double roof = Double.MAX_VALUE;
+    private boolean blocked;
 
-    @SuppressWarnings("unchecked")
-    DragonFlightController(T parent, boolean boss) {
-        this.parent = parent;
-        this.boss = boss;
-        float scale = boss ? 1.0F : 1.0F / 3.0F;
-        head = new EntityPartCompat.Part<>(parent, "head", boss ? 4.5F : 1.5F, boss ? 4.5F : 1.5F);
-        body = new EntityPartCompat.Part<>(parent, "body", boss ? 7.5F : 2.5F, boss ? 4.5F : 1.5F);
-        tails = new EntityPartCompat.Part[] {
-            new EntityPartCompat.Part<>(parent, "tail_1", 3.0F * scale, 3.0F * scale),
-            new EntityPartCompat.Part<>(parent, "tail_2", 3.0F * scale, 3.0F * scale),
-            new EntityPartCompat.Part<>(parent, "tail_3", 3.0F * scale, 3.0F * scale)
-        };
-        wings = new EntityPartCompat.Part[] {
-            new EntityPartCompat.Part<>(parent, "wing_1", 6.0F * scale, 3.0F * scale),
-            new EntityPartCompat.Part<>(parent, "wing_2", 6.0F * scale, 3.0F * scale)
-        };
-        parts = new EntityPartCompat.Part<?>[] { head, body, tails[0], tails[1], tails[2], wings[0], wings[1] };
-        parent.setNoGravity(true);
-    }
-
-    EntityPartCompat.Part<?>[] parts() {
-        return parts;
-    }
-
-    boolean isHead(EntityPartCompat.Part<?> part) {
-        return part == head;
-    }
-
-    float adjustedPartDamage(EntityPartCompat.Part<?> part, float amount) {
-        if (part != head) amount = boss ? amount * 0.25F + 1.0F : amount * 0.5F + 1.0F;
-        if (boss && amount > 30.0F) amount = 10.0F + parent.getRandom().nextInt(10);
-        chooseRetreatTarget();
-        return amount;
-    }
-
-    void tick() {
-        recordMovement();
-        if (parent.level().isClientSide() && parent.isAlive() && parent.tickCount % WINGBEAT == 0) {
-            parent.level().playLocalSound(parent.getX(), parent.getY(), parent.getZ(), SoundEvents.ENDER_DRAGON_FLAP,
-                parent.getSoundSource(), 5.0F, 0.8F + parent.getRandom().nextFloat() * 0.3F, false);
-        }
-        if (!parent.level().isClientSide() && parent.isAlive()) {
-            updateFlight();
-            updateHealingCircle();
-        }
-        updateParts();
-        if (!parent.level().isClientSide() && parent.isAlive() && parent.hurtTime == 0) attackWithParts();
+    DragonFlightController(DragonBoss dragon) {
+        this.dragon = dragon;
     }
 
     void save(DataWriter out) {
-        out.putDouble("DragonTargetX", targetX);
-        out.putDouble("DragonTargetY", targetY);
-        out.putDouble("DragonTargetZ", targetZ);
-        out.putUuid("HealingPartner", healingPartner);
+        if (home == null) return;
+        out.putDouble("DragonTargetX", home.x);
+        out.putDouble("DragonTargetY", home.y);
+        out.putDouble("DragonTargetZ", home.z);
     }
 
     void load(DataReader in) {
-        targetX = in.getDouble("DragonTargetX", parent.getX());
-        targetY = in.getDouble("DragonTargetY", 100.0D);
-        targetZ = in.getDouble("DragonTargetZ", parent.getZ());
-        healingPartner = in.getUuid("HealingPartner");
+        if (!in.has("DragonTargetX")) return;
+        home = new Vec3(in.getDouble("DragonTargetX", dragon.getX()), in.getDouble("DragonTargetY", dragon.getY()),
+            in.getDouble("DragonTargetZ", dragon.getZ()));
+        // Before she had a home, she has saved a place somewhere far away here.
+        if (home.distanceTo(dragon.position()) > LEASH + GRASP) home = null;
     }
 
-    private void recordMovement() {
-        if (now < 0) {
-            Arrays.fill(yaws, parent.getYRot());
-            Arrays.fill(heights, parent.getY());
+    // ---------------------------------------------------------------- places
+
+    Vec3 home() {
+        if (home == null) {
+            double ground = search(dragon.getX(), dragon.getZ());
+            home = new Vec3(dragon.getX(), ground == NOTHING ? dragon.getY() : ground, dragon.getZ());
         }
-        now = now + 1 & 63;
-        yaws[now] = parent.getYRot();
-        heights[now] = parent.getY();
+        return home;
     }
 
-    /** The course some ticks before the last one. A partial tick of 1 leads to the tick after that. */
-    float pastYaw(int ticks, float partialTick) {
-        return now < 0 ? parent.getYRot() : Mth.rotLerp(partialTick, yaws[now - ticks - 1 & 63], yaws[now - ticks & 63]);
+    double fromHome() {
+        return home().subtract(dragon.position()).horizontalDistance();
     }
 
-    double pastY(int ticks, float partialTick) {
-        return now < 0 ? parent.getY() : Mth.lerp(partialTick, heights[now - ticks - 1 & 63], heights[now - ticks & 63]);
+    /** Whether somebody is so close to her home that she fights for it. */
+    boolean guards(LivingEntity other) {
+        return home().subtract(other.position()).horizontalDistance() < LEASH + GRASP;
     }
 
-    private void updateFlight() {
-        LivingEntity combatTarget = parent.getTarget();
-        if (combatTarget != null && combatTarget.isAlive()) {
-            targetX = combatTarget.getX();
-            targetZ = combatTarget.getZ();
-            double horizontal = Math.sqrt(parent.distanceToSqr(targetX, parent.getY(), targetZ));
-            targetY = combatTarget.getBoundingBox().minY + Math.min(10.0D, Math.max(0.0D,
-                0.4D + horizontal / 80.0D - 1.0D));
+    /** The place, or the one nearest to it that is not too far from her home. */
+    Vec3 leashed(Vec3 place) {
+        Vec3 way = place.subtract(home()).multiply(1.0D, 0.0D, 1.0D);
+        double distance = way.length();
+        return distance <= LEASH ? place : place.subtract(way.scale(1.0D - LEASH / distance));
+    }
+
+    /** The height of the ground or the water under her at a place. Where there is none, it is a bit below her home. */
+    double floor(double x, double z) {
+        double ground = search(x, z);
+        return ground == NOTHING ? home().y - 3.0D : ground;
+    }
+
+    private double floor(Vec3 place) {
+        return floor(place.x, place.z);
+    }
+
+    /** The first firm thing under her at a place. */
+    private double search(double x, double z) {
+        Level level = dragon.level();
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(Mth.floor(x), Math.min(top, dragon.getBlockY() + 1),
+            Mth.floor(z));
+        if (isFirm(level, pos)) {
+            // The place is within a hill or a pillar, so its top counts.
+            for (int step = 0; step < SEARCH && isFirm(level, pos); step++) pos.move(Direction.UP);
+            return pos.getY();
         }
-
-        double dx = targetX - parent.getX();
-        double dy = targetY - parent.getY();
-        double dz = targetZ - parent.getZ();
-        double distanceSquared = dx * dx + dy * dy + dz * dz;
-        if (distanceSquared < 100.0D || distanceSquared > 22500.0D || parent.horizontalCollision
-                || parent.verticalCollision) {
-            chooseNewTarget();
-            dx = targetX - parent.getX();
-            dy = targetY - parent.getY();
-            dz = targetZ - parent.getZ();
+        for (int step = 0; step < SEARCH && pos.getY() > LevelCompat.bottom(level); step++) {
+            pos.move(Direction.DOWN);
+            if (!isFirm(level, pos)) continue;
+            VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
+            return pos.getY() + (shape.isEmpty() ? 1.0D : shape.max(Direction.Axis.Y));
         }
-
-        double horizontal = Math.max(0.001D, Math.sqrt(dx * dx + dz * dz));
-        Vec3 velocity = parent.getDeltaMovement();
-        double vertical = Mth.clamp(dy / horizontal, -0.6D, 0.6D);
-        velocity = velocity.add(0.0D, vertical * 0.1D, 0.0D);
-
-        double desiredYaw = 180.0D - Math.atan2(dx, dz) * Mth.RAD_TO_DEG;
-        double yawDelta = Mth.clamp(Mth.wrapDegrees(desiredYaw - parent.getYRot()), -50.0D, 50.0D);
-        yawVelocity = yawVelocity * 0.8F + (float) (yawDelta * 0.035D);
-        parent.setYRot(parent.getYRot() + yawVelocity * 0.1F);
-        parent.yBodyRot = parent.getYRot();
-
-        Vec3 desired = new Vec3(dx, dy, dz).normalize();
-        Vec3 facing = new Vec3(Mth.sin(parent.getYRot() * Mth.DEG_TO_RAD), velocity.y,
-            -Mth.cos(parent.getYRot() * Mth.DEG_TO_RAD)).normalize();
-        float alignment = Math.max(0.0F, (float) (facing.dot(desired) + 0.5D) / 1.5F);
-        double horizontalSpeed = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z) + 1.0D;
-        float acceleration = 0.06F * (alignment * (float) (2.0D / (horizontalSpeed + 1.0D))
-            + 1.0F - (float) (2.0D / (horizontalSpeed + 1.0D)));
-        velocity = velocity.add(Mth.sin(parent.getYRot() * Mth.DEG_TO_RAD) * acceleration, 0.0D,
-            -Mth.cos(parent.getYRot() * Mth.DEG_TO_RAD) * acceleration);
-        Vec3 normalizedVelocity = velocity.lengthSqr() > 0.0D ? velocity.normalize() : Vec3.ZERO;
-        float drag = 0.8F + 0.15F * (float) ((normalizedVelocity.dot(facing) + 1.0D) / (boss ? 2.0D : 2.5D));
-        parent.setDeltaMovement(velocity.x * drag, velocity.y * 0.91D, velocity.z * drag);
+        return NOTHING;
     }
 
-    private void chooseNewTarget() {
-        if (parent.getRandom().nextBoolean()) {
-            Player player = parent.level().getNearestPlayer(parent, 150.0D);
-            if (player != null && !player.isCreative() && !player.isSpectator()) {
-                targetX = player.getX();
-                targetY = player.getY();
-                targetZ = player.getZ();
-                return;
-            }
+    private static boolean isFirm(Level level, BlockPos pos) {
+        return !level.getFluidState(pos).isEmpty() || !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+    }
+
+    /** Whether she can come down at a place: it is level and dry, and there is neither a roof nor a wall in the way. */
+    boolean isOpen(Vec3 place) {
+        if (Math.abs(floor(place) - place.y) > STEP) return false;
+        if (!dragon.level().getFluidState(BlockPos.containing(place).above()).isEmpty()) return false;
+        Vec3 chest = place.add(0.0D, STEP, 0.0D);
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            Vec3 way = new Vec3(side.getStepX(), 0.0D, side.getStepZ()).scale(4.0D);
+            if (Math.abs(Reach.onGround(dragon.level(), place.add(way)).y - place.y) > STEP
+                || clip(chest, chest.add(way)).getType() != HitResult.Type.MISS) return false;
         }
-        targetX = parent.getX() + parent.getRandom().nextFloat() * 120.0F - 60.0F;
-        targetY = Math.max(LevelCompat.bottom(parent.level()) + 10,
-            parent.getY() + parent.getRandom().nextFloat() * 50.0F - 25.0F);
-        targetZ = parent.getZ() + parent.getRandom().nextFloat() * 120.0F - 60.0F;
+        return true;
     }
 
-    private void chooseRetreatTarget() {
-        float yaw = parent.getYRot() * Mth.DEG_TO_RAD;
-        targetX = parent.getX() + Mth.sin(yaw) * 5.0F + parent.getRandom().nextFloat() * 2.0F - 1.0F;
-        targetY = parent.getY() + parent.getRandom().nextFloat() * 3.0F + 1.0D;
-        targetZ = parent.getZ() - Mth.cos(yaw) * 5.0F + parent.getRandom().nextFloat() * 2.0F - 1.0F;
-    }
-
-    private void updateParts() {
-        double height = pastY(5, 0.0F);
-        float pitch = (float) (height - pastY(10, 0.0F)) * 10.0F * Mth.DEG_TO_RAD;
-        float pitchCos = Mth.cos(pitch);
-        float pitchSin = -Mth.sin(pitch);
-        float yaw = parent.getYRot() * Mth.DEG_TO_RAD;
-        float yawSin = Mth.sin(yaw);
-        float yawCos = Mth.cos(yaw);
-        float bodyOffset = boss ? 1.5F : 0.1F;
-        float wingOffset = boss ? 6.5F : 2.2F;
-        double wingY = parent.getY() + (boss ? 2.0D : 1.0D);
-
-        movePart(body, parent.getX() + yawSin * bodyOffset, parent.getY(),
-            parent.getZ() - yawCos * bodyOffset);
-        movePart(wings[0], parent.getX() + yawCos * wingOffset, wingY,
-            parent.getZ() + yawSin * wingOffset);
-        movePart(wings[1], parent.getX() - yawCos * wingOffset, wingY,
-            parent.getZ() - yawSin * wingOffset);
-
-        float headReach = boss ? 9.2F : 2.5F;
-        float adjustedYaw = parent.getYRot() * Mth.DEG_TO_RAD - yawVelocity * 0.01F;
-        movePart(head, parent.getX() + Mth.sin(adjustedYaw) * headReach * pitchCos,
-            parent.getY() + (pastY(0, 0.0F) - height) + pitchSin * headReach,
-            parent.getZ() - Mth.cos(adjustedYaw) * headReach * pitchCos);
-
-        float tailBase = boss ? 1.5F : 0.1F;
-        float tailStep = boss ? 3.0F : 1.5F;
-        double tailY = boss ? 1.5D : 1.0D;
-        for (int index = 0; index < tails.length; index++) {
-            int ticks = 12 + index * 2;
-            float tailYaw = yaw + Mth.wrapDegrees(pastYaw(ticks, 0.0F) - pastYaw(5, 0.0F)) * Mth.DEG_TO_RAD;
-            float length = (index + 1) * tailStep;
-            movePart(tails[index],
-                parent.getX() - (yawSin * tailBase + Mth.sin(tailYaw) * length) * pitchCos,
-                parent.getY() + (pastY(ticks, 0.0F) - height) - (length + tailBase) * pitchSin + tailY,
-                parent.getZ() + (yawCos * tailBase + Mth.cos(tailYaw) * length) * pitchCos);
+    /** Looks from time to time how much room there is around the middle of her circles. */
+    void survey(Vec3 middle) {
+        if (dragon.tickCount % 40 != 0) return;
+        roof = NOTHING;
+        // A tree is no roof, so the highest of several places counts.
+        for (int index = 0; index < 5; index++) {
+            Vec3 place = index == 4 ? middle : middle.add(aside(index * 90.0D, 10.0D));
+            Vec3 from = new Vec3(place.x, floor(place) + 2.0D, place.z);
+            BlockHitResult above = clip(from, from.add(0.0D, SEARCH, 0.0D));
+            roof = Math.max(roof, above.getType() == HitResult.Type.MISS ? Double.MAX_VALUE : above.getLocation().y);
         }
-    }
-
-    private void movePart(EntityPartCompat.Part<?> part, double x, double y, double z) {
-        part.setPos(x, y, z);
-        part.setYRot(parent.getYRot());
-        part.setXRot(parent.getXRot());
-    }
-
-    private void attackWithParts() {
-        double wingInflateXz = boss ? 5.0D : 1.0D;
-        double wingInflateY = boss ? 4.0D : 0.5D;
-        double wingDown = boss ? -4.0D : -0.5D;
-        if (boss || ACConfig.hardcoreMode.get()) {
-            pushEntities(wings[0].getBoundingBox().inflate(wingInflateXz, wingInflateY, wingInflateXz)
-                .move(0.0D, wingDown, 0.0D));
-            pushEntities(wings[1].getBoundingBox().inflate(wingInflateXz, wingInflateY, wingInflateXz)
-                .move(0.0D, wingDown, 0.0D));
+        Vec3 eye = new Vec3(middle.x, Math.min(Math.max(middle.y, floor(middle)) + 8.0D, roof - 3.0D), middle.z);
+        double[] ways = new double[8];
+        for (int index = 0; index < ways.length; index++) {
+            BlockHitResult wall = clip(eye, eye.add(aside(index * 45.0D, WIDE + HEADROOM)));
+            ways[index] = wall.getLocation().distanceTo(eye);
         }
-        attackHead(head.getBoundingBox().inflate(boss ? 1.5D : 0.25D));
+        Arrays.sort(ways);
+        // One or two pillars are not a wall yet.
+        room = Mth.clamp(ways[2] - HEADROOM, NARROW, WIDE);
     }
 
-    private void pushEntities(AABB area) {
-        double centerX = (body.getBoundingBox().minX + body.getBoundingBox().maxX) * 0.5D;
-        double centerZ = (body.getBoundingBox().minZ + body.getBoundingBox().maxZ) * 0.5D;
-        for (LivingEntity target : parent.level().getEntitiesOfClass(LivingEntity.class, area,
-                entity -> entity != parent && !isDragon(entity))) {
-            double dx = target.getX() - centerX;
-            double dz = target.getZ() - centerZ;
-            double distance = Math.max(0.1D, dx * dx + dz * dz);
-            target.push(dx / distance * 4.0D, 0.2D, dz / distance * 4.0D);
-        }
+    boolean isBehind(LivingEntity target) {
+        return Reach.isBehind(dragon, target.position(), 100.0D);
     }
 
-    private void attackHead(AABB area) {
-        for (LivingEntity target : parent.level().getEntitiesOfClass(LivingEntity.class, area,
-                entity -> entity != parent && !isDragon(entity))) {
-            if (boss) {
-                target.hurt(parent.damageSources().mobAttack(parent), 10.0F);
-                if (ACConfig.hardcoreMode.get() && target instanceof Player) {
-                    target.hurt(ACDamageTypes.source(parent, ACDamageTypes.CORALIUM),
-                        Math.max(1.0F, ACConfig.damageAmpl.get().floatValue()));
-                }
-            } else if (!EffectHooks.isCoraliumImmune(target)) {
-                Infection.coralium(target, 200);
-                if (ACConfig.hardcoreMode.get() && target instanceof Player) {
-                    target.hurt(ACDamageTypes.source(parent, ACDamageTypes.CORALIUM), 1.0F);
-                }
-            }
-        }
+    boolean isUnderLowRoof() {
+        return roof < dragon.getY() + LOW_ROOF && dragon.isGrounded();
     }
 
-    private boolean isDragon(LivingEntity entity) {
-        return entity instanceof DragonBoss || entity instanceof DragonMinion;
+    private static Vec3 aside(double degrees, double distance) {
+        return Vec3.directionFromRotation(0.0F, (float) degrees).scale(distance);
     }
 
-    private void updateHealingCircle() {
-        if (parent.tickCount % 10 != 0 || !(parent.level() instanceof ServerLevel server)) {
-            return;
-        }
-        Entity linked = healingPartner == null ? null : server.getEntity(healingPartner);
-        if (boss) {
-            DragonMinion minion = linked instanceof DragonMinion dragon && dragon.isAlive()
-                ? dragon : nearest(DragonMinion.class);
-            if (minion == null) {
-                healingPartner = null;
-                return;
-            }
-            healingPartner = minion.getUUID();
-            if (parent.getHealth() < parent.getMaxHealth()) parent.heal(1.0F);
-        } else {
-            DragonBoss dragonBoss = linked instanceof DragonBoss dragon && dragon.isAlive()
-                ? dragon : nearest(DragonBoss.class);
-            if (dragonBoss == null) {
-                if (healingPartner != null) parent.setHealth(0.0F);
-                healingPartner = null;
-                return;
-            }
-            healingPartner = dragonBoss.getUUID();
-            if (dragonBoss.getHealth() < dragonBoss.getMaxHealth()) {
-                parent.setHealth(parent.getHealth() - 1.0F);
-            }
-        }
+    private BlockHitResult clip(Vec3 from, Vec3 to) {
+        return dragon.level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, dragon));
     }
 
-    @Nullable
-    private <E extends LivingEntity> E nearest(Class<E> type) {
-        E nearest = null;
-        double nearestDistance = Double.MAX_VALUE;
-        for (E candidate : parent.level().getEntitiesOfClass(type, parent.getBoundingBox().inflate(32.0D),
-                LivingEntity::isAlive)) {
-            double distance = candidate.distanceToSqr(parent);
-            if (distance < nearestDistance) {
-                nearest = candidate;
-                nearestDistance = distance;
-            }
+    // ---------------------------------------------------------------- in the air
+
+    /** Takes her along with the speed that one of the other methods has calculated. */
+    void go() {
+        dragon.setDeltaMovement(speed);
+    }
+
+    /** Flies around a place. Between walls the circle is smaller, and she is slower. */
+    void circle(Vec3 middle, double radius, double height) {
+        radius = Math.min(radius, room);
+        Vec3 from = dragon.position().subtract(middle);
+        Vec3 ahead = Body.facing(dragon);
+        // She goes around as she flies already.
+        double side = from.x * ahead.z - from.z * ahead.x < 0.0D ? -1.0D : 1.0D;
+        double angle = Math.atan2(from.z, from.x) + side * 0.7D;
+        Vec3 goal = new Vec3(middle.x + Math.cos(angle) * radius, middle.y, middle.z + Math.sin(angle) * radius);
+        face(goal, TURNING);
+        ahead = Body.facing(dragon);
+        double ground = Math.max(floor(dragon.position()), Math.max(floor(dragon.position().add(ahead.scale(7.0D))),
+            floor(dragon.position().add(ahead.scale(14.0D)))));
+        rush(ahead.scale(Math.min(CRUISING, radius * 0.05D)),
+            Math.max(Math.min(Math.max(middle.y, ground) + height, roof - HEADROOM), ground + CLEARANCE), 0.12D);
+    }
+
+    /** Flies home and comes down there. Returns whether she stands on the ground. */
+    boolean alight() {
+        Vec3 way = home().subtract(dragon.position()).multiply(1.0D, 0.0D, 1.0D);
+        double distance = way.length();
+        double ground = floor(dragon.position());
+        if (distance < 1.5D && dragon.getY() < ground + 0.6D) return true;
+        if (distance > 3.0D) face(home, TURNING);
+        rush(distance < 0.2D ? Vec3.ZERO : way.normalize().scale(Math.min(distance * 0.05D, CRUISING)),
+            ground + (distance > 3.0D ? Math.min(distance, 10.0D) : 0.0D), 0.15D);
+        return false;
+    }
+
+    /** Stays where she is, so high above the ground, and looks at a place. */
+    void hover(double height, @Nullable Vec3 look, float agility) {
+        if (look != null) face(look, agility);
+        rush(Vec3.ZERO, Math.min(floor(dragon.position()) + height, Math.max(roof - HEADROOM, floor(dragon.position()))), 0.15D);
+    }
+
+    private void rush(Vec3 way, double height, double thrust) {
+        double climb = Mth.clamp((height - dragon.getY()) * 0.08D, -CLIMBING, CLIMBING);
+        speed = speed.lerp(new Vec3(way.x, climb, way.z), thrust);
+    }
+
+    /**
+     * Flies so that she is at a place after exactly so many ticks and has a certain speed there. Called again in every tick,
+     * it leads along one smooth curve, even if the place moves.
+     */
+    void approach(Vec3 goal, Vec3 arriving, int ticks) {
+        double s = 1.0D / Math.max(ticks, 1);
+        double left = (s - 1.0D) * (s - 1.0D);
+        Vec3 next = dragon.position().scale(left * (1.0D + 2.0D * s)).add(speed.scale(left * s * ticks))
+            .add(goal.scale(s * s * (3.0D - 2.0D * s))).add(arriving.scale(s * s * (s - 1.0D) * ticks));
+        follow(next);
+    }
+
+    /** Is at a place in the next tick, or above it if the ground is higher. */
+    void follow(Vec3 next) {
+        double lowest = floor(next) + LOWEST;
+        // Even out of a deep pit she climbs no faster than this.
+        double y = next.y >= lowest ? next.y : Math.min(lowest, Math.max(next.y, dragon.getY() + 1.0D));
+        speed = new Vec3(next.x, y, next.z).subtract(dragon.position());
+    }
+
+    /** Is at a place in the next tick, even on the ground. */
+    void touchDown(Vec3 next) {
+        speed = next.subtract(dragon.position());
+    }
+
+    void face(Vec3 place, float agility) {
+        Vec3 way = place.subtract(dragon.position());
+        if (way.horizontalDistanceSqr() < 0.25D) return;
+        float wanted = (float) (Mth.atan2(way.z, way.x) * Mth.RAD_TO_DEG) - 90.0F;
+        float yaw = dragon.getYRot() + Mth.clamp(Mth.wrapDegrees(wanted - dragon.getYRot()), -agility, agility);
+        dragon.setYRot(yaw);
+        dragon.setYHeadRot(yaw);
+        dragon.yBodyRot = yaw;
+    }
+
+    // ---------------------------------------------------------------- on the ground
+
+    /** Falls as a stone does. Returns whether she lies on the ground. */
+    boolean fall() {
+        double ground = floor(dragon.position());
+        speed = new Vec3(speed.x * 0.95D, Math.max(Math.max(speed.y - GRAVITY, -FASTEST_FALL), ground - dragon.getY()),
+            speed.z * 0.95D);
+        return dragon.getY() <= ground + 0.05D;
+    }
+
+    /** Stands on her feet, whatever the ground is like, and walks to a place if there is a way. */
+    void walk(@Nullable Vec3 goal) {
+        Vec3 way = Vec3.ZERO;
+        if (goal != null) {
+            face(goal, WALK_TURNING);
+            if (dragon.tickCount % 8 == 0) blocked = isBlocked();
+            Vec3 ahead = Body.facing(dragon);
+            Vec3 there = goal.subtract(dragon.position()).multiply(1.0D, 0.0D, 1.0D);
+            if (!blocked && there.length() > 1.0D && there.normalize().dot(ahead) > 0.6D) way = ahead.scale(WALKING);
         }
-        return nearest;
+        double up = footing() - dragon.getY();
+        speed = new Vec3(way.x, up > 0.0D ? Math.min(up * 0.3D, 0.5D) : Math.max(speed.y - GRAVITY, up),
+            way.z);
+    }
+
+    /** The height that most of her feet find. */
+    private double footing() {
+        Vec3 ahead = Body.facing(dragon).scale(FOOT_AHEAD);
+        Vec3 aside = new Vec3(-ahead.z, 0.0D, ahead.x).scale(FOOT_ASIDE / FOOT_AHEAD);
+        double[] heights = {floor(dragon.position()), floor(dragon.position().add(ahead).add(aside)),
+            floor(dragon.position().add(ahead).subtract(aside)), floor(dragon.position().subtract(ahead).add(aside)),
+            floor(dragon.position().subtract(ahead).subtract(aside))};
+        for (int index = 0; index < heights.length; index++) heights[index] = Math.min(heights[index], dragon.getY() + STEP);
+        Arrays.sort(heights);
+        return (heights[4] + heights[3] + heights[2]) / 3.0D;
+    }
+
+    private boolean isBlocked() {
+        Vec3 ahead = Body.facing(dragon);
+        Vec3 chest = dragon.position().add(0.0D, STEP + 0.5D, 0.0D);
+        return clip(chest, chest.add(ahead.scale(7.0D))).getType() != HitResult.Type.MISS
+            || Math.abs(floor(dragon.position().add(ahead.scale(5.0D))) - dragon.getY()) > STEP;
     }
 }

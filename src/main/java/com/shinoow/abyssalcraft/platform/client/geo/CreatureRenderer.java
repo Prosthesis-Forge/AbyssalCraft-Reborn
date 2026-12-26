@@ -19,7 +19,9 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 import javax.annotation.Nullable;
 
 //? if >=26.1 {
-/*import com.geckolib.constant.DataTickets;
+/*import com.shinoow.abyssalcraft.platform.entity.MonsterCompat;
+import net.minecraft.world.phys.AABB;
+import com.geckolib.constant.DataTickets;
 import com.geckolib.constant.dataticket.DataTicket;
 import com.geckolib.renderer.base.BoneSnapshots;
 import com.geckolib.renderer.base.GeoRenderState;
@@ -131,6 +133,12 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
         state.addGeckolibData(APPEARANCE, new Appearance(look.scale.of(creature, partialTick),
             opacity(creature, partialTick), strength(look.shader, creature, partialTick), strength(look.veil, creature, partialTick),
             dissolved(creature, partialTick), look.eyes.apply(creature), place, onBones));
+    }
+
+    @Override
+    protected AABB getBoundingBoxForCulling(T creature/^? if >=26.4 {^//^, float partialTick^//^?}^/) {
+        return creature instanceof MonsterCompat monster ? monster.drawnBox()
+            : super.getBoundingBoxForCulling(creature/^? if >=26.4 {^//^, partialTick^//^?}^/);
     }
 
     @Override

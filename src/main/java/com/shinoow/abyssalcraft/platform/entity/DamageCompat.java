@@ -4,10 +4,13 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 
 //? if >=26.1 {
-/*import net.minecraft.server.level.ServerLevel;
+/*import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 *///?}
 
@@ -33,6 +36,21 @@ public final class DamageCompat {
             && origin.subtract(victim.position()).dot(Vec3.directionFromRotation(0.0F, victim.getYHeadRot())) > 0.0D;
         *///?} else {
         return victim.isDamageSourceBlocked(source);
+        //?}
+    }
+
+    /** Keeps a player from raising the shield again for five seconds, as an axe does. */
+    public static void disableShield(LivingEntity victim) {
+        if (!(victim instanceof Player player)) return;
+        //? if >=26.1 {
+        /*ItemStack shield = player.getItemBlockingWith();
+        if (shield != null && player.level() instanceof ServerLevel level) {
+            shield.get(DataComponents.BLOCKS_ATTACKS).disable(level, player, 5.0F, shield);
+        }
+        *///?} else if >=1.21 {
+        /*player.disableShield();
+        *///?} else {
+        player.disableShield(true);
         //?}
     }
 

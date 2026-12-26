@@ -41,8 +41,9 @@ final class CreatureGallery {
         for (String boss : List.of("chagaroth", "jzahar", "shadowboss", "dragonboss")) {
             add(exhibits, boss, "{ACDeathTime:120}", "");
         }
-        add(exhibits, "jzahar", "{ACDeathTime:600}", "");
-        for (String armored : List.of("ghoul", "omothol_ghoul", "gskeleton", "antiskeleton", "antizombie", "antiplayer")) {
+        add(exhibits, "jzahar", "{ACDeathTime:300}", "");
+        for (int phase = 2; phase <= 3; phase++) add(exhibits, "jzahar", "{Phase:" + phase + "}", "");
+        for (String armored : List.of("ghoul", "omothol_ghoul", "abyssalzombie", "gskeleton", "antiskeleton", "antizombie", "antiplayer")) {
             for (String armor : List.of("iron", "leather", "abyssalcraft:depths")) {
                 add(exhibits, armored, "", armor);
             }

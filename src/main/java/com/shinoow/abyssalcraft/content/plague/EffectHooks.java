@@ -5,6 +5,7 @@ import com.shinoow.abyssalcraft.api.ACPluginRegistry.Role;
 import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
+import com.shinoow.abyssalcraft.content.creature.mob.Dreadling;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeHooks;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
@@ -99,7 +100,7 @@ public final class EffectHooks {
         }
         if (hasDread) {
             spreadDeath(victim, ACEffects.DREAD_PLAGUE, EffectHooks::isDreadImmune);
-        } else if (isDreadCarrier(victim)) {
+        } else if (isDreadCarrier(victim) && !(victim instanceof Dreadling)) {
             createCarrierCloud(victim, ACEffects.DREAD_PLAGUE);
         }
         if (!hasCoralium && isCoraliumCarrier(victim)) {

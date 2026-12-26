@@ -11,6 +11,11 @@ import net.minecraft.world.phys.Vec3;
 /** How a creature moves its whole body in a move. */
 public final class Body {
 
+    /** What the air leaves of a speed in each tick. */
+    private static final double DRAG = 0.91D;
+    /** The speed that a falling body gains in each tick. */
+    private static final double GRAVITY = 0.08D;
+
     private Body() {}
 
     /** Turns a creature to a target, by so many degrees at most. */
@@ -41,18 +46,29 @@ public final class Body {
         EntityCompat.push(creature, way.x, up, way.z);
     }
 
+    /** Throws the creature so that it comes down where its target is now, on the same height. */
+    public static void leap(Mob creature, Entity target, double up, double fastest) {
+        leap(creature, target.position(), up, fastest);
+    }
+
     /**
-     * Throws the creature so that it comes down on its target.
+     * Throws the creature so that it comes down at a place on its own height.
      *
-     * @param up      the speed at the start, which decides how high and how long it flies; 0.4 takes about ten ticks
+     * @param up      the speed at the start, which decides how high and how long it flies
      * @param fastest the greatest speed over the ground
      */
-    public static void leap(Mob creature, Entity target, double up, double fastest) {
-        double ticks = Math.max(up / 0.04D, 4.0D);
-        Vec3 way = target.position().subtract(creature.position()).multiply(1.0D, 0.0D, 1.0D);
-        double speed = Math.min(way.length() / ticks * 1.15D, fastest);
+    public static void leap(Mob creature, Vec3 place, double up, double fastest) {
+        Vec3 way = place.subtract(creature.position()).multiply(1.0D, 0.0D, 1.0D);
+        double speed = Math.min(way.length() * (1.0D - DRAG) / (1.0D - Math.pow(DRAG, flight(up))), fastest);
         way = way.normalize().scale(speed);
+        // Its feet are off the ground at once, which would slow it down.
+        creature.setOnGround(false);
         EntityCompat.push(creature, way.x, up, way.z);
+    }
+
+    /** How many ticks somebody is in the air who leaps with such a speed. */
+    public static int flight(double up) {
+        return (int) Math.ceil(up * 2.0D / GRAVITY);
     }
 
     /** Pushes a victim away from a place, and up. */

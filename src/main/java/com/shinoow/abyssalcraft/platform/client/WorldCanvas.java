@@ -187,14 +187,19 @@ public final class WorldCanvas {
 
     /** Draws a square, one block wide, with a shader program. Returns false and draws nothing if there is no such program. */
     public boolean effect(String program, int argb) {
-        RenderType type = ShaderCompat.effect(program);
-        if (type == null) return false;
-        shape(type, (place, vertices) -> {
+        return effect(program, (place, vertices) -> {
             spot(place, vertices, 0.0F, 1.0F, argb);
             spot(place, vertices, 1.0F, 1.0F, argb);
             spot(place, vertices, 1.0F, 0.0F, argb);
             spot(place, vertices, 0.0F, 0.0F, argb);
         });
+    }
+
+    /** Draws a shape made of {@link #spot spots} with a shader program. Returns false and draws nothing if there is no such program. */
+    public boolean effect(String program, Shape shape) {
+        RenderType type = ShaderCompat.effect(program);
+        if (type == null) return false;
+        shape(type, shape);
         return true;
     }
 
@@ -209,33 +214,29 @@ public final class WorldCanvas {
      * draws nothing if there is no such program.
      */
     public boolean ground(String program, int argb, float radius, Consumer<Squares> squares) {
-        RenderType type = ShaderCompat.effect(program);
-        if (type == null) return false;
         int pixels = Math.round(radius * 32.0F);
-        shape(type, (place, vertices) -> squares.accept((west, north, east, south, height) -> {
+        return effect(program, (place, vertices) -> squares.accept((west, north, east, south, height) -> {
             lying(place, vertices, west, height, north, radius, pixels, argb);
             lying(place, vertices, west, height, south, radius, pixels, argb);
             lying(place, vertices, east, height, south, radius, pixels, argb);
             lying(place, vertices, east, height, north, radius, pixels, argb);
         }));
-        return true;
     }
 
     private static void lying(PoseStack place, VertexConsumer vertices, float x, float y, float z, float radius, int pixels, int argb) {
-        float u = pixels + (x / radius + 1.0F) / 4.0F;
-        float v = (z / radius + 1.0F) / 2.0F;
+        spot(place, vertices, x, y, z, pixels + (x / radius + 1.0F) / 4.0F, (z / radius + 1.0F) / 2.0F, argb);
+    }
+
+    private static void spot(PoseStack place, VertexConsumer vertices, float u, float v, int argb) {
+        spot(place, vertices, u - 0.5F, 0.5F - v, 0.0F, u, v, argb);
+    }
+
+    /** Adds a corner of a face to a shape that a shader program draws. */
+    public static void spot(PoseStack place, VertexConsumer vertices, float x, float y, float z, float u, float v, int argb) {
         //? if >=1.21 {
         /*vertices.addVertex(place.last(), x, y, z).setUv(u, v).setColor(argb);
         *///?} else {
         vertices.vertex(place.last().pose(), x, y, z).uv(u, v).color(argb).endVertex();
-        //?}
-    }
-
-    private static void spot(PoseStack place, VertexConsumer vertices, float u, float v, int argb) {
-        //? if >=1.21 {
-        /*vertices.addVertex(place.last(), u - 0.5F, 0.5F - v, 0.0F).setUv(u, v).setColor(argb);
-        *///?} else {
-        vertices.vertex(place.last().pose(), u - 0.5F, 0.5F - v, 0.0F).uv(u, v).color(argb).endVertex();
         //?}
     }
 

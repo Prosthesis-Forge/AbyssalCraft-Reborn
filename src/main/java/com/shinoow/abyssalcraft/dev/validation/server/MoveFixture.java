@@ -1,9 +1,11 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
 import com.shinoow.abyssalcraft.content.creature.move.Move;
+import com.shinoow.abyssalcraft.content.creature.move.Moves;
 import com.shinoow.abyssalcraft.content.creature.move.Performer;
 import com.shinoow.abyssalcraft.content.creature.move.Reach;
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -64,13 +66,16 @@ public final class MoveFixture extends StageFixture {
     }
 
     private void perform(Mob creature, Mob victim, Move move, String name) {
-        ((Performer) creature).moves().start(move);
+        Moves moves = ((Performer) creature).moves();
+        moves.start(move);
         if (move.isEndless()) {
             tick(creature, 40);
             return;
         }
         int ticks = 0;
-        while (((Performer) creature).moves().current() == move && !creature.isRemoved()) {
+        // It may choose the same move again at once, which has another cue.
+        CreatureAnimations.Cue cue = moves.cue();
+        while (cue.equals(moves.cue()) && !creature.isRemoved()) {
             if (++ticks > move.length() + 2) {
                 failures.add(name + " does not end");
                 return;

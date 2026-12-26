@@ -8,15 +8,21 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.entity.EntityInLevelCallback;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
 
 //? if <1.21 {
 import net.minecraft.resources.ResourceLocation;
@@ -114,6 +120,32 @@ public abstract class MonsterCompat extends Monster implements StrikingMob {
             Mth.equal(way.z, wanted.z) ? speed.z : 0.0D);
     }
 
+    /** The world does this on both sides before it takes note of the parts. */
+    @Override
+    public void setLevelCallback(EntityInLevelCallback callback) {
+        super.setLevelCallback(callback);
+        EntityPartCompat.number(this);
+    }
+
+    /** The size of the body while it is not that of its type, otherwise {@code null}. After a change call {@code refreshDimensions()}. */
+    @Nullable
+    protected EntityDimensions bodySize() {
+        return null;
+    }
+
+    /** The space that its model takes up, if that is more than its box. */
+    public AABB drawnBox() {
+        return getBoundingBox();
+    }
+
+    //? if <26.1 {
+    /** What is in view when any part of it is: the game does not draw an entity whose box it does not see. */
+    @Override
+    public final AABB getBoundingBoxForCulling() {
+        return drawnBox();
+    }
+    //?}
+
     /** The loot table under {@code entities/} to use in place of the one of the type, or {@code null}. */
     protected String lootTable() {
         return null;
@@ -208,6 +240,12 @@ public abstract class MonsterCompat extends Monster implements StrikingMob {
 
     //? if <1.21 {
     @Override
+    public EntityDimensions getDimensions(Pose pose) {
+        EntityDimensions size = bodySize();
+        return size == null ? super.getDimensions(pose) : size;
+    }
+
+    @Override
     protected final void defineSynchedData() {
         super.defineSynchedData();
         defineSyncedData(entityData::define);
@@ -238,6 +276,12 @@ public abstract class MonsterCompat extends Monster implements StrikingMob {
     }
     //?} else {
     /*@Override
+    protected EntityDimensions getDefaultDimensions(Pose pose) {
+        EntityDimensions size = bodySize();
+        return size == null ? super.getDefaultDimensions(pose) : size;
+    }
+
+    @Override
     protected final void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         defineSyncedData(builder::define);

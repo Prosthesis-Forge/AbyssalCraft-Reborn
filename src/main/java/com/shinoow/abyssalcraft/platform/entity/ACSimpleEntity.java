@@ -7,6 +7,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 
 //? if >=1.21 {
 /*import net.minecraft.network.syncher.SynchedEntityData;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.nbt.CompoundTag;
 //?}
 
-/** An entity that is no creature and cannot be hurt. */
+/** An entity that is no creature. Unless it says otherwise nothing can hurt it. */
 public abstract class ACSimpleEntity extends Entity {
 
     protected ACSimpleEntity(EntityType<?> type, Level level) {
@@ -32,6 +33,24 @@ public abstract class ACSimpleEntity extends Entity {
     protected void saveData(DataWriter out) {}
 
     protected void loadData(DataReader in) {}
+
+    /** Somebody has hit it, which only happens if it is pickable. Runs on the server. Returns whether that hurt anybody. */
+    protected boolean takeHit(DamageSource source, float amount) {
+        return false;
+    }
+
+    /** The space that its picture takes up, if that is more than its box. */
+    public AABB drawnBox() {
+        return getBoundingBox();
+    }
+
+    //? if <26.1 {
+    /** What is in view when any part of it is: the game does not draw an entity whose box it does not see. */
+    @Override
+    public final AABB getBoundingBoxForCulling() {
+        return drawnBox();
+    }
+    //?}
 
     //? if <1.21 {
     @Override
@@ -48,7 +67,7 @@ public abstract class ACSimpleEntity extends Entity {
     //? if >=26.1 {
     /*@Override
     public final boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        return false;
+        return takeHit(source, amount);
     }
 
     @Override
@@ -63,7 +82,7 @@ public abstract class ACSimpleEntity extends Entity {
     *///?} else {
     @Override
     public final boolean hurt(DamageSource source, float amount) {
-        return false;
+        return !level().isClientSide() && takeHit(source, amount);
     }
 
     @Override

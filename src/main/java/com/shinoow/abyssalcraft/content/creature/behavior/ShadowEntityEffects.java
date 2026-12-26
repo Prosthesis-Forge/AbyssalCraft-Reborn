@@ -15,15 +15,17 @@ public final class ShadowEntityEffects {
 
     private ShadowEntityEffects() {}
 
+    /** Smoke comes off a shadow: a little of it in the dark, and the more the lighter it is where the shadow stands. */
     public static void tickParticles(LivingEntity entity) {
         if (!entity.level().isClientSide() || !ACConfig.particleEntity.get()) return;
-        int count = Math.max(1, (int) (2.0F * Math.max(0.0F, entity.getLightLevelDependentMagicValue())));
-        for (int index = 0; index < count; index++) {
+        float light = Math.max(0.0F, entity.getLightLevelDependentMagicValue());
+        for (float left = 0.4F + light * 2.0F; left > 0.0F; left--) {
+            if (entity.getRandom().nextFloat() >= left) continue;
             entity.level().addParticle(ParticleTypes.SMOKE,
                 entity.getX() + (entity.getRandom().nextDouble() - 0.5D) * entity.getBbWidth(),
                 entity.getY() + entity.getRandom().nextDouble() * entity.getBbHeight(),
                 entity.getZ() + (entity.getRandom().nextDouble() - 0.5D) * entity.getBbWidth(),
-                0.0D, 0.0D, 0.0D);
+                0.0D, light * 0.04D, 0.0D);
         }
     }
 

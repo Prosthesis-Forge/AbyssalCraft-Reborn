@@ -18,7 +18,10 @@ import javax.annotation.Nullable;
 import java.util.EnumSet;
 import java.util.List;
 
-/** Four shoggoths of one size gather and raise a monolith. The one with this goal leads the others. */
+/**
+ * Four shoggoths of one size gather, press stones out of their bodies and raise a monolith. The one with this goal leads
+ * the others.
+ */
 final class BuildMonolithGoal extends Goal {
 
     private static final int HELPERS = 3;
@@ -26,6 +29,8 @@ final class BuildMonolithGoal extends Goal {
     private static final double CLOSE = 8.0D;
     /** The shoggoths give up on a site that they have not reached by then. */
     private static final int PATIENCE = 400;
+    /** Longer than it takes to press out a stone. */
+    private static final int WORK = 100;
     private static final double WALK = 1.1D;
     private static final double RUN = 2.0D;
 
@@ -35,6 +40,8 @@ final class BuildMonolithGoal extends Goal {
     private BlockPos site;
     private BlockPos meeting;
     private int nextCall;
+    private boolean pressing;
+    private boolean built;
 
     BuildMonolithGoal(Shoggoth leader) {
         this.leader = leader;
@@ -59,6 +66,8 @@ final class BuildMonolithGoal extends Goal {
     public void start() {
         meeting = besides(site, 3);
         nextCall = 0;
+        pressing = false;
+        built = false;
         leader.build(PATIENCE);
         for (Shoggoth helper : helpers) {
             helper.postponeMonolith();
@@ -80,12 +89,13 @@ final class BuildMonolithGoal extends Goal {
 
     @Override
     public void tick() {
-        if (leader.position().closerThan(Vec3.atBottomCenterOf(site), CLOSE)
+        if (pressing) {
+            raise();
+        } else if (leader.position().closerThan(Vec3.atBottomCenterOf(site), CLOSE)
             && helpers.stream().allMatch(helper -> helper.closerThan(leader, CLOSE))) {
-            Monolith.place((ServerLevel) leader.level(), site, leader.getRandom(), BaseBlocks.MONOLITH_STONE.get().defaultBlockState());
-            leader.hasMonolith();
-            stepBack();
-            site = null;
+            pressing = true;
+            press(leader);
+            helpers.forEach(this::press);
         } else if (--nextCall <= 0) {
             nextCall = adjustedTickDelay(20);
             leader.getNavigation().moveTo(meeting.getX(), meeting.getY(), meeting.getZ(), WALK);
@@ -98,6 +108,24 @@ final class BuildMonolithGoal extends Goal {
         leader.build(0);
         helpers.forEach(helper -> helper.build(0));
         helpers = List.of();
+        site = null;
+    }
+
+    private void press(Shoggoth shoggoth) {
+        if (shoggoth.getTarget() != null) return;
+        shoggoth.build(WORK);
+        shoggoth.pressStone(site);
+    }
+
+    /** The monolith stands as soon as the stones are out. The shoggoths go away when they can walk again. */
+    private void raise() {
+        if (!built && leader.hasPressedStone()) {
+            Monolith.place((ServerLevel) leader.level(), site, leader.getRandom(), BaseBlocks.MONOLITH_STONE.get().defaultBlockState());
+            leader.hasMonolith();
+            built = true;
+        }
+        if (leader.isAtStone()) return;
+        if (built) stepBack();
         site = null;
     }
 

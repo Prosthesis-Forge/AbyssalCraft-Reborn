@@ -4,187 +4,461 @@
     {
       "description": {
         "identifier": "geometry.abyssalcraft.chagarothfist",
-        "texture_width": 64,
-        "texture_height": 64,
-        "visible_bounds_width": 3,
-        "visible_bounds_height": 3.5,
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 3.5,
+        "visible_bounds_height": 3,
         "visible_bounds_offset": [0, 1.25, 0]
       },
       "bones": [
         {
-          "name": "ground",
-          "pivot": [0, 0, 0],
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "hand",
+          "parent": "root",
+          "pivot": [0, 15, 1],
+          "rotation": [-10, 0, 0],
           "cubes": [
             {
-              "origin": [-8, 0, -7],
-              "size": [16, 2, 14],
+              "origin": [-7, 14, -2],
+              "size": [14, 14, 6],
               "uv": [0, 0]
             },
             {
-              "origin": [2, 1, 2],
-              "size": [5, 3, 4],
-              "pivot": [4.5, 2.5, 4],
-              "rotation": [0, -22, 12],
-              "uv": [0, 16]
+              "origin": [-6, 27, -1.5],
+              "size": [12, 4, 5],
+              "uv": [40, 0]
             },
             {
-              "origin": [-8, 1, -5],
-              "size": [4, 3, 4],
-              "pivot": [-6, 2.5, -3],
-              "rotation": [0, 20, -10],
-              "uv": [18, 16]
-            }
-          ]
-        },
-        {
-          "name": "arm1",
-          "pivot": [0, 0, 0],
-          "cubes": [
+              "origin": [-9, 16, -3.5],
+              "size": [5, 9, 6],
+              "uv": [74, 0]
+            },
             {
-              "origin": [-4, 1, -4],
-              "size": [8, 12, 8],
-              "uv": [0, 23]
-            }
-          ]
-        },
-        {
-          "name": "palm1",
-          "parent": "arm1",
-          "pivot": [0, 13, 0],
-          "cubes": [
+              "origin": [3, 19, -3],
+              "size": [5, 8, 5],
+              "uv": [96, 0]
+            },
             {
-              "origin": [-6, 13, -3],
-              "size": [12, 9, 6],
-              "uv": [0, 43]
+              "origin": [-7, 13, -1],
+              "size": [14, 4, 6],
+              "inflate": 0.25,
+              "uv": [40, 15]
             }
           ]
         },
         {
           "name": "eye",
-          "parent": "palm1",
-          "pivot": [0, 18, -3],
+          "parent": "hand",
+          "pivot": [0, 20.5, -1],
           "cubes": [
             {
-              "origin": [-3, 15, -4],
-              "size": [6, 6, 3],
-              "uv": [34, 16]
+              "origin": [-3, 17.5, -3.6],
+              "size": [6, 6, 4],
+              "uv": [96, 13]
+            }
+          ]
+        },
+        {
+          "name": "lid_top",
+          "parent": "hand",
+          "pivot": [0, 23.5, -1.5],
+          "cubes": [
+            {
+              "origin": [-4, 23, -4],
+              "size": [8, 3, 3],
+              "uv": [40, 9]
+            },
+            {
+              "origin": [-4, 21, -4.1],
+              "size": [8, 2, 0],
+              "uv": [111, 0]
+            }
+          ]
+        },
+        {
+          "name": "lid_bottom",
+          "parent": "hand",
+          "pivot": [0, 17.5, -1.5],
+          "cubes": [
+            {
+              "origin": [-4, 15, -4],
+              "size": [8, 3, 3],
+              "uv": [74, 15]
+            },
+            {
+              "origin": [-4, 18, -4.2],
+              "size": [8, 2, 0],
+              "uv": [111, 2]
+            }
+          ]
+        },
+        {
+          "name": "wrist",
+          "parent": "hand",
+          "pivot": [0, 30, 1],
+          "rotation": [16, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5, 29, -2],
+              "size": [10, 5, 6],
+              "uv": [0, 20]
+            },
+            {
+              "origin": [-5, 33, -2],
+              "size": [10, 3, 6],
+              "inflate": 0.2,
+              "uv": [80, 23]
+            },
+            {
+              "origin": [-3.5, 32, -0.5],
+              "size": [3, 7, 3],
+              "uv": [116, 4]
+            },
+            {
+              "origin": [1.5, 32, 0.5],
+              "size": [2, 5, 2],
+              "uv": [116, 14]
+            }
+          ]
+        },
+        {
+          "name": "strand1",
+          "parent": "wrist",
+          "pivot": [-4, 33, 3],
+          "rotation": [38, 0, 20],
+          "cubes": [
+            {
+              "origin": [-4.5, 33, 2.5],
+              "size": [1, 6, 1],
+              "uv": [124, 14]
+            }
+          ]
+        },
+        {
+          "name": "strand1_tip",
+          "parent": "strand1",
+          "pivot": [-4, 39, 3],
+          "rotation": [44, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4.5, 39, 2.5],
+              "size": [1, 5, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "strand2",
+          "parent": "wrist",
+          "pivot": [1, 34, 3.5],
+          "rotation": [54, 0, -6],
+          "cubes": [
+            {
+              "origin": [0.5, 34, 3],
+              "size": [1, 6, 1],
+              "uv": [124, 14]
+            }
+          ]
+        },
+        {
+          "name": "strand2_tip",
+          "parent": "strand2",
+          "pivot": [1, 40, 3.5],
+          "rotation": [44, 0, 0],
+          "cubes": [
+            {
+              "origin": [0.5, 40, 3],
+              "size": [1, 5, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "strand3",
+          "parent": "wrist",
+          "pivot": [4, 33, 0],
+          "rotation": [16, 0, -44],
+          "cubes": [
+            {
+              "origin": [3.5, 33, -0.5],
+              "size": [1, 6, 1],
+              "uv": [124, 14]
+            }
+          ]
+        },
+        {
+          "name": "strand3_tip",
+          "parent": "strand3",
+          "pivot": [4, 39, 0],
+          "rotation": [44, 0, 0],
+          "cubes": [
+            {
+              "origin": [3.5, 39, -0.5],
+              "size": [1, 5, 1],
+              "uv": [0, 0]
             }
           ]
         },
         {
           "name": "finger1",
-          "parent": "palm1",
-          "pivot": [4.5, 21, 0],
-          "rotation": [4, 0, 14],
-          "cubes": [
-            {
-              "origin": [3.5, 21, -1.5],
-              "size": [2, 5, 3],
-              "uv": [52, 16]
-            }
-          ]
+          "parent": "root",
+          "pivot": [-6, 15, 1.5],
+          "rotation": [0, 66, 0]
         },
         {
-          "name": "finger12",
+          "name": "finger1_a",
           "parent": "finger1",
-          "pivot": [4.5, 26, 0],
-          "rotation": [-34, 0, 0],
+          "pivot": [-6, 15, 1.5],
+          "rotation": [-74, 0, 0],
           "cubes": [
             {
-              "origin": [3.5, 26, -1],
-              "size": [2, 5, 2],
-              "uv": [52, 24]
+              "origin": [-8, 8, -0.5],
+              "size": [4, 8, 4],
+              "uv": [112, 23]
             }
           ]
         },
         {
-          "name": "finger2",
-          "parent": "palm1",
-          "pivot": [1.5, 21, 0],
-          "rotation": [4, 0, 5],
+          "name": "finger1_b",
+          "parent": "finger1_a",
+          "pivot": [-6, 8.6, 1.5],
+          "rotation": [56, 0, 0],
           "cubes": [
             {
-              "origin": [0.5, 21, -1.5],
-              "size": [2, 7, 3],
+              "origin": [-8, 1, -0.5],
+              "size": [4, 8, 4],
+              "inflate": -0.15,
               "uv": [32, 25]
             }
           ]
         },
         {
-          "name": "finger22",
-          "parent": "finger2",
-          "pivot": [1.5, 28, 0],
-          "rotation": [-34, 0, 0],
+          "name": "finger1_c",
+          "parent": "finger1_b",
+          "pivot": [-6, 1.6, 1.5],
+          "rotation": [24, 0, 0],
           "cubes": [
             {
-              "origin": [0.5, 28, -1],
-              "size": [2, 5, 2],
-              "uv": [52, 24]
+              "origin": [-7.5, -4, 0],
+              "size": [3, 6, 3],
+              "inflate": 0.1,
+              "uv": [48, 25]
+            },
+            {
+              "origin": [-7.5, -5, -0.6],
+              "size": [3, 5, 1],
+              "uv": [62, 9]
+            }
+          ]
+        },
+        {
+          "name": "finger2",
+          "parent": "root",
+          "pivot": [-2.5, 15, 0],
+          "rotation": [0, 16, 0]
+        },
+        {
+          "name": "finger2_a",
+          "parent": "finger2",
+          "pivot": [-2.5, 15, 0],
+          "rotation": [-68, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4.5, 7, -2],
+              "size": [4, 9, 4],
+              "uv": [60, 25]
+            }
+          ]
+        },
+        {
+          "name": "finger2_b",
+          "parent": "finger2_a",
+          "pivot": [-2.5, 7.6, 0],
+          "rotation": [50, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4.5, 0, -2],
+              "size": [4, 8, 4],
+              "inflate": -0.15,
+              "uv": [0, 31]
+            }
+          ]
+        },
+        {
+          "name": "finger2_c",
+          "parent": "finger2_b",
+          "pivot": [-2.5, 0.6, 0],
+          "rotation": [24, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4, -5, -1.5],
+              "size": [3, 6, 3],
+              "inflate": 0.1,
+              "uv": [16, 31]
+            },
+            {
+              "origin": [-4, -6, -2.1],
+              "size": [3, 5, 1],
+              "uv": [26, 20]
             }
           ]
         },
         {
           "name": "finger3",
-          "parent": "palm1",
-          "pivot": [-1.5, 21, 0],
-          "rotation": [4, 0, -5],
+          "parent": "root",
+          "pivot": [2, 15, 0],
+          "rotation": [0, -12, 0]
+        },
+        {
+          "name": "finger3_a",
+          "parent": "finger3",
+          "pivot": [2, 15, 0],
+          "rotation": [-70, 0, 0],
           "cubes": [
             {
-              "origin": [-2.5, 21, -1.5],
-              "size": [2, 6, 3],
-              "uv": [42, 25]
+              "origin": [0, 7, -2],
+              "size": [4, 9, 4],
+              "uv": [76, 32]
             }
           ]
         },
         {
-          "name": "finger32",
-          "parent": "finger3",
-          "pivot": [-1.5, 27, 0],
-          "rotation": [-34, 0, 0],
+          "name": "finger3_b",
+          "parent": "finger3_a",
+          "pivot": [2, 7.6, 0],
+          "rotation": [52, 0, 0],
           "cubes": [
             {
-              "origin": [-2.5, 27, -1],
-              "size": [2, 5, 2],
-              "uv": [52, 24]
+              "origin": [0, 0, -2],
+              "size": [4, 8, 4],
+              "inflate": -0.15,
+              "uv": [92, 32]
+            }
+          ]
+        },
+        {
+          "name": "finger3_c",
+          "parent": "finger3_b",
+          "pivot": [2, 0.6, 0],
+          "rotation": [24, 0, 0],
+          "cubes": [
+            {
+              "origin": [0.5, -5, -1.5],
+              "size": [3, 6, 3],
+              "inflate": 0.1,
+              "uv": [48, 34]
+            },
+            {
+              "origin": [0.5, -6, -2.1],
+              "size": [3, 5, 1],
+              "uv": [108, 35]
             }
           ]
         },
         {
           "name": "finger4",
-          "parent": "palm1",
-          "pivot": [-4.5, 21, 0],
-          "rotation": [4, 0, -15],
-          "cubes": [
-            {
-              "origin": [-5.5, 21, -1.5],
-              "size": [2, 4, 3],
-              "uv": [52, 31]
-            }
-          ]
+          "parent": "root",
+          "pivot": [6, 15, 1.5],
+          "rotation": [0, -58, 0]
         },
         {
-          "name": "finger42",
+          "name": "finger4_a",
           "parent": "finger4",
-          "pivot": [-4.5, 25, 0],
-          "rotation": [-34, 0, 0],
+          "pivot": [6, 15, 1.5],
+          "rotation": [-78, 0, 0],
           "cubes": [
             {
-              "origin": [-5.5, 25, -1],
-              "size": [2, 5, 2],
-              "uv": [52, 24]
+              "origin": [4, 9, -0.5],
+              "size": [4, 7, 4],
+              "uv": [28, 37]
             }
           ]
         },
         {
-          "name": "finger5",
-          "parent": "palm1",
-          "pivot": [6, 15, 0],
-          "rotation": [0, 0, 40],
+          "name": "finger4_b",
+          "parent": "finger4_a",
+          "pivot": [6, 9.6, 1.5],
+          "rotation": [60, 0, 0],
           "cubes": [
             {
-              "origin": [5, 15, -2],
-              "size": [3, 7, 4],
-              "uv": [36, 35]
+              "origin": [4, 2, -0.5],
+              "size": [4, 8, 4],
+              "inflate": -0.15,
+              "uv": [60, 38]
+            }
+          ]
+        },
+        {
+          "name": "finger4_c",
+          "parent": "finger4_b",
+          "pivot": [6, 2.6, 1.5],
+          "rotation": [24, 0, 0],
+          "cubes": [
+            {
+              "origin": [4.5, -3, 0],
+              "size": [3, 6, 3],
+              "inflate": 0.1,
+              "uv": [116, 35]
+            },
+            {
+              "origin": [4.5, -4, -0.6],
+              "size": [3, 5, 1],
+              "uv": [16, 40]
+            }
+          ]
+        },
+        {
+          "name": "thumb",
+          "parent": "root",
+          "pivot": [-7, 17, 2.5],
+          "rotation": [0, 138, 0]
+        },
+        {
+          "name": "thumb_a",
+          "parent": "thumb",
+          "pivot": [-7, 17, 2.5],
+          "rotation": [-64, 0, 0],
+          "cubes": [
+            {
+              "origin": [-9.5, 10, 0],
+              "size": [5, 8, 5],
+              "uv": [92, 44]
+            }
+          ]
+        },
+        {
+          "name": "thumb_b",
+          "parent": "thumb_a",
+          "pivot": [-7, 10.6, 2.5],
+          "rotation": [46, 0, 0],
+          "cubes": [
+            {
+              "origin": [-9.5, 3, 0],
+              "size": [5, 8, 5],
+              "inflate": -0.15,
+              "uv": [0, 46]
+            }
+          ]
+        },
+        {
+          "name": "thumb_c",
+          "parent": "thumb_b",
+          "pivot": [-7, 3.6, 2.5],
+          "rotation": [24, 0, 0],
+          "cubes": [
+            {
+              "origin": [-8.5, -2, 1],
+              "size": [3, 6, 3],
+              "inflate": 0.1,
+              "uv": [44, 43]
+            },
+            {
+              "origin": [-8.5, -3, 0.4],
+              "size": [3, 5, 1],
+              "uv": [108, 41]
             }
           ]
         }

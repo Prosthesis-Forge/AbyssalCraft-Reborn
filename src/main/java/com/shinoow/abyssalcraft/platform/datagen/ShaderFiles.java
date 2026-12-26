@@ -97,6 +97,10 @@ final class ShaderFiles {
         effect(sink, "black_hole", include("effects/black_hole"), FIXED.formatted("96.0, 96.0"),
             "vec4 color = black_hole(middle, tint.rgb, GameTime);");
         effect(sink, "omen", include("effects/omen"), COUNTED, "vec4 color = omen(middle, tint.rgb, tint.a, GameTime);");
+        effect(sink, "darkness", include("effects/darkness"), FIXED.formatted("384.0, 96.0"),
+            "vec4 color = darkness(middle, tint.r, GameTime);");
+
+        effect(sink, "plague_fog", include("effects/plague_fog"), COUNTED, "vec4 color = plague_fog(middle, tint.r, tint.g, GameTime);");
 
         skinFrame(sink);
         for (String skin : names("skins")) skin(sink, skin);

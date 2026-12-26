@@ -137,7 +137,7 @@ public final class DeathConversions {
         if (victim instanceof Chicken) return DemonEntities.DEMON_CHICKEN.get();
         if (victim instanceof Sheep) return DemonEntities.DEMON_SHEEP.get();
         if (victim instanceof AbstractGhoul) return GhoulEntities.DREADED_GHOUL.get();
-        return victim instanceof Zombie || victim instanceof Skeleton || victim instanceof Player
+        return victim instanceof Zombie || victim instanceof AbyssalZombie || victim instanceof Skeleton || victim instanceof Player
             ? CommonEntities.DREADLING.get() : CommonEntities.DREAD_SPAWN.get();
     }
 

@@ -1,17 +1,21 @@
 package com.shinoow.abyssalcraft.dev.client;
 
+import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.content.creature.move.Move;
 import com.shinoow.abyssalcraft.content.creature.move.Performer;
 import com.shinoow.abyssalcraft.core.ModInfo;
+import com.shinoow.abyssalcraft.platform.dev.EntityDevCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 /** Every move of every creature: in the middle and at the end of the winding up, after the hit, and while it recovers. */
 final class MoveGallery {
@@ -23,7 +27,14 @@ final class MoveGallery {
     private static final int CALM = 6;
     private static final int[] OF_A_STATE = {5, 15, 25, 35};
     private static final int[] OF_DEATH = {4, 9, 14, 19};
+    /** The death of a boss lasts long: how much of it is over in each view. */
+    private static final double[] OF_LONG_DEATH = {0.25D, 0.5D, 0.75D, 0.95D};
     private static final int SPARE = 6;
+    /** The moves that a boss makes in its second and in its third form. */
+    private static final Set<String> OPENED = Set.of("misc.phase_two", "attack.pages", "attack.gates", "attack.shout",
+        "attack.earthquake", "attack.implosion", "attack.black_hole", "attack.fog");
+    private static final Set<String> TORN = Set.of("misc.phase_three", "attack.lash_right", "attack.lash_left", "attack.slam",
+        "attack.pounce", "attack.grab", "misc.hold", "attack.wave", "attack.leap", "attack.crystals");
 
     private MoveGallery() {}
 
@@ -36,13 +47,19 @@ final class MoveGallery {
                 if (!(CreatureSheet.create(type, DARK, ANGLE) instanceof Performer performer) || performer.moves().all().isEmpty()) return;
                 List<Exhibit> exhibits = new ArrayList<>();
                 for (int move = 0; move < performer.moves().all().size(); move++) exhibits.add(new Exhibit(type, move));
-                exhibits.add(new Exhibit(type, -1));
-                int longest = exhibits.stream().mapToInt(Exhibit::last).max().orElseThrow();
-                for (Gallery.Picture page : CreatureSheet.pictures(exhibits, longest + CALM + SPARE)) {
-                    pictures.add(new Gallery.Picture(EntityType.getKey(type).getPath(), page.pause(), page.steps()));
-                }
+                Exhibit death = new Exhibit(type, -1);
+                if (performer instanceof BossMob) addPages(pictures, type, List.of(death));
+                else exhibits.add(death);
+                addPages(pictures, type, exhibits);
             });
         return pictures;
+    }
+
+    private static void addPages(List<Gallery.Picture> pictures, EntityType<?> type, List<Exhibit> exhibits) {
+        int longest = exhibits.stream().mapToInt(Exhibit::last).max().orElseThrow();
+        for (Gallery.Picture page : CreatureSheet.pictures(exhibits, longest + CALM + SPARE)) {
+            pictures.add(new Gallery.Picture(EntityType.getKey(type).getPath(), page.pause(), page.steps()));
+        }
     }
 
     private static int[] times(Move move) {
@@ -65,7 +82,8 @@ final class MoveGallery {
             this.index = index;
             Mob first = add(type);
             Move move = move(first);
-            times = move == null ? OF_DEATH : times(move);
+            times = move != null ? times(move) : first instanceof BossMob boss
+                ? Arrays.stream(OF_LONG_DEATH).mapToInt(share -> (int) (share * boss.getACDeathDuration())).toArray() : OF_DEATH;
             for (int view = 1; view < times.length; view++) add(type);
             label = EntityType.getKey(type).getPath() + " " + (move == null ? "dies" : move.animation() + " "
                 + (move.isEndless() ? "until it is stopped" : move.windUp() + "/" + move.active() + "/" + (move.length() - move.windUp() - move.active())));
@@ -74,7 +92,18 @@ final class MoveGallery {
         private Mob add(EntityType<?> type) {
             Mob creature = (Mob) CreatureSheet.create(type, DARK, ANGLE);
             views.add(creature);
+            Move move = move(creature);
+            if (creature instanceof BossMob && move != null) {
+                load(creature, "{Phase:" + (TORN.contains(move.animation()) ? 3 : OPENED.contains(move.animation()) ? 2 : 1) + "}");
+            }
             return creature;
+        }
+
+        private static void load(Mob creature, String data) {
+            Vec3 place = creature.position();
+            EntityDevCompat.load(creature, data);
+            creature.setPos(place);
+            CreatureSheet.turn(creature, ANGLE);
         }
 
         @Nullable
@@ -110,7 +139,8 @@ final class MoveGallery {
             }
         }
 
-        private static void die(LivingEntity creature, int time) {
+        private static void die(Mob creature, int time) {
+            if (creature instanceof BossMob) load(creature, "{Phase:3,Health:0.0f,ACDeathTime:" + time + "}");
             creature.setHealth(0.0F);
             creature.deathTime = time;
         }

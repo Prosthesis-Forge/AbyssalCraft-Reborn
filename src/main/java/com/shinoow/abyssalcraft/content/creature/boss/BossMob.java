@@ -3,13 +3,18 @@ package com.shinoow.abyssalcraft.content.creature.boss;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
+import com.shinoow.abyssalcraft.platform.entity.SyncedData;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
@@ -23,11 +28,16 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Supplier;
 
-/** One of the four bosses with a health bar. */
+/** One of the four bosses with a health bar. Each fight has three phases, which begin as the boss loses its health. */
 public abstract class BossMob extends ACBossMob {
 
+    private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(BossMob.class, EntityDataSerializers.INT);
+    private static final int PHASES = 3;
+    private static final String[] ANNOUNCEMENTS = {"engage", "phase", "last_phase"};
+
     private final BossKind kind;
-    private int dialogPhase;
+    /** The phase that the players have been told about, 0 before the fight. */
+    private int announced;
 
     protected BossMob(EntityType<? extends Monster> type, Level level, BossKind kind) {
         super(type, level);
@@ -44,7 +54,7 @@ public abstract class BossMob extends ACBossMob {
 
     public int getACDeathDuration() {
         return switch (kind) {
-            case JZAHAR -> 800;
+            case JZAHAR -> 400;
             case CHAGAROTH, SACTHOTH, DRAGON_BOSS -> 200;
         };
     }
@@ -53,11 +63,29 @@ public abstract class BossMob extends ACBossMob {
     public void tick() {
         super.tick();
         if (level().isClientSide()) return;
-        int phase = getTarget() == null ? 0 : getHealth() <= getMaxHealth() * 0.5F ? 2 : 1;
-        if (phase > dialogPhase) {
-            dialogPhase = phase;
-            announcePhase(phase == 1 ? "engage" : "phase");
+        int reached = Mth.clamp(PHASES - (int) (getHealth() / getMaxHealth() * PHASES), 1, PHASES);
+        if (isAlive() && reached > phase()) {
+            entityData.set(PHASE, reached);
+            beginPhase(reached);
         }
+        if (getTarget() != null && phase() > announced) {
+            announced = phase();
+            announce(ANNOUNCEMENTS[announced - 1]);
+        }
+    }
+
+    /** The phase of the fight, from 1 to 3. It never goes back, even if the boss heals. */
+    public final int phase() {
+        return entityData.get(PHASE);
+    }
+
+    /** Runs on the server when the second or third phase begins. */
+    protected void beginPhase(int phase) {}
+
+    @Override
+    protected void defineSyncedData(SyncedData data) {
+        super.defineSyncedData(data);
+        data.define(PHASE, 1);
     }
 
     /** A boss that falls out of the world is gone without a trace. The kill command overcomes its protection. */
@@ -72,7 +100,12 @@ public abstract class BossMob extends ACBossMob {
 
     /** Takes damage that the boss may be protected from. */
     protected boolean takeBlow(DamageSource source, float amount) {
-        return super.takeDamage(source, amount);
+        return super.takeDamage(source, Math.min(amount, heaviestBlow()));
+    }
+
+    /** What a single blow takes away at most, however strong it is. */
+    protected float heaviestBlow() {
+        return 30.0F;
     }
 
     @Override
@@ -91,7 +124,7 @@ public abstract class BossMob extends ACBossMob {
         if (awardsExperience(acDeathTime)) ExperienceOrb.award((ServerLevel) level(), position(), 500);
         tickACDeath(acDeathTime);
         if (acDeathTime >= duration && !isRemoved()) {
-            announcePhase("defeated");
+            announce("defeated");
             level().broadcastEntityEvent(this, (byte) 60);
             remove(Entity.RemovalReason.KILLED);
         }
@@ -100,7 +133,7 @@ public abstract class BossMob extends ACBossMob {
     protected void tickACDeath(int deathTick) {}
 
     private boolean awardsExperience(int deathTick) {
-        return (kind == BossKind.JZAHAR ? deathTick > 750 : deathTick > 150)
+        return (kind == BossKind.JZAHAR ? deathTick > 350 : deathTick > 150)
             && deathTick % 5 == 0;
     }
 
@@ -108,10 +141,8 @@ public abstract class BossMob extends ACBossMob {
     private void showDeath(int time) {
         switch (kind) {
             case CHAGAROTH -> burst(time, ParticleTypes.FLAME, ParticleTypes.LAVA, ParticleTypes.LARGE_SMOKE);
-            case SACTHOTH -> burst(time, ParticleTypes.SMOKE, ParticleTypes.LARGE_SMOKE, ParticleTypes.EXPLOSION);
-            case DRAGON_BOSS -> {
-                if (time >= 180) burst(time, ParticleTypes.EXPLOSION_EMITTER);
-            }
+            // They fall apart on their own. Nothing shall hide the coral that eats her, nor the blade that he leaves behind.
+            case DRAGON_BOSS, SACTHOTH -> {}
             case JZAHAR -> smoulder(time);
         }
     }
@@ -128,13 +159,13 @@ public abstract class BossMob extends ACBossMob {
         Vec3 chest = position().add(0.0D, 1.5D, 0.0D);
         Vec3 head = position().add(0.0D, 2.5D, 0.0D);
         show(ParticleTypes.LARGE_SMOKE, chest);
-        if (time < 400) show(ParticleTypes.LARGE_SMOKE, head);
-        if (time >= 100 && time < 400) show(ParticleTypes.SMOKE, around());
-        if (time >= 200 && time < 400) {
+        if (time < 200) show(ParticleTypes.LARGE_SMOKE, head);
+        if (time >= 50 && time < 200) show(ParticleTypes.SMOKE, around());
+        if (time >= 100 && time < 200) {
             show(ParticleTypes.LARGE_SMOKE, around());
             show(ParticleTypes.LAVA, head);
         }
-        if (time >= 790) show(ParticleTypes.EXPLOSION_EMITTER, chest);
+        if (time >= 390) show(ParticleTypes.EXPLOSION_EMITTER, chest);
     }
 
     private Vec3 around() {
@@ -149,7 +180,8 @@ public abstract class BossMob extends ACBossMob {
     protected void saveData(DataWriter out) {
         super.saveData(out);
         if (getACDeathTime() > 0) out.putInt("ACDeathTime", getACDeathTime());
-        out.putInt("DialogPhase", dialogPhase);
+        out.putInt("Phase", phase());
+        out.putInt("DialogPhase", announced);
     }
 
     @Override
@@ -158,7 +190,8 @@ public abstract class BossMob extends ACBossMob {
         int acDeathTime = in.getInt("ACDeathTime");
         setSyncedDeathTime(acDeathTime);
         if (acDeathTime > 0) deathTime = acDeathTime;
-        dialogPhase = Math.max(0, in.getInt("DialogPhase"));
+        if (in.has("Phase")) entityData.set(PHASE, Mth.clamp(in.getInt("Phase"), 1, PHASES));
+        announced = Math.max(0, in.getInt("DialogPhase"));
     }
 
     /** Lets the boss say something to the players around. */
@@ -170,8 +203,8 @@ public abstract class BossMob extends ACBossMob {
         return Component.translatable("chat.type.text", getDisplayName(), line);
     }
 
-    private void announcePhase(String phase) {
-        announce(Component.translatable("message.abyssalcraft.boss." + phase, getDisplayName()));
+    private void announce(String event) {
+        announce(Component.translatable("message.abyssalcraft.boss." + event, getDisplayName()));
     }
 
     private void announce(Component message) {

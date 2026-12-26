@@ -9,7 +9,9 @@ import com.shinoow.abyssalcraft.platform.item.SpawnEggCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -50,11 +52,20 @@ public final class DemonEntities {
     private static Supplier<EntityType<DemonAnimal>> demon(AnimalKind kind) {
         String name = "demon_" + kind.id();
         Supplier<EntityType<DemonAnimal>> type = EntityTypeCompat.register(ENTITIES, name,
-            EntityTypeCompat.<DemonAnimal>monster((self, level) -> new DemonAnimal(self, level, kind), kind.width(), kind.height()).fireImmune());
+            EntityTypeCompat.<DemonAnimal>monster((self, level) -> demon(self, level, kind), kind.width(), kind.height()).fireImmune());
         DEMON_TYPES.put(kind, type);
         EntityAttributeCompat.register(type, () -> DemonAnimal.createAttributes(kind.health()));
         SpawnPlacementCompat.registerGroundMonster(type);
         return type;
+    }
+
+    private static DemonAnimal demon(EntityType<? extends Monster> type, Level level, AnimalKind kind) {
+        return switch (kind) {
+            case CHICKEN -> new DemonChicken(type, level);
+            case COW -> new DemonCow(type, level);
+            case PIG -> new DemonPig(type, level);
+            case SHEEP -> new DemonSheep(type, level);
+        };
     }
 
     private static Supplier<EntityType<EvilAnimal>> evil(AnimalKind kind) {

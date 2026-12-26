@@ -16,13 +16,31 @@ import net.minecraft.world.level.Level;
  */
 public class AntiSkeleton extends Skeleton implements AntiEntity {
 
+    private final Annihilation annihilation = new Annihilation(this);
+
     public AntiSkeleton(EntityType<? extends Skeleton> type, Level level) {
         super(type, level);
     }
 
     @Override
+    public Annihilation annihilation() {
+        return annihilation;
+    }
+
+    @Override
     public void push(Entity other) {
-        if (!annihilateOnContact(other)) super.push(other);
+        if (!annihilation.touch(other)) super.push(other);
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        annihilation.tick();
+    }
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (!annihilation.show(event)) super.handleEntityEvent(event);
     }
 
     public static AttributeSupplier.Builder createAttributes() {

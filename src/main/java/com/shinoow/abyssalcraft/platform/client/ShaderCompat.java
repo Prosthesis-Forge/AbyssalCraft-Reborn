@@ -64,6 +64,10 @@ public final class ShaderCompat {
     public static final String BLACK_HOLE = "black_hole";
     /** A round area on the ground that fills up. The opacity of the colour says how far. */
     public static final String OMEN = "omen";
+    /** The wall of a ball of darkness. The red of the colour says how far it has come. */
+    public static final String DARKNESS = "darkness";
+    /** A layer of fog over the ground. Its colour says how high the layer lies (red) and how far the fog has spread (green). */
+    public static final String PLAGUE_FOG = "plague_fog";
     /** The skins; the files are in {@code shaders/include/skins}. */
     public static final String GHOST = "ghost";
     public static final String ANTIMATTER = "antimatter";
@@ -128,6 +132,8 @@ public final class ShaderCompat {
             load(event, ELSEWHERE);
             load(event, BLACK_HOLE);
             load(event, OMEN);
+            load(event, PLAGUE_FOG);
+            load(event, DARKNESS);
             for (String skin : SKINS) load(event, SKIN + skin);
         });
     }

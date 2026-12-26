@@ -94,17 +94,21 @@ public class Omen extends ACSimpleEntity {
 
     /** The tops of the blocks that the area covers. */
     public List<Tile> tiles() {
-        if (tiles != null) return tiles;
-        tiles = new ArrayList<>();
-        float radius = radius();
-        for (int x = Mth.floor(getX() - radius); x < getX() + radius; x++) {
-            for (int z = Mth.floor(getZ() - radius); z < getZ() + radius; z++) {
-                float west = (float) Math.max(x - getX(), -radius);
-                float north = (float) Math.max(z - getZ(), -radius);
-                float east = (float) Math.min(x + 1 - getX(), radius);
-                float south = (float) Math.min(z + 1 - getZ(), radius);
-                double top = Reach.onGround(level(), new Vec3(x + 0.5D, getY(), z + 0.5D)).y;
-                tiles.add(new Tile(west, north, east, south, (float) (top - getY())));
+        if (tiles == null) tiles = tiles(level(), position(), radius());
+        return tiles;
+    }
+
+    /** The tops of the blocks that an area around a place covers. */
+    static List<Tile> tiles(Level level, Vec3 middle, float radius) {
+        List<Tile> tiles = new ArrayList<>();
+        for (int x = Mth.floor(middle.x - radius); x < middle.x + radius; x++) {
+            for (int z = Mth.floor(middle.z - radius); z < middle.z + radius; z++) {
+                float west = (float) Math.max(x - middle.x, -radius);
+                float north = (float) Math.max(z - middle.z, -radius);
+                float east = (float) Math.min(x + 1 - middle.x, radius);
+                float south = (float) Math.min(z + 1 - middle.z, radius);
+                double top = Reach.onGround(level, new Vec3(x + 0.5D, middle.y, z + 0.5D)).y;
+                tiles.add(new Tile(west, north, east, south, (float) (top - middle.y)));
             }
         }
         return tiles;

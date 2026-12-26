@@ -1,47 +1,26 @@
 package com.shinoow.abyssalcraft.content.creature.anti;
 
 import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
-import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
-import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
-import com.shinoow.abyssalcraft.platform.entity.EntityTypeCompat;
 import com.shinoow.abyssalcraft.platform.entity.StrikingMob;
 import com.shinoow.abyssalcraft.platform.item.ItemNameCompat;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
-/** Shared identity and normal-counterpart annihilation for all anti-matter entities. */
+/** What all antimatter creatures share. */
 public interface AntiEntity extends StrikingMob {
 
-    /** The entity type tag {@code counterparts/<creature>} names what each creature annihilates itself with. */
-    Map<EntityType<?>, TagKey<EntityType<?>>> COUNTERPARTS = new ConcurrentHashMap<>();
+    /** What happens between the creature and its ordinary counterpart. */
+    Annihilation annihilation();
 
     @Override
     default void beforeBlow(Entity target) {
         Hardcore.pierce((Mob) this, target, 1.5F);
-    }
-
-    default boolean annihilateOnContact(Entity other) {
-        Entity self = (Entity) this;
-        if (self.level().isClientSide() || !self.isAlive() || !isNormalCounterpart(self, other)) return false;
-
-        float strength = ACConfig.nuclearAntimatterExplosions.get()
-            ? ACConfig.antimatterExplosionSize.get()
-            : 5.0F;
-        self.level().explode(self, self.getX(), self.getY(), self.getZ(), strength, Level.ExplosionInteraction.MOB);
-        self.discard();
-        return true;
     }
 
     /** Names a creature after a name tag, read from the other side. */
@@ -68,12 +47,5 @@ public interface AntiEntity extends StrikingMob {
                 ? Character.toUpperCase(letter) : Character.toLowerCase(letter));
         }
         return result.toString();
-    }
-
-    /** The players meet their counterparts unharmed, unless the hardcore mode is on. */
-    private static boolean isNormalCounterpart(Entity self, Entity other) {
-        if (other instanceof Player) return self instanceof AntiPlayer && ACConfig.hardcoreMode.get();
-        return EntityTypeCompat.is(other.getType(), COUNTERPARTS.computeIfAbsent(self.getType(),
-            type -> CreatureKinds.tag("counterparts/" + EntityType.getKey(type).getPath())));
     }
 }

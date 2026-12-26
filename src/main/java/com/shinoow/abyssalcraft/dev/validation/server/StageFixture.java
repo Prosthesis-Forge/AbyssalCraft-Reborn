@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 import java.util.function.Consumer;
@@ -42,7 +43,17 @@ abstract class StageFixture {
 
     final void fill(int from, int to, Block block) {
         BlockPos.betweenClosed(pos.offset(-FLOOR, from, -FLOOR), pos.offset(FLOOR, to, FLOOR))
-            .forEach(place -> level.setBlock(place, block.defaultBlockState(), Block.UPDATE_CLIENTS));
+            .forEach(place -> change(place, block));
+    }
+
+    /**
+     * Newer versions remember where one can walk, and forget it only when a block changes in a chunk that ticks. The
+     * chunks of the stage are loaded but do not tick, so that they have to be told.
+     */
+    final void change(BlockPos place, Block block) {
+        BlockState before = level.getBlockState(place);
+        BlockState after = block.defaultBlockState();
+        if (level.setBlock(place, after, Block.UPDATE_CLIENTS)) level.sendBlockUpdated(place, before, after, Block.UPDATE_CLIENTS);
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.dev.validation.server;
 
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.RemnantMob;
 import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
@@ -17,6 +18,7 @@ import com.shinoow.abyssalcraft.platform.data.RegistryCompat;
 import com.shinoow.abyssalcraft.platform.dev.PlayerDevCompat;
 import com.shinoow.abyssalcraft.platform.entity.DamageCompat;
 import com.shinoow.abyssalcraft.platform.entity.EntityDataCompat;
+import com.shinoow.abyssalcraft.platform.entity.EntityPartCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
@@ -71,6 +73,9 @@ public final class CreatureFixture {
             if (!EntityType.getKey(type).getNamespace().equals(ModInfo.MOD_ID)
                 || !(MobSpawnCompat.create(type, level) instanceof Mob)) continue;
             Mob creature = add(level, pos, mob(type));
+            if (creature.isMultipartEntity() && EntityPartCompat.whole(level.getEntityOrPart(creature.getId() + 1)) != creature) {
+                failures.add(EntityType.getKey(type) + " has parts that a client cannot name");
+            }
             try {
                 StageFixture.tick(creature, 3);
             } catch (RuntimeException failure) {
@@ -180,6 +185,8 @@ public final class CreatureFixture {
             anti.push(spider);
             require(!anti.isRemoved(), "an anti zombie annihilates itself with a spider");
             anti.push(husk);
+            require(((AntiEntity) anti).annihilation().hasBegun() && !anti.isRemoved(), "an anti zombie gives no sign before it annihilates itself");
+            StageFixture.tick(anti, 30);
             require(anti.isRemoved() && husk.getHealth() < husk.getMaxHealth(), "an anti zombie and a husk do not annihilate each other");
         } finally {
             List.of(anti, spider, husk).forEach(Entity::discard);
@@ -189,10 +196,10 @@ public final class CreatureFixture {
             Player player = PlayerDevCompat.player(level);
             mode.set(false);
             twin.push(player);
-            require(!twin.isRemoved(), "an anti player annihilates itself with a player");
+            require(!((AntiEntity) twin).annihilation().hasBegun(), "an anti player annihilates itself with a player");
             mode.set(true);
             twin.push(player);
-            require(twin.isRemoved(), "an anti player spares a player in hardcore mode");
+            require(((AntiEntity) twin).annihilation().hasBegun(), "an anti player spares a player in hardcore mode");
         } finally {
             twin.discard();
         }
@@ -223,6 +230,7 @@ public final class CreatureFixture {
         try {
             require(target(pure) == dreaded && target(friend) == dreaded, "abyssalnite golems spare the dreaded ones");
             require(target(dreaded) instanceof Golem, "dreaded golems spare the pure ones");
+            require(pure.getArmorValue() == 6, "the crystals of a golem give " + pure.getArmorValue() + " armour");
             DamageCompat.strike(dreaded, pure);
             DamageCompat.strike(pure, dreaded);
             require(MobEffectCompat.hasEffect(pure, ACEffects.DREAD_PLAGUE), "a dreaded golem passes on no plague");
@@ -242,10 +250,10 @@ public final class CreatureFixture {
         EntityType<DreadSpawn> small = CommonEntities.DREAD_SPAWN.get();
         EntityType<DreadSpawn> greater = CommonEntities.GREATER_DREAD_SPAWN.get();
         try {
-            DreadSpawn first = null;
-            for (int count = 0; count < 6; count++) first = add(level, pos, small);
-            first.tickCount = 20;
-            first.aiStep();
+            for (int count = 0; count < 6; count++) add(level, pos, small);
+            for (int tick = 0; tick < 160 && count(level, pos, greater) == 0; tick++) {
+                all(level, pos).forEach(spawn -> StageFixture.tick(spawn, 1));
+            }
             require(count(level, pos, small) == 1 && count(level, pos, greater) == 1, "six dread spawn became "
                 + count(level, pos, small) + " small and " + count(level, pos, greater) + " greater ones");
             all(level, pos).stream().filter(mob -> mob.getType() == greater).forEach(DamageCompat::kill);

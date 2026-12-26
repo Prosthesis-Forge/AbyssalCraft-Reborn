@@ -28,10 +28,11 @@ public final class Gallery {
     /** The last picture needs time to be written before the game closes. */
     private static final int SAVING = 40;
     /** The shows that need land and not only a flat world. */
-    private static final Set<String> IN_NATURE = Set.of("effects", "landscapes", "structures");
+    private static final Set<String> IN_NATURE = Set.of("effects", "fights", "landscapes", "structures");
     private static final Map<String, Supplier<List<Picture>>> SHOWS = Map.of(
         "creatures", CreatureGallery::pictures,
         "effects", EffectGallery::pictures,
+        "fights", FightGallery::pictures,
         "items", ItemGallery::pictures,
         "landscapes", LandscapeGallery::pictures,
         "moves", MoveGallery::pictures,

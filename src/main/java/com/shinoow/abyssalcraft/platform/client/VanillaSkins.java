@@ -1,13 +1,14 @@
 package com.shinoow.abyssalcraft.platform.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
-import net.minecraft.client.model.SquidModel;
 import net.minecraft.client.model.ZombieModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.AbstractZombieRenderer;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
@@ -17,26 +18,32 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.SpiderRenderer;
-import net.minecraft.client.renderer.entity.SquidRenderer;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ambient.Bat;
-import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.function.Function;
 
 //? if >=26.1 {
 /*import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.MeshTransformer;
 import net.minecraft.client.model.monster.zombie.BabyZombieModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.AbstractSkeletonRenderer;
 import net.minecraft.client.renderer.entity.ArmorModelSet;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
+import net.minecraft.client.renderer.entity.layers.WingsLayer;
 import net.minecraft.client.renderer.entity.state.ArrowRenderState;
 import net.minecraft.client.renderer.entity.state.BatRenderState;
 import net.minecraft.client.renderer.entity.state.CreeperRenderState;
@@ -44,9 +51,11 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.entity.state.SkeletonRenderState;
-import net.minecraft.client.renderer.entity.state.SquidRenderState;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.world.entity.player.PlayerModelType;
 *///?} else {
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.SkeletonRenderer;
 import net.minecraft.world.entity.Entity;
 //?}
@@ -118,24 +127,6 @@ public final class VanillaSkins {
         };
     }
 
-    public static <T extends Squid> EntityRendererProvider<T> squid(ResourceLocation skin, ResourceLocation eyes) {
-        //? if >=26.1 {
-        /*return context -> new SquidRenderer<T>(context, new SquidModel(context.bakeLayer(ModelLayers.SQUID)),
-                new SquidModel(SquidModel.createBodyLayer().apply(MeshTransformer.scaling(0.5F)).bakeRoot())) {
-        *///?} else {
-        return context -> new SquidRenderer<T>(context, new SquidModel<>(context.bakeLayer(ModelLayers.SQUID))) {
-        //?}
-            {
-                addLayer(new Eyes<>(this, eyes));
-            }
-
-            @Override
-            public ResourceLocation getTextureLocation(/*? if >=26.1 {*//*SquidRenderState*//*?} else {*/T/*?}*/ squid) {
-                return skin;
-            }
-        };
-    }
-
     /** The bat has a new model since 1.20.3, which needs a skin of its own. */
     public static EntityRendererProvider<Bat> bat(ResourceLocation skin, ResourceLocation newSkin) {
         return context -> new BatRenderer(context) {
@@ -146,41 +137,27 @@ public final class VanillaSkins {
         };
     }
 
-    /** A creature that looks like a player. */
-    public static <T extends Mob> EntityRendererProvider<T> player(ResourceLocation skin) {
-        //? if >=26.1 {
-        /*return context -> new HumanoidMobRenderer<T, HumanoidRenderState, HumanoidModel<HumanoidRenderState>>(context,
-                new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.5F) {
-            {
-                addLayer(new HumanoidArmorLayer<>(this, ArmorModelSet.bake(ModelLayers.PLAYER_ARMOR,
-                    context.getModelSet(), HumanoidModel<HumanoidRenderState>::new), context.getEquipmentRenderer()));
-            }
+    /**
+     * The skin of a player.
+     *
+     * @param slim whether it is made for thin arms
+     */
+    public record PlayerSkin(ResourceLocation texture, boolean slim) {
 
-            @Override
-            public HumanoidRenderState createRenderState() {
-                return new HumanoidRenderState();
-            }
+        public static PlayerSkin of(AbstractClientPlayer player) {
+            //? if >=26.1 {
+            /*return new PlayerSkin(player.getSkin().body().texturePath(), player.getSkin().model() == PlayerModelType.SLIM);
+            *///?} else if >=1.21 {
+            /*return new PlayerSkin(player.getSkin().texture(), player.getSkin().model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM);
+            *///?} else {
+            return new PlayerSkin(player.getSkinTextureLocation(), player.getModelName().equals("slim"));
+            //?}
+        }
+    }
 
-            @Override
-            public ResourceLocation getTextureLocation(HumanoidRenderState creature) {
-                return skin;
-            }
-        };
-        *///?} else {
-        return context -> new HumanoidMobRenderer<T, PlayerModel<T>>(context,
-                new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F) {
-            {
-                addLayer(new HumanoidArmorLayer<>(this,
-                    new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
-                    new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), context.getModelManager()));
-            }
-
-            @Override
-            public ResourceLocation getTextureLocation(T creature) {
-                return skin;
-            }
-        };
-        //?}
+    /** A creature that looks like a player and may change its skin at any time. */
+    public static <T extends Mob> EntityRendererProvider<T> player(Function<T, PlayerSkin> skin) {
+        return context -> new Copy<>(context, skin);
     }
 
     public static <T extends AbstractArrow> EntityRendererProvider<T> arrow(ResourceLocation skin) {
@@ -285,6 +262,119 @@ public final class VanillaSkins {
         @Override
         public ResourceLocation getTextureLocation(Zombie zombie) {
             return skin;
+        }
+    }
+    //?}
+
+    /** Players are a little smaller than their models. */
+    private static final float PLAYER_SIZE = 0.9375F;
+    /** How far a player sinks when sneaking, in blocks. */
+    private static final double SNEAKING = -0.125D;
+
+    private static HumanoidModel.ArmPose armPose(Mob creature, HumanoidArm arm) {
+        boolean empty = (creature.getMainArm() == arm ? creature.getMainHandItem() : creature.getOffhandItem()).isEmpty();
+        return empty ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
+    }
+
+    //? if >=26.1 {
+    /*private static final class CopyState extends HumanoidRenderState {
+
+        private PlayerSkin skin;
+    }
+
+    private static final class Copy<T extends Mob> extends MobRenderer<T, CopyState, HumanoidModel<CopyState>> {
+
+        private final Function<T, PlayerSkin> skin;
+        private final HumanoidModel<CopyState> wide;
+        private final HumanoidModel<CopyState> slim;
+
+        private Copy(EntityRendererProvider.Context context, Function<T, PlayerSkin> skin) {
+            super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.5F);
+            this.skin = skin;
+            this.wide = model;
+            this.slim = new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_SLIM));
+            addLayer(new CustomHeadLayer<>(this, context.getModelSet(), context.getPlayerSkinRenderCache()));
+            addLayer(new WingsLayer<>(this, context.getModelSet(), context.getEquipmentRenderer()));
+            addLayer(new ItemInHandLayer<>(this));
+            addLayer(new HumanoidArmorLayer<>(this, ArmorModelSet.bake(ModelLayers.PLAYER_ARMOR, context.getModelSet(),
+                HumanoidModel<CopyState>::new), context.getEquipmentRenderer()));
+        }
+
+        @Override
+        public CopyState createRenderState() {
+            return new CopyState();
+        }
+
+        @Override
+        public void extractRenderState(T creature, CopyState state, float partialTick) {
+            super.extractRenderState(creature, state, partialTick);
+            HumanoidMobRenderer.extractHumanoidRenderState(creature, state, partialTick, itemModelResolver);
+            state.skin = skin.apply(creature);
+            state.rightArmPose = armPose(creature, HumanoidArm.RIGHT);
+            state.leftArmPose = armPose(creature, HumanoidArm.LEFT);
+        }
+
+        @Override
+        public void submit(CopyState creature, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+            model = creature.skin.slim() ? slim : wide;
+            super.submit(creature, pose, collector, camera);
+        }
+
+        @Override
+        public Vec3 getRenderOffset(CopyState creature) {
+            Vec3 offset = super.getRenderOffset(creature);
+            return creature.isCrouching ? offset.add(0.0D, SNEAKING, 0.0D) : offset;
+        }
+
+        @Override
+        protected void scale(CopyState creature, PoseStack pose) {
+            pose.scale(PLAYER_SIZE, PLAYER_SIZE, PLAYER_SIZE);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(CopyState creature) {
+            return creature.skin.texture();
+        }
+    }
+    *///?} else {
+    private static final class Copy<T extends Mob> extends HumanoidMobRenderer<T, PlayerModel<T>> {
+
+        private final Function<T, PlayerSkin> skin;
+        private final PlayerModel<T> wide;
+        private final PlayerModel<T> slim;
+
+        private Copy(EntityRendererProvider.Context context, Function<T, PlayerSkin> skin) {
+            super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
+            this.skin = skin;
+            this.wide = model;
+            this.slim = new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER_SLIM), true);
+            addLayer(new HumanoidArmorLayer<>(this,
+                new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
+                new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), context.getModelManager()));
+        }
+
+        @Override
+        public void render(T creature, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+            model = skin.apply(creature).slim() ? slim : wide;
+            model.crouching = creature.isCrouching();
+            model.rightArmPose = armPose(creature, HumanoidArm.RIGHT);
+            model.leftArmPose = armPose(creature, HumanoidArm.LEFT);
+            super.render(creature, yaw, partialTick, pose, buffers, light);
+        }
+
+        @Override
+        public Vec3 getRenderOffset(T creature, float partialTick) {
+            return creature.isCrouching() ? new Vec3(0.0D, SNEAKING, 0.0D) : super.getRenderOffset(creature, partialTick);
+        }
+
+        @Override
+        protected void scale(T creature, PoseStack pose, float partialTick) {
+            pose.scale(PLAYER_SIZE, PLAYER_SIZE, PLAYER_SIZE);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(T creature) {
+            return skin.apply(creature).texture();
         }
     }
     //?}

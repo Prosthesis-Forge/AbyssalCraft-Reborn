@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.dev.validation.server;
 import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.misc.Implosion;
 import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
+import com.shinoow.abyssalcraft.content.creature.move.Performer;
 import com.shinoow.abyssalcraft.content.plague.ACEffects;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.entity.MobEffectCompat;
@@ -47,6 +48,7 @@ public final class BossFixture extends StageFixture {
         owner.setYBodyRot(-30.0F);
         Mob victim = add(EntityType.COW, pos.east(distance));
         owner.setTarget(victim);
+        ((Performer) owner).moves().start("attack.breath");
         for (int tick = 0; tick < 60 && !hit.test(victim); tick++) tick(owner, 1);
         require(hit.test(victim), "the breath of a " + EntityType.getKey(type) + " misses: it looks from " + owner.getEyePosition()
             + " towards " + owner.getViewVector(1.0F) + " and leaves " + victim.getHealth() + " health to a cow at " + victim.position());
@@ -65,6 +67,8 @@ public final class BossFixture extends StageFixture {
             tick(elder, 20);
             require(!elder.isRemoved() && younger.isRemoved() && shadow.isRemoved() && !cow.isRemoved(),
                 "J'zahar banishes the wrong creatures");
+            // He casts his spells from the second phase on.
+            elder.setHealth(elder.getMaxHealth() * 0.6F);
             elder.setTarget(cow);
             for (int tick = 0; tick < 1000 && (cow.getHealth() == 1000.0F || !isImploding()); tick++) tick(elder, 1);
             require(cow.getHealth() < 1000.0F, "J'zahar never shouts");

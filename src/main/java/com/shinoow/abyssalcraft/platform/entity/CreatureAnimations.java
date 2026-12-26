@@ -89,6 +89,12 @@ public final class CreatureAnimations {
         controllers.add(new AnimationController<>(/*? if <26.1 {*/creature, /*?}*/"act", QUICK_BLEND_TICKS, new Acting<>(cue)));
     }
 
+    /** Plays something over everything else, on those bones that its animation moves. It needs a name of its own. */
+    public static <T extends LivingEntity & GeoEntity> void over(T creature, AnimatableManager.ControllerRegistrar controllers,
+                                                                 String name, Supplier<Cue> cue) {
+        controllers.add(new AnimationController<>(/*? if <26.1 {*/creature, /*?}*/name, BLEND_TICKS, new Acting<>(cue)));
+    }
+
     /** Plays each cue from its beginning. */
     private static final class Acting<T extends GeoAnimatable> implements AnimationController.AnimationStateHandler<T> {
 

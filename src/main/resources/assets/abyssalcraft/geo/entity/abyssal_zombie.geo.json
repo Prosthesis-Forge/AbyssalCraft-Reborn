@@ -1,0 +1,486 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.abyssalcraft.abyssal_zombie",
+        "texture_width": 128,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot": [0, 12, 0],
+          "rotation": [9, 0, 3],
+          "cubes": [
+            {
+              "origin": [-4, 12, -2],
+              "size": [8, 12, 4],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [-4, 13, -2],
+              "size": [8, 11, 4],
+              "inflate": 0.35,
+              "uv": [24, 0]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [0, 24, -0.5],
+          "rotation": [-9, 4, -9],
+          "cubes": [
+            {
+              "origin": [-4, 24, -4.5],
+              "size": [8, 8, 8],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [-3.5, 30, 2.6],
+              "size": [8, 8, 0],
+              "uv": [60, 16]
+            }
+          ]
+        },
+        {
+          "name": "jaw",
+          "parent": "head",
+          "pivot": [0, 25, -1],
+          "rotation": [12, 0, 0],
+          "cubes": [
+            {
+              "origin": [-3, 22.6, -4.9],
+              "size": [6, 2, 5],
+              "uv": [72, 0]
+            }
+          ]
+        },
+        {
+          "name": "right_arm",
+          "parent": "body",
+          "pivot": [-5, 22, 0],
+          "rotation": [-14, 0, 4],
+          "cubes": [
+            {
+              "origin": [-7, 12, -1.5],
+              "size": [3, 12, 3],
+              "uv": [94, 0]
+            },
+            {
+              "origin": [-7, 18, -1.5],
+              "size": [3, 6, 3],
+              "inflate": 0.3,
+              "uv": [106, 0]
+            }
+          ]
+        },
+        {
+          "name": "rightItem",
+          "parent": "right_arm",
+          "pivot": [-5.5, 12.5, 0]
+        },
+        {
+          "name": "right_leg",
+          "parent": "root",
+          "pivot": [-2, 12, 0],
+          "rotation": [0, 0, 1],
+          "cubes": [
+            {
+              "origin": [-4, 0, -2],
+              "size": [4, 12, 4],
+              "uv": [106, 9]
+            },
+            {
+              "origin": [-4, 4, -2],
+              "size": [4, 8, 4],
+              "inflate": 0.25,
+              "uv": [24, 15]
+            }
+          ]
+        },
+        {
+          "name": "left_leg",
+          "parent": "root",
+          "pivot": [2, 12, 0],
+          "rotation": [0, 0, -1],
+          "cubes": [
+            {
+              "origin": [0, 0, -2],
+              "size": [4, 12, 4],
+              "uv": [106, 9],
+              "mirror": true
+            },
+            {
+              "origin": [0, 7, -2],
+              "size": [4, 5, 4],
+              "inflate": 0.25,
+              "uv": [80, 15]
+            }
+          ]
+        },
+        {
+          "name": "left_arm",
+          "parent": "body",
+          "pivot": [5, 22, 0],
+          "rotation": [-16, 0, -6],
+          "cubes": [
+            {
+              "origin": [4, 14, -2],
+              "size": [4, 10, 4],
+              "inflate": 0.2,
+              "uv": [0, 16]
+            }
+          ]
+        },
+        {
+          "name": "left_fore",
+          "parent": "left_arm",
+          "pivot": [6, 15, 0],
+          "rotation": [-12, 0, 6],
+          "cubes": [
+            {
+              "origin": [3.5, 9, -2.5],
+              "size": [5, 7, 5],
+              "inflate": 0.1,
+              "uv": [40, 16]
+            }
+          ]
+        },
+        {
+          "name": "hammer",
+          "parent": "left_fore",
+          "pivot": [6, 10, 0],
+          "cubes": [
+            {
+              "origin": [2, 2, -4],
+              "size": [8, 8, 8],
+              "uv": [60, 24]
+            },
+            {
+              "origin": [3, 0.6, -5.4],
+              "size": [5, 5, 4],
+              "uv": [92, 25]
+            }
+          ]
+        },
+        {
+          "name": "leftItem",
+          "parent": "hammer",
+          "pivot": [6, 4, 0]
+        },
+        {
+          "name": "crystal1",
+          "parent": "hammer",
+          "pivot": [9.4, 7, 1],
+          "rotation": [-10, 0, 62],
+          "cubes": [
+            {
+              "origin": [7.9, 6, -0.5],
+              "size": [3, 7, 3],
+              "uv": [110, 25]
+            },
+            {
+              "origin": [8.4, 13, 0],
+              "size": [2, 2, 2],
+              "uv": [20, 0]
+            },
+            {
+              "origin": [8.9, 15, 0.5],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal2",
+          "parent": "hammer",
+          "pivot": [6.4, 5.6, 3.4],
+          "rotation": [-78, 0, -8],
+          "cubes": [
+            {
+              "origin": [4.9, 4.6, 1.9],
+              "size": [3, 7, 3],
+              "uv": [110, 25]
+            },
+            {
+              "origin": [5.4, 11.6, 2.4],
+              "size": [2, 2, 2],
+              "uv": [20, 0]
+            },
+            {
+              "origin": [5.9, 13.6, 2.9],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal3",
+          "parent": "hammer",
+          "pivot": [2.6, 4, 2],
+          "rotation": [-20, 0, -80],
+          "cubes": [
+            {
+              "origin": [1.6, 3, 1],
+              "size": [2, 5, 2],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [2.1, 8, 1.5],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal4",
+          "parent": "hammer",
+          "pivot": [8.8, 3.4, -3],
+          "rotation": [58, 0, 50],
+          "cubes": [
+            {
+              "origin": [7.8, 2.4, -4],
+              "size": [2, 5, 2],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [8.3, 7.4, -3.5],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal5",
+          "parent": "hammer",
+          "pivot": [4.4, 9, 2],
+          "rotation": [-34, 0, -30],
+          "cubes": [
+            {
+              "origin": [3.4, 8, 1],
+              "size": [2, 5, 2],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [3.9, 13, 1.5],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal6",
+          "parent": "body",
+          "pivot": [2.4, 21.5, 1.6],
+          "rotation": [-52, 0, 20],
+          "cubes": [
+            {
+              "origin": [0.9, 20.5, 0.1],
+              "size": [3, 9, 3],
+              "uv": [16, 27]
+            },
+            {
+              "origin": [1.4, 29.5, 0.6],
+              "size": [2, 2, 2],
+              "uv": [20, 0]
+            },
+            {
+              "origin": [1.9, 31.5, 1.1],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal7",
+          "parent": "body",
+          "pivot": [-1.8, 19.5, 1.6],
+          "rotation": [-64, 0, -18],
+          "cubes": [
+            {
+              "origin": [-2.8, 18.5, 0.6],
+              "size": [2, 7, 2],
+              "uv": [118, 0]
+            },
+            {
+              "origin": [-2.3, 25.5, 1.1],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal8",
+          "parent": "body",
+          "pivot": [0.8, 15.5, 1.6],
+          "rotation": [-84, 0, 8],
+          "cubes": [
+            {
+              "origin": [-0.2, 14.5, 0.6],
+              "size": [2, 5, 2],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [0.3, 19.5, 1.1],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal9",
+          "parent": "body",
+          "pivot": [-3, 23.4, 0.6],
+          "rotation": [-24, 0, -30],
+          "cubes": [
+            {
+              "origin": [-4, 22.4, -0.4],
+              "size": [2, 5, 2],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [-3.5, 27.4, 0.1],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal10",
+          "parent": "left_arm",
+          "pivot": [6.2, 23, 0],
+          "rotation": [-8, 0, 24],
+          "cubes": [
+            {
+              "origin": [4.7, 22, -1.5],
+              "size": [3, 7, 3],
+              "uv": [110, 25]
+            },
+            {
+              "origin": [5.2, 29, -1],
+              "size": [2, 2, 2],
+              "uv": [20, 0]
+            },
+            {
+              "origin": [5.7, 31, -0.5],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal11",
+          "parent": "left_arm",
+          "pivot": [7.6, 20, 0.6],
+          "rotation": [-14, 0, 66],
+          "cubes": [
+            {
+              "origin": [6.6, 19, -0.4],
+              "size": [2, 5, 2],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [7.1, 24, 0.1],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal12",
+          "parent": "head",
+          "pivot": [2.4, 31, 0.8],
+          "rotation": [-18, 0, 18],
+          "cubes": [
+            {
+              "origin": [0.9, 30, -0.7],
+              "size": [3, 7, 3],
+              "uv": [110, 25]
+            },
+            {
+              "origin": [1.4, 37, -0.2],
+              "size": [2, 2, 2],
+              "uv": [20, 0]
+            },
+            {
+              "origin": [1.9, 39, 0.3],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal13",
+          "parent": "head",
+          "pivot": [3.6, 29, -2.2],
+          "rotation": [10, 0, 58],
+          "cubes": [
+            {
+              "origin": [2.6, 28, -3.2],
+              "size": [2, 5, 2],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [3.1, 33, -2.7],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "crystal14",
+          "parent": "head",
+          "pivot": [0, 31, 2.4],
+          "rotation": [-44, 0, -8],
+          "cubes": [
+            {
+              "origin": [-1, 30, 1.4],
+              "size": [2, 5, 2],
+              "uv": [48, 0]
+            },
+            {
+              "origin": [-0.5, 35, 1.9],
+              "size": [1, 2, 1],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "fan2",
+          "parent": "body",
+          "pivot": [-4, 22, 1],
+          "rotation": [0, -40, 26],
+          "cubes": [
+            {
+              "origin": [-10, 20, 1],
+              "size": [6, 8, 0],
+              "uv": [80, 7]
+            }
+          ]
+        },
+        {
+          "name": "weed",
+          "parent": "right_arm",
+          "pivot": [-5.5, 13, -1.6],
+          "cubes": [
+            {
+              "origin": [-7, 6, -1.7],
+              "size": [3, 8, 0],
+              "uv": [122, 9]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

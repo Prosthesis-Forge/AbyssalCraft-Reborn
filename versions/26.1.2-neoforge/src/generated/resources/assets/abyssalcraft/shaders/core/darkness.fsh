@@ -1,0 +1,21 @@
+#version 330
+
+#moj_import <minecraft:globals.glsl>
+#moj_import <abyssalcraft:shared.glsl>
+#moj_import <abyssalcraft:effects/darkness.glsl>
+
+in vec3 direction;
+in vec2 at;
+in vec4 tint;
+
+out vec4 fragColor;
+
+void main() {
+    vec2 place = at * 0.5 + 0.5;
+    vec2 grid = vec2(384.0, 96.0);
+    vec2 spot = floor(place * grid);
+    vec2 middle = (spot + 0.5) / grid * 2.0 - 1.0;
+    vec4 color = darkness(middle, tint.r, GameTime);
+    if (color.a <= hash(ivec3(ivec2(spot), 71))) discard;
+    fragColor = vec4(stepped(color.rgb, ivec3(ivec2(spot), 5), 48.0), 1.0);
+}

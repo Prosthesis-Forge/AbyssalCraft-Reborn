@@ -97,7 +97,7 @@ public class Golem extends ModeledMob {
     @Override
     protected void defineSyncedData(SyncedData data) {
         super.defineSyncedData(data);
-        data.define(CRYSTALS, 0);
+        data.define(CRYSTALS, ALL_CRYSTALS);
     }
 
     @Override
@@ -131,7 +131,7 @@ public class Golem extends ModeledMob {
     private void setCrystals(int crystals) {
         entityData.set(CRYSTALS, crystals);
         if (!level().isClientSide()) {
-            AttributeCompat.setBonus(getAttribute(Attributes.ARMOR), CRYSTAL_ARMOR, crystals * armorOfACrystal(), crystals > 0);
+            AttributeCompat.setExtra(getAttribute(Attributes.ARMOR), CRYSTAL_ARMOR, crystals * armorOfACrystal());
         }
     }
 
@@ -142,18 +142,12 @@ public class Golem extends ModeledMob {
     @Override
     protected boolean takeDamage(DamageSource source, float amount) {
         boolean hurt = super.takeDamage(source, amount);
-        if (hurt && amount >= BREAKING_BLOW && crystals() > 0 && isBehind(source.getSourcePosition())) {
+        if (hurt && amount >= BREAKING_BLOW && crystals() > 0 && Reach.isBehind(this, source.getSourcePosition(), BACK)) {
             setCrystals(crystals() - 1);
             Blows.sound(this, "block.amethyst_cluster.break", 1.5F, 0.8F);
             shatter(12);
         }
         return hurt;
-    }
-
-    private boolean isBehind(Vec3 place) {
-        if (place == null) return false;
-        Vec3 way = place.subtract(position()).multiply(1.0D, 0.0D, 1.0D).normalize();
-        return way.dot(Body.facing(this)) < Math.cos(Math.toRadians(BACK));
     }
 
     protected void shatter(int count) {

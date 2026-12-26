@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.dev.client;
 
-import com.shinoow.abyssalcraft.content.creature.boss.Dragon;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import com.shinoow.abyssalcraft.platform.dev.client.ClientDevCompat;
@@ -62,7 +61,7 @@ final class CreatureSheet extends ScreenCompat {
     }
 
     static void turn(Entity entity, float angle) {
-        float yaw = entity instanceof Dragon ? angle : angle + 180.0F;
+        float yaw = angle + 180.0F;
         entity.setYRot(yaw);
         entity.yRotO = yaw;
         if (!(entity instanceof LivingEntity creature)) return;

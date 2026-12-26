@@ -1,11 +1,15 @@
 package com.shinoow.abyssalcraft.content.creature.demon;
 
-import com.shinoow.abyssalcraft.content.creature.base.ACMob;
+import com.shinoow.abyssalcraft.content.creature.base.ModeledMob;
 import com.shinoow.abyssalcraft.content.creature.block.DemonBlocks;
+import com.shinoow.abyssalcraft.content.creature.move.Blows;
+import com.shinoow.abyssalcraft.content.creature.move.Fighting;
+import com.shinoow.abyssalcraft.content.creature.move.Move;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.save.DataReader;
 import com.shinoow.abyssalcraft.core.save.DataWriter;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
+import com.shinoow.abyssalcraft.platform.entity.CreatureAnimations;
 import com.shinoow.abyssalcraft.platform.item.DurabilityCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,6 +20,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -24,16 +29,86 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.phys.Vec3;
+import software.bernie.geckolib.core.animation.AnimatableManager;
 
-/** A corrupted farm animal: hostile, fireproof and able to set the ground on fire. */
-public class DemonAnimal extends ACMob {
+/**
+ * A corrupted farm animal: hostile, fireproof and able to set the ground on fire. It is grey and brittle, crumbles at
+ * every blow, and breaks out of the hide of the animal that it has been.
+ */
+public abstract class DemonAnimal extends ModeledMob {
+
+    /** What it breaks out of the hide with. The model wears the hide only then. */
+    public static final String RISE = "misc.rise";
+    private static final int RISING = 26;
+    /** The tick in which the hide bursts. */
+    private static final int BURST = 12;
+    /** What it does now and then when it is alone, once in so many ticks. */
+    private static final int BOREDOM = 500;
+    private static final String DUST = "minecraft:light_gray_concrete_powder";
 
     private final AnimalKind kind;
+    private final Move habit;
     private boolean canBurn;
 
-    public DemonAnimal(EntityType<? extends Monster> type, Level level, AnimalKind kind) {
+    /** @param habit how many ticks {@code misc.habit} lasts */
+    protected DemonAnimal(EntityType<? extends Monster> type, Level level, AnimalKind kind, int habit) {
         super(type, level);
         this.kind = kind;
+        moves().add(RISE).lasts(RISING, 0, 0).onCommand().windingUp(this::breakOut);
+        this.habit = moves().add("misc.habit").lasts(habit, 0, 0).onCommand().windingUp(this::showHabit);
+    }
+
+    @Override
+    protected void registerAttack() {
+        Fighting.begin(this, goalSelector, 1.0D);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        CreatureAnimations.performer(this, controllers, CreatureAnimations.Gait.WALKS, true, () -> moves().cue());
+    }
+
+    private void breakOut(int tick) {
+        Vec3 middle = position().add(0.0D, getBbHeight() * 0.6D, 0.0D);
+        if (tick < BURST && tick % 3 == 0) {
+            Blows.sound(this, "item.axe.strip", 0.8F, 0.5F + tick * 0.03F);
+            Blows.shards(this, kind.hide(), middle, 5, getBbWidth() * 0.3D);
+        } else if (tick == BURST) {
+            Blows.sound(this, "entity.turtle.egg_break", 1.2F, 0.5F);
+            playSound(kind.ambient(), 1.5F, 0.4F);
+            Blows.shards(this, kind.hide(), middle, 40, getBbWidth() * 0.4D);
+        }
+    }
+
+    /** Runs in every tick of its habit. */
+    protected void showHabit(int tick) {}
+
+    @Override
+    protected void serverStep() {
+        super.serverStep();
+        if (getTarget() != null) {
+            if (moves().current() == habit) moves().stop();
+        } else if (moves().current() == null && onGround() && getRandom().nextInt(BOREDOM) == 0) {
+            moves().start(habit);
+        }
+    }
+
+    @Override
+    protected boolean takeDamage(DamageSource source, float amount) {
+        boolean hurt = super.takeDamage(source, amount);
+        if (hurt) crumble(6);
+        return hurt;
+    }
+
+    @Override
+    protected void tickDeath() {
+        super.tickDeath();
+        if (deathTime % 4 == 1) crumble(4 + deathTime);
+    }
+
+    private void crumble(int count) {
+        Blows.shards(this, DUST, position().add(0.0D, getBbHeight() * 0.5D, 0.0D), count, getBbWidth() * 0.35D);
     }
 
     public AnimalKind kind() {
@@ -75,6 +150,13 @@ public class DemonAnimal extends ACMob {
             || level.getLevel().dimension() == Level.NETHER && getRandom().nextBoolean()) {
             canBurn = true;
         }
+        if (takesThePlaceOfAnother(level)) moves().start(RISE);
+    }
+
+    /** Whether it appears where an evil animal is sheared, or where an animal has just died. */
+    private boolean takesThePlaceOfAnother(ServerLevelAccessor level) {
+        return !level.getEntitiesOfClass(LivingEntity.class, getBoundingBox(), other -> other != this
+            && (other instanceof EvilAnimal || other.isDeadOrDying()) && other.distanceToSqr(this) < 0.01D).isEmpty();
     }
 
     @Override
@@ -136,5 +218,11 @@ public class DemonAnimal extends ACMob {
     @Override
     protected SoundEvent stepSound() {
         return kind.step();
+    }
+
+    /** The voice of the animal, much too deep. */
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.6F;
     }
 }
