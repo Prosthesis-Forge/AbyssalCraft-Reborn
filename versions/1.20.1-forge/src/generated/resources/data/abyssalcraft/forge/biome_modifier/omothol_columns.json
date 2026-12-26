@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "abyssalcraft:omothol",
+    "abyssalcraft:omothol_fields"
+  ],
+  "features": [
+    "abyssalcraft:omothol_columns"
+  ],
+  "step": "surface_structures"
+}

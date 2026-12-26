@@ -1,0 +1,94 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": 61,
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": {
+              "type": "minecraft:noise",
+              "noise": "abyssalcraft:omothol/relief",
+              "xz_scale": 0.7,
+              "y_scale": 0.0
+            },
+            "points": [
+              {
+                "derivative": 0.0,
+                "location": -0.9,
+                "value": -14
+              },
+              {
+                "derivative": 7.999999999999999,
+                "location": -0.42,
+                "value": -12
+              },
+              {
+                "derivative": 6.250000000000001,
+                "location": -0.36,
+                "value": -6
+              },
+              {
+                "derivative": 6.250000000000001,
+                "location": -0.05,
+                "value": -5
+              },
+              {
+                "derivative": 6.451612903225808,
+                "location": 0.0,
+                "value": 0
+              },
+              {
+                "derivative": 6.481481481481482,
+                "location": 0.3,
+                "value": 1
+              },
+              {
+                "derivative": 14.432989690721648,
+                "location": 0.36,
+                "value": 8
+              },
+              {
+                "derivative": 14.432989690721648,
+                "location": 0.62,
+                "value": 10
+              },
+              {
+                "derivative": 6.086956521739131,
+                "location": 0.68,
+                "value": 17
+              },
+              {
+                "derivative": 0.0,
+                "location": 1.0,
+                "value": 18
+              }
+            ]
+          }
+        },
+        "right": {
+          "type": "minecraft:add",
+          "left": 1,
+          "right": {
+            "type": "minecraft:mul",
+            "left": -1,
+            "right": {
+              "type": "abyssalcraft:omothol_heart"
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": -11.5,
+      "right": {
+        "type": "abyssalcraft:omothol_heart"
+      }
+    }
+  }
+}

@@ -18,6 +18,7 @@ public final class BiomeContents {
     private static final String[] WASTELAND_AND_SWAMP = {"abyssal_wastelands", "abyssal_desert", "abyssal_plateau", "abyssal_swamp"};
     private static final String[] DREADLANDS = {"dreadlands", "dreadlands_forest", "dreadlands_mountains"};
     private static final String[] DREADLANDS_AND_OCEAN = {"dreadlands", "dreadlands_forest", "dreadlands_mountains", "dreadlands_ocean"};
+    private static final String[] OMOTHOL = {"omothol", "omothol_fields", "omothol_shards"};
 
     private static final String ORES = "underground_ores";
     private static final String LAKES = "lakes";
@@ -69,7 +70,9 @@ public final class BiomeContents {
         features("dreadlands_pits", biomes("dreadlands", "dreadlands_forest"), LAKES, "dreadlands_muck_pit");
         features("dreadlands_lava_pools", biomes("dreadlands", "dreadlands_ocean"), LAKES, "dreadlands_lava_pool");
         features("dreadlands_caves", biomes(DREADLANDS_AND_OCEAN), CAVES, "dreadlands_cave_stalagmite", "dreadlands_cave_stalactite");
-        features("shoggoth_monoliths", biomes("omothol"), STRUCTURES, "shoggoth_monolith");
+        features("shoggoth_monoliths", biomes("omothol_fields"), STRUCTURES, "shoggoth_monolith");
+        features("omothol_shards_monoliths", biomes("omothol_shards"), STRUCTURES, "shoggoth_monolith_rare");
+        features("omothol_columns", biomes("omothol", "omothol_fields"), STRUCTURES, "omothol_columns");
         features("abyssal_wasteland_plants", biomes("abyssal_wastelands", "abyssal_swamp"), PLANTS,
             "patch_luminous_thistle", "patch_wastelands_thorn");
         features("dead_corals", biomes("abyssal_swamp"), PLANTS, "patch_dead_coral");
@@ -83,7 +86,8 @@ public final class BiomeContents {
     private void creatures() {
         spawns("ghouls", biomes("minecraft:plains", "minecraft:desert", "minecraft:taiga", "minecraft:savanna"),
             spawn("ghoul", 1, 1, 3));
-        spawns("shoggoths", biomes("dreadlands", "dreadlands_forest", "dreadlands_mountains", "omothol", "dark_realm"),
+        spawns("shoggoths", biomes("dreadlands", "dreadlands_forest", "dreadlands_mountains", "omothol", "omothol_fields",
+                "omothol_shards", "dark_realm"),
             spawn("lesser_shoggoth", 3, 1, 1), spawn("shoggoth", 3, 1, 1), spawn("greater_shoggoth", 1, 1, 1));
         spawns("dreadlands_creatures", biomes(DREADLANDS),
             spawn("dreadspawn", 30, 1, 2), spawn("dreadling", 40, 1, 2), spawn("chagarothfist", 2, 1, 1),
@@ -98,7 +102,7 @@ public final class BiomeContents {
         spawns("dreadlands_mountains_creatures", biomes("dreadlands_mountains"),
             spawn("dreadling", 40, 1, 3), spawn("dreadguard", 20, 1, 2), spawn("chagarothfist", 25, 1, 2),
             spawn("chagarothspawn", 30, 1, 2));
-        spawns("omothol_creatures", biomes("omothol"),
+        spawns("omothol_creatures", biomes(OMOTHOL),
             spawn("remnant", 3, 2, 4), spawn("omothol_ghoul", 1, 1, 2), spawn("jzaharminion", 3, 1, 2),
             spawn("shadowcreature", 18, 1, 4), spawn("shadowmonster", 12, 1, 2), spawn("shadowbeast", 3, 1, 1));
         spawns("dark_realm_creatures", biomes("dark_realm"),

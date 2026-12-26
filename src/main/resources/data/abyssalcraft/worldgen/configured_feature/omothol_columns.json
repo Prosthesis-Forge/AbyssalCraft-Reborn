@@ -1,0 +1,25 @@
+{
+  "type": "abyssalcraft:relics",
+  "config": {
+    "form": "columns",
+    "ground": {
+      "Name": "abyssalcraft:omothol_stone"
+    },
+    "stone": {
+      "Name": "abyssalcraft:ethaxium_pillar",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "mark": {
+      "Name": "abyssalcraft:chiseled_ethaxium_brick"
+    },
+    "litter": {
+      "Name": "abyssalcraft:ethaxium_brick_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    }
+  }
+}

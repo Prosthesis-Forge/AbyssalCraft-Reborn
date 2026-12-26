@@ -1,7 +1,7 @@
 {
   "type": "abyssalcraft:template",
   "kind": "omothol_city",
-  "biomes": "#abyssalcraft:has_structure/omothol",
+  "biomes": "#abyssalcraft:has_structure/omothol_city",
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "beard_thin"

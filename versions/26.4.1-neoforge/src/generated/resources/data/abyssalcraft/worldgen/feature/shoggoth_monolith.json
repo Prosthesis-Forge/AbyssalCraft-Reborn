@@ -1,6 +1,19 @@
 {
-  "type": "abyssalcraft:monolith",
-  "state": {
+  "type": "abyssalcraft:relics",
+  "form": "monoliths",
+  "ground": {
+    "id": "abyssalcraft:omothol_stone"
+  },
+  "litter": {
+    "id": "abyssalcraft:shoggoth_ooze",
+    "properties": {
+      "layers": "1"
+    }
+  },
+  "mark": {
+    "id": "minecraft:crying_obsidian"
+  },
+  "stone": {
     "id": "abyssalcraft:monolith_stone"
   }
 }

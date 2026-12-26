@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 
 //? if >=26.4 {
@@ -19,9 +18,6 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 
 /** Registers the features that need code: each is a method, and its settings are read from its file. */
 public final class FeatureCompat {
-
-    /** The settings of a feature that places one kind of block. */
-    public static final MapCodec<BlockState> BLOCK = BlockState.CODEC.fieldOf("state");
 
     private FeatureCompat() {}
 

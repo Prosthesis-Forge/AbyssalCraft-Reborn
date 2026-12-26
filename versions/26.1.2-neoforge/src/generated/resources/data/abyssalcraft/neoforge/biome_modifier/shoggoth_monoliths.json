@@ -1,7 +1,7 @@
 {
   "type": "neoforge:add_features",
   "biomes": [
-    "abyssalcraft:omothol"
+    "abyssalcraft:omothol_fields"
   ],
   "features": [
     "abyssalcraft:shoggoth_monolith"

@@ -44,9 +44,9 @@ public final class JzaharTemple {
         layout.add("jzahar_temple/" + name, x, -2, z, Bedding.GROUND, 3);
     }
 
-    /** Whether another structure in this chunk could reach the temple. */
-    static boolean isNear(ChunkPos chunk) {
-        return GROUNDS.inflatedBy(32).intersects(chunk.getMinBlockX(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), chunk.getMaxBlockZ());
+    /** Whether a chunk is this close to the temple. */
+    static boolean isNear(ChunkPos chunk, int distance) {
+        return GROUNDS.inflatedBy(distance).intersects(chunk.getMinBlockX(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), chunk.getMaxBlockZ());
     }
 
     /** Puts rock below the floor where no island carries it, thinner towards the edge. */

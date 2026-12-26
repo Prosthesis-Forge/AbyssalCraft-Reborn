@@ -1,0 +1,97 @@
+{
+  "type": "abyssalcraft:shared",
+  "argument": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": 61,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": {
+                "type": "minecraft:noise",
+                "noise": "abyssalcraft:omothol/relief",
+                "xz_scale": 0.7,
+                "y_scale": 0.0
+              },
+              "points": [
+                {
+                  "location": -0.9,
+                  "value": -14,
+                  "derivative": 0.0
+                },
+                {
+                  "location": -0.42,
+                  "value": -12,
+                  "derivative": 7.999999999999999
+                },
+                {
+                  "location": -0.36,
+                  "value": -6,
+                  "derivative": 6.250000000000001
+                },
+                {
+                  "location": -0.05,
+                  "value": -5,
+                  "derivative": 6.250000000000001
+                },
+                {
+                  "location": 0.0,
+                  "value": 0,
+                  "derivative": 6.451612903225808
+                },
+                {
+                  "location": 0.3,
+                  "value": 1,
+                  "derivative": 6.481481481481482
+                },
+                {
+                  "location": 0.36,
+                  "value": 8,
+                  "derivative": 14.432989690721648
+                },
+                {
+                  "location": 0.62,
+                  "value": 10,
+                  "derivative": 14.432989690721648
+                },
+                {
+                  "location": 0.68,
+                  "value": 17,
+                  "derivative": 6.086956521739131
+                },
+                {
+                  "location": 1.0,
+                  "value": 18,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 1,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -1,
+              "argument2": {
+                "type": "abyssalcraft:omothol_heart"
+              }
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": -11.5,
+        "argument2": {
+          "type": "abyssalcraft:omothol_heart"
+        }
+      }
+    }
+  }
+}

@@ -47,6 +47,11 @@ public final class StructureLayout {
         return add(template, x, y, z, Bedding.NONE, 0);
     }
 
+    /** Adds a street; it does not turn with the building. */
+    void add(Street street) {
+        output.accept(new StreetPiece(street));
+    }
+
     /** Adds a template at a place of the level; neither the corner nor the template turns with the building. */
     StructureLayout addAt(BlockPos corner, String template, Rotation own, Bedding bedding, int sunkenLayers) {
         output.accept(new TemplatePiece(templates, template, own, corner, bedding, sunkenLayers));

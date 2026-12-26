@@ -5,7 +5,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** The slab, three blocks wide and 7 to 12 high, that world generation raises and shoggoths build. */
+/** The slab, three blocks wide and 7 to 12 high, that shoggoths build. */
 public final class Monolith {
 
     private Monolith() {}

@@ -124,8 +124,9 @@ public final class StructureMarkers {
         spot.level.addFreshEntity(remnant);
     }
 
+    /** The trade of a remnant fits its building; a number at the end only tells designs apart. */
     private static Profession profession(String building, RandomSource random) {
-        return switch (building) {
+        return switch (building.replaceFirst("_\\d+$", "")) {
             case "omothol/bar" -> random.nextBoolean() ? Profession.BUTCHER : Profession.FARMER;
             case "omothol/blacksmith" -> random.nextInt(3) == 0 ? Profession.MASTER_BLACKSMITH : Profession.BLACKSMITH;
             case "omothol/church" -> Profession.PRIEST;

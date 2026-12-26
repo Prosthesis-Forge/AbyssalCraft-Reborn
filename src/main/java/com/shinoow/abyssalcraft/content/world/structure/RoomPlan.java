@@ -172,7 +172,8 @@ final class RoomPlan {
         return BoundingBox.fromCorners(corner, corner.offset(new BlockPos(size.getX() - 1, size.getY() - 1, size.getZ() - 1).rotate(rotation)));
     }
 
-    private static Rotation turn(Direction from, Direction to) {
+    /** The rotation that makes something look to another side. */
+    static Rotation turn(Direction from, Direction to) {
         for (Rotation rotation : Rotation.values()) {
             if (rotation.rotate(from) == to) return rotation;
         }

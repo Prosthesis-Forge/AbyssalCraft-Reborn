@@ -12,7 +12,7 @@ public enum StructureKind implements StringRepresentable {
     DARK_SHRINE("dark_shrine", DarklandsRuins::findInVanillaBiomes),
     DARKLANDS_RUINS("darklands_ruins", DarklandsRuins::findInDarklands),
     SHOGGOTH_LAIR("shoggoth_lair", ShoggothLairs::find),
-    OMOTHOL_CITY("omothol_city", OmotholBuildings::findCity),
+    OMOTHOL_CITY("omothol_city", OmotholCity::find),
     OMOTHOL_TEMPLE("omothol_temple", OmotholBuildings::findTemple),
     OMOTHOL_TOWER("omothol_tower", OmotholBuildings::findTower),
     OMOTHOL_STORAGE("omothol_storage", OmotholBuildings::findStorage),

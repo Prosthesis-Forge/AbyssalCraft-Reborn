@@ -4,8 +4,81 @@
     "type": "minecraft:noise",
     "settings": "abyssalcraft:omothol",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "abyssalcraft:omothol"
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "abyssalcraft:omothol",
+          "parameters": {
+            "temperature": [
+              -2,
+              0.08
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              0.0,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:omothol_fields",
+          "parameters": {
+            "temperature": [
+              0.08,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              0.0,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:omothol_shards",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              0.0
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
     }
   }
 }

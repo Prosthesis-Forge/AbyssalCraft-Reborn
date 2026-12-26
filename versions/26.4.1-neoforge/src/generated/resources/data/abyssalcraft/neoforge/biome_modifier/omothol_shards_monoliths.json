@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "abyssalcraft:omothol_shards"
+  ],
+  "features": [
+    "abyssalcraft:shoggoth_monolith_rare"
+  ],
+  "step": "surface_structures"
+}
