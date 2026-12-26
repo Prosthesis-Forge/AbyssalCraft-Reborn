@@ -70,6 +70,7 @@ public final class ACConfig {
     public static Supplier<Boolean> particleBlock;
     public static Supplier<Boolean> particleEntity;
     public static Supplier<Boolean> darkRealmSmokeParticles;
+    public static Supplier<Boolean> shaders;
     public static Supplier<Double> depthsHelmetOverlayOpacity;
 
     // rituals
@@ -192,6 +193,8 @@ public final class ACConfig {
                 .defineBool("particle_entity", true);
         darkRealmSmokeParticles = cb.comment("Toggles whether or not non-shadow entities will emit smoke particles inside the Dark Realm.")
                 .defineBool("dark_realm_smoke_particles", true);
+        shaders = cb.comment("Toggles whether shaders draw the skies of the dimensions, portals and black holes. If not, pictures take their place, which is easier on slow graphics cards.")
+                .defineBool("shaders", true);
         depthsHelmetOverlayOpacity = cb.comment("Sets the opacity for the overlay shown when wearing the Visage of The Depths, reducing the value increases the transparency on the texture. Client Side only!")
                 .defineDouble("depths_helmet_overlay_opacity", 1.0D, 0.5D, 1.0D);
         cb.pop();

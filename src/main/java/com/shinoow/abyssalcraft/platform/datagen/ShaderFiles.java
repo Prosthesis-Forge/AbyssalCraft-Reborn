@@ -1,0 +1,162 @@
+package com.shinoow.abyssalcraft.platform.datagen;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.stream.Stream;
+
+/**
+ * Writes the shader programs. What they draw is in {@code shaders/include}, the same for all versions: a function
+ * {@code sky} for each dimension, and {@code portal} and {@code black_hole}. The frame around it differs.
+ */
+final class ShaderFiles {
+
+    private static final String SHADERS = "assets/abyssalcraft/shaders/";
+    private static final String EXTENSION = ".glsl";
+    private static final String PORTAL = "portal_";
+    private static final String ELSEWHERE = "elsewhere";
+
+    //? if >=26.4 {
+    /*private static final String START = "#version 330\n#extension GL_ARB_separate_shader_objects : require\n\n";
+    private static final String IMPORT = "#include";
+    *///?} else if >=26.1 {
+    /*private static final String START = "#version 330\n\n";
+    private static final String IMPORT = "#moj_import";
+    *///?} else {
+    private static final String START = "#version 150\n\n";
+    private static final String IMPORT = "#moj_import";
+    //?}
+
+    private static final String MATRICES = given("dynamictransforms", "uniform mat4 ModelViewMat;")
+        + given("projection", "uniform mat4 ProjMat;");
+    private static final String TIME = given("globals", "uniform float GameTime;");
+
+    /** The pixels of the sky: from the middle of a side of the cube to its edge, and the shades of each colour. */
+    private static final String IN_SKY = "256.0, cell";
+
+    private ShaderFiles() {}
+
+    static void write(Datagen.Sink sink) {
+        put(sink, "core/sky.vsh", START + MATRICES + "\n" + in(0, "vec3 Position") + "\n" + out(0, "vec3 direction") + """
+
+            void main() {
+                gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
+                direction = Position;
+            }
+            """);
+        // A place counts from the viewer on. Up to 1.20.1 it is turned with the view as well.
+        put(sink, "core/effect.vsh", START + MATRICES
+            + /*? if >=1.21 {*//*""*//*?} else {*/"uniform mat3 IViewRotMat;\n"/*?}*/
+            + "\n" + in(0, "vec3 Position") + in(1, "vec2 UV0") + in(2, "vec4 Color")
+            + "\n" + out(0, "vec3 direction") + out(1, "vec2 at") + out(2, "vec4 tint") + """
+
+            void main() {
+                gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
+                direction = %s;
+                at = UV0 * vec2(2.0, -2.0) + vec2(-1.0, 1.0);
+                tint = Color;
+            }
+            """.formatted(/*? if >=1.21 {*//*"Position"*//*?} else {*/"IViewRotMat * Position"/*?}*/));
+
+        for (String sky : names("skies")) {
+            program(sink, "sky_" + sky, "sky", START + given("dynamictransforms", "uniform vec4 ColorModulator;") + TIME
+                + include("shared") + include("skies/" + sky)
+                + "\n" + in(0, "vec3 direction") + "\n" + out(0, "vec4 fragColor") + """
+
+                void main() {
+                    ivec3 cell;
+                    vec3 middle = pixel(normalize(direction), %s);
+                    fragColor = vec4(stepped(sky(middle, cell, GameTime), cell, 64.0), 1.0) * ColorModulator;
+                }
+                """.formatted(IN_SKY));
+            effect(sink, PORTAL + sky, include("skies/" + sky) + include("effects/portal"), "40.0, 60.0", """
+                ivec3 cell;
+                    vec3 beyond = sky(pixel(lifted(direction), %s), cell, GameTime);
+                    vec4 color = portal(middle, beyond, tint.rgb, GameTime);""".formatted(IN_SKY));
+        }
+        effect(sink, PORTAL + ELSEWHERE, include("effects/" + ELSEWHERE) + include("effects/portal"), "40.0, 60.0", """
+            ivec3 cell;
+                vec3 beyond = sky(pixel(lifted(direction), %s), cell, GameTime) * tint.rgb;
+                vec4 color = portal(middle, beyond, tint.rgb, GameTime);""".formatted(IN_SKY));
+        effect(sink, "black_hole", include("effects/black_hole"), "96.0, 96.0",
+            "vec4 color = black_hole(middle, tint.rgb, GameTime);");
+    }
+
+    /** A square in the world. Its pixels are solid or missing; the more a pixel covers, the more likely it is there. */
+    private static void effect(Datagen.Sink sink, String name, String includes, String pixels, String color) {
+        program(sink, name, "effect", START + TIME + include("shared") + includes
+            + "\n" + in(0, "vec3 direction") + in(1, "vec2 at") + in(2, "vec4 tint")
+            + "\n" + out(0, "vec4 fragColor") + """
+
+            void main() {
+                vec2 grid = vec2(%s);
+                vec2 spot = floor((at * 0.5 + 0.5) * grid);
+                vec2 middle = (spot + 0.5) / grid * 2.0 - 1.0;
+                %s
+                if (color.a <= hash(ivec3(ivec2(spot), 71))) discard;
+                fragColor = vec4(stepped(color.rgb, ivec3(ivec2(spot), 5), 48.0), 1.0);
+            }
+            """.formatted(pixels, color));
+    }
+
+    /** Up to 1.21.1 a file beside the program names its parts and its inputs. */
+    private static void program(Datagen.Sink sink, String name, String vertex, String fragment) {
+        put(sink, "core/" + name + ".fsh", fragment);
+        //? if <26.1 {
+        String identity = "[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]";
+        put(sink, "core/" + name + ".json", """
+            {
+              "vertex": "abyssalcraft:%s",
+              "fragment": "abyssalcraft:%s",
+              "attributes": ["Position", "UV0", "Color"],
+              "samplers": [],
+              "uniforms": [
+                { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": %s },
+                { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": %s },%s
+                { "name": "GameTime", "type": "float", "count": 1, "values": [0.0] }
+              ]
+            }
+            """.formatted(vertex, name, identity, identity, vertex.equals("sky")
+                ? "\n    { \"name\": \"ColorModulator\", \"type\": \"float\", \"count\": 4, \"values\": [1.0, 1.0, 1.0, 1.0] },"
+                : /*? if >=1.21 {*//*""*//*?} else {*/!name.startsWith(PORTAL) ? "" : "\n    { \"name\": \"IViewRotMat\", \"type\": \"matrix3x3\", \"count\": 9, \"values\": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0] },"/*?}*/));
+        //?}
+    }
+
+    /** What the game hands to a program: from 26.1 on in a file of its own, before as single values. */
+    private static String given(String file, String value) {
+        return /*? if >=26.1 {*//*IMPORT + " <minecraft:" + file + ".glsl>\n"*//*?} else {*/value + "\n"/*?}*/;
+    }
+
+    private static String include(String file) {
+        return IMPORT + " <abyssalcraft:" + file + EXTENSION + ">\n";
+    }
+
+    private static String in(int place, String value) {
+        return at(place) + "in " + value + ";\n";
+    }
+
+    private static String out(int place, String value) {
+        return at(place) + "out " + value + ";\n";
+    }
+
+    /** From 26.4 on inputs and outputs are numbered. */
+    private static String at(int place) {
+        return /*? if >=26.4 {*//*"layout(location = " + place + ") "*//*?} else {*/""/*?}*/;
+    }
+
+    private static List<String> names(String folder) {
+        try (Stream<Path> files = Files.list(Datagen.resources().resolve(SHADERS + "include/" + folder))) {
+            return files.map(file -> file.getFileName().toString()).sorted()
+                .map(name -> name.substring(0, name.length() - EXTENSION.length())).toList();
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
+    }
+
+    private static void put(Datagen.Sink sink, String path, String text) {
+        sink.converted(SHADERS + path, text.getBytes(StandardCharsets.UTF_8));
+    }
+}

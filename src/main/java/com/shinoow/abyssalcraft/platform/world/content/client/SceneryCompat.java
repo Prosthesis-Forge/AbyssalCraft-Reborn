@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.world.content.client;
 
+import com.shinoow.abyssalcraft.platform.client.ShaderCompat;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -16,6 +17,7 @@ import java.util.Map;
 /*import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
@@ -26,6 +28,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 *///?} else if >=26.1 {
 /*import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderPass;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.AbstractTexture;
@@ -60,20 +63,31 @@ import org.joml.Matrix4fc;
 *///?} else {
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexBuffer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.world.phys.Vec3;
 //?}
 
-/** Gives dimensions a fog and a textured sky, a tinted cube around the viewer instead of the sun, moon and stars. */
+/**
+ * Gives dimensions a fog and a sky of their own instead of the sun, moon and stars: a cube around the viewer, which a shader
+ * program or else a tinted picture covers.
+ */
 public final class SceneryCompat {
 
     /** The fog and the sky of a dimension. The game asks for them every frame. */
     public interface Scenery {
 
-        /** The picture on all six sides of the sky. */
+        /** The dimension whose program draws the sky, see {@link ShaderCompat}. */
+        String skyProgram();
+
+        /** How bright the program draws, from 0 to 1. */
+        float light();
+
+        /** The picture on all six sides of the sky, if no program can draw it. */
         ResourceLocation skyTexture();
 
         /** The tint of the sky. */
@@ -189,11 +203,12 @@ public final class SceneryCompat {
         public boolean renderSky(RenderPass pass, LevelRenderState level, SkyRenderState sky, Matrix4fc view) {
             RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
             GpuBuffer indexBuffer = indices.getBuffer(INDICES);
-            pass.setPipeline(RenderSystem.getCompiledPipeline(
+            CompiledRenderPipeline program = ShaderCompat.sky(scenery.skyProgram(), pass);
+            pass.setPipeline(program != null ? program : RenderSystem.getCompiledPipeline(
                 RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.END_SKY)), pass.activeSubpass()));
             RenderSystem.bindDefaultUniforms(pass);
-            pass.setUniform("DynamicTransforms", transforms(view));
-            pass.setUniform("Sampler0", texture.textureView(), texture.sampler());
+            pass.setUniform("DynamicTransforms", transforms(view, program != null));
+            if (program == null) pass.setUniform("Sampler0", texture.textureView(), texture.sampler());
             pass.setVertexBuffer(0, cube().slice());
             pass.setIndexBuffer(indexBuffer, indices.type());
             pass.drawIndexed(INDICES, 1, 0, 0, 0);
@@ -202,7 +217,8 @@ public final class SceneryCompat {
         ^//^?} else {^/
         @Override
         public boolean renderSky(LevelRenderState level, SkyRenderState sky, Matrix4fc view, Runnable setupFog) {
-            GpuBufferSlice transforms = transforms(view);
+            RenderPipeline program = ShaderCompat.sky(scenery.skyProgram());
+            GpuBufferSlice transforms = transforms(view, program != null);
             RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
             GpuBuffer indexBuffer = indices.getBuffer(INDICES);
             GpuBuffer vertices = cube();
@@ -210,10 +226,10 @@ public final class SceneryCompat {
             var screen = Minecraft.getInstance().getMainRenderTarget();
             try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "AbyssalCraft sky",
                     screen.getColorTextureView(), OptionalInt.empty(), screen.getDepthTextureView(), OptionalDouble.empty())) {
-                pass.setPipeline(RenderPipelines.END_SKY);
+                pass.setPipeline(program != null ? program : RenderPipelines.END_SKY);
                 RenderSystem.bindDefaultUniforms(pass);
                 pass.setUniform("DynamicTransforms", transforms);
-                pass.bindTexture("Sampler0", texture.getTextureView(), texture.getSampler());
+                if (program == null) pass.bindTexture("Sampler0", texture.getTextureView(), texture.getSampler());
                 pass.setVertexBuffer(0, vertices);
                 pass.setIndexBuffer(indexBuffer, indices.type());
                 pass.drawIndexed(0, 0, INDICES, 1);
@@ -222,20 +238,25 @@ public final class SceneryCompat {
         }
         /^?}^/
 
-        /^* The view and the tint of the sky. ^/
-        private GpuBufferSlice transforms(Matrix4fc view) {
+        /^* The view and the tint of the sky. A program has colours of its own. ^/
+        private GpuBufferSlice transforms(Matrix4fc view, boolean byProgram) {
+            Vector3f color = byProgram ? new Vector3f(scenery.light()) : scenery.skyColor();
             return RenderSystem.getDynamicUniforms().writeTransform(new Matrix4f(view),
-                new Vector4f(scenery.skyColor(), 1.0F), new Vector3f(), new Matrix4f());
+                new Vector4f(color, 1.0F), new Vector3f(), new Matrix4f());
         }
     }
     *///?} else {
     /** Takes the scenery of dimension types, which name it as their effects. */
     public static void attach(IEventBus modBus, Map<ResourceLocation, Scenery> sceneries) {
+        ShaderCompat.attach(modBus);
         modBus.addListener((RegisterDimensionSpecialEffectsEvent event) ->
             sceneries.forEach((dimensionType, scenery) -> event.register(dimensionType, new Effects(scenery))));
     }
 
     private static final class Effects extends DimensionSpecialEffects {
+
+        /** The same cube for all programs. */
+        private static VertexBuffer cube;
 
         private final Scenery scenery;
 
@@ -270,13 +291,44 @@ public final class SceneryCompat {
 
         private boolean drawSky(Matrix4f view, Runnable setupFog) {
             setupFog.run();
-            Vector3f color = scenery.skyColor();
+            ShaderInstance program = ShaderCompat.sky(scenery.skyProgram());
+            if (program == null) drawPicture(view);
+            else drawProgram(view, program);
+            return true;
+        }
+
+        private void drawProgram(Matrix4f view, ShaderInstance program) {
+            float light = scenery.light();
+            RenderSystem.disableBlend();
+            RenderSystem.depthMask(false);
+            RenderSystem.setShaderColor(light, light, light, 1.0F);
+            if (cube == null) {
+                cube = new VertexBuffer(VertexBuffer.Usage.STATIC);
+                cube.bind();
+                BufferBuilder buffer = begin();
+                build(buffer, new Matrix4f());
+                cube.upload(buffer./*? if >=1.21 {*//*buildOrThrow*//*?} else {*/end/*?}*/());
+            }
+            cube.bind();
+            cube.drawWithShader(view, RenderSystem.getProjectionMatrix(), program);
+            VertexBuffer.unbind();
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            RenderSystem.depthMask(true);
+        }
+
+        private static BufferBuilder begin() {
             //? if >=1.21 {
-            /*BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            /*return Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             *///?} else {
             BufferBuilder buffer = Tesselator.getInstance().getBuilder();
             buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            return buffer;
             //?}
+        }
+
+        private void drawPicture(Matrix4f view) {
+            Vector3f color = scenery.skyColor();
+            BufferBuilder buffer = begin();
             build(buffer, view);
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
@@ -288,7 +340,6 @@ public final class SceneryCompat {
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             RenderSystem.depthMask(true);
             RenderSystem.disableBlend();
-            return true;
         }
     }
     //?}

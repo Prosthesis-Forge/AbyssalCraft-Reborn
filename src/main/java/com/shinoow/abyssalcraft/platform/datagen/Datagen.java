@@ -401,6 +401,7 @@ public final class Datagen {
 
     /** Hooks the generators into the data run; {@code generators} adds them. */
     public static void attach(IEventBus modBus, Runnable generators) {
+        add("Shaders", ShaderFiles::write);
         //? if >=1.21 {
         /*add("Structure templates", CurrentTemplates::write);
         *///?}

@@ -13,6 +13,7 @@ import com.shinoow.abyssalcraft.core.world.DimensionData;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 import com.shinoow.abyssalcraft.platform.client.Picture;
+import com.shinoow.abyssalcraft.platform.client.ShaderCompat;
 import com.shinoow.abyssalcraft.platform.client.VanillaSkins;
 import com.shinoow.abyssalcraft.platform.client.WorldCanvas;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
@@ -36,6 +37,8 @@ public final class EffectPictures {
     /** Large effects grow to their full size within this many ticks. */
     private static final float APPEARING = 30.0F;
     private static final float TENTACLE_SCALE = 2.4F;
+    /** The width in blocks of a black hole with its disc. */
+    private static final float BLACK_HOLE_SIZE = 6.0F;
 
     private EffectPictures() {}
 
@@ -108,17 +111,29 @@ public final class EffectPictures {
         float age = age(hole, partialTick);
         toMiddle(hole, canvas);
         canvas.faceCamera();
-        breathe(canvas.pose(), age, 4.0F * appeared(age, APPEARING), 1.0F);
+        float size = appeared(age, APPEARING);
+        canvas.pose().pushPose();
+        canvas.pose().scale(BLACK_HOLE_SIZE * size, BLACK_HOLE_SIZE * size, 1.0F);
+        boolean drawn = canvas.effect(ShaderCompat.BLACK_HOLE, WorldCanvas.WHITE);
+        canvas.pose().popPose();
+        if (drawn) return;
+        breathe(canvas.pose(), age, 4.0F * size, 1.0F);
         canvas.pose().mulPose(Axis.ZP.rotationDegrees(age * 2.0F));
         canvas.picture(BLACK_HOLE, canvas.light(), WorldCanvas.WHITE);
     }
 
-    /** Three crossed pictures that turn around each other. */
+    /** A small black hole, or without shaders three crossed pictures that turn around each other. */
     private static void implosion(Entity implosion, float partialTick, WorldCanvas canvas) {
         float age = age(implosion, partialTick);
         float scale = 2.0F + age / 60.0F;
         int color = 0xFF000000 | ClientColors.current().get("lights/implosion");
         toMiddle(implosion, canvas);
+        canvas.pose().pushPose();
+        canvas.faceCamera();
+        canvas.pose().scale(scale * 1.5F, scale * 1.5F, 1.0F);
+        boolean drawn = canvas.effect(ShaderCompat.BLACK_HOLE, color);
+        canvas.pose().popPose();
+        if (drawn) return;
         canvas.pose().mulPose(Axis.YP.rotationDegrees(age * 2.0F));
         for (int index = 0; index < 3; index++) {
             canvas.pose().pushPose();
@@ -130,7 +145,10 @@ public final class EffectPictures {
         }
     }
 
-    /** An upright oval in the colour of the dimension behind it, which can add a picture of its own. */
+    /**
+     * An upright tear with a rim in the colour of the dimension behind it. Through it one sees the sky of the other side.
+     * Without shaders it is a picture in this colour, to which the dimension can add another one.
+     */
     private static void portal(DimensionPortal portal, float partialTick, WorldCanvas canvas) {
         float age = age(portal, partialTick);
         float scale = portal.isSingleUse() ? 1.2F * appeared(age, 45.0F) : 2.0F * appeared(age, APPEARING);
@@ -138,9 +156,17 @@ public final class EffectPictures {
         toMiddle(portal, canvas);
         canvas.faceCameraUpright();
         breathe(canvas.pose(), age, scale, 1.5F);
+        canvas.pose().pushPose();
+        canvas.pose().scale(1.25F, 1.25F, 1.0F);
+        boolean drawn = canvas.effect(ShaderCompat.portal(destination == null ? null : destination.dimension()),
+            destination == null ? WorldCanvas.WHITE : destination.color());
+        canvas.pose().popPose();
+        if (drawn) return;
         canvas.pose().mulPose(Axis.ZP.rotationDegrees(age));
         canvas.picture(PORTAL, WorldCanvas.FULL_LIGHT, destination == null ? WorldCanvas.WHITE : destination.color());
         if (destination != null && destination.overlay().isPresent()) {
+            canvas.nextLayer();
+            canvas.pose().translate(0.0F, 0.0F, 0.01F);
             canvas.picture(destination.overlay().get(), WorldCanvas.FULL_LIGHT, WorldCanvas.WHITE);
         }
     }

@@ -18,6 +18,7 @@ public final class DimensionScenery implements SceneryCompat.Scenery {
     /** How much of the colour of a biome's fog is left in eternal night. */
     private static final float FOG_AT_NIGHT = 0.06F;
 
+    private final String program;
     private final String sky;
     private final String fog;
     private final ResourceLocation texture;
@@ -26,11 +27,12 @@ public final class DimensionScenery implements SceneryCompat.Scenery {
     private final Supplier<Boolean> darkened;
 
     /**
-     * @param texture  the sky, one picture on all six sides
+     * @param texture  the sky without shaders, one picture on all six sides
      * @param thickFog whether the fog begins close to the player
      * @param darkness how much light is left when Hardcore Darkness is installed and may darken the dimension
      */
     private DimensionScenery(String dimension, String texture, boolean thickFog, float darkness, Supplier<Boolean> darkened) {
+        this.program = dimension;
         this.sky = "skies/" + dimension;
         this.fog = "fogs/" + dimension;
         this.texture = ACRef.id("textures/environment/" + texture + ".png");
@@ -47,9 +49,14 @@ public final class DimensionScenery implements SceneryCompat.Scenery {
             ACRef.id("dreadlands"),
             new DimensionScenery("dreadlands", "dreadlands_sky", true, 0.35F, ACConfig.hcdarkness_dl),
             ACRef.id("omothol"),
-            new DimensionScenery("omothol", "omothol_sky", true, 0.25F, ACConfig.hcdarkness_omt),
+            new DimensionScenery("omothol", "omothol_sky", false, 0.25F, ACConfig.hcdarkness_omt),
             ACRef.id("dark_realm"),
             new DimensionScenery("dark_realm", "omothol_sky", false, 0.10F, ACConfig.hcdarkness_dr));
+    }
+
+    @Override
+    public String skyProgram() {
+        return program;
     }
 
     @Override
@@ -78,7 +85,8 @@ public final class DimensionScenery implements SceneryCompat.Scenery {
         return new Vector3f(color >> 16 & 0xFF, color >> 8 & 0xFF, color & 0xFF).div(255.0F);
     }
 
-    private float light() {
+    @Override
+    public float light() {
         return Platform.isModLoaded(DARKNESS_MOD) && darkened.get() ? darkness : 1.0F;
     }
 }

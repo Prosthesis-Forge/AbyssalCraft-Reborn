@@ -82,6 +82,8 @@ public final class WorldCanvas {
         void submit(PoseStack place, SubmitNodeCollector collector, CameraRenderState camera);
     }
 
+    private int layer;
+
     private void shape(int order, RenderType type, Shape shape) {
         add((place, collector, camera) -> collector.order(order).submitCustomGeometry(place, type, (at, vertices) -> {
             PoseStack stack = new PoseStack();
@@ -142,9 +144,16 @@ public final class WorldCanvas {
         //?}
     }
 
+    /** Draws what follows after everything before it, which newer versions sort as they like. */
+    public void nextLayer() {
+        //? if >=26.1 {
+        /*layer++;
+        *///?}
+    }
+
     public void shape(RenderType type, Shape shape) {
         //? if >=26.1 {
-        /*shape(0, type, shape);
+        /*shape(layer, type, shape);
         *///?} else {
         shape.build(pose, buffers.getBuffer(type));
         //?}
@@ -173,6 +182,27 @@ public final class WorldCanvas {
                 corner(place, vertices, 1.0F, 0.0F, light, argb);
                 corner(place, vertices, 0.0F, 0.0F, light, argb);
             });
+    }
+
+    /** Draws a square, one block wide, with a shader program. Returns false and draws nothing if there is no such program. */
+    public boolean effect(String program, int argb) {
+        RenderType type = ShaderCompat.effect(program);
+        if (type == null) return false;
+        shape(type, (place, vertices) -> {
+            spot(place, vertices, 0.0F, 1.0F, argb);
+            spot(place, vertices, 1.0F, 1.0F, argb);
+            spot(place, vertices, 1.0F, 0.0F, argb);
+            spot(place, vertices, 0.0F, 0.0F, argb);
+        });
+        return true;
+    }
+
+    private static void spot(PoseStack place, VertexConsumer vertices, float u, float v, int argb) {
+        //? if >=1.21 {
+        /*vertices.addVertex(place.last(), u - 0.5F, 0.5F - v, 0.0F).setUv(u, v).setColor(argb);
+        *///?} else {
+        vertices.vertex(place.last().pose(), u - 0.5F, 0.5F - v, 0.0F).uv(u, v).color(argb).endVertex();
+        //?}
     }
 
     /** Pictures are lit as if they lay on the ground, so that they do not flicker when they turn. */

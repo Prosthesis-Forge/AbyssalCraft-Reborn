@@ -11,6 +11,7 @@
 | `particle_block` | 开 | 方块粒子 |
 | `particle_entity` | 开 | 实体粒子 |
 | `dark_realm_smoke_particles` | 开 | 黑暗领域中非暗影生物冒黑烟 |
+| `shaders` | 开 | 四个维度的天空、传送门和黑洞由着色器绘制；关闭后改用贴图，适合较慢的显卡 |
 | `depths_helmet_overlay_opacity` | 1.0（0.5–1.0） | 深渊头盔遮罩的不透明度 |
 
 ## 通用 `general`

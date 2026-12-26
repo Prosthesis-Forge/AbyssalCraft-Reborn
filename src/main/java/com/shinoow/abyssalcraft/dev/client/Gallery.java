@@ -10,6 +10,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -23,8 +24,13 @@ public final class Gallery {
     record Picture(String name, int pause, List<Runnable> steps) {}
 
     private static final int WORLD_START = 60;
+    /** The last picture needs time to be written before the game closes. */
+    private static final int SAVING = 40;
+    /** The shows that need land and not only a flat world. */
+    private static final Set<String> IN_NATURE = Set.of("effects", "landscapes", "structures");
     private static final Map<String, Supplier<List<Picture>>> SHOWS = Map.of(
         "creatures", CreatureGallery::pictures,
+        "effects", EffectGallery::pictures,
         "items", ItemGallery::pictures,
         "landscapes", LandscapeGallery::pictures,
         "screens", ScreenGallery::pictures,
@@ -58,13 +64,18 @@ public final class Gallery {
             if (!(ScreenCompat.current() instanceof TitleScreen)) return;
             joined = true;
             minecraft.getWindow().setWindowed(1600, 960);
-            ClientDevCompat.createWorld("gallery", show.equals("structures") || show.equals("landscapes") ? WorldPresets.NORMAL : WorldPresets.FLAT);
+            ClientDevCompat.createWorld("gallery", IN_NATURE.contains(show) ? WorldPresets.NORMAL : WorldPresets.FLAT);
         }
-        if (minecraft.player == null || ++ticks < (pictures == null ? WORLD_START : pictures.get(picture).pause())) return;
+        if (minecraft.player == null || ++ticks < pause()) return;
         ticks = 0;
         if (pictures == null) {
             String only = System.getProperty("abyssalcraft.gallery.only", "");
             pictures = source.get().stream().filter(entry -> entry.name().contains(only)).toList();
+        }
+        if (picture == pictures.size()) {
+            ModInfo.LOGGER.info("Saved {} pictures of the {}", picture, show);
+            minecraft.stop();
+            return;
         }
         Picture current = pictures.get(picture);
         if (step < current.steps().size()) {
@@ -73,9 +84,11 @@ public final class Gallery {
         }
         ClientDevCompat.savePicture("%s_%02d_%s.png".formatted(show, picture, current.name()));
         step = 0;
-        if (++picture < pictures.size()) return;
-        ModInfo.LOGGER.info("Saved {} pictures of the {}", picture, show);
-        minecraft.stop();
-        picture = 0;
+        picture++;
+    }
+
+    private int pause() {
+        if (pictures == null) return WORLD_START;
+        return picture == pictures.size() ? SAVING : pictures.get(picture).pause();
     }
 }
