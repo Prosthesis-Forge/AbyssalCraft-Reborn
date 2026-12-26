@@ -116,6 +116,9 @@ public final class StructureBlockFixture {
         require(mountains != null, "the dreadlands have no mountains");
         BlockPos ground = mountains.getFirst().atY(60);
         LevelCompat.loadChunks(dreadlands, ground, 1);
+        // In a reloaded world, the lair of the first run is still here and may look to another side.
+        List<BlockPos> spawners = Arrays.stream(Rotation.values()).map(side -> ground.offset(LAIR_SPAWNER.rotate(side))).toList();
+        spawners.forEach(spawner -> dreadlands.removeBlock(spawner, false));
         altar(dreadlands, ground.above());
         Mob cow = MobSpawnCompat.create(EntityType.COW, dreadlands);
         LevelDevCompat.touch(dreadlands, ground.above(), cow);
@@ -123,9 +126,8 @@ public final class StructureBlockFixture {
         use(dreadlands, ground.above(2));
         require(!dreadlands.getBlockState(ground.above()).is(StructureContent.DREAD_ALTAR_BOTTOM.get())
             && !dreadlands.getBlockState(ground.above(2)).is(StructureContent.DREAD_ALTAR_TOP.get()), "the altar did not vanish");
-        long woken = Arrays.stream(Rotation.values()).filter(side ->
-            dreadlands.getBlockEntity(ground.offset(LAIR_SPAWNER.rotate(side))) instanceof EncounterSpawnerBlockEntity spawner
-                && !spawner.isSealed()).count();
+        long woken = spawners.stream().filter(place ->
+            dreadlands.getBlockEntity(place) instanceof EncounterSpawnerBlockEntity spawner && !spawner.isSealed()).count();
         require(woken == 1, "the altar raised " + woken + " lairs");
     }
 
