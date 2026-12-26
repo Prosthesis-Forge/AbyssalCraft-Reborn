@@ -25,7 +25,9 @@ import java.util.stream.Stream;
  *   <li>a biome lists its carvers without their step, and pumpkins before sugar cane, as vanilla's biomes do: all biomes
  *   must agree on the order;</li>
  *   <li>a tree has a rule for the ground below it;</li>
- *   <li>the first guess of the surface is a height, no longer the density that ends there.</li>
+ *   <li>the first guess of the surface is a height, no longer the density that ends there;</li>
+ *   <li>temperature and vegetation are the noises of the Nether. Up to 1.21.1 the game takes these by itself in every
+ *   dimension with the old source of random numbers, whatever the file says.</li>
  * </ul>
  * What changes from 26.4 on is up to {@link WorldgenFormat} and {@link LootFormat}.
  ^/
@@ -155,6 +157,9 @@ final class HandWrittenData {
 
     private static JsonObject noiseSettings(JsonObject settings) {
         JsonObject router = settings.getAsJsonObject("noise_router");
+        if (settings.get("legacy_random_source").getAsBoolean()) {
+            for (String climate : List.of("temperature", "vegetation")) router.add(climate, netherNoise(router.get(climate)));
+        }
         JsonObject noise = settings.getAsJsonObject("noise");
         JsonElement density = router.remove("initial_density_without_jaggedness");
         int bottom = noise.get("min_y").getAsInt();
@@ -163,6 +168,19 @@ final class HandWrittenData {
             "density", Json.object("type", "minecraft:add", "argument1", density, "argument2", -SURFACE_DENSITY),
             "lower_bound", bottom, "upper_bound", bottom + noise.get("height").getAsInt(), "cell_height", 8));
         return settings;
+    }
+
+    private static JsonElement netherNoise(JsonElement function) {
+        if (!function.isJsonObject()) return function;
+        JsonObject changed = new JsonObject();
+        function.getAsJsonObject().entrySet().forEach(member -> changed.add(member.getKey(), netherNoise(member.getValue())));
+        if (!changed.has("noise")) return changed;
+        switch (changed.get("noise").getAsString()) {
+            case "minecraft:temperature" -> changed.addProperty("noise", "minecraft:nether/temperature");
+            case "minecraft:vegetation" -> changed.addProperty("noise", "minecraft:nether/vegetation");
+            default -> { }
+        }
+        return changed;
     }
 }
 *///?}

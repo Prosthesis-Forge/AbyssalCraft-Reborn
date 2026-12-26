@@ -13,6 +13,7 @@ import com.shinoow.abyssalcraft.platform.dev.SpawnDevCompat.Choice;
 import com.shinoow.abyssalcraft.platform.entity.MobSpawnCompat;
 import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -118,12 +119,16 @@ public final class NaturalSpawnFixture {
         }
     }
 
+    /** The search knows biomes only in cells of four blocks. At a border, a block of the cell can belong to the neighbour. */
     private static BlockPos find(ServerLevel level, ResourceKey<Biome> biome) {
         var found = level.findClosestBiome3d(candidate -> candidate.is(biome), BlockPos.ZERO.atY(70), SEARCH_RADIUS, 32, 64);
         require(found != null, "no " + ACRef.of(biome) + " within " + SEARCH_RADIUS + " blocks");
-        BlockPos pos = found.getFirst();
-        level.getChunk(pos);
-        return pos;
+        for (BlockPos pos : BlockPos.spiralAround(found.getFirst(), 12, Direction.EAST, Direction.SOUTH)) {
+            if (!level.getBiome(pos).is(biome)) continue;
+            level.getChunk(pos);
+            return pos.immutable();
+        }
+        throw new IllegalStateException("RR_NATURAL_SPAWN_FAIL no block of " + ACRef.of(biome) + " around " + found.getFirst());
     }
 
     private static boolean isOurs(EntityType<?> type) {

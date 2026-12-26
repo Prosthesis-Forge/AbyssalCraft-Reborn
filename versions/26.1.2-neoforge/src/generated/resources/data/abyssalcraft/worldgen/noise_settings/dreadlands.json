@@ -455,7 +455,7 @@
       "type": "minecraft:flat_cache",
       "argument": {
         "type": "minecraft:shifted_noise",
-        "noise": "minecraft:temperature",
+        "noise": "minecraft:nether/temperature",
         "shift_x": "minecraft:shift_x",
         "shift_y": 0.0,
         "shift_z": "minecraft:shift_z",
@@ -467,7 +467,7 @@
       "type": "minecraft:flat_cache",
       "argument": {
         "type": "minecraft:shifted_noise",
-        "noise": "minecraft:vegetation",
+        "noise": "minecraft:nether/vegetation",
         "shift_x": "minecraft:shift_x",
         "shift_y": 0.0,
         "shift_z": "minecraft:shift_z",
