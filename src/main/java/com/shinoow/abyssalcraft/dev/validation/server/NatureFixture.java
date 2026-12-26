@@ -17,6 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -89,6 +90,10 @@ public final class NatureFixture {
                 require(level.getBlockState(pos.relative(side)).is(BaseBlocks.CORALIUM_STONE.get()),
                     "liquid coralium left " + level.getBlockState(pos.relative(side)));
             }
+            level.setBlockAndUpdate(pos.north(), ModFluids.CORALIUM.block().defaultBlockState().setValue(LiquidBlock.LEVEL, 1));
+            require(!level.getFluidState(pos.north()).isSource(), "flowing liquid coralium became a source");
+            level.setBlockAndUpdate(pos.north(), Blocks.WATER.defaultBlockState());
+            require(ModFluids.CORALIUM.is(level.getFluidState(pos.north()).getType()), "liquid coralium left water beside it");
             spreading.set(false);
             for (BlockPos stone : square(pos)) if (!stone.equals(pos)) set(level, stone, Blocks.STONE);
             tick(level, pos);

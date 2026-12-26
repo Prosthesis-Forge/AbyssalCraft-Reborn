@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
 
 /**
  * Liquid coralium turns the liquids and stones beside it at once, and what stone is left slowly becomes coralium stone.
@@ -80,8 +81,9 @@ public final class LiquidCoraliumBlock extends LiquidBlockCompat {
         if (level.getBiome(pos).is(BiomeTags.IS_OCEAN) && !ACConfig.destroyOcean.get()) {
             return;
         }
-        if (!state.getFluidState().isEmpty()
-            && !ModFluids.ANTIMATTER.is(state.getFluidState().getType())) {
+        Fluid fluid = state.getFluidState().getType();
+        // Without the look at its own kind, everything that flows would become a source, and a spill would never end.
+        if (!state.getFluidState().isEmpty() && !ModFluids.CORALIUM.is(fluid) && !ModFluids.ANTIMATTER.is(fluid)) {
             level.setBlockAndUpdate(pos, ModFluids.CORALIUM.block()
                 .defaultBlockState());
         } else if (state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.BASE_STONE_NETHER)
