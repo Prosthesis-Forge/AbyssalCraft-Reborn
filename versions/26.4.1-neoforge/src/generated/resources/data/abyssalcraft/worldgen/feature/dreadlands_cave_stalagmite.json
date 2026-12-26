@@ -1,0 +1,10 @@
+{
+  "type": "abyssalcraft:spire",
+  "rock": {
+    "id": "abyssalcraft:dreadstone"
+  },
+  "tallest": 6,
+  "vein": {
+    "id": "abyssalcraft:elysian_stone"
+  }
+}

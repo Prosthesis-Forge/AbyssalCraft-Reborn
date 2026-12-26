@@ -4,11 +4,13 @@ import com.shinoow.abyssalcraft.content.building.Monolith;
 import com.shinoow.abyssalcraft.content.world.density.ConfigurableAmplifiedOffset;
 import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
 import com.shinoow.abyssalcraft.content.world.feature.AntimatterCraterFeature;
+import com.shinoow.abyssalcraft.content.world.feature.BonesFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ChainsFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ConfigFilter;
 import com.shinoow.abyssalcraft.content.world.feature.CoraliumOreFeature;
 import com.shinoow.abyssalcraft.content.world.feature.OutcropFeature;
 import com.shinoow.abyssalcraft.content.world.feature.PatchFeature;
+import com.shinoow.abyssalcraft.content.world.feature.PitFeature;
 import com.shinoow.abyssalcraft.content.world.feature.PoolFeature;
 import com.shinoow.abyssalcraft.content.world.feature.RockArchFeature;
 import com.shinoow.abyssalcraft.content.world.feature.SpireFeature;
@@ -41,10 +43,13 @@ public final class ModWorldgen {
         DensityFunctionCompat.register("dark_realm_cavity_mask", 0.0D, 1.0D, DarkRealmCavityMask::at);
         DensityFunctionCompat.register("configurable_amplified_offset", -ConfigurableAmplifiedOffset.RANGE,
             ConfigurableAmplifiedOffset.RANGE, ConfigurableAmplifiedOffset::at);
+        DensityFunctionCompat.registerShared();
 
         FeatureCompat.register("spire", SpireFeature.Settings.CODEC, SpireFeature::place);
+        FeatureCompat.register("bones", BonesFeature.Settings.CODEC, BonesFeature::place);
         FeatureCompat.register("rock_arch", RockArchFeature.Settings.CODEC, RockArchFeature::place);
         FeatureCompat.register("pool", PoolFeature.Settings.CODEC, PoolFeature::place);
+        FeatureCompat.register("pit", PitFeature.Settings.CODEC, PitFeature::place);
         FeatureCompat.register("patch", PatchFeature.Settings.CODEC, PatchFeature::place);
         FeatureCompat.register("monolith", FeatureCompat.BLOCK, (level, random, origin, state) -> {
             Monolith.place(level, origin, random, state);

@@ -1,13 +1,14 @@
 {
+  "structures": [
+    {
+      "structure": "abyssalcraft:dreadlands_mineshaft",
+      "weight": 1
+    }
+  ],
   "placement": {
     "type": "minecraft:random_spread",
-    "frequency": 0.004,
-    "frequency_reduction_method": "legacy_type_3",
-    "salt": 401250,
-    "separation": 0,
-    "spacing": 1
-  },
-  "structures": [
-    { "structure": "abyssalcraft:dreadlands_mineshaft", "weight": 1 }
-  ]
+    "spacing": 18,
+    "separation": 7,
+    "salt": 401250
+  }
 }

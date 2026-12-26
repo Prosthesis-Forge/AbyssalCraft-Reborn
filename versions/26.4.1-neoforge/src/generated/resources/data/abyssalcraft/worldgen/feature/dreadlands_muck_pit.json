@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:pit",
+  "bottom": {
+    "id": "abyssalcraft:dreadlands_muck"
+  },
+  "slope": {
+    "id": "abyssalcraft:dreadlands_dirt"
+  }
+}

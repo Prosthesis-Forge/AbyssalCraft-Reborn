@@ -1,7 +1,8 @@
 {
-  "type": "minecraft:mineshaft",
+  "type": "abyssalcraft:template",
+  "kind": "dreadlands_mine",
   "biomes": "#abyssalcraft:has_structure/dreadlands_mineshaft",
-  "mineshaft_type": "normal",
+  "step": "underground_structures",
   "spawn_overrides": {},
-  "step": "underground_structures"
+  "terrain_adaptation": "bury"
 }

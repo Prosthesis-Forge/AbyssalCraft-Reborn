@@ -7,7 +7,8 @@
     "abyssalcraft:dreadlands_ocean"
   ],
   "features": [
-    "abyssalcraft:dreadlands_stalagmite"
+    "abyssalcraft:dreadlands_stalagmite",
+    "abyssalcraft:dreadlands_bone_heap"
   ],
   "step": "surface_structures"
 }

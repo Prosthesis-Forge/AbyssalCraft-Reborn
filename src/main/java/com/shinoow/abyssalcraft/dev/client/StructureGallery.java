@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-/** The nearest structure of every kind, laid bare if it is under the ground, and every template of the mod, whole and cut open. */
+/** The nearest structure of every kind, as it is found and with the ground around it gone, and every template of the mod, whole and cut open. */
 final class StructureGallery {
 
     private static final int DISTANCE = 512;
@@ -47,16 +47,22 @@ final class StructureGallery {
     private static final int SEARCH = 60;
     private static final int MARGIN = 3;
     private static final int LARGEST = 200;
+    /** How many chunks are seen in every direction, enough for the largest structure. */
+    private static final int VIEW = 16;
 
     private static ServerLevel level;
     private static BoundingBox shown;
+    /** The structure on show, if a part of it still lies in the ground. */
+    private static StructureStart buried;
 
     private StructureGallery() {}
 
-    static List<Gallery.Picture> pictures() {
+    /** Makes the player a camera at a noon that never ends. */
+    static MinecraftServer prepare() {
         Minecraft minecraft = Minecraft.getInstance();
         ClientDevCompat.hideHud();
         minecraft.options.gamma().set(1.0D);
+        minecraft.options.renderDistance().set(VIEW);
         MinecraftServer server = minecraft.getSingleplayerServer();
         server.execute(() -> {
             LevelDevCompat.setDayTime(server.overworld(), 6000L);
@@ -65,6 +71,12 @@ final class StructureGallery {
                 player.setGameMode(GameType.SPECTATOR);
             });
         });
+        return server;
+    }
+
+    static List<Gallery.Picture> pictures() {
+        MinecraftServer server = prepare();
+        ClientDevCompat.clearFog();
         List<Gallery.Picture> pictures = new ArrayList<>();
         RegistryCompat.entries(RegistryCompat.registry(server.overworld(), Registries.STRUCTURE))
             .filter(structure -> ACRef.of(structure.key()).getNamespace().equals(ModInfo.MOD_ID))
@@ -88,14 +100,16 @@ final class StructureGallery {
         }), () -> {})));
         pictures.add(new Gallery.Picture(name + "-open", WAIT, List.of(onServer(player -> {
             if (shown == null) return;
-            cut();
+            if (buried == null) cut();
+            else uncover();
             look(player, 50.0F);
         }))));
     }
 
-    private static Runnable onServer(Consumer<ServerPlayer> task) {
+    /** A step that ends when the server is done, however long it builds. */
+    static Runnable onServer(Consumer<ServerPlayer> task) {
         MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
-        return () -> server.execute(() -> task.accept(server.getPlayerList().getPlayers().get(0)));
+        return () -> server.submit(() -> task.accept(server.getPlayerList().getPlayers().get(0))).join();
     }
 
     private static BoundingBox visit(MinecraftServer server, Holder<Structure> structure) {
@@ -105,20 +119,36 @@ final class StructureGallery {
             if (found == null) continue;
             level = world;
             StructureStart start = level.getChunk(found.getFirst()).getStartForStructure(structure.value());
-            uncover(start);
-            ModInfo.LOGGER.info("{} is at {} in {}", ACRef.of(structure.unwrapKey().orElseThrow()), start.getBoundingBox(),
-                ACRef.of(level.dimension()));
-            return start.getBoundingBox();
+            BoundingBox box = start.getBoundingBox();
+            ModInfo.LOGGER.info("{} is at {} in {}", ACRef.of(structure.unwrapKey().orElseThrow()), box, ACRef.of(level.dimension()));
+            // The heights are only right once all of it is built.
+            for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
+                for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) level.getChunk(x, z);
+            }
+            List<BoundingBox> above = pieces(start).stream().filter(StructureGallery::isAboveGround).toList();
+            buried = above.size() < start.getPieces().size() ? start : null;
+            shown = BoundingBox.encapsulatingBoxes(above).orElse(box);
+            if (above.isEmpty()) uncover();
+            return shown;
         }
         return null;
     }
 
+    private static List<BoundingBox> pieces(StructureStart start) {
+        return start.getPieces().stream().map(StructurePiece::getBoundingBox).toList();
+    }
+
+    private static boolean isAboveGround(BoundingBox piece) {
+        BlockPos middle = piece.getCenter();
+        return level.getHeight(Heightmap.Types.WORLD_SURFACE, middle.getX(), middle.getZ()) <= piece.maxY() + 1;
+    }
+
     /** Takes the ground away around the pieces of a structure that lies below it. */
-    private static void uncover(StructureStart start) {
-        BoundingBox box = start.getBoundingBox();
-        BlockPos middle = box.getCenter();
-        if (level.getHeight(Heightmap.Types.WORLD_SURFACE, middle.getX(), middle.getZ()) <= box.maxY() + 1) return;
-        List<BoundingBox> pieces = start.getPieces().stream().map(StructurePiece::getBoundingBox).toList();
+    private static void uncover() {
+        BoundingBox box = buried.getBoundingBox();
+        List<BoundingBox> pieces = pieces(buried);
+        shown = box;
+        buried = null;
         for (int x = box.minX() - MARGIN; x <= box.maxX() + MARGIN; x++) {
             for (int z = box.minZ() - MARGIN; z <= box.maxZ() + MARGIN; z++) {
                 for (int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z); y >= box.minY() - MARGIN; y--) {
@@ -131,6 +161,7 @@ final class StructureGallery {
 
     private static BoundingBox place(ServerLevel world, ResourceLocation id, BlockPos site) {
         level = world;
+        buried = null;
         StructureTemplate template = StructureCompat.template(StructureCompat.templates(level), id);
         StructurePlaceSettings settings = new StructurePlaceSettings();
         template.placeInWorld(level, site, site, settings, RandomSource.create(0L), Block.UPDATE_CLIENTS);

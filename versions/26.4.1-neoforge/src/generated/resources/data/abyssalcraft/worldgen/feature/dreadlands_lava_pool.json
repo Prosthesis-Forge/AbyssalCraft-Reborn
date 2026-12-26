@@ -1,0 +1,15 @@
+{
+  "type": "abyssalcraft:pool",
+  "crust": {
+    "id": "minecraft:magma_block"
+  },
+  "liquid": {
+    "id": "minecraft:lava",
+    "properties": {
+      "level": "0"
+    }
+  },
+  "rim": {
+    "id": "abyssalcraft:dreadstone"
+  }
+}

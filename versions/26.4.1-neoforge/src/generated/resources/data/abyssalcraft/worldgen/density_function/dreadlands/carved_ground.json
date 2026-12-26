@@ -1,0 +1,74 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": "abyssalcraft:dreadlands/ground",
+      "right": {
+        "type": "minecraft:mul",
+        "left": "abyssalcraft:dreadlands/rift",
+        "right": {
+          "type": "minecraft:min",
+          "left": 0,
+          "right": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "abyssalcraft:dreadlands/torn",
+                  "points": [
+                    {
+                      "derivative": 0.0,
+                      "location": -0.7,
+                      "value": -20
+                    },
+                    {
+                      "derivative": 50.20689655172414,
+                      "location": -0.25,
+                      "value": -6
+                    },
+                    {
+                      "derivative": 146.06741573033705,
+                      "location": -0.05,
+                      "value": 20
+                    },
+                    {
+                      "derivative": 0.0,
+                      "location": 0.1,
+                      "value": 45
+                    }
+                  ]
+                }
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": 8,
+                "right": {
+                  "type": "minecraft:noise",
+                  "noise": "abyssalcraft:dreadlands/rubble",
+                  "xz_scale": 0.7,
+                  "y_scale": 0.0
+                }
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": -1,
+              "right": "abyssalcraft:dreadlands/ground"
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": 18.0,
+      "right": {
+        "type": "abyssalcraft:configurable_amplified_offset"
+      }
+    }
+  }
+}

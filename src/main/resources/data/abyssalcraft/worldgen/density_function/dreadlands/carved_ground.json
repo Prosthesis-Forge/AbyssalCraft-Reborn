@@ -1,0 +1,77 @@
+{
+  "type": "abyssalcraft:shared",
+  "argument": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": "abyssalcraft:dreadlands/ground",
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": "abyssalcraft:dreadlands/rift",
+          "argument2": {
+            "type": "minecraft:min",
+            "argument1": 0,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": "abyssalcraft:dreadlands/torn",
+                    "points": [
+                      {
+                        "location": -0.7,
+                        "value": -20,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.25,
+                        "value": -6,
+                        "derivative": 50.20689655172414
+                      },
+                      {
+                        "location": -0.05,
+                        "value": 20,
+                        "derivative": 146.06741573033705
+                      },
+                      {
+                        "location": 0.1,
+                        "value": 45,
+                        "derivative": 0.0
+                      }
+                    ]
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": 8,
+                  "argument2": {
+                    "type": "minecraft:noise",
+                    "noise": "abyssalcraft:dreadlands/rubble",
+                    "xz_scale": 0.7,
+                    "y_scale": 0.0
+                  }
+                }
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": -1,
+                "argument2": "abyssalcraft:dreadlands/ground"
+              }
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 18.0,
+        "argument2": {
+          "type": "abyssalcraft:configurable_amplified_offset"
+        }
+      }
+    }
+  }
+}

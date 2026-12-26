@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "abyssalcraft:dreadlands",
+    "abyssalcraft:dreadlands_forest"
+  ],
+  "features": [
+    "abyssalcraft:dreadlands_muck_pit"
+  ],
+  "step": "lakes"
+}

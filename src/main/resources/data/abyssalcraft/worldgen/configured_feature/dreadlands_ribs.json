@@ -1,0 +1,15 @@
+{
+  "type": "abyssalcraft:bones",
+  "config": {
+    "form": "ribs",
+    "rock": {
+      "Name": "abyssalcraft:dreadstone"
+    },
+    "vein": {
+      "Name": "abyssalcraft:elysian_stone"
+    },
+    "decay": {
+      "Name": "abyssalcraft:dreadlands_muck"
+    }
+  }
+}

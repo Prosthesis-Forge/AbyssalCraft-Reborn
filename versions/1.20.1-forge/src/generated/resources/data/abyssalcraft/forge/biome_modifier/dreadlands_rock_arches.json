@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "abyssalcraft:dreadlands",
+    "abyssalcraft:dreadlands_forest",
+    "abyssalcraft:dreadlands_mountains"
+  ],
+  "features": [
+    "abyssalcraft:dreadlands_rock_arch"
+  ],
+  "step": "local_modifications"
+}

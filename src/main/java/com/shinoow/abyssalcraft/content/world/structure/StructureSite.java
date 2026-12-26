@@ -25,6 +25,9 @@ import java.util.function.Consumer;
  */
 record StructureSite(Structure.GenerationContext context) {
 
+    /** So many blocks an estimated difference in height may be wrong. */
+    private static final int ROUGH = 4;
+
     /** Decides whether a structure starts in a chunk, and where. */
     @FunctionalInterface
     interface Finder {
@@ -119,9 +122,26 @@ record StructureSite(Structure.GenerationContext context) {
     }
 
     boolean isLevel(BlockPos ground, int halfWidth, int halfLength, int tolerance) {
-        return isSolid(ground)
+        return !isSteep(ground, halfWidth, 0, tolerance) && !isSteep(ground, 0, halfLength, tolerance) && isSolid(ground)
             && matches(ground, halfWidth, 0, tolerance) && matches(ground, -halfWidth, 0, tolerance)
             && matches(ground, 0, halfLength, tolerance) && matches(ground, 0, -halfLength, tolerance);
+    }
+
+    /** Whether the ground to one of two sides certainly rises or falls more than this. */
+    private boolean isSteep(BlockPos centre, int x, int z, int tolerance) {
+        return Math.abs(rise(centre, x, z)) > tolerance + ROUGH || Math.abs(rise(centre, -x, -z)) > tolerance + ROUGH;
+    }
+
+    /** Whether the ground at this distance certainly lies more than {@code tolerance} blocks lower. */
+    boolean fallsAway(BlockPos ground, BlockPos distance, int tolerance) {
+        return rise(ground, distance.getX(), distance.getZ()) < -tolerance - ROUGH;
+    }
+
+    /** Estimates how much higher the ground is at this distance; 0 if nothing is known. */
+    private double rise(BlockPos ground, int x, int z) {
+        double rise = StructureCompat.roughHeight(context.randomState(), ground.getX() + x, ground.getZ() + z)
+            - StructureCompat.roughHeight(context.randomState(), ground.getX(), ground.getZ());
+        return Double.isNaN(rise) ? 0.0D : rise;
     }
 
     private boolean matches(BlockPos centre, int x, int z, int tolerance) {
@@ -130,7 +150,7 @@ record StructureSite(Structure.GenerationContext context) {
     }
 
     private int height(int x, int z, Heightmap.Types type) {
-        return context.chunkGenerator().getFirstOccupiedHeight(x, z, type, context.heightAccessor(), context.randomState());
+        return StructureCompat.height(context.chunkGenerator(), context.randomState(), context.heightAccessor(), x, z, type);
     }
 
     /**

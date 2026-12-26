@@ -6,6 +6,7 @@ import com.shinoow.abyssalcraft.core.world.ACBiomes;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.InteractionCompat;
 import com.shinoow.abyssalcraft.platform.block.BlockCompat;
+import com.shinoow.abyssalcraft.platform.world.LevelCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -71,7 +72,7 @@ public final class DreadAltarBlock extends BlockCompat {
             return "message.abyssalcraft.dread_altar.wrong_place";
         }
         BlockPos ground = bottom.below();
-        if (!ChagarothLair.fitsBelow(ground)) return "message.abyssalcraft.dread_altar.too_low";
+        if (!ChagarothLair.fitsBelow(ground, LevelCompat.bottom(level))) return "message.abyssalcraft.dread_altar.too_low";
         level.removeBlock(bottom.above(), false);
         level.removeBlock(bottom, false);
         ChagarothLair.build(level, ground);

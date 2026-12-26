@@ -7,12 +7,48 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
+          "biome": "abyssalcraft:dreadlands_ocean",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              -0.27
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
           "biome": "abyssalcraft:dreadlands",
           "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
-            "continentalness": 0.0,
-            "erosion": 0.0,
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              0.05
+            ],
+            "continentalness": [
+              -0.27,
+              0.26
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
             "depth": 0.0,
             "weirdness": 0.0,
             "offset": 0.0
@@ -21,34 +57,22 @@
         {
           "biome": "abyssalcraft:dreadlands_forest",
           "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.75,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "depth": 0.0,
-            "weirdness": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "abyssalcraft:dreadlands_mountains",
-          "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
-            "continentalness": 0.85,
-            "erosion": 0.0,
-            "depth": 0.0,
-            "weirdness": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "abyssalcraft:dreadlands_ocean",
-          "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
-            "continentalness": -0.85,
-            "erosion": 0.0,
+            "temperature": [
+              -0.42,
+              2
+            ],
+            "humidity": [
+              0.05,
+              2
+            ],
+            "continentalness": [
+              -0.27,
+              0.26
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
             "depth": 0.0,
             "weirdness": 0.0,
             "offset": 0.0
@@ -57,12 +81,48 @@
         {
           "biome": "abyssalcraft:darklands",
           "parameters": {
-            "temperature": -0.75,
-            "humidity": 0.5,
-            "continentalness": 0.35,
-            "erosion": 0.25,
+            "temperature": [
+              -2,
+              -0.42
+            ],
+            "humidity": [
+              0.05,
+              2
+            ],
+            "continentalness": [
+              -0.27,
+              0.26
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
             "depth": 0.0,
-            "weirdness": -0.6,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:dreadlands_mountains",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              0.26,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 0.0,
+            "weirdness": 0.0,
             "offset": 0.0
           }
         }

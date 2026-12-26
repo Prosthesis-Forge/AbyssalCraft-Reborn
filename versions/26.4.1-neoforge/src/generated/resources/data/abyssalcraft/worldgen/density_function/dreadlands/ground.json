@@ -1,0 +1,228 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "abyssalcraft:dreadlands/land",
+          "points": [
+            {
+              "derivative": 0.0,
+              "location": -1.0,
+              "value": 47
+            },
+            {
+              "derivative": 11.428571428571427,
+              "location": -0.45,
+              "value": 51
+            },
+            {
+              "derivative": 41.31455399061032,
+              "location": -0.3,
+              "value": 55
+            },
+            {
+              "derivative": 51.4018691588785,
+              "location": -0.18,
+              "value": 66
+            },
+            {
+              "derivative": 50.95541401273885,
+              "location": 0.1,
+              "value": 76
+            },
+            {
+              "derivative": 109.0909090909091,
+              "location": 0.28,
+              "value": 92
+            },
+            {
+              "derivative": 109.9236641221374,
+              "location": 0.45,
+              "value": 116
+            },
+            {
+              "derivative": 49.65517241379311,
+              "location": 0.65,
+              "value": 134
+            },
+            {
+              "derivative": 0.0,
+              "location": 1.0,
+              "value": 146
+            }
+          ]
+        }
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "abyssalcraft:dreadlands/land",
+            "points": [
+              {
+                "derivative": 0.0,
+                "location": -0.42,
+                "value": 1.5
+              },
+              {
+                "derivative": 38.44660194174758,
+                "location": -0.28,
+                "value": 6
+              },
+              {
+                "derivative": 41.07883817427386,
+                "location": -0.05,
+                "value": 17
+              },
+              {
+                "derivative": 43.82608695652174,
+                "location": 0.2,
+                "value": 26
+              },
+              {
+                "derivative": 26.25,
+                "location": 0.45,
+                "value": 40
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.8,
+                "value": 46
+              }
+            ]
+          }
+        },
+        "right": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "abyssalcraft:dreadlands/torn",
+            "points": [
+              {
+                "derivative": 0.0,
+                "location": -1.0,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.852,
+                "value": 0.7
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.84,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.642,
+                "value": 1.0
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.63,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.512,
+                "value": 0.6
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.5,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.272,
+                "value": 1.15
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.26,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.102,
+                "value": 0.8
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.09,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.168,
+                "value": 1.2
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.18000000000000002,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.318,
+                "value": 0.65
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.33,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.538,
+                "value": 1.0
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.55,
+                "value": 0.0
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.988,
+                "value": 1.1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "abyssalcraft:dreadlands/land",
+          "points": [
+            {
+              "derivative": 0.0,
+              "location": -0.4,
+              "value": 1.0
+            },
+            {
+              "derivative": 0.0,
+              "location": 0.0,
+              "value": 4.0
+            }
+          ]
+        }
+      },
+      "right": {
+        "type": "minecraft:noise",
+        "noise": "abyssalcraft:dreadlands/rubble",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      }
+    }
+  }
+}

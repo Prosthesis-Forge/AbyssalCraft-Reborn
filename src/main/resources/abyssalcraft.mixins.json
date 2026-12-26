@@ -7,9 +7,10 @@
     "block.FireBlockInvoker",
     "entity.MobBlowMixin",
     "world.AquiferMixin",
+    "world.ColumnHeightMixin",
+    "world.DryCavesMixin",
     "world.EntityFallMixin",
-    "world.MineshaftCorridorMixin",
-    "world.StructurePieceMixin",
+    "world.RockContextAccessor",
     "world.StructureStartMixin"
   ],
   "client": [

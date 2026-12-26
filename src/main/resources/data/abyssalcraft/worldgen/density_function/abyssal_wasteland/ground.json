@@ -1,146 +1,149 @@
 {
-  "type": "minecraft:flat_cache",
+  "type": "abyssalcraft:shared",
   "argument": {
-    "type": "minecraft:add",
-    "argument1": {
-      "type": "minecraft:spline",
-      "spline": {
-        "coordinate": "abyssalcraft:abyssal_wasteland/ruggedness",
-        "points": [
-          {
-            "location": -0.25,
-            "value": {
-              "coordinate": "abyssalcraft:abyssal_wasteland/land",
-              "points": [
-                {
-                  "location": -1.1,
-                  "value": 26,
-                  "derivative": 0.0
-                },
-                {
-                  "location": -0.62,
-                  "value": 34,
-                  "derivative": 0.0
-                },
-                {
-                  "location": -0.42,
-                  "value": 50,
-                  "derivative": 60
-                },
-                {
-                  "location": -0.3,
-                  "value": 62,
-                  "derivative": 50
-                },
-                {
-                  "location": -0.1,
-                  "value": 72,
-                  "derivative": 30
-                },
-                {
-                  "location": 0.24,
-                  "value": 79,
-                  "derivative": 20
-                },
-                {
-                  "location": 0.3,
-                  "value": 82,
-                  "derivative": 60
-                },
-                {
-                  "location": 0.36,
-                  "value": 94,
-                  "derivative": 160
-                },
-                {
-                  "location": 0.45,
-                  "value": 104,
-                  "derivative": 40
-                },
-                {
-                  "location": 0.8,
-                  "value": 112,
-                  "derivative": 10
-                }
-              ]
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "abyssalcraft:abyssal_wasteland/ruggedness",
+          "points": [
+            {
+              "location": -0.25,
+              "value": {
+                "coordinate": "abyssalcraft:abyssal_wasteland/land",
+                "points": [
+                  {
+                    "location": -1.1,
+                    "value": 26,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.62,
+                    "value": 34,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.42,
+                    "value": 50,
+                    "derivative": 60
+                  },
+                  {
+                    "location": -0.3,
+                    "value": 62,
+                    "derivative": 50
+                  },
+                  {
+                    "location": -0.1,
+                    "value": 72,
+                    "derivative": 30
+                  },
+                  {
+                    "location": 0.24,
+                    "value": 79,
+                    "derivative": 20
+                  },
+                  {
+                    "location": 0.3,
+                    "value": 82,
+                    "derivative": 60
+                  },
+                  {
+                    "location": 0.36,
+                    "value": 94,
+                    "derivative": 160
+                  },
+                  {
+                    "location": 0.45,
+                    "value": 104,
+                    "derivative": 40
+                  },
+                  {
+                    "location": 0.8,
+                    "value": 112,
+                    "derivative": 10
+                  }
+                ]
+              },
+              "derivative": 0.0
             },
-            "derivative": 0.0
-          },
-          {
-            "location": 0.12,
-            "value": {
-              "coordinate": "abyssalcraft:abyssal_wasteland/land",
-              "points": [
-                {
-                  "location": -1.1,
-                  "value": 22,
-                  "derivative": 0.0
-                },
-                {
-                  "location": -0.62,
-                  "value": 32,
-                  "derivative": 0.0
-                },
-                {
-                  "location": -0.42,
-                  "value": 52,
-                  "derivative": 60
-                },
-                {
-                  "location": -0.3,
-                  "value": 65,
-                  "derivative": 50
-                },
-                {
-                  "location": -0.1,
-                  "value": 75,
-                  "derivative": 30
-                },
-                {
-                  "location": 0.14,
-                  "value": 83,
-                  "derivative": 60
-                },
-                {
-                  "location": 0.2,
-                  "value": 104,
-                  "derivative": 420
-                },
-                {
-                  "location": 0.27,
-                  "value": 124,
-                  "derivative": 120
-                },
-                {
-                  "location": 0.36,
-                  "value": 138,
-                  "derivative": 160
-                },
-                {
-                  "location": 0.5,
-                  "value": 148,
-                  "derivative": 30
-                },
-                {
-                  "location": 0.8,
-                  "value": 152,
-                  "derivative": 10
-                }
-              ]
-            },
-            "derivative": 0.0
-          }
-        ]
-      }
-    },
-    "argument2": {
-      "type": "minecraft:mul",
-      "argument1": 3.0,
+            {
+              "location": 0.12,
+              "value": {
+                "coordinate": "abyssalcraft:abyssal_wasteland/land",
+                "points": [
+                  {
+                    "location": -1.1,
+                    "value": 22,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.62,
+                    "value": 32,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.42,
+                    "value": 52,
+                    "derivative": 60
+                  },
+                  {
+                    "location": -0.3,
+                    "value": 65,
+                    "derivative": 50
+                  },
+                  {
+                    "location": -0.1,
+                    "value": 75,
+                    "derivative": 30
+                  },
+                  {
+                    "location": 0.14,
+                    "value": 83,
+                    "derivative": 60
+                  },
+                  {
+                    "location": 0.2,
+                    "value": 104,
+                    "derivative": 420
+                  },
+                  {
+                    "location": 0.27,
+                    "value": 124,
+                    "derivative": 120
+                  },
+                  {
+                    "location": 0.36,
+                    "value": 138,
+                    "derivative": 160
+                  },
+                  {
+                    "location": 0.5,
+                    "value": 148,
+                    "derivative": 30
+                  },
+                  {
+                    "location": 0.8,
+                    "value": 152,
+                    "derivative": 10
+                  }
+                ]
+              },
+              "derivative": 0.0
+            }
+          ]
+        }
+      },
       "argument2": {
-        "type": "minecraft:noise",
-        "noise": "abyssalcraft:abyssal_wasteland/dune",
-        "xz_scale": 1.0,
-        "y_scale": 0.0
+        "type": "minecraft:mul",
+        "argument1": 3.0,
+        "argument2": {
+          "type": "minecraft:noise",
+          "noise": "abyssalcraft:abyssal_wasteland/dune",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        }
       }
     }
   }

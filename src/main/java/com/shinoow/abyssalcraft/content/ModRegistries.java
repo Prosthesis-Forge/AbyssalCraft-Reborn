@@ -54,6 +54,7 @@ import com.shinoow.abyssalcraft.platform.world.content.AddedLoot;
 import com.shinoow.abyssalcraft.platform.world.content.DensityFunctionCompat;
 import com.shinoow.abyssalcraft.platform.world.content.FeatureCompat;
 import com.shinoow.abyssalcraft.platform.world.content.FilterCompat;
+import com.shinoow.abyssalcraft.platform.world.content.RockCompat;
 import com.shinoow.abyssalcraft.platform.world.content.SpreadCompat;
 
 import java.util.List;
@@ -149,6 +150,7 @@ public final class ModRegistries {
         SpreadCompat.PLACEMENTS,
         FilterCompat.MODIFIERS,
         DensityFunctionCompat.FUNCTIONS,
+        RockCompat.RULES,
         FeatureCompat.FEATURES,
         ModSounds.SOUNDS,
         ModParticles.PARTICLES,

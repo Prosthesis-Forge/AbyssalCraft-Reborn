@@ -1,6 +1,5 @@
 package com.shinoow.abyssalcraft.platform.mixin.world;
 
-import com.shinoow.abyssalcraft.content.world.structure.StructurePalette;
 import com.shinoow.abyssalcraft.core.ModInfo;
 import com.shinoow.abyssalcraft.core.config.ComplexConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -22,24 +21,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Tells the pieces of a structure to which structure they belong, and keeps structures out of excluded dimensions. */
+/** Keeps the structures of the mod out of excluded dimensions. */
 @Mixin(StructureStart.class)
 public abstract class StructureStartMixin {
 
     @Shadow @Final private Structure structure;
 
     @Inject(method = "placeInChunk", at = @At("HEAD"), cancellable = true)
-    private void abyssalcraft$begin(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
+    private void abyssalcraft$keepOut(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                                     BoundingBox box, ChunkPos chunk, CallbackInfo callback) {
         ResourceLocation id = RegistryCompat.registry(level, Registries.STRUCTURE).getKey(structure);
         if (id == null || !id.getNamespace().equals(ModInfo.MOD_ID)) return;
         if (ComplexConfig.structureGenerationDimensionBlacklist().contains(ACRef.of(level.getLevel().dimension()))) callback.cancel();
-        else StructurePalette.begin(id.getPath());
-    }
-
-    @Inject(method = "placeInChunk", at = @At("RETURN"))
-    private void abyssalcraft$end(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
-                                  BoundingBox box, ChunkPos chunk, CallbackInfo callback) {
-        StructurePalette.end();
     }
 }

@@ -16,13 +16,17 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 *///?} else {
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
+
+import java.lang.ref.WeakReference;
+import java.util.IdentityHashMap;
+import java.util.Map;
 //?}
 
 //? if <1.21 {
 import com.mojang.serialization.Codec;
 //?}
 
-/** Registers density functions that are computed from nothing but the position. */
+/** Registers density functions: some that are computed from nothing but the position, and one that only passes others on. */
 public final class DensityFunctionCompat {
 
     private DensityFunctionCompat() {}
@@ -44,6 +48,16 @@ public final class DensityFunctionCompat {
     /** Registers a function whose values never leave the range from {@code lowest} to {@code highest}. */
     public static void register(String name, double lowest, double highest, Shape shape) {
         FUNCTIONS.register(name, () -> new Function(shape, lowest, highest).codec/*? if <1.21 {*/.codec()/*?}*/);
+    }
+
+    /**
+     * Registers {@code shared}, which goes around a function that others use more than once. Up to 26.1, the game copies
+     * all functions for every chunk and for every height it is asked for, and it copies a function anew wherever it is
+     * used. A shared one is copied once, and what it caches is computed once. Later versions share by themselves.
+     */
+    public static void registerShared() {
+        //? if <26.4
+        FUNCTIONS.register("shared", () -> Shared.CODEC/*? if <1.21 {*/.codec()/*?}*/);
     }
 
     //? if >=26.4 {
@@ -124,6 +138,66 @@ public final class DensityFunctionCompat {
         @Override
         public KeyDispatchDataCodec<Function> codec() {
             return key;
+        }
+    }
+
+    /** Not a record: a copy is only the same as itself, so the game does not have to compare all that is inside. */
+    private static final class Shared implements DensityFunction {
+        private static final MapCodec<Shared> CODEC =
+            DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").xmap(Shared::new, shared -> shared.function);
+        private static final KeyDispatchDataCodec<Shared> KEY = KeyDispatchDataCodec.of(CODEC);
+        /** What this thread copied last. Chunks are prepared on many threads at once. */
+        private static final ThreadLocal<WeakReference<Copies>> LAST = ThreadLocal.withInitial(() -> new WeakReference<>(null));
+
+        /** The copies that a visitor made. */
+        private record Copies(Visitor visitor, Map<Shared, DensityFunction> made) {}
+
+        private final DensityFunction function;
+
+        private Shared(DensityFunction function) {
+            this.function = function;
+        }
+
+        @Override
+        public DensityFunction mapAll(Visitor visitor) {
+            Copies copies = LAST.get().get();
+            if (copies == null || copies.visitor != visitor) {
+                copies = new Copies(visitor, new IdentityHashMap<>());
+                LAST.set(new WeakReference<>(copies));
+            }
+            DensityFunction copy = copies.made.get(this);
+            if (copy == null) {
+                DensityFunction changed = function.mapAll(visitor);
+                // The game copies the terrain of a chunk twice. What the second time does not change must stay the same.
+                copy = visitor.apply(changed.equals(function) ? this : new Shared(changed));
+                copies.made.put(this, copy);
+            }
+            return copy;
+        }
+
+        @Override
+        public double compute(FunctionContext context) {
+            return function.compute(context);
+        }
+
+        @Override
+        public void fillArray(double[] values, ContextProvider contexts) {
+            function.fillArray(values, contexts);
+        }
+
+        @Override
+        public double minValue() {
+            return function.minValue();
+        }
+
+        @Override
+        public double maxValue() {
+            return function.maxValue();
+        }
+
+        @Override
+        public KeyDispatchDataCodec<Shared> codec() {
+            return KEY;
         }
     }
     //?}

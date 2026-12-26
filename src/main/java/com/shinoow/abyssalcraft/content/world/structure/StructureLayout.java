@@ -30,8 +30,12 @@ public final class StructureLayout {
 
     /** Builds everything at once, for rituals and altars. */
     public static void build(ServerLevel level, BlockPos origin, Consumer<StructureLayout> parts) {
+        build(level, origin, Rotation.NONE, parts);
+    }
+
+    static void build(ServerLevel level, BlockPos origin, Rotation rotation, Consumer<StructureLayout> parts) {
         List<StructurePiece> pieces = new ArrayList<>();
-        parts.accept(new StructureLayout(StructureCompat.templates(level), pieces::add, origin, Rotation.NONE));
+        parts.accept(new StructureLayout(StructureCompat.templates(level), pieces::add, origin, rotation));
         for (StructurePiece piece : pieces) {
             piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(),
                 piece.getBoundingBox(), LevelCompat.chunkPos(origin), origin);
@@ -51,6 +55,11 @@ public final class StructureLayout {
 
     /** Adds a template with its lowest corner at this offset. */
     StructureLayout add(String template, int x, int y, int z, Bedding bedding, int sunkenLayers) {
-        return addAt(origin.offset(new BlockPos(x, y, z).rotate(rotation)), template, rotation, bedding, sunkenLayers);
+        return add(template, x, y, z, Rotation.NONE, bedding, sunkenLayers);
+    }
+
+    /** Adds a template that is turned within the building. The offset is that of the corner that it turns around. */
+    StructureLayout add(String template, int x, int y, int z, Rotation own, Bedding bedding, int sunkenLayers) {
+        return addAt(origin.offset(new BlockPos(x, y, z).rotate(rotation)), template, rotation.getRotated(own), bedding, sunkenLayers);
     }
 }

@@ -63,7 +63,12 @@ public final class BiomeContents {
         features("abyssal_caves", biomes("abyssal_wastelands", "abyssal_desert", "abyssal_plateau", "abyssal_swamp", "coralium_lake"), CAVES,
             "abyssal_cave_stalagmite", "abyssal_cave_stalactite");
         features("abyssal_wasteland_pillars", biomes(WASTELAND), STRUCTURES, "abyssal_wasteland_pillars");
-        features("dreadlands_stalagmites", biomes(DREADLANDS_AND_OCEAN), STRUCTURES, "dreadlands_stalagmite");
+        features("dreadlands_stalagmites", biomes(DREADLANDS_AND_OCEAN), STRUCTURES, "dreadlands_stalagmite", "dreadlands_bone_heap");
+        features("dreadlands_ribs", biomes("dreadlands", "dreadlands_ocean"), STRUCTURES, "dreadlands_ribs");
+        features("dreadlands_rock_arches", biomes(DREADLANDS), ROCKS, "dreadlands_rock_arch");
+        features("dreadlands_pits", biomes("dreadlands", "dreadlands_forest"), LAKES, "dreadlands_muck_pit");
+        features("dreadlands_lava_pools", biomes("dreadlands", "dreadlands_ocean"), LAKES, "dreadlands_lava_pool");
+        features("dreadlands_caves", biomes(DREADLANDS_AND_OCEAN), CAVES, "dreadlands_cave_stalagmite", "dreadlands_cave_stalactite");
         features("shoggoth_monoliths", biomes("omothol"), STRUCTURES, "shoggoth_monolith");
         features("abyssal_wasteland_plants", biomes("abyssal_wastelands", "abyssal_swamp"), PLANTS,
             "patch_luminous_thistle", "patch_wastelands_thorn");
@@ -72,7 +77,7 @@ public final class BiomeContents {
         features("darklands_trees", biomes("darklands"), PLANTS, "darklands_tree_base");
         features("darklands_forest_trees", biomes("darklands_forest"), PLANTS, "darklands_tree_forest");
         features("darklands_sparse_trees", biomes("darklands_plains", "darklands_hills"), PLANTS, "darklands_tree_sparse");
-        features("dreadlands_trees", biomes("dreadlands_forest"), PLANTS, "dreadlands_tree");
+        features("dreadlands_trees", biomes("dreadlands_forest"), PLANTS, "dreadlands_woods", "patch_crimson_roots");
     }
 
     private void creatures() {

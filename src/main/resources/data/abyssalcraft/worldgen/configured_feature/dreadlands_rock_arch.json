@@ -1,0 +1,11 @@
+{
+  "type": "abyssalcraft:rock_arch",
+  "config": {
+    "rock": {
+      "Name": "abyssalcraft:dreadstone"
+    },
+    "vein": {
+      "Name": "abyssalcraft:elysian_stone"
+    }
+  }
+}

@@ -18,6 +18,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -53,15 +56,36 @@ public final class StructureGenerationFixture {
         new Place(ACDimensions.DARK_REALM, "darklands_ruins", 60),
         new Place(ACDimensions.DARK_REALM, "shoggoth_lair", 100));
 
+    /** The columns whose height is asked for in two ways: so many in each direction, and so far apart. */
+    private static final int COLUMNS = 20;
+    private static final int COLUMN_DISTANCE = 107;
+
     private StructureGenerationFixture() {}
 
     public static void run(MinecraftServer server) {
         List<String> problems = new ArrayList<>();
+        PLACES.stream().map(Place::dimension).distinct().forEach(dimension -> checkHeights(server.getLevel(dimension), problems));
         for (Place place : PLACES) check(server.getLevel(place.dimension()), place, problems);
         if (!problems.isEmpty()) {
             throw new IllegalStateException("RR_STRUCTURE_GENERATION_FAIL\n  " + String.join("\n  ", problems));
         }
         System.out.println("RR_STRUCTURE_GENERATION_OK structures=" + PLACES.size());
+    }
+
+    /** Structures ask for heights in a faster way than the game does; both must find the same ground. */
+    private static void checkHeights(ServerLevel level, List<String> problems) {
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        RandomState random = level.getChunkSource().randomState();
+        int wrong = 0;
+        for (int i = 0; i < COLUMNS * COLUMNS; i++) {
+            int x = (i % COLUMNS - COLUMNS / 2) * COLUMN_DISTANCE;
+            int z = (i / COLUMNS - COLUMNS / 2) * COLUMN_DISTANCE;
+            for (Heightmap.Types type : List.of(Heightmap.Types.WORLD_SURFACE_WG, Heightmap.Types.OCEAN_FLOOR_WG)) {
+                if (StructureCompat.height(generator, random, level, x, z, type)
+                    != generator.getFirstOccupiedHeight(x, z, type, level, random)) wrong++;
+            }
+        }
+        if (wrong > 0) problems.add(ACRef.of(level.dimension()).getPath() + ": " + wrong + " heights are wrong");
     }
 
     private static void check(ServerLevel level, Place place, List<String> problems) {

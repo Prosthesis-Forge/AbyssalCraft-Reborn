@@ -16,6 +16,7 @@ public enum StructureKind implements StringRepresentable {
     OMOTHOL_TEMPLE("omothol_temple", OmotholBuildings::findTemple),
     OMOTHOL_TOWER("omothol_tower", OmotholBuildings::findTower),
     OMOTHOL_STORAGE("omothol_storage", OmotholBuildings::findStorage),
+    DREADLANDS_MINE("dreadlands_mine", DreadlandsMine::find),
     CHAGAROTH_LAIR("chagaroth_lair", ChagarothLair::find),
     JZAHAR_TEMPLE("jzahar_temple", JzaharTemple::find);
 

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.platform.dev.client;
 
+import com.shinoow.abyssalcraft.platform.EventBuses;
 import com.shinoow.abyssalcraft.platform.client.Canvas;
 import com.shinoow.abyssalcraft.platform.client.ScreenCompat;
 import net.minecraft.client.Minecraft;
@@ -33,6 +34,14 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.world.level.GameRules;
 //?}
 
+//? if forge {
+import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+//?} else {
+/*import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+*///?}
+
 //? if >=26.4 {
 /*import org.lwjgl.sdl.SDLVideo;
 *///?} else {
@@ -41,6 +50,8 @@ import org.lwjgl.glfw.GLFW;
 
 /** What the development tools need from the client. */
 public final class ClientDevCompat {
+
+    private static final float NO_FOG = 1000.0F;
 
     private ClientDevCompat() {}
 
@@ -87,6 +98,18 @@ public final class ClientDevCompat {
         *///?} else {
         Minecraft.getInstance().options.hideGui = true;
         //?}
+    }
+
+    /** Takes the fog away, so that a large structure is seen whole. */
+    public static void clearFog() {
+        EventBuses.game().addListener(EventPriority.LOWEST, (ViewportEvent.RenderFog event) -> {
+            event.setNearPlaneDistance(NO_FOG);
+            event.setFarPlaneDistance(NO_FOG + 1.0F);
+            //? if <26.1 {
+            // The older events only count when they are cancelled.
+            event.setCanceled(true);
+            //?}
+        });
     }
 
     /** Saves what is on the screen among the screenshots. */

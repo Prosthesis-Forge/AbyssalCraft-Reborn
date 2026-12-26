@@ -58,8 +58,12 @@ final class ShoggothLairs {
     /** Whether the ground does not fall below the entrance above the caves, and rock surrounds the largest of them. */
     private static boolean isCovered(StructureSite site, BlockPos entrance, Rotation rotation, Lair lair) {
         int heart = lair.length * 2 / 3;
-        for (BlockPos offset : List.of(new BlockPos(0, 0, -lair.length / 3), new BlockPos(0, 0, -heart),
-                new BlockPos(0, 0, -lair.length), new BlockPos(lair.halfWidth, 0, -heart), new BlockPos(-lair.halfWidth, 0, -heart))) {
+        List<BlockPos> columns = List.of(new BlockPos(0, 0, -lair.length / 3), new BlockPos(0, 0, -heart),
+            new BlockPos(0, 0, -lair.length), new BlockPos(lair.halfWidth, 0, -heart), new BlockPos(-lair.halfWidth, 0, -heart));
+        for (BlockPos offset : columns) {
+            if (site.fallsAway(entrance, offset.rotate(rotation), 1)) return false;
+        }
+        for (BlockPos offset : columns) {
             BlockPos column = entrance.offset(offset.rotate(rotation));
             BlockPos ground = site.ground(column.getX(), column.getZ());
             if (ground.getY() < entrance.getY() - 1 || !site.isSolid(ground)) return false;

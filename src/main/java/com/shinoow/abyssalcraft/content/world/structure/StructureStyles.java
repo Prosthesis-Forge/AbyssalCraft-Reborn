@@ -36,7 +36,7 @@ final class StructureStyles {
         if (template.startsWith("graveyard/")) return List.of(graveyard(GraveyardTheme.of(template), level, site));
         if (template.startsWith("shoggoth_lair/")) return List.of(lair(level, site));
         if (template.startsWith("chagaroth_lair/")) {
-            return List.of(cracking(BaseBlocks.DREADSTONE_BRICK.get(), BaseBlocks.CRACKED_DREADSTONE_BRICK.get(), 0.4F));
+            return List.of(cracking(BaseBlocks.DREADSTONE_BRICK.get(), BaseBlocks.CRACKED_DREADSTONE_BRICK.get(), 0.15F));
         }
         if (template.startsWith("abyssal_stronghold/") || template.startsWith("abyssal_ruins/")) {
             return List.of(cracking(BaseBlocks.ABYSSAL_STONE_BRICK.get(), BaseBlocks.CRACKED_ABYSSAL_STONE_BRICK.get(), 0.2F));

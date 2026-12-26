@@ -26,6 +26,7 @@ public final class Gallery {
     private static final Map<String, Supplier<List<Picture>>> SHOWS = Map.of(
         "creatures", CreatureGallery::pictures,
         "items", ItemGallery::pictures,
+        "landscapes", LandscapeGallery::pictures,
         "screens", ScreenGallery::pictures,
         "structures", StructureGallery::pictures);
 
@@ -57,7 +58,7 @@ public final class Gallery {
             if (!(ScreenCompat.current() instanceof TitleScreen)) return;
             joined = true;
             minecraft.getWindow().setWindowed(1600, 960);
-            ClientDevCompat.createWorld("gallery", show.equals("structures") ? WorldPresets.NORMAL : WorldPresets.FLAT);
+            ClientDevCompat.createWorld("gallery", show.equals("structures") || show.equals("landscapes") ? WorldPresets.NORMAL : WorldPresets.FLAT);
         }
         if (minecraft.player == null || ++ticks < (pictures == null ? WORLD_START : pictures.get(picture).pause())) return;
         ticks = 0;

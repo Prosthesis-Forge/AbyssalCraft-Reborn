@@ -1,0 +1,13 @@
+{
+  "type": "abyssalcraft:winding_tree",
+  "config": {
+    "species": "dreadwood",
+    "forms": {
+      "weeping": 6,
+      "stooped": 7,
+      "dead": 1,
+      "fallen": 2,
+      "bush": 3
+    }
+  }
+}

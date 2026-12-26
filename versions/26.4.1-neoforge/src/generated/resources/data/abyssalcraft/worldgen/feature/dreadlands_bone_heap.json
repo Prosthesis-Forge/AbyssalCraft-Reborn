@@ -1,0 +1,13 @@
+{
+  "type": "abyssalcraft:bones",
+  "decay": {
+    "id": "abyssalcraft:dreadlands_muck"
+  },
+  "form": "heap",
+  "rock": {
+    "id": "abyssalcraft:dreadstone"
+  },
+  "vein": {
+    "id": "abyssalcraft:elysian_stone"
+  }
+}

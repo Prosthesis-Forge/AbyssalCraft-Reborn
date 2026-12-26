@@ -6,84 +6,356 @@
     }
   },
   "disable_mob_generation": false,
-  "legacy_random_source": false,
+  "legacy_random_source": true,
   "material_rule": {
     "type": "minecraft:sequence",
     "sequence": [
       {
-        "type": "minecraft:sequence",
-        "sequence": [
-          {
+        "type": "abyssalcraft:rock",
+        "bottom": {
+          "reach": -59,
+          "rule": {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:vertical_gradient",
+              "false_at_and_above": {
+                "above_bottom": 5
+              },
+              "random_name": "abyssalcraft:bedrock_floor",
+              "true_at_and_below": {
+                "above_bottom": 0
+              }
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+                "id": "minecraft:bedrock"
+              }
+            }
+          }
+        },
+        "cover": {
+          "reach": 12,
+          "rule": {
             "type": "minecraft:condition",
             "if_true": {
               "type": "minecraft:stone_depth",
-              "add_surface_depth": false,
-              "offset": 0,
+              "add_surface_depth": true,
+              "offset": 1,
               "secondary_depth_range": 0,
               "surface_type": "floor"
             },
             "then_run": {
               "type": "minecraft:condition",
               "if_true": {
-                "type": "minecraft:biome",
-                "biome_is": [
-                  "abyssalcraft:darklands",
-                  "abyssalcraft:dreadlands_forest"
-                ]
+                "type": "minecraft:above_preliminary_surface"
               },
               "then_run": {
-                "type": "minecraft:block",
-                "result_state": {
-                  "id": "abyssalcraft:dreadlands_grass"
-                }
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:biome",
+                      "biome_is": [
+                        "abyssalcraft:dreadlands_forest"
+                      ]
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:stone_depth",
+                            "add_surface_depth": false,
+                            "offset": 0,
+                            "secondary_depth_range": 0,
+                            "surface_type": "floor"
+                          },
+                          "then_run": {
+                            "type": "minecraft:condition",
+                            "if_true": {
+                              "type": "minecraft:not",
+                              "invert": {
+                                "type": "minecraft:steep"
+                              }
+                            },
+                            "then_run": {
+                              "type": "minecraft:sequence",
+                              "sequence": [
+                                {
+                                  "type": "minecraft:condition",
+                                  "if_true": {
+                                    "type": "minecraft:water",
+                                    "add_stone_depth": false,
+                                    "offset": -1,
+                                    "surface_depth_multiplier": 0
+                                  },
+                                  "then_run": {
+                                    "type": "minecraft:block",
+                                    "result_state": {
+                                      "id": "abyssalcraft:dreadlands_grass"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "id": "abyssalcraft:dreadlands_dirt"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:stone_depth",
+                            "add_surface_depth": true,
+                            "offset": 0,
+                            "secondary_depth_range": 0,
+                            "surface_type": "floor"
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "id": "abyssalcraft:dreadlands_dirt"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:biome",
+                      "biome_is": [
+                        "abyssalcraft:darklands"
+                      ]
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:stone_depth",
+                            "add_surface_depth": false,
+                            "offset": 0,
+                            "secondary_depth_range": 0,
+                            "surface_type": "floor"
+                          },
+                          "then_run": {
+                            "type": "minecraft:condition",
+                            "if_true": {
+                              "type": "minecraft:not",
+                              "invert": {
+                                "type": "minecraft:steep"
+                              }
+                            },
+                            "then_run": {
+                              "type": "minecraft:sequence",
+                              "sequence": [
+                                {
+                                  "type": "minecraft:condition",
+                                  "if_true": {
+                                    "type": "minecraft:water",
+                                    "add_stone_depth": false,
+                                    "offset": -1,
+                                    "surface_depth_multiplier": 0
+                                  },
+                                  "then_run": {
+                                    "type": "minecraft:block",
+                                    "result_state": {
+                                      "id": "abyssalcraft:darklands_grass"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "id": "minecraft:dirt"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:stone_depth",
+                            "add_surface_depth": true,
+                            "offset": 0,
+                            "secondary_depth_range": 0,
+                            "surface_type": "floor"
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "id": "minecraft:dirt"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:biome",
+                      "biome_is": [
+                        "abyssalcraft:dreadlands_ocean"
+                      ]
+                    },
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:stone_depth",
+                        "add_surface_depth": true,
+                        "offset": 0,
+                        "secondary_depth_range": 0,
+                        "surface_type": "floor"
+                      },
+                      "then_run": {
+                        "type": "minecraft:block",
+                        "result_state": {
+                          "id": "abyssalcraft:dreadlands_muck"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:biome",
+                      "biome_is": [
+                        "abyssalcraft:dreadlands"
+                      ]
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:stone_depth",
+                            "add_surface_depth": false,
+                            "offset": 0,
+                            "secondary_depth_range": 0,
+                            "surface_type": "floor"
+                          },
+                          "then_run": {
+                            "type": "minecraft:condition",
+                            "if_true": {
+                              "type": "minecraft:noise_threshold",
+                              "max_threshold": -0.28,
+                              "min_threshold": -1.0,
+                              "noise": "minecraft:surface"
+                            },
+                            "then_run": {
+                              "type": "minecraft:block",
+                              "result_state": {
+                                "id": "abyssalcraft:dreadlands_muck"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:stone_depth",
+                            "add_surface_depth": false,
+                            "offset": 0,
+                            "secondary_depth_range": 0,
+                            "surface_type": "floor"
+                          },
+                          "then_run": {
+                            "type": "minecraft:condition",
+                            "if_true": {
+                              "type": "minecraft:noise_threshold",
+                              "max_threshold": 1000000000.0,
+                              "min_threshold": 0.12,
+                              "noise": "minecraft:surface"
+                            },
+                            "then_run": {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:not",
+                                "invert": {
+                                  "type": "minecraft:steep"
+                                }
+                              },
+                              "then_run": {
+                                "type": "minecraft:block",
+                                "result_state": {
+                                  "id": "abyssalcraft:dreadlands_dirt"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             }
+          }
+        },
+        "layers": [
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": -39,
+            "thickness": 3
           },
           {
-            "type": "minecraft:condition",
-            "if_true": {
-              "type": "minecraft:stone_depth",
-              "add_surface_depth": true,
-              "offset": 0,
-              "secondary_depth_range": 0,
-              "surface_type": "floor"
-            },
-            "then_run": {
-              "type": "minecraft:sequence",
-              "sequence": [
-                {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:biome",
-                    "biome_is": [
-                      "abyssalcraft:darklands",
-                      "abyssalcraft:dreadlands_forest"
-                    ]
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "id": "abyssalcraft:dreadlands_dirt"
-                    }
-                  }
-                },
-                {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:biome",
-                    "biome_is": [
-                      "abyssalcraft:dreadlands_ocean"
-                    ]
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "id": "abyssalcraft:dreadlands_muck"
-                    }
-                  }
-                }
-              ]
-            }
+            "block": "abyssalcraft:elysian_stone",
+            "from": -18,
+            "thickness": 2
+          },
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": 9,
+            "thickness": 3
+          },
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": 39,
+            "thickness": 2
+          },
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": 57,
+            "thickness": 4
+          },
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": 84,
+            "thickness": 3
+          },
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": 101,
+            "thickness": 2
+          },
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": 120,
+            "thickness": 5
+          },
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": 147,
+            "thickness": 4
+          },
+          {
+            "block": "abyssalcraft:elysian_stone",
+            "from": 171,
+            "thickness": 2
           }
         ]
       },
@@ -96,13 +368,45 @@
     ]
   },
   "noise": {
-    "height": 256,
-    "min_y": 0
+    "height": 320,
+    "min_y": -64
   },
   "noise_router": {
     "chunk_surface_level": {
       "type": "minecraft:upscale",
-      "input": 0,
+      "input": {
+        "type": "minecraft:find_top_surface",
+        "cell_height": 8,
+        "density": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:mul",
+            "left": 0.05,
+            "right": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:cache",
+                "input": "abyssalcraft:dreadlands/carved_ground"
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": -1,
+                "right": {
+                  "type": "minecraft:gradient",
+                  "axis": "y",
+                  "from_coordinate": -64,
+                  "from_value": -64.0,
+                  "to_coordinate": 256,
+                  "to_value": 256.0
+                }
+              }
+            }
+          },
+          "right": -0.390625
+        },
+        "lower_bound": -64,
+        "upper_bound": 256
+      },
       "x": {
         "cell_size": 16,
         "mode": "interpolate_linear"
@@ -116,98 +420,454 @@
         "mode": "interpolate_linear"
       }
     },
-    "continents": "minecraft:overworld/continents",
+    "continents": "abyssalcraft:dreadlands/land",
     "depth": 0,
-    "erosion": "minecraft:overworld/erosion",
+    "erosion": "abyssalcraft:dreadlands/torn",
     "final_density": {
       "type": "minecraft:add",
       "left": {
-        "type": "minecraft:max",
-        "left": {
+        "type": "minecraft:upscale",
+        "input": {
           "type": "minecraft:min",
           "left": {
-            "type": "minecraft:add",
-            "left": {
-              "type": "minecraft:add",
-              "left": {
-                "type": "minecraft:gradient",
-                "axis": "y",
-                "from_coordinate": 0,
-                "from_value": 4.0,
-                "to_coordinate": 192,
-                "to_value": -5.6
-              },
-              "right": {
-                "type": "minecraft:upscale",
-                "input": "minecraft:overworld/base_3d_noise",
-                "x": {
-                  "cell_size": 4,
-                  "mode": "interpolate_linear"
-                },
-                "y": {
-                  "cell_size": 8,
-                  "mode": "interpolate_linear"
-                },
-                "z": {
-                  "cell_size": 4,
-                  "mode": "interpolate_linear"
-                }
-              }
-            },
+            "type": "minecraft:mul",
+            "left": 0.05,
             "right": {
               "type": "minecraft:add",
               "left": {
-                "type": "minecraft:mul",
-                "left": 1.25,
-                "right": "minecraft:overworld/continents"
+                "type": "minecraft:add",
+                "left": "abyssalcraft:dreadlands/carved_ground",
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": -1,
+                  "right": {
+                    "type": "minecraft:gradient",
+                    "axis": "y",
+                    "from_coordinate": -64,
+                    "from_value": -64.0,
+                    "to_coordinate": 256,
+                    "to_value": 256.0
+                  }
+                }
               },
               "right": {
-                "type": "abyssalcraft:configurable_amplified_offset"
+                "type": "minecraft:range_choice",
+                "input": {
+                  "type": "minecraft:add",
+                  "left": "abyssalcraft:dreadlands/carved_ground",
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": -1,
+                    "right": {
+                      "type": "minecraft:gradient",
+                      "axis": "y",
+                      "from_coordinate": -64,
+                      "from_value": -64.0,
+                      "to_coordinate": 256,
+                      "to_value": 256.0
+                    }
+                  }
+                },
+                "max_exclusive": 44.0,
+                "min_inclusive": -44.0,
+                "when_in_range": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:cache",
+                      "input": {
+                        "type": "minecraft:spline",
+                        "spline": {
+                          "coordinate": "abyssalcraft:dreadlands/land",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.4,
+                              "value": 0.8
+                            },
+                            {
+                              "derivative": 14.545454545454545,
+                              "location": -0.2,
+                              "value": 4.0
+                            },
+                            {
+                              "derivative": 16.96969696969697,
+                              "location": 0.1,
+                              "value": 8.0
+                            },
+                            {
+                              "derivative": 10.37037037037037,
+                              "location": 0.4,
+                              "value": 15.0
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.7,
+                              "value": 17.0
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:noise",
+                      "noise": "abyssalcraft:dreadlands/crag",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.75
+                    }
+                  },
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:cache",
+                      "input": {
+                        "type": "minecraft:spline",
+                        "spline": {
+                          "coordinate": "abyssalcraft:dreadlands/land",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": 0.05,
+                              "value": 0.0
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.4,
+                              "value": 9.0
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:noise",
+                      "noise": "abyssalcraft:dreadlands/spike",
+                      "xz_scale": 0.9,
+                      "y_scale": 0.12
+                    }
+                  }
+                },
+                "when_out_of_range": 0
               }
             }
           },
           "right": {
-            "type": "minecraft:gradient",
-            "axis": "y",
-            "from_coordinate": 160,
-            "from_value": 1.0,
-            "to_coordinate": 224,
-            "to_value": -4.0
+            "type": "minecraft:max",
+            "left": {
+              "type": "minecraft:range_choice",
+              "input": {
+                "type": "minecraft:add",
+                "left": "abyssalcraft:dreadlands/carved_ground",
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": -1,
+                  "right": {
+                    "type": "minecraft:gradient",
+                    "axis": "y",
+                    "from_coordinate": -64,
+                    "from_value": -64.0,
+                    "to_coordinate": 256,
+                    "to_value": 256.0
+                  }
+                }
+              },
+              "max_exclusive": 1000000.0,
+              "min_inclusive": -8.0,
+              "when_in_range": {
+                "type": "minecraft:range_choice",
+                "input": {
+                  "type": "minecraft:add",
+                  "left": "abyssalcraft:dreadlands/carved_ground",
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": -1,
+                    "right": {
+                      "type": "minecraft:gradient",
+                      "axis": "y",
+                      "from_coordinate": -64,
+                      "from_value": -64.0,
+                      "to_coordinate": 256,
+                      "to_value": 256.0
+                    }
+                  }
+                },
+                "max_exclusive": 20.0,
+                "min_inclusive": -8.0,
+                "when_in_range": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:max",
+                      "left": {
+                        "type": "minecraft:abs",
+                        "input": {
+                          "type": "minecraft:noise",
+                          "noise": "abyssalcraft:dreadlands/tunnel_a",
+                          "xz_scale": 1.5,
+                          "y_scale": 2.0
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:abs",
+                        "input": {
+                          "type": "minecraft:noise",
+                          "noise": "abyssalcraft:dreadlands/tunnel_b",
+                          "xz_scale": 1.5,
+                          "y_scale": 2.0
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": -1,
+                      "right": {
+                        "type": "minecraft:cache",
+                        "input": {
+                          "type": "minecraft:spline",
+                          "spline": {
+                            "coordinate": {
+                              "type": "minecraft:noise",
+                              "noise": "abyssalcraft:dreadlands/tunnel_width",
+                              "xz_scale": 1.0,
+                              "y_scale": 0.0
+                            },
+                            "points": [
+                              {
+                                "derivative": 0.0,
+                                "location": -0.5,
+                                "value": 0.03
+                              },
+                              {
+                                "derivative": 0.11916666666666666,
+                                "location": 0.0,
+                                "value": 0.085
+                              },
+                              {
+                                "derivative": 0.0,
+                                "location": 0.5,
+                                "value": 0.15
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "right": 0.035
+                },
+                "when_out_of_range": {
+                  "type": "minecraft:min",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:max",
+                      "left": {
+                        "type": "minecraft:abs",
+                        "input": {
+                          "type": "minecraft:noise",
+                          "noise": "abyssalcraft:dreadlands/tunnel_a",
+                          "xz_scale": 1.5,
+                          "y_scale": 2.0
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:abs",
+                        "input": {
+                          "type": "minecraft:noise",
+                          "noise": "abyssalcraft:dreadlands/tunnel_b",
+                          "xz_scale": 1.5,
+                          "y_scale": 2.0
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": -1,
+                      "right": {
+                        "type": "minecraft:cache",
+                        "input": {
+                          "type": "minecraft:spline",
+                          "spline": {
+                            "coordinate": {
+                              "type": "minecraft:noise",
+                              "noise": "abyssalcraft:dreadlands/tunnel_width",
+                              "xz_scale": 1.0,
+                              "y_scale": 0.0
+                            },
+                            "points": [
+                              {
+                                "derivative": 0.0,
+                                "location": -0.5,
+                                "value": 0.03
+                              },
+                              {
+                                "derivative": 0.11916666666666666,
+                                "location": 0.0,
+                                "value": 0.085
+                              },
+                              {
+                                "derivative": 0.0,
+                                "location": 0.5,
+                                "value": 0.15
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "right": {
+                    "type": "minecraft:range_choice",
+                    "input": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:add",
+                        "left": 0.27,
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": -1.0,
+                          "right": {
+                            "type": "minecraft:noise",
+                            "noise": "abyssalcraft:dreadlands/cavern",
+                            "xz_scale": 0.9,
+                            "y_scale": 1.2
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:gradient",
+                        "axis": "y",
+                        "from_coordinate": -53,
+                        "from_value": 0.7,
+                        "to_coordinate": -28,
+                        "to_value": 0.0
+                      }
+                    },
+                    "max_exclusive": 0.1,
+                    "min_inclusive": -1000000.0,
+                    "when_in_range": {
+                      "type": "minecraft:max",
+                      "left": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:add",
+                          "left": 0.27,
+                          "right": {
+                            "type": "minecraft:mul",
+                            "left": -1.0,
+                            "right": {
+                              "type": "minecraft:noise",
+                              "noise": "abyssalcraft:dreadlands/cavern",
+                              "xz_scale": 0.9,
+                              "y_scale": 1.2
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": -53,
+                          "from_value": 0.7,
+                          "to_coordinate": -28,
+                          "to_value": 0.0
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "abyssalcraft:dreadlands/cave_pillar",
+                          "xz_scale": 1.0,
+                          "y_scale": 0.12
+                        },
+                        "right": -0.45
+                      }
+                    },
+                    "when_out_of_range": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:add",
+                        "left": 0.27,
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": -1.0,
+                          "right": {
+                            "type": "minecraft:noise",
+                            "noise": "abyssalcraft:dreadlands/cavern",
+                            "xz_scale": 0.9,
+                            "y_scale": 1.2
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:gradient",
+                        "axis": "y",
+                        "from_coordinate": -53,
+                        "from_value": 0.7,
+                        "to_coordinate": -28,
+                        "to_value": 0.0
+                      }
+                    }
+                  }
+                }
+              },
+              "when_out_of_range": 1.0
+            },
+            "right": {
+              "type": "minecraft:gradient",
+              "axis": "y",
+              "from_coordinate": -61,
+              "from_value": 0.3,
+              "to_coordinate": -55,
+              "to_value": -3.0
+            }
           }
         },
-        "right": {
-          "type": "minecraft:gradient",
-          "axis": "y",
-          "from_coordinate": 55,
-          "from_value": 1.0,
-          "to_coordinate": 64,
-          "to_value": -64.0
+        "x": {
+          "cell_size": 8,
+          "mode": "interpolate_linear"
+        },
+        "y": {
+          "cell_size": 8,
+          "mode": "interpolate_linear"
+        },
+        "z": {
+          "cell_size": 8,
+          "mode": "interpolate_linear"
         }
       },
       "right": {
         "type": "minecraft:beardifier"
       }
     },
-    "ridges": "minecraft:overworld/ridges",
+    "ridges": 0,
     "temperature": {
-      "type": "minecraft:noise",
-      "noise": "minecraft:temperature",
-      "shift_x": "minecraft:shift_x",
-      "shift_y": 0.0,
-      "shift_z": "minecraft:shift_z",
-      "xz_scale": 0.25,
-      "y_scale": 0.0
+      "type": "minecraft:cache",
+      "input": {
+        "type": "minecraft:noise",
+        "noise": "minecraft:temperature",
+        "shift_x": "minecraft:shift_x",
+        "shift_y": 0.0,
+        "shift_z": "minecraft:shift_z",
+        "xz_scale": 0.25,
+        "y_scale": 0.0
+      }
     },
     "vegetation": {
-      "type": "minecraft:noise",
-      "noise": "minecraft:vegetation",
-      "shift_x": "minecraft:shift_x",
-      "shift_y": 0.0,
-      "shift_z": "minecraft:shift_z",
-      "xz_scale": 0.25,
-      "y_scale": 0.0
+      "type": "minecraft:cache",
+      "input": {
+        "type": "minecraft:noise",
+        "noise": "minecraft:vegetation",
+        "shift_x": "minecraft:shift_x",
+        "shift_y": 0.0,
+        "shift_z": "minecraft:shift_z",
+        "xz_scale": 0.35,
+        "y_scale": 0.0
+      }
     }
   },
-  "sea_level": 33,
+  "sea_level": -12,
   "spawn_target": []
 }

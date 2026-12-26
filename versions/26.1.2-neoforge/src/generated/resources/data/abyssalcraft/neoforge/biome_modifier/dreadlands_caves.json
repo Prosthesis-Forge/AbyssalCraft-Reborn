@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "abyssalcraft:dreadlands",
+    "abyssalcraft:dreadlands_forest",
+    "abyssalcraft:dreadlands_mountains",
+    "abyssalcraft:dreadlands_ocean"
+  ],
+  "features": [
+    "abyssalcraft:dreadlands_cave_stalagmite",
+    "abyssalcraft:dreadlands_cave_stalactite"
+  ],
+  "step": "underground_decoration"
+}

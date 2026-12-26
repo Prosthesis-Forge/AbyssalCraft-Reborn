@@ -1,9 +1,12 @@
 {
-  "type": "abyssalcraft:spire",
+  "type": "abyssalcraft:bones",
+  "decay": {
+    "id": "abyssalcraft:dreadlands_muck"
+  },
+  "form": "horns",
   "rock": {
     "id": "abyssalcraft:dreadstone"
   },
-  "tallest": 18,
   "vein": {
     "id": "abyssalcraft:elysian_stone"
   }

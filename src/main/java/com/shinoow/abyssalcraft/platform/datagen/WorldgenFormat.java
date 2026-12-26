@@ -186,6 +186,9 @@ final class WorldgenFormat {
                 rename(function, "from_y", "from_coordinate");
                 rename(function, "to_y", "to_coordinate");
             }
+            case "abyssalcraft:shared" -> {
+                return function.get("input");
+            }
             case "minecraft:interpolated" -> {
                 return upscale(function.get("input"), width, height);
             }

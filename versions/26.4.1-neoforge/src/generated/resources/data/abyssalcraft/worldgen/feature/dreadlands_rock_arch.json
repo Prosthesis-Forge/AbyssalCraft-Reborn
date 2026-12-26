@@ -1,0 +1,9 @@
+{
+  "type": "abyssalcraft:rock_arch",
+  "rock": {
+    "id": "abyssalcraft:dreadstone"
+  },
+  "vein": {
+    "id": "abyssalcraft:elysian_stone"
+  }
+}

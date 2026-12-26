@@ -135,7 +135,7 @@ public final class WorldgenPerformanceSampler {
         int maximumAllowedSurface = "AW".equals(dimName) ? 160 : 192;
         boolean terrainPassed = minimumSurface > LevelCompat.bottom(level)
             && maximumSurface < maximumAllowedSurface
-            && (!"DL".equals(dimName) || minimumSurface >= 56 && floorAir == 0);
+            && (!"DL".equals(dimName) || minimumSurface >= level.getChunkSource().getGenerator().getSeaLevel() && floorAir == 0);
         boolean correct = warnings == 0 && sorted.length == route.length && terrainPassed;
         boolean fastEnough = p50Ms <= MAX_P50_MS && p95Ms <= MAX_P95_MS;
         String routeMs = latencies.stream()

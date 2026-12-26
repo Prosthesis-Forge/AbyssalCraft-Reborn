@@ -1,14 +1,14 @@
 {
   "type": "minecraft:canyon",
   "config": {
-    "probability": 0.02,
+    "probability": 0.01,
     "y": {
       "type": "minecraft:uniform",
-      "min_inclusive": { "absolute": 10 },
+      "min_inclusive": { "absolute": -10 },
       "max_inclusive": { "absolute": 67 }
     },
     "yScale": 3.0,
-    "lava_level": { "absolute": 32 },
+    "lava_level": { "absolute": -13 },
     "replaceable": "#minecraft:overworld_carver_replaceables",
     "vertical_rotation": 0.0,
     "shape": {

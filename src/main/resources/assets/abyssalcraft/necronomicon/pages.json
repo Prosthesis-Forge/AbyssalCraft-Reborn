@@ -160,6 +160,8 @@
   {"id": "dread_plague_info_1", "category": "information", "book": 2, "text": "necronomicon.text.dreadplague.1", "research": "dread_plague"},
   {"id": "dread_plague_info_2", "category": "information", "book": 2, "text": "necronomicon.text.dreadplague.2", "recipe": "dread_antidote", "research": "dread_plague"},
   {"id": "information_dreadlands", "category": "information", "book": 2, "text": "necronomicon.text.dreadlands"},
+  {"id": "dreadlands_wound", "category": "information", "book": 2, "text": "necronomicon.text.dreadlands.wound"},
+  {"id": "dreadlands_mine", "category": "structure", "book": 2, "text": "necronomicon.text.structure.dreadlands_mine"},
   {"id": "lair_of_chagaroth_1", "category": "structure", "book": 2, "text": "necronomicon.text.structure.lair_of_chagaroth", "image": "textures/gui/necronomicon/structures/lair_entrance.png"},
   {"id": "biome_dreadlands", "category": "information", "book": 2, "text": "necronomicon.text.biome.dreadlands", "image": "textures/gui/necronomicon/biomes/dreadlands.png"},
   {"id": "biome_dreadlands_mountains", "category": "information", "book": 2, "text": "necronomicon.text.biome.dreadlands_mountains", "image": "textures/gui/necronomicon/biomes/dreadlands_mountains.png"},

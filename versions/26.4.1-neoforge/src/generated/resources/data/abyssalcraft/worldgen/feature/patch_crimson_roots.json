@@ -1,0 +1,22 @@
+{
+  "type": "abyssalcraft:patch",
+  "plants": [
+    {
+      "id": "minecraft:crimson_roots"
+    },
+    {
+      "id": "minecraft:crimson_roots"
+    },
+    {
+      "id": "minecraft:crimson_roots"
+    },
+    {
+      "id": "minecraft:crimson_roots"
+    },
+    {
+      "id": "minecraft:crimson_fungus"
+    }
+  ],
+  "spread": 3,
+  "tries": 20
+}

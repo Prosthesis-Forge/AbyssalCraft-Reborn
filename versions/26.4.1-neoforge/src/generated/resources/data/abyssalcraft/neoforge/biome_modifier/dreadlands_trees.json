@@ -4,7 +4,8 @@
     "abyssalcraft:dreadlands_forest"
   ],
   "features": [
-    "abyssalcraft:dreadlands_tree"
+    "abyssalcraft:dreadlands_woods",
+    "abyssalcraft:patch_crimson_roots"
   ],
   "step": "vegetal_decoration"
 }

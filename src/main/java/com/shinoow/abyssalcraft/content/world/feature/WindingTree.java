@@ -40,6 +40,8 @@ public final class WindingTree {
     public enum Species implements StringRepresentable {
         DARKLANDS_OAK(BaseBlocks.DARKLANDS_OAK_LOG, BaseBlocks.DARKLANDS_OAK_LEAVES,
             List.of(() -> Blocks.DIRT, DecoBlocks.DARKLANDS_GRASS, () -> Blocks.GRASS_BLOCK)),
+        /** The dread plague bends these trees and lets their crowns hang to the ground. */
+        DREADWOOD(BaseBlocks.DREADWOOD_LOG, BaseBlocks.DREADWOOD_LEAVES, List.of(DecoBlocks.DREADLANDS_GRASS, DecoBlocks.DREADLANDS_DIRT)),
         /** What is left of the trees that grew at the shores of the Abyssal Wasteland. */
         DEAD_TREE(BaseBlocks.DEAD_TREE_LOG, null, List.of(DecoBlocks.ABYSSAL_SAND, DecoBlocks.FUSED_ABYSSAL_SAND));
 
@@ -72,6 +74,10 @@ public final class WindingTree {
         /** A thick trunk with long boughs. */
         OLD,
         COMMON,
+        /** A tall tree whose boughs climb, bend over and sink, with curtains of leaves. */
+        WEEPING,
+        /** A small tree whose trunk bends over to one side. */
+        STOOPED,
         /** An old tree without leaves. */
         DEAD,
         /** A trunk that broke off, with a bough or two. */
@@ -129,6 +135,8 @@ public final class WindingTree {
         switch (form) {
             case OLD -> tree.old(true);
             case COMMON -> tree.common();
+            case WEEPING -> tree.weeping();
+            case STOOPED -> tree.stooped();
             case DEAD -> tree.old(false);
             case SNAG -> tree.snag();
             case FALLEN -> tree.fallen();
@@ -194,6 +202,65 @@ public final class WindingTree {
             cushion(bough(new Tip(x * part, y, z * part, angle), 0.5D, 0.1D, 2 + random.nextInt(2)), between(1.7D, 2.3D), 1.3D, 0.15F);
         }
         cushion(new Tip(x, height + 0.2D, z, 0.0D), between(2.0D, 2.6D), 1.6D, 0.1F);
+    }
+
+    private void weeping() {
+        int height = 7 + random.nextInt(4);
+        double x = 0.0D;
+        double z = 0.0D;
+        double lean = between(0.0D, FULL_TURN);
+        for (int y = -1; y <= height; y++) {
+            log(at(x, y, z), Direction.Axis.Y);
+            if (y > 0) {
+                double aside = Math.sin(y * 1.1D) * 0.55D;
+                x += Math.cos(lean) * aside;
+                z += Math.sin(lean) * aside;
+                lean += between(-0.35D, 0.35D);
+            }
+            BlockPos pos = at(x, y, z);
+            log(pos, Direction.Axis.Y);
+            if (y > height / 3) continue;
+            log(pos.east(), Direction.Axis.Y);
+            if (y == height / 3) continue;
+            log(pos.south(), Direction.Axis.Y);
+            log(pos.east().south(), Direction.Axis.Y);
+        }
+        roots(5, 2.6D);
+        int boughs = 5 + random.nextInt(3);
+        double angle = between(0.0D, FULL_TURN);
+        for (int index = 0; index < boughs; index++) {
+            angle += FULL_TURN / boughs + between(-0.3D, 0.3D);
+            double part = 0.6D + 0.4D * index / (boughs - 1);
+            drooping(new Tip(x * part, height * part, z * part, angle), between(0.6D, 0.9D), 0.3D, 6 + random.nextInt(2), 4.5D);
+        }
+        cushion(new Tip(x, height + 0.4D, z, 0.0D), 2.3D, 1.3D, 0.3F);
+    }
+
+    private void stooped() {
+        for (int y = -1; y <= 0; y++) log(new BlockPos(0, y, 0), Direction.Axis.Y);
+        Tip top = bough(new Tip(0.0D, 0.0D, 0.0D, between(0.0D, FULL_TURN)), 0.93D, 0.0D, 3 + random.nextInt(2));
+        drooping(top, 0.8D, 0.32D, 5 + random.nextInt(2), 3.2D);
+        if (random.nextBoolean()) drooping(new Tip(top.x, top.y, top.z, top.angle + 2.6D), 0.5D, 0.4D, 3, 2.6D);
+        cushion(new Tip(top.x, top.y + 1.0D, top.z, 0.0D), 1.8D, 1.1D, 0.3F);
+        roots(3, 1.3D);
+    }
+
+    /** A bough that climbs, bends over and sinks. Leaves hang from it like a curtain that is {@code longest} at most. */
+    private void drooping(Tip from, double rise, double sink, int length, double longest) {
+        Tip tip = from;
+        for (int step = 0; step < length; step++) {
+            tip = bough(tip, Math.max(-0.95D, rise - sink * step), 0.0D, 1);
+            if (step == 0) continue;
+            BlockPos top = at(tip.x, tip.y, tip.z);
+            for (int x = -1; x <= 1; x++) {
+                for (int z = -1; z <= 1; z++) {
+                    boolean middle = x == 0 && z == 0;
+                    if (!middle && random.nextInt(3) != 0) continue;
+                    int hanging = middle ? 1 + (int) between(longest * 0.4D, longest) : (int) between(0.0D, longest * 0.8D);
+                    for (int below = middle ? -1 : 0; below <= hanging; below++) crown.add(top.offset(x, -below, z));
+                }
+            }
+        }
     }
 
     private void snag() {

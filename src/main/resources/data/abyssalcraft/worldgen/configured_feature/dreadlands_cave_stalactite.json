@@ -1,0 +1,13 @@
+{
+  "type": "abyssalcraft:spire",
+  "config": {
+    "rock": {
+      "Name": "abyssalcraft:dreadstone"
+    },
+    "vein": {
+      "Name": "abyssalcraft:elysian_stone"
+    },
+    "tallest": 8,
+    "hanging": true
+  }
+}

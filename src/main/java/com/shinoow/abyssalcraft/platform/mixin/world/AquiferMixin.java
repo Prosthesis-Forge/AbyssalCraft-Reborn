@@ -26,6 +26,8 @@ public abstract class AquiferMixin {
     //? if <26.1 {
     @Unique private static final int CELL_WIDTH = 16;
     @Unique private static final int CELL_HEIGHT = 12;
+    /** Blocks this near to the lower side of a cell look at the cell before it. */
+    @Unique private static final int CELL_BORDER = 5;
     @Unique private static final int QUART = 4;
     /** Lakes keep this far below the estimated surface or above it. */
     @Unique private static final int SURFACE_MARGIN = 8;
@@ -41,28 +43,52 @@ public abstract class AquiferMixin {
     @Shadow protected boolean shouldScheduleFluidUpdate;
 
     @Unique private int abyssalcraft$asked;
-    @Unique private int abyssalcraft$highestCell = Integer.MAX_VALUE;
+    /** For every place on the grid of cells, the highest block that is near enough to a cell which may hold a lake. */
+    @Unique private int[] abyssalcraft$highest;
 
     @Inject(method = "computeSubstance", at = @At("HEAD"), cancellable = true)
     private void abyssalcraft$skipSky(DensityFunction.FunctionContext context, double density, CallbackInfoReturnable<BlockState> callback) {
         if (density > 0.0D) return;
         if (abyssalcraft$asked < COLUMN) {
             if (++abyssalcraft$asked < COLUMN) return;
-            abyssalcraft$highestCell = abyssalcraft$findHighestCell();
+            abyssalcraft$highest = abyssalcraft$findHighest();
         }
+        int x = context.blockX();
         int y = context.blockY();
-        if (y <= abyssalcraft$highestCell) return;
+        int z = context.blockZ();
+        int cellX = Math.floorDiv(x - CELL_BORDER, CELL_WIDTH) - minGridX;
+        int cellZ = Math.floorDiv(z - CELL_BORDER, CELL_WIDTH) - minGridZ;
+        if (y <= abyssalcraft$highest[cellX * gridSizeZ + cellZ]) return;
         shouldScheduleFluidUpdate = false;
-        callback.setReturnValue(globalFluidPicker.computeFluid(context.blockX(), y, context.blockZ()).at(y));
+        callback.setReturnValue(globalFluidPicker.computeFluid(x, y, z).at(y));
     }
 
-    /** The highest block that is near enough to a cell which may hold a lake. */
     @Unique
-    private int abyssalcraft$findHighestCell() {
+    private int[] abyssalcraft$findHighest() {
+        int[] cells = new int[gridSizeX * gridSizeZ];
+        for (int x = 0; x < gridSizeX; x++) {
+            for (int z = 0; z < gridSizeZ; z++) cells[x * gridSizeZ + z] = abyssalcraft$highestNear(minGridX + x, minGridZ + z);
+        }
+        // A block looks at the cell where it is and at the next one in both directions.
+        int[] highest = new int[cells.length];
+        for (int x = 0; x < gridSizeX; x++) {
+            int nextX = Math.min(x + 1, gridSizeX - 1);
+            for (int z = 0; z < gridSizeZ; z++) {
+                int nextZ = Math.min(z + 1, gridSizeZ - 1);
+                highest[x * gridSizeZ + z] = Math.max(
+                    Math.max(cells[x * gridSizeZ + z], cells[x * gridSizeZ + nextZ]),
+                    Math.max(cells[nextX * gridSizeZ + z], cells[nextX * gridSizeZ + nextZ]));
+            }
+        }
+        return highest;
+    }
+
+    @Unique
+    private int abyssalcraft$highestNear(int cellX, int cellZ) {
         int highest = Integer.MIN_VALUE;
-        for (int x = 0; x < gridSizeX * CELL_WIDTH; x += QUART) {
-            for (int z = 0; z < gridSizeZ * CELL_WIDTH; z += QUART) {
-                highest = Math.max(highest, noiseChunk.preliminarySurfaceLevel(minGridX * CELL_WIDTH + x, minGridZ * CELL_WIDTH + z));
+        for (int x = 0; x < CELL_WIDTH; x += QUART) {
+            for (int z = 0; z < CELL_WIDTH; z += QUART) {
+                highest = Math.max(highest, noiseChunk.preliminarySurfaceLevel(cellX * CELL_WIDTH + x, cellZ * CELL_WIDTH + z));
             }
         }
         // Without any ground, the estimate is the largest number there is.
