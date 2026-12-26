@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.client;
 
 import com.shinoow.abyssalcraft.content.building.DecoBlocks;
 import com.shinoow.abyssalcraft.content.creature.client.StarSpawnTentacles;
+import com.shinoow.abyssalcraft.content.creature.client.VanillaLooks;
 import com.shinoow.abyssalcraft.content.energy.EnergyBlocks;
 import com.shinoow.abyssalcraft.content.energy.client.EnergyContainerScreen;
 import com.shinoow.abyssalcraft.content.energy.client.EnergyDepositionerScreen;
@@ -76,6 +77,7 @@ public final class AbyssalCraftClient {
         ClientHooksCompat.queueClientTick(ClientRitualEffects::tick);
         ClientHooksCompat.queueWorldDrawing(Beams::draw);
         EntityRendererCompat.queueOnPlayerHeads(StarSpawnTentacles::draw);
+        VanillaLooks.queueVeils();
         DepthsArmorShell.register();
         DarkRealmSmoke.register();
         HiddenNames.register();

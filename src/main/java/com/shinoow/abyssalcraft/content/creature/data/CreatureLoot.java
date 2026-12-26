@@ -52,13 +52,13 @@ public final class CreatureLoot {
 
     private void antimatter() {
         drops("antiabyssalzombie", some("anti_plagued_flesh", 0, 2));
-        drops("antibat");
+        drops("antibat", some("minecraft:gunpowder", 0, 1));
         drops("antichicken", some("minecraft:feather", 0, 2), oneAndLooting("anti_chicken"));
         drops("anticow", some("minecraft:leather", 0, 2), some("anti_beef", 1, 3));
         drops("anticreeper", some("minecraft:gunpowder", 0, 2));
         drops("antighoul", some("anti_ghoul_flesh", 0, 2), some("rotten_anti_flesh_on_a_bone", 0, 1));
         drops("antipig", some("anti_pork", 1, 3));
-        drops("antiplayer");
+        drops("antiplayer", some("rotten_anti_flesh", 1, 2), some("anti_bone", 0, 2));
         drops("antiskeleton", some("minecraft:arrow", 0, 2), some("anti_bone", 0, 2));
         drops("antispider", some("minecraft:string", 0, 2),
             Loot.when(some("anti_spider_eye", -1, 1), Loot.killedByPlayer()));
@@ -72,7 +72,8 @@ public final class CreatureLoot {
         for (String creature : new String[] {"dreadguard", "greaterdreadspawn", "lesserdreadbeast"}) {
             drops(creature, some("dreaded_shard_of_abyssalnite", 0, 2));
         }
-        drops("chagarothfist");
+        drops("chagarothfist", some("dread_fragment", 2, 4), some("dreaded_shard_of_abyssalnite", 0, 2),
+            rare(one("dreadium_ingot")));
         drops("abyssalnite_golem", Loot.when(some("chunk_of_abyssalnite", 0, 2), Loot.killedByPlayer()));
         drops("dreaded_abyssalnite_golem", Loot.when(some("dreaded_chunk_of_abyssalnite", 0, 2), Loot.killedByPlayer()));
     }
@@ -87,7 +88,8 @@ public final class CreatureLoot {
         drops("shadowcreature", some("shadow_fragment", 1, 3));
         drops("shadowmonster", some("shadow_shard", 0, 2));
         drops("shadowbeast", some("shadow_gem", 0, 2));
-        drops("shuboffspring");
+        drops("shuboffspring", some("minecraft:stick", 1, 3), some("shadow_fragment", 1, 3), some("shadow_shard", 0, 2),
+            rare(one("shadow_gem")));
     }
 
     private void animals() {

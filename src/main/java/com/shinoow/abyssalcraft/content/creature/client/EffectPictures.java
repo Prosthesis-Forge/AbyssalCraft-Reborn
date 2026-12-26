@@ -6,6 +6,7 @@ import com.mojang.math.Axis;
 import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.content.creature.misc.Omen;
 import com.shinoow.abyssalcraft.content.creature.misc.PrimedODB;
 import com.shinoow.abyssalcraft.content.creature.projectile.ProjectileEntities;
 import com.shinoow.abyssalcraft.core.client.ClientColors;
@@ -33,10 +34,12 @@ import java.util.function.Supplier;
 public final class EffectPictures {
 
     private static final ResourceLocation BLACK_HOLE = ACRef.id("textures/model/black_hole.png");
+    private static final ResourceLocation OMEN = ACRef.id("textures/model/omen.png");
     private static final ResourceLocation PORTAL = ACRef.id("textures/model/portal.png");
     /** Large effects grow to their full size within this many ticks. */
     private static final float APPEARING = 30.0F;
     private static final float TENTACLE_SCALE = 2.4F;
+    private static final float ABOVE_GROUND = 0.04F;
     /** The width in blocks of a black hole with its disc. */
     private static final float BLACK_HOLE_SIZE = 6.0F;
 
@@ -45,6 +48,7 @@ public final class EffectPictures {
     public static void register(EntityRendererCompat.Renderers renderers) {
         renderers.picture(MiscEntities.BLACK_HOLE.get(), 0.0F, EffectPictures::blackHole);
         renderers.picture(MiscEntities.IMPLOSION.get(), 0.0F, EffectPictures::implosion);
+        renderers.picture(MiscEntities.OMEN.get(), 0.0F, EffectPictures::omen);
         renderers.picture(MiscEntities.PORTAL.get(), 0.0F, EffectPictures::portal);
         renderers.picture(MiscEntities.SINGLE_PORTAL.get(), 0.0F, EffectPictures::portal);
         renderers.picture(MiscEntities.POWERSTONE_TRACKER.get(), 0.0F, flat("powerstone_tracker", 0.5F));
@@ -120,6 +124,21 @@ public final class EffectPictures {
         breathe(canvas.pose(), age, 4.0F * size, 1.0F);
         canvas.pose().mulPose(Axis.ZP.rotationDegrees(age * 2.0F));
         canvas.picture(BLACK_HOLE, canvas.light(), WorldCanvas.WHITE);
+    }
+
+    /** An area on the ground, or without shaders a ring in which a second one grows. */
+    private static void omen(Omen omen, float partialTick, WorldCanvas canvas) {
+        float filled = omen.filled(partialTick);
+        canvas.pose().translate(0.0F, ABOVE_GROUND, 0.0F);
+        if (canvas.ground(ShaderCompat.OMEN, Math.round(filled * 255.0F) << 24 | omen.color(), omen.radius(), squares ->
+            omen.tiles().forEach(tile -> squares.add(tile.west(), tile.north(), tile.east(), tile.south(), tile.height())))) return;
+        canvas.pose().mulPose(Axis.XP.rotationDegrees(-90.0F));
+        for (float size : new float[] {1.0F, filled}) {
+            canvas.pose().pushPose();
+            canvas.pose().scale(omen.radius() * 2.0F * size, omen.radius() * 2.0F * size, 1.0F);
+            canvas.picture(OMEN, WorldCanvas.FULL_LIGHT, 0xFF000000 | omen.color());
+            canvas.pose().popPose();
+        }
     }
 
     /** A small black hole, or without shaders three crossed pictures that turn around each other. */

@@ -2,6 +2,7 @@ package com.shinoow.abyssalcraft.dev.client;
 
 import com.shinoow.abyssalcraft.content.creature.misc.DimensionPortal;
 import com.shinoow.abyssalcraft.content.creature.misc.MiscEntities;
+import com.shinoow.abyssalcraft.content.creature.misc.Omen;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.core.world.ACDimensions;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** The skies of the dimensions in every direction, the portals to them and a black hole, drawn by shaders and without them. */
+/** The skies of the dimensions in every direction, the portals to them, a black hole and signs on the ground, drawn by shaders and without them. */
 final class EffectGallery {
 
     private static final List<ResourceKey<Level>> DIMENSIONS =
@@ -28,6 +29,8 @@ final class EffectGallery {
     private static final int TRAVEL = 300;
     private static final int TURN = 30;
     private static final int GROW = 80;
+    private static final int WINDING_UP = 60;
+    private static final int[] OMEN_COLORS = {0xB79CF2, 0xE0561E, 0x35D0A0};
     /** What happens in a sky three times a day is at its height at this time. */
     private static final long SIGHT = 8000L;
     private static final BlockPos PLACE = new BlockPos(72, 0, 72);
@@ -66,6 +69,8 @@ final class EffectGallery {
             at(TRAVEL, player -> look(player, Level.OVERWORLD, 0.0F, 0.0F)), at(GROW, EffectGallery::openPortals), () -> {})));
         pictures.add(new Gallery.Picture("black_hole" + suffix, GROW, List.of(
             at(TRAVEL, player -> look(player, ACDimensions.OMOTHOL, 0.0F, 0.0F)), () -> {}, at(GROW, EffectGallery::openBlackHole), () -> {})));
+        pictures.add(new Gallery.Picture("omens" + suffix, WINDING_UP, List.of(
+            at(TRAVEL, player -> look(player, Level.OVERWORLD, 0.0F, 35.0F)), () -> {}, () -> {}, at(WINDING_UP, EffectGallery::mark), () -> {})));
     }
 
     private static Gallery.Picture picture(String name, int pause, Consumer<ServerPlayer> step) {
@@ -97,6 +102,14 @@ final class EffectGallery {
         BlockPos middle = player.blockPosition().south(DISTANCE);
         for (int index = 0; index < destinations.size(); index++) {
             DimensionPortal.open(MiscEntities.PORTAL.get(), level, middle.east((destinations.size() / 2 - index) * GAP), destinations.get(index));
+        }
+    }
+
+    /** Three signs on the ground that are filled to different degrees. */
+    private static void mark(ServerPlayer player) {
+        for (int index = 0; index < 3; index++) {
+            Omen.mark((ServerLevel) player.level(), player.position().add((index - 1) * GAP * -1.5D, 0.0D, GAP * 1.5D), 1.5D + index * 0.5D,
+                WINDING_UP * (index + 3), OMEN_COLORS[index]);
         }
     }
 

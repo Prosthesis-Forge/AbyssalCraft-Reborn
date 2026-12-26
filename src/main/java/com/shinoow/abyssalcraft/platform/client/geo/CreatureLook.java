@@ -47,6 +47,9 @@ public final class CreatureLook<T extends LivingEntity & GeoEntity> {
     /** The skin vanishes along the opacity of a mask while the progress goes from 0 to 1. */
     record Dissolve<T>(ResourceLocation mask, Measure<T> progress) {}
 
+    /** A shader program that draws the skin. The strength is handed to it, from 0 to 1. */
+    record Shader<T>(String program, Measure<? super T> strength) {}
+
     /** Puts the whole model in its place, starting at the feet of the creature. */
     @FunctionalInterface
     public interface Placement<T> {
@@ -60,6 +63,8 @@ public final class CreatureLook<T extends LivingEntity & GeoEntity> {
     Measure<? super T> scale = (creature, partialTick) -> 1.0F;
     float shadow = 0.5F;
     Measure<? super T> opacity;
+    Shader<T> shader;
+    Shader<T> veil;
     Function<T, ResourceLocation> eyes = creature -> null;
     ResourceLocation overlay;
     Placement<? super T> placement;
@@ -114,6 +119,21 @@ public final class CreatureLook<T extends LivingEntity & GeoEntity> {
     /** Makes the creature translucent where the opacity is below 1. Its eyes fade with it. */
     public CreatureLook<T> opacity(Measure<? super T> opacity) {
         this.opacity = opacity;
+        return this;
+    }
+
+    /**
+     * Draws the skin with one of the programs for skins of {@code ShaderCompat}. Where shaders do not work, the look is
+     * that without them, so it needs an opacity besides if one should see through the creature.
+     */
+    public CreatureLook<T> shader(String program, Measure<? super T> strength) {
+        this.shader = new Shader<>(program, strength);
+        return this;
+    }
+
+    /** Draws the skin a second time with such a program, which covers the first one where it wants to. */
+    public CreatureLook<T> veil(String program, Measure<? super T> strength) {
+        this.veil = new Shader<>(program, strength);
         return this;
     }
 

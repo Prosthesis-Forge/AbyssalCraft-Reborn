@@ -13,8 +13,9 @@ layout(location = 2) in vec4 tint;
 layout(location = 0) out vec4 fragColor;
 
 void main() {
+    vec2 place = at * 0.5 + 0.5;
     vec2 grid = vec2(40.0, 60.0);
-    vec2 spot = floor((at * 0.5 + 0.5) * grid);
+    vec2 spot = floor(place * grid);
     vec2 middle = (spot + 0.5) / grid * 2.0 - 1.0;
     ivec3 cell;
     vec3 beyond = sky(pixel(lifted(direction), 256.0, cell), cell, GameTime);

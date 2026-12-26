@@ -21,6 +21,9 @@ public final class MiscEntities {
     public static final Supplier<EntityType<BlackHole>> BLACK_HOLE = EntityTypeCompat.register(ENTITIES, "blackhole",
         EntityType.Builder.<BlackHole>of(BlackHole::new, MobCategory.MISC).sized(2.0F, 2.0F));
 
+    public static final Supplier<EntityType<Omen>> OMEN = EntityTypeCompat.register(ENTITIES, "omen",
+        EntityType.Builder.<Omen>of(Omen::new, MobCategory.MISC).sized(2.0F, 0.5F).fireImmune().noSave());
+
     public static final Supplier<EntityType<Implosion>> IMPLOSION = EntityTypeCompat.register(ENTITIES, "implosion",
         EntityType.Builder.<Implosion>of(Implosion::new, MobCategory.MISC).sized(2.0F, 2.0F));
 

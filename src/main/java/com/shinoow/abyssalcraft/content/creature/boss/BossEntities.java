@@ -33,11 +33,9 @@ public final class BossEntities {
     public static final Supplier<EntityType<EliteMob>> DREADGUARD = elite(EliteKind.DREADGUARD, DreadguardMob::new);
     public static final Supplier<EntityType<EliteMob>> SKELETON_GOLIATH = elite(EliteKind.SKELETON_GOLIATH, SkeletonGoliathMob::new);
     public static final Supplier<EntityType<EliteMob>> REMNANT = elite(EliteKind.REMNANT, RemnantMob::new);
-    public static final Supplier<EntityType<EliteMob>> SHUB_OFFSPRING = elite(EliteKind.SHUB_OFFSPRING,
-        (type, level) -> new EliteMob(type, level, EliteKind.SHUB_OFFSPRING));
+    public static final Supplier<EntityType<EliteMob>> SHUB_OFFSPRING = elite(EliteKind.SHUB_OFFSPRING, DarkOffspringMob::new);
     public static final Supplier<EntityType<EliteMob>> GATEKEEPER_MINION = elite(EliteKind.GATEKEEPER_MINION, GatekeeperMinionMob::new);
-    public static final Supplier<EntityType<EliteMob>> CHAGAROTH_FIST = elite(EliteKind.CHAGAROTH_FIST,
-        (type, level) -> new EliteMob(type, level, EliteKind.CHAGAROTH_FIST));
+    public static final Supplier<EntityType<EliteMob>> CHAGAROTH_FIST = elite(EliteKind.CHAGAROTH_FIST, ChagarothFistMob::new);
     public static final Supplier<EntityType<EliteMob>> CHAGAROTH_SPAWN = elite(EliteKind.CHAGAROTH_SPAWN, ChagarothSpawnMob::new);
     public static final Supplier<EntityType<EliteMob>> DRAGON_MINION = elite(EliteKind.DRAGON_MINION, DragonMinion::new);
 

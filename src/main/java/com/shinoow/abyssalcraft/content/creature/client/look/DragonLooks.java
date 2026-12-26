@@ -2,11 +2,13 @@ package com.shinoow.abyssalcraft.content.creature.client.look;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.content.creature.boss.Dragon;
 import com.shinoow.abyssalcraft.content.creature.boss.EliteMob;
 import com.shinoow.abyssalcraft.core.client.ClientColors;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.ShaderCompat;
 import com.shinoow.abyssalcraft.platform.client.geo.Bones;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
 import net.minecraft.resources.ResourceLocation;
@@ -27,7 +29,12 @@ final class DragonLooks {
 
     private DragonLooks() {}
 
-    static CreatureLook<BossMob> asorah() {
+    static void register(CreatureLooks looks) {
+        looks.add(BossEntities.DRAGON_BOSS, asorah());
+        looks.add(BossEntities.DRAGON_MINION, minion());
+    }
+
+    private static CreatureLook<BossMob> asorah() {
         return DragonLooks.<BossMob>look("boss/dragonboss")
             .scale(2.0F)
             .shadow(1.5F)
@@ -37,8 +44,9 @@ final class DragonLooks {
                 DragonLooks::dying);
     }
 
-    static CreatureLook<EliteMob> minion() {
-        return DragonLooks.<EliteMob>look("elite/dragonminion").scale(0.65F).shadow(0.75F);
+    private static CreatureLook<EliteMob> minion() {
+        return DragonLooks.<EliteMob>look("elite/dragonminion").scale(0.65F).shadow(0.75F)
+            .opacity((dragon, partialTick) -> 0.6F).shader(ShaderCompat.GHOST, (dragon, partialTick) -> 1.0F);
     }
 
     private static <T extends LivingEntity & GeoEntity> CreatureLook<T> look(String texture) {

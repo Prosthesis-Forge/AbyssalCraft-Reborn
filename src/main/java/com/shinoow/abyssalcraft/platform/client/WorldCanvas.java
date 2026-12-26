@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
+import java.util.function.Consumer;
 
 //? if >=26.1 {
 /*import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -195,6 +196,39 @@ public final class WorldCanvas {
             spot(place, vertices, 0.0F, 0.0F, argb);
         });
         return true;
+    }
+
+    /** Takes level squares by their edges, from the middle of an area on. */
+    @FunctionalInterface
+    public interface Squares {
+        void add(float west, float north, float east, float south, float height);
+    }
+
+    /**
+     * Draws a round area on the ground with a shader program, which lies on squares at different heights. Returns false and
+     * draws nothing if there is no such program.
+     */
+    public boolean ground(String program, int argb, float radius, Consumer<Squares> squares) {
+        RenderType type = ShaderCompat.effect(program);
+        if (type == null) return false;
+        int pixels = Math.round(radius * 32.0F);
+        shape(type, (place, vertices) -> squares.accept((west, north, east, south, height) -> {
+            lying(place, vertices, west, height, north, radius, pixels, argb);
+            lying(place, vertices, west, height, south, radius, pixels, argb);
+            lying(place, vertices, east, height, south, radius, pixels, argb);
+            lying(place, vertices, east, height, north, radius, pixels, argb);
+        }));
+        return true;
+    }
+
+    private static void lying(PoseStack place, VertexConsumer vertices, float x, float y, float z, float radius, int pixels, int argb) {
+        float u = pixels + (x / radius + 1.0F) / 4.0F;
+        float v = (z / radius + 1.0F) / 2.0F;
+        //? if >=1.21 {
+        /*vertices.addVertex(place.last(), x, y, z).setUv(u, v).setColor(argb);
+        *///?} else {
+        vertices.vertex(place.last().pose(), x, y, z).uv(u, v).color(argb).endVertex();
+        //?}
     }
 
     private static void spot(PoseStack place, VertexConsumer vertices, float u, float v, int argb) {

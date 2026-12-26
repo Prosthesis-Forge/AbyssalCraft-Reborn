@@ -34,6 +34,7 @@ public final class Gallery {
         "effects", EffectGallery::pictures,
         "items", ItemGallery::pictures,
         "landscapes", LandscapeGallery::pictures,
+        "moves", MoveGallery::pictures,
         "screens", ScreenGallery::pictures,
         "structures", StructureGallery::pictures);
 

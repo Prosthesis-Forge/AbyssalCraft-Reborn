@@ -1,8 +1,11 @@
 package com.shinoow.abyssalcraft.content.creature.client.look;
 
+import com.shinoow.abyssalcraft.content.creature.anti.AntiEntities;
 import com.shinoow.abyssalcraft.content.creature.ghoul.DepthsGhoul;
+import com.shinoow.abyssalcraft.content.creature.ghoul.GhoulEntities;
 import com.shinoow.abyssalcraft.content.equipment.client.MonsterArmorVisuals;
 import com.shinoow.abyssalcraft.platform.ACRef;
+import com.shinoow.abyssalcraft.platform.client.ShaderCompat;
 import com.shinoow.abyssalcraft.platform.client.geo.CreatureLook;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,13 +24,22 @@ final class GhoulLooks {
 
     private GhoulLooks() {}
 
-    static <T extends LivingEntity & GeoEntity> CreatureLook<T> plain(String skin) {
+    static void register(CreatureLooks looks) {
+        looks.add(GhoulEntities.GHOUL, plain("ghoul"));
+        looks.add(GhoulEntities.DEPTHS_GHOUL, depths());
+        looks.add(GhoulEntities.DREADED_GHOUL, dreaded());
+        looks.add(GhoulEntities.OMOTHOL_GHOUL, omothol());
+        looks.add(GhoulEntities.SHADOW_GHOUL, shadow());
+        looks.add(AntiEntities.ANTI_GHOUL, anti());
+    }
+
+    private static <T extends LivingEntity & GeoEntity> CreatureLook<T> plain(String skin) {
         ResourceLocation texture = skin(skin);
         return GhoulLooks.<T>look(ghoul -> texture).eyes(skin(skin + "_eyes"));
     }
 
     /** Some depths ghouls are people with a face of their own. */
-    static CreatureLook<DepthsGhoul> depths() {
+    private static CreatureLook<DepthsGhoul> depths() {
         Map<DepthsGhoul.Face, ResourceLocation> skins = new EnumMap<>(DepthsGhoul.Face.class);
         for (DepthsGhoul.Face face : DepthsGhoul.Face.values()) skins.put(face, skin(face.id));
         return GhoulLooks.<DepthsGhoul>look(ghoul -> skins.get(ghoul.face()))
@@ -35,23 +47,23 @@ final class GhoulLooks {
             .scale((ghoul, partialTick) -> ghoul.isBaby() ? SIZE * 0.5F : SIZE);
     }
 
-    static <T extends LivingEntity & GeoEntity> CreatureLook<T> dreaded() {
+    private static <T extends LivingEntity & GeoEntity> CreatureLook<T> dreaded() {
         return GhoulLooks.<T>plain("dreaded_ghoul")
             .growth("shoulders", 2.0F, 24.0F, 3.5F, DreadTentacle.CARRIED, ghoul -> true);
     }
 
-    static <T extends LivingEntity & GeoEntity> CreatureLook<T> omothol() {
+    private static <T extends LivingEntity & GeoEntity> CreatureLook<T> omothol() {
         ResourceLocation texture = skin("omothol_ghoul");
         return GhoulLooks.<T>look(ghoul -> texture).scale(OMOTHOL_SIZE).shadow(0.8F);
     }
 
-    static <T extends LivingEntity & GeoEntity> CreatureLook<T> shadow() {
-        return GhoulLooks.<T>plain("shadow_ghoul").opacity(Shade::opacity);
+    private static <T extends LivingEntity & GeoEntity> CreatureLook<T> shadow() {
+        return GhoulLooks.<T>plain("shadow_ghoul").opacity(Shade::opacity).shader(ShaderCompat.SHADOW, Shade::opacity);
     }
 
-    static <T extends LivingEntity & GeoEntity> CreatureLook<T> anti() {
+    private static <T extends LivingEntity & GeoEntity> CreatureLook<T> anti() {
         ResourceLocation texture = ACRef.id("textures/model/anti/depths_ghoul.png");
-        return look(ghoul -> texture);
+        return GhoulLooks.<T>look(ghoul -> texture).veil(ShaderCompat.ANTIMATTER, (ghoul, partialTick) -> 0.0F);
     }
 
     private static <T extends LivingEntity & GeoEntity> CreatureLook<T> look(Function<T, ResourceLocation> skin) {

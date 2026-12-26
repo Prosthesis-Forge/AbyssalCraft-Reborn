@@ -38,7 +38,7 @@ public class ACMob extends MonsterCompat {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, true));
+        registerAttack();
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -46,8 +46,17 @@ public class ACMob extends MonsterCompat {
         registerPrey();
     }
 
+    /** How the creature gets at its target. */
+    protected void registerAttack() {
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, true));
+    }
+
     /** Whom the creature attacks without a reason. What it hunts besides players is a matter of {@code Hunting}. */
     protected void registerPrey() {
+        addPlayersAsPrey();
+    }
+
+    protected final void addPlayersAsPrey() {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.content.creature.client.look;
 
+import com.shinoow.abyssalcraft.content.creature.boss.BossEntities;
 import com.shinoow.abyssalcraft.content.creature.boss.BossMob;
 import com.shinoow.abyssalcraft.content.equipment.SoulReaperItems;
 import com.shinoow.abyssalcraft.core.client.ClientColors;
@@ -17,13 +18,19 @@ final class BossLooks {
 
     private BossLooks() {}
 
-    static CreatureLook<BossMob> chagaroth() {
+    static void register(CreatureLooks looks) {
+        looks.add(BossEntities.CHAGAROTH, chagaroth());
+        looks.add(BossEntities.JZAHAR, jzahar());
+        looks.add(BossEntities.SACTHOTH, sacthoth());
+    }
+
+    private static CreatureLook<BossMob> chagaroth() {
         return CreatureLook.<BossMob>of("chagaroth", ACRef.id("textures/model/boss/chagaroth.png"))
             .pose(BossLooks::chagaroth)
             .diesUpright();
     }
 
-    static CreatureLook<BossMob> jzahar() {
+    private static CreatureLook<BossMob> jzahar() {
         return CreatureLook.<BossMob>of("jzahar", ACRef.id("textures/model/boss/jzahar.png"))
             .pose(BossLooks::jzahar)
             .eyes(ACRef.id("textures/model/boss/jzahar_glowmask.png"))
@@ -34,7 +41,7 @@ final class BossLooks {
                     ? (boss.getACDeathTime() + partialTick) / JZAHAR_BURSTS : 0.0F);
     }
 
-    static CreatureLook<BossMob> sacthoth() {
+    private static CreatureLook<BossMob> sacthoth() {
         return CreatureLook.<BossMob>of("shadowboss", ACRef.id("textures/model/boss/sacthoth.png"))
             .pose(BossLooks::sacthoth)
             .eyes(ACRef.id("textures/model/boss/sacthoth_glowmask.png"))

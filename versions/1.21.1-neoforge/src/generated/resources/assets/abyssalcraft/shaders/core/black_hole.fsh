@@ -11,8 +11,9 @@ in vec4 tint;
 out vec4 fragColor;
 
 void main() {
+    vec2 place = at * 0.5 + 0.5;
     vec2 grid = vec2(96.0, 96.0);
-    vec2 spot = floor((at * 0.5 + 0.5) * grid);
+    vec2 spot = floor(place * grid);
     vec2 middle = (spot + 0.5) / grid * 2.0 - 1.0;
     vec4 color = black_hole(middle, tint.rgb, GameTime);
     if (color.a <= hash(ivec3(ivec2(spot), 71))) discard;

@@ -11,6 +11,9 @@ public interface Bones {
     /** Moves a bone up, in pixels of the model. */
     void raise(String bone, float pixels);
 
+    /** Makes a bone and everything that hangs on it larger or smaller, from its pivot on. */
+    void swell(String bone, float factor);
+
     /** Hides or shows a bone and everything that hangs on it. */
     void hide(String bone, boolean hidden);
 

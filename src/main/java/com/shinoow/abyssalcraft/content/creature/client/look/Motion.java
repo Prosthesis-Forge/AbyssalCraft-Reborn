@@ -13,8 +13,9 @@ import net.minecraft.world.entity.LivingEntity;
  * @param age    its age in ticks
  * @param blow   how far a melee attack has come, from 0 to 1
  * @param phase  a number of its own that keeps creatures out of step with each other
+ * @param dying  how far its death has come, from 0 to 1
  */
-record Motion(float steps, float stride, float age, float headYaw, float headPitch, float blow, float phase) {
+record Motion(float steps, float stride, float age, float headYaw, float headPitch, float blow, float phase, float dying) {
 
     static final float DEGREE = Mth.DEG_TO_RAD;
 
@@ -29,7 +30,8 @@ record Motion(float steps, float stride, float age, float headYaw, float headPit
             Mth.wrapDegrees(headYaw - bodyYaw) * DEGREE,
             Mth.lerp(partialTick, creature.xRotO, creature.getXRot()) * DEGREE,
             EntityCompat.swingProgress(creature, partialTick),
-            creature.getId() % 10);
+            creature.getId() % 10,
+            creature.deathTime == 0 ? 0.0F : Mth.clamp((creature.deathTime + partialTick) / 20.0F, 0.0F, 1.0F));
     }
 
     /** The swing of the left arm and right leg while walking. The other limbs swing the opposite way. */

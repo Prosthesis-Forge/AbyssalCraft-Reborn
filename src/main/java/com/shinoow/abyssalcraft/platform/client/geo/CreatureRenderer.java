@@ -3,6 +3,7 @@ package com.shinoow.abyssalcraft.platform.client.geo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.shinoow.abyssalcraft.platform.client.RenderTypeCompat;
+import com.shinoow.abyssalcraft.platform.client.ShaderCompat;
 import com.shinoow.abyssalcraft.platform.client.WorldCanvas;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -67,6 +68,16 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
         return look.dissolve == null ? 0.0F : Mth.clamp(look.dissolve.progress().of(creature, partialTick), 0.0F, 1.0F);
     }
 
+    private static <T extends LivingEntity & GeoEntity> float strength(@Nullable CreatureLook.Shader<T> shader, T creature, float partialTick) {
+        return shader == null ? 0.0F : Mth.clamp(shader.strength().of(creature, partialTick), 0.0F, 1.0F);
+    }
+
+    /** The type that draws a skin with a shader, or null. */
+    @Nullable
+    private static RenderType shaded(@Nullable CreatureLook.Shader<?> shader, ResourceLocation texture) {
+        return shader == null ? null : ShaderCompat.skin(shader.program(), texture);
+    }
+
     /** White with an opacity. */
     private static int white(float opacity) {
         return Math.round(opacity * 255.0F) << 24 | 0xFFFFFF;
@@ -86,12 +97,14 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
     /*/^*
      * What the look says about a creature in this frame.
      *
+     * @param strength  that of the shader which draws the skin
+     * @param veil      that of the shader which draws over the skin
      * @param dissolved from 0 to 1
      * @param eyes      the glowing texture or null
      * @param place     where the creature puts itself, or null for the usual place
      * @param onBones   what hangs on the bones, by their names
      ^/
-    private record Appearance(float scale, float opacity, float dissolved, @Nullable ResourceLocation eyes,
+    private record Appearance(float scale, float opacity, float strength, float veil, float dissolved, @Nullable ResourceLocation eyes,
                               @Nullable PoseStack.Pose place, Map<String, WorldCanvas> onBones) {}
 
     private static final DataTicket<Appearance> APPEARANCE =
@@ -116,7 +129,8 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
             }
         }
         state.addGeckolibData(APPEARANCE, new Appearance(look.scale.of(creature, partialTick),
-            opacity(creature, partialTick), dissolved(creature, partialTick), look.eyes.apply(creature), place, onBones));
+            opacity(creature, partialTick), strength(look.shader, creature, partialTick), strength(look.veil, creature, partialTick),
+            dissolved(creature, partialTick), look.eyes.apply(creature), place, onBones));
     }
 
     @Override
@@ -129,6 +143,8 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
         Appearance appearance = state.getGeckolibData(APPEARANCE);
         if (state.isInvisible) return super.getRenderType(state, texture);
         if (appearance.dissolved() > 0.0F) return RenderTypes.entityCutoutDissolve(texture, look.dissolve.mask());
+        RenderType shaded = shaded(look.shader, texture);
+        if (shaded != null) return shaded;
         return appearance.opacity() < 1.0F ? RenderTypeCompat.translucent(texture) : RenderTypeCompat.cutout(texture);
     }
 
@@ -136,7 +152,8 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
     public int getRenderColor(T creature, @Nullable Void none, float partialTick) {
         if (creature.isInvisible()) return super.getRenderColor(creature, none, partialTick);
         float dissolved = dissolved(creature, partialTick);
-        return white(dissolved > 0.0F ? 1.0F - dissolved : opacity(creature, partialTick));
+        if (dissolved > 0.0F) return white(1.0F - dissolved);
+        return white(shaded(look.shader, look.skin.apply(creature)) != null ? strength(look.shader, creature, partialTick) : opacity(creature, partialTick));
     }
 
     @Override
@@ -174,6 +191,8 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
         public void submitRenderTask(RenderPassInfo<S> info, SubmitNodeCollector collector) {
             if (info.renderState().isInvisible) return;
             Appearance appearance = info.getGeckolibData(APPEARANCE);
+            RenderType veil = shaded(look.veil, getTextureLocation(info.renderState()));
+            if (veil != null) drawAgain(info, collector, veil, info.packedLight(), white(appearance.veil()));
             if (look.overlay != null) {
                 drawAgain(info, collector, RenderTypeCompat.cutout(look.overlay), info.packedLight(), WorldCanvas.WHITE);
             }
@@ -209,6 +228,8 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
         RenderType usual = super.getRenderType(creature, texture, buffers, partialTick);
         if (creature.isInvisible()) return usual;
         if (dissolved(creature, partialTick) > 0.0F) return RenderType.dragonExplosionAlpha(look.dissolve.mask());
+        RenderType shaded = shaded(look.shader, texture);
+        if (shaded != null) return shaded;
         return opacity(creature, partialTick) < 1.0F ? RenderTypeCompat.translucent(texture) : usual;
     }
 
@@ -216,7 +237,8 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
     public Color getRenderColor(T creature, float partialTick, int packedLight) {
         if (creature.isInvisible()) return super.getRenderColor(creature, partialTick, packedLight);
         float dissolved = dissolved(creature, partialTick);
-        return new Color(white(dissolved > 0.0F ? dissolved : opacity(creature, partialTick)));
+        if (dissolved > 0.0F) return new Color(white(dissolved));
+        return new Color(white(shaded(look.shader, getTextureLocation(creature)) != null ? strength(look.shader, creature, partialTick) : opacity(creature, partialTick)));
     }
 
     @Override
@@ -259,6 +281,10 @@ public final class CreatureRenderer<T extends LivingEntity & GeoEntity> extends 
             if (dissolved(creature, partialTick) > 0.0F) {
                 drawAgain(pose, creature, model, buffers, RenderType.entityDecal(getTextureLocation(creature)),
                     partialTick, packedLight, WorldCanvas.WHITE);
+            }
+            RenderType veil = shaded(look.veil, getTextureLocation(creature));
+            if (veil != null) {
+                drawAgain(pose, creature, model, buffers, veil, partialTick, packedLight, white(strength(look.veil, creature, partialTick)));
             }
             if (look.overlay != null) {
                 drawAgain(pose, creature, model, buffers, RenderTypeCompat.cutout(look.overlay), partialTick,

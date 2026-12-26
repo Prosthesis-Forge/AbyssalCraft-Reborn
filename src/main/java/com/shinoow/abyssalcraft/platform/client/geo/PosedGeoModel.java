@@ -126,6 +126,11 @@ final class PosedGeoModel<A extends GeoAnimatable> extends GeoModel<A> {
         }
 
         @Override
+        public void swell(String name, float factor) {
+            all.add(new Move(name, bone -> bone.setScale(bone.getScaleX() * factor, bone.getScaleY() * factor, bone.getScaleZ() * factor)));
+        }
+
+        @Override
         public void hide(String name, boolean hidden) {
             all.add(new Move(name, bone -> bone.skipRender(hidden).skipChildrenRender(hidden)));
         }
@@ -148,6 +153,16 @@ final class PosedGeoModel<A extends GeoAnimatable> extends GeoModel<A> {
             GeoBone bone = known(name);
             if (bone == null) return;
             bone.setPosY(bone.getPosY() + pixels);
+            bone.resetStateChanges();
+        }
+
+        @Override
+        public void swell(String name, float factor) {
+            GeoBone bone = known(name);
+            if (bone == null) return;
+            bone.setScaleX(bone.getScaleX() * factor);
+            bone.setScaleY(bone.getScaleY() * factor);
+            bone.setScaleZ(bone.getScaleZ() * factor);
             bone.resetStateChanges();
         }
 

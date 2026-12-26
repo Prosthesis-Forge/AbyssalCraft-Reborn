@@ -1,7 +1,7 @@
 # Takes pictures of what the mod adds and leaves them in run/gallery-<show>-<node>/screenshots.
 param(
-    [ValidateSet('creatures', 'effects', 'items', 'landscapes', 'screens', 'structures')]
-    [string[]]$Show = @('creatures', 'effects', 'items', 'landscapes', 'screens', 'structures'),
+    [ValidateSet('creatures', 'effects', 'items', 'landscapes', 'moves', 'screens', 'structures')]
+    [string[]]$Show = @('creatures', 'effects', 'items', 'landscapes', 'moves', 'screens', 'structures'),
     [string[]]$Node = @('1.20.1-forge'),
     # Parts of the names of the pictures to take, separated by commas; empty for all.
     [string]$Only = '',

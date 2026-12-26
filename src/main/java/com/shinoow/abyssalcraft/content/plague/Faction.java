@@ -33,6 +33,14 @@ public enum Faction {
         this.damage = damage;
     }
 
+    /** Whether two creatures belong to the same faction. */
+    public static boolean areFriends(LivingEntity one, LivingEntity other) {
+        for (Faction faction : ALL) {
+            if (faction.members.test(one) && faction.members.test(other)) return true;
+        }
+        return false;
+    }
+
     /** Whether damage does nothing to a creature because of its faction. */
     public static boolean protects(LivingEntity victim, DamageSource source) {
         LivingEntity attacker = source.getEntity() instanceof LivingEntity living && living != victim ? living : null;

@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft.content.creature.client.look;
 
 import com.shinoow.abyssalcraft.content.creature.shoggoth.Shoggoth;
+import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothEntities;
 import com.shinoow.abyssalcraft.content.creature.shoggoth.ShoggothKind;
 import com.shinoow.abyssalcraft.core.config.ACConfig;
 import com.shinoow.abyssalcraft.platform.ACRef;
@@ -20,7 +21,13 @@ final class ShoggothLooks {
 
     private ShoggothLooks() {}
 
-    static CreatureLook<Shoggoth> shoggoth(float scale) {
+    static void register(CreatureLooks looks) {
+        looks.add(ShoggothEntities.LESSER_SHOGGOTH, shoggoth(0.75F));
+        looks.add(ShoggothEntities.SHOGGOTH, shoggoth(1.0F));
+        looks.add(ShoggothEntities.GREATER_SHOGGOTH, shoggoth(1.5F));
+    }
+
+    private static CreatureLook<Shoggoth> shoggoth(float scale) {
         return CreatureLook.<Shoggoth>of("shoggoth", shoggoth -> SKINS.get(shoggoth.kind().ordinal()))
             .pose(ShoggothLooks::pose)
             .scale(scale)

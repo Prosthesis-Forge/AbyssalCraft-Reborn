@@ -5,16 +5,20 @@ import com.shinoow.abyssalcraft.content.creature.behavior.CreatureKinds;
 import com.shinoow.abyssalcraft.content.creature.client.look.DreadTentacle;
 import com.shinoow.abyssalcraft.content.creature.demon.DemonEntities;
 import com.shinoow.abyssalcraft.content.creature.demon.EvilAnimal;
-import com.shinoow.abyssalcraft.content.creature.mob.CommonEntities;
 import com.shinoow.abyssalcraft.platform.ACRef;
 import com.shinoow.abyssalcraft.platform.client.AnimalBody;
 import com.shinoow.abyssalcraft.platform.client.AnimalRenderer;
 import com.shinoow.abyssalcraft.platform.client.EntityRendererCompat;
 import com.shinoow.abyssalcraft.platform.client.Picture;
 import com.shinoow.abyssalcraft.platform.client.PlayerSkinCompat;
+import com.shinoow.abyssalcraft.platform.client.ShaderCompat;
 import com.shinoow.abyssalcraft.platform.client.VanillaSkins;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.List;
+import java.util.function.Supplier;
 
 /** What creatures look like that have the bodies of vanilla creatures. */
 public final class VanillaLooks {
@@ -22,11 +26,6 @@ public final class VanillaLooks {
     private VanillaLooks() {}
 
     public static void register(EntityRendererCompat.Renderers renderers) {
-        renderers.register(CommonEntities.ABYSSAL_ZOMBIE.get(),
-            VanillaSkins.zombie(skin("abyssal_zombie"), skin("abyssal_zombie_eyes")));
-        renderers.register(CommonEntities.CORALIUM_SQUID.get(),
-            VanillaSkins.squid(skin("coraliumsquid"), skin("coraliumsquid_eyes")));
-
         renderers.register(AntiEntities.ANTI_ZOMBIE.get(), VanillaSkins.zombie(skin("anti/zombie")));
         renderers.register(AntiEntities.ANTI_ABYSSAL_ZOMBIE.get(), VanillaSkins.zombie(skin("anti/abyssal_zombie")));
         renderers.register(AntiEntities.ANTI_SKELETON.get(), VanillaSkins.skeleton(skin("anti/skeleton")));
@@ -55,6 +54,15 @@ public final class VanillaLooks {
         renderers.register(DemonEntities.EVIL_COW.get(), AnimalRenderer.disguised(AnimalBody.COW, animal -> null));
         renderers.register(DemonEntities.EVIL_PIG.get(), AnimalRenderer.disguised(AnimalBody.PIG, animal -> null));
         renderers.register(DemonEntities.EVIL_SHEEP.get(), AnimalRenderer.disguised(AnimalBody.SHEEP, VanillaLooks::killedPlayer));
+    }
+
+    /** Antimatter flickers. */
+    public static void queueVeils() {
+        for (Supplier<? extends EntityType<? extends LivingEntity>> type : List.of(AntiEntities.ANTI_ZOMBIE,
+                AntiEntities.ANTI_ABYSSAL_ZOMBIE, AntiEntities.ANTI_SKELETON, AntiEntities.ANTI_PLAYER, AntiEntities.ANTI_CREEPER,
+                AntiEntities.ANTI_SPIDER, AntiEntities.ANTI_BAT, AntiEntities.ANTI_COW, AntiEntities.ANTI_PIG, AntiEntities.ANTI_CHICKEN)) {
+            EntityRendererCompat.queueVeil(type, ShaderCompat.ANTIMATTER, (creature, partialTick) -> 0.0F);
+        }
     }
 
     /** The player skin that the sheep wears instead of its wool, or null. */

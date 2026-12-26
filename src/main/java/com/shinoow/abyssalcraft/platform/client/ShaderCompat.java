@@ -55,13 +55,21 @@ import net.minecraftforge.eventbus.api.IEventBus;
 *///?}
 
 /**
- * The shader programs of the mod, which draw skies, portals and black holes. Every method that asks for one may return
+ * The shader programs of the mod, which draw skies, effects and the skins of some creatures. Every method that asks for one may return
  * nothing: the player can turn them off, a shader pack leaves them out, and a graphics card may refuse them. Whoever asks
  * then draws a picture instead.
  */
 public final class ShaderCompat {
 
     public static final String BLACK_HOLE = "black_hole";
+    /** A round area on the ground that fills up. The opacity of the colour says how far. */
+    public static final String OMEN = "omen";
+    /** The skins; the files are in {@code shaders/include/skins}. */
+    public static final String GHOST = "ghost";
+    public static final String ANTIMATTER = "antimatter";
+    public static final String SHADOW = "shadow";
+    private static final List<String> SKINS = List.of(GHOST, ANTIMATTER, SHADOW);
+    private static final String SKIN = "skin_";
     /** The dimensions with a sky of their own; the files are in {@code shaders/include/skies}. */
     private static final List<String> SKIES = List.of("abyssal_wasteland", "dreadlands", "omothol", "dark_realm");
     private static final String SKY = "sky_";
@@ -71,6 +79,9 @@ public final class ShaderCompat {
     /** Programs that do not work, so that the log names each of them only once. */
     private static final Set<String> REFUSED = new HashSet<>();
     private static final Map<String, RenderType> EFFECTS = new HashMap<>();
+    private static final Map<Skin, RenderType> WORN = new HashMap<>();
+
+    private record Skin(String program, ResourceLocation texture) {}
 
     private ShaderCompat() {}
 
@@ -85,6 +96,12 @@ public final class ShaderCompat {
     @Nullable
     static RenderType effect(String name) {
         return isAvailable(name) ? EFFECTS.computeIfAbsent(name, ShaderCompat::createEffect) : null;
+    }
+
+    /** How to draw the body of a creature with one of the programs for skins, or null. */
+    @Nullable
+    public static RenderType skin(String program, ResourceLocation texture) {
+        return isAvailable(SKIN + program) ? WORN.computeIfAbsent(new Skin(program, texture), ShaderCompat::createSkin) : null;
     }
 
     private static boolean isInUse() {
@@ -110,13 +127,16 @@ public final class ShaderCompat {
             }
             load(event, ELSEWHERE);
             load(event, BLACK_HOLE);
+            load(event, OMEN);
+            for (String skin : SKINS) load(event, SKIN + skin);
         });
     }
 
     private static void load(RegisterShadersEvent event, String name) {
         try {
             event.registerShader(new ShaderInstance(event.getResourceProvider(), ACRef.id(name),
-                DefaultVertexFormat.POSITION_TEX_COLOR), program -> LOADED.put(name, program));
+                name.startsWith(SKIN) ? DefaultVertexFormat.NEW_ENTITY : DefaultVertexFormat.POSITION_TEX_COLOR),
+                program -> LOADED.put(name, program));
         } catch (IOException exception) {
             refuse(name, exception);
         }
@@ -132,7 +152,11 @@ public final class ShaderCompat {
     }
 
     private static RenderType createEffect(String name) {
-        return Shards.create(name);
+        return Shards.effect(name);
+    }
+
+    private static RenderType createSkin(Skin skin) {
+        return Shards.skin(SKIN + skin.program, skin.texture);
     }
 
     /** Opens the parts of render types, which only their own kind may use. */
@@ -142,7 +166,15 @@ public final class ShaderCompat {
             super("", () -> {}, () -> {});
         }
 
-        static RenderType create(String name) {
+        static RenderType skin(String name, ResourceLocation texture) {
+            return RenderType.create(ModInfo.MOD_ID + "_" + name, DefaultVertexFormat.NEW_ENTITY,
+                VertexFormat.Mode.QUADS, 1536, true, false, RenderType.CompositeState.builder()
+                    .setShaderState(new ShaderStateShard(() -> LOADED.get(name))).setCullState(NO_CULL)
+                    .setTextureState(new TextureStateShard(texture, false, false))
+                    .setLightmapState(LIGHTMAP).setOverlayState(OVERLAY).createCompositeState(true));
+        }
+
+        static RenderType effect(String name) {
             return RenderType.create(ModInfo.MOD_ID + "_" + name, DefaultVertexFormat.POSITION_TEX_COLOR,
                 VertexFormat.Mode.QUADS, 1536, false, false, RenderType.CompositeState.builder()
                     .setShaderState(new ShaderStateShard(() -> LOADED.get(name))).setCullState(NO_CULL)
@@ -162,6 +194,17 @@ public final class ShaderCompat {
 
     //? if >=26.1 && <26.4 {
     /*private static RenderPipeline describe(String name) {
+        if (name.startsWith(SKIN)) {
+            return RenderPipeline.builder(RenderPipelines.MATRICES_FOG_LIGHT_DIR_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
+                .withLocation(ACRef.id("pipeline/" + name))
+                .withVertexShader(ACRef.id("core/skin"))
+                .withFragmentShader(ACRef.id("core/" + name))
+                .withSampler("Sampler0").withSampler("Sampler1").withSampler("Sampler2")
+                .withCull(false)
+                .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
+                .withDepthStencilState(DepthStencilState.DEFAULT)
+                .build();
+        }
         boolean sky = name.startsWith(SKY);
         RenderPipeline.Builder pipeline = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
             .withLocation(ACRef.id("pipeline/" + name))
@@ -188,10 +231,30 @@ public final class ShaderCompat {
     private static RenderType createEffect(String name) {
         return RenderType.create(ModInfo.MOD_ID + "_" + name, RenderSetup.builder(pipeline(name)).createRenderSetup());
     }
+
+    private static RenderType createSkin(Skin skin) {
+        return RenderType.create(ModInfo.MOD_ID + "_" + SKIN + skin.program, RenderSetup.builder(pipeline(SKIN + skin.program))
+            .withTexture("Sampler0", skin.texture).useLightmap().useOverlay().affectsCrumbling()
+            .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE).createRenderSetup());
+    }
     *///?}
 
     //? if >=26.4 {
     /*private static RenderPipeline describe(String name) {
+        if (name.startsWith(SKIN)) {
+            return RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+                .withBindGroupLayout(BindGroupLayouts.LIGHTING)
+                .withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER1_SAMPLER2)
+                .withLocation(ACRef.id("pipeline/" + name))
+                .withVertexShader(ACRef.id("core/skin"))
+                .withFragmentShader(ACRef.id("core/" + name))
+                .withCull(false)
+                .withVertexBinding(0, DefaultVertexFormat.ENTITY)
+                .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                .withColorTargetState(ColorTargetState.DEFAULT)
+                .withDepthStencilState(DepthStencilState.DEFAULT)
+                .build();
+        }
         boolean sky = name.startsWith(SKY);
         RenderPipeline.Builder pipeline = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
             .withBindGroupLayout(BindGroupLayouts.PROJECTION)
@@ -226,6 +289,12 @@ public final class ShaderCompat {
 
     private static RenderType createEffect(String name) {
         return RenderType.create(ModInfo.MOD_ID + "_" + name, RenderSetup.nonOitBuilder(pipeline(name)).createRenderSetup());
+    }
+
+    private static RenderType createSkin(Skin skin) {
+        return RenderType.create(ModInfo.MOD_ID + "_" + SKIN + skin.program, RenderSetup.nonOitBuilder(pipeline(SKIN + skin.program))
+            .withTexture("Sampler0", skin.texture).useLightmap().useOverlay().affectsCrumbling()
+            .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE).createRenderSetup());
     }
     *///?}
 }

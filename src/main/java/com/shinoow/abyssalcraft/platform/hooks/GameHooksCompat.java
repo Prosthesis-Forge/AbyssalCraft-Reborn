@@ -4,6 +4,7 @@ import com.shinoow.abyssalcraft.content.creature.PurgeHooks;
 import com.shinoow.abyssalcraft.content.creature.anti.AntiEntity;
 import com.shinoow.abyssalcraft.content.creature.base.Hardcore;
 import com.shinoow.abyssalcraft.content.creature.behavior.Hunting;
+import com.shinoow.abyssalcraft.content.creature.mob.Golem;
 import com.shinoow.abyssalcraft.content.equipment.ArmorEffects;
 import com.shinoow.abyssalcraft.content.equipment.enchant.EnchantmentEffects;
 import com.shinoow.abyssalcraft.content.knowledge.KnowledgeCommand;
@@ -43,6 +44,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerSetSpawnEvent;
 import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 //?} else {
 /*import net.neoforged.bus.api.EventPriority;
@@ -63,6 +65,11 @@ import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerSetSpawnEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+//? if >=26.1 {
+/^import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+^///?} else {
+import net.neoforged.neoforge.event.level.BlockEvent;
+//?}
 *///?}
 
 /** Listens to the events of the game and passes them to the modules that act on them. */
@@ -120,6 +127,8 @@ public final class GameHooksCompat {
             event.setCanceled(true);
         });
         TillingHooks.attach();
+        EventBuses.game().addListener((/*? if >=26.1 {*//*BreakBlockEvent*//*?} else {*/BlockEvent.BreakEvent/*?}*/ event) ->
+            Golem.guard(event.getPlayer(), event.getPos(), event.getState().getBlock()));
         EventBuses.game().addListener((PlayerSetSpawnEvent event) -> onSetSpawn(event));
         EventBuses.game().addListener(GameHooksCompat::onSleep);
         EventBuses.game().addListener((EntityTeleportEvent.EnderPearl event) -> {
