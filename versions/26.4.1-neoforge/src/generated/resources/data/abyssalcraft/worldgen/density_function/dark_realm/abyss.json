@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": {
+        "type": "minecraft:noise",
+        "noise": "abyssalcraft:dark_realm/depths",
+        "shift_x": "minecraft:shift_x",
+        "shift_y": 0.0,
+        "shift_z": "minecraft:shift_z",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      },
+      "points": [
+        {
+          "derivative": 0.0,
+          "location": 0.26,
+          "value": 0.0
+        },
+        {
+          "derivative": 3.255813953488374,
+          "location": 0.3,
+          "value": 0.35
+        },
+        {
+          "derivative": 3.384615384615386,
+          "location": 0.35,
+          "value": 0.45
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.4,
+          "value": 1.0
+        }
+      ]
+    }
+  }
+}

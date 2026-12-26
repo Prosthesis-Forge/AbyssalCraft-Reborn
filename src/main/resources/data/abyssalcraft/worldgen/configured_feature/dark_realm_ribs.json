@@ -1,0 +1,18 @@
+{
+  "type": "abyssalcraft:bones",
+  "config": {
+    "form": "ribs",
+    "rock": {
+      "Name": "abyssalcraft:darkstone"
+    },
+    "vein": {
+      "Name": "minecraft:deepslate",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "decay": {
+      "Name": "abyssalcraft:darkstone_cobblestone"
+    }
+  }
+}

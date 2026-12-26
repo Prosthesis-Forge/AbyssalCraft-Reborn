@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:spire",
+  "hanging": true,
+  "rock": {
+    "id": "abyssalcraft:darkstone"
+  },
+  "tallest": 10,
+  "vein": {
+    "id": "minecraft:deepslate",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

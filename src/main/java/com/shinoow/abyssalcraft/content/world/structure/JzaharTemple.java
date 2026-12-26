@@ -19,8 +19,11 @@ public final class JzaharTemple {
     /** The middle of the altar in the last hall, at which a ritual calls J'zahar back. */
     public static final BlockPos ALTAR = new BlockPos(4, 54, 85);
 
-    /** The first and last block of the grounds; the floor is the third layer of the templates. */
-    private static final BoundingBox GROUNDS = new BoundingBox(-32, 50, 6, 40, 52, 97);
+    /** The lowest layers, from the bottom of the templates to the pavement of the court. */
+    private static final BoundingBox GROUNDS = new BoundingBox(-39, 47, -16, 47, 49, 104);
+    private static final int SUNKEN = 3;
+    /** From the pavement of the court up to the floor of the temple. */
+    private static final int STEPS = 3;
     private static final int FOUNDATION_AT_EDGE = 4;
     private static final int FOUNDATION_DEEPEST = 16;
 
@@ -31,17 +34,21 @@ public final class JzaharTemple {
     }
 
     public static void layout(StructureLayout layout) {
-        part(layout, "front_right", -36, -1);
-        part(layout, "front_middle", -4, -1);
-        part(layout, "front_left", 28, -1);
-        part(layout, "middle_right", -36, 31);
-        part(layout, "middle_middle", -4, 31);
-        part(layout, "middle_left", 28, 31);
-        part(layout, "back", -13, 63);
+        part(layout, "stairs_west", -43, 19);
+        part(layout, "library_west", -43, 41);
+        part(layout, "portal", -20, -23);
+        part(layout, "nave", -20, 9);
+        part(layout, "choir", -20, 41);
+        part(layout, "last_hall", -19, 73);
+        part(layout, "tower_east", 12, -23);
+        part(layout, "wing_east", 12, 9);
+        part(layout, "library_east", 12, 41);
+        part(layout, "last_hall_east", 12, 73);
     }
 
+    /** The parts meet at the borders of chunks, so that no chunk has to go through more of them than it holds. */
     private static void part(StructureLayout layout, String name, int x, int z) {
-        layout.add("jzahar_temple/" + name, x, -2, z, Bedding.GROUND, 3);
+        layout.add("jzahar_temple/" + name, x, 1 - SUNKEN - STEPS, z, Bedding.GROUND, SUNKEN);
     }
 
     /** Whether a chunk is this close to the temple. */

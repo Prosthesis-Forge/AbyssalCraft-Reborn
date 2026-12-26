@@ -1,0 +1,16 @@
+{
+  "type": "abyssalcraft:bones",
+  "decay": {
+    "id": "abyssalcraft:darkstone_cobblestone"
+  },
+  "form": "heap",
+  "rock": {
+    "id": "abyssalcraft:darkstone"
+  },
+  "vein": {
+    "id": "minecraft:deepslate",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

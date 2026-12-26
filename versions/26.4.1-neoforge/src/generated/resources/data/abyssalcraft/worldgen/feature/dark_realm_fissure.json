@@ -1,0 +1,12 @@
+{
+  "type": "abyssalcraft:fissure",
+  "glow": {
+    "id": "minecraft:crying_obsidian"
+  },
+  "ground": {
+    "id": "abyssalcraft:darkstone"
+  },
+  "rim": {
+    "id": "abyssalcraft:darkstone_cobblestone"
+  }
+}

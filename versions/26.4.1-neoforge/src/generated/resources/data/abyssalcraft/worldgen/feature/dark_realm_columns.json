@@ -1,0 +1,20 @@
+{
+  "type": "abyssalcraft:relics",
+  "form": "columns",
+  "ground": {
+    "id": "abyssalcraft:darkstone"
+  },
+  "litter": {
+    "id": "abyssalcraft:darkstone_brick_slab",
+    "properties": {
+      "type": "bottom",
+      "waterlogged": "false"
+    }
+  },
+  "mark": {
+    "id": "abyssalcraft:chiseled_darkstone_brick"
+  },
+  "stone": {
+    "id": "abyssalcraft:darkstone_brick"
+  }
+}

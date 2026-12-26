@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "abyssalcraft:dark_realm"
+  ],
+  "features": [
+    "abyssalcraft:dark_realm_cave_stalagmite",
+    "abyssalcraft:dark_realm_cave_stalactite"
+  ],
+  "step": "underground_decoration"
+}

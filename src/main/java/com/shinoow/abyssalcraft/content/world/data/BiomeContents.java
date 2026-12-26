@@ -73,6 +73,10 @@ public final class BiomeContents {
         features("shoggoth_monoliths", biomes("omothol_fields"), STRUCTURES, "shoggoth_monolith");
         features("omothol_shards_monoliths", biomes("omothol_shards"), STRUCTURES, "shoggoth_monolith_rare");
         features("omothol_columns", biomes("omothol", "omothol_fields"), STRUCTURES, "omothol_columns");
+        features("dark_realm_rocks", biomes("dark_realm"), ROCKS, "dark_realm_fissure");
+        features("dark_realm_relics", biomes("dark_realm"), STRUCTURES, "dark_realm_stalagmite", "dark_realm_columns", "dark_realm_ribs",
+            "dark_realm_bone_heap");
+        features("dark_realm_caves", biomes("dark_realm"), CAVES, "dark_realm_cave_stalagmite", "dark_realm_cave_stalactite");
         features("abyssal_wasteland_plants", biomes("abyssal_wastelands", "abyssal_swamp"), PLANTS,
             "patch_luminous_thistle", "patch_wastelands_thorn");
         features("dead_corals", biomes("abyssal_swamp"), PLANTS, "patch_dead_coral");

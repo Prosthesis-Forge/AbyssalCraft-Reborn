@@ -1,13 +1,13 @@
 package com.shinoow.abyssalcraft.content.world;
 
 import com.shinoow.abyssalcraft.content.world.density.ConfigurableAmplifiedOffset;
-import com.shinoow.abyssalcraft.content.world.density.DarkRealmCavityMask;
 import com.shinoow.abyssalcraft.content.world.density.OmotholHeart;
 import com.shinoow.abyssalcraft.content.world.feature.AntimatterCraterFeature;
 import com.shinoow.abyssalcraft.content.world.feature.BonesFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ChainsFeature;
 import com.shinoow.abyssalcraft.content.world.feature.ConfigFilter;
 import com.shinoow.abyssalcraft.content.world.feature.CoraliumOreFeature;
+import com.shinoow.abyssalcraft.content.world.feature.FissureFeature;
 import com.shinoow.abyssalcraft.content.world.feature.OutcropFeature;
 import com.shinoow.abyssalcraft.content.world.feature.PatchFeature;
 import com.shinoow.abyssalcraft.content.world.feature.PitFeature;
@@ -42,7 +42,6 @@ public final class ModWorldgen {
     public static final FilterCompat.Kind CONFIG_FILTER = FilterCompat.register("config", ConfigFilter.CODEC);
 
     static {
-        DensityFunctionCompat.register("dark_realm_cavity_mask", 0.0D, 1.0D, DarkRealmCavityMask::at);
         DensityFunctionCompat.register("configurable_amplified_offset", -ConfigurableAmplifiedOffset.RANGE,
             ConfigurableAmplifiedOffset.RANGE, ConfigurableAmplifiedOffset::at);
         DensityFunctionCompat.register("omothol_heart", 0.0D, 1.0D, OmotholHeart::at);
@@ -53,6 +52,7 @@ public final class ModWorldgen {
         FeatureCompat.register("rock_arch", RockArchFeature.Settings.CODEC, RockArchFeature::place);
         FeatureCompat.register("pool", PoolFeature.Settings.CODEC, PoolFeature::place);
         FeatureCompat.register("pit", PitFeature.Settings.CODEC, PitFeature::place);
+        FeatureCompat.register("fissure", FissureFeature.Settings.CODEC, FissureFeature::place);
         FeatureCompat.register("patch", PatchFeature.Settings.CODEC, PatchFeature::place);
         FeatureCompat.register("relics", RelicsFeature.Settings.CODEC, RelicsFeature::place);
         FeatureCompat.register("winding_tree", WindingTree.Settings.CODEC, WindingTree::place);

@@ -1,0 +1,14 @@
+{
+  "type": "abyssalcraft:fissure",
+  "config": {
+    "ground": {
+      "Name": "abyssalcraft:darkstone"
+    },
+    "rim": {
+      "Name": "abyssalcraft:darkstone_cobblestone"
+    },
+    "glow": {
+      "Name": "minecraft:crying_obsidian"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "abyssalcraft:dark_realm"
+  ],
+  "features": [
+    "abyssalcraft:dark_realm_stalagmite",
+    "abyssalcraft:dark_realm_columns",
+    "abyssalcraft:dark_realm_ribs",
+    "abyssalcraft:dark_realm_bone_heap"
+  ],
+  "step": "surface_structures"
+}

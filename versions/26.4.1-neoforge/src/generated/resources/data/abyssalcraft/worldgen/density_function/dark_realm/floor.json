@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": "abyssalcraft:dark_realm/terraces",
+      "right": {
+        "type": "minecraft:mul",
+        "left": "abyssalcraft:dark_realm/abyss",
+        "right": {
+          "type": "minecraft:add",
+          "left": -46,
+          "right": {
+            "type": "minecraft:mul",
+            "left": -1,
+            "right": "abyssalcraft:dark_realm/terraces"
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": 0.7,
+      "right": {
+        "type": "minecraft:mul",
+        "left": 18.0,
+        "right": {
+          "type": "abyssalcraft:configurable_amplified_offset"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": {
+        "type": "minecraft:noise",
+        "noise": "abyssalcraft:dark_realm/ground",
+        "shift_x": "minecraft:shift_x",
+        "shift_y": 0.0,
+        "shift_z": "minecraft:shift_z",
+        "xz_scale": 0.8,
+        "y_scale": 0.0
+      },
+      "points": [
+        {
+          "derivative": 0.0,
+          "location": -0.9,
+          "value": 22
+        },
+        {
+          "derivative": 17.5,
+          "location": -0.46,
+          "value": 26
+        },
+        {
+          "derivative": 23.72881355932203,
+          "location": -0.4,
+          "value": 40
+        },
+        {
+          "derivative": 23.72881355932203,
+          "location": -0.16,
+          "value": 43
+        },
+        {
+          "derivative": 25.766871165644172,
+          "location": -0.1,
+          "value": 57
+        },
+        {
+          "derivative": 26.006191950464398,
+          "location": 0.12,
+          "value": 60
+        },
+        {
+          "derivative": 29.89323843416371,
+          "location": 0.17,
+          "value": 74
+        },
+        {
+          "derivative": 29.912023460410566,
+          "location": 0.36,
+          "value": 77
+        },
+        {
+          "derivative": 23.94366197183098,
+          "location": 0.42,
+          "value": 94
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.9,
+          "value": 100
+        }
+      ]
+    }
+  }
+}
